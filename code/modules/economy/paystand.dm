@@ -22,7 +22,7 @@
 				name = rename_msg
 				return
 			else if(user.a_intent == INTENT_GRAB)
-				var/force_fee_input = input(user,"Set the fee!","Set a fee!",0) as num|null
+				var/force_fee_input = tgui_input_number(user, "Укажите плату.", "Размер платы", 0)
 				if(isnull(force_fee_input) || !user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 					return
 				force_fee = force_fee_input
@@ -51,7 +51,7 @@
 		if(vbucks.registered_account)
 			var/momsdebitcard = 0
 			if(!force_fee)
-				momsdebitcard = input(user, "Сколько заплатить?", "Оплата") as null|num
+				momsdebitcard = tgui_input_number(user, "Сколько заплатить?", "Оплата")
 			else
 				momsdebitcard = force_fee
 			if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
@@ -75,7 +75,7 @@
 			return
 	if(istype(W, /obj/item/holochip))
 		var/obj/item/holochip/H = W
-		var/cashmoney = input(user, "Сколько заплатить с голочипа?", "Оплата") as null|num
+		var/cashmoney = tgui_input_number(user, "Сколько заплатить с голочипа?", "Оплата")
 		if(!(cashmoney >= 1))
 			to_chat(user, span_warning("Сумма должна быть не меньше 1 кр."))
 			return
@@ -96,7 +96,7 @@
 			to_chat(user, "<span class='warning'>ERROR: No identification card has been assigned to this paystand yet!</span>")
 			return
 		if(!signaler)
-			var/cash_limit = input(user, "Enter the minimum amount of cash needed to deposit before the signaler is activated.", "Signaler Activation Threshold") as null|num
+			var/cash_limit = tgui_input_number(user, "Укажите минимальную сумму взноса для активации сигналлера.", "Порог активации сигналлера")
 			if(cash_limit < 1)
 				to_chat(user, "<span class='warning'>ERROR: Invalid amount designated.</span>")
 				return

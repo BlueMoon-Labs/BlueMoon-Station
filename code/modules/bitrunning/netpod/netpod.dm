@@ -46,6 +46,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	state_open = TRUE
 
 	var/connected = FALSE
+	var/occupant_disconnecting = FALSE
 	var/datum/outfit/netsuit = /datum/outfit/job/bitrunner
 	var/datum/weakref/avatar_ref
 	var/datum/weakref/server_ref
@@ -207,6 +208,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		if(istype(stored_uniform))
 			stored_uniform.has_sensor = stored_has_sensor
 			stored_uniform.sensor_mode = stored_sensor_mode
+			stored_uniform.refresh_wearer_sensors()
 		stored_uniform_ref = null
 		stored_has_sensor = null
 		stored_sensor_mode = null
@@ -216,6 +218,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		flick("[base_icon_state]_opening", src)
 		SEND_SIGNAL(src, COMSIG_BITRUNNER_NETPOD_OPENED)
 	use_power = IDLE_POWER_USE
+	occupant_disconnecting = FALSE
 
 	return ..()
 
@@ -436,6 +439,8 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 	open_machine()
 
 /obj/machinery/netpod/proc/disconnect_occupant(cause_damage = FALSE)
+	if(occupant_disconnecting)
+		return
 	connected = FALSE
 
 	var/mob/living/mob_occupant = occupant
@@ -443,6 +448,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		open_machine()
 		return
 
+	occupant_disconnecting = TRUE
 	mob_occupant.playsound_local(src, 'sound/magic/blink.ogg', 25, TRUE)
 	mob_occupant.set_blurriness(4)
 	mob_occupant.set_blindness(1)
@@ -551,6 +557,7 @@ GLOBAL_LIST_INIT(netpod_outfit_sets, list(
 		stored_has_sensor = host_uniform.has_sensor
 		host_uniform.sensor_mode = SENSOR_OFF
 		host_uniform.has_sensor = NO_SENSORS
+		host_uniform.refresh_wearer_sensors()
 
 	connected = TRUE
 

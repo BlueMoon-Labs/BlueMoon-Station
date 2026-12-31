@@ -167,6 +167,20 @@ GLOBAL_LIST_EMPTY(virtual_domain_z_levels)
 	var/turf/T = get_turf(A)
 	return T && ("[T.z]" in GLOB.virtual_domain_z_levels)
 
+/proc/in_virtual_safe_zone(atom/thing)
+	if(isnull(thing))
+		return FALSE
+	var/area/thing_area
+	if(isturf(thing.loc))
+		var/turf/thing_turf = thing.loc
+		thing_area = thing_turf.loc
+	else
+		thing_area = get_area(thing)
+	return !isnull(thing_area) && (thing_area.area_flags & VIRTUAL_SAFE_AREA)
+
+/proc/is_bitrunner_avatar(mob/user)
+	return isliving(user) && !isnull(user.GetComponent(/datum/component/avatar_connection))
+
 GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 
 /proc/get_nearest_non_safe_turf(turf/start, max_distance = 12)
@@ -667,6 +681,7 @@ GLOBAL_LIST_INIT(virtual_areas, populate_virtual_areas())
 			ghost_uniform.has_sensor = NO_SENSORS
 			ghost_uniform.sensor_mode = SENSOR_OFF
 			ghost_uniform.sensor_mode_intended = SENSOR_OFF
+			ghost_uniform.refresh_wearer_sensors()
 
 		grant_virtual_domain_access(spawned_human)
 		var/obj/item/card/id/id_card = spawned_human.wear_id

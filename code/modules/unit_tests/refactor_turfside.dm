@@ -1,3 +1,16 @@
+/datum/unit_test/shuttle_move_rejects_removed_floor/Run()
+	var/turf/source = run_loc_floor_bottom_left
+	var/turf/arrival = run_loc_floor_top_right
+	var/original_source_baseturfs = source.baseturfs
+	var/original_arrival_type = arrival.type
+	var/original_arrival_baseturfs = arrival.baseturfs
+	source.baseturfs = /turf/baseturf_bottom
+	var/moved = source.onShuttleMove(arrival, null, NORTH)
+	source.baseturfs = original_source_baseturfs
+	TEST_ASSERT(!moved, "Снятый после предполётной проверки пол не должен переноситься")
+	TEST_ASSERT_EQUAL(arrival.type, original_arrival_type, "Несостоявшийся перенос изменил тип турфа назначения")
+	TEST_ASSERT_EQUAL(arrival.baseturfs, original_arrival_baseturfs, "Несостоявшийся перенос изменил слои турфа назначения")
+
 /obj/effect/decal/refactor_turfside_probe
 
 /// Замена турфа на стену удаляет декаль, лежащую прямо на нём; декаль в коробке на том же турфе и декаль на сменившемся полу остаются.

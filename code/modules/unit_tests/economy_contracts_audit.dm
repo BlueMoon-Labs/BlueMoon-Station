@@ -68,6 +68,20 @@
 			return null
 	return "ничего из принимаемого не добыть на станции без покупки: [jointext(accepted.Copy(1, min(length(accepted), 6) + 1), ", ")][obtainable.missing_for(accepted)]"
 
+/datum/bounty/item/forge/econ_test_prepare(obj/item/product)
+	if(istype(product, /obj/item/melee/forge))
+		var/obj/item/melee/forge/weapon = product
+		weapon.quality = min_quality
+	else if(istype(product, /obj/item/clothing))
+		var/obj/item/clothing/armor = product
+		armor.forge_quality = min_quality
+	else if(istype(product, /obj/item/pickaxe/forge))
+		var/obj/item/pickaxe/forge/pickaxe = product
+		pickaxe.forge_quality = min_quality
+	else if(istype(product, /obj/item/shovel/forge))
+		var/obj/item/shovel/forge/shovel = product
+		shovel.forge_quality = min_quality
+
 /datum/bounty/item/engineering/gas/econ_test_prepare(obj/item/tank/tank)
 	tank.air_contents.set_moles(gas_type, moles_required)
 
@@ -252,6 +266,10 @@ GLOBAL_LIST_INIT(econ_test_butchered_mobs, list(
 	. = ..()
 	examine_spot = get_turf(body)
 	collect_designs()
+	for(var/datum/forge_recipe/recipe as anything in subtypesof(/datum/forge_recipe))
+		var/product_type = initial(recipe.product_type)
+		if(ispath(product_type, /obj/item))
+			add_item(product_type, "Кузница: [recipe]")
 	collect_starting_gear()
 	collect_loot()
 	collect_body(body)

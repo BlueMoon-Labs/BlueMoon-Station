@@ -1542,11 +1542,11 @@
 		..()
 	return TRUE
 
-//Protective runes that ward the expedition spawn zone off from cultists.
-//A cultist is identified by mind and destroyed the moment they try to step across the line.
+// Защитные руны не пускают культистов в зону прибытия экспедиции.
+// При попытке пересечь барьер культистов отбрасывает назад.
 /obj/effect/agr_rune_blocker
 	name = "protective rune"
-	desc = "A softly glowing rune inscribed into the dirt. Its light warns the wicked away, and punishes those who prove too stubborn to listen."
+	desc = "Мягко светящаяся руна, начертанная на земле. Защитная магия отталкивает культистов, пытающихся пересечь её."
 	icon = 'icons/obj/rune.dmi'
 	icon_state = "1"
 	color = RUNE_COLOR_RED
@@ -1560,11 +1560,12 @@
 	resistance_flags = INDESTRUCTIBLE
 	light_power = 0.7
 	light_range = 1.5
-	var/punish_sound = 'sound/magic/disintegrate.ogg'
+	var/punish_sound = 'sound/magic/blink.ogg'
+	var/knockback_range = 3
 
 /obj/effect/agr_rune_blocker/clockwork
 	name = "protective sigil"
-	desc = "A glowing brass sigil inscribed into the dirt. Its light warns the wicked away, and punishes those who prove too stubborn to listen."
+	desc = "Светящаяся латунная сигила, начертанная на земле. Защитная магия отталкивает культистов, пытающихся пересечь её."
 	icon = 'icons/effects/clockwork_effects.dmi'
 	icon_state = "sigil"
 	color = COLOR_GOLD
@@ -1583,11 +1584,17 @@
 /obj/effect/agr_rune_blocker/proc/is_forbidden(mob/M)
 	return iscultist(M) || is_servant_of_ratvar(M)
 
-/obj/effect/agr_rune_blocker/proc/block_and_punish(mob/living/L)
-	visible_message("<span class='danger'>[src] blazes fiercely as [L] is struck by a wave of protective energy!</span>")
-	to_chat(L, "<span class='userdanger'>The protective magic of the land itself sears through your body!</span>")
+/obj/effect/agr_rune_blocker/proc/block_and_punish(mob/living/L, atom/oldloc = null)
+	visible_message(span_danger("[src] ярко вспыхивает, отбрасывая [L] волной защитной энергии!"))
+	to_chat(L, span_userdanger("Защитная магия отталкивает вас от руны!"))
 	playsound(src, punish_sound, 100, TRUE)
-	L.dust()
+	var/knockback_direction = get_dir(src, L)
+	if(!knockback_direction && oldloc)
+		knockback_direction = get_dir(src, oldloc)
+	if(!knockback_direction)
+		knockback_direction = turn(L.dir, 180)
+	// Движение начнётся в подсистеме бросков после завершения проверки прохода.
+	L.throw_at(get_edge_target_turf(get_turf(L), knockback_direction), knockback_range, 1, spin = FALSE, gentle = TRUE, quickstart = FALSE)
 
 /obj/effect/agr_rune_blocker/CanPass(atom/movable/M, turf/target)
 	var/list/target_contents = M.GetAllContents() + M
@@ -1606,7 +1613,7 @@
 	. = ..()
 	var/mob/living/L = AM
 	if(isliving(L) && is_forbidden(L) && L.stat != DEAD)
-		block_and_punish(L)
+		block_and_punish(L, oldloc)
 
 /obj/effect/agr_rune_blocker/BlockThermalConductivity()
 	return TRUE

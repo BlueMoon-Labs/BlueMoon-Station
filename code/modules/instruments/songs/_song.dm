@@ -237,6 +237,8 @@
 	terminate_all_sounds(TRUE)
 	hearing_mobs.len = 0
 	user_playing = null
+	if(!QDELETED(src))
+		SStgui.update_uis(src)
 
 /**
   * Processes our song.
@@ -254,6 +256,7 @@
 		if(current_chord > length(compiled_chords))
 			if(repeat)
 				repeat--
+				SStgui.update_uis(src)
 				current_chord = 1
 				return
 			else
@@ -311,7 +314,7 @@
   * Updates the window for our users. Override down the line.
   */
 /datum/song/proc/updateDialog(mob/user)
-	ui_interact(user)
+	SStgui.update_uis(src)
 
 /datum/song/process(wait)
 	if(!playing)
@@ -381,7 +384,7 @@
 /datum/song/handheld
 
 /datum/song/handheld/updateDialog(mob/user)
-	parent.ui_interact(user || usr)
+	return ..()
 
 /datum/song/handheld/should_stop_playing(mob/user)
 	. = ..()
@@ -394,7 +397,7 @@
 /datum/song/stationary
 
 /datum/song/stationary/updateDialog(mob/user)
-	parent.ui_interact(user || usr)
+	return ..()
 
 /datum/song/stationary/should_stop_playing(mob/user)
 	. = ..()
@@ -411,7 +414,7 @@
 	stand = istype(parent, /mob/living/simple_animal/hostile/guardian) && parent
 
 /datum/song/holoparasite/updateDialog()
-	stand.ui_interact(src)
+	return ..()
 
 /datum/song/holoparasite/should_stop_playing(mob/user)
 	return FALSE

@@ -55,7 +55,7 @@
 		priority_announce("Вредоносное программное обеспечение обнаружено в системе контроля шлюзов. Задействованы протоколы изоляции. Пожалуйста, сохраняйте спокойствие.", "ВНИМАНИЕ: УЯЗВИМОСТЬ СЕТИ.")
 
 /datum/round_event/door_runtime/start()
-	secret_mode = force_secret_mode || (triggered_randomly && prob(10))
+	secret_mode = force_secret_mode || (triggered_randomly && prob(10) && GLOB.round_type != ROUNDTYPE_EXTENDED)
 	end_when = CEILING(DOOR_RUNTIME_DURATION / SSdirector.wait, 1) + 1
 	addtimer(CALLBACK(src, PROC_REF(reboot)), DOOR_RUNTIME_DURATION)
 	if(secret_mode)
@@ -84,7 +84,7 @@
 		station_doors += door
 	door_runtime_set_lockdown(station_doors, TRUE)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(door_runtime_set_lockdown), station_doors, FALSE), duration)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "lockdown")
 

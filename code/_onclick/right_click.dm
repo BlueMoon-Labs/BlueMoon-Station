@@ -20,6 +20,8 @@
 		return
 
 	var/obj/item/W = get_active_held_item()
+	if(W && HAS_TRAIT(src, TRAIT_HANDS_BLOCKED))
+		return
 
 	if(W == A)
 		if(!W.rightclick_attack_self(src))

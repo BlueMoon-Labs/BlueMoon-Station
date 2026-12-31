@@ -169,8 +169,8 @@ GLOBAL_DATUM(necropolis_gate, /obj/structure/necropolis_gate/legion_gate)
 
 /obj/structure/necropolis_gate/legion_gate/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
 	if(!open && !changing_openness)
-		var/safety = alert(user, "You think this might be a bad idea...", "Knock on the door?", "Proceed", "Abort")
-		if(safety == "Abort" || !in_range(src, user) || !src || open || changing_openness || user.incapacitated())
+		var/safety = tgui_alert(user, "Вам кажется, что это плохая идея...", "Постучать в дверь?", list("Proceed", "Abort"))
+		if(safety != "Proceed" || !in_range(src, user) || !src || open || changing_openness || user.incapacitated())
 			return
 		user.visible_message("<span class='warning'>[user] стучится [src]...</span>", "<span class='boldannounce'>Ты аккуратно стучишься в [src]...</span>")
 		balloon_alert(user, "Тук-тук!")

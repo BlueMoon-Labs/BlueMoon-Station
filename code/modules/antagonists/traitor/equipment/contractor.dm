@@ -97,7 +97,7 @@
 
 /datum/contractor_item/contract_reroll
 	name = "Contract Reroll"
-	desc = "Request a reroll of your current contract list. Will generate a new target, payment, and dropoff for the contracts you currently have available."
+	desc = "Запросить новый список контрактов. Для каждого доступного контракта будут выбраны новая цель, награда и место сдачи."
 	item_icon = "dice"
 	limited = 2
 	cost = 0
@@ -123,7 +123,7 @@
 		hub.assigned_targets = new_target_list
 /datum/contractor_item/contractor_pinpointer
 	name = "Contractor Pinpointer"
-	desc = "A pinpointer that finds targets even without active suit sensors. Due to taking advantage of an exploit within the system, it can't pinpoint to the same accuracy as the traditional models. Becomes permanently locked to the user that first activates it."
+	desc = "Пинпоинтер, находящий цели даже при выключенных датчиках скафандра. Из-за использования уязвимости системы он менее точен, чем обычные модели. Навсегда привязывается к первому активировавшему его пользователю."
 	item = /obj/item/pinpointer/crew/contractor
 	item_icon = "fa-search-location"
 	limited = 2
@@ -131,7 +131,7 @@
 
 /datum/contractor_item/fulton_extraction_kit
 	name = "Fulton Extraction Kit"
-	desc = "For getting your target across the station to those difficult dropoffs. Place the beacon somewhere secure, and link the pack. Activating the pack on your target in space will send them over to the beacon - make sure they're not just going to run away though!"
+	desc = "Помогает доставить цель через станцию к труднодоступному месту сдачи. Установите маяк в безопасном месте и свяжите с ним устройство. Если активировать его на цели в космосе, она переместится к маяку — убедитесь, что не убежит!"
 	item = /obj/item/storage/box/contractor/fulton_extraction
 	item_icon = "fa-parachute-box"
 	limited = 1
@@ -147,7 +147,7 @@
 
 /datum/contractor_item/contractor_partner
 	name = "Reinforcements"
-	desc = "Upon purchase we'll contact available units in the area. Should there be an agent free, we'll send them down to assist you immediately. If no units are free, we give a full refund."
+	desc = "После покупки мы свяжемся с доступными подразделениями поблизости. Если найдётся свободный агент, он немедленно прибудет вам на помощь. Если свободных агентов нет, мы полностью вернём деньги."
 	item_icon = "fa-user-friends"
 	limited = 1
 	cost = 2
@@ -219,7 +219,7 @@
 
 /datum/contractor_item/blackout
 	name = "Blackout"
-	desc = "Request InteQ Command to distrupt the station's powernet. Disables power across the station for a short duration."
+	desc = "Запросить у командования InteQ диверсию в электросети станции. На короткое время отключает питание по всей станции."
 	item_icon = "fa-bolt"
 	limited = 2
 	cost = 3
@@ -255,7 +255,7 @@
 
 /obj/item/pinpointer/crew/contractor
 	name = "Contractor Pinpointer"
-	desc = "A handheld tracking device that locks onto certain signals. Ignores suit sensors, but is much less accurate."
+	desc = "Ручное устройство слежения, наводящееся на определённые сигналы. Игнорирует датчики скафандра, но значительно менее точно."
 	icon_state = "pinpointer_hunter"
 	item_state = "pinpointer_black"
 	var/imprecise_range = 10

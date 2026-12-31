@@ -471,7 +471,7 @@ GENETICS SCANNER
 		msg += "\n" + span_alert("Повреждения ДНК: [M.getCloneLoss() > 30 ? "серьёзные" : "незначительные"][advanced ? " ([round(M.getCloneLoss(), 0.001)])" : ""]")
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(advanced && H.has_dna() && H.dna.stability <= 90 && !HAS_TRAIT(H, TRAIT_ROBOTIC_ORGANISM))
+		if(advanced && H.has_genes() && H.dna.stability <= 90)
 			msg += "\n\t" + span_info("Генетическая стабильность: [round(H.dna.stability, 0.001)]%.")
 	if(advanced && (locate(/obj/item/implant/fake_mindshield) in M.implants))
 		msg += "\n" + span_alert("Внимание: сигнатура импланта защиты разума не проходит верификацию Nanotrasen. Вероятна подделка.")
@@ -711,12 +711,11 @@ GENETICS SCANNER
 
 		// Отсутствующие органы с учётом физиологии вида.
 		var/breathes = TRUE
-		var/blooded = TRUE
+		var/should_have_heart = TRUE
 		if(C.dna && C.dna.species)
 			if(!HAS_TRAIT_FROM(C, TRAIT_AUXILIARY_LUNGS, SPECIES_TRAIT) && HAS_TRAIT_FROM(C, TRAIT_NOBREATH, SPECIES_TRAIT))
 				breathes = FALSE
-			if(NOBLOOD in C.dna.species.species_traits)
-				blooded = FALSE
+			should_have_heart = C.dna.species.mutant_heart && !(NOBLOOD in C.dna.species.species_traits)
 		var/has_liver = C.dna && !(NOLIVER in C.dna.species.species_traits)
 		var/has_stomach = C.dna && !(NOSTOMACH in C.dna.species.species_traits)
 		var/list/required_organs = list(
@@ -727,7 +726,7 @@ GENETICS SCANNER
 		)
 		if(has_liver)
 			required_organs[ORGAN_SLOT_LIVER] = /obj/item/organ/liver
-		if(blooded)
+		if(should_have_heart)
 			required_organs[ORGAN_SLOT_HEART] = /obj/item/organ/heart
 		if(breathes)
 			required_organs[ORGAN_SLOT_LUNGS] = /obj/item/organ/lungs
@@ -1642,7 +1641,7 @@ GENETICS SCANNER
 			to_chat(user,"<span class='warning'>No database to update from.</span>")
 
 /obj/item/sequence_scanner/proc/gene_scan(mob/living/carbon/C, mob/living/user)
-	if(!iscarbon(C) || !C.has_dna() || HAS_TRAIT(C, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD - у синтетиков "нет" генов, полезных для хранилища
+	if(!iscarbon(C) || !C.has_genes())
 		return
 	buffer = C.dna.mutation_index.Copy()
 	subject_name = C.name

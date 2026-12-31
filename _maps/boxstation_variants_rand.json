@@ -4,6 +4,7 @@
     "map_file": "BoxStation.dmm",
     "map_variants": [
         "_maps/boxstation.json",
-        "_maps/peacesyndicatestation.json"
+        "_maps/peacesyndicatestation.json",
+		"_maps/ntboxstation.json"
     ]
 }

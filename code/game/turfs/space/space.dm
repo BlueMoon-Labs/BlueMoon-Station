@@ -53,8 +53,10 @@
 	// runtime path unchanged; ChangeTurf may initialize a turf after SSair is live.
 	if(!mapload)
 		update_air_ref(0)
-	vis_contents.Cut() //removes inherited overlays
-	visibilityChanged()
+	if(length(vis_contents))
+		vis_contents.Cut() //removes inherited overlays
+	if(GLOB.cameranet && length(GLOB.cameranet.chunks))
+		visibilityChanged()
 
 	if(flags_1 & INITIALIZED_1)
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
@@ -62,7 +64,9 @@
 
 	// У космоса свой Initialize без вызова родителя, смещение плоскостей приходится повторять здесь.
 	if(SSmapping.max_plane_offset)
-		SET_PLANE_W_SCALAR(src, PLANE_TO_TRUE(plane), GET_Z_PLANE_OFFSET(z))
+		var/plane_offset = GET_Z_PLANE_OFFSET(z)
+		if(plane_offset)
+			SET_PLANE_W_SCALAR(src, PLANE_TO_TRUE(plane), plane_offset)
 
 	// if (length(smoothing_groups))
 	// 	sortTim(smoothing_groups) //In case it's not properly ordered, let's avoid duplicate entries with the same values.
@@ -83,18 +87,80 @@
 	if (opacity)
 		lighting_flags |= TURF_HAS_OPAQUE_ATOM
 
-	var/turf/T = SSmapping.get_turf_above(src)
-	if(T)
-		T.multiz_turf_new(src, DOWN)
-	T = SSmapping.get_turf_below(src)
-	if(T)
-		T.multiz_turf_new(src, UP)
+	// Уведомляем вертикальных соседей о новом турфе: для этого достаточно
+	// прямого поиска по таблице связок, без вызова get_turf_above/below.
+	var/list/z_above = SSmapping.z_level_above
+	if(z_above && z <= length(z_above))
+		var/above_z = z_above[z]
+		if(above_z)
+			var/turf/T = locate(x, y, above_z)
+			if(T)
+				T.multiz_turf_new(src, DOWN)
+	var/list/z_below = SSmapping.z_level_below
+	if(z_below && z <= length(z_below))
+		var/below_z = z_below[z]
+		if(below_z)
+			var/turf/T = locate(x, y, below_z)
+			if(T)
+				T.multiz_turf_new(src, UP)
 
 	//На загрузке карты связки ещё не построены, и весь уровень разом получит прозрачность от SSmapping.apply_transparent_space().
-	if(SSmapping.level_trait(z, ZTRAIT_TRANSPARENT_SPACE))
-		make_space_transparent()
+	var/list/z_list = SSmapping.z_list
+	if(z_list && z >= 1 && z <= length(z_list))
+		var/datum/space_level/level = z_list[z]
+		if(level && level.traits[ZTRAIT_TRANSPARENT_SPACE])
+			make_space_transparent()
 
-	ComponentInitialize()
+	return INITIALIZE_HINT_NORMAL
+
+/// Быстрый путь Initialize(TRUE) для точного типа /turf/open/space/basic.
+/// Таких турфов на старте ~850 тыс.: полный Initialize тратит на каждый
+/// десяток проверок и строковую интерполяцию SPACE_ICON_STATE.
+/turf/open/space/proc/initialize_basic_map_turf()
+	var/static/list/space_icon_states = list("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24")
+	if(flags_1 & INITIALIZED_1)
+		stack_trace("Warning: [src]([type]) initialized multiple times!")
+	flags_1 |= INITIALIZED_1
+
+	var/icon_index = ((x + y) ^ ~(x * y) + z) % 25
+	if(icon_index < 0)
+		icon_index += 25
+	icon_state = space_icon_states[icon_index + 1]
+
+	if(!space_gas)
+		space_gas = new
+	air = space_gas
+
+	if(GLOB.cameranet && length(GLOB.cameranet.chunks))
+		visibilityChanged()
+
+	var/static/list/z_cache = list()
+	if(z > length(z_cache))
+		z_cache.len = z
+	var/list/z_data = z_cache[z]
+	if(!z_data)
+		var/cached_offset = SSmapping.max_plane_offset ? (GET_Z_PLANE_OFFSET(z) || 0) : 0
+		var/cached_plane = cached_offset ? GET_NEW_PLANE(PLANE_SPACE, cached_offset) : PLANE_SPACE
+		var/cached_transparent = FALSE
+		var/list/z_list = SSmapping.z_list
+		if(z_list && z >= 1 && z <= length(z_list))
+			var/datum/space_level/level = z_list[z]
+			if(level && level.traits[ZTRAIT_TRANSPARENT_SPACE])
+				cached_transparent = TRUE
+		z_data = list(cached_offset, cached_plane, cached_transparent)
+		z_cache[z] = z_data
+	var/plane_offset = z_data[1]
+	// Точный /turf/open/space/basic на картах не переопределяет plane/opacity/
+	// light_* (проверено по всем DMM): дефолты типа применять не нужно.
+	if(plane_offset)
+		plane = z_data[2]
+
+	var/area/A = loc
+	if(A.dynamic_lighting ? !(turf_flags & TURF_DYNAMIC_LIGHTING) : (SSmapping.max_plane_offset && plane_offset))
+		update_fullbright_overlay(A)
+
+	if(z_data[3])
+		make_space_transparent()
 
 	return INITIALIZE_HINT_NORMAL
 

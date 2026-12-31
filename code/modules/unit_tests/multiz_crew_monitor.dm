@@ -14,6 +14,7 @@
 	var/obj/item/clothing/under/color/grey/uniform = allocate(/obj/item/clothing/under/color/grey)
 	TEST_ASSERT(patient.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING), "Пациенту не надеть комбинезон")
 	uniform.sensor_mode = SENSOR_COORDS
+	patient.update_suit_sensors()
 
 	GLOB.crewmonitor.data_by_z -= "[upper.z]"
 	var/found = FALSE

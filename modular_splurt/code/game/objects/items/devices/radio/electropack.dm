@@ -21,16 +21,16 @@
 
 	if(href_list["set"])
 		if(href_list["set"] == "freq")
-			var/new_freq = input(usr, "Input a new receiving frequency", "Electropack Frequency", format_frequency(frequency)) as num|null
-			if(!usr.canUseTopic(src, BE_CLOSE))
+			var/new_freq = tgui_input_number(usr, "Введите новую частоту приёма.", "Частота электропака", text2num(format_frequency(frequency)))
+			if(isnull(new_freq) || QDELETED(src) || !usr.canUseTopic(src, BE_CLOSE))
 				return
 			new_freq = unformat_frequency(new_freq)
 			new_freq = sanitize_frequency(new_freq, TRUE)
 			set_frequency(new_freq)
 
 		if(href_list["set"] == "code")
-			var/new_code = input(usr, "Input a new receiving code", "Electropack Code", code) as num|null
-			if(!usr.canUseTopic(src, BE_CLOSE))
+			var/new_code = tgui_input_number(usr, "Введите новый код приёма.", "Код электропака", code)
+			if(isnull(new_code) || QDELETED(src) || !usr.canUseTopic(src, BE_CLOSE))
 				return
 			new_code = round(new_code)
 			new_code = clamp(new_code, 1, 100)

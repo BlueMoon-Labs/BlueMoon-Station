@@ -1,7 +1,7 @@
 /datum/techweb_node/ultispray
 	id = "ultispray"
 	display_name = "Alien Janitoring"
-	description = "Убирайте беспорядок так, как похитители убирают свидетелей"
+	description = "Убирайте беспорядок так, как абдукторы убирают свидетелей."
 	informing_radio_channels = list(RADIO_CHANNEL_SERVICE)
 	prereq_ids = list("alien_stockparts", "bspspray")
 	design_ids = list("ultimatespray")

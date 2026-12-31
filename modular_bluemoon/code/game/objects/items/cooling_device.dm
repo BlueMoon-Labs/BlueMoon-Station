@@ -25,9 +25,9 @@
 	custom_materials = list(/datum/material/iron = 30000, /datum/material/glass = 4500)
 
 	var/on = FALSE					// включено или нет
-	var/max_cooling = 18			// максимальное охлаждение, нужно для борьбы с нагревом в космосе
+	var/max_cooling = 18			// Максимальная скорость охлаждения, К/с, для борьбы с нагревом в космосе
 	var/is_charging = FALSE			// В процессе зарядки
-	var/charge_consumption = 5.5	// Дж, используемый charge при максимальном охлаждении (около 30 минут при заряде в 10000)
+	var/charge_consumption = 5.5	// Расход заряда, Дж/с, при максимальном охлаждении (около 30 минут при заряде в 10000)
 	var/charge = 0					// Мы не используем батарейки, чтобы не было халявных накопителей высокой мощности из любого техфаба
 	var/roundstart_charged = FALSE	// Для размещения на карте с начала раунда, заряженный вариант
 	var/max_charge = 10000			// 10 кДж
@@ -69,22 +69,22 @@
 	. = ..()
 	STOP_PROCESSING(SSobj, src)
 
-/obj/item/device/cooler/process()
+/obj/item/device/cooler/process(delta_time)
 	update_icon()
 	if(charge <= 0) // Если заряда нет, выключаемся и выдаём сообщение об аварии
 		turn_off(1)
 		return
 
 	if(!is_in_slot()) // Если не в слоте, энергия всё равно потребляется
-		charge -= charge_consumption
+		charge -= charge_consumption * delta_time
 		return
 
 	var/mob/living/carbon/human/H = loc
 
-	var/temp_adj = min(H.bodytemperature - thermostat, max_cooling)
+	var/temp_adj = min(H.bodytemperature - thermostat, max_cooling * delta_time)
 
 	if (temp_adj < 0.5)	//only cools, doesn't heat, also we don't need extreme precision
-		charge -= charge_consumption
+		charge -= charge_consumption * delta_time
 		return
 
 	var/charge_usage = (temp_adj/max_cooling)*charge_consumption

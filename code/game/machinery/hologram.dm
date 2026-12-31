@@ -206,6 +206,11 @@ Possible to do for anyone motivated enough:
 
 /obj/machinery/holopad/examine(mob/user)
 	. = ..()
+	if(!(machine_stat & (NOPOWER | BROKEN)))
+		for(var/mob/living/silicon/ai/operator in masters)
+			var/obj/effect/overlay/holo_pad_hologram/projection = masters[operator]
+			if(!QDELETED(projection))
+				operator.describe_broadcast(.)
 	if(isAI(user))
 		. += span_notice("– Максимальная дальность проекции: <b>[holo_range]</b> метров. Используйте :h для общения через проекцию. Кликните правой кнопкой мыши для начала проекции или её отмены. \
 		Alt-клик, чтобы повесить все входящие вызовы. Ctrl-клик, чтобы закончить проецирование без прыжка в вашу последнюю локацию.")

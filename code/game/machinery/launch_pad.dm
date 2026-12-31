@@ -380,7 +380,7 @@
 			pad.display_name = new_name
 		if("remove")
 			. = TRUE
-			if(usr && alert(usr, "Are you sure?", "Unlink Launchpad", "I'm Sure", "Abort") != "Abort")
+			if(usr && tgui_alert(usr, "Вы уверены?", "Отвязать платформу", list("Подтвердить", "Отмена")) == "Подтвердить")
 				pad.update_indicator()
 				pad = null
 		if("launch")

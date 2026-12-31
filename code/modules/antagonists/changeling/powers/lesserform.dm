@@ -1,7 +1,7 @@
 /datum/action/changeling/lesserform
 	name = "Lesser Form"
-	desc = "We debase ourselves and become lesser. We become a monkey. This ability is loud, and might cause our blood to react violently to heat. Costs 5 chemicals."
-	helptext = "The transformation greatly reduces our size, allowing us to slip out of cuffs and climb through vents."
+	desc = "Мы умаляем себя, превращаясь в обезьяну. Превращение заметно окружающим и может вызвать опасную реакцию нашей крови на нагрев. Стоимость: 5 ед. химикатов."
+	helptext = "Мы значительно уменьшаемся, чтобы выскользнуть из наручников и пробраться в вентиляцию."
 	button_icon_state = "lesser_form"
 	chemical_cost = 5
 	dna_cost = 1

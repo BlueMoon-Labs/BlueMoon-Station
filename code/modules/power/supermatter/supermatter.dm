@@ -206,6 +206,8 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	var/holiday_lights = FALSE
 	/// Emitters whose beam struck this crystal (emitter -> world.time of last hit).
 	var/list/emitter_beam_active = list()
+	// Операция, для которой на этот СМ установлен особый кристалл InteQ.
+	var/datum/weakref/renegade_crystal_operation_ref
 
 /obj/machinery/power/supermatter_crystal/Initialize(mapload)
 	. = ..()
@@ -239,6 +241,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	if(is_main_engine && GLOB.main_supermatter_engine == src)
 		GLOB.main_supermatter_engine = null
 	QDEL_NULL(soundloop)
+	renegade_crystal_operation_ref = null
 	return ..()
 
 /obj/machinery/power/supermatter_crystal/examine(mob/user)
@@ -388,6 +391,9 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	explode()
 
 /obj/machinery/power/supermatter_crystal/proc/explode()
+	// Установка предмета и отменённый отсчёт не засчитывают деламинацию.
+	var/datum/objective/renegade/final_operation/crystal/operation = renegade_crystal_operation_ref?.resolve()
+	renegade_crystal_operation_ref = null
 	if(is_station_level(z))
 		SSmarket?.station_event("sm_delam")
 	for(var/mob in GLOB.alive_mob_list)
@@ -401,6 +407,13 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 			L.rad_act(rads)
 
 	var/turf/T = get_turf(src)
+	if(operation && is_main_engine && is_station_level(z) && GLOB.renegade_supermatter_cascade.start(T))
+		operation.cascade_started = TRUE
+		investigate_log("has initiated an InteQ resonance cascade.", INVESTIGATE_SUPERMATTER)
+		if(T)
+			explosion(T, explosion_power * max(gasmix_power_ratio, 0.205) * 0.5, explosion_power * max(gasmix_power_ratio, 0.205) + 2, explosion_power * max(gasmix_power_ratio, 0.205) + 4, explosion_power * max(gasmix_power_ratio, 0.205) + 6, 1, 1)
+		qdel(src)
+		return
 	for(var/mob/M in GLOB.player_list)
 		if(M.z == z)
 			SEND_SOUND(M, 'sound/magic/charge.ogg')
@@ -408,7 +421,7 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 			SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "delam", /datum/mood_event/delam)
 	if(GLOB.round_type == ROUNDTYPE_DYNAMIC_LIGHT || GLOB.round_type == ROUNDTYPE_EXTENDED)
 		investigate_log("has performed a soft delamination (light round type [GLOB.round_type]).", INVESTIGATE_SUPERMATTER)
-		for(var/obj/machinery/light/light in GLOB.machines)
+		for(var/obj/machinery/light/light as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light))
 			if(light.z == z)
 				light.on = TRUE
 				INVOKE_ASYNC(light, TYPE_PROC_REF(/obj/machinery/light, break_light_tube))
@@ -663,13 +676,12 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 	//Varies based on power, gas content, and heat
 	removed.adjust_moles(GAS_O2, clamp((device_energy * dynamic_heat_modifier + effective_temperature - T0C) / OXYGEN_RELEASE_MODIFIER, 0, 100))
 
-	// Потолок ограничивает СОБСТВЕННЫЙ выброс тепла кристалла ("lower cap on how
-	// much heat can be released per tick" в комментарии дефайна), а не температуру
-	// газа как таковую. Пока set_temperature стоял снаружи, кристалл каждый фаер
-	// срезал вниз ЧУЖОЕ тепло - пожар в камере, эмиттеры, горячий теплоноситель -
-	// то есть работал холодильником собственной камеры и держал её на 2500 * dhm.
-	if(removed.return_temperature() < max_temp_increase)
+	// У осколков ограничиваем только собственный нагрев, сохраняя внешнее тепло.
+	var/can_heat = removed.return_temperature() < max_temp_increase
+	if(can_heat)
 		removed.adjust_heat(device_energy * dynamic_heat_modifier * THERMAL_RELEASE_MODIFIER)
+	// У основного двигателя предел действует и на горячий теплоноситель в камере.
+	if(can_heat || istype(src, /obj/machinery/power/supermatter_crystal/engine))
 		removed.set_temperature(min(removed.return_temperature(), max_temp_increase))
 
 
@@ -854,6 +866,9 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 			emitter_source = Proj.firer
 		if(is_supermatter_beam_emitter(emitter_source))
 			emitter_source.last_shot_hit_sm = src
+			if(power_changes && !forge_shard_dropped && prob(0.1))
+				forge_shard_dropped = TRUE
+				new /obj/item/forge_component/sm_shard(get_turf(src))
 			if(power_changes)
 				var/index = get_emitter_arithmetic_index(emitter_source)
 				if(!index)
@@ -957,6 +972,10 @@ GLOBAL_DATUM(main_supermatter_engine, /obj/machinery/power/supermatter_crystal)
 
 /obj/machinery/power/supermatter_crystal/attackby(obj/item/W, mob/living/user, params)
 	if(!istype(W) || (W.item_flags & ABSTRACT) || !istype(user))
+		return
+	if(istype(W, /obj/item/destabilizing_crystal))
+		var/obj/item/destabilizing_crystal/crystal = W
+		crystal.install_on(src, user)
 		return
 	if(istype(W, /obj/item/melee/roastingstick))
 		return ..()

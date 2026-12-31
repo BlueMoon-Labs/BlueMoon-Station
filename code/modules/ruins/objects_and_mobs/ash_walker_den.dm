@@ -108,7 +108,7 @@
 	playsound(get_turf(newwalker),'sound/magic/exit_blood.ogg', 100, TRUE)
 	qdel(oldmob)
 
-	var/load_character = alert(newwalker.client, "Желаете загрузить текущего своего выбранного персонажа?", "Играть своим персонажем!", "Да", "Нет")
+	var/load_character = tgui_alert(newwalker.client, "Желаете загрузить текущего своего выбранного персонажа?", "Играть своим персонажем!", list("Да", "Нет"))
 	if(load_character == "Да")
 		newwalker.load_client_appearance(newwalker.client)
 

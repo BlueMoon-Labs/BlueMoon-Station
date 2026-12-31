@@ -1,7 +1,7 @@
 /datum/action/changeling/adrenaline
 	name = "Adrenaline Sacs"
-	desc = "We evolve additional sacs of adrenaline throughout our body. Costs 30 chemicals."
-	helptext = "Removes all stuns instantly and adds a short-term reduction in further stuns. Can be used while unconscious. Continued use poisons the body. This ability is loud, and might cause our blood to react violently to heat."
+	desc = "Выращиваем дополнительные железы, вырабатывающие адреналин. Стоимость: 30 ед. химикатов."
+	helptext = "Мгновенно снимает оглушение и ненадолго снижает эффект последующих оглушений. Можно использовать без сознания. Частое применение отравляет организм. Способность заметна окружающим и может сделать нашу кровь опасно чувствительной к нагреву."
 	button_icon_state = "adrenaline"
 	chemical_cost = 30
 	loudness = 2

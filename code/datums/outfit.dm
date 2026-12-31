@@ -273,7 +273,7 @@
 
 	post_equip(H, visualsOnly, preference_source)
 	H.synth_outfit_equipping = FALSE
-	if(isrobotic(H))
+	if(isrobotic(H) || H.synth_radio)
 		H.dna.species.migrate_synth_headset_keys(H)
 
 	if(!visualsOnly)

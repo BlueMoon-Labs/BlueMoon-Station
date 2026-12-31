@@ -127,6 +127,36 @@
 	for(var/obj/item/projectile/pellet as anything in fired_pellets)
 		qdel(pellet)
 
+// Мгновенный расход снаряда воспроизводит попадание внутри fire(), до конца создания облака.
+/obj/item/projectile/unit_test_instant_cloud/fire(angle, atom/direct_target)
+	var/obj/item/grenade/unit_test_instant_cloud/grenade = fired_from
+	grenade.emitted_pellets++
+	if(!get_turf(src))
+		grenade.nullspace_pellets++
+	qdel(src)
+
+/obj/item/grenade/unit_test_instant_cloud
+	shrapnel_type = /obj/item/projectile/unit_test_instant_cloud
+	shrapnel_radius = 6
+	var/emitted_pellets = 0
+	var/nullspace_pellets = 0
+
+/datum/unit_test/pellet_cloud_martyr_counts_instant_pellets/Run()
+	var/obj/item/grenade/unit_test_instant_cloud/grenade = allocate(/obj/item/grenade/unit_test_instant_cloud, run_loc_floor_bottom_left)
+	allocate(/mob/living/simple_animal, run_loc_floor_bottom_left)
+	grenade.prime()
+	// При радиусе 6 один прикрывший гранату получает 16 осколков; оставшееся кольцо радиуса 3 содержит 24 клетки.
+	TEST_ASSERT_EQUAL(grenade.emitted_pellets, 40, "Облако завершилось до выпуска всех осколков")
+	TEST_ASSERT_EQUAL(grenade.nullspace_pellets, 0, "Часть осколков создана вне карты")
+	TEST_ASSERT_NULL(grenade.GetComponent(/datum/component/pellet_cloud), "Облако удерживает гранату после расхода всех осколков")
+
+/datum/unit_test/pellet_cloud_ring_counts_instant_pellets/Run()
+	var/obj/item/grenade/unit_test_instant_cloud/grenade = allocate(/obj/item/grenade/unit_test_instant_cloud, run_loc_floor_bottom_left)
+	grenade.shrapnel_radius = 1
+	grenade.prime()
+	TEST_ASSERT_EQUAL(grenade.emitted_pellets, 8, "Мгновенное попадание прервало создание кольца")
+	TEST_ASSERT_NULL(grenade.GetComponent(/datum/component/pellet_cloud), "Пустое облако осталось зарегистрировано")
+
 /datum/unit_test/projectile_destroy_releases_combat_refs/Run()
 	var/mob/living/simple_animal/shooter = allocate(/mob/living/simple_animal, run_loc_floor_bottom_left)
 	var/mob/living/simple_animal/target = allocate(/mob/living/simple_animal, run_loc_floor_top_right)

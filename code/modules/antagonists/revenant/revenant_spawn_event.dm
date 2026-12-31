@@ -20,7 +20,7 @@
 	// Не экста и не Light: ревенант высасывает жизнь из экипажа, а мягкие профили оставляем
 	// к экипажу антагов (враждебное - по запросу через OPFOR/администрацию).
 	required_round_type = list(ROUNDTYPE_DYNAMIC_MEDIUM, ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
-	description = "Spawns an angry, soul sucking ghost."
+	description = "Создаёт разъярённого призрачного похитителя душ."
 
 /datum/round_event/ghost_role/revenant
 	var/ignore_mobcheck = FALSE

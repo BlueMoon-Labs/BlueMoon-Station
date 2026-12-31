@@ -35,34 +35,41 @@
 	return STOP_ATTACK_PROC_CHAIN
 
 /datum/mod_paint_editor
-	var/datum/weakref/kit_ref
+	var/datum/weakref/source_ref
 	var/datum/weakref/mod_ref
 	var/datum/weakref/target_ref
 	var/datum/weakref/user_ref
+	var/datum/weakref/wearer_ref
+	var/initial_theme_type
 	var/list/skins
 	var/message
 
-/datum/mod_paint_editor/New(obj/item/mod/paint/kit, obj/item/mod/control/mod, obj/item/target, mob/user)
-	kit_ref = WEAKREF(kit)
+/datum/mod_paint_editor/New(datum/source, obj/item/mod/control/mod, obj/item/target, mob/user)
+	source_ref = WEAKREF(source)
 	mod_ref = WEAKREF(mod)
 	target_ref = WEAKREF(target)
 	user_ref = WEAKREF(user)
-	skins = mod.theme.skins.Copy()
-	skins[mod.get_visual_skin()] = TRUE
-	if(istype(target, /obj/item/clothing/mod_part))
-		var/obj/item/clothing/mod_part/part = target
-		skins[part.get_visual_skin()] = TRUE
+	wearer_ref = WEAKREF(mod.wearer)
+	initial_theme_type = mod.theme.type
+	var/obj/item/clothing/mod_part/part = astype(target, /obj/item/clothing/mod_part)
+	skins = mod.theme.get_paint_skins(mod.get_visual_skin(), part?.get_visual_skin())
 	return ..()
 
 /datum/mod_paint_editor/Destroy()
 	SStgui.close_uis(src)
-	var/obj/item/mod/paint/kit = kit_ref?.resolve()
-	if(kit?.editor == src)
-		kit.editor = null
-	kit_ref = null
+	var/datum/source = source_ref?.resolve()
+	if(istype(source, /obj/item/mod/paint))
+		var/obj/item/mod/paint/kit = source
+		if(kit.editor == src)
+			kit.editor = null
+	else if(istype(source, /obj/item/mod/module/protean_paint))
+		var/obj/item/mod/module/protean_paint/paint_module = source
+		paint_module.clear_editor(src)
+	source_ref = null
 	mod_ref = null
 	target_ref = null
 	user_ref = null
+	wearer_ref = null
 	skins = null
 	return ..()
 
@@ -75,20 +82,35 @@
 	return target_ref?.resolve()
 
 /datum/mod_paint_editor/proc/can_edit(mob/user)
-	var/obj/item/mod/paint/kit = kit_ref?.resolve()
+	var/datum/source = source_ref?.resolve()
 	var/obj/item/mod/control/mod = get_mod()
 	var/obj/item/target = get_target()
-	if(!user || user != user_ref?.resolve() || QDELETED(kit) || QDELETED(mod) || QDELETED(target))
+	if(!user || user != user_ref?.resolve() || QDELETED(source) || QDELETED(mod) || QDELETED(target))
 		return FALSE
-	if(user.incapacitated() || !user.is_holding(kit) || !user.CanReach(target) || mod.is_active() || mod.is_activating())
+	// Список скинов и предпросмотр передаются один раз при открытии окна.
+	if(mod.theme?.type != initial_theme_type || WEAKREF(mod.wearer) != wearer_ref)
+		return FALSE
+	var/obj/item/mod/module/protean_paint/paint_module = astype(source, /obj/item/mod/module/protean_paint)
+	var/obj/item/mod/paint/kit = astype(source, /obj/item/mod/paint)
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(mod, /obj/item/mod/control/pre_equipped/protean)
+	var/is_inbuilt_editor = paint_module && paint_module.mod == mod && user == protean_mod?.get_protean() && (user.loc == mod || protean_mod.wearer == user)
+	if(is_inbuilt_editor)
+		if(GLOB.protean_internal_state.can_use_topic(mod, user) != UI_INTERACTIVE)
+			return FALSE
+	else if(user.incapacitated() || !kit || !user.is_holding(kit) || !user.CanReach(target))
+		return FALSE
+	if(mod.is_active() || mod.is_activating())
 		return FALSE
 	return target == mod || (target in mod.get_mod_parts(include_cell = FALSE))
 
 /datum/mod_paint_editor/ui_state(mob/user)
+	var/obj/item/mod/control/pre_equipped/protean/protean_mod = astype(get_mod(), /obj/item/mod/control/pre_equipped/protean)
+	if(protean_mod && user == protean_mod.get_protean() && user.loc == protean_mod)
+		return GLOB.protean_internal_state
 	return GLOB.conscious_state
 
 /datum/mod_paint_editor/ui_status(mob/user, datum/ui_state/state)
-	return can_edit(user) ? GLOB.conscious_state.can_use_topic(src, user) : UI_CLOSE
+	return can_edit(user) ? state.can_use_topic(ui_host(), user) : UI_CLOSE
 
 /datum/mod_paint_editor/ui_host()
 	return get_target()
@@ -114,7 +136,7 @@
 	var/obj/item/mod/control/mod = get_mod()
 	var/list/options = list()
 	for(var/skin in skins)
-		options += list(list("id" = skin))
+		options += list(list("id" = skin, "label" = skins[skin]))
 	var/obj/item/clothing/mod_part/part = target
 	var/current_skin = istype(part) ? part.get_visual_skin() : mod.get_visual_skin()
 	var/current_color = target.atom_colours ? target.atom_colours[FIXED_COLOUR_PRIORITY] : null
@@ -289,18 +311,19 @@
 			skin = suit_part.get_visual_skin()
 		var/selected = target == mod || target == part
 		var/list/sprites = list()
-		sprites[skin] = get_part_sprite(part, skin)
+		sprites[skin] = get_part_sprite(mod, part, skin)
 		if(selected)
 			for(var/option in skins)
-				sprites[option] = get_part_sprite(part, option)
+				sprites[option] = get_part_sprite(mod, part, option)
 		layers += list(list("skin" = skin, "color" = part.color, "selected" = selected, "sprites" = sprites))
 	return layers
 
-/datum/mod_paint_editor/proc/get_part_sprite(obj/item/part, skin)
+/datum/mod_paint_editor/proc/get_part_sprite(obj/item/mod/control/mod, obj/item/part, skin)
 	var/static/list/cache = list()
-	var/state = "[skin]-[initial(part.icon_state)]-sealed"
-	if(!(state in cached_icon_states(part.mob_overlay_icon)))
-		state = "[skin]-[initial(part.icon_state)]"
+	var/open_state = "[skin]-[initial(part.icon_state)]"
+	var/state = mod.theme.resolve_worn_state(mod, "[open_state]-sealed")
+	if(!icon_exists(part.mob_overlay_icon, state))
+		state = mod.theme.resolve_worn_state(mod, open_state)
 	var/key = "[part.mob_overlay_icon]|[state]"
 	if(!cache[key])
 		cache[key] = icon2base64(icon(part.mob_overlay_icon, state, SOUTH, 1))

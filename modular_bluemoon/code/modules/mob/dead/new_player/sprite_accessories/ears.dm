@@ -167,3 +167,14 @@
 	icon = 'modular_bluemoon/icons/mob/ears32x64.dmi' //32x64
 	icon_state = "lynxlarge"
 	matrixed_sections = MATRIX_ALL
+
+/datum/sprite_accessory/ears/butterfly
+	name = "Butterfly"
+	icon = 'modular_bluemoon/icons/mob/ears.dmi'
+	icon_state = "butterfly"
+	color_src = MATRIXED
+	matrixed_sections = MATRIX_ALL
+	do_colouration = TRUE
+	relevant_layers = list(BODY_ADJ_LAYER)
+	overlay_layer = -(HEAD_PART_LAYER + 0.5)
+	recommended_species = list(SPECIES_LIZARD)

@@ -931,6 +931,7 @@
 	var/obj/item/clothing/under/U = H.get_item_by_slot(ITEM_SLOT_ICLOTHING)
 	if(U)
 		U.has_sensor = NO_SENSORS
+		U.refresh_wearer_sensors()
 		U.resistance_flags = FIRE_PROOF | ACID_PROOF
 		U.unique_reskin = null
 		U.max_restricted_accessories = 1

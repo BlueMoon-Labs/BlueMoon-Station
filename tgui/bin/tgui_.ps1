@@ -44,6 +44,7 @@ function task-install {
 function task-build {
   yarn run vite build --config "vite.tgui.config.cjs" @Args
   yarn run vite build --config "vite.tgui-panel.config.cjs" @Args
+  node scripts/build-lazy.mjs @Args
 }
 
 ## Runs development watchers

@@ -8,6 +8,7 @@
 	abstract_type = /datum/unit_test/economy_catalog
 	var/list/stashed_contracts
 	var/list/saved_balances = list()
+	var/list/saved_shields = list()
 	var/list/saved_requests = list()
 	var/list/saved_auto_approve = list()
 	var/list/saved_shoppinglist
@@ -25,6 +26,9 @@
 	for(var/id in SSeconomy.departments)
 		var/datum/economy_department/department = SSeconomy.departments[id]
 		saved_balances[id] = department.account.account_balance
+		// Снижение тестового баланса через журнал расходует защиту поступлений.
+		saved_shields[id] = department.shield
+		department.shield = list()
 		saved_requests[id] = department.requests
 		department.requests = list()
 		saved_auto_approve[id] = department.auto_approve_after
@@ -49,6 +53,7 @@
 	for(var/id in saved_balances)
 		var/datum/economy_department/department = SSeconomy.departments[id]
 		econ_test_set_balance(department.account, saved_balances[id])
+		department.shield = saved_shields[id]
 		QDEL_LIST(department.requests)
 		department.requests = saved_requests[id]
 		department.auto_approve_after = saved_auto_approve[id]
@@ -360,8 +365,10 @@
 	TEST_ASSERT_NULL(engineering.submit_request(foreign, engineer, "тест"), "Чужой каталог не заказать")
 	var/mob/living/carbon/human/chief = make_staff(ACCOUNT_ENG, list(ACCESS_CE))
 	econ_test_set_balance(engineering.account, 0)
+	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
+	econ_test_set_balance(cargo.account, 0)
 	var/datum/econ_request/poor = engineering.submit_request(pack, engineer, "тест")
-	TEST_ASSERT(!engineering.approve(poor, chief), "Без денег не одобрить")
+	TEST_ASSERT(!engineering.approve(poor, chief), "Без денег в отделе и снабжении не одобрить")
 	TEST_ASSERT_EQUAL(poor.status, ECON_REQUEST_PENDING, "Заявка ждёт денег")
 	TEST_ASSERT_EQUAL(length(SSshuttle.shoppinglist), 0, "Без денег заказа нет")
 	TEST_ASSERT(!engineering.deny(poor, engineer), "Инженер не отклоняет")

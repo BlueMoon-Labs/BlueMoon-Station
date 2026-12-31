@@ -1,7 +1,7 @@
 /datum/action/changeling/digitalcamo
 	name = "Digital Camouflage"
-	desc = "By evolving the ability to distort our form and proportions, we defeat common algorithms used to detect lifeforms on cameras."
-	helptext = "We cannot be tracked by camera or seen by AI units while using this skill. However, humans looking at us will find us... uncanny. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Искажая форму и пропорции тела, мы обманываем стандартные алгоритмы обнаружения живых существ на камерах."
+	helptext = "Пока способность активна, камеры не могут нас отследить, а ИИ не видит нас. Однако людям мы покажемся... странными. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "digital_camo"
 	dna_cost = 1
 	loudness = 1

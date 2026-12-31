@@ -127,7 +127,9 @@
 	desc = "An indestructible storage that opens a local pocket of bluepace. It can hold as much as a bluepace bag."
 	icon = 'icons/obj/hellgate/ship_hold.dmi'
 	icon_state = "ship_hold"
-	density = TRUE
+	density = FALSE
+	level = 1
+	layer = LOW_OBJ_LAYER
 	anchored = TRUE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
 	max_integrity = 1000

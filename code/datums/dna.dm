@@ -154,6 +154,9 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 
 //See mutation.dm for what 'class' does. 'time' is time till it removes itself in decimals. 0 for no timer
 /datum/dna/proc/add_mutation(mutation, class = MUT_OTHER, time)
+	// MUT_OTHER используется и для способностей профессий и модулей MOD без изменения генов.
+	if(holder && (class != MUT_OTHER || time) && HAS_TRAIT(holder, TRAIT_GENELESS))
+		return
 	var/mutation_type = mutation
 	if(istype(mutation, /datum/mutation/human))
 		var/datum/mutation/human/HM = mutation
@@ -178,6 +181,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 // BLUEMOON ADD END
 
 /datum/dna/proc/remove_all_mutations(list/classes = list(MUT_NORMAL, MUT_EXTRA, MUT_OTHER), mutadone = FALSE)
+	if(mutadone && holder && HAS_TRAIT(holder, TRAIT_GENELESS))
+		return
 	remove_mutation_group(mutations, classes, mutadone)
 	scrambled = FALSE
 
@@ -511,6 +516,19 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 /mob/living/carbon/has_dna()
 	return dna
 
+// Сам объект ДНК нужен даже синтетикам для хранения вида и внешности.
+/mob/proc/has_genes()
+	return has_dna() && !HAS_TRAIT(src, TRAIT_GENELESS) && !HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM)
+
+/mob/living/carbon/human/proc/on_geneless_change(datum/source, change)
+	SIGNAL_HANDLER
+	if(change != COMPONENT_ADD_TRAIT || !length(dna?.mutations))
+		return
+	// Отключаем активные гены и временные инъекции, сохраняя способности от ролей и снаряжения.
+	for(var/datum/mutation/human/mutation as anything in dna.mutations.Copy())
+		if(mutation.class != MUT_OTHER || mutation.timed)
+			dna.force_lose(mutation)
+
 
 /mob/living/carbon/human/proc/hardset_dna(ui, list/mutation_index, newreal_name, newblood_type, datum/species/mrace, newfeatures, list/default_mutation_genes)
 	set waitfor = FALSE
@@ -603,7 +621,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	return
 
 /mob/living/carbon/domutcheck()
-	if(!has_dna())
+	if(!has_dna() || HAS_TRAIT(src, TRAIT_GENELESS))
 		return
 
 	for(var/mutation in dna.mutation_index)
@@ -632,9 +650,13 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	return is_gene_active(mutation)
 
 /datum/dna/proc/is_gene_active(mutation)
+	if(holder && HAS_TRAIT(holder, TRAIT_GENELESS))
+		return FALSE
 	return (mutation_index[mutation] == GET_SEQUENCE(mutation))
 
 /datum/dna/proc/set_se(on=TRUE, datum/mutation/human/HM)
+	if(on && holder && HAS_TRAIT(holder, TRAIT_GENELESS))
+		return FALSE
 	if(!HM || !(HM.type in mutation_index) || (LAZYLEN(mutation_index) < DNA_MUTATION_BLOCKS))
 		return
 	. = TRUE
@@ -679,8 +701,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	return getleftblocks(istring, blocknumber, blocksize) + replacement + getrightblocks(istring, blocknumber, blocksize)
 
 /datum/dna/proc/mutation_in_sequence(mutation)
-	if(!mutation)
-		return
+	if(!mutation || (holder && HAS_TRAIT(holder, TRAIT_GENELESS)))
+		return FALSE
 	if(istype(mutation, /datum/mutation/human))
 		var/datum/mutation/human/HM = mutation
 		if(HM.type in mutation_index)
@@ -689,22 +711,23 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		return TRUE
 
 /mob/living/carbon/proc/randmut(list/candidates, difficulty = 2)
-	if(!has_dna())
+	if(!has_genes())
 		return
-	// BLUEMOON ADD START - синтетики не должны иметь мутаций
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
+	var/list/random_candidates = list()
+	for(var/mutation_candidate in candidates)
+		var/datum/mutation/human/mutation = mutation_candidate
+		if(!istype(mutation))
+			mutation = GET_INITIALIZED_MUTATION(mutation_candidate)
+		if(mutation?.random_mutation)
+			random_candidates += mutation.type
+	if(!length(random_candidates))
 		return
-	// BLUEMOON ADD END
-	var/mutation = pick(candidates)
+	var/mutation = pick(random_candidates)
 	. = dna.add_mutation(mutation)
 
 /mob/living/carbon/proc/easy_randmut(quality = POSITIVE + NEGATIVE + MINOR_NEGATIVE, scrambled = TRUE, sequence = TRUE, exclude_monkey = TRUE)
-	if(!has_dna())
+	if(!has_genes())
 		return
-	// BLUEMOON ADD START - синтетики не должны иметь мутаций
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		return
-	// BLUEMOON ADD END
 	var/list/mutations = list()
 	if(quality & POSITIVE)
 		mutations += GLOB.good_mutations
@@ -714,7 +737,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		mutations += GLOB.not_good_mutations
 	var/list/possible = list()
 	for(var/datum/mutation/human/A in mutations)
-		if((!sequence || dna.mutation_in_sequence(A.type)) && !dna.get_mutation(A.type))
+		if(A.random_mutation && (!sequence || dna.mutation_in_sequence(A.type)) && !dna.get_mutation(A.type))
 			possible += A.type
 	if(exclude_monkey)
 		possible.Remove(RACEMUT)
@@ -729,12 +752,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 
 
 /mob/living/carbon/proc/randmuti()
-	if(!has_dna())
+	if(!has_genes())
 		return
-	// BLUEMOON ADD START - синтетики не должны иметь мутаций
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		return
-	// BLUEMOON ADD END
 	var/num = rand(1, DNA_UNI_IDENTITY_BLOCKS)
 	var/newdna = setblock(dna.uni_identity, num, random_string(DNA_BLOCK_SIZE, GLOB.hex_characters))
 	dna.uni_identity = newdna
@@ -746,16 +765,14 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	dna.remove_all_mutations()
 
 /mob/living/carbon/proc/clean_randmut(list/candidates, difficulty = 2)
+	if(!has_genes())
+		return
 	clean_dna()
 	randmut(candidates, difficulty)
 
 /proc/scramble_dna(mob/living/carbon/M, ui=FALSE, se=FALSE, probability)
-	if(!M.has_dna())
+	if(!M.has_genes())
 		return FALSE
-	// BLUEMOON ADD START - гены роботов не должны изменяться
-	if(HAS_TRAIT(M, TRAIT_ROBOTIC_ORGANISM))
-		return
-	// BLUEMOON ADD END
 	if(se)
 		for(var/i=1, i<=DNA_MUTATION_BLOCKS, i++)
 			if(prob(probability))
@@ -788,14 +805,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 /////////////////////////// DNA HELPER-PROCS
 
 /mob/living/carbon/human/proc/something_horrible()
-	if(!has_dna()) //shouldn't ever happen anyway so it's just in really weird cases
+	if(!has_genes() || dna.stability > 0)
 		return
-	if(dna.stability > 0)
-		return
-	// BLUEMOON ADD START - синтетики не должны иметь мутаций
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		return
-	// BLUEMOON ADD END
 	var/instability = - dna.stability
 	dna.remove_all_mutations()
 	dna.stability = 100

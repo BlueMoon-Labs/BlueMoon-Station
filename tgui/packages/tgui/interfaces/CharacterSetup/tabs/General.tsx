@@ -41,8 +41,8 @@ interface GeneralData {
   bloodColor: string;
   bloodType: string;
   canSelectBloodType: boolean;
-  // Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
-  // hardsuitWithTail: boolean;
+  hardsuitWithTail: boolean;
+  rigHardlightLayers: string[];
   secDept: string;
   aiCoreDisplay: string;
   pdaColor: string;
@@ -61,6 +61,7 @@ interface GeneralData {
 }
 
 interface GeneralOptions {
+  rigHardlightOptions: Record<string, string>;
   bloodTypes: { label: string; value: string; description: string }[];
   securityDepts: string[];
   aiCoreScreens: string[];
@@ -93,6 +94,7 @@ interface AppearanceSlice {
   hasScars: boolean;
   hasPuddleSlime: boolean;
   puddleSlime: boolean;
+  slimeIndependentHair: boolean;
   antagOptIn?: AntagOptIn;
 }
 
@@ -269,14 +271,6 @@ export const GeneralTab = () => {
               action="set_blood_color"
             />
           )}
-          {/* Старое отображение хвоста костюма отключено в пользу Hardlight; сохранено для восстановления.
-          <ToggleRow
-            label="Скафандры имеют хвост"
-            tooltip="Хвост остаётся виден поверх надетого скафандра."
-            value={general.hardsuitWithTail}
-            action="toggle_hardsuit_with_tail"
-          />
-          */}
         </SettingsSection>
 
         <SettingsSection title="Профессии" icon="briefcase">
@@ -371,6 +365,31 @@ export const GeneralTab = () => {
         </SettingsSection>
 
         <SettingsSection title="Одежда и снаряжение" icon="tshirt">
+          <ToggleRow
+            label="Скафандры имеют хвост"
+            tooltip="В открытом RIG виден собственный хвост, в закрытом — хвост костюма, если он предусмотрен. Голограмма хвоста заменяет его."
+            value={general.hardsuitWithTail}
+            action="toggle_hardsuit_with_tail"
+          />
+          <div data-search-label="Голограммы Hardlight">
+            <Collapsible
+              title={`Голограммы Hardlight (${general.rigHardlightLayers.length})`}
+            >
+              <Box color="label" mb={1}>
+                Выбор применяется при первом надевании каждого RIG, CBRN или MOPP
+                за раунд. Голограммы видны только с родным шлемом или капюшоном.
+              </Box>
+              {Object.entries(options.rigHardlightOptions || {}).map(([key, label]) => (
+                <Button.Checkbox
+                  key={key}
+                  checked={general.rigHardlightLayers.includes(key)}
+                  onClick={() => act('toggle_rig_hardlight_layer', { key })}
+                >
+                  {label}
+                </Button.Checkbox>
+              ))}
+            </Collapsible>
+          </div>
           {field('backbag')}
           {field('uplink_spawn_loc')}
           <SelectRow
@@ -390,6 +409,15 @@ export const GeneralTab = () => {
                 />
               </Box>
             </>
+          )}
+          {!!appearance?.hasPuddleSlime && (
+            <ToggleRow
+              label="Отдельный цвет волос"
+              tooltip="Использовать выбранные цвета волос и бороды независимо от цвета тела."
+              value={appearance.slimeIndependentHair}
+              action="set_slime_independent_hair"
+              params={{ value: !appearance.slimeIndependentHair }}
+            />
           )}
           {!!appearance?.hasPuddleSlime && (
             <ToggleRow

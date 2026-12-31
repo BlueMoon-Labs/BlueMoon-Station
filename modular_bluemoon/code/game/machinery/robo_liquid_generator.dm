@@ -110,7 +110,7 @@
 			return
 		// Блюспейс кристаллы вытащить нельзя, поэтому даём предупреждение, если пытается вставить > 10 слитков
 		if(added_amount > MINERAL_MATERIAL_AMOUNT * 10)
-			var/confirmation = alert(user, "Вы уверены, что хотите установить столько [new_material]? В дальнейшем его изъять будет невозможно.", "Загрузка", "Да", "Нет")
+			var/confirmation = tgui_alert(user, "Вы уверены, что хотите установить столько [new_material]? В дальнейшем его изъять будет невозможно.", "Загрузка", list("Да", "Нет"))
 			if(confirmation != "Да")
 				return
 		new_material.use(floor(added_amount / MINERAL_MATERIAL_AMOUNT))
@@ -209,44 +209,34 @@
 	. = ..()
 
 /obj/machinery/robo_liquid_generator/ui_interact(mob/user, datum/tgui/ui)
-	. = ..()
-	var/data = "<html><body>"
-	data += "<center><h2>RoboLiquid Generator</h2></center><br>"
-	// Информация о состоянии генератора
-	data += "<b>Всего блюспейс-порошка</b>: [bluespace_amount] u<br>"
-	var/datum/reagent/selec_prod = selected_production
-	data += "<b>Выбранный реагент</b>: [initial(selec_prod.name)]<br>"
-	data += "<b>Производство</b> - [in_progress ? "ВЕДЁТСЯ" : "НЕ ВЕДЁТСЯ"]<br>"
-	// Варианты производства
-	for(var/prod in production)
-		var/datum/reagent/reagent_prod = prod
-		data += "<a href='?src=[REF(src)];selected_reagent=[prod]'>[initial(reagent_prod.name)] ([production[prod]]bs)</a><br>"
-	// Отмена производства
-	data += "<a href='?src=[REF(src)];selected_reagent=1'>NONE</a><br>"
-	// Контейнер
-	data += "<b>Ёмкость</b>: [istype(beaker) ? "[icon2html(beaker, user)][beaker.name] - [beaker.reagents.total_volume]/[beaker.reagents.maximum_volume]" : "ОТСУТСТВУЕТ"]"
-	data += " <a href='?src=[REF(src)];detach_beaker=1'>Вынуть</a><br>"
-	data += "<hr>"
-	// Информация о том, как улучшен генератор
-	data += "<b>Макс. объём порошка</b>: [max_single_material_amount] m/u<br>"
-	data += "<b>Скорость производства</b>: [processing_speed * 100]%<br>"
-	data += "<b>Реагентов за цикл</b>: [processing_amount] u<br>"
-	data += "</body></html>"
-	var/datum/browser/popup = new(user, "roboliquid_generator", "RoboLiquid Generator", 500, 400)
-	popup.set_content(data)
-	popup.open()
+	open_simple_menu(user, ui, "RoboLiquid Generator")
 
-/obj/machinery/robo_liquid_generator/Topic(href, href_list)
+/obj/machinery/robo_liquid_generator/ui_data(mob/user)
+	var/list/products = list(tgui_menu_row("Производство", in_progress ? "Ведётся" : "Остановлено", list(tgui_menu_button("Остановить", "stop"))))
+	for(var/product in production)
+		var/datum/reagent/reagent = product
+		products += list(tgui_menu_row(initial(reagent.name), "[production[product]] ед. порошка", list(tgui_menu_button("Производить", "select", list("reagent" = "[product]"), selected = selected_production == product))))
+	return list("sections" = list(
+		tgui_menu_section("Сырьё и ёмкость", list(
+			tgui_menu_row("Блюспейс-порошок", "[bluespace_amount] / [max_single_material_amount]"),
+			tgui_menu_row("Ёмкость", beaker ? "[beaker.name]: [beaker.reagents.total_volume] / [beaker.reagents.maximum_volume]" : "Отсутствует", list(tgui_menu_button("Вынуть", "detach", disabled = !beaker))),
+			tgui_menu_row("Скорость", "[processing_speed * 100]%"),
+			tgui_menu_row("Объём за цикл", "[processing_amount] ед.")
+		)),
+		tgui_menu_section("Реагенты", products)
+	))
+
+/obj/machinery/robo_liquid_generator/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(.)
+	if(. || !can_interact(usr) || !usr.canUseTopic(src))
 		return
-	if(href_list["selected_reagent"])
-		if(href_list["selected_reagent"] == "1")
+	if(action == "select" || action == "stop")
+		if(action == "stop")
 			selected_production = null
 			say("Запрошена остановка производства...")
 			updateUsrDialog()
-			return
-		var/new_reagent = text2path(href_list["selected_reagent"])
+			return TRUE
+		var/new_reagent = text2path(params["reagent"])
 		if(production[new_reagent])
 			if(selected_production == new_reagent)
 				say("Выбран тот же реагент!")
@@ -259,5 +249,6 @@
 				say("Начинаем производить [initial(new_prod.name)]")
 				produce_reagent()
 				updateUsrDialog()
-	if(href_list["detach_beaker"])
+	if(action == "detach")
 		replace_beaker(usr, null)
+	return TRUE

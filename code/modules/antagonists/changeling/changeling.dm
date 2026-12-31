@@ -294,7 +294,7 @@
 		var/datum/antagonist/changeling/training/trainee = ling
 		if(!istype(trainee) || !(src in trainee.training?.arena?.targets))
 			return "Мы можем получить ДНК только из тела игрока."
-	if(!dna?.species || isrobotic(src) || HAS_TRAIT(src, TRAIT_NO_DNA_COPY) || (NO_DNA_COPY in dna.species.species_traits))
+	if(!has_genes() || !dna.species || HAS_TRAIT(src, TRAIT_NO_DNA_COPY) || (NO_DNA_COPY in dna.species.species_traits))
 		return "Это тело несовместимо с нашей биологией."
 	if(HAS_TRAIT(src, TRAIT_NOCLONE))
 		return "ДНК этого тела безвозвратно повреждена."
@@ -343,7 +343,7 @@
 	entry.name = H.name
 	entry.icon = H.icon
 	entry.icon_state = H.icon_state
-	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
+	entry.overlays = H.get_overlays_copy(list(HANDS_LAYER, HANDS_BEHIND_LAYER, HANDCUFF_LAYER, LEGCUFF_LAYER))
 	prof.profile_snapshot = entry
 
 	for(var/slot in GLOB.slots)

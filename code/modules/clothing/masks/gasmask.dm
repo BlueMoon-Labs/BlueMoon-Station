@@ -90,6 +90,7 @@
 	desc = "Плотно прилегающая тактическая маска с разъёмом для баллона. Нижнюю секцию можно сдвинуть, чтобы сделать глоток."
 	icon_state = "syndicate"
 	strip_delay = 60
+	allows_food = TRUE
 	item_state = "syndicate_gasmask"
 	w_class = WEIGHT_CLASS_SMALL
 	actions_types = list(/datum/action/item_action/adjust)

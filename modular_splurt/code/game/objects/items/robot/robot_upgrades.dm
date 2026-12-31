@@ -3,7 +3,7 @@
 
 /obj/item/borg/upgrade/expand/attack_self(mob/user)
 	if(src && !user.incapacitated() && in_range(user,src))
-		ExpandSize = input(user,"Choose the size of expanding (101-250)","Expander size setting") as null|num
+		ExpandSize = tgui_input_number(user, "Выберите размер при увеличении (101–250).", "Размер при увеличении", null)
 		if(src && ExpandSize && !user.incapacitated() && in_range(user,src))
 			sanitize_integer(ExpandSize, 101, 250, 200) //sanitize_integer won't work!
 			if(!(101 <= ExpandSize && ExpandSize <= 250) || !isnum(ExpandSize) || ExpandSize == null || ExpandSize <= 0)
@@ -18,7 +18,7 @@
 
 /obj/item/borg/upgrade/shrink/attack_self(mob/user)
 	if(src && !user.incapacitated() && in_range(user,src))
-		ShrinkSize = input(user,"Choose the size of shrinking (50-99)","Shrinker size setting") as null|num
+		ShrinkSize = tgui_input_number(user, "Выберите размер при уменьшении (50–99).", "Размер при уменьшении", null)
 		if(src && ShrinkSize && !user.incapacitated() && in_range(user,src))
 			sanitize_integer(ShrinkSize, 50, 99, 50) //sanitize_integer won't work!
 			if(!(50 <= ShrinkSize && ShrinkSize <= 99) || !isnum(ShrinkSize) || ShrinkSize == null || ShrinkSize <= 0)

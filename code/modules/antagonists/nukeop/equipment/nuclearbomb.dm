@@ -1,6 +1,6 @@
 /obj/machinery/nuclearbomb
 	name = "nuclear fission explosive"
-	desc = "You probably shouldn't stick around to see if this is armed."
+	desc = "Лучше не задерживаться, чтобы проверить, взведена ли она."
 	icon = 'icons/obj/machines/nuke.dmi'
 	icon_state = "nuclearbomb_base"
 	anchored = FALSE
@@ -62,7 +62,7 @@
 
 /obj/machinery/nuclearbomb/selfdestruct
 	name = "station self-destruct terminal"
-	desc = "For when it all gets too much to bear. Do not taunt."
+	desc = "На случай, если всё станет невыносимым. Не провоцировать."
 	icon = 'icons/obj/machines/nuke_terminal.dmi'
 	icon_state = "nuclearbomb_base"
 	anchored = TRUE //stops it being moved
@@ -71,7 +71,7 @@
 	. = ..()
 	if(SSholidays.holidays && SSholidays.holidays[PRIDE_MONTH] && prob(10))
 		name = "station-wide gender-reveal terminal"
-		desc = "For when the whole sector deserves to know a gender. But of whom? Don't ask."
+		desc = "Когда весь сектор должен узнать чей-то гендер. Чей именно? Не спрашивайте."
 
 /obj/machinery/nuclearbomb/syndicate
 	ui_style = "syndicate" // actually the nuke op bomb is a stole nt bomb
@@ -80,7 +80,7 @@
 	. = ..()
 	if(SSholidays.holidays && SSholidays.holidays[PRIDE_MONTH] && prob(50))
 		name = "tactical gender-reveal device"
-		desc = "\"But whose gender is it revealing?\" you ponder. Don't worry. That comes later."
+		desc = "«Но чей гендер он раскроет?» — думаете вы. Не волнуйтесь, это выяснится позже."
 
 /obj/machinery/nuclearbomb/syndicate/get_cinematic_type(off_station)
 	var/datum/game_mode/nuclear/NM = SSticker.mode
@@ -561,7 +561,7 @@
 
 /obj/machinery/nuclearbomb/beer
 	name = "\improper Nanotrasen-brand nuclear fission explosive"
-	desc = "One of the more successful achievements of the Nanotrasen Corporate Warfare Division, their nuclear fission explosives are renowned for being cheap to produce and devastatingly effective. Signs explain that though this particular device has been decommissioned, every Nanotrasen station is equipped with an equivalent one, just in case. All Captains carefully guard the disk needed to detonate them - at least, the sign says they do. There seems to be a tap on the back."
+	desc = "Одно из наиболее удачных достижений Отдела корпоративных войн Nanotrasen: их ядерные боеприпасы известны дешевизной производства и разрушительной эффективностью. Согласно табличкам, это устройство списано, но на каждой станции Nanotrasen есть аналогичное — на всякий случай. Капитаны тщательно охраняют диск, необходимый для подрыва; по крайней мере, так сказано на табличке. Сзади есть кран."
 	proper_bomb = FALSE
 	var/obj/structure/reagent_dispensers/beerkeg/keg
 
@@ -670,7 +670,7 @@ This is here to make the tiles around the station mininuke change when it's arme
 
 /obj/item/disk/nuclear
 	name = "nuclear authentication disk"
-	desc = "Better keep this safe."
+	desc = "Лучше хранить это в безопасности."
 	icon_state = "nucleardisk"
 	persistence_replacement = /obj/item/disk/nuclear/fake
 	max_integrity = 250
@@ -822,11 +822,11 @@ This is here to make the tiles around the station mininuke change when it's arme
 
 /obj/item/disk/nuclear/fake/obvious
 	name = "cheap plastic imitation of the nuclear authentication disk"
-	desc = "How anyone could mistake this for the real thing is beyond you."
+	desc = "Непонятно, как кто-то мог принять это за настоящую бомбу."
 	stationloving = FALSE
 	resistance_flags = FLAMMABLE
 	armor_type = /datum/armor/none
 
 /obj/item/disk/nuclear/fake/obvious/mail
 	name = "nuclearning auth disk"
-	desc = "Better keep this safe."
+	desc = "Лучше хранить это в безопасности."

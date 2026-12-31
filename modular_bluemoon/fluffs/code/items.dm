@@ -319,3 +319,13 @@
 /mob/living/simple_animal/pet/redpanda/grindelpuh/Initialize(mapload)
 	. = ..()
 	update_size(2)
+
+/obj/item/jukebox/melatonin
+	name = "Mauer Audio — M-310 \"Daybreak\""
+	desc = "Старенький переносной кассетный магнитофон производства Mauer Audio. Потёртый пластиковый корпус, металлическая решётка динамика и увесистые механические кнопки. Работает от батареек, хотя крышка батарейного отсека держится не особенно надёжно. Музыка способна заполнить тишину. Но не всегда способна заглушить то, что происходит у тебя в голове."
+	icon = 'modular_bluemoon/fluffs/icons/obj/items.dmi'
+	righthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/items_right.dmi'
+	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/items_left.dmi'
+	item_state = "melatonin-jukebox"
+	icon_state = "melatonin-jukebox"
+	unique_reskin = list()

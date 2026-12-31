@@ -435,9 +435,9 @@
 	if(istype(I, /obj/item/card/id))
 		var/obj/item/card/id/id = I
 		to_chat(user, span_info("You swipe [id] on [src] and start the transfer process."))
-		var/choice = alert(user, "Do you want to transfer points to or from the point card's storage?", "Mining Points Transfer", "From Point Card/Storage", "To Point Card/Storage", "Cancel")
-		if(choice != "Cancel")
-			var/amount = input(user, "How much do you want to transfer? ID Balance: [id.mining_points], Transfer Card Balance: [points]", "Transfer Points") as num|null
+		var/choice = tgui_alert(user, "Перенести очки с карточки или на карточку?", "Передача шахтёрских очков", list("From Point Card/Storage", "To Point Card/Storage", "Cancel"))
+		if(!isnull(choice) && choice != "Cancel")
+			var/amount = tgui_input_number(user, "Сколько очков перенести? Баланс ID-карты: [id.mining_points], баланс карточки: [points].", "Передача очков")
 			if(!amount || amount <= 0)
 				return
 			amount = round(amount, 1)

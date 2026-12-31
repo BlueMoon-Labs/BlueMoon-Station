@@ -1,7 +1,14 @@
-/client/proc/jumptoarea(area/A in GLOB.sortedAreas)
+/client/proc/jumptoarea(area/A = null)
 	set name = "Jump to Area"
 	set desc = "Area to jump to"
 	set category = "Admin.Game"
+	if(isnull(A))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		A = tgui_input_list(src, "Выберите область.", "Переход в область", GLOB.sortedAreas)
+		if(QDELETED(A) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
@@ -26,9 +33,14 @@
 		return
 
 
-/client/proc/jumptoturf(turf/T in world)
+/client/proc/jumptoturf(turf/T = null)
 	set name = "Jump to Turf"
 	set category = "Admin.Game"
+	if(isnull(T))
+		if(!check_rights(0))
+			return
+		// Не отправляем в интерфейс список всех тайлов мира: он может содержать миллионы записей.
+		return jumptocoord()
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
@@ -39,9 +51,16 @@
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Jump To Turf") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	return
 
-/client/proc/jumptomob(mob/M in GLOB.mob_list)
+/client/proc/jumptomob(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Jump to Mob"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Переход к мобу", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
@@ -58,12 +77,26 @@
 		else
 			to_chat(A, "This mob is not located in the game world.", confidential = TRUE)
 
-/client/proc/jumptocoord(tx as num, ty as num, tz as num)
+/client/proc/jumptocoord(tx = null, ty = null, tz = null)
 	set category = "Admin.Game"
 	set name = "Jump to Coordinate"
 
 	if (!holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
+		return
+
+	var/datum/admins/action_holder = holder
+	if(isnull(tx))
+		tx = tgui_input_number(src, "Укажите координату X.", "Переход по координатам", default = mob?.x, min_value = 1, max_value = world.maxx, round_value = TRUE)
+	if(!isnum(tx) || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	if(isnull(ty))
+		ty = tgui_input_number(src, "Укажите координату Y.", "Переход по координатам", default = mob?.y, min_value = 1, max_value = world.maxy, round_value = TRUE)
+	if(!isnum(ty) || !action_holder?.can_continue_admin_action(src, 0))
+		return
+	if(isnull(tz))
+		tz = tgui_input_number(src, "Укажите координату Z.", "Переход по координатам", default = mob?.z, min_value = 1, max_value = world.maxz, round_value = TRUE)
+	if(!isnum(tz) || !action_holder?.can_continue_admin_action(src, 0))
 		return
 
 	if(src.mob)
@@ -84,7 +117,7 @@
 	var/list/keys = list()
 	for(var/mob/M in GLOB.player_list)
 		keys += M.client
-	var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null|anything in sortKey(keys)
+	var/client/selection = tgui_input_list(usr, "Выберите игрока!", "Телепортация администратора", sortKey(keys))
 	if(!selection)
 		to_chat(src, "No keys found.", confidential = TRUE)
 		return
@@ -96,10 +129,17 @@
 
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Jump To Key") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/Getmob(mob/M in GLOB.mob_list - GLOB.dummy_mob_list)
+/client/proc/Getmob(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Get Mob"
 	set desc = "Mob to teleport"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Переместить моба к себе", GLOB.mob_list - GLOB.dummy_mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
@@ -124,7 +164,7 @@
 	var/list/keys = list()
 	for(var/mob/M in GLOB.player_list)
 		keys += M.client
-	var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null|anything in sortKey(keys)
+	var/client/selection = tgui_input_list(usr, "Выберите игрока!", "Телепортация администратора", sortKey(keys))
 	if(!selection)
 		return
 	var/mob/M = selection.mob
@@ -140,13 +180,23 @@
 		usr.forceMove(M.loc)
 		SSblackbox.record_feedback("tally", "admin_verb", 1, "Get Key") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/client/proc/sendmob(mob/M in sortmobs())
+/client/proc/sendmob(mob/M = null)
 	set category = "Admin.Game"
 	set name = "Send Mob"
+	if(isnull(M))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите моба.", "Перемещение моба", sortmobs())
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 	if(!src.holder)
 		to_chat(src, "Only administrators may use this command.", confidential = TRUE)
 		return
-	var/area/A = input(usr, "Pick an area.", "Pick an area") in GLOB.sortedAreas|null
+	var/datum/admins/action_holder = holder
+	var/area/A = tgui_input_list(usr, "Выберите область.", "Выбор области", GLOB.sortedAreas)
+	if(!action_holder?.can_continue_admin_action(src, 0) || QDELETED(M))
+		return
 	if(A && istype(A))
 		var/list/turfs = get_area_turfs(A)
 		if(length(turfs) && M.forceMove(pick(turfs)))

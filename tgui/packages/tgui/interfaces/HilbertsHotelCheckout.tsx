@@ -21,6 +21,7 @@ type RoomsData = {
   active_rooms: any[];
   conservated_rooms: any[];
   hotel_map_list: any[];
+  nv_block: boolean;
 };
 
 /*
@@ -177,8 +178,8 @@ const CATEGORIES = [
   { icon: 'umbrella-beach', label: 'Beach' },
   { icon: 'satellite', label: 'Station' },
   { icon: 'snowflake', label: 'Winter' },
-  { icon: 'heart', label: 'Special' },
   { icon: 'gem', label: 'Donator' },
+  { icon: 'user-check', label: 'Personal' },
 ];
 
 const RoomCheckIn = ({
@@ -190,7 +191,22 @@ const RoomCheckIn = ({
 }) => {
   const { current_room = 1, selected_template = 'Standard' } = data;
   return (
-    <Section title="Room Check-In">
+    <Section
+      title="Room Check-In"
+      buttons={
+        <Button
+          icon={data.nv_block ? 'moon' : 'sun'}
+          color={data.nv_block ? 'red' : 'green'}
+          tooltip={
+            data.nv_block
+              ? 'Ночное зрение принудительно отключено в комнатах'
+              : 'Ночное зрение работает в обычном режиме'
+          }
+          content={data.nv_block ? 'Ночное зрение: ВЫКЛ' : 'Ночное зрение: ВКЛ'}
+          onClick={() => act('toggle_night_vision')}
+        />
+      }
+    >
       <Stack>
         <Stack.Item grow>
           <Tabs style={{ display: 'flex' }}>
@@ -314,13 +330,13 @@ export const CheckoutMenu = (props) => {
       selected_template={data?.selected_template}
     />,
     <RoomsTab
-      key="special"
-      category="Special"
+      key="donator"
+      category="Donator"
       selected_template={data?.selected_template}
     />,
     <RoomsTab
-      key="donator"
-      category="Donator"
+      key="personal"
+      category="Personal"
       selected_template={data?.selected_template}
     />,
   ];
@@ -372,7 +388,7 @@ const RoomsTab = (props) => {
     beach: 'umbrella-beach',
     station: 'satellite',
     winter: 'snowflake',
-    special: 'heart',
+    personal: 'user-check',
     misc: 'shuffle',
     donator: 'gem',
   };

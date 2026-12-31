@@ -109,7 +109,7 @@
 	TEST_ASSERT_EQUAL(request.reason, "Кончились бинты", "Причина сохранена")
 	var/refusal = press(worker, worker_app, "approve", list("uid" = "[request.uid]", "automatic" = 1))
 	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_PENDING, "Сотрудник не одобряет даже с automatic")
-	TEST_ASSERT_EQUAL(refusal, "Это может только глава отдела, ГП, капитан, ИИ или, если заявку передали снабжению, его начальник.", "Отказ объяснён")
+	TEST_ASSERT_EQUAL(refusal, "Здесь нужны права главы отдела, ГП, капитана, ИИ или начальника снабжения для переданной ему заявки. Остальные сотрудники решают заявки только на консоли снабжения.", "Отказ объяснён")
 	press(chief, chief_app, "approve", list("uid" = "[request.uid]"))
 	TEST_ASSERT_EQUAL(request.status, ECON_REQUEST_APPROVED, "Глава одобрил")
 	TEST_ASSERT_EQUAL(medical.account.account_balance, 100, "Бюджет оплатил заказ")
@@ -304,7 +304,8 @@
 	TEST_ASSERT(!findtext(answer, ".."), "В ответе две точки подряд: [answer]")
 	econ_test_set_balance(medical.account, price * 10 + medical.owed_to_staff())
 	var/datum/bank_account/account = econ_account_of(worker)
-	medical.auto_approve_after["[account.account_id]"] = world.time + 5 MINUTES
+	// Проверяем округление вверх вдали от границы минуты: world.time бывает дробным.
+	medical.auto_approve_after["[account.account_id]"] = world.time + 4 MINUTES + 30 SECONDS
 	answer = press(worker, app, "request", list("pack" = "[cheap.type]", "reason" = "тест"))
 	TEST_ASSERT(findtext(answer, "Без одобрения снова через 5 мин."), "Ответ не называет перерыв: [answer]")
 	TEST_ASSERT(!findtext(answer, "В бюджете сейчас"), "Ответ жалуется на деньги, которых хватает: [answer]")
@@ -442,7 +443,7 @@
 	captain_app.ui_close(captain)
 	TEST_ASSERT(!(REF(captain) in captain_app.selections), "Выбор отдела забыт при закрытии окна")
 	var/refusal = press(cmo, cmo_app, "select_department", list("id" = ACCOUNT_SCI))
-	TEST_ASSERT_EQUAL(refusal, "Переключать отделы могут только ГП и капитан.", "Глава отдела не переключает")
+	TEST_ASSERT_EQUAL(refusal, "Переключать отделы могут только ГП, капитан и ИИ.", "Глава отдела не переключает с КПК")
 	data = cmo_app.budget_data(cmo)
 	department = data["department"]
 	TEST_ASSERT_EQUAL(department["id"], ACCOUNT_MED, "Главврач остался в медицине")

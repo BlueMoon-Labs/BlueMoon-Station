@@ -252,6 +252,8 @@
 
 /obj/machinery/status_display/examine(mob/user)
 	. = ..()
+	if(!(machine_stat & (NOPOWER | BROKEN)) && master?.controlled_display == src)
+		master.describe_broadcast(.)
 	if (current_mode == SD_MESSAGE && (message1_overlay?.message || message2_overlay?.message))
 		. += "Дисплей сообщает:"
 		if (message1_overlay.message)
@@ -757,7 +759,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/ai, 32)
 /obj/machinery/treadmill_monitor/Initialize(mapload)
 	. = ..()
 	if(id)
-		for(var/obj/machinery/status_display/T in GLOB.machines)
+		for(var/obj/machinery/status_display/T as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/status_display))
 			if(T.id == id)
 				treadmill = T
 				break

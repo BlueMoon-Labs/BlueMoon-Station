@@ -32,6 +32,10 @@
 	light_color = "#5692d6"
 	light_range = 5
 	light_power = 3
+	/// По стандарту отключает квирк на ночное зрение
+	var/disable_night_vision = TRUE
+	/// У кого снимаем квирк ночного зрения
+	var/list/nv_blocked_mobs = list()
 
 /obj/item/hilbertshotel/ghostdojo
 	name = "Infinite Dormitories"
@@ -115,6 +119,7 @@
 	data["selected_template"] = SShilbertshotel.user_data[user.ckey]["template"]
 	data["user_donator_tier"] = SShilbertshotel.user_data[user.ckey]["donator_tier"]
 	data["user_ckey"] = user.ckey
+	data["nv_block"] = disable_night_vision
 
 
 	data["active_rooms"] = list()
@@ -161,7 +166,7 @@
 	if(.) // Orange eye; updates but is not interactive
 		return
 
-	if(!usr.ckey)
+	if(QDELETED(usr) || !usr.ckey)
 		return
 	var/mob/living/user = usr
 
@@ -179,9 +184,7 @@
 	switch(action)
 		if("update_room")
 			var/new_room = params["room"]
-			if(!new_room)
-				return FALSE
-			if(new_room < 1)
+			if(!isnum(new_room) || new_room < 1 || new_room > SHORT_REAL_LIMIT || new_room != round(new_room))
 				return FALSE
 			SShilbertshotel.user_data[user.ckey]["room_number"] = new_room
 			return TRUE
@@ -202,6 +205,8 @@
 			return TRUE
 
 		if("checkin")
+			// Заселение может передать клиент другому телу: статус принадлежит исходному ckey.
+			var/list/checkin_data = SShilbertshotel.user_data[user.ckey]
 			// Статус протухает: если прошлый чек-ин умер с рантаймом, вечный "enter"
 			// молча блокировал бы игроку все инфинити до конца раунда
 			if(SShilbertshotel.user_data[user.ckey]["status"] == STATUS_ENTERING_ROOM \
@@ -214,9 +219,10 @@
 			var/room_number = params["room"]
 			if(!isnum(room_number))
 				room_number = SShilbertshotel.user_data[user.ckey]["room_number"]
-			else
-				SShilbertshotel.user_data[user.ckey]["room_number"] = room_number
-			if(!room_number || !template || !(template in SShilbertshotel.hotel_map_list))
+			if(!isnum(room_number) || room_number < 1 || room_number > SHORT_REAL_LIMIT || room_number != round(room_number))
+				return FALSE
+			checkin_data["room_number"] = room_number
+			if(!template || !(template in SShilbertshotel.hotel_map_list))
 				return FALSE
 			var/datum/map_template/hilbertshotel/room_template = SShilbertshotel.hotel_map_list[template]
 			if(!room_template.is_allowed_for(user.key))
@@ -230,8 +236,21 @@
 			SShilbertshotel.user_data[user.ckey]["entering_since"] = world.time
 			if(type == /obj/item/hilbertshotel)
 				user = istype(loc, /mob/living) ? loc : user
-			if(!promptAndCheckIn(user, user, room_number, template))
-				SShilbertshotel.user_data[user.ckey]["status"] = STATUS_IDLE
+			try
+				promptAndCheckIn(user, user, room_number, template)
+			catch(var/exception/checkin_error)
+				checkin_data["status"] = STATUS_IDLE
+				throw checkin_error
+			checkin_data["status"] = STATUS_IDLE
+			return TRUE
+
+		if("toggle_night_vision")
+			disable_night_vision = !disable_night_vision
+			if(!disable_night_vision)
+				for(var/mob/living/L in nv_blocked_mobs)
+					if(!QDELETED(L) && !L.has_quirk(/datum/quirk/night_vision))
+						L.add_quirk(/datum/quirk/night_vision, FALSE)
+				nv_blocked_mobs.Cut()
 			return TRUE
 
 /obj/item/hilbertshotel/proc/check_user(mob/user, pulled = FALSE)
@@ -278,7 +297,7 @@
 				return FALSE										//BLUEMOON ADD END
 	if(max_rooms > 0 && mob_dorms[user]?.len >= max_rooms && !activeRooms["[room_number]"] && !storedRooms["[room_number]"])
 		to_chat(user, span_warning("Your free trial of Hilbert's Hotel has ended! Please select one of the rooms you've already visited."))
-		room_number = input(user, "Select one of your previous rooms", "Room number") as null|anything in mob_dorms[user]
+		room_number = tgui_input_list(user, "Выберите одну из своих прежних комнат.", "Номер комнаты", mob_dorms[user])
 
 	//SPLURT EDIT END
 	if(!room_number)
@@ -332,6 +351,18 @@
 /// Бросает недогруженную комнату: номер свободен, а резервация и мебель шаблона не остаются висеть в пустоте.
 /obj/item/hilbertshotel/proc/abort_room_load(roomNumber, datum/turf_reservation/roomReservation)
 	room_op_end(roomNumber)
+	// Освобождение резервации очищает и содержимое контейнеров. До удаления мебели
+	// выводим всех игроков и наблюдателей за пределы комнаты.
+	var/turf/exit_turf = get_turf(src)
+	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
+		for(var/mob/occupant in room_turf.GetAllContents())
+			if(QDELETED(occupant) || (isliving(occupant) && !occupant.key && !occupant.mind && !occupant.client))
+				continue
+			if(!exit_turf || (exit_turf in roomReservation.reserved_turfs))
+				exit_turf = find_safe_turf()
+			if(!exit_turf || !occupant.forceMove(exit_turf))
+				stack_trace("Не удалось вывести [occupant] из комнаты [roomNumber] перед очисткой резервации.")
+				return
 	for(var/turf/room_turf as anything in roomReservation.reserved_turfs)
 		for(var/atom/movable/leftover in room_turf)
 			if(istype(leftover, /atom/movable/lighting_object))
@@ -733,7 +764,7 @@
 	if(!parentSphere)
 		to_chat(user, "<span class='warning'>The door seems to be malfunctioning and refuses to operate!</span>")
 		return
-	if(alert(user, "Hilbert's Hotel would like to remind you that while we will do everything we can to protect the belongings you leave behind, we make no guarantees of their safety while you're gone, especially that of the health of any living creatures. With that in mind, are you ready to leave?", "Exit", "Leave", "Stay") == "Leave")
+	if(tgui_alert(user, "Отель Гильберта напоминает: мы постараемся защитить оставленные вещи, но не гарантируем их сохранность во время вашего отсутствия, особенно здоровье живых существ. Вы готовы уйти?", "Выход", list("Уйти", "Остаться")) == "Уйти")
 		if(!CHECK_MOBILITY(user, MOBILITY_MOVE) || (get_dist(get_turf(src), get_turf(user)) > 1)) //no teleporting around if they're dead or moved away during the prompt.
 			return
 		parentSphere.MobTransfer(user, get_turf(parentSphere))
@@ -864,6 +895,13 @@
 		if(parentSphere == H)
 			relocate(H)
 
+	//отбираение квирка внутри комнат
+	if(parentSphere?.disable_night_vision && istype(AM, /mob/living))
+		var/mob/living/L = AM
+		if(L.has_quirk(/datum/quirk/night_vision))
+			parentSphere.nv_blocked_mobs[L] = TRUE
+			L.remove_quirk(/datum/quirk/night_vision)
+
 /area/hilbertshotel/proc/relocate(obj/item/hilbertshotel/H)
 	if(prob(0.135685)) //Because screw you
 		qdel(H)
@@ -888,6 +926,12 @@
 		return
 	var/mob/M = AM
 	parentSphere?.checked_in_ckeys -= M.ckey
+	// возврат квирка тем, у кого отнимали
+	if(parentSphere?.disable_night_vision && isliving(M))
+		var/mob/living/L = M
+		if(L in parentSphere.nv_blocked_mobs)
+			parentSphere.nv_blocked_mobs -= L
+			L.add_quirk(/datum/quirk/night_vision, FALSE)
 	if(M.mind)
 		var/stillPopulated = FALSE
 		var/list/currentLivingMobs = GetAllContents(/mob/living) //Got to catch anyone hiding in anything

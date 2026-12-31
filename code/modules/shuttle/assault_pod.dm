@@ -84,7 +84,7 @@ GLOBAL_VAR_INIT(pod_attack_direction, 0)
 
 /obj/item/assault_pod/attack_self(mob/living/user)
 	var/target_area
-	target_area = input("Area to land", "Select a Landing Zone", target_area) as null|anything in GLOB.teleportlocs
+	target_area = tgui_input_list(usr, "Выберите область высадки.", "Зона высадки", GLOB.teleportlocs, target_area)
 	if(!target_area)
 		return
 	var/area/picked_area = GLOB.teleportlocs[target_area]
@@ -103,7 +103,7 @@ GLOBAL_VAR_INIT(pod_attack_direction, 0)
 	landing_zone.height = height
 	landing_zone.setDir(lz_dir)
 
-	for(var/obj/machinery/computer/shuttle/S in GLOB.machines)
+	for(var/obj/machinery/computer/shuttle/S in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/shuttle))
 		if(S.shuttleId == shuttle_id)
 			S.possible_destinations = "[landing_zone.shuttle_id]"
 

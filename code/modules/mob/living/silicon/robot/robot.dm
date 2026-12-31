@@ -13,7 +13,7 @@
 /mob/living/silicon/robot/get_cell()
 	return cell
 
-/mob/living/silicon/robot/Initialize(mapload)
+/mob/living/silicon/robot/Initialize(mapload, cyborg_job = FALSE)
 	spark_system = new /datum/effect_system/spark_spread()
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
@@ -48,7 +48,8 @@
 
 	if(lawupdate)
 		make_laws()
-		if(!TryConnectToAI())
+		waiting_for_initial_ai = cyborg_job
+		if(cyborg_job || !TryConnectToAI())
 			lawupdate = FALSE
 
 	radio = new /obj/item/radio/borg(src)
@@ -152,6 +153,9 @@
 	return ..()
 
 /mob/living/silicon/robot/Topic(href, href_list)
+	if(href_list["initial_laws"])
+		answer_law_sync(usr, href_list["initial_laws"])
+		return
 	. = ..()
 	if(href_list["cyborg_profile"])
 		if(!profile)
@@ -477,7 +481,7 @@
 	if(stat == DEAD)
 		return //won't work if dead
 	if(locked)
-		switch(alert("You cannot lock your cover again, are you sure?\n      (You can still ask for a human to lock it)", "Unlock Own Cover", "Yes", "No"))
+		switch(tgui_alert(usr, "Вы не сможете самостоятельно снова запереть крышку. Вы уверены?\n(Можно попросить человека запереть её.)", "Открыть свою крышку", list("Yes", "No")))
 			if("Yes")
 				locked = FALSE
 				update_icons()
@@ -1000,8 +1004,15 @@
 
 /mob/living/silicon/robot/revive(full_heal = FALSE, admin_revive = FALSE, excess_healing = 0, post_revive_effects = FALSE, medical_revive = FALSE)
 	if(..()) //successfully ressuscitated from death
-		if(!QDELETED(builtInCamera) && !wires.is_cut(WIRE_CAMERA))
-			builtInCamera.toggle_cam(src,0)
+		// После оживления оболочка не должна оставаться слепой: снимаем временную слепоту
+		// и устаревший оверлей, оставшиеся с момента смерти.
+		set_blindness(0)
+		// Синхронизируем камеру с фактическим состоянием проводки и модулей, а не
+		// переключаем её вслепую: слот камеры мог уже восстановить её при ремонте.
+		if(!QDELETED(builtInCamera))
+			var/camera_should_work = !wires.is_cut(WIRE_CAMERA) && !(disabled_modules & BORG_MODULE_ALL_DISABLED)
+			if(builtInCamera.status != camera_should_work)
+				builtInCamera.toggle_cam(src, 0)
 		if(admin_revive)
 			locked = TRUE
 		notify_ai(NEW_BORG)
@@ -1201,24 +1212,25 @@
  * * AI - AI unit that initiated the deployment into the AI shell
  */
 /mob/living/silicon/robot/proc/deploy_init(mob/living/silicon/ai/AI)
+	inherit_shell_speech(AI)
 	real_name = "[AI.real_name] [designation] Shell-[ident]"
 	name = real_name
 	if(!QDELETED(builtInCamera))
 		builtInCamera.c_tag = real_name	//update the camera name too
 	mainframe = AI
 	deployed = TRUE
+	if(AI.decentralized)
+		apply_sensor_huds(AI.sec_hud, AI.med_hud, AI.d_hud)
 	show_shell_connection(TRUE)
 	set_connected_ai(mainframe)
 	mainframe.connected_robots |= src
 	lawupdate = TRUE
 	lawsync()
-	if(radio && AI.radio) //AI keeps all channels, including Syndie if it is a Traitor
-		if(AI.radio.syndie)
-			radio.make_syndie()
-		radio.subspace_transmission = TRUE
-		radio.channels = AI.radio.channels
-		for(var/chan in radio.channels)
-			radio.secure_radio_connections[chan] = add_radio(radio, GLOB.radiochannels[chan])
+	if(radio && AI.radio)
+		radio.copy_transceiver_settings(AI.radio)
+		radio.command = AI.radio.command
+		radio.subspace_switchable = FALSE
+		radio.recalculateChannels()
 
 	diag_hud_set_aishell()
 	undeployment_action.Grant(src)
@@ -1266,6 +1278,15 @@
 	return TRUE
 
 
+// Перенос разума очищает манеру старого тела, поэтому копируем её до transfer_to().
+/mob/living/silicon/proc/inherit_shell_speech(mob/living/silicon/source)
+	set_bark(source.vocal_bark_id)
+	radiomod = source.radiomod
+	speech_manner_distort = source.speech_manner_distort
+	speech_manner_once = source.speech_manner_once
+	set_speech_manner(source.speech_manner, silent = TRUE)
+	speech_manner_ckey = source.speech_manner_ckey
+
 /mob/living/silicon/robot/proc/undeploy()
 
 	if(!deployed || !mind || !mainframe)
@@ -1273,12 +1294,26 @@
 	mainframe.UnregisterSignal(src, COMSIG_LIVING_DEATH)
 	mainframe.redeploy_action.Grant(mainframe)
 	mainframe.redeploy_action.last_used_shell = src
+	mainframe.inherit_shell_speech(src)
+	if(radio && mainframe.radio)
+		mainframe.radio.copy_transceiver_settings(radio)
 	mind.transfer_to(mainframe)
 	deployed = FALSE
+	radiomod = initial(radiomod)
+	set_bark(initial(vocal_bark_id))
+	if(mainframe.decentralized)
+		apply_sensor_huds(initial(sec_hud), initial(med_hud), initial(d_hud))
 	show_shell_connection(FALSE)
 	mainframe.deployed_shell = null
 	undeployment_action.Remove(src)
 	if(radio) //Return radio to normal
+		radio.command = initial(radio.command)
+		radio.use_command = initial(radio.use_command)
+		radio.broadcasting = initial(radio.broadcasting)
+		radio.listening = initial(radio.listening)
+		radio.subspace_switchable = initial(radio.subspace_switchable)
+		radio.subspace_transmission = initial(radio.subspace_transmission)
+		radio.set_frequency(initial(radio.frequency))
 		radio.recalculateChannels()
 	if(!QDELETED(builtInCamera))
 		builtInCamera.c_tag = real_name	//update the camera name too
@@ -1373,13 +1408,18 @@
 		builtInCamera.toggle_cam(src, 0)
 
 /mob/living/silicon/robot/proc/TryConnectToAI(mob/living/silicon/ai/connect_to)
-	set_connected_ai(connect_to || select_active_ai_with_fewest_borgs(z))
-	if(connected_ai)
-		lawsync()
-		lawupdate = TRUE
-		return TRUE
-	picturesync()
-	return FALSE
+	var/mob/living/silicon/ai/target_ai = connect_to || select_active_ai_with_fewest_borgs(z)
+	if(!target_ai)
+		set_connected_ai(null)
+		picturesync()
+		return FALSE
+	lawupdate = TRUE
+	if(connected_ai == target_ai)
+		lawsync(FALSE)
+		update_law_menu()
+	else
+		set_connected_ai(target_ai)
+	return TRUE
 
 /mob/living/silicon/robot/proc/picturesync()
 	if(connected_ai?.aicamera && aicamera)
@@ -1456,6 +1496,8 @@
 /mob/living/silicon/robot/proc/set_connected_ai(new_ai)
 	if(connected_ai == new_ai)
 		return
+	waiting_for_initial_ai = FALSE
+	law_sync_deadline = null
 	. = connected_ai
 	connected_ai = new_ai
 	if(.)
@@ -1466,6 +1508,9 @@
 		connected_ai.connected_robots |= src
 		lamp_doom = connected_ai.doomsday_device ? TRUE : FALSE
 	toggle_headlamp(FALSE, TRUE)
+	if(connected_ai && lawupdate)
+		lawsync(FALSE)
+		update_law_menu()
 
 /**
  * Records an IC event log entry in the cyborg's internal tablet.

@@ -33,11 +33,13 @@
 			return
 	return TRUE
 
-
+/datum/action/changeling/absorbDNA/proc/maintains_grab(mob/user, mob/living/carbon/human/target)
+	return !QDELETED(src) && owner == user && user.pulling == target && user.grab_state >= GRAB_KILL
 
 /datum/action/changeling/absorbDNA/sting_action(mob/user)
 	var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
 	var/mob/living/carbon/human/target = user.pulling
+	var/datum/callback/grab_check = CALLBACK(src, PROC_REF(maintains_grab), user, target)
 	changeling.isabsorbing = TRUE
 	for(var/i in 1 to 3)
 		switch(i)
@@ -52,12 +54,12 @@
 
 		if(!is_antag_training_atom(user))
 			SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "[i]"))
-		var/completed = do_mob(user, target, 15 SECONDS)
+		var/completed = do_mob(user, target, 15 SECONDS, extra_checks = grab_check)
 		if(QDELETED(changeling))
 			return FALSE
-		if(!completed || QDELETED(src) || QDELETED(user) || owner != user \
+		if(!completed || QDELETED(user) || !maintains_grab(user, target) \
 			|| user.mind?.has_antag_datum(/datum/antagonist/changeling) != changeling \
-			|| user.pulling != target || user.grab_state < GRAB_KILL || !changeling.can_absorb_dna(target, FALSE))
+			|| !changeling.can_absorb_dna(target, FALSE))
 			changeling.isabsorbing = FALSE
 			if(!QDELETED(user))
 				to_chat(user, span_warning("Поглощение прервано."))

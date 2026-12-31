@@ -52,7 +52,10 @@
 /obj/item/pet_capsule/proc/pet_capsule_triggered(atom/location_atom, is_in_hand = FALSE, mob/user = null)
 	//If pet has not been chosen yet
 	if (!pet_picked && is_in_hand && user != null)
-		new_name = input(user, "Новое Имя:", "Переименуйте своего питомца (Один раз за смену!)")
+		var/chosen_name = tgui_input_text(user, "Новое Имя:", "Переименуйте своего питомца (Один раз за смену!)", trim_input = FALSE)
+		if(isnull(chosen_name))
+			return
+		new_name = chosen_name
 		var/selected_icon = show_radial_menu(loc, loc , pet_icons,  radius = 42, require_near = TRUE)
 		switch(selected_icon)
 			if("Femclaw")

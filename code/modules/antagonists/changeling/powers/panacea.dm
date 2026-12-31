@@ -1,7 +1,7 @@
 /datum/action/changeling/panacea
 	name = "Anatomic Panacea"
-	desc = "Expels impurifications from our form; curing diseases, removing parasites, sobering us, purging toxins and radiation, and resetting our genetic code completely. Costs 20 chemicals."
-	helptext = "Can be used while unconscious."
+	desc = "Очищает организм от болезней и паразитов, отрезвляет, выводит токсины и радиацию, а также полностью сбрасывает наш генетический код. Стоимость: 20 ед. химикатов."
+	helptext = "Можно использовать без сознания."
 	button_icon_state = "panacea"
 	chemical_cost = 20
 	dna_cost = 2

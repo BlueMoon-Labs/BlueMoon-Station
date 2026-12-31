@@ -64,14 +64,26 @@
 	for(var/turf/closed/mineral/M in range(range, T))
 		if(M.scan_state)
 			minerals += M
-	if(LAZYLEN(minerals))
-		for(var/turf/closed/mineral/M in minerals)
-			var/obj/effect/temp_visual/mining_overlay/oldC = locate(/obj/effect/temp_visual/mining_overlay) in M
-			if(oldC)
-				qdel(oldC)
-			var/obj/effect/temp_visual/mining_overlay/C = new /obj/effect/temp_visual/mining_overlay(M)
-			C.icon_state = M.scan_state
-			C.push_buried_ore_images(scanner_user, T, range)
+	if(!length(minerals))
+		return
+
+	// Определяем наблюдателей один раз на импульс. Владелец может находиться внутри техники.
+	var/list/anchors = list()
+	if(isliving(scanner_user) && GET_CLIENT(scanner_user) && can_see_buried_ore(scanner_user))
+		anchors[GET_CLIENT(scanner_user)] = get_turf(scanner_user)
+	for(var/mob/living/viewer in range(range, T))
+		var/client/recipient = GET_CLIENT(viewer)
+		if(recipient && viewer != scanner_user && can_see_buried_ore(viewer))
+			anchors[recipient] = get_turf(viewer)
+
+	for(var/turf/closed/mineral/M as anything in minerals)
+		var/obj/effect/temp_visual/mining_overlay/old_overlay = locate(/obj/effect/temp_visual/mining_overlay) in M
+		if(old_overlay)
+			qdel(old_overlay)
+		var/obj/effect/temp_visual/mining_overlay/overlay = new(M)
+		overlay.icon_state = M.scan_state
+		for(var/client/recipient as anything in anchors)
+			overlay.show_buried_ore(recipient, anchors[recipient])
 
 /proc/can_see_buried_ore(mob/living/viewer)
 	if(!viewer)
@@ -108,29 +120,19 @@
 	buried_ore_images = null
 	return ..()
 
-/// World overlays cannot reach fully buried turfs; copy the icon onto meson-capable viewers.
-/obj/effect/temp_visual/mining_overlay/proc/push_buried_ore_images(mob/scanner_user, turf/center, scan_range)
-	var/turf/ore_turf = get_turf(src)
-	if(!ore_turf)
+// BYOND может не отрисовать image на скрытой скале. Привязываем метку к тайлу
+// под наблюдателем в момент импульса, чтобы она оставалась на жиле при движении.
+/obj/effect/temp_visual/mining_overlay/proc/show_buried_ore(client/recipient, turf/anchor)
+	if(!anchor || anchor.z != z)
 		return
-
-	var/list/mob/living/viewers = list()
-	if(scanner_user?.client)
-		viewers += scanner_user
-	for(var/mob/living/L in range(scan_range, center))
-		if(L.client)
-			viewers |= L
-
-	for(var/mob/living/L in viewers)
-		if(!L.client || !can_see_buried_ore(L))
-			continue
-		var/image/I = image(icon, ore_turf, icon_state)
-		I.pixel_x = -220
-		I.pixel_y = -220
-		I.appearance_flags = appearance_flags
-		I.layer = layer
-		I.plane = plane
-		L.client.images += I
-		LAZYSET(buried_ore_images, WEAKREF(L.client), I)
-		animate(I, alpha = 0, time = duration, easing = EASE_IN)
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), I, WEAKREF(L.client)), duration, TIMER_CLIENT_TIME)
+	var/image/marker = image(icon, anchor, icon_state, layer)
+	marker.pixel_x = pixel_x + (x - anchor.x) * world.icon_size
+	marker.pixel_y = pixel_y + (y - anchor.y) * world.icon_size
+	marker.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
+	marker.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	marker.plane = plane
+	recipient.images += marker
+	var/datum/weakref/client_ref = WEAKREF(recipient)
+	LAZYSET(buried_ore_images, client_ref, marker)
+	animate(marker, alpha = 0, time = duration, easing = EASE_IN)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), marker, client_ref), duration, TIMER_CLIENT_TIME)

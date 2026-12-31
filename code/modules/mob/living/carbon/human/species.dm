@@ -398,22 +398,19 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	var/obj/item/organ/stomach/stomach = C.getorganslot(ORGAN_SLOT_STOMACH)
 	var/obj/item/organ/tail/tail = C.getorganslot(ORGAN_SLOT_TAIL)
 
-	var/should_have_brain = !(HAS_TRAIT(C, TRAIT_DULLAHAN)) // do not mess with a dullahans brain
-	var/should_have_heart = !(NOBLOOD in species_traits)
+	var/is_dullahan = HAS_TRAIT(C, TRAIT_DULLAHAN)
+	var/should_have_heart = mutant_heart && !(NOBLOOD in species_traits)
 	var/should_have_lungs = ((TRAIT_AUXILIARY_LUNGS in inherent_traits) || !(TRAIT_NOBREATH in inherent_traits))
 	var/should_have_appendix = !(TRAIT_NOHUNGER in inherent_traits)
-	var/should_have_eyes = !(HAS_TRAIT(C, TRAIT_DULLAHAN)) // .. or their eyes
-	var/should_have_ears = TRUE
-	var/should_have_tongue = TRUE
 	var/should_have_liver = !(NOLIVER in species_traits)
 	var/should_have_stomach = !(NOSTOMACH in species_traits)
 	var/should_have_tail = mutanttail
 
-	if(brain && (replace_current || !should_have_brain))
-		if(!brain.decoy_override)//Just keep it if it's fake
-			brain.Remove(TRUE,TRUE)
-			QDEL_NULL(brain)
-	if(should_have_brain && !brain)
+	// Отделённая голова дуллахана хранит ссылку на его мозг.
+	if(!is_dullahan && brain && replace_current && !brain.decoy_override)
+		brain.Remove(TRUE, TRUE)
+		QDEL_NULL(brain)
+	if(!is_dullahan && !brain)
 		brain = new mutant_brain()
 		brain.Insert(C, TRUE, TRUE)
 
@@ -468,25 +465,31 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		tail = new mutanttail()
 		tail.Insert(C)
 
-	if(C.get_bodypart(BODY_ZONE_HEAD))
-		if(eyes && (replace_current || !should_have_eyes))
+	var/has_head = C.get_bodypart(BODY_ZONE_HEAD)
+	var/is_jelly = isjellyperson(C)
+	if(!is_dullahan && replace_current)
+		// Без головы заменяем только грудные органы слайма, в том числе при потере вида.
+		var/has_jelly_organs = is_jelly || istype(old_species, /datum/species/jelly)
+		if(eyes && (has_head || (has_jelly_organs && eyes.zone == BODY_ZONE_CHEST)))
 			eyes.Remove(TRUE)
 			QDEL_NULL(eyes)
-		if(should_have_eyes && !eyes)
+		if(ears && (has_head || (has_jelly_organs && ears.zone == BODY_ZONE_CHEST)))
+			ears.Remove(TRUE)
+			QDEL_NULL(ears)
+		if(tongue && (has_head || (has_jelly_organs && tongue.zone == BODY_ZONE_CHEST)))
+			tongue.Remove(TRUE)
+			QDEL_NULL(tongue)
+
+	if(!is_dullahan && (has_head || is_jelly))
+		if(!eyes)
 			eyes = new mutanteyes
 			eyes.Insert(C, TRUE)
 
-		if(ears && (replace_current || !should_have_ears))
-			ears.Remove(TRUE)
-			QDEL_NULL(ears)
-		if(should_have_ears && !ears)
+		if(!ears)
 			ears = new mutantears
 			ears.Insert(C)
 
-		if(tongue && (replace_current || !should_have_tongue))
-			tongue.Remove(TRUE)
-			QDEL_NULL(tongue)
-		if(should_have_tongue && !tongue)
+		if(!tongue)
 			tongue = new mutanttongue
 			tongue.Insert(C)
 
@@ -1009,7 +1012,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			if(!length(eyelid_color))
 				eyelid_color = "#ffffff"
 			// Глаза закрыты, когда носитель без сознания или мёртв.
-			var/eyes_closed = eyes_organ?.blink_enabled && eyelid_color && H.stat >= UNCONSCIOUS
+			var/eyes_closed = eyes_organ?.blink_animation && H.stat >= UNCONSCIOUS
 			if(eyes_closed)
 				// Затемнённый цвет кожи читается как опущенное веко.
 				var/list/closed_color = rgb2num(eyelid_color)
@@ -1023,7 +1026,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				left_eye.pixel_y += offset_features[OFFSET_EYES][2]
 				right_eye.pixel_x += offset_features[OFFSET_EYES][1]
 				right_eye.pixel_y += offset_features[OFFSET_EYES][2]
-			if(!hide_eye_overlay)
+			if(!hide_eye_overlay || (eyes_closed && !eyes_organ.clothing_hides_eyes()))
 				standing += left_eye
 				standing += right_eye
 			if(eyes_organ && !eyes_closed)
@@ -1031,7 +1034,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				if(LAZYLEN(eyelids))
 					standing += eyelids
 			else if(eyes_organ)
-				eyes_organ.stop_blinking()
+				eyes_organ.clear_eyelids(H)
 			// Свечение глаз — pixel-accurate glow copying the eye's exact icon/state/pixels
 			// via emissive_copy (BlueMoon white emissive convention against the lighting mask)
 			if(!hide_eye_overlay && !eyes_closed && has_emissive_part(H.dna?.features, "eyes"))
@@ -1127,6 +1130,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		for(var/bodypart in relevant_layers[layer])
 			var/datum/sprite_accessory/S = bodypart
 			var/part_layer = isnull(S.overlay_layer) ? -layernum : S.overlay_layer
+			if(S.overlay_layer_offsets)
+				part_layer += (S.overlay_layer_offsets[layertext] || 0)
 			var/mutable_appearance/accessory_overlay = mutable_appearance(S.icon, layer = part_layer)
 			accessory_overlay.category = S.mutable_category
 			bodypart = S.mutant_part_string || dna_feature_as_text_string[S]
@@ -1162,7 +1167,10 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			var/tertiary_string = advanced_color_system ? "[mutant_string]_tertiary" : "mcolor3"
 			//failsafe: if there's no value for any of these, set it to white
 			if(!H.dna.features[primary_string])
-				H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
+				if(advanced_color_system && isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют отдельный цвет хвоста.
+					H.dna.features[primary_string] = get_vox_tail_color(H.dna.features, FALSE)
+				else
+					H.dna.features[primary_string] = advanced_color_system ? H.dna.features["mcolor"] : "FFFFFF"
 			if(!H.dna.features[secondary_string])
 				H.dna.features[secondary_string] = advanced_color_system ? H.dna.features["mcolor2"] : "FFFFFF"
 			if(!H.dna.features[tertiary_string])
@@ -1176,6 +1184,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 						if(MUTCOLORS)
 							if(fixed_mut_color)
 								accessory_overlay.color = "#[fixed_mut_color]"
+							else if(isvox(H) && mutant_string == "tail") // Bluemoon ADD: Хвосты вокса используют свой цвет, независимый от красителя тела.
+								accessory_overlay.color = "#[get_vox_tail_color(H.dna.features, advanced_color_system)]"
 							else
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 						if(MUTCOLORS2)
@@ -1190,17 +1200,23 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 
 						if(MATRIXED)
+							// In basic coloring, opt-in matrix accessories use their dedicated single-color preference.
+							var/legacy_matrix_color
+							if(!advanced_color_system && S.use_advanced_matrix_palette)
+								var/legacy_color_key = GLOB.colored_mutant_parts[bodypart]
+								if(legacy_color_key)
+									legacy_matrix_color = H.dna.features[legacy_color_key]
 							var/list/accessory_colorlist = list()
 							if(S.matrixed_sections == MATRIX_RED || S.matrixed_sections == MATRIX_RED_GREEN || S.matrixed_sections == MATRIX_RED_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[primary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[primary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							if(S.matrixed_sections == MATRIX_GREEN || S.matrixed_sections == MATRIX_RED_GREEN || S.matrixed_sections == MATRIX_GREEN_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[secondary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[secondary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							if(S.matrixed_sections == MATRIX_BLUE || S.matrixed_sections == MATRIX_RED_BLUE || S.matrixed_sections == MATRIX_GREEN_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[tertiary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[tertiary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							accessory_colorlist += husk ? list(0, 0, 0) : list(0, 0, 0, hair_alpha)
@@ -1420,7 +1436,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 	return
 
 /datum/species/proc/can_equip(obj/item/I, slot, disable_warning, mob/living/carbon/human/H, bypass_equip_delay_self = FALSE, clothing_check = FALSE, list/return_warning)
-	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && isrobotic(H) && !H.synth_outfit_equipping)
+	if(istype(I, /obj/item/radio/headset) && (slot in list(ITEM_SLOT_EARS_LEFT, ITEM_SLOT_EARS_RIGHT)) && (isrobotic(H) || H.synth_radio) && !H.synth_outfit_equipping)
 		if(return_warning)
 			return_warning[1] = span_warning("Синтетики используют встроенную радиосистему, гарнитура им не нужна.")
 		return FALSE
@@ -1633,7 +1649,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 				if(return_warning)
 					return_warning[1] = "You somehow have a suit with no defined allowed items for suit storage, stop that."
 				return FALSE
-			if(I.w_class > WEIGHT_CLASS_BULKY)
+			if(I.w_class > WEIGHT_CLASS_BULKY && !(I.slot_flags & ITEM_SLOT_SUITSTORE))
 				if(return_warning)
 					return_warning[1] = "The [I.name] is too big to attach."
 				return FALSE
@@ -2649,7 +2665,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			H.burn_blood(H.getFireLoss() - burn_before)
 		if(TOX)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.tox_mod
-			H.adjustToxLoss(damage_amount)
+			return !!H.adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
 			var/damage_amount = forced ? damage : damage * hit_percent * H.physiology.oxy_mod
 			H.adjustOxyLoss(damage_amount)

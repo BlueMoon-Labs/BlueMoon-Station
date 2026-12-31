@@ -11,6 +11,9 @@ SUBSYSTEM_DEF(machines)
 	/// All machines, not just those that are processing.
 	VAR_PRIVATE/list/all_machines = list()
 
+	/// Кэш объединённых списков машин для повторных запросов по базовому типу.
+	VAR_PRIVATE/list/machines_by_subtype_cache = list()
+
 	var/list/processing = list()
 	var/list/currentrun = list()
 	///List of all powernets on the server.
@@ -90,6 +93,7 @@ SUBSYSTEM_DEF(machines)
 /datum/controller/subsystem/machines/proc/register_machine(obj/machinery/machine)
 	LAZYADD(machines_by_type[machine.type], machine)
 	all_machines |= machine
+	machines_by_subtype_cache.Cut()
 
 /// Removes a machine from the machine subsystem; should only be called by the machine itself inside Destroy.
 /datum/controller/subsystem/machines/proc/unregister_machine(obj/machinery/machine)
@@ -98,6 +102,7 @@ SUBSYSTEM_DEF(machines)
 	if(!length(existing))
 		machines_by_type -= machine.type
 	all_machines -= machine
+	machines_by_subtype_cache.Cut()
 
 /// Gets a list of all machines that are either the passed type or a subtype.
 /datum/controller/subsystem/machines/proc/get_machines_by_type_and_subtypes(obj/machinery/machine_type)
@@ -105,12 +110,15 @@ SUBSYSTEM_DEF(machines)
 		machine_type = machine_type.type
 	if(!ispath(machine_type, /obj/machinery))
 		CRASH("called get_machines_by_type_and_subtypes with a non-machine type [machine_type]")
-	var/list/machines = list()
-	for(var/next_type in typesof(machine_type))
-		var/list/found_machines = machines_by_type[next_type]
-		if(found_machines)
-			machines += found_machines
-	return machines
+	var/list/cached_machines = machines_by_subtype_cache[machine_type]
+	if(!cached_machines)
+		cached_machines = list()
+		for(var/next_type in typesof(machine_type))
+			var/list/found_machines = machines_by_type[next_type]
+			if(found_machines)
+				cached_machines += found_machines
+		machines_by_subtype_cache[machine_type] = cached_machines
+	return cached_machines.Copy()
 
 /// Gets a list of all machines that are the exact passed type.
 /datum/controller/subsystem/machines/proc/get_machines_by_type(obj/machinery/machine_type)

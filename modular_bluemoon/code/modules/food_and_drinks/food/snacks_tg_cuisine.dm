@@ -133,6 +133,173 @@
 	slices_num = 0
 	list_reagents = list(/datum/reagent/consumable/nutriment = 7, /datum/reagent/consumable/nutriment/protein = 5, /datum/reagent/consumable/nutriment/vitamin = 2)
 
+/obj/item/reagent_containers/food/snacks/salad/gumbo/scaleburn
+	name = "scaleburn gumbo"
+	desc = "Острый густой суп с мясом унатха, перцем и рисом."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "scaleburn_gumbo"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/protein = 4)
+	bonus_reagents = list(/datum/reagent/consumable/capsaicin = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("острый перец" = 2, "мясо унатха" = 2, "рис" = 1)
+	foodtype = MEAT | VEGETABLES | GRAIN
+
+/obj/item/reagent_containers/food/snacks/stuffed_eggplant/dionaea_garden
+	name = "dionaea garden bake"
+	desc = "Запечённый баклажан с растительным мясом дионы, сыром и свежими травами."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "dionaea_garden"
+	slice_path = null
+	slices_num = 0
+	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 6)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 4)
+	tastes = list("печёный баклажан" = 2, "свежие травы" = 2, "растительная начинка" = 2)
+	foodtype = VEGETABLES | DAIRY
+
+/obj/item/reagent_containers/food/snacks/goliathcalamari/moth_crisps
+	name = "mothwing crunch"
+	desc = "Хрустящие ломтики мяса моли в пряной панировке."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "mothwing_crunch"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2)
+	tastes = list("хрустящая корочка" = 2, "мясо моли" = 2, "перец" = 1)
+	foodtype = MEAT | FRIED
+
+/obj/item/reagent_containers/food/snacks/salad/ethereal_spark_bowl
+	name = "ethereal spark bowl"
+	desc = "Рисовая миска с мясом этериала и кисло-сладкой заправкой."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "ethereal_spark_bowl"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 9, /datum/reagent/consumable/nutriment/protein = 4)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("рис" = 2, "искристое мясо" = 2, "кисло-сладкий соус" = 1)
+	foodtype = MEAT | GRAIN
+
+/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/teshari
+	name = "teshari meat"
+	desc = "Кусок свежего мяса тешари. Пахнет сладковато и немного перьями."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "teshari_meat"
+	cooked_type = null
+	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/protein = 3)
+	filling_color = "#b87558"
+	tastes = list("сладкое мясо" = 1, "перья" = 1)
+	foodtype = MEAT | RAW
+
+/obj/item/reagent_containers/food/snacks/salad/teshari_moon_pilaf
+	name = "teshari moon pilaf"
+	desc = "Душистый рис с мясом тешари, грибами и луком."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "teshari_moon_pilaf"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 11, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("рис" = 2, "мясо тешари" = 2, "грибы" = 1, "лук" = 1)
+	foodtype = MEAT | GRAIN | VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/teshari_thanksgiving_turkey
+	name = "teshari thanksgiving turkey"
+	desc = "Пышно запечённая тешари с картофелем, кукурузой и травами к праздничному столу."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "teshari_thanksgiving_turkey"
+	slice_path = null
+	slices_num = 0
+	list_reagents = list(/datum/reagent/consumable/nutriment = 16, /datum/reagent/consumable/nutriment/protein = 9)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3)
+	tastes = list("запечённое мясо тешари" = 3, "картофель" = 2, "кукуруза" = 1, "травы" = 1)
+	foodtype = MEAT | VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/salad/crew_hearth_stew
+	name = "crew hearth stew"
+	desc = "Сытное рагу из человеческого мяса, картофеля и грибов."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "crew_hearth_stew"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 11, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("мясо" = 2, "картофель" = 2, "грибы" = 1)
+	foodtype = MEAT | VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/mammal_herb_roast
+	name = "mammal herb roast"
+	desc = "Запечённое мясо антропоморфа с травами и золотистым картофелем."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "mammal_herb_roast"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/protein = 6)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("жареное мясо" = 3, "травы" = 2, "картофель" = 1)
+	foodtype = MEAT | VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/shadekin
+	name = "shadekin meat"
+	desc = "Тёмный кусок мяса шейдокина, холодный даже после разделки."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "shadekin_meat"
+	cooked_type = null
+	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/protein = 3)
+	filling_color = "#39284d"
+	tastes = list("ночь" = 2, "мясо" = 1)
+	foodtype = MEAT | RAW
+
+/obj/item/reagent_containers/food/snacks/salad/shadekin_night_roast
+	name = "shadekin night roast"
+	desc = "Тёмное жаркое с грибами и пряными травами — любимое блюдо шейдокинов."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "shadekin_night_roast"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 12, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("ночное мясо" = 2, "грибы" = 2, "пряные травы" = 1)
+	foodtype = MEAT | VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/kebab/shadekin
+	name = "shadekin shadow skewer"
+	desc = "Шашлычок из мяса шейдокина с грибами и острым перцем."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "shadekin_shadow_skewer"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 9, /datum/reagent/consumable/nutriment/protein = 4)
+	bonus_reagents = list(/datum/reagent/consumable/capsaicin = 2)
+	tastes = list("ночное мясо" = 2, "грибы" = 1, "острый перец" = 1)
+	foodtype = MEAT
+
+/obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/abductor
+	name = "abductor meat"
+	desc = "Плотный кусок мяса абдуктора с холодным металлическим блеском."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "abductor_meat"
+	cooked_type = null
+	list_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/protein = 4)
+	filling_color = "#8a9ab5"
+	tastes = list("мясо" = 1, "металл" = 1)
+	foodtype = MEAT | RAW
+
+/obj/item/reagent_containers/food/snacks/soup/vox_aurora_ramen
+	name = "vox aurora ramen"
+	desc = "Горячий рамэн с мясом вокса, чесноком и зеленью."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "vox_aurora_ramen"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/protein = 4)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 2)
+	tastes = list("рамэн" = 2, "мясо вокса" = 2, "чеснок" = 1)
+	foodtype = MEAT | GRAIN | TOXIC
+
+/obj/item/reagent_containers/food/snacks/salad/dionaea_sunroot_terrine
+	name = "dionaea sunroot terrine"
+	desc = "Запечённая овощная террина с растительным мясом дионы и корнеплодами."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "dionaea_sunroot_terrine"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 11, /datum/reagent/consumable/nutriment/vitamin = 5)
+	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 3)
+	tastes = list("растительная начинка" = 2, "корнеплоды" = 2, "травы" = 1)
+	foodtype = VEGETABLES
+
+/obj/item/reagent_containers/food/snacks/abductor_plasma_fritter
+	name = "abductor plasma fritter"
+	desc = "Хрустящая жареная котлета из мяса абдуктора с плазменной пылью."
+	icon = 'modular_bluemoon/icons/obj/food/tg_cuisine.dmi'
+	icon_state = "abductor_plasma_fritter"
+	list_reagents = list(/datum/reagent/consumable/nutriment = 9, /datum/reagent/consumable/nutriment/protein = 5)
+	bonus_reagents = list(/datum/reagent/consumable/capsaicin = 1)
+	tastes = list("хрустящая корочка" = 2, "мясо абдуктора" = 2, "плазма" = 1)
+	foodtype = MEAT | FRIED
+
 /obj/item/reagent_containers/food/snacks/falafel
 	name = "falafel"
 	desc = "Хрустящие шарики из бобов, зелени, лука и чеснока, обжаренные во фритюре."

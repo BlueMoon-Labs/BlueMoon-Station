@@ -231,7 +231,7 @@
 	for(var/obj/item/paper/requisition in get_turf(console))
 		qdel(requisition)
 
-/// Консоль запросов кладёт заявку с причиной из окна в очередь заявок.
+// CI: консоль заявок только принимает заявки; одобрение для сотрудников доступно на консоли снабжения.
 /datum/unit_test/economy_ui_cargo/request_console/Run()
 	var/obj/machinery/computer/cargo/request/console = allocate(/obj/machinery/computer/cargo/request)
 	var/mob/living/carbon/human/doctor = make_staff(ACCOUNT_MED, list(ACCESS_MEDICAL))
@@ -241,8 +241,22 @@
 	TEST_ASSERT_EQUAL(length(SSshuttle.shoppinglist), 0, "Консоль запросов не кладёт в корзину")
 	var/datum/supply_order/request = SSshuttle.requestlist[1]
 	TEST_ASSERT_EQUAL(request.reason, "Ремонт палаты", "Причина из окна без разметки")
-	press(doctor, console, "approve", list("id" = "[request.id]"))
-	TEST_ASSERT(request in SSshuttle.requestlist, "Консоль запросов одобрила заявку")
+	var/mob/living/carbon/human/engineer = make_staff(ACCOUNT_ENG, list(ACCESS_ENGINE))
+	TEST_ASSERT(!console.ui_data(engineer)["can_approve_requests"], "Консоль заявок разрешает одобрение")
+	press(engineer, console, "approve", list("id" = "[request.id]", "allow_staff" = TRUE))
+	press(engineer, console, "deny", list("id" = "[request.id]"))
+	press(engineer, console, "denyall")
+	TEST_ASSERT(request in SSshuttle.requestlist, "Консоль заявок позволила решить заявку")
+	var/obj/machinery/computer/cargo/supply = allocate(/obj/machinery/computer/cargo)
+	TEST_ASSERT(supply.ui_data(engineer)["can_approve_requests"], "Снабжение не разрешает сотруднику другого отдела одобрение")
+	var/mob/living/carbon/human/visitor = allocate(/mob/living/carbon/human)
+	press(visitor, supply, "approve", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.requestlist, "Без счёта сотрудника заявку одобрили")
+	press(engineer, supply, "approve", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.shoppinglist, "Инженер не одобрил общую заявку медика")
+	TEST_ASSERT(!(request in SSshuttle.requestlist), "Одобренная заявка осталась ждать решения")
+	press(engineer, console, "remove", list("id" = "[request.id]"))
+	TEST_ASSERT(request in SSshuttle.shoppinglist, "Консоль заявок разрешила менять корзину")
 	var/datum/trade_partner/traders = SSmarket.get_partner("free_traders")
 	traders.unlocked = TRUE
 	console.emag_act(doctor)
@@ -888,19 +902,23 @@
 	TEST_ASSERT(!(other in SSmarket.bundles), "Просроченная пачка снята")
 	TEST_ASSERT(!SSshuttle.supply_packs[/datum/supply_pack/bundle], "Тип пачки не попал в каталог")
 
-/// Пачка скупки собрана для одного отдела из его каталога, первым - то, что отделу нужно сейчас; канал отдела слышит о ней не чаще BUNDLE_RADIO_COOLDOWN. За бюджет отдела её берёт глава из окна бюджета или снабжения, без денег в бюджете - нет; рядовой сотрудник и глава чужого отдела - нет.
+// Пачку из каталога отдела берёт его глава. Для оплаты должно хватать денег отдела с учётом доплаты снабжения.
 /datum/unit_test/economy_ui_cargo/bundle_department
 	var/saved_medical_balance
+	var/saved_cargo_balance
 
 /datum/unit_test/economy_ui_cargo/bundle_department/New()
 	. = ..()
 	var/datum/economy_department/medical = SSeconomy.get_department(ACCOUNT_MED)
 	saved_medical_balance = medical.account.account_balance
+	var/datum/bank_account/cargo_budget = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	saved_cargo_balance = cargo_budget.account_balance
 	medical.bundle_notice_cooldown = 0
 
 /datum/unit_test/economy_ui_cargo/bundle_department/Destroy()
 	var/datum/economy_department/medical = SSeconomy.get_department(ACCOUNT_MED)
 	econ_test_set_balance(medical.account, saved_medical_balance)
+	econ_test_set_balance(SSeconomy.get_dep_account(ACCOUNT_CAR), saved_cargo_balance)
 	medical.bundle_notice_cooldown = 0
 	return ..()
 
@@ -944,9 +962,12 @@
 	TEST_ASSERT_NOTNULL(find_entry(app.budget_data(chief)["bundles"], "uid", bundle.uid), "Окно бюджета медицины не видит её пачку")
 	TEST_ASSERT_NULL(find_entry(app.budget_data(engineering_chief)["bundles"], "uid", bundle.uid), "Окно бюджета инженерии видит пачку медицины")
 
+	var/datum/bank_account/cargo_budget = SSeconomy.get_dep_account(ACCOUNT_CAR)
+	econ_test_set_balance(cargo_budget, 0)
 	econ_test_set_balance(medical.account, bundle.price - 1)
 	press(chief, console, "buy_bundle", list("uid" = "[bundle.uid]", "budget" = 1))
-	TEST_ASSERT(bundle in SSmarket.bundles, "Пачку взяли без денег в бюджете")
+	TEST_ASSERT(bundle in SSmarket.bundles, "Пачку взяли при нехватке денег в обоих бюджетах")
+	TEST_ASSERT_EQUAL(medical.account.account_balance, bundle.price - 1, "Отказ списал деньги медбея")
 	econ_test_set_balance(medical.account, bundle.price + 100)
 	var/orders_before = length(SSshuttle.shoppinglist)
 	press(doctor, request_console, "buy_bundle", list("uid" = "[bundle.uid]", "budget" = 1))
@@ -990,7 +1011,8 @@
 	var/datum/supply_order/order = SSshuttle.shoppinglist[length(SSshuttle.shoppinglist)]
 	TEST_ASSERT_EQUAL(order.pack, bundle, "В корзине не та пачка")
 	TEST_ASSERT(findtext(bundle.taken_by, "за бюджет снабжения"), "Не записано, как взяли пачку: [bundle.taken_by]")
-	var/obj/structure/closet/crate/crate = order.generate(run_loc_floor_bottom_left)
+	// Проверяем комплектацию до случайной потери груза при создании накладной.
+	var/obj/structure/closet/crate/crate = order.pack.generate(run_loc_floor_bottom_left, order.delivery_account())
 	allocated += crate
 	TEST_ASSERT(istype(crate, /obj/structure/closet/crate/secure) && !istype(crate, /obj/structure/closet/crate/secure/owned), "Ящик пачки не запертый ящик снабжения: [crate.type]")
 	TEST_ASSERT(crate.locked, "Ящик пачки приехал открытым")

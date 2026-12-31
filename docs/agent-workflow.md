@@ -58,7 +58,7 @@ OpenCode объединяет инструкции без автоматичес
 
 ## Команды проверки
 
-Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1689 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. На Linux Node-обёртка по умолчанию использует системный `node` без проверки версии; проверь её самостоятельно или задай `TG_BOOTSTRAP_NODE_LINUX=1` для закреплённого Linux x64 Node. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
+Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1693 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. На Linux Node-обёртка по умолчанию использует системный `node` без проверки версии; проверь её самостоятельно или задай `TG_BOOTSTRAP_NODE_LINUX=1` для закреплённого Linux x64 Node. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
 
 | Цель | Windows PowerShell/CMD | Bash/Linux |
 | --- | --- | --- |
@@ -96,6 +96,8 @@ OpenCode объединяет инструкции без автоматичес
 git diff --check
 python tools/ci/check_dme_order.py tgstation.dme
 python tools/ci/check_interaction_privacy.py
+python -m tools.ci.check_native_prompts
+python -m unittest tools.ci.test_native_prompts
 python tools/json_verifier.py <changed.json>
 python -m tools.maplint.source --baseline tools/maplint/baseline.json <changed.dmm>
 node --test tools/loadout_crypto/crypto.test.cjs

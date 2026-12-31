@@ -4,7 +4,7 @@ GLOBAL_LIST_INIT(abductor_gear, subtypesof(/datum/abductor_gear))
 	/// Name of the gear
 	var/name = "Generic Abductor Gear"
 	/// Description of the gear
-	var/description = "Generic description."
+	var/description = "Общее описание."
 	/// Unique ID of the gear
 	var/id = "abductor_generic"
 	/// Credit cost of the gear
@@ -16,46 +16,46 @@ GLOBAL_LIST_INIT(abductor_gear, subtypesof(/datum/abductor_gear))
 
 /datum/abductor_gear/agent_helmet
 	name = "Agent Helmet"
-	description = "Abduct with style - spiky style. Prevents digital tracking."
+	description = "Похищайте со стилем — колючим стилем. Защищает от цифрового отслеживания."
 	id = "agent_helmet"
 	build_path = /obj/item/clothing/head/helmet/abductor
 
 /datum/abductor_gear/agent_vest
 	name = "Agent Vest"
-	description = "A vest outfitted with advanced stealth technology. It has two modes - combat and stealth."
+	description = "Жилет с продвинутой системой маскировки. Имеет два режима: боевой и скрытный."
 	id = "agent_vest"
 	build_path = /obj/item/clothing/suit/armor/abductor/vest
 
 /datum/abductor_gear/radio_silencer
 	name = "Radio Silencer"
-	description = "A compact device used to shut down communications equipment."
+	description = "Компактное устройство для отключения средств связи."
 	id = "radio_silencer"
 	build_path = /obj/item/abductor/silencer
 
 /datum/abductor_gear/science_tool
 	name = "Science Tool"
-	description = "A dual-mode tool for retrieving specimens and scanning appearances. Scanning can be done through cameras."
+	description = "Двухрежимный инструмент для захвата образцов и сканирования внешности. Сканировать можно через камеры."
 	id = "science_tool"
 	build_path = /obj/item/abductor/gizmo
 
 /datum/abductor_gear/advanced_baton
 	name = "Advanced Baton"
-	description = "A quad-mode baton used for incapacitation and restraining of specimens."
+	description = "Четырёхрежимная дубинка для обездвиживания и сдерживания подопытных."
 	id = "advanced_baton"
 	cost = 2
 	build_path = /obj/item/abductor/baton //does not exist?
 
 /datum/abductor_gear/superlingual_matrix
 	name = "Superlingual Matrix"
-	description = "A mysterious structure that allows for instant communication between users. Pretty impressive until you need to eat something."
+	description = "Загадочное устройство для мгновенной связи между пользователями. Впечатляет, пока вам не понадобится поесть."
 	id = "superlingual_matrix"
 	build_path = /obj/item/organ/tongue/abductor
 	category = "Advanced Gear"
 
 /datum/abductor_gear/mental_interface
 	name = "Mental Interface Device"
-	description = "A dual-mode tool for directly communicating with sentient brains. It can be used to send a direct message to a target, \
-				or to send a command to a test subject with a charged gland."
+	description = "Двухрежимное устройство для прямой связи с разумом. Позволяет отправить сообщение цели \
+			или приказать подопытному с заряженной железой выполнить команду."
 	id = "mental_interface"
 	cost = 2
 	build_path = /obj/item/abductor/mind_device
@@ -63,7 +63,7 @@ GLOBAL_LIST_INIT(abductor_gear, subtypesof(/datum/abductor_gear))
 
 /datum/abductor_gear/reagent_synthesizer
 	name = "Reagent Synthesizer"
-	description = "Synthesizes a variety of reagents using proto-matter."
+	description = "Синтезирует различные реагенты из протоматерии."
 	id = "reagent_synthesizer"
 	cost = 2
 	build_path = /obj/item/abductor_machine_beacon/chem_dispenser
@@ -71,8 +71,8 @@ GLOBAL_LIST_INIT(abductor_gear, subtypesof(/datum/abductor_gear))
 
 /datum/abductor_gear/shrink_ray
 	name = "Shrink Ray Blaster"
-	description = "This is a piece of frightening alien tech that enhances the magnetic pull of atoms in a localized space to temporarily make an object shrink. \
-				That or it's just space magic. Either way, it shrinks stuff."
+	description = "Жуткая инопланетная технология усиливает магнитное притяжение атомов в небольшой области и временно уменьшает предметы. \
+			Или это просто космическая магия. Как бы то ни было, вещи становятся меньше."
 	id = "shrink_ray"
 	cost = 2
 	build_path = /obj/item/gun/energy/shrink_ray

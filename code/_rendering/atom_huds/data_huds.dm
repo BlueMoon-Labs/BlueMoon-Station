@@ -335,13 +335,19 @@
 		return
 	holder.pixel_y = get_hud_pixel_offset(icon, icon_state, dir)
 	holder.icon_state = "hudno_id"
+	var/static/list/hud_job_states
+	if(isnull(hud_job_states))
+		hud_job_states = icon_states('icons/mob/hud.dmi')
 	var/obj/item/card/id/id_card = wear_id?.GetID() || wear_neck?.GetID()
 	if(id_card)
 		var/obj/item/card_sticker/vanguard/specialization = id_card.get_hud_sticker()
 		if(istype(specialization) && specialization.special_assignment)
 			holder.icon_state = specialization.special_assignment
 		else
-			holder.icon_state = "hud[ckey(id_card.get_job_name())]"
+			var/hud_state = "hud[ckey(id_card.get_job_name())]"
+			if(!(hud_state in hud_job_states))
+				hud_state = SECHUD_UNKNOWN
+			holder.icon_state = hud_state
 	sec_hud_set_security_status()
 
 /mob/living/proc/sec_hud_set_implants()

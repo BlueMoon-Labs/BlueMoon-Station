@@ -392,3 +392,31 @@
 	matrixed_sections = MATRIX_RED
 
 /*******************************************/
+
+
+// Crescent Leaf Tail: separate static and wagging states share the same RGB palette.
+/datum/sprite_accessory/tails/lizard/crescentleaf
+	name = "Dragon (Crescent Fin)"
+	icon = 'modular_bluemoon/icons/mob/lizard_tails64x32.dmi'
+	icon_state = "crescentleaf"
+	dimension_x = 64
+	dimension_y = 32
+	center = TRUE
+	overlay_layer_offsets = list("FRONT" = 0.1)
+	color_src = MATRIXED
+	matrixed_sections = MATRIX_ALL
+	do_colouration = TRUE
+	recommended_species = list(SPECIES_LIZARD)
+
+/datum/sprite_accessory/tails_animated/lizard/crescentleaf
+	name = "Dragon (Crescent Fin)"
+	icon = 'modular_bluemoon/icons/mob/lizard_tails64x32.dmi'
+	icon_state = "crescentleaf"
+	dimension_x = 64
+	dimension_y = 32
+	center = TRUE
+	overlay_layer_offsets = list("FRONT" = 0.1)
+	color_src = MATRIXED
+	matrixed_sections = MATRIX_ALL
+	do_colouration = TRUE
+	recommended_species = list(SPECIES_LIZARD)

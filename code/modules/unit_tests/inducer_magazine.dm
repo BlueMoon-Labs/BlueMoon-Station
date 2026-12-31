@@ -3,7 +3,7 @@
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
 	var/obj/item/inducer/sci/combat/inducer = allocate(/obj/item/inducer/sci/combat)
 	var/obj/item/ammo_box/magazine/recharge/vanguard/magazine = allocate(/obj/item/ammo_box/magazine/recharge/vanguard, get_step(user, EAST))
-	QDEL_LIST(magazine.stored_ammo)
+	magazine.stored_ammo.Cut()
 	user.put_in_active_hand(inducer)
 	var/charge_before = inducer.cell.charge
 
@@ -16,7 +16,7 @@
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
 	var/obj/item/inducer/sci/combat/inducer = allocate(/obj/item/inducer/sci/combat)
 	var/obj/item/gun/ballistic/automatic/laser/vanguard/gun = allocate(/obj/item/gun/ballistic/automatic/laser/vanguard, get_step(user, EAST))
-	QDEL_LIST(gun.magazine.stored_ammo)
+	gun.magazine.stored_ammo.Cut()
 	QDEL_NULL(gun.chambered)
 	TEST_ASSERT(!gun.can_shoot(), "test premise: разряженная пушка не стреляет")
 	user.put_in_active_hand(inducer)
@@ -31,7 +31,7 @@
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
 	var/obj/item/inducer/inducer = allocate(/obj/item/inducer)
 	var/obj/item/ammo_box/magazine/recharge/vanguard/magazine = allocate(/obj/item/ammo_box/magazine/recharge/vanguard, get_step(user, EAST))
-	QDEL_LIST(magazine.stored_ammo)
+	magazine.stored_ammo.Cut()
 	user.put_in_active_hand(inducer)
 
 	inducer.melee_attack_chain(user, magazine)

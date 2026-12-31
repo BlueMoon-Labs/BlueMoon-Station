@@ -202,9 +202,6 @@
 				I.power_fail()
 
 /obj/item/electronic_assembly/interact(mob/user, circuit)
-	if(user?.client?.prefs?.ie_classic_circuit_ui)
-		ie_legacy_ui_interact(user, circuit)
-		return
 	ui_interact(user, circuit)
 
 /obj/item/electronic_assembly/Topic(href, href_list)
@@ -226,13 +223,6 @@
 		return
 
 	if(!check_interactivity(usr))
-		return
-
-	if(href_list["ie_ui_mode"] == "tgui")
-		if(usr.client?.prefs)
-			usr.client.prefs.ie_classic_circuit_ui = FALSE
-		SStgui.close_uis(src)
-		ui_interact(usr, null)
 		return
 
 	if(href_list["rename"])
@@ -301,7 +291,10 @@
 
 		// Adjust the position
 		if(href_list["change_pos"])
-			var/new_pos = max(input(usr,"Write the new number","New position") as num,1)
+			var/new_pos = tgui_input_number(usr, "Введите новый номер.", "Новая позиция")
+			if(isnull(new_pos))
+				return
+			new_pos = max(new_pos, 1)
 
 			if(new_pos > assembly_components.len)
 				new_pos = assembly_components.len
@@ -337,7 +330,7 @@
 	if(!check_interactivity(M))
 		return
 
-	var/input = reject_bad_name(input("What do you want to name this?", "Rename", src.name) as null|text, TRUE)
+	var/input = reject_bad_name(tgui_input_text(usr, "Как вы хотите это назвать?", "Переименование", src.name, trim_input = FALSE), TRUE)
 	if(!check_interactivity(M))
 		return
 	if(src && input)
@@ -499,9 +492,9 @@
 	var/type_to_use
 
 	if(!sealed)
-		type_to_use = input("What would you like to do?","[src] type setting") as null|anything in list("repair", "seal")
+		type_to_use = tgui_input_list(usr, "Что вы хотите сделать?", "Настройка: [src]", list("repair", "seal"), localize = TRUE)
 	else
-		type_to_use = input("What would you like to do?","[src] type setting") as null|anything in list("repair", "unseal")
+		type_to_use = tgui_input_list(usr, "Что вы хотите сделать?", "Настройка: [src]", list("repair", "unseal"), localize = TRUE)
 
 	switch(type_to_use)
 		if("repair")
@@ -611,7 +604,7 @@
 			if(input_selection.len == 1)
 				choice = input_selection[input_selection[1]]
 			else
-				var/selection = input(user, "Where do you want to insert that item?", "Interaction") as null|anything in input_selection
+				var/selection = tgui_input_list(user, "Куда вставить этот предмет?", "Взаимодействие", input_selection)
 				if(!check_interactivity(user))
 					return ..()
 				if(selection)
@@ -658,7 +651,7 @@
 		if(input_selection.len ==1)
 			choice = input_selection[input_selection[1]]
 		else
-			var/selection = input(user, "What do you want to interact with?", "Interaction") as null|anything in input_selection
+			var/selection = tgui_input_list(user, "С чем вы хотите взаимодействовать?", "Взаимодействие", input_selection)
 			if(!check_interactivity(user))
 				return
 			if(selection)

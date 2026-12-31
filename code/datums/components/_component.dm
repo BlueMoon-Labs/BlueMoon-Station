@@ -179,34 +179,59 @@
   * * override If a previous registration exists you must explicitly set this
   */
 /datum/proc/RegisterSignal(datum/target, sig_type_or_types, proctype, override = FALSE)
-	if(QDELETED(src) || QDELETED(target))
+	if(!src || src.gc_destroyed || !target || target.gc_destroyed)
 		return
 
 	var/list/procs = signal_procs
 	if(!procs)
 		signal_procs = procs = list()
-	if(!procs[target])
-		procs[target] = list()
+	var/list/target_procs = procs[target]
+	if(!target_procs)
+		target_procs = list()
+		procs[target] = target_procs
 	var/list/lookup = target.comp_lookup
 	if(!lookup)
 		target.comp_lookup = lookup = list()
 
-	var/list/sig_types = islist(sig_type_or_types) ? sig_type_or_types : list(sig_type_or_types)
-	for(var/sig_type in sig_types)
-		if(!override && procs[target][sig_type])
+	// Одиночный сигнал — самый частый путь; не создаём под него list() на каждый вызов.
+	if(islist(sig_type_or_types))
+		for(var/sig_type in sig_type_or_types)
+			if(!override && target_procs[sig_type])
+				stack_trace("[sig_type] overridden. Use override = TRUE to suppress this warning")
+
+			target_procs[sig_type] = proctype
+
+			var/registered = lookup[sig_type]
+			if(!registered) // Nothing has registered here yet
+				lookup[sig_type] = src
+			else if(registered == src) // We already registered here
+				continue
+			else if(!length(registered)) // One other thing registered here
+				var/previous_listener = registered
+				registered = list()
+				registered[previous_listener] = TRUE
+				lookup[sig_type] = registered
+				registered[src] = TRUE
+			else // Many other things have registered here
+				registered[src] = TRUE
+	else
+		var/sig_type = sig_type_or_types
+		var/existing_proc = target_procs[sig_type]
+		if(existing_proc && !override)
 			stack_trace("[sig_type] overridden. Use override = TRUE to suppress this warning")
 
-		procs[target][sig_type] = proctype
+		target_procs[sig_type] = proctype
 
-		if(!lookup[sig_type]) // Nothing has registered here yet
+		var/registered = lookup[sig_type]
+		if(!registered)
 			lookup[sig_type] = src
-		else if(lookup[sig_type] == src) // We already registered here
-			continue
-		else if(!length(lookup[sig_type])) // One other thing registered here
-			lookup[sig_type] = list(lookup[sig_type]=TRUE)
-			lookup[sig_type][src] = TRUE
-		else // Many other things have registered here
-			lookup[sig_type][src] = TRUE
+		else if(registered != src)
+			if(!length(registered))
+				var/previous_listener = registered
+				registered = list()
+				registered[previous_listener] = TRUE
+				lookup[sig_type] = registered
+			registered[src] = TRUE
 
 	signal_enabled = TRUE
 

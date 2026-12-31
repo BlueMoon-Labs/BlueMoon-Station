@@ -103,15 +103,23 @@
 	name = "unfertilized egg of the queen of terror"
 	desc = "Мёртвое, но ещё тёплое яйцо паука ужаса. Для вывода выводка не годится, но на чёрном рынке такое ценят. Яйцо королевы пауков ужаса. Такое не часто достаётся живым."
 
-//WHITE-STEEL: обрывки биоматерии некроморфов для баунти-вендора.
 /obj/item/broken/necromorph_biomass
-	name = "a fragment of necromorph biomatter"
-	desc = "Кусок адаптивной ткани, вырезанный из некроморфа. Ещё шевелится."
-	icon = 'modular_bluemoon/icons/mob/necros.dmi'
-	icon_state = "BurstedStanding"
+	name = "tear out necromorph blades"
+	desc = "Более-менее целые лезвия некроморфов. Что то да стоят на чёрном рынке."
+	icon_state = "blades"
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/broken/necromorph_biomass/dense
-	name = "a dense knot of necromorph biomatter"
-	desc = "Плотный сгусток тканей с явными признаками перестройки. Такое не каждый день встретишь."
-	icon_state = "BurstingStanding"
+	name = "necromorph preserved head"
+	desc = "Голова некроморфа, с сохранившимся мозгом. Учёные ЦК предоставят хорошие деньги за этот образец"
+	icon_state = "head"
+
+/obj/item/broken/xenotail
+	name = "Chopped off xeno tail"
+	desc = "Отрубленный хвост дикого ксеноморфа. Чего то да стоит."
+	icon_state = "tail"
+
+/obj/item/broken/xenochest
+	name = "Un-damaged xeno chest"
+	desc = "Не повреждённый корпус ксеноморфа. Может заинтерисовать учёных ЦК"
+	icon_state = "chest"

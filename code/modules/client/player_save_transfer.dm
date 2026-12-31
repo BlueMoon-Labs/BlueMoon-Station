@@ -155,6 +155,7 @@
 		"feature_neckfire_color" = "scalar",
 		"feature_ooc_notes" = "private_text",
 		"feature_puddle_slime_fea" = "scalar",
+		"feature_slime_independent_hair" = "scalar",
 		"feature_silicon_flavor_text" = "text",
 		"feature_taur" = "scalar",
 		"feature_vag_accessible" = "scalar",
@@ -164,7 +165,9 @@
 		"feature_vag_visibility" = "scalar",
 		"feature_vox_torso" = "scalar", // Bluemoon ADD
 		"feature_vox_body_color" = "scalar", // Bluemoon ADD
-		"feature_vox_paradise_skin_tone" = "scalar", // Bluemoon ADD
+		"feature_vox_limb_color" = "scalar", // Bluemoon ADD
+		"feature_vox_tail_color" = "scalar", // Bluemoon ADD
+		"feature_vox_paradise_skin_tone" = "scalar", // Bluemoon legacy: accepted on import and migrated to the scale colour.
 		"feature_wings_color" = "scalar",
 		"feature_womb_fluid" = "fluid",
 		"feature_xeno_dors" = "scalar",
@@ -218,6 +221,7 @@
 		"pregnancy_inflation" = "scalar",
 		"real_name" = "name",
 		"right_eye_color" = "scalar",
+		"rig_hardlight_layers" = "list",
 		"security_records" = "encoded",
 		"sexual_potency" = "scalar",
 		"shirt_color" = "scalar",

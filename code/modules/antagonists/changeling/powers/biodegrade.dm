@@ -1,7 +1,7 @@
 /datum/action/changeling/biodegrade
 	name = "Biodegrade"
-	desc = "Dissolves restraints or other objects preventing free movement. Costs 15 chemicals."
-	helptext = "This is obvious to nearby people, and can destroy standard restraints and closets. This ability is somewhat loud, and carries a small risk of our blood gaining violent sensitivity to heat."
+	desc = "Растворяет путы и другие предметы, мешающие двигаться. Стоимость: 15 ед. химикатов."
+	helptext = "Окружающие заметят применение способности. Она позволяет уничтожать стандартные средства удержания и шкафы. Применение заметно окружающим и несёт небольшой риск опасной реакции нашей крови на нагрев."
 	button_icon_state = "biodegrade"
 	chemical_cost = 15 //High cost to prevent spam
 	loudness = 1

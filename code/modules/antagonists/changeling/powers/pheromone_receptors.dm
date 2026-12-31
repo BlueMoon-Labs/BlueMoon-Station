@@ -5,8 +5,8 @@
 
 /datum/action/changeling/pheromone_receptors
 	name = "Pheromone Receptors"
-	desc = "We attune our senses to track other changelings by scent.  The closer they are, the easier we can find them."
-	helptext = "We will know the general direction of nearby changelings, with closer scents being stronger.  Our chemical generation is slowed while this is active."
+	desc = "Настраиваем чувства, чтобы находить других генокрадов по запаху. Чем ближе они, тем проще их обнаружить."
+	helptext = "Мы узнаём примерное направление на ближайших генокрадов; чем ближе цель, тем сильнее запах. Пока способность активна, выработка химикатов замедлена."
 	icon_icon = 'icons/mob/actions/actions_spells.dmi'
 	button_icon_state = "nose"
 	chemical_cost = 0 //Reduces regain rate while active.
@@ -56,4 +56,4 @@
 
 /atom/movable/screen/alert/status_effect/agent_pinpointer/changeling
 	name = "Pheromone Scent"
-	desc = "The nose always knows."
+	desc = "Нос всегда знает."

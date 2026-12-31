@@ -133,6 +133,11 @@
 /datum/action/innate/synth_system/ui_host(mob/user)
 	return owner
 
+/datum/action/innate/synth_system/ui_state(mob/user)
+	if(isprotean(owner))
+		return GLOB.protean_internal_state
+	return ..()
+
 /datum/action/innate/synth_system/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -428,6 +433,10 @@
 	. = ..()
 	if(owner_mob)
 		forceMove(owner_mob)
+	var/obj/item/computer_hardware/sensorpackage/sensors = new(src)
+	sensors.holder = src
+	sensors.forceMove(src)
+	all_components[MC_SENSORS] = sensors
 
 /obj/item/modular_computer/synth_internal/Destroy()
 	synth_owner = null
@@ -440,6 +449,9 @@
 /obj/item/modular_computer/synth_internal/use_power(amount = 0)
 	if(!synth_owner || synth_owner.stat == DEAD)
 		return FALSE
+	// У Protean нет батареи синтетика: вычислитель питается от его наномассы, как встроенный ПДА.
+	if(isprotean(synth_owner))
+		return TRUE
 	if(synth_owner.nutrition > 0.1)
 		synth_owner.nutrition -= 0.1
 		return TRUE
@@ -460,6 +472,16 @@
 	if(active_program)
 		active_program.kill_program(forced)
 		active_program = null
+
+/obj/item/modular_computer/synth_internal/ui_state(mob/user)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state
+	return ..()
+
+/obj/item/modular_computer/synth_internal/ui_status(mob/user, datum/ui_state/state)
+	if(isprotean(synth_owner))
+		return GLOB.protean_internal_state.can_use_topic(synth_owner, user)
+	return ..()
 
 /// Кард-слот, синхронизированный с картой в слоте ID владельца синтетика.
 /obj/item/computer_hardware/card_slot/synth_internal
@@ -485,7 +507,8 @@
 	if(!ishuman(C))
 		return
 	var/mob/living/carbon/human/H = C
-	if(!isrobotic(H))
+	// Protean не имеет TRAIT_ROBOTIC_ORGANISM, но получил радиомодуль синтетиков: ему тоже нужен системный монитор.
+	if(!isrobotic(H) && !H.synth_radio)
 		return
 	for(var/datum/action/innate/synth_system/existing in H.actions)
 		return
@@ -599,7 +622,7 @@
 
 /datum/action/innate/monitor_change/Activate()
 	var/mob/living/carbon/human/H = owner
-	var/new_ipc_screen = input(usr, "Choose your character's screen:", "Monitor Display") as null|anything in GLOB.ipc_screens_list
+	var/new_ipc_screen = tgui_input_list(usr, "Выберите экран персонажа:", "Изображение на мониторе", GLOB.ipc_screens_list)
 	if(!new_ipc_screen)
 		return
 	H.dna.features["ipc_screen"] = new_ipc_screen

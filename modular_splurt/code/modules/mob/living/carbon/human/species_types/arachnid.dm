@@ -81,8 +81,8 @@
 			var/mob/living/L = A
 			if(L.key)
 				to_chat(H, "<span class='warning'>You prepare to wrap [L] in a cocoon...</span>")
-				var/response = alert(L, "Do you wish to be wrapped in a cocoon?", "Cocooning", "No", "Yes")
-				if(response == "No")
+				var/response = tgui_alert(L, "Вы хотите, чтобы вас обернули коконом?", "Обернуть коконом", list("Нет", "Да"))
+				if(response != "Да")
 					to_chat(H, "<span class='warning'>[L] resists your attempts to wrap [L.ru_na()]!</span>")
 					return
 		H.visible_message(span_danger("[H] starts to wrap [A] into a cocoon!"),span_warning("You start to wrap [A] into a cocoon."))

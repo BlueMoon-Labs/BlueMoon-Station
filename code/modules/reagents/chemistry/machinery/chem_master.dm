@@ -262,9 +262,9 @@
 		var/to_container = params["to"]
 		// Custom amount
 		if (amount == -1)
-			amount = text2num(input(
+			amount = text2num(tgui_input_text(usr,
 				"Введите объём для передачи:",
-				name, ""))
+				name, "", trim_input = FALSE))
 		if (amount == null || amount <= 0)
 			return FALSE
 		if (to_container == "buffer")
@@ -302,9 +302,9 @@
 		// Get amount of items
 		var/amount = text2num(params["amount"])
 		if(amount == null)
-			amount = text2num(input(usr,
+			amount = text2num(tgui_input_text(usr,
 				"Макс. [20 * max_create_amount_multiplier]. Объём препаратов будет распределён поровну.",
-				"Количество?", 1))
+				"Количество?", 1, trim_input = FALSE))
 		amount = clamp(round(amount), 0, 20 * max_create_amount_multiplier)
 		if (amount <= 0)
 			return FALSE
@@ -331,10 +331,10 @@
 		if(vol_each_text == "auto")
 			vol_each = vol_each_max
 		if(vol_each == null)
-			vol_each = text2num(input(usr,
+			vol_each = text2num(tgui_input_text(usr,
 				"Макс. [vol_each_max]u на штуку.",
 				"На какой объём заполнить?",
-				vol_each_max))
+				vol_each_max, trim_input = FALSE))
 		vol_each = clamp(vol_each, 0, vol_each_max)
 		if(vol_each <= 0)
 			return FALSE

@@ -1,3 +1,13 @@
+/datum/ai_project/fixture_color
+	name = "Цвет станционных светильников"
+	description = "Нажмите на светильник в поле зрения камеры, чтобы изменить цвет света. Остановите программу, чтобы снова управлять аварийным режимом по щелчку."
+	research_cost = 500
+	ram_required = 1
+	category = AI_PROJECT_MISC
+
+/mob/living/silicon/ai/proc/can_color_fixture(obj/machinery/light/fixture)
+	return !QDELETED(fixture) && fixture.status == LIGHT_OK && !control_disabled && !incapacitated() && in_network_core() && dashboard?.is_project_running(/datum/ai_project/fixture_color) && can_see(fixture)
+
 /** Управляет косметическим освещением доступных ядер с восстановлением прежнего света. */
 /datum/ai_project/rgb
 	name = "RGB-подсветка"

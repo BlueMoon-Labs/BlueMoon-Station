@@ -50,3 +50,24 @@
 		/obj/structure/extinguisher_cabinet = 3,
 		null = 30
 	)
+
+/mob/living/simple_animal/hostile/alien/vanguard
+	random_loot = list(
+		/obj/item/broken/xenotail = 45,
+		/obj/item/broken/xenochest = 15,
+		null = 40
+	)
+
+/mob/living/simple_animal/hostile/alien/drone/vanguard
+	random_loot = list(
+		/obj/item/broken/xenotail = 45,
+		/obj/item/broken/xenochest = 15,
+		null = 40
+	)
+
+/mob/living/simple_animal/hostile/alien/sentinel/vanguard
+	random_loot = list(
+		/obj/item/broken/xenotail = 45,
+		/obj/item/broken/xenochest = 15,
+		null = 40
+	)

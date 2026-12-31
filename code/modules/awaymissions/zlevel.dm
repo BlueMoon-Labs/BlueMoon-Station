@@ -23,24 +23,96 @@
 
 	var/start_time = REALTIMEOFDAY
 	var/map = pick(potential_levels)
-	if(name == AWAY_MISSION_NAME)
+	var/is_away = (name == AWAY_MISSION_NAME)
+	var/is_vr = (name == VIRT_REALITY_NAME)
+	if(is_away)
 		name = away_map_display_name(map)
-	// traits только именованным: третий позиционный у load_new_z_level - это ориентация.
-	var/datum/space_level/level = load_new_z_level(map, name, ztraits = traits)
-	if(!level)
+	var/z_value
+	if(is_away)
+		// Away идёт через штатный путь миссии и map_template/load_new_z(),
+		// чтобы SSatoms, SSair и SSlighting увидели атомы нового z-уровня.
+		z_value = load_away_mission(map, level_name = name, ztraits = traits, centered = TRUE)
+	else
+		// traits только именованным: третий позиционный у load_new_z_level - это ориентация.
+		var/datum/space_level/level = load_new_z_level(map, name, ztraits = traits)
+		z_value = level?.z_value
+	if(!z_value)
 		INIT_ANNOUNCE("Failed to load [name]! map filepath: [map]!")
 		return
 	INIT_ANNOUNCE("Loaded [name] in [(REALTIMEOFDAY - start_time)/10]s!")
 	GLOB.random_zlevels_generated[name] = TRUE
-	return level.z_value
+	if(is_vr)
+		GLOB.roundstart_vr_loaded = TRUE
+	else if(is_away)
+		GLOB.roundstart_away_loaded = TRUE
+	return z_value
 
-/proc/load_away_mission(mission_file, existing_z = null)
-	var/datum/map_template/away_mission = new(mission_file)
+/// Загружает случайную away-миссию: в фоне по старту раунда или резервно при обращении к вратам.
+/proc/ensure_away_mission_loaded()
+	if(!CONFIG_GET(flag/roundstart_away))
+		return FALSE
+#ifdef LOWMEMORYMODE
+	return FALSE
+#else
+	while(TRUE)
+		if(GLOB.roundstart_away_loaded)
+			return TRUE
+		if(GLOB.random_zlevel_loading)
+			UNTIL(!GLOB.random_zlevel_loading)
+			continue
+		// Загрузка уступает тик, поэтому второй вызов во время неё обязан дождаться
+		// окончания и только потом решать, можно ли обновлять интерфейс.
+		GLOB.random_zlevel_loading = TRUE
+		var/loaded
+		try
+			loaded = createRandomZlevel()
+		catch(var/exception/run_error)
+			GLOB.random_zlevel_loading = FALSE
+			GLOB.roundstart_away_loaded = FALSE
+			throw run_error
+		if(!loaded)
+			GLOB.roundstart_away_loaded = FALSE
+		GLOB.random_zlevel_loading = FALSE
+		return loaded ? TRUE : FALSE
+#endif
+
+/// Загружает VR-уровень по первому вхождению в VR-кровать, а не на старте раунда.
+/proc/ensure_vr_level_loaded()
+	if(!CONFIG_GET(flag/roundstart_vr))
+		return FALSE
+#ifdef LOWMEMORYMODE
+	return FALSE
+#else
+	while(TRUE)
+		if(GLOB.roundstart_vr_loaded)
+			return TRUE
+		if(GLOB.random_zlevel_loading)
+			UNTIL(!GLOB.random_zlevel_loading)
+			continue
+		GLOB.random_zlevel_loading = TRUE
+		to_chat(world, span_boldannounce("Загрузка виртуальной реальности..."))
+		var/loaded
+		try
+			loaded = createRandomZlevel(VIRT_REALITY_NAME, list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE), GLOB.potential_vr_levels)
+		catch(var/exception/run_error)
+			GLOB.random_zlevel_loading = FALSE
+			GLOB.roundstart_vr_loaded = FALSE
+			throw run_error
+		if(!loaded)
+			GLOB.roundstart_vr_loaded = FALSE
+		else
+			to_chat(world, span_boldannounce("Виртуальная реальность загружена."))
+		GLOB.random_zlevel_loading = FALSE
+		return loaded ? TRUE : FALSE
+#endif
+
+/proc/load_away_mission(mission_file, existing_z = null, level_name = null, list/ztraits = null, centered = FALSE)
+	var/datum/map_template/away_mission = new(mission_file, level_name)
 	if(existing_z)
 		away_mission.load(locate(1, 1, existing_z), centered = FALSE)
 		return existing_z
 
-	var/datum/space_level/level = away_mission.load_new_z(ztraits = list(ZTRAIT_AWAY = TRUE), centered = FALSE)
+	var/datum/space_level/level = away_mission.load_new_z(ztraits = ztraits, centered = centered)
 	return level?.z_value
 
 /obj/effect/landmark/awaystart
@@ -53,9 +125,13 @@
 	. = ..()
 	var/turf/spawn_turf = get_turf(src)
 	var/datum/gateway_destination/point/current
-	for(var/datum/gateway_destination/point/D in GLOB.gateway_destinations)
-		if(D.id == id)
-			current = D
+	for(var/datum/gateway_destination/possible as anything in GLOB.gateway_destinations)
+		if(!istype(possible, /datum/gateway_destination/point))
+			continue
+		var/datum/gateway_destination/point/point_destination = possible
+		if(point_destination.id == id)
+			current = point_destination
+			break
 	if(!current)
 		current = new
 		current.id = id
@@ -75,18 +151,22 @@
 	if(!z)
 		return
 	var/wait = CONFIG_GET(number/gateway_delay)
-	for(var/datum/gateway_destination/point/D as anything in GLOB.gateway_destinations)
+	for(var/datum/gateway_destination/possible as anything in GLOB.gateway_destinations)
+		if(!istype(possible, /datum/gateway_destination/point))
+			continue
+		var/datum/gateway_destination/point/point_destination = possible
 		var/found = FALSE
-		for(var/turf/T as anything in D.target_turfs)
+		for(var/turf/T as anything in point_destination.target_turfs)
 			if(T?.z == z)
-				wait = D.wait
+				wait = point_destination.wait
 				found = TRUE
 				break
 		if(found)
 			break
-	for(var/datum/gateway_destination/gateway/GD as anything in GLOB.gateway_destinations)
-		if(!istype(GD, /datum/gateway_destination/gateway))
+	for(var/datum/gateway_destination/possible_gateway as anything in GLOB.gateway_destinations)
+		if(!istype(possible_gateway, /datum/gateway_destination/gateway))
 			continue
+		var/datum/gateway_destination/gateway/GD = possible_gateway
 		var/obj/machinery/gateway/G = GD.target_gateway
 		if(!G || G.z != z)
 			continue

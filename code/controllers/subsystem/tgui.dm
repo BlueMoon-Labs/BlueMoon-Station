@@ -57,21 +57,25 @@ SUBSYSTEM_DEF(tgui)
 	// Cache for sanic speed (lists are references anyways)
 	var/list/current_run = src.current_run
 	var/profiling = profile_armed
+	var/seconds_per_tick = wait * 0.1
 	while(current_run.len)
 		var/datum/tgui/ui = current_run[current_run.len]
 		current_run.len--
 		// TODO: Move user/src_object check to process()
 		if(ui?.user && ui.src_object)
+			// Окно может закрыться в process(). В кольцо записываем только тип и имя интерфейса.
+			var/datum/profiled_object = ui.src_object
+			var/item_type = profiled_object.type
+			var/interface_name = ui.interface
+			var/item_start_time = world.time
+			var/item_start_usage = TICK_USAGE
+			ui.process(seconds_per_tick)
+			var/slept = world.time != item_start_time
+			var/cost_ms = slept ? 0 : max(0, TICK_DELTA_TO_MS(TICK_USAGE - item_start_usage))
 			if(profiling)
-				var/item_start_usage = TICK_USAGE
-				//тип интерфейса, а не датума tgui: все окна - один /datum/tgui.
-				//Держателя запоминаем до process(): он умеет закрыть окно и обнулить src_object.
-				var/datum/profiled_object = ui.src_object
-				var/item_type = profiled_object.type
-				ui.process(wait * 0.1)
-				profile_note(item_type, max(0, TICK_DELTA_TO_MS(TICK_USAGE - item_start_usage)), profiled_object)
-			else
-				ui.process(wait * 0.1)
+				profile_note(item_type, cost_ms, profiled_object, slept)
+			if(!slept && SStick_spikes && cost_ms >= SStick_spikes.slow_work_threshold_ms)
+				SStick_spikes.record_slow_work("TGUI", "[interface_name] ([item_type])", cost_ms)
 		else
 			//чистка одного open_uis оставляла интерфейс в open_uis_by_src и в
 			//user.tgui_open_uis: снимаем с учёта целиком
@@ -394,6 +398,8 @@ SUBSYSTEM_DEF(tgui)
 	var/list/uis = open_uis_by_src[key]
 	uis |= ui
 	open_uis |= ui
+	if(SSminimaps?.station_minimap)
+		INVOKE_ASYNC(SSminimaps, TYPE_PROC_REF(/datum/controller/subsystem/minimaps, notify_ui_consumer), ui)
 
 /**
  * private

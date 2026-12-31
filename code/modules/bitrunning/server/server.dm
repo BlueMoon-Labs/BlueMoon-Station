@@ -103,7 +103,7 @@
 		upgraded = TRUE
 
 	if(servo_bonus > 0.2)
-		. += span_infoplain("- Манипуляторы увеличивают награду в [servo_bonus] раз.")
+		. += span_infoplain("- Манипуляторы увеличивают награду на [servo_bonus * 100]%.")
 		. += span_infoplain("- Травмы при аварийном отключении снижены на [servo_bonus * 100]%.")
 		upgraded = TRUE
 
@@ -209,7 +209,7 @@
 	if(isnull(network))
 		return
 
-	for(var/obj/machinery/computer/security/telescreen/entertainment/monitor in GLOB.machines)
+	for(var/obj/machinery/computer/security/telescreen/entertainment/monitor in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/security/telescreen/entertainment))
 		if(QDELETED(monitor))
 			continue
 		if(isnull(monitor.network))
@@ -582,12 +582,22 @@
 
 	return TRUE
 
+// Снимок нужен, поскольку обработчики удаляют метки по ходу обхода.
+/obj/machinery/quantum_server/proc/domain_landmarks()
+	. = list()
+	for(var/datum/turf_reservation/reservation as anything in generated_domain?.reservations)
+		if(!QDELETED(reservation) && length(reservation.reservation_landmarks))
+			. += reservation.reservation_landmarks
+	for(var/obj/effect/landmark/contained as anything in GLOB.contained_landmarks)
+		if(!QDELETED(contained) && is_turf_in_domain(get_turf(contained)))
+			. += contained
+
 /obj/machinery/quantum_server/proc/load_map_items()
 	release_goal_turfs()
 	var/turf/cache_turfs = list()
 	var/turf/curiosity_turfs = list()
 
-	for(var/obj/effect/landmark/bitrunning/thing in GLOB.bitrunning_landmarks.Copy())
+	for(var/obj/effect/landmark/bitrunning/thing in domain_landmarks())
 		if(QDELETED(thing))
 			continue
 		var/turf/landmark_turf = get_turf(thing)
@@ -716,19 +726,21 @@
 /obj/machinery/quantum_server/proc/purge_domain_landmarks()
 	if(!generated_domain)
 		return
-
-	for(var/obj/effect/landmark/landmark as anything in GLOB.landmarks_list.Copy())
-		if(QDELETED(landmark))
-			continue
-		var/turf/landmark_turf = get_turf(landmark)
-		if(landmark_turf && is_turf_in_domain(landmark_turf))
+	for(var/obj/effect/landmark/landmark as anything in domain_landmarks())
+		if(!QDELETED(landmark) && is_turf_in_domain(get_turf(landmark)))
 			qdel(landmark)
 
 /obj/machinery/quantum_server/proc/scrub_vdom()
+	var/start_tick = world.time
+	var/start_usage = TICK_USAGE_REAL
+	var/domain_type = generated_domain?.type
 	sever_connections()
 	clear_hostile_ghost_spawner()
+	var/disconnected = TICK_USAGE_REAL
 	purge_domain_creatures()
+	var/creatures_removed = TICK_USAGE_REAL
 	purge_domain_landmarks()
+	var/landmarks_removed = TICK_USAGE_REAL
 	SEND_SIGNAL(src, COMSIG_BITRUNNER_DOMAIN_SCRUBBED)
 
 	var/datum/lazy_template/virtual_domain/loaded_domain = generated_domain
@@ -762,7 +774,19 @@
 	spawned_threat_refs.Cut()
 	domain_boss_refs.Cut()
 
+	var/before_release = TICK_USAGE_REAL
 	qdel(loaded_domain, TRUE)
+	// Между тиками счётчик сбрасывается. Фоновая очистка клеток в этот замер не входит.
+	if(world.time != start_tick || !SStick_spikes)
+		return
+	var/end_usage = TICK_USAGE_REAL
+	var/cost_ms = TICK_DELTA_TO_MS(end_usage - start_usage)
+	if(cost_ms < SStick_spikes.slow_work_threshold_ms)
+		return
+	var/report = "[domain_type], мс: отключение [round(TICK_DELTA_TO_MS(disconnected - start_usage), 0.1)], " \
+		+ "мобы [round(TICK_DELTA_TO_MS(creatures_removed - disconnected), 0.1)], метки [round(TICK_DELTA_TO_MS(landmarks_removed - creatures_removed), 0.1)], " \
+		+ "сигналы и объекты [round(TICK_DELTA_TO_MS(before_release - landmarks_removed), 0.1)], удаление домена [round(TICK_DELTA_TO_MS(end_usage - before_release), 0.1)]"
+	SStick_spikes.record_slow_work("битран", report, cost_ms)
 
 /obj/machinery/quantum_server/proc/setup_hostile_ghost_spawner()
 	clear_hostile_ghost_spawner()
@@ -1181,6 +1205,7 @@
 		avatar_uniform.has_sensor = NO_SENSORS
 		avatar_uniform.sensor_mode = SENSOR_OFF
 		avatar_uniform.sensor_mode_intended = SENSOR_OFF
+		avatar_uniform.refresh_wearer_sensors()
 
 	var/obj/item/storage/backpack/bag = avatar.back
 	if(istype(bag))
@@ -1215,7 +1240,7 @@
 	var/current_index = 1
 	shuffle_inplace(generated_domain.mob_modules)
 
-	for(var/obj/effect/landmark/bitrunning/mob_segment/landmark in GLOB.bitrunning_landmarks.Copy())
+	for(var/obj/effect/landmark/bitrunning/mob_segment/landmark in domain_landmarks())
 		if(QDELETED(landmark))
 			continue
 		if(!is_turf_in_domain(get_turf(landmark)))

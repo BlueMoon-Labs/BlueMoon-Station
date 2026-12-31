@@ -175,9 +175,14 @@
 		return
 	if(elevator_mode && elevator_status != LIFT_PLATFORM_UNLOCKED)
 		return
+	var/bitrunner_access = in_virtual_safe_zone(src) && is_bitrunner_avatar(user)
+	if(in_virtual_safe_zone(src) && !bitrunner_access)
+		if(density)
+			do_animate("deny")
+		return
 	if(!requiresID())
 		user = null //so allowed(user) always succeeds
-	if(access_bypass || allowed(user))
+	if(access_bypass || bitrunner_access || allowed(user))
 		if(density)
 			open()
 		else
@@ -194,6 +199,8 @@
 		server.log_remote_door(user, src, action, device)
 
 /obj/machinery/door/allowed(mob/M)
+	if(in_virtual_safe_zone(src))
+		return is_bitrunner_avatar(M)
 	if(emergency)
 		return TRUE
 	if(unrestricted_side(M))
@@ -279,6 +286,8 @@
 	return (max_pressure - min_pressure) > pressure_tolerance
 
 /obj/machinery/door/attackby(obj/item/I, mob/user, params)
+	if(in_virtual_safe_zone(src) && (!is_bitrunner_avatar(user) || I.tool_behaviour || istype(I, /obj/item/access_key) || istype(I, /obj/item/fireaxe) || user.a_intent == INTENT_HARM))
+		return TRUE
 	if(istype(I, /obj/item/access_key))
 		var/obj/item/access_key/key = I
 		return key.attempt_open_door(user, src)
@@ -314,6 +323,8 @@
 /obj/machinery/door/emp_act(severity)
 	. = ..()
 	if (. & EMP_PROTECT_SELF)
+		return
+	if(in_virtual_safe_zone(src))
 		return
 	if(prob(severity/5) && (istype(src, /obj/machinery/door/airlock) || istype(src, /obj/machinery/door/window)) )
 		INVOKE_ASYNC(src, PROC_REF(open))

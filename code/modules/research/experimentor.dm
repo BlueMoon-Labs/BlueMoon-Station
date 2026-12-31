@@ -9,6 +9,7 @@
 #define SCANTYPE_COLD 5
 #define SCANTYPE_OBLITERATE 6
 #define SCANTYPE_DISCOVER 7
+#define EXPERIMENTOR_CONSOLE_LINK_RANGE 3
 
 #define EFFECT_PROB_VERYLOW 20
 #define EFFECT_PROB_LOW 35
@@ -89,6 +90,19 @@
 	. += "– Вероятность сбоя снижена на <b>[badThingCoeff]%</b>.\n\
 	– Интервал между экспериментами: <b>[resetTime / (1 SECONDS)]</b> с."
 
+/obj/machinery/rnd/experimentor/proc/find_nearest_console()
+	var/obj/machinery/computer/rdconsole/nearest_console
+	var/nearest_distance = EXPERIMENTOR_CONSOLE_LINK_RANGE + 1
+	for(var/obj/machinery/computer/rdconsole/console in range(EXPERIMENTOR_CONSOLE_LINK_RANGE, src))
+		if(QDELETED(console))
+			continue
+		var/distance = get_dist(src, console)
+		if(distance >= nearest_distance)
+			continue
+		nearest_console = console
+		nearest_distance = distance
+	return nearest_console
+
 /obj/machinery/rnd/experimentor/proc/checkCircumstances(obj/item/O)
 	//snowflake check to only take "made" bombs
 	if(istype(O, /obj/item/transfer_valve))
@@ -159,9 +173,11 @@
 		return FALSE
 	switch(action)
 		if("search")
-			var/obj/machinery/computer/rdconsole/console = locate(/obj/machinery/computer/rdconsole) in oview(3, src)
-			if(console)
-				linked_console = console
+			var/obj/machinery/computer/rdconsole/console = find_nearest_console()
+			if(!console)
+				to_chat(user, span_warning("В пределах трёх клеток не найдена консоль R&D."))
+				return TRUE
+			linked_console = console
 			return TRUE
 		if("eject")
 			ejectItem()
@@ -428,7 +444,7 @@
 	////////////////////////////////////////////////////////////////////////////////////////////////
 	if(exp == SCANTYPE_OBLITERATE)
 		visible_message(span_warning("[src] активирует дробильный механизм, [exp_on] уничтожается!"))
-		if(linked_console.linked_lathe)
+		if(linked_console?.linked_lathe)
 			var/datum/component/material_container/linked_materials = linked_console.linked_lathe.GetComponent(/datum/component/material_container)
 			for(var/material in exp_on.custom_materials)
 				linked_materials.insert_amount_mat( min((linked_materials.max_amount - linked_materials.total_amount), (exp_on.custom_materials[material])), material)

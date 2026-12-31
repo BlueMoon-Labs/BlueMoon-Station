@@ -298,7 +298,7 @@
 		return TRUE
 	if(istype(I, /obj/item/photo))
 		var/obj/item/photo/P = I
-		if(P.picture.has_blueprints)	//if the blueprints are in frame
+		if(P.picture?.has_blueprints) // Если чертежи попали в кадр; пустая фотография не подходит.
 			return TRUE
 	return FALSE
 

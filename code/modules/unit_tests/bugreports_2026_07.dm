@@ -110,10 +110,14 @@
 	var/datum/dynamic_ruleset/midround/from_ghosts/nightmare/nightmare = allocate(/datum/dynamic_ruleset/midround/from_ghosts/nightmare)
 	TEST_ASSERT_EQUAL(DYNAMIC_ANTAG_PREFERENCE(nightmare), ROLE_NIGHTMARE, "Рулсет Кошмара должен учитывать отдельное предпочтение")
 	var/list/portrait_states = icon_states('icons/ui_icons/tgui/antag_preferences.dmi')
-	TEST_ASSERT_EQUAL(length(portrait_states), length(roles), "Количество портретов должно совпадать с количеством ролей")
+	var/list/renegade_card = roles[ROLE_RENEGADE]
+	TEST_ASSERT_EQUAL(renegade_card?["sprite"], traitor_card["sprite"], "Ренегат использует портрет агента InteQ")
+	var/list/used_portraits = list()
 	for(var/role in roles)
 		var/list/card = roles[role]
 		TEST_ASSERT(card["sprite"] in portrait_states, "У карточки [role] должен быть портрет")
+		used_portraits |= card["sprite"]
+	TEST_ASSERT_EQUAL(length(portrait_states), length(used_portraits), "Все портреты должны использоваться карточками ролей")
 	for(var/list/group as anything in data["antag_groups"])
 		for(var/role in group["roles"])
 			TEST_ASSERT((role in roles) && (role in GLOB.special_roles), "Карточка [role] должна иметь действительный ключ настройки")
@@ -142,6 +146,23 @@
 			TEST_ASSERT_EQUAL(group_priorities[ROLE_TRAITOR], ANTAG_PRIORITY_LOW, "карточка старта показывает включённую роль")
 		if(group["name"] == "В ходе раунда")
 			TEST_ASSERT_EQUAL(group_priorities[ROLE_TRAITOR], ANTAG_PRIORITY_DISABLED, "карточка мидраунда показывает выключенную роль")
+
+// Общий переключатель не должен заново включать отдельно отключённый мидраунд.
+/datum/unit_test/antag_global_toggle_preserves_choices/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.be_special = list()
+	prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART, ANTAG_PRIORITY_LOW)
+	for(var/midround_enabled in list(FALSE, TRUE))
+		if(midround_enabled)
+			prefs.toggles |= MIDROUND_ANTAG
+		else
+			prefs.toggles &= ~MIDROUND_ANTAG
+		prefs.set_antag_roles_enabled(FALSE)
+		TEST_ASSERT(!prefs.has_antag_preference(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), "Общий запрет блокирует выбранную роль")
+		prefs.set_antag_roles_enabled(TRUE)
+		TEST_ASSERT_EQUAL(!!(prefs.toggles & MIDROUND_ANTAG), midround_enabled, "Общий переключатель сохраняет отдельный выбор мидраунда")
+		TEST_ASSERT_EQUAL(prefs.antag_preference_priority_for_stage(ROLE_TRAITOR, ANTAG_STAGE_ROUNDSTART), ANTAG_PRIORITY_LOW, "Сохраняется выбранный приоритет старта")
+		TEST_ASSERT(!prefs.antag_preference_enabled_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND), "Общий переключатель не включает отключённую карточку")
 
 // "Экстрактики не кормятся" - репродуктивный экстракт нельзя было накормить
 // кубиком из био-мешка: компонент хранилища перехватывал pre_attack и уходил

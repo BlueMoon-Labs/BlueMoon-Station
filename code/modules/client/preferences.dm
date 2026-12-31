@@ -357,14 +357,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
-"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "character_height" = CHARACTER_HEIGHT_AVERAGE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
 "neckfire_color" = "ffffff",
-"puddle_slime_fea" = FALSE
+"puddle_slime_fea" = FALSE,
+"slime_independent_hair" = TRUE
 )
 
 	var/list/custom_emote_panel = list() //user custom emote panel
@@ -448,6 +450,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/ambientocclusion = TRUE
 	var/ash_storm_particles = TRUE
 	var/lighting_blur = LIGHTING_BLUR_DEFAULT
+	var/visibility_fade = VISIBILITY_FADE_DEFAULT
+	var/visibility_transition = VISIBILITY_TRANSITION_DEFAULT
 	var/multiz_performance = MULTIZ_PERFORMANCE_DISABLE
 	var/multiz_parallax = TRUE
 	var/lighting_brightness = LIGHTING_BRIGHTNESS_DEFAULT
@@ -662,6 +666,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/custom_emote_sync = FALSE
 	var/alt_click_turf_mode = ALT_CLICK_TURF_ALWAYS
 	var/character_setup_appearance_split_view = TRUE
+	var/list/rig_hardlight_layers = list()
 
 /datum/preferences/proc/get_vending_layout(machine_type)
 	return vending_layouts["[machine_type]"] || "grid"
@@ -1006,7 +1011,6 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 	// Кибернетические импланты из обновления: одна и та же группа занимает одни и те же слоты.
 	list("id" = "lynx_paws", "label" = "Лапы рыси", "desc" = "Звукопоглощающие подушечки и искусственные нервы в обеих стопах. Шаги становятся беззвучными.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/lynx_paws, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "reinforced_tendons", "label" = "Усиленные сухожилия", "desc" = "Синтетические сухожилия обеих ног с микросерво: позволяют совершить второй прыжок в воздухе.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/tendons, "organ" = TRUE, "group" = "leg_augments"),
-	list("id" = "fortified_ankles", "label" = "Усиленные лодыжки", "desc" = "Гидравлические поршни в лодыжках: рывок вперёд по направлению взгляда.", "cost" = 1, "path" = /obj/item/organ/cyberimp/leg/ankles, "organ" = TRUE, "group" = "leg_augments"),
 	list("id" = "corp_blood_pump", "label" = "Корпоративная кровяная помпа", "desc" = "Насос перекачивает кровь и ускоряет заживление, а при активации мгновенно восстанавливает синтетическую плоть.", "cost" = 4, "path" = /obj/item/organ/cyberimp/chest/blood_pump/sec_level, "organ" = TRUE),
 	list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Пара выдвижных когтей из лёгкого сплава: при выборе в редакторе имплант получают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "offhand_path" = /obj/item/organ/cyberimp/arm/razor_claws/left, "organ" = TRUE, "group" = "arm_augments"),
 	list("id" = "subdermal_armor", "label" = "Подкожная броня", "desc" = "Композитные пластины под кожей: снижают урон от ближнего боя, пуль и лазеров.", "cost" = 6, "path" = /obj/item/organ/cyberimp/chest/subdermal_armor, "organ" = TRUE),
@@ -1725,8 +1729,10 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 
 /// Resets the client's keybindings. Asks them for which
 /datum/preferences/proc/force_reset_keybindings()
-	var/choice = tgalert(parent.mob, "Your basic keybindings need to be reset, emotes will remain as before. Would you prefer 'hotkey' or 'classic' mode?", "Reset keybindings", "Hotkey", "Classic")
-	hotkeys = (choice != "Classic")
+	var/choice = tgui_alert(parent.mob, "Базовые назначения клавиш требуют сброса; эмоции сохранятся. Выберите раскладку.", "Сброс клавиш", list("Горячие клавиши", "Классика"))
+	if(QDELETED(src) || !parent)
+		return
+	hotkeys = (choice != "Классика")
 	force_reset_keybindings_direct(hotkeys)
 
 /// Does the actual reset

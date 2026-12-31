@@ -1,6 +1,6 @@
 /datum/action/changeling/humanform
 	name = "Human Form"
-	desc = "We change into a human. Costs 5 chemicals."
+	desc = "Принимаем человеческий облик. Стоимость: 5 ед. химикатов."
 	button_icon_state = "human_form"
 	chemical_cost = 5
 	req_dna = 1

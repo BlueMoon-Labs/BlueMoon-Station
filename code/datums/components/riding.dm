@@ -21,6 +21,12 @@
 	var/list/offhands = list() // keyed list containing all the current riding offsets associated by mob
 
 	var/del_on_unbuckle_all = FALSE
+	// Дополнительная задержка безопасной езды в режиме ходьбы, без изменения базовой скорости.
+	var/walk_move_delay = 0
+	// Зелье ограничивает задержку отдельно от пересчёта базовой скорости транспорта.
+	var/speed_potion_move_delay = INFINITY
+	// Множитель скорости на станционных уровнях; вне станции не применяется.
+	var/station_speed_multiplier = 1
 
 /datum/component/riding/Initialize()
 	if(!ismovable(parent))
@@ -233,7 +239,19 @@
 
 // До целых тиков округляем только интервал в plan_step, сохраняя остаток.
 /datum/component/riding/proc/get_step_cost(diagonal)
-	return max(world.tick_lag, vehicle_move_delay * (diagonal ? SQRT_2 : 1))
+	var/move_delay = min(vehicle_move_delay, speed_potion_move_delay)
+	if(walk_move_delay)
+		var/atom/movable/vehicle = parent
+		if(vehicle.has_buckled_mobs())
+			var/mob/living/rider = vehicle.buckled_mobs[1]
+			if(rider.m_intent == MOVE_INTENT_WALK)
+				move_delay += walk_move_delay
+	var/step_cost = max(world.tick_lag, move_delay * (diagonal ? SQRT_2 : 1))
+	if(station_speed_multiplier != 1)
+		var/atom/movable/vehicle = parent
+		if(is_station_level(vehicle.z))
+			step_cost /= station_speed_multiplier
+	return step_cost
 
 /datum/component/riding/proc/handle_ride(mob/user, direction)
 	var/atom/movable/AM = parent
@@ -250,7 +268,7 @@
 		ride_schedule.remainder = 0
 	ride_schedule.last_tick_lag = world.tick_lag
 	// Ограничиваем и неудачные попытки движения.
-	ride_schedule.next_target = world.time + movement_quantize_delay(vehicle_move_delay, world.tick_lag)
+	ride_schedule.next_target = world.time + movement_quantize_delay(get_step_cost(FALSE), world.tick_lag)
 
 	if(keycheck(user))
 		direction = clamp_riding_move_direction(direction)

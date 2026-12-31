@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "tgui:analyze": "vite build --mode production --sourcemap --config vite.tgui.config.cjs && vite build --mode production --sourcemap --config vite.tgui-panel.config.cjs",
-    "tgui:build": "vite build --mode production --config vite.tgui.config.cjs && vite build --mode production --config vite.tgui-panel.config.cjs",
+    "tgui:analyze": "vite build --mode production --sourcemap --config vite.tgui.config.cjs && vite build --mode production --sourcemap --config vite.tgui-panel.config.cjs && node scripts/build-lazy.mjs --mode production --sourcemap",
+    "tgui:build": "vite build --mode production --config vite.tgui.config.cjs && vite build --mode production --config vite.tgui-panel.config.cjs && node scripts/build-lazy.mjs --mode production",
     "tgui:dev": "node scripts/vite-dev.cjs",
     "tgui:lint": "eslint packages --ext .js,.cjs,.ts,.tsx",
     "tgui:prettier": "prettierx --check .",
@@ -66,9 +66,10 @@
     "vite": "^7.3.1"
   },
   "resolutions": {
-    "minimatch@npm:^10.2.2": "^11.0.10",
+    "parse5": "^8.1.1",
+    "minimatch@npm:^10.2.2": "^11.0.31",
     "glob": "^14.0.7",
-    "tar": "^8.1.3"
+    "tar": "^8.2.3"
   },
   "dependenciesMeta": {
     "esbuild": {

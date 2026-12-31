@@ -6,7 +6,7 @@
 	if(!SSdbcore.IsConnected())
 		to_chat(src, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
 		return
-	var/memotask = input(usr,"Choose task.","Memo") in list("Show","Write","Edit","Remove")
+	var/memotask = tgui_input_list(usr, "Выберите действие.", "Заметки наставников", list("Show", "Write", "Edit", "Remove"), localize = TRUE)
 	if(!memotask)
 		return
 	mentor_memo_output(memotask)
@@ -23,6 +23,12 @@
 
 /client/proc/mentor_memo_output(task)
 	if(!task)
+		return
+	var/datum/admins/action_holder = holder
+	if(task == "Show")
+		if(!is_mentor() && !check_rights_for(src, 0, FALSE))
+			return
+	else if(!action_holder?.can_continue_admin_action(src, 0))
 		return
 	if(!SSdbcore.IsConnected())
 		to_chat(src, "<span class='danger'>Failed to establish database connection.</span>", confidential = TRUE)
@@ -43,8 +49,8 @@
 				return
 			qdel(query_memocheck)
 
-			var/memotext = input(src,"Write your Memo","Memo") as message
-			if(!memotext)
+			var/memotext = tgui_input_text(src, "Введите текст заметки.", "Заметка", multiline = TRUE, trim_input = FALSE)
+			if(!memotext || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			var/datum/db_query/query_memoadd = SSdbcore.NewQuery({"
 				INSERT INTO [format_table_name("mentor_memo")] (ckey, memotext, timestamp)
@@ -73,8 +79,8 @@
 			if(!memolist.len)
 				to_chat(src, "No memos found in database.")
 				return
-			var/target_ckey = input(src, "Select whose memo to edit", "Select memo") as null|anything in memolist
-			if(!target_ckey)
+			var/target_ckey = tgui_input_list(src, "Чью заметку изменить?", "Выбор заметки", memolist)
+			if(!target_ckey || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			var/datum/db_query/query_memofind = SSdbcore.NewQuery({"
 				SELECT memotext FROM [format_table_name("mentor_memo")] WHERE ckey = :target_ckey
@@ -87,8 +93,8 @@
 			if(query_memofind.NextRow())
 				var/old_memo = query_memofind.item[1]
 				qdel(query_memofind)
-				var/new_memo = input("Input new memo", "New Memo", "[old_memo]", null) as message
-				if(!new_memo)
+				var/new_memo = tgui_input_text(usr, "Введите новый текст заметки.", "Изменение заметки", "[old_memo]", multiline = TRUE, trim_input = FALSE)
+				if(!new_memo || !action_holder?.can_continue_admin_action(src, 0))
 					return
 				var/display_old_memo = html_encode(old_memo)
 				var/display_new_memo = html_encode(new_memo)
@@ -148,17 +154,18 @@
 			if(!memolist.len)
 				to_chat(src, "No memos found in database.")
 				return
-			var/target_ckey = input(src, "Select whose mentor memo to delete", "Select mentor memo") as null|anything in memolist
-			if(!target_ckey)
+			var/target_ckey = tgui_input_list(src, "Чью заметку наставника удалить?", "Выбор заметки наставника", memolist)
+			if(!target_ckey || !action_holder?.can_continue_admin_action(src, 0))
 				return
 			var/datum/db_query/query_memodel = SSdbcore.NewQuery({"
-				DELETE FROM [format_table_name("memo")] WHERE ckey = :target_ckey
+				DELETE FROM [format_table_name("mentor_memo")] WHERE ckey = :target_ckey
 				"}, list("target_ckey" = target_ckey))
 			if(!query_memodel.Execute())
 				var/err = query_memodel.ErrorMsg()
 				qdel(query_memodel)
 				log_game("SQL ERROR removing memo. Error : \[[err]\]\n")
 				return
+			qdel(query_memodel)
 			if(target_ckey == ckey)
 				log_admin("[key_name(src)] has removed their mentor memo.")
 				message_admins("[key_name_admin(src)] has removed their mentor memo.")

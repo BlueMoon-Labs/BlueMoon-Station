@@ -13,9 +13,19 @@
 			lines += "[GLOB.gas_data.names[id]]: [moles] mol"
 	to_chat(usr, lines.Join("\n"))
 
-/client/proc/air_status(turf/target)
+/client/proc/air_status(turf/target = null)
 	set category = "Debug.9) Debug Verbs"
 	set name = "Display Air Status"
+	if(isnull(target))
+		if(!check_rights(0))
+			return
+		var/datum/admins/target_holder = holder
+		var/list/targets = list()
+		for(var/turf/entry in view())
+			targets += entry
+		target = tgui_input_list(src, "Выберите тайл.", "Состояние атмосферы", targets)
+		if(QDELETED(target) || !target_holder?.can_continue_admin_action(src, 0))
+			return
 
 	if(!isturf(target))
 		return
@@ -58,8 +68,9 @@
 	if(!src.holder)
 		return
 
-	var/confirm = alert(src, "Are you sure you want to reload all admins?", "Confirm", "Yes", "No")
-	if(confirm !="Yes")
+	var/datum/admins/action_holder = holder
+	var/confirm = tgui_alert(src, "Перезагрузить список всех администраторов?", "Подтверждение", list("Yes", "No"))
+	if(confirm !="Yes" || !action_holder?.can_continue_admin_action(src, 0))
 		return
 
 	load_admins()
@@ -70,7 +81,12 @@
 	set name = "Toggle CDN"
 	set category = "Server"
 	var/static/admin_disabled_cdn_transport = null
-	if (alert(usr, "Are you sure you want to toggle the CDN asset transport?", "Confirm", "Yes", "No") != "Yes")
+	if(!check_rights(0))
+		return
+	var/datum/admins/action_holder = holder
+	if (tgui_alert(usr, "Переключить доставку ресурсов через CDN?", "Подтверждение", list("Yes", "No")) != "Yes")
+		return
+	if(!action_holder?.can_continue_admin_action(src, 0))
 		return
 	var/current_transport = CONFIG_GET(string/asset_transport)
 	if (!current_transport || current_transport == "simple")
@@ -82,7 +98,9 @@
 			log_admin("[key_name(usr)] re-enabled the CDN asset transport")
 		else
 			to_chat(usr, "<span class='adminnotice'>The CDN is not enabled!</span>")
-			if (alert(usr, "The CDN asset transport is not enabled! If you having issues with assets you can also try disabling filename mutations.", "The CDN asset transport is not enabled!", "Try disabling filename mutations", "Nevermind") == "Try disabling filename mutations")
+			if (tgui_alert(usr, "Доставка ресурсов через CDN отключена! При проблемах с ресурсами также можно отключить преобразование имён файлов.", "CDN отключена", list("Try disabling filename mutations", "Nevermind")) == "Try disabling filename mutations")
+				if(!action_holder?.can_continue_admin_action(src, 0))
+					return
 				SSassets.transport.dont_mutate_filenames = !SSassets.transport.dont_mutate_filenames
 				message_admins("[key_name_admin(usr)] [(SSassets.transport.dont_mutate_filenames ? "disabled" : "re-enabled")] asset filename transforms")
 				log_admin("[key_name(usr)] [(SSassets.transport.dont_mutate_filenames ? "disabled" : "re-enabled")] asset filename transforms")

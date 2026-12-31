@@ -57,7 +57,7 @@ download_byond_zip() {
   local user_agent="BlueMoon-Station/1.0 CI Script"
   local -a urls=(
     "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
-    "https://www.byond.com/download/build/${BYOND_MAJOR}/${BYOND_VERSION}_byond.zip"
+    "https://byond-builds.dm-lang.org/${BYOND_MAJOR}/${BYOND_VERSION}_byond_linux.zip"
   )
 
   for url in "${urls[@]}"; do
@@ -74,7 +74,10 @@ download_byond_zip() {
       -H "User-Agent: ${user_agent}" \
       "${url}" \
       -o "${output_file}"; then
-      return 0
+      if printf '%s  %s\n' "${BYOND_LINUX_SHA256}" "${output_file}" | sha256sum -c -; then
+        return 0
+      fi
+      echo "BYOND ${BYOND_VERSION}: SHA-256 не совпадает для ${url}" >&2
     fi
   done
 
@@ -119,7 +122,11 @@ ensure_dreammaker_runtime_deps() {
     added_i386_arch=1
   fi
 
-  if ! dpkg-query -W -f='${Status}' libcurl4:i386 2>/dev/null | grep -Fq "install ok installed"; then
+  local curl_package=libcurl4:i386
+  if dpkg-query -W -f='${Status}' libcurl4t64:amd64 2>/dev/null | grep -Fq "install ok installed"; then
+    curl_package=libcurl4t64:i386
+  fi
+  if ! dpkg-query -W -f='${Status}' "${curl_package}" 2>/dev/null | grep -Fq "install ok installed"; then
     needs_apt_install=1
   fi
 
@@ -143,7 +150,7 @@ ensure_dreammaker_runtime_deps() {
     fi
   fi
 
-  echo "Ensuring BYOND runtime dependency is installed: libcurl4:i386."
+  echo "Ensuring BYOND runtime dependency is installed: ${curl_package}."
 
   if [ "$(id -u)" -ne 0 ]; then
     if command -v sudo >/dev/null 2>&1; then
@@ -158,7 +165,7 @@ ensure_dreammaker_runtime_deps() {
     "${sudo_cmd[@]}" dpkg --add-architecture i386
   fi
   "${sudo_cmd[@]}" apt-get update
-  "${sudo_cmd[@]}" apt-get install -y libcurl4:i386
+  "${sudo_cmd[@]}" apt-get install -y "${curl_package}"
 
   if [ -x "${dreammaker_path}" ] && command -v ldd >/dev/null 2>&1; then
     ldd_out="$(

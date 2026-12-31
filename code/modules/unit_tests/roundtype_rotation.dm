@@ -219,7 +219,7 @@
 		GLOB.timezoneOffset = saved_offset
 	return ..()
 
-/// Второй тур Hard/Team-Based отдаёт раунду именно победителя голосования, Medium — только без голосов
+// Второй тур сохраняет победителя, а уже следующий раунд после Hard/Team-Based принудительно становится Medium.
 /datum/unit_test/roundtype_hard_team_runoff
 	requires_full_map = FALSE
 	var/saved_game_state
@@ -233,6 +233,9 @@
 	var/list/saved_choices
 	var/list/saved_voted
 	var/saved_hard_team_ballot
+	var/saved_previous_round_type
+	var/saved_counts_for_rotation
+	var/saved_teambased_multiplier
 
 /datum/unit_test/roundtype_hard_team_runoff/Run()
 	saved_game_state = SSticker.current_state
@@ -246,9 +249,14 @@
 	saved_choices = SSvote.choices.Copy()
 	saved_voted = SSvote.voted.Copy()
 	saved_hard_team_ballot = SSvote.roundtype_hard_team_runoff_ballot
+	saved_previous_round_type = SSpersistence.previous_round_type
+	saved_counts_for_rotation = GLOB.round_counts_for_rotation
+	saved_teambased_multiplier = CONFIG_GET(number/dynamic_teambased_vote_multiplier)
 
 	TEST_ASSERT_NULL(SSvote.mode, "Перед тестом уже идёт голосование [SSvote.mode]")
 	SSticker.current_state = GAME_STATE_PREGAME
+	SSpersistence.previous_round_type = ""
+	CONFIG_SET(number/dynamic_teambased_vote_multiplier, 1)
 	// RecordDynamicType не должен писать файл из юнит-теста.
 	GLOB.midround_recorded = TRUE
 
@@ -264,7 +272,33 @@
 	TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_MEDIUM, "Второй тур без голосов не откатился на [ROUNDTYPE_DYNAMIC_MEDIUM]: [GLOB.round_type]")
 	TEST_ASSERT_EQUAL(GLOB.master_mode, ROUNDTYPE_DYNAMIC_MEDIUM, "Второй тур без голосов не передан в master_mode: [GLOB.master_mode]")
 
-/// Отыгрывает бюллетень второго тура Hard/Team-Based с указанным числом голосов.
+	for(var/previous_round_type in list(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED))
+		SSpersistence.previous_round_type = previous_round_type
+		for(var/rotation_applies in list(FALSE, TRUE))
+			for(var/combo in list(FALSE, ROUNDTYPE_ROTATION_HEAVY, ROUNDTYPE_ROTATION_LIGHT))
+				var/list/ballot = SSvote.roundtype_ballot_choices(combo, rotation_applies)
+				TEST_ASSERT_EQUAL(length(ballot), 1, "После [previous_round_type] бюллетень не ограничен одним режимом")
+				TEST_ASSERT_EQUAL(ballot[1], ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] бюллетень не предлагает Medium")
+			GLOB.round_counts_for_rotation = rotation_applies
+			TEST_ASSERT_EQUAL(SSvote.pick_roundtype_without_votes(), ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] выбор без голосов не гарантирует Medium")
+
+		// Даже повторное голосование или старый бюллетень второго тура не должны обходить правило.
+		run_ballot(ROUNDTYPE_DYNAMIC_MEDIUM, 3, 1)
+		TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] победа Hard не переведена в Medium")
+		TEST_ASSERT_EQUAL(GLOB.master_mode, ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] master_mode не переведён в Medium")
+		run_ballot(ROUNDTYPE_DYNAMIC_MEDIUM, 1, 3)
+		TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_MEDIUM, "Повторное голосование после [previous_round_type] отменило Medium")
+		run_ballot(null, 0, 0)
+		TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] голосование без голосов отменило Medium")
+		TEST_ASSERT_EQUAL(GLOB.master_mode, ROUNDTYPE_DYNAMIC_MEDIUM, "После [previous_round_type] без голосов master_mode не равен Medium")
+
+	SSpersistence.previous_round_type = ROUNDTYPE_DYNAMIC_MEDIUM
+	run_ballot(ROUNDTYPE_DYNAMIC_HARD, 3, 1)
+	TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_HARD, "После Medium запрет на Hard не снялся")
+	run_ballot(ROUNDTYPE_DYNAMIC_TEAMBASED, 1, 3)
+	TEST_ASSERT_EQUAL(GLOB.round_type, ROUNDTYPE_DYNAMIC_TEAMBASED, "После Medium запрет на Team-Based не снялся")
+
+// Отыгрывает бюллетень второго тура Hard/Team-Based с указанным числом голосов.
 /datum/unit_test/roundtype_hard_team_runoff/proc/run_ballot(expected_winner, hard_votes, team_votes)
 	SSvote.mode = "roundtype"
 	SSvote.vote_system = PLURALITY_VOTING
@@ -294,6 +328,9 @@
 	SSvote.choices = saved_choices
 	SSvote.voted = saved_voted
 	SSvote.roundtype_hard_team_runoff_ballot = saved_hard_team_ballot
+	SSpersistence.previous_round_type = saved_previous_round_type
+	GLOB.round_counts_for_rotation = saved_counts_for_rotation
+	CONFIG_SET(number/dynamic_teambased_vote_multiplier, saved_teambased_multiplier)
 	return ..()
 
 /// Сохранённый master_mode конкретной вариации подтягивает round_type на старте раунда

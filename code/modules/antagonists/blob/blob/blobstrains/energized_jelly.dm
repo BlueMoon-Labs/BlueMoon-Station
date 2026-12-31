@@ -1,7 +1,7 @@
 //does tons of oxygen damage and a little stamina, immune to tesla bolts, weak to EMP
 /datum/blobstrain/reagent/energized_jelly
 	name = "Energized Jelly"
-	description = "will cause low stamina and high oxygen damage, and cause targets to be unable to breathe."
+	description = "наносит небольшой урон выносливости и сильный урон кислородом, лишая цели возможности дышать."
 	effectdesc = "will also conduct electricity, but takes damage from EMPs."
 	analyzerdescdamage = "Does low stamina damage, high oxygen damage, and prevents targets from breathing."
 	analyzerdesceffect = "Is immune to electricity and will easily conduct it, but is weak to EMPs."

@@ -7,7 +7,7 @@
 
 /mob/living/simple_animal/revenant
 	name = "revenant"
-	desc = "A malevolent spirit."
+	desc = "Злобный дух."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "revenant_idle"
 	var/icon_idle = "revenant_idle"
@@ -360,7 +360,7 @@
 //reforming
 /obj/item/ectoplasm/revenant
 	name = "glimmering residue"
-	desc = "A pile of fine blue dust. Small tendrils of violet mist swirl around it."
+	desc = "Горстка мелкой голубой пыли, над которой вьются тонкие струйки фиолетового тумана."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "revenantEctoplasm"
 	w_class = WEIGHT_CLASS_SMALL

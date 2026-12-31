@@ -45,6 +45,8 @@ type GraphicsData = {
   hud_toggle_color: string;
   view_pixelshift: boolean;
   lighting_blur: number;
+  visibility_fade: number;
+  visibility_transition: number;
   multiz_parallax: boolean;
   multiz_performance: number;
   lighting_brightness: number;
@@ -86,6 +88,16 @@ const LIGHTING_BLUR_OPTIONS = [
   { value: 3, label: '3' },
   { value: 4, label: '4' },
 ];
+
+const VISIBILITY_FADE_OPTIONS = [
+  'Выключено',
+  'Слабое',
+  'Среднее',
+  'Сильное',
+  'Максимальное',
+];
+
+const VISIBILITY_TRANSITION_OPTIONS = ['Выключено', '50 мс', '100 мс', '150 мс', '200 мс'];
 
 const LIGHTING_QUALITY_OPTIONS = [
   { value: 1, label: 'Качественно' },
@@ -635,6 +647,44 @@ export const GraphicsSection = (props) => {
                       if (isFastMode) return;
                       const opt = LIGHTING_BLUR_OPTIONS.find(o => o.label === value);
                       if (opt) act('set_gfx_val', { flag: 'lighting_blur', value: opt.value });
+                    }}
+                  />
+                </Stack.Item>
+              </Stack>
+            </Stack.Item>
+            <Stack.Item>
+              <Stack align="center" fill className="GamePreferences__row">
+                <Stack.Item grow basis={0}>
+                  <div className="GamePreferences__label">Затемнение границ видимости</div>
+                  <div className="GamePreferences__hint">Плавно затемняет край видимой области. Выключите, чтобы вернуть чёткие границы тайлов.</div>
+                </Stack.Item>
+                <Stack.Item>
+                  <Dropdown
+                    width="160px"
+                    options={VISIBILITY_FADE_OPTIONS}
+                    selected={VISIBILITY_FADE_OPTIONS[data.visibility_fade ?? 3]}
+                    onSelected={label => {
+                      const value = VISIBILITY_FADE_OPTIONS.indexOf(label);
+                      if (value >= 0) act('set_gfx_val', { flag: 'visibility_fade', value });
+                    }}
+                  />
+                </Stack.Item>
+              </Stack>
+            </Stack.Item>
+            <Stack.Item>
+              <Stack align="center" fill className="GamePreferences__row">
+                <Stack.Item grow basis={0}>
+                  <div className="GamePreferences__label">Плавность изменения видимости</div>
+                  <div className="GamePreferences__hint">Время перехода при каждом шаге. Чем дольше переход, тем плавнее меняется тень у края обзора.</div>
+                </Stack.Item>
+                <Stack.Item>
+                  <Dropdown
+                    width="160px"
+                    options={VISIBILITY_TRANSITION_OPTIONS}
+                    selected={VISIBILITY_TRANSITION_OPTIONS[data.visibility_transition ?? 2]}
+                    onSelected={label => {
+                      const value = VISIBILITY_TRANSITION_OPTIONS.indexOf(label);
+                      if (value >= 0) act('set_gfx_val', { flag: 'visibility_transition', value });
                     }}
                   />
                 </Stack.Item>

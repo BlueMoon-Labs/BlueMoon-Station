@@ -4,7 +4,7 @@
 		return
 	if(sound_effect)
 		play_attack_sound(damage_amount, damage_type, damage_flag)
-	if((resistance_flags & INDESTRUCTIBLE) || obj_integrity <= 0)
+	if((resistance_flags & INDESTRUCTIBLE) || in_virtual_safe_zone(src) || obj_integrity <= 0)
 		return
 	damage_amount = run_obj_armor(damage_amount, damage_type, damage_flag, attack_dir, armour_penetration)
 	if(damage_amount < DAMAGE_PRECISION)
@@ -58,7 +58,7 @@
 	take_damage(throwdamage, BRUTE, MELEE, 1, get_dir(src, hit_by))
 
 /obj/ex_act(severity, target, origin)
-	if(resistance_flags & INDESTRUCTIBLE)
+	if((resistance_flags & INDESTRUCTIBLE) || in_virtual_safe_zone(src))
 		return
 	..() //contents explosion
 	if(QDELETED(src))
@@ -77,7 +77,7 @@
 			take_damage(rand(10, 90), BRUTE, BOMB, 0)
 
 /obj/wave_ex_act(power, datum/wave_explosion/explosion, dir)
-	if(resistance_flags & INDESTRUCTIBLE)
+	if((resistance_flags & INDESTRUCTIBLE) || in_virtual_safe_zone(src))
 		return power
 	. = ..()
 	if(explosion.source == src)
@@ -179,6 +179,8 @@
 
 
 /obj/singularity_act()
+	if(in_virtual_safe_zone(src))
+		return 0
 	ex_act(EXPLODE_DEVASTATE)
 	if(src && !QDELETED(src))
 		qdel(src)
@@ -191,7 +193,7 @@ GLOBAL_DATUM_INIT(acid_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 //the obj's reaction when touched by acid
 /obj/acid_act(acidpwr, acid_volume)
-	if(!(resistance_flags & UNACIDABLE) && acid_volume)
+	if(!(resistance_flags & UNACIDABLE) && !in_virtual_safe_zone(src) && acid_volume)
 		AddComponent(/datum/component/acid, acidpwr, acid_volume)
 		return TRUE
 
@@ -259,6 +261,8 @@ GLOBAL_DATUM_INIT(acid_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 //the obj is deconstructed into pieces, whether through careful disassembly or when destroyed.
 /obj/proc/deconstruct(disassembled = TRUE)
+	if(in_virtual_safe_zone(src))
+		return
 	SEND_SIGNAL(src, COMSIG_OBJ_DECONSTRUCT, disassembled)
 	qdel(src)
 

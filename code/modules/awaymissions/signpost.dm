@@ -16,7 +16,7 @@
 	. = ..()
 	if(.)
 		return
-	if(alert(question,name,"Да","Нет") == "Да" && Adjacent(user))
+	if(tgui_alert(usr, question, name, list("Да", "Нет")) == "Да" && Adjacent(user))
 		var/turf/T = find_safe_turf(zlevels=zlevels)
 
 		if(T)

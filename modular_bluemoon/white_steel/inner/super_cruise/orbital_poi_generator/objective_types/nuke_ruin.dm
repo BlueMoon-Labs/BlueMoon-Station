@@ -22,6 +22,9 @@
 		. += " Станция находится в локации [linked_beacon.name]. Успехов."
 
 /datum/orbital_objective/nuclear_bomb/get_target()
+	// После запуска боеголовки пинпоинтер не должен вести к диску внутри бомбы.
+	if(!QDELETED(nuclear_bomb) && nuclear_bomb.timing)
+		return null
 	return nuclear_disk
 
 /datum/orbital_objective/nuclear_bomb/on_assign(obj/machinery/computer/objective/objective_computer)

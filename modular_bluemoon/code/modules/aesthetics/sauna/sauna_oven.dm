@@ -25,18 +25,13 @@
 	. = ..()
 	if(!mapload)
 		return
-	// У печи в бане всегда лежат свежие веники
-	var/spawned = 0
+	// У печи в бане всегда лежит свежий веник на свободном соседнем тайле.
 	for(var/direction in GLOB.cardinals)
-		if(spawned >= 2)
-			break
 		var/turf/next_turf = get_step(src, direction)
-		if(next_turf && !next_turf.density)
-			new /obj/item/bath_whisk(next_turf)
-			spawned++
-	if(!spawned)
-		new /obj/item/bath_whisk(get_turf(src))
-		new /obj/item/bath_whisk(get_turf(src))
+		if(is_blocked_turf(next_turf, exclude_mobs = TRUE))
+			continue
+		new /obj/item/bath_whisk(next_turf)
+		return
 
 /obj/structure/sauna_oven/Destroy()
 	if(lit)

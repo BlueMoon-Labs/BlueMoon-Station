@@ -30,6 +30,10 @@
 	. = ..()
 	AddComponent(/datum/component/butchering, 60, 80)
 
+/obj/item/clockwork/brass_claw/ComponentInitialize()
+	. = ..()
+	AddElement(/datum/element/ambidextria_attack, /obj/item/clockwork/brass_claw)
+
 /obj/item/clockwork/brass_claw/examine(mob/user)
 	if(is_servant_of_ratvar(user))
 		clockwork_desc += "\n<span class='brass'>На текущей цели накоплено </span><span class='inathneq_small'><b>[combo]</span></b><span class='brass'> стаков комбо, что даёт </span><span class='inathneq_small'><b>[min(maximum_combo_damage, combo * damage_per_combo)]</span></b><span class='brass'> дополнительного урона.</span>"

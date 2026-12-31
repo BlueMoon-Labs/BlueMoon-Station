@@ -9,6 +9,8 @@
 /datum/component/hostile_machine_registry/RegisterWithParent()
 	. = ..()
 	GLOB.hostile_machines |= parent
+	var/atom/movable/machine = parent
+	machine.register_grid_target(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
 	var/turf/parent_turf = get_turf(parent)
 	update_z_registration(parent_turf?.z)
 	RegisterSignal(parent, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_changed))
@@ -16,6 +18,8 @@
 
 /datum/component/hostile_machine_registry/UnregisterFromParent()
 	GLOB.hostile_machines -= parent
+	var/atom/movable/machine = parent
+	machine.unregister_grid_target(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
 	update_z_registration(null)
 	UnregisterSignal(parent, list(COMSIG_MOVABLE_Z_CHANGED, COMSIG_MOVABLE_ENTERED_NULLSPACE))
 	return ..()

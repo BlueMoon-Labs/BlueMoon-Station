@@ -5,7 +5,7 @@
 
 /mob/living/carbon/true_devil
 	name = "True Devil"
-	desc = "A pile of infernal energy, taking a vaguely humanoid form."
+	desc = "Сгусток адской энергии, принявший смутно гуманоидную форму."
 	icon = 'icons/mob/32x64.dmi'
 	icon_state = "true_devil"
 	gender = NEUTER
@@ -194,6 +194,7 @@
 				b_loss = 150
 			if(EXPLODE_LIGHT)
 				b_loss = 30
+		b_loss = EXPLOSION_DAMAGE_FOR(src, b_loss)
 		if(has_bane(BANE_LIGHT))
 			b_loss *=2
 		adjustBruteLoss(b_loss)

@@ -78,6 +78,10 @@
 
 	. = ..() //Do this after, else mat datums is mad.
 
+	if(in_virtual_safe_zone(src))
+		resistance_flags |= INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+		flags_1 |= NODECONSTRUCT_1
+
 	if (set_obj_flags)
 		var/flagslist = splittext(set_obj_flags,";")
 		var/list/string_to_objflag = GLOB.bitfields["obj_flags"]
@@ -405,14 +409,14 @@
 				message_admins("<span class='notice'>[key_name_admin(usr)] modified the armor on [src] ([type]) to melee: [armor.melee], bullet: [armor.bullet], laser: [armor.laser], energy: [armor.energy], bomb: [armor.bomb], bio: [armor.bio], rad: [armor.rad], fire: [armor.fire], acid: [armor.acid]</span>")
 	if(href_list[VV_HK_MASS_DEL_TYPE])
 		if(check_rights(R_DEBUG|R_SERVER))
-			var/action_type = alert("Strict type ([type]) or type and all subtypes?",,"Strict type","Type and subtypes","Cancel")
+			var/action_type = tgui_alert(usr, "Выбрать только тип [type] или также все его подтипы?", null, list("Strict type", "Type and subtypes", "Cancel"))
 			if(action_type == "Cancel" || !action_type)
 				return
 
-			if(alert("Are you really sure you want to delete all objects of type [type]?",,"Да","Нет") != "Да")
+			if(tgui_alert(usr, "Удалить все объекты типа [type]?", null, list("Да", "Нет")) != "Да")
 				return
 
-			if(alert("Second confirmation required. Delete?",,"Да","Нет") != "Да")
+			if(tgui_alert(usr, "Требуется повторное подтверждение. Удалить?", null, list("Да", "Нет")) != "Да")
 				return
 
 			var/O_type = type

@@ -46,7 +46,7 @@
 /datum/action/item_action/organ_action/use/adamantine_vocal_cords/Trigger()
 	if(!IsAvailable())
 		return
-	var/message = input(owner, "Resonate a message to all nearby golems.", "Resonate")
+	var/message = tgui_input_text(owner, "Передайте резонансное сообщение всем големам поблизости.", "Резонанс", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(owner) || !message)
 		return
 	owner.say(".x[message]")
@@ -100,7 +100,7 @@
 		if(world.time < cords.next_command)
 			to_chat(owner, "<span class='notice'>You must wait [DisplayTimeText(cords.next_command - world.time)] before Speaking again.</span>")
 		return
-	var/command = input(owner, "Speak with the Voice of God", "Command")
+	var/command = tgui_input_text(owner, "Произнесите слова голосом Бога.", "Повеление", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(owner))
 		return
 	if(!command)
@@ -644,7 +644,7 @@
 
 /datum/action/item_action/organ_action/velvet/Trigger()
 	. = ..()
-	var/command = input(owner, "Speak in a sultry tone", "Command")
+	var/command = tgui_input_text(owner, "Произнесите слова соблазнительным голосом.", "Повеление", trim_input = FALSE)
 	if(QDELETED(src) || QDELETED(owner))
 		return
 	if(!command)
@@ -1235,7 +1235,11 @@
 					if (E.mental_capacity >= 5)
 						var/trigger = html_decode(stripped_input(user, "Enter the trigger phrase", MAX_MESSAGE_LEN))
 						var/custom_words_words_list = list("Speak", "Echo", "Shock", "Cum", "Kneel", "Strip", "Trance", "Cancel")
-						var/trigger2 = input(user, "Pick an effect", "Effects") in custom_words_words_list
+						var/trigger2 = tgui_input_list(user, "Выберите эффект.", "Эффекты", custom_words_words_list)
+						if(isnull(trigger2))
+							user.SetStun(0)
+							H.SetStun(0)
+							continue
 						trigger2 = lowertext(trigger2)
 						if ((findtext(trigger2, custom_words_words)))
 							if (trigger2 == "speak" || trigger2 == "echo")
@@ -1275,7 +1279,11 @@
 					H.SetStun(1000)
 					var/trigger = stripped_input(user, "Enter the loop phrase", MAX_MESSAGE_LEN)
 					var/customSpan = list("Notice", "Warning", "Hypnophrase", "Love", "Velvet")
-					var/trigger2 = input(user, "Pick the style", "Style") in customSpan
+					var/trigger2 = tgui_input_list(user, "Выберите стиль.", "Стиль", customSpan)
+					if(isnull(trigger2))
+						user.SetStun(0)
+						H.SetStun(0)
+						continue
 					trigger2 = lowertext(trigger2)
 					E.customEcho = trigger
 					E.customSpan = trigger2

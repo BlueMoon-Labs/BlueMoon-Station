@@ -7,6 +7,7 @@
 	species_traits = list(NOBLOOD,NOEYES,HAS_FLESH,HAS_BONE)
 	inherent_traits = list(TRAIT_VIRUSIMMUNE,TRAIT_CHUNKYFINGERS,TRAIT_NOHUNGER,TRAIT_NOTHIRST,TRAIT_NOBREATH)
 	mutanttongue = /obj/item/organ/tongue/abductor
+	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/abductor
 	species_category = SPECIES_CATEGORY_ALIEN
 	ass_image = 'icons/ass/assgrey.png'
 	wings_icons = SPECIES_WINGS_ROBOT

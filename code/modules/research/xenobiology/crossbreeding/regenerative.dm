@@ -203,12 +203,20 @@ Regenerative extracts:
 	colour = "cerulean"
 
 /obj/item/slimecross/regenerative/cerulean/core_effect(mob/living/target, mob/user)
-	src.forceMove(user.loc)
-	var/obj/item/slimecross/X = new /obj/item/slimecross/regenerative(user.loc)
-	X.name = name
-	X.desc = desc
-	user.put_in_active_hand(X)
-	to_chat(user, "<span class='notice'>Some of the milky goo congeals in your hand!</span>")
+	var/obj/item/slimecross/stabilized/rainbow/rainbow = loc
+	var/installed = istype(rainbow) && rainbow.regencore == src
+	if(!installed)
+		forceMove(user.loc)
+	var/obj/item/slimecross/regenerative/second_charge = new(installed ? rainbow : user.loc)
+	second_charge.name = name
+	second_charge.desc = desc
+	if(installed)
+		// Подменяем заряд до удаления первого, чтобы Exited() не снял эффект с носителя.
+		rainbow.regencore = second_charge
+		to_chat(user, span_notice("Внутри [rainbow] остался ещё один заряд."))
+		return
+	user.put_in_active_hand(second_charge)
+	to_chat(user, span_notice("Часть молочно-белой слизи застывает у вас в руке!"))
 
 /obj/item/slimecross/regenerative/pyrite
 	colour = "pyrite"

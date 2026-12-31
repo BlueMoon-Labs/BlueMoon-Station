@@ -107,7 +107,7 @@
 
 /datum/world_topic/comms_console/Run(list/input, addr)
 	minor_announce(input["message"], "Incoming message from [input["message_sender"]]")
-	for(var/obj/machinery/computer/communications/console in GLOB.machines)
+	for(var/obj/machinery/computer/communications/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications))
 		console.override_cooldown()
 
 /datum/world_topic/news_report

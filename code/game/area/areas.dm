@@ -173,6 +173,8 @@
 	var/nightshift_public_area = NIGHTSHIFT_AREA_NONE		//considered a public area for nightshift
 
 	var/area_emergency_mode = FALSE // When true, fire alarms cannot unset emergency lighting. Not to be confused with emergency_mode var on light objects.
+	// Разрешена ли эвакуация фултоном из этой зоны.
+	var/fulton_allowed = TRUE
 
 /**
  * A list of teleport locations
@@ -359,7 +361,10 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		return
 	update_areasize()
 	var/list/areas_in_z = SSmapping.areas_in_z
-	for(var/floor_z in floors)
+	for(var/floor_key in floors)
+		var/floor_z = isnum(floor_key) ? floor_key : text2num(floor_key)
+		if(isnull(floor_z))
+			continue
 		if(floor_z in z_levels)
 			continue
 		z_levels += floor_z
@@ -485,7 +490,8 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 			var/obj/machinery/firealarm/alarm = source
 			if(alarm.triggered)
 				alarm.triggered = FALSE
-				triggered_firealarms -= 1
+				triggered_firealarms = max(0, triggered_firealarms - 1)
+				alarm.update_icon()
 		if(triggered_firealarms > 0)
 			should_reset_alarms = FALSE
 		should_reset_alarms = should_reset_alarms & power_environ //No resetting if there's no power
@@ -604,7 +610,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
  * Consumers subscribe to COMSIG_AREA_POWER_CHANGE themselves - machinery does so from
  * /obj/machinery/Initialize() and re-points the subscription when it changes area. The old
  * implementation instead scanned for subscribers on every call: either a recursive walk of the
- * area's turf contents, or a get_area() sweep of GLOB.machines, whichever list was shorter. Both
+ * area's turf contents, or a get_area() sweep of the machine registry, whichever list was shorter. Both
  * are O(station) work per power flip, and an APC booting a large area cost ~32ms of synchronous
  * stall inside a timer callback (round 22.10.05: three such callbacks, SSTimer pinned at 40-80%
  * of the tick for five seconds afterwards).

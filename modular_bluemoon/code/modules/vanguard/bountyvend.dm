@@ -94,8 +94,9 @@
 		new /datum/data/mining_equipment("Spare Proton cutter",			/obj/item/melee/sabre/proton_cutter,								5000,	"Melee"),
 
 		// ============ БРОНЯ, СКАФАНДРЫ, ЗАЩИТНОЕ СНАРЯЖЕНИЕ ============
-		new /datum/data/mining_equipment("Combined armor kit",				/obj/item/armorkit/vanguard/vest,								750,	"Armor"),
-		new /datum/data/mining_equipment("Combined headgear kit",			/obj/item/armorkit/vanguard/helmet,								750,	"Armor"),
+		new /datum/data/mining_equipment("Combined armor kit",				/obj/item/armorkit/vanguard/vest,								1500,	"Armor"),
+		new /datum/data/mining_equipment("Combined headgear kit",			/obj/item/armorkit/vanguard/helmet,								1500,	"Armor"),
+		new /datum/data/mining_equipment("Combined uniform kit",			/obj/item/armorkit/vanguard/uniform,							2500,	"Armor"),
 		new /datum/data/mining_equipment("Jetpack upgrade",					/obj/item/tank/jetpack/suit,									1000,	"Armor"),
 		new /datum/data/mining_equipment("Jump boots",						/obj/item/clothing/shoes/bhop,									1250,	"Armor"),
 		new /datum/data/mining_equipment("Vanguard armor voucher",			/obj/item/vanguard_voucher_suit,								1500,	"Armor"),

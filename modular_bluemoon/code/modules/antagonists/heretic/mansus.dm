@@ -1217,7 +1217,12 @@ GLOBAL_LIST_INIT(heretic_mansus_themes, list(
 			if(reserved.color)
 				reserved.color = null
 		if(!QDELETED(reservation))
-			reservation.release_gradually()
+			// Во время COMSIG_PARENT_QDELETING тело ещё на клетке. Даём qdel завершиться
+			// до очистки содержимого резервации, иначе empty() повторно удалит жертву.
+			if(victim && QDELETED(victim))
+				addtimer(CALLBACK(reservation, TYPE_PROC_REF(/datum/turf_reservation, release_gradually)), 1)
+			else
+				reservation.release_gradually()
 	reservation = null
 	room = null
 	room_z = null

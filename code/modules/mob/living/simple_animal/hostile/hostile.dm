@@ -454,14 +454,12 @@
 		AI_METRIC_INC(los_checks)
 		if(can_see(targets_from, candidate, vision_range) && CanAttack(candidate))
 			. += candidate
-	var/turf/search_origin = get_turf(targets_from)
-	if(search_origin && search_origin.z <= length(GLOB.hostile_machines_by_zlevel))
-		for(var/atom/hostile_machine as anything in GLOB.hostile_machines_by_zlevel[search_origin.z])
-			if(get_dist(targets_from, hostile_machine) > vision_range)
-				continue
-			AI_METRIC_INC(los_checks)
-			if(can_see(targets_from, hostile_machine, vision_range) && CanAttack(hostile_machine))
-				. += hostile_machine
+	for(var/atom/hostile_machine as anything in SSspatial_grid.orthogonal_range_search(targets_from, SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES, vision_range))
+		if(QDELETED(hostile_machine) || get_dist(targets_from, hostile_machine) > vision_range)
+			continue
+		AI_METRIC_INC(los_checks)
+		if(can_see(targets_from, hostile_machine, vision_range) && CanAttack(hostile_machine))
+			. += hostile_machine
 
 /mob/living/simple_animal/hostile/proc/turf_allowed_by_virtual_domain(turf/candidate)
 	if(!virtual_domain_server)

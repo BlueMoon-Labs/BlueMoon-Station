@@ -150,6 +150,10 @@
 	TEST_ASSERT(!rule.can_convert(shielded.current), "Майндшилд не пробуждается")
 	first.current.mock_client = new /datum/client_interface()
 	second.current.mock_client = new /datum/client_interface()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.set_antag_preference_for_stage(ROLE_BROTHER, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
+	first.current.mock_client.prefs = prefs
+	second.current.mock_client.prefs = prefs
 	rule.living_players = list(first.current, second.current)
 	var/executed = rule.execute()
 	first.current.mock_client = null

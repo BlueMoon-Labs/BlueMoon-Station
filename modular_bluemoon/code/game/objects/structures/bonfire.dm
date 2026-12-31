@@ -104,7 +104,7 @@
 					stackable = FALSE, \
 				)
 
-/obj/structure/bonfire/prelit/ash/process()
+/obj/structure/bonfire/prelit/ash/process(delta_time)
 	if(legendary_sword && prob(10))
 		for(var/mob/living/carbon/human/H in view(src, 1))
 			var/datum/wound/W = pick(H.all_wounds)
@@ -116,6 +116,7 @@
 
 /obj/structure/bonfire/prelit/ash/StartBurning()
 	. = ..()
+	remove_fire_smoke()
 	if(!burning)
 		visible_message(span_danger("[src] не смог разгореться."))
 		addtimer(CALLBACK(src, PROC_REF(extinguish)), 1 SECONDS, TIMER_DELETE_ME)

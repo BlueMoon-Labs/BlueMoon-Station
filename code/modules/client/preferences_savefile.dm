@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	95
+#define SAVEFILE_VERSION_MAX	97
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -203,7 +203,11 @@
 			sound_toggles &= ~SOUND_TTS
 		toggles &= ~16777216
 
-/datum/preferences/proc/update_character(current_version, savefile/S)
+	if(current_version < 96)
+		// Однократно включаем TTS в существующих профилях; последующее отключение игроком сохраняется.
+		sound_toggles |= SOUND_TTS
+
+/datum/preferences/proc/update_character(current_version, savefile/S, datum/player_save_document/document)
 	if(current_version < 19)
 		pda_style = "mono"
 	if(current_version < 20)
@@ -590,6 +594,11 @@
 		if(!features["mam_tail"])
 			features["mam_tail"] = "None"
 
+	if(current_version < 97)
+		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
+		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
+			features["slime_independent_hair"] = FALSE
+
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
 		return
@@ -776,6 +785,8 @@
 	READ_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
 	READ_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	READ_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
+	READ_PLAYER_SAVE(S, document, "visibility_fade", visibility_fade)
+	READ_PLAYER_SAVE(S, document, "visibility_transition", visibility_transition)
 	READ_PLAYER_SAVE(S, document, "multiz_performance", multiz_performance)
 	READ_PLAYER_SAVE(S, document, "multiz_parallax", multiz_parallax)
 	READ_PLAYER_SAVE(S, document, "lighting_brightness", lighting_brightness)
@@ -967,6 +978,8 @@
 	ambientocclusion = sanitize_integer(ambientocclusion, 0, 1, initial(ambientocclusion))
 	ash_storm_particles = sanitize_integer(ash_storm_particles, FALSE, TRUE, initial(ash_storm_particles))
 	lighting_blur = sanitize_integer(lighting_blur, LIGHTING_BLUR_MIN, LIGHTING_BLUR_MAX, LIGHTING_BLUR_DEFAULT)
+	visibility_fade = sanitize_integer(visibility_fade, 0, VISIBILITY_FADE_MAX, VISIBILITY_FADE_DEFAULT)
+	visibility_transition = sanitize_integer(visibility_transition, 0, VISIBILITY_TRANSITION_MAX, VISIBILITY_TRANSITION_DEFAULT)
 	multiz_performance = sanitize_integer(multiz_performance, MULTIZ_PERFORMANCE_DISABLE, MAX_EXPECTED_Z_DEPTH - 1, initial(multiz_performance))
 	multiz_parallax = sanitize_integer(multiz_parallax, 0, 1, initial(multiz_parallax))
 	lighting_brightness = sanitize_integer(lighting_brightness, LIGHTING_BRIGHTNESS_MIN, LIGHTING_BRIGHTNESS_MAX, LIGHTING_BRIGHTNESS_DEFAULT)
@@ -1564,6 +1577,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "ambientocclusion", ambientocclusion)
 	WRITE_PLAYER_SAVE(S, document, "ash_storm_particles", ash_storm_particles)
 	WRITE_PLAYER_SAVE(S, document, "lighting_blur", lighting_blur)
+	WRITE_PLAYER_SAVE(S, document, "visibility_fade", visibility_fade)
+	WRITE_PLAYER_SAVE(S, document, "visibility_transition", visibility_transition)
 	WRITE_PLAYER_SAVE(S, document, "multiz_performance", multiz_performance)
 	WRITE_PLAYER_SAVE(S, document, "multiz_parallax", multiz_parallax)
 	WRITE_PLAYER_SAVE(S, document, "lighting_brightness", lighting_brightness)
@@ -1864,13 +1879,15 @@ GLOBAL_VAR(player_save_migration_timer)
 "body_model" = MALE,
 "vox_body_model" = "BlueMoon", // Bluemoon ADD
 "vox_body_color" = VOX_BODY_COLOR_DEFAULT, // Bluemoon ADD
-"vox_paradise_skin_tone" = VOX_PARADISE_SKIN_TONE_DEFAULT, // Bluemoon ADD
+"vox_limb_color" = VOX_LIMB_COLOR_DEFAULT, // Bluemoon ADD
+"vox_tail_color" = VOX_TAIL_COLOR_DEFAULT, // Bluemoon ADD
 "body_size" = RESIZE_DEFAULT_SIZE,
 "fuzzy" = FALSE,
 "color_scheme" = OLD_CHARACTER_COLORING,
 "neckfire" = FALSE,
 "neckfire_color" = "ffffff",
-	"puddle_slime_fea" = FALSE
+	"puddle_slime_fea" = FALSE,
+	"slime_independent_hair" = TRUE
 	)
 
 	//Species
@@ -1909,7 +1926,16 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	READ_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD: Retain the old save key for existing Vox selections.
 	READ_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
-	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
+	var/saved_vox_limb_color = PLAYER_SAVE_VALUE(S, document, "feature_vox_limb_color") // Bluemoon ADD
+	var/had_saved_vox_limb_color = !isnull(saved_vox_limb_color) && saved_vox_limb_color != ""
+	if(had_saved_vox_limb_color)
+		READ_PLAYER_SAVE(S, document, "feature_vox_limb_color", features["vox_limb_color"])
+	var/saved_vox_tail_color = PLAYER_SAVE_VALUE(S, document, "feature_vox_tail_color") // Bluemoon ADD
+	var/had_saved_vox_tail_color = !isnull(saved_vox_tail_color) && saved_vox_tail_color != ""
+	if(had_saved_vox_tail_color)
+		READ_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"])
+	var/legacy_vox_paradise_tone
+	READ_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", legacy_vox_paradise_tone) // Bluemoon legacy: migrated to vox_body_color below.
 	READ_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	READ_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	READ_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
@@ -1977,6 +2003,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD - форма рассыпания для Одной Жизни
 	READ_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	READ_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	var/list/saved_hardlight_layers
+	READ_PLAYER_SAVE(S, document, "rig_hardlight_layers", saved_hardlight_layers)
+	rig_hardlight_layers = list()
+	if(islist(saved_hardlight_layers))
+		for(var/layer_key in GLOB.rig_hardlight_options)
+			if(layer_key in saved_hardlight_layers)
+				rig_hardlight_layers += layer_key
 	READ_PLAYER_SAVE(S, document, "persistent_scars", persistent_scars)
 	READ_PLAYER_SAVE(S, document, "scars1", scars_list["1"])
 	READ_PLAYER_SAVE(S, document, "scars2", scars_list["2"])
@@ -2195,6 +2228,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathgasp", features["custom_deathgasp"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_custom_deathsound", features["custom_deathsound"]) // BLUEMOON ADD - пользовательский эмоут смерти
 	READ_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	READ_PLAYER_SAVE(S, document, "feature_slime_independent_hair", features["slime_independent_hair"])
+	features["slime_independent_hair"] = isnull(features["slime_independent_hair"]) ? TRUE : (features["slime_independent_hair"] ? TRUE : FALSE)
 	// Barks
 	READ_PLAYER_SAVE(S, document, "bark_id", bark_id)
 	READ_PLAYER_SAVE(S, document, "bark_speed", bark_speed)
@@ -2362,7 +2397,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	//try to fix any outdated data if necessary
 	//preference updating will handle saving the updated data for us.
 	if(needs_update >= 0)
-		update_character(needs_update, S)		//needs_update == savefile_version if we need an update (positive integer)
+		update_character(needs_update, S, document)		//needs_update == savefile_version if we need an update (positive integer)
 
 	//Sanitize
 
@@ -2372,7 +2407,14 @@ GLOBAL_VAR(player_save_migration_timer)
 	features["body_model"] = sanitize_gender(features["body_model"], FALSE, FALSE, gender == FEMALE ? FEMALE : MALE)
 	features["vox_body_model"] = resolve_vox_body_model(features["vox_body_model"]) // Bluemoon ADD
 	features["vox_body_color"] = sanitize_vox_body_color(features["vox_body_color"]) // Bluemoon ADD
-	features["vox_paradise_skin_tone"] = resolve_vox_paradise_skin_tone(features["vox_paradise_skin_tone"]) // Bluemoon ADD
+	features["vox_limb_color"] = sanitize_vox_limb_color(features["vox_limb_color"]) // Bluemoon ADD
+	features["vox_tail_color"] = sanitize_vox_tail_color(features["vox_tail_color"]) // Bluemoon ADD
+	if(features["vox_body_model"] == "Paradise" && features["vox_body_color"] == VOX_BODY_COLOR_DEFAULT) // Bluemoon ADD: Keep the look of old baked Paradise presets.
+		var/legacy_vox_color = get_legacy_vox_paradise_tone_color(legacy_vox_paradise_tone)
+		if(legacy_vox_color)
+			features["vox_body_color"] = legacy_vox_color
+	if(features["vox_body_model"] == "Paradise" && !had_saved_vox_limb_color && features["vox_body_color"] != VOX_BODY_COLOR_DEFAULT) // Bluemoon ADD: Старые персонажи красились целиком, поэтому конечности получают тот же цвет.
+		features["vox_limb_color"] = features["vox_body_color"]
 	if(!real_name)
 		real_name = random_unique_name(gender)
 	custom_species = reject_bad_name(custom_species, TRUE)
@@ -2438,7 +2480,10 @@ GLOBAL_VAR(player_save_migration_timer)
 	uplink_spawn_loc = sanitize_inlist(uplink_spawn_loc, GLOB.uplink_spawn_loc_list, initial(uplink_spawn_loc))
 	features["mcolor"] = sanitize_hexcolor(features["mcolor"], 6, FALSE)
 	features["tail_lizard"] = sanitize_inlist(features["tail_lizard"], GLOB.tails_list_lizard)
-	features["mam_tail"] = sanitize_inlist(features["mam_tail"], GLOB.mam_tails_list, "None")
+	var/loaded_mam_tail = features["mam_tail"] // Bluemoon ADD: Удалённые запечённые варианты Primalis переходят на перекрашиваемый хвост.
+	features["mam_tail"] = sanitize_inlist(loaded_mam_tail, GLOB.mam_tails_list, "None")
+	if(istype(pref_species, /datum/species/mammal/vox) && !istype(GLOB.mam_tails_list[features["mam_tail"]], /datum/sprite_accessory/tails/mam_tails/vox))
+		features["mam_tail"] = resolve_vox_tail_style(loaded_mam_tail)
 	features["snout"] = sanitize_inlist(features["snout"], GLOB.snouts_list)
 	features["horns"] = sanitize_inlist(features["horns"], GLOB.horns_list)
 	features["ears"] = sanitize_inlist(features["ears"], GLOB.ears_list)
@@ -2604,6 +2649,21 @@ GLOBAL_VAR(player_save_migration_timer)
 						READ_PLAYER_SAVE(S, document, "feature_[secondary_string]", features[secondary_string])
 					if(PLAYER_SAVE_VALUE(S, document, "feature_[tertiary_string]"))
 						READ_PLAYER_SAVE(S, document, "feature_[tertiary_string]", features[tertiary_string])
+
+	// Bluemoon ADD: старые хвосты вокса следовали цвету чешуи или продвинутой раскраске; сохраняем окрас после выделения отдельного цвета хвоста.
+	if(istype(pref_species, /datum/species/mammal/vox) && !had_saved_vox_tail_color)
+		var/legacy_tail_color
+		if(features["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+			var/advanced_tail = features["tail_primary"]
+			if(istext(advanced_tail) && advanced_tail != "FFFFFF" && advanced_tail != "F8F8F8")
+				legacy_tail_color = sanitize_vox_tail_color(advanced_tail)
+		if(!legacy_tail_color)
+			var/legacy_body_color = get_vox_body_color(features)
+			if(legacy_body_color != VOX_BODY_COLOR_DEFAULT)
+				legacy_tail_color = legacy_body_color
+		if(legacy_tail_color)
+			features["vox_tail_color"] = legacy_tail_color
+		features -= "tail_primary"
 
 	persistent_scars = sanitize_integer(persistent_scars)
 	scars_list["1"] = sanitize_text(scars_list["1"])
@@ -2921,7 +2981,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "body_model", features["body_model"])
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_torso", features["vox_body_model"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "feature_vox_body_color", features["vox_body_color"]) // Bluemoon ADD
-	WRITE_PLAYER_SAVE(S, document, "feature_vox_paradise_skin_tone", features["vox_paradise_skin_tone"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_limb_color", features["vox_limb_color"]) // Bluemoon ADD
+	WRITE_PLAYER_SAVE(S, document, "feature_vox_tail_color", features["vox_tail_color"]) // Bluemoon ADD
 	WRITE_PLAYER_SAVE(S, document, "body_size", features["body_size"])
 	WRITE_PLAYER_SAVE(S, document, "character_height", features["character_height"])
 	WRITE_PLAYER_SAVE(S, document, "normalized_size", features["normalized_size"])
@@ -2937,6 +2998,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "onelife_death_type", onelife_death_type) // BLUEMOON ADD
 	WRITE_PLAYER_SAVE(S, document, "distant_start_enabled", distant_start_enabled)
 	WRITE_PLAYER_SAVE(S, document, "feature_hardsuit_with_tail", features["hardsuit_with_tail"])
+	WRITE_PLAYER_SAVE(S, document, "rig_hardlight_layers", rig_hardlight_layers)
 	WRITE_PLAYER_SAVE(S, document, "left_eye_color", left_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "right_eye_color", right_eye_color)
 	WRITE_PLAYER_SAVE(S, document, "blink_enabled", blink_enabled)
@@ -3096,6 +3158,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire", features["neckfire"])
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire_color", features["neckfire_color"])
 	WRITE_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
+	WRITE_PLAYER_SAVE(S, document, "feature_slime_independent_hair", !!features["slime_independent_hair"])
 
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 

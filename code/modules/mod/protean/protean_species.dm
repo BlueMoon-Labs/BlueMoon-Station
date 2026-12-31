@@ -84,12 +84,15 @@
 	add_verb(human, protean_verbs)
 	grant_abilities(human)
 	grant_forms(human)
+	// Встроенное радио Protean управляется через системный монитор синтетиков.
+	give_synth_system(human)
 
 /datum/species/protean/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	UnregisterSignal(human, list(COMSIG_PROTEAN_ORGAN_INSERTED, COMSIG_PROTEAN_LIMB_ATTACHED))
 	remove_verb(human, protean_verbs)
 	clear_abilities()
 	clear_forms()
+	clear_synth_system(human)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/low_power)
 	human.remove_status_effect(/datum/status_effect/protean_low_power_mode/reform)
 	human.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
@@ -117,7 +120,8 @@
 /datum/species/protean/proc/equip_modsuit(mob/living/carbon/human/human)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	if(!suit)
-		suit = new(human.drop_location())
+		// Встроенный MOD создаётся до выбора стартовой точки, поэтому не кладём его на тайл лобби.
+		suit = new()
 		set_protean_modsuit(human, suit)
 	var/obj/item/mod/core/protean/core = suit.core
 	core.set_linked_protean(human)
@@ -149,10 +153,10 @@
 	to_chat(human, span_notice("Your nanomass assimilates the foreign organ."))
 
 /datum/species/protean/apply_damage(damage, damagetype = BRUTE, def_zone, blocked, mob/living/carbon/human/H, forced = FALSE, spread_damage = FALSE, wound_bonus = 0, bare_wound_bonus = 0, sharpness = SHARP_NONE, can_dismember = TRUE)
-	if(!forced && H.loc == get_protean_modsuit(H))
+	if(H && !forced && H.loc == get_protean_modsuit(H))
 		return FALSE
 	. = ..()
-	if(!.)
+	if(!. || !H)
 		return
 	var/obj/item/organ/stomach/protean/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
 	if(istype(stomach))

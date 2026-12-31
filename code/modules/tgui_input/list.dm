@@ -11,7 +11,7 @@
  * * timeout - The timeout of the input box, after which the input box will close and qdel itself. Set to zero for no timeout.
  * * strict_modern - Disabled the preference check of the input box, only allowing the TGUI window to show.
  */
-/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, strict_modern = FALSE)
+/proc/tgui_input_list(mob/user, message, title = "Выбор", list/items, default, timeout = 0, strict_modern = FALSE, localize = FALSE)
 	if (istext(user))
 		stack_trace("tgui_alert() received text for user instead of mob")
 		return
@@ -29,11 +29,17 @@
 		return
 	/// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_input_mode && !strict_modern)
+		if(localize)
+			var/datum/tgui_list_input/native_input = new(user, message, title, items, default, 0, localize)
+			var/choice = tgui_input_list(user, message, title, native_input.items, native_input.default)
+			. = native_input.items_map[choice]
+			qdel(native_input)
+			return
 		var/mob/prompt_mob = begin_native_prompt(user)
 		var/native_answer = input(user, message, title, default) as null|anything in items
 		end_native_prompt(prompt_mob)
 		return native_answer
-	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout)
+	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, localize)
 	input.ui_interact(user)
 	input.wait()
 	if (input)
@@ -68,29 +74,33 @@
 	/// Boolean field describing if the tgui_list_input was closed by the user.
 	var/closed
 
-/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout)
+/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, localize = FALSE)
 	src.title = title
 	src.message = message
 	src.items = list()
 	src.items_map = list()
-	src.default = default
 	var/list/repeat_items = list()
-
-	// Gets rid of illegal characters
-	var/static/regex/whitelistedWords = regex(@{"([^\u0020-\u8000]+)"})
 
 	for(var/i in items)
 		if(isnull(i))
 			stack_trace("Null in a tgui_input_list() items")
 			continue
 
-		var/string_key = whitelistedWords.Replace("[i]", "")
+		// Убираем управляющие символы, сохраняя кириллицу, иероглифы и эмодзи.
+		// Список localize ограничивает перевод служебными пунктами среди имён и других динамических данных.
+		var/translate_item = localize && istext(i) && (!islist(localize) || (i in localize))
+		var/string_key = strip_control_chars(translate_item ? (GLOB.tgui_prompt_labels[i] || i) : "[i]")
 
 		//avoids duplicated keys E.g: when areas have the same name
 		string_key = avoid_assoc_duplicate_keys(string_key, repeat_items)
+		while(!isnull(src.items_map[string_key]))
+			string_key = avoid_assoc_duplicate_keys(string_key, repeat_items)
 
 		src.items += string_key
 		src.items_map[string_key] = i
+		// Клиент выбирает по подписи, но вызывающий может передать объект или число.
+		if(isnull(src.default) && i == default)
+			src.default = string_key
 
 
 	if (timeout)
@@ -149,11 +159,11 @@
 
 /datum/tgui_list_input/ui_act(action, list/params)
 	. = ..()
-	if (.)
+	if (. || closed)
 		return
 	switch(action)
 		if("submit")
-			if (!(params["entry"] in items))
+			if (!istext(params["entry"]) || !(params["entry"] in items))
 				return
 			set_choice(items_map[params["entry"]])
 			closed = TRUE
@@ -180,7 +190,7 @@
  * * callback - The callback to be invoked when a choice is made.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
  */
-/proc/tgui_input_list_async(mob/user, message, title, list/items, default, datum/callback/callback, timeout = 60 SECONDS)
+/proc/tgui_input_list_async(mob/user, message, title, list/items, default, datum/callback/callback, timeout = 60 SECONDS, localize = FALSE)
 	if (istext(user))
 		stack_trace("tgui_alert() received text for user instead of mob")
 		return
@@ -196,7 +206,7 @@
 			return
 	if (QDELETED(user) || !user.client)
 		return
-	var/datum/tgui_list_input/async/input = new(user, message, title, items, default, callback, timeout)
+	var/datum/tgui_list_input/async/input = new(user, message, title, items, default, callback, timeout, localize)
 	input.ui_interact(user)
 
 /**
@@ -208,8 +218,8 @@
 	/// The callback to be invoked by the tgui_list_input upon having a choice made.
 	var/datum/callback/callback
 
-/datum/tgui_list_input/async/New(mob/user, message, title, list/items, default, callback, timeout)
-	..(user, message, title, items, default, timeout)
+/datum/tgui_list_input/async/New(mob/user, message, title, list/items, default, callback, timeout, localize = FALSE)
+	..(user, message, title, items, default, timeout, localize)
 	src.callback = callback
 
 /datum/tgui_list_input/async/Destroy(force, ...)

@@ -44,7 +44,7 @@
 	if(!check_vent_block(user))
 		return FALSE
 
-	var/choice = input("Choose what you wish to shape. TAKE NOTE - ALL STRUCTURES ARE WEAK FOR ANY DAMAGE!","Resin building") as null|anything in structures
+	var/choice = tgui_input_list(usr, "Выберите, что слепить. ВНИМАНИЕ: все структуры уязвимы к любому урону!", "Постройки из смолы", structures)
 	if(!choice)
 		return FALSE
 	to_chat(user, "<span class='notice'>You shape a [choice].</span>")

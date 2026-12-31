@@ -307,9 +307,7 @@
 	var/obj/item/teleportation_scroll/training/probe/scroll = allocate(/obj/item/teleportation_scroll/training/probe, get_turf(body))
 	TEST_ASSERT(body.put_in_hands(scroll), "Чужой берёт учебный свиток.")
 	scroll.answer = sector.name
-	usr = body
-	scroll.Topic("spell_teleport=1", list("spell_teleport" = "1"))
-	usr = null
+	antag_training_machine_act(body, scroll, "SimpleMenu", "teleport")
 	TEST_ASSERT(!(sector.name in scroll.offered), "Свиток не предлагает чужой занятый сектор.")
 	TEST_ASSERT(arena.zones["melee"]["name"] in scroll.offered, "Остальные зоны в списке свитка.")
 	TEST_ASSERT(!arena.inside_bounds(get_turf(body), sector.bounds), "Свиток не переносит в чужой сектор.")

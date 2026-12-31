@@ -299,7 +299,8 @@
 	set category = "Server"
 	set name = "Reboot World"
 	set desc="Restarts the world immediately"
-	if (!usr.client.holder)
+	var/client/action_client = usr?.client
+	if(!can_continue_admin_action(action_client, 0))
 		return
 
 	var/localhost_addresses = list("127.0.0.1", "::1")
@@ -308,26 +309,32 @@
 		options += "Server Restart (Kill and restart DD)";
 
 	if(SSticker.admin_delay_notice)
-		if(alert(usr, "Are you sure? An admin has already delayed the round end for the following reason: [SSticker.admin_delay_notice]", "Confirmation", "Yes", "No") != "Yes")
+		if(tgui_alert(usr, "Вы уверены? Администратор уже отложил завершение раунда по причине: [SSticker.admin_delay_notice]", "Подтверждение", list("Да", "Нет")) != "Да")
 			return FALSE
 
-	var/result = input(usr, "Select reboot method", "World Reboot", options[1]) as null|anything in options
+	var/result = tgui_input_list(usr, "Выберите способ перезапуска.", "Перезапуск мира", options, options[1], localize = TRUE)
+	if(!can_continue_admin_action(action_client, 0))
+		return
 	if(result)
 		SSblackbox.record_feedback("tally", "admin_verb", 1, "Reboot World") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		var/init_by = "Initiated by [usr.client.holder.fakekey ? "Admin" : usr.key]."
 		switch(result)
 			if("Regular Restart")
 				if(!(isnull(usr.client.address) || (usr.client.address in localhost_addresses)))
-					if(alert("Are you sure you want to restart the server?","This server is live","Restart","Cancel") != "Restart")
+					if(tgui_alert(usr, "Перезапустить сервер?", "Рабочий сервер", list("Перезапустить", "Отмена")) != "Перезапустить")
 						return FALSE
+				if(!can_continue_admin_action(action_client, 0))
+					return FALSE
 				SSticker.Reboot(init_by, "admin reboot - by [usr.key] [usr.client.holder.fakekey ? "(stealth)" : ""]", 10)
 			if("Regular Restart (with delay)")
-				var/delay = input("What delay should the restart have (in seconds)?", "Restart Delay", 5) as num|null
-				if(!delay)
+				var/delay = tgui_input_number(usr, "Укажите задержку перезапуска в секундах.", "Задержка перезапуска", 5)
+				if(!delay || !can_continue_admin_action(action_client, 0))
 					return FALSE
 				if(!(isnull(usr.client.address) || (usr.client.address in localhost_addresses)))
-					if(alert("Are you sure you want to restart the server?","This server is live","Restart","Cancel") != "Restart")
+					if(tgui_alert(usr, "Перезапустить сервер?", "Рабочий сервер", list("Перезапустить", "Отмена")) != "Перезапустить")
 						return FALSE
+				if(!can_continue_admin_action(action_client, 0))
+					return FALSE
 				SSticker.Reboot(init_by, "admin reboot - by [usr.key] [usr.client.holder.fakekey ? "(stealth)" : ""]", delay * 10)
 			if("Hard Restart (No Delay/Feeback Reason)")
 				to_chat(world, "World reboot - [init_by]")
@@ -351,12 +358,13 @@
 	set name = "End Round"
 	set desc = "Attempts to produce a round end report and then restart the server organically."
 
-	if (!usr.client.holder)
+	var/client/action_client = usr?.client
+	if(!can_continue_admin_action(action_client, 0))
 		return
-	var/confirm = alert("End the round and  restart the game world?", "End Round", "Yes", "Cancel")
-	if(confirm == "Cancel")
+	var/confirm = tgui_alert(usr, "Завершить раунд и перезапустить игровой мир?", "Завершение раунда", list("Да", "Отмена"))
+	if(confirm != "Да" || !can_continue_admin_action(action_client, 0))
 		return
-	if(confirm == "Yes")
+	if(confirm == "Да")
 		SSticker.force_ending = 1
 		SSblackbox.record_feedback("tally", "admin_verb", 1, "End Round") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
@@ -387,8 +395,9 @@
 	if(!check_rights(0))
 		return
 
-	var/new_admin_notice = input(src,"Set a public notice for this round. Everyone who joins the server will see it.\n(Leaving it blank will delete the current notice):","Set Notice",GLOB.admin_notice) as message|null
-	if(new_admin_notice == null)
+	var/client/action_client = usr.client
+	var/new_admin_notice = tgui_input_text(action_client, "Укажите публичное уведомление на этот раунд. Его увидят все входящие на сервер.\nПустое поле удаляет текущее уведомление:", "Уведомление", GLOB.admin_notice, multiline = TRUE, trim_input = FALSE)
+	if(isnull(new_admin_notice) || !can_continue_admin_action(action_client, 0))
 		return
 	if(new_admin_notice == GLOB.admin_notice)
 		return
@@ -444,17 +453,24 @@
 	set category = "Server"
 	set desc="Start the round RIGHT NOW"
 	set name="Start Now"
+	var/client/action_client = usr?.client
+	if(!can_continue_admin_action(action_client, 0))
+		return FALSE
 	if(!isnull(usr.client.address)) //skyrat edit - confirm early game start unless connecting locally
 		message_admins("[key_name(usr)] is deciding to start the game early")
-		if(tgui_alert(usr, "Start game NOW?", "Game Start Confirmation", list("Yes", "No"))!= "Yes")
+		if(tgui_alert(usr, "Начать игру СЕЙЧАС?", "Подтверждение начала игры", list("Yes", "No"))!= "Yes")
 			message_admins("[key_name(usr)] has cancelled starting the game early")
 			return FALSE //end skyrat edit
+	if(!can_continue_admin_action(action_client, 0))
+		return FALSE
 	if(SSticker.current_state == GAME_STATE_PREGAME || SSticker.current_state == GAME_STATE_STARTUP)
 		if(!SSticker.start_immediately)
 			var/localhost_addresses = list("127.0.0.1", "::1")
 			if(!(isnull(usr.client.address) || (usr.client.address in localhost_addresses)))
-				if(alert("Are you sure you want to start the round?","Start Now","Start Now","Cancel") != "Start Now")
+				if(tgui_alert(usr, "Начать раунд?", "Начало раунда", list("Начать", "Отмена")) != "Начать")
 					return FALSE
+			if(!can_continue_admin_action(action_client, 0))
+				return FALSE
 			SSticker.start_immediately = TRUE
 			log_admin("[usr.key] has started the game.")
 			var/msg = ""
@@ -593,7 +609,7 @@
 			admin_apply_solar_time_override(usr, 23 HOURS + 30 MINUTES)
 		if("Exact Time")
 			var/default_time = seconds_to_clock(round(SSnightshift.normalize_admin_solar_time(SOLAR_TIME(FALSE, world.time)) / 10))
-			var/raw_time = input(usr, "[prompt]\nВведите время в формате HH:MM или HH:MM:SS.", "Set Solar Time", default_time) as text|null
+			var/raw_time = tgui_input_text(usr, "[prompt]\nВведите время в формате HH:MM или HH:MM:SS.", "Солнечное время", default_time, trim_input = FALSE)
 			if(isnull(raw_time))
 				return
 			var/parsed_time = SSnightshift.parse_admin_solar_time_input(raw_time)
@@ -609,9 +625,9 @@
 	set desc="Delay the game start"
 	set name="Delay Pre-Game"
 
-	var/newtime = input("Set a new time in seconds. Set -1 for indefinite delay.","Set Delay",round(SSticker.GetTimeLeft()/10)) as num|null
+	var/newtime = tgui_input_number(usr, "Задайте новое время в секундах. −1 — бессрочная задержка.", "Задержка", round(SSticker.GetTimeLeft()/10))
 	if(SSticker.current_state > GAME_STATE_PREGAME)
-		return alert("Too late... The game has already started!")
+		return tgui_alert(usr, "Слишком поздно: игра уже началась!", null, list("ОК"))
 	if(newtime)
 		newtime = newtime*10
 		SSticker.SetTimeLeft(newtime)
@@ -633,17 +649,22 @@
 		message_admins("[key_name_admin(usr)] has unprisoned [key_name_admin(M)]")
 		log_admin("[key_name(usr)] has unprisoned [key_name(M)]")
 	else
-		alert("[M.name] is not prisoned.")
+		tgui_alert(usr, "[M.name] не находится в заключении.", null, list("ОК"))
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Unprison") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 ////////////////////////////////////////////////////////////////////////////////////////////////ADMIN HELPER PROCS
 
-/datum/admins/proc/spawn_atom(object as text)
+/datum/admins/proc/spawn_atom(object = null)
 	set category = "Debug.5) Spawn"
 	set desc = "(atom path) Spawn an atom"
 	set name = "Spawn"
 
-	if(!check_rights(R_SPAWN) || !object)
+	if(!check_rights(R_SPAWN))
+		return
+	var/client/action_client = usr.client
+	if(isnull(object))
+		object = tgui_input_text(action_client, "Укажите путь типа; количество можно добавить после двоеточия.", "Создание объекта", trim_input = FALSE)
+	if(!object || !can_continue_admin_action(action_client, R_SPAWN))
 		return
 
 	var/list/preparsed = splittext(object,":")
@@ -671,12 +692,17 @@
 	log_admin("[key_name(usr)] spawned [amount] x [chosen] at [AREACOORD(usr)]")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Spawn Atom") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/datum/admins/proc/podspawn_atom(object as text)
+/datum/admins/proc/podspawn_atom(object = null)
 	set category = "Debug.5) Spawn"
 	set desc = "(atom path) Spawn an atom via supply drop"
 	set name = "Podspawn"
 
 	if(!check_rights(R_SPAWN))
+		return
+	var/client/action_client = usr.client
+	if(isnull(object))
+		object = tgui_input_text(action_client, "Укажите путь типа для доставки капсулой.", "Доставка капсулой", trim_input = FALSE)
+	if(isnull(object) || !can_continue_admin_action(action_client, R_SPAWN))
 		return
 
 	var/chosen = pick_closest_path(object)
@@ -700,12 +726,17 @@
 	log_admin("[key_name(usr)] pod-spawned [chosen] at [AREACOORD(usr)]")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Podspawn Atom") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
-/datum/admins/proc/spawn_cargo(object as text)
+/datum/admins/proc/spawn_cargo(object = null)
 	set category = "Debug.5) Spawn"
 	set desc = "(atom path) Spawn a cargo crate"
 	set name = "Spawn Cargo"
 
 	if(!check_rights(R_SPAWN))
+		return
+	var/client/action_client = usr.client
+	if(isnull(object))
+		object = tgui_input_text(action_client, "Укажите путь набора снабжения.", "Создание груза", trim_input = FALSE)
+	if(isnull(object) || !can_continue_admin_action(action_client, R_SPAWN))
 		return
 
 	var/chosen = pick_closest_path(object, make_types_fancy(subtypesof(/datum/supply_pack)))
@@ -806,7 +837,7 @@
 	var/count = 0
 
 	if(!SSjob.initialized)
-		alert(usr, "You cannot manage jobs before the job subsystem is initialized!")
+		tgui_alert(usr, "Нельзя управлять должностями до инициализации их подсистемы!", null, list("ОК"))
 		return
 
 	dat += "<table>"
@@ -899,19 +930,23 @@
 	if (!check_rights(R_VAREDIT,0) || !check_rights(R_SPAWN|R_DEBUG,0))
 		return FALSE
 
-	if (!frommob.ckey)
+	if(QDELETED(frommob) || QDELETED(tomob) || !frommob.client)
 		return FALSE
+	var/client/action_client = usr.client
+	var/client/ghost_client = frommob.client
+	var/client/target_client = tomob.client
+	var/datum/mind/target_mind = tomob.mind
 
 	var/question = ""
 	if (tomob.ckey)
-		question = "This mob already has a user ([tomob.key]) in control of it! "
-	question += "Are you sure you want to place [frommob.name]([frommob.key]) in control of [tomob.name]?"
+		question = "Этим мобом уже управляет игрок [tomob.key]! "
+	question += "Передать игроку [frommob.name] ([frommob.key]) управление мобом [tomob.name]?"
 
-	var/ask = alert(question, "Place ghost in control of mob?", "Yes", "No")
+	var/ask = tgui_alert(usr, question, "Передать призраку управление мобом?", list("Yes", "No"))
 	if (ask != "Yes")
 		return TRUE
 
-	if (!frommob || !tomob) //make sure the mobs don't go away while we waited for a response
+	if(QDELETED(frommob) || QDELETED(tomob) || frommob.client != ghost_client || tomob.client != target_client || tomob.mind != target_mind || !can_continue_admin_action(action_client, R_VAREDIT) || !can_continue_admin_action(action_client, R_SPAWN | R_DEBUG))
 		return TRUE
 
 	// Disassociates observer mind from the body mind
@@ -943,9 +978,16 @@
 		if(string)
 			message_admins("[string]")
 
-/client/proc/cmd_admin_man_up(mob/M in GLOB.mob_list)
+/client/proc/cmd_admin_man_up(mob/M = null)
 	set category = "Special Verbs"
 	set name = "Man Up"
+	if(isnull(M))
+		if(!check_rights(R_ADMIN))
+			return
+		var/datum/admins/target_holder = holder
+		M = tgui_input_list(src, "Выберите получателя.", "Ободрить моба", GLOB.mob_list)
+		if(QDELETED(M) || !target_holder?.can_continue_admin_action(src, R_ADMIN))
+			return
 
 	if(!M)
 		return

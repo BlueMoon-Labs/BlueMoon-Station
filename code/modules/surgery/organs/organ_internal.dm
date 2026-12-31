@@ -323,7 +323,7 @@
 	if(dna && dna.species)
 		if(!HAS_TRAIT_FROM(src, TRAIT_AUXILIARY_LUNGS, SPECIES_TRAIT) && HAS_TRAIT_FROM(src, TRAIT_NOBREATH, SPECIES_TRAIT))
 			breathes = FALSE
-		if(NOBLOOD in dna.species.species_traits)
+		if(!dna.species.mutant_heart || (NOBLOOD in dna.species.species_traits))
 			blooded = FALSE
 		var/has_liver = (!(NOLIVER in dna.species.species_traits))
 		var/has_stomach = (!(NOSTOMACH in dna.species.species_traits))

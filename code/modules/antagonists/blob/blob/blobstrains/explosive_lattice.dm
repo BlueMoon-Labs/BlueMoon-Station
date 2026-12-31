@@ -1,7 +1,7 @@
 //does aoe brute damage when hitting targets, is immune to explosions
 /datum/blobstrain/reagent/explosive_lattice
 	name = "Explosive Lattice"
-	description = "will do brute damage in an area around targets."
+	description = "наносит физический урон по области вокруг целей."
 	effectdesc = "will also resist explosions, but takes increased damage from fire and other energy sources."
 	analyzerdescdamage = "Does medium brute damage and causes damage to everyone near its targets."
 	analyzerdesceffect = "Is highly resistant to explosions, but takes increased damage from fire and other energy sources."

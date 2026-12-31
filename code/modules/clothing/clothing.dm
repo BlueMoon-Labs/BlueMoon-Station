@@ -77,6 +77,8 @@
 	// This flag makes sure that if a genital is not covered by this piece of clothing, it is still drawn underneath it
 	// Generally should stay TRUE, unless you want your underwear that doesn't cover any body parts to be underneath exposed genitals
 	var/keep_genitals_below = TRUE
+	// Слой уже видимых груди и ягодиц поверх этой одежды. Не меняет условия видимости.
+	var/exposed_genital_layer
 
 
 	var/max_accessories = 7 // BLUEMOON EDIT - расширено возможное количество аксессуаров с 3 до 7
@@ -98,6 +100,8 @@
 
 /obj/item/clothing/worn_overlays(isinhands, icon_file, used_state, style_flags)
 	. = ..()
+	if(!isinhands && forge_layer_state && forge_material && mob_overlay_icon)
+		. += mutable_appearance(mob_overlay_icon, "[forge_layer_state]-a", color = forge_material.color)
 	if(length(accessory_mob_overlays))
 		. += accessory_mob_overlays
 
@@ -456,6 +460,8 @@ MOVED TO: modular_splurt/code/module/clothing/clothing.dm
 
 /obj/item/clothing/update_overlays()
 	. = ..()
+	if(forge_layer_state && forge_material)
+		. += mutable_appearance(icon, "[forge_layer_state]-a", color = forge_material.color)
 	if(damaged_clothes)
 		var/index = "[REF(initial(icon))]-[initial(icon_state)]"
 		var/static/list/damaged_clothes_icons = list()

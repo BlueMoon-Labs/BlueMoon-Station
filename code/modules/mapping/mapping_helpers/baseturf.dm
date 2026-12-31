@@ -25,7 +25,7 @@
 
 	var/area/our_area = get_area(src)
 	if(our_area)
-		for(var/turf/thing as anything in our_area.contents)
+		for(var/turf/thing in our_area.contents)
 			if(thing.z == z)
 				replace_baseturf(thing)
 

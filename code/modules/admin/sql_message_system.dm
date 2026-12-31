@@ -25,7 +25,7 @@
 		return
 	var/target_ckey = ckey(target_key)
 	if(!target_key && (type == "note" || type == "message" || type == "watchlist entry"))
-		var/new_key = input(usr,"Who would you like to create a [type] for?","Enter a key or ckey",null) as null|text
+		var/new_key = tgui_input_text(usr, "Для кого создать запись типа [type]?", "Введите логин или ckey", null, trim_input = FALSE)
 		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
 			return
 		if(!new_key)
@@ -42,7 +42,7 @@
 			qdel(query_find_ckey)
 			return
 		if(!query_find_ckey.NextRow())
-			if(alert(usr, "[new_key]/([new_ckey]) has not been seen before, are you sure you want to create a [type] for them?", "Unknown ckey", "Yes", "No", "Cancel") != "Yes")
+			if(tgui_alert(usr, "Игрок [new_key] ([new_ckey]) ранее не заходил на сервер. Создать запись типа [type]?", "Неизвестный ckey", list("Yes", "No", "Cancel")) != "Yes")
 				qdel(query_find_ckey)
 				return
 		qdel(query_find_ckey)
@@ -61,7 +61,7 @@
 	if(!target_ckey)
 		target_ckey = admin_ckey
 	if(!text)
-		text = input(usr,"Write your [type]","Create [type]") as null|message
+		text = tgui_input_text(usr, "Введите текст записи типа [type].", "Создание записи: [type]", multiline = TRUE, trim_input = FALSE)
 		if(!text)
 			return
 	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
@@ -73,7 +73,7 @@
 		if (ssqlname)
 			server = ssqlname
 	if(isnull(secret))
-		switch(alert("Hide note from being viewed by players?", "Secret note?","Да","Нет","Cancel"))
+		switch(tgui_alert(usr, "Скрыть заметку от игроков?", "Секретная заметка", list("Да", "Нет", "Cancel")))
 			if("Да")
 				secret = 1
 			if("Нет")
@@ -83,11 +83,13 @@
 	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
 		return
 	if(isnull(expiry))
-		var/set_expiry = alert(usr, "Set an expiry time? Expired messages are hidden like deleted ones.", "Expiry time?", "Yes", "No", "Cancel")
+		var/set_expiry = tgui_alert(usr, "Задать срок действия? Просроченные сообщения скрываются, как удалённые.", "Срок действия", list("Yes", "No", "Cancel"))
+		if(isnull(set_expiry) || set_expiry == "Cancel")
+			return
 		if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
 			return
 		if(set_expiry == "Yes")
-			var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons.", "Set expiry time", SQLtime()) as null|text
+			var/expire_time = tgui_input_text(usr, "Укажите окончание срока записи типа [type] по времени сервера: YYYY-MM-DD HH:MM:SS. Время суток необязательно, формат 24-часовой. Дата должна быть позже текущей.", "Окончание срока действия", SQLtime(), trim_input = FALSE)
 			if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
 				return
 			if(!expire_time)
@@ -110,7 +112,7 @@
 	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
 		return
 	if(type == "note" && isnull(note_severity))
-		note_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("High", "Medium", "Minor", "None")
+		note_severity = tgui_input_list(usr, "Укажите серьёзность заметки.", "Серьёзность", list("High", "Medium", "Minor", "None"), localize = TRUE)
 		if(!note_severity)
 			return
 	if(required_rights && !action_holder?.can_continue_admin_action(action_client, required_rights))
@@ -244,7 +246,7 @@
 		var/target_key = query_find_edit_message.item[2]
 		var/admin_key = query_find_edit_message.item[3]
 		var/old_text = query_find_edit_message.item[4]
-		var/new_text = input("Input new [type]", "New [type]", "[old_text]") as null|message
+		var/new_text = tgui_input_text(usr, "Введите новый текст записи типа [type].", "Изменение записи: [type]", "[old_text]", multiline = TRUE, trim_input = FALSE)
 		if(!new_text || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_message)
 			return
@@ -303,7 +305,7 @@
 		var/admin_key = query_find_edit_expiry_message.item[3]
 		var/old_expiry = query_find_edit_expiry_message.item[4]
 		var/new_expiry
-		var/expire_time = input("Set expiry time for [type] as format YYYY-MM-DD HH:MM:SS. All times in server time. HH:MM:SS is optional and 24-hour. Must be later than current time for obvious reasons. Enter -1 to remove expiry time.", "Set expiry time", old_expiry) as null|text
+		var/expire_time = tgui_input_text(usr, "Укажите окончание срока записи типа [type] по времени сервера: YYYY-MM-DD HH:MM:SS. Время суток необязательно, формат 24-часовой. Дата должна быть позже текущей. −1 — убрать срок действия.", "Окончание срока действия", old_expiry, trim_input = FALSE)
 		if(!expire_time || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_expiry_message)
 			return
@@ -385,7 +387,7 @@
 			old_severity = "NA"
 		var/editor_key = usr.key
 		var/editor_ckey = usr.ckey
-		var/new_severity = input("Set the severity of the note.", "Severity", null, null) as null|anything in list("high", "medium", "minor", "none") //lowercase for edit log consistency
+		var/new_severity = tgui_input_list(usr, "Укажите серьёзность заметки.", "Серьёзность", list("high", "medium", "minor", "none"), localize = TRUE) // Нижний регистр сохраняет формат журнала изменений.
 		if(!new_severity || !action_holder?.can_continue_admin_action(action_client, R_ADMIN))
 			qdel(query_find_edit_note_severity)
 			return

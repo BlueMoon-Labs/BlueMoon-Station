@@ -161,7 +161,7 @@ GLOBAL_LIST_INIT(minor_outbreak_diseases, list(
 		var/datum/disease/D
 		if(!advanced_virus)
 			if(virus_type == /datum/disease/dnaspread)		//Dnaspread needs strain_data set to work.
-				if(!H.dna || (HAS_TRAIT(H, TRAIT_BLIND)))	//A blindness disease would be the worst.
+				if(!H.has_genes() || HAS_TRAIT(H, TRAIT_BLIND))
 					continue
 				D = new virus_type()
 				var/datum/disease/dnaspread/DS = D

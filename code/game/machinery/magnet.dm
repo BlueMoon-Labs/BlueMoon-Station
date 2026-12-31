@@ -216,7 +216,7 @@
 /obj/machinery/magnetic_controller/Initialize(mapload)
 	. = ..()
 	if(autolink)
-		for(var/obj/machinery/magnetic_module/M in GLOB.machines)
+		for(var/obj/machinery/magnetic_module/M in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/magnetic_module))
 			if(M.freq == frequency && M.code == code)
 				magnets.Add(M)
 
@@ -232,49 +232,42 @@
 
 /obj/machinery/magnetic_controller/process()
 	if(magnets.len == 0 && autolink)
-		for(var/obj/machinery/magnetic_module/M in GLOB.machines)
+		for(var/obj/machinery/magnetic_module/M in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/magnetic_module))
 			if(M.freq == frequency && M.code == code)
 				magnets.Add(M)
 
-/obj/machinery/magnetic_controller/ui_interact(mob/user)
-	. = ..()
-	var/dat = "<B>Magnetic Control Console</B><BR><BR>"
-	if(!autolink)
-		dat += {"
-		Frequency: <a href='?src=[REF(src)];operation=setfreq'>[frequency]</a><br>
-		Code: <a href='?src=[REF(src)];operation=setfreq'>[code]</a><br>
-		<a href='?src=[REF(src)];operation=probe'>Probe Generators</a><br>
-		"}
+/obj/machinery/magnetic_controller/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, "Управление магнитами")
 
-	if(magnets.len >= 1)
+/obj/machinery/magnetic_controller/ui_data(mob/user)
+	var/list/rows = list(
+		tgui_menu_row("Частота", frequency),
+		tgui_menu_row("Код", code),
+		tgui_menu_row("Скорость", speed, list(tgui_menu_button("−", "minusspeed"), tgui_menu_button("+", "plusspeed"))),
+		tgui_menu_row("Маршрут", path, list(tgui_menu_button("Изменить", "setpath"))),
+		tgui_menu_row("Движение", moving ? "Включено" : "Выключено", list(tgui_menu_button("Переключить", "togglemoving")))
+	)
+	for(var/obj/machinery/magnetic_module/magnet in magnets)
+		rows += list(
+			tgui_menu_row(magnet.name, magnet.on ? "Включён" : "Выключен", list(tgui_menu_button("Питание", "togglepower"))),
+			tgui_menu_row("Мощность", magnet.electricity_level, list(tgui_menu_button("−", "minuselec"), tgui_menu_button("+", "pluselec"))),
+			tgui_menu_row("Поле", magnet.magnetic_field, list(tgui_menu_button("−", "minusmag"), tgui_menu_button("+", "plusmag")))
+		)
+	return list("sections" = list(tgui_menu_section("Магнитная консоль", rows)))
 
-		dat += "Magnets confirmed: <br>"
-		var/i = 0
-		for(var/obj/machinery/magnetic_module/M in magnets)
-			i++
-			dat += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;< \[[i]\] (<a href='?src=[REF(src)];radio-op=togglepower'>[M.on ? "On":"Off"]</a>) | Electricity level: <a href='?src=[REF(src)];radio-op=minuselec'>-</a> [M.electricity_level] <a href='?src=[REF(src)];radio-op=pluselec'>+</a>; Magnetic field: <a href='?src=[REF(src)];radio-op=minusmag'>-</a> [M.magnetic_field] <a href='?src=[REF(src)];radio-op=plusmag'>+</a><br>"
-
-	dat += "<br>Speed: <a href='?src=[REF(src)];operation=minusspeed'>-</a> [speed] <a href='?src=[REF(src)];operation=plusspeed'>+</a><br>"
-	dat += "Path: {<a href='?src=[REF(src)];operation=setpath'>[path]</a>}<br>"
-	dat += "Moving: <a href='?src=[REF(src)];operation=togglemoving'>[moving ? "Enabled":"Disabled"]</a>"
-
-
-	var/datum/browser/popup = new(user, "magnet", "Magnetic Controller", 400, 500)
-	popup.set_content(dat)
-	popup.open()
-
-/obj/machinery/magnetic_controller/Topic(href, href_list)
+/obj/machinery/magnetic_controller/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	usr.set_machine(src)
+	if(!can_interact(usr) || !usr.canUseTopic(src))
+		return
 
-	if(href_list["radio-op"])
+	if(action in list("togglepower", "minuselec", "pluselec", "minusmag", "plusmag"))
 
 		// Prepare signal beforehand, because this is a radio operation
 		var/datum/signal/signal = new(list("code" = code))
 
 		// Apply any necessary commands
-		switch(href_list["radio-op"])
+		switch(action)
 			if("togglepower")
 				signal.data["command"] = "toggle-power"
 
@@ -293,11 +286,8 @@
 
 		radio_connection.post_signal(src, signal, filter = RADIO_MAGNETS)
 
-		spawn(1)
-			updateUsrDialog() // pretty sure this increases responsiveness
-
-	if(href_list["operation"])
-		switch(href_list["operation"])
+	else
+		switch(action)
 			if("plusspeed")
 				speed ++
 				if(speed > 10)
@@ -307,8 +297,8 @@
 				if(speed <= 0)
 					speed = 1
 			if("setpath")
-				var/newpath = stripped_input(usr, "Please define a new path!", "New Path", path, MAX_MESSAGE_LEN)
-				if(newpath && newpath != "")
+				var/newpath = tgui_input_text(usr, "Задайте маршрут: N, S, E, W, C, R; разделитель — точка с запятой.", "Маршрут магнита", path, MAX_MESSAGE_LEN)
+				if(newpath && !QDELETED(src) && can_interact(usr) && usr.canUseTopic(src))
 					moving = 0 // stop moving
 					path = newpath
 					pathpos = 1 // reset position
@@ -320,7 +310,7 @@
 					INVOKE_ASYNC(src, PROC_REF(MagnetMove))
 
 
-	updateUsrDialog()
+	return TRUE
 
 /obj/machinery/magnetic_controller/proc/MagnetMove()
 	if(looping)

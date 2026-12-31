@@ -269,7 +269,7 @@
 			stamina = 0
 
 	var/physical_hit = brute || burn
-	if(physical_hit)
+	if(physical_hit && (!owner || !HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED)))
 		// what kind of wounds we're gonna roll for, take the greater between brute and burn, then if it's brute, we subdivide based on sharpness
 		var/wounding_type = (brute > burn ? WOUND_BLUNT : WOUND_BURN)
 		var/wounding_dmg = max(brute, burn)
@@ -382,7 +382,7 @@
 
 /// Allows us to roll for and apply a wound without actually dealing damage. Used for aggregate wounding power with pellet clouds
 /obj/item/bodypart/proc/painless_wound_roll(wounding_type, phantom_wounding_dmg, wound_bonus, bare_wound_bonus, sharpness=SHARP_NONE, can_dismember = TRUE)
-	if(!owner || phantom_wounding_dmg <= WOUND_MINIMUM_DAMAGE || wound_bonus == CANT_WOUND)
+	if(!owner || phantom_wounding_dmg <= WOUND_MINIMUM_DAMAGE || wound_bonus == CANT_WOUND || HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
 		return
 
 	var/mangled_state = get_mangled_state()
@@ -483,6 +483,8 @@
 
 // try forcing a specific wound, but only if there isn't already a wound of that severity or greater for that type on this bodypart
 /obj/item/bodypart/proc/force_wound_upwards(specific_woundtype, smited = FALSE)
+	if(!owner || HAS_TRAIT(owner, TRAIT_NEVER_WOUNDED))
+		return
 	var/datum/wound/potential_wound = specific_woundtype
 	for(var/i in wounds)
 		var/datum/wound/existing_wound = i
@@ -829,8 +831,11 @@
 				var/model_icon = get_vox_body_model_icon(H)
 				if(model_icon)
 					base_bp_icon = model_icon
-				else if(base_bp_icon == DEFAULT_BODYPART_ICON_ORGANIC && isvox(H)) // Bluemoon ADD: Only the native BlueMoon artwork has a scale dye mask.
-					vox_body_dye = get_vox_body_dye(H.dna.features)
+				if(isvox(H) && can_dye_vox_body(H.dna.species, H.dna.features["vox_body_model"])) // Bluemoon ADD: BlueMoon и Paradise используют общий краситель чешуи.
+					if(can_dye_vox_limbs(H.dna.species, H.dna.features["vox_body_model"]) && is_vox_limb_zone(body_zone))
+						vox_body_dye = get_vox_limb_dye(H.dna.features)
+					else
+						vox_body_dye = get_vox_body_dye(H.dna.features)
 
 			if(base_bp_icon != DEFAULT_BODYPART_ICON)
 				color_src = mut_colors ? MUTCOLORS : ((H.dna.skin_tone_override && S.use_skintones == USE_SKINTONES_GRAYSCALE_CUSTOM) ? CUSTOM_SKINTONE : SKINTONE)

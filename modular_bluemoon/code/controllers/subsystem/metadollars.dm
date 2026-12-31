@@ -6,6 +6,8 @@ SUBSYSTEM_DEF(metadollars)
 	name = "Metadollars"
 	flags = SS_NO_FIRE
 	var/list/round_earnings = list()
+	/// Активные минуты текущей смены по ckey для отдельного бонуса полных часов.
+	var/list/round_shift_minutes = list()
 	var/metadollar_burn_round_notice = null
 	var/list/metadollar_amount_cache = list()
 	var/list/metadollar_leaderboard = list()
@@ -47,6 +49,7 @@ SUBSYSTEM_DEF(metadollars)
 /datum/controller/subsystem/metadollars/proc/round_begin_reset()
 	SIGNAL_HANDLER
 	round_earnings = list()
+	round_shift_minutes = list()
 	metadollar_burn_round_notice = null
 	metashop_round_limited_purchases = list()
 	for(var/joined_ckey in relief_joins)
@@ -408,6 +411,7 @@ SUBSYSTEM_DEF(metadollars)
 		return
 	if(C.mob.key != C.ckey)
 		return
+	round_shift_minutes[C.ckey] = (round_shift_minutes[C.ckey] || 0) + minutes
 	var/mult = metadollar_living_multiplier(C.mob)
 	// Приоритетная роль
 	if(C.mob?.mind?.job_priority_boost)
@@ -474,6 +478,16 @@ SUBSYSTEM_DEF(metadollars)
 				. += 2
 
 /datum/controller/subsystem/metadollars/proc/apply_round_end_rewards()
+	for(var/ckey in round_shift_minutes)
+		var/full_shift_hours = floor(round_shift_minutes[ckey] / (1 HOURS))
+		if(full_shift_hours <= 0)
+			continue
+		var/client/C = GLOB.directory[ckey]
+		if(C?.prefs)
+			add_amount(C, full_shift_hours, "shift_hours")
+		else
+			metadollar_adjust(full_shift_hours, ckey)
+
 	var/completed_station_goals = count_completed_station_goals()
 
 	for(var/ckey in GLOB.joined_player_list)
@@ -612,6 +626,8 @@ SUBSYSTEM_DEF(metadollars)
 		var/list/lines = list()
 		if(E["living"])
 			lines += "За время на станции: <b>[E["living"]]</b> М$"
+		if(E["shift_hours"])
+			lines += "За полные часы активной смены: <b>[E["shift_hours"]]</b> М$"
 		if(E["cc"])
 			lines += "Эвакуация на ЦК (цели смены + роль): <b>[E["cc"]]</b> М$"
 		if(E["antag"])

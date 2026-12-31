@@ -121,6 +121,10 @@
 	SSexplosions.currentrun -= src
 	return ..()
 
+/datum/wave_explosion/proc/mob_damage_for(mob/living/victim, power)
+	var/damage = EXPLOSION_POWER_STANDARD_SCALE_MOB_DAMAGE(power, mob_damage_mod)
+	return EXPLOSION_DAMAGE_FOR(victim, damage)
+
 /datum/wave_explosion/proc/start(list/turf/_starting)
 	if(running)
 		CRASH("Attempted to start() a running wave explosion")

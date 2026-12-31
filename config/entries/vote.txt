@@ -36,6 +36,10 @@ ROUNDTYPE_ROTATION_NIGHT_END_HOUR 7
 ## Example: 24 votes with value 2 becomes 48 effective votes.
 DYNAMIC_LIGHT_VOTE_MULTIPLIER 1
 
+## Multiplies votes cast specifically for Dynamic Team-Based in roundtype votes.
+## Example: 24 votes with value 2 becomes 48 effective votes.
+DYNAMIC_TEAMBASED_VOTE_MULTIPLIER 1
+
 ## autovote initial delay (deciseconds) before first automatic transfer vote call (default 120 minutes)
 ## Set to 0 to disable the subsystem altogether.
 VOTE_AUTOTRANSFER_INITIAL 108000

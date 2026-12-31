@@ -296,7 +296,7 @@
 
 /datum/eldritch_knowledge/base_lead/proc/smelt_rounds(obj/item/ammo_box/box)
 	. = list()
-	for(var/obj/item/ammo_casing/round in box.stored_ammo)
+	for(var/obj/item/ammo_casing/round as anything in box.ammo_list())
 		if(round.BB && heretic_lead_casing_lethal(round))
 			. += round
 

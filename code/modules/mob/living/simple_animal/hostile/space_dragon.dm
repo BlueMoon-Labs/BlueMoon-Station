@@ -203,6 +203,12 @@
 	fire_stream()
 
 /mob/living/simple_animal/hostile/space_dragon/death(gibbed)
+	if(!gibbed && !forge_scales_dropped && !(flags_1 & ADMIN_SPAWNED_1))
+		forge_scales_dropped = TRUE
+		var/turf/drop_turf = drop_location()
+		if(drop_turf)
+			new /obj/item/forge_component/dragon_scale(drop_turf)
+			new /obj/item/forge_component/dragon_scale(drop_turf)
 	empty_contents()
 	if(!objective_complete)
 		destroy_rifts()
@@ -753,8 +759,8 @@
 /obj/structure/carp_rift/proc/summon_carp(mob/user)
 	if(carp_stored <= 0)//Not enough carp points
 		return FALSE
-	var/carp_ask = alert("Become a carp?", "Help bring forth the horde?", "Yes", "No")
-	if(carp_ask == "No" || !src || QDELETED(src) || QDELETED(user))
+	var/carp_ask = tgui_alert(usr, "Стать карпом?", "Помочь призвать орду?", list("Да", "Нет"))
+	if(carp_ask != "Да" || !src || QDELETED(src) || QDELETED(user))
 		return FALSE
 	if(carp_stored <= 0)
 		to_chat(user, "<span class='warning'>The rift already summoned enough carp!</span>")

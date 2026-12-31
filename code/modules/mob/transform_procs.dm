@@ -381,7 +381,7 @@
 
 	qdel(src)
 
-/mob/living/carbon/human/proc/Robotize(delete_items = 0, transfer_after = TRUE)
+/mob/living/carbon/human/proc/Robotize(delete_items = 0, transfer_after = TRUE, client/cyborg_preferences = null)
 	if(mob_transforming)
 		return
 	for(var/obj/item/W in src)
@@ -397,7 +397,10 @@
 	for(var/t in bodyparts)
 		qdel(t)
 
-	var/mob/living/silicon/robot/R = new /mob/living/silicon/robot(loc)
+	var/mob/living/silicon/robot/R = new /mob/living/silicon/robot(loc, !!cyborg_preferences)
+	// При позднем входе Login() показывает законы уже во время переноса сознания.
+	if(cyborg_preferences)
+		setup_silicon_law_prefs(R, cyborg_preferences)
 
 	R.gender = gender
 	R.invisibility = 0
@@ -559,11 +562,14 @@
 /mob/living/carbon/human/Animalize(mind_transfer = TRUE)
 
 	var/list/mobtypes = typesof(/mob/living/simple_animal)
-	var/mobpath = input("Which type of mob should [src] turn into?", "Choose a type") as null|anything in mobtypes
+	var/mobpath = tgui_input_list(usr, "В моба какого типа превратить [src]?", "Выбор типа", mobtypes)
 	if(!mobpath)
 		return
 	if(mind)
-		mind_transfer = alert("Want to transfer their mind into the new mob", "Mind Transfer", "Yes", "No") == "Yes" ? TRUE : FALSE
+		var/transfer_choice = tgui_alert(usr, "Перенести разум в нового моба?", "Перенос разума", list("Yes", "No"))
+		if(isnull(transfer_choice))
+			return
+		mind_transfer = transfer_choice == "Yes" ? TRUE : FALSE
 
 	if(mob_transforming)
 		return
@@ -594,11 +600,14 @@
 /mob/proc/Animalize(mind_transfer = TRUE)
 
 	var/list/mobtypes = typesof(/mob/living/simple_animal)
-	var/mobpath = input("Which type of mob should [src] turn into?", "Choose a type") as null|anything in mobtypes
+	var/mobpath = tgui_input_list(usr, "В моба какого типа превратить [src]?", "Выбор типа", mobtypes)
 	if(!mobpath)
 		return
 	if(mind)
-		mind_transfer = alert("Want to transfer their mind into the new mob", "Mind Transfer", "Yes", "No") == "Yes" ? TRUE : FALSE
+		var/transfer_choice = tgui_alert(usr, "Перенести разум в нового моба?", "Перенос разума", list("Yes", "No"))
+		if(isnull(transfer_choice))
+			return
+		mind_transfer = transfer_choice == "Yes" ? TRUE : FALSE
 
 	var/mob/new_mob = new mobpath(src.loc)
 

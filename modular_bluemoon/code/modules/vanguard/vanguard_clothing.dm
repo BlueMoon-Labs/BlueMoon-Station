@@ -107,6 +107,7 @@
 	parent_armor_type = /obj/item/clothing/suit/armor/vanguard
 	kit_slot_flag = ITEM_SLOT_OCLOTHING
 	kit_prefix = "combined"
+	icon_state = "vanguard_armor"
 
 /obj/item/armorkit/vanguard/helmet
 	name = "Combined headgear kit"
@@ -114,6 +115,16 @@
 	parent_armor_type = /obj/item/clothing/head/helmet/vanguard
 	kit_slot_flag = ITEM_SLOT_HEAD
 	kit_prefix = "combined"
+	icon_state = "vangurad_helmet"
+
+/obj/item/armorkit/vanguard/uniform
+	name = "Combined headgear kit"
+	desc = "Стандартизированный эскадронами Авангарда набор гибких бронепластин и тюбиков нано-клея. Данная вариация предназначена для укрепления униформы."
+	parent_armor_type = /obj/item/clothing/under/syndicate/combat/exp
+	kit_slot_flag = ITEM_SLOT_ICLOTHING
+	kit_prefix = "combined"
+	icon_state = "vanguard_form"
+
 
 /datum/component/storage/concrete/ranger_hardsuit/attackby(datum/source, obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/slimepotion) && user?.a_intent == INTENT_HARM)

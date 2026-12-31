@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 
 import { backendReducer, backendUpdate } from '../../../backend';
@@ -16,6 +16,32 @@ const renderWith = (data: Record<string, unknown>) => {
 
 const sentActs = (topic: jest.Mock, type: string) =>
   topic.mock.calls.map(([message]) => message).filter((message) => message.type === `act/${type}`);
+
+test.each([
+  [0, 'Выключено', 'Максимальное', 4],
+  [2, 'Среднее', 'Выключено', 0],
+])('затемнение границ при уровне %i меняется независимо от качества света', (level, current, next, value) => {
+  const topic = renderWith({ visibility_fade: level, lighting_quality: 0 });
+  const row = screen.getByText('Затемнение границ видимости').closest<HTMLElement>('.GamePreferences__row')!;
+  fireEvent.click(within(row).getByText(current));
+  fireEvent.click(within(row).getByText(next));
+  expect(sentActs(topic, 'set_gfx_val').map(message => JSON.parse(message.payload))).toEqual([
+    { flag: 'visibility_fade', value },
+  ]);
+});
+
+test.each([
+  [0, 'Выключено', '200 мс', 4],
+  [2, '100 мс', 'Выключено', 0],
+])('время перехода при уровне %i меняется и без размытия границ', (level, current, next, value) => {
+  const topic = renderWith({ visibility_transition: level, visibility_fade: 0, lighting_quality: 0 });
+  const row = screen.getByText('Плавность изменения видимости').closest<HTMLElement>('.GamePreferences__row')!;
+  fireEvent.click(within(row).getByText(current));
+  fireEvent.click(within(row).getByText(next));
+  expect(sentActs(topic, 'set_gfx_val').map(message => JSON.parse(message.payload))).toEqual([
+    { flag: 'visibility_transition', value },
+  ]);
+});
 
 test('пример реплики отправляет действие, когда персонаж на карте', () => {
   const topic = renderWith({ runechat_font: 0, runechat_preview_available: true });

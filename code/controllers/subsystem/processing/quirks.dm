@@ -69,7 +69,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		return
 	var/badquirk = FALSE
 	var/list/my_quirks = prefs.all_quirks.Copy()
-	var/list/cut
+	var/list/conflicts
+	var/list/compensation
 	if(istext(job))
 		job = SSjob.GetJob(job)
 
@@ -80,10 +81,14 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		prefs.all_quirks.Cut()
 		prefs.save_character()
 		log_admin("All quirks for [key_name(user)] were reset due to quirk selection blacklist.")
-	if(job?.blacklisted_quirks)
-		cut = filter_quirks(my_quirks, job.blacklisted_quirks)
-		if(LAZYLEN(cut))
-			log_admin("Quirks cut from [key_name(user)] due to job blacklist: [english_list(cut)]")
+	if(length(job?.blacklisted_quirks) && length(my_quirks))
+		var/list/restrictions = job_quirk_restrictions(my_quirks, job.blacklisted_quirks, prefs.quirk_balance(my_quirks))
+		conflicts = restrictions["conflicts"]
+		compensation = restrictions["compensation"]
+		if(length(conflicts))
+			my_quirks -= conflicts
+			my_quirks -= compensation
+			log_admin("Quirks cut from [key_name(user)] due to job blacklist: [english_list(conflicts)]; balance: [english_list(compensation)]")
 	for(var/V in my_quirks)
 		if(V in quirks)
 			var/datum/quirk/Q = quirks[V]
@@ -94,10 +99,11 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 			badquirk = TRUE
 	if(badquirk)
 		prefs.save_character()
-	if (!silent && LAZYLEN(cut))
-		to_chat(to_chat_target || user, "<span class='boldwarning'>Некоторые выбранные вами квирки были убраны, так как конфликтуют с выбранной должностью: [english_list(cut)].</span>")
-	// if (!silent && LAZYLEN(quirk_blacklist))
-	// 	to_chat(to_chat_target || user, "<span class='boldwarning'>Некоторые выбранные вами квирки несовместимы! Все квирки сброшены.</span>")
+	if(!silent && length(conflicts))
+		var/message = "На эту смену из-за ограничений профессии [job.title] сняты квирки: [jointext(conflicts, ", ")]."
+		if(length(compensation))
+			message += " Для баланса очков также сняты: [jointext(compensation, ", ")]."
+		to_chat(to_chat_target || user, span_boldwarning(message))
 
 	var/mob/living/carbon/human/H = user
 	if(istype(H) && H.dna?.species)
@@ -121,53 +127,45 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	for(var/i in quirk_names)
 		. += quirk_points_by_name(i)
 
-/datum/controller/subsystem/processing/quirks/proc/filter_quirks(list/our_quirks, list/blacklisted_quirks)
-	var/list/cut = list()
-	var/list/banned_names = list()
-	var/pointscut = 0
-	for(var/i in blacklisted_quirks)
-		var/name = quirk_name_by_path(i)
-		if(name)
-			banned_names += name
-	var/list/blacklisted = our_quirks & banned_names
-	if(length(blacklisted))
-		for(var/i in blacklisted)
-			our_quirks -= i
-			cut += i
-			pointscut += quirk_points_by_name(i)
-	if (pointscut != 0)
-		for (var/i in shuffle(our_quirks))
-			if (quirk_points_by_name(i) < pointscut || (pointscut < 0) ? quirk_points_by_name(i) <= 0 : quirk_points_by_name(i) >= 0)
+// Меню профессий и выдача при спавне используют один расчёт, не меняющий настройки персонажа.
+/datum/controller/subsystem/processing/quirks/proc/job_quirk_restrictions(list/selected_quirks, list/blacklisted_quirks, balance)
+	var/list/banned = list()
+	for(var/quirk_path in blacklisted_quirks)
+		var/quirk_name = quirk_name_by_path(quirk_path)
+		if(quirk_name)
+			banned += quirk_name
+	var/list/conflicts = selected_quirks & banned
+	var/deficit = -total_points(conflicts) - max(0, balance)
+	return list(
+		"banned" = banned,
+		"conflicts" = conflicts,
+		"compensation" = deficit > 0 ? quirk_compensation(selected_quirks - conflicts, deficit) : list(),
+	)
+
+/datum/controller/subsystem/processing/quirks/proc/quirk_compensation(list/candidates, deficit)
+	// В ячейке с индексом сумма + 1 храним самый короткий набор на эту сумму.
+	// При равенстве сохраняем первый найденный вариант: сначала снимаем выбранное последним.
+	var/list/best_by_sum = list(list())
+	for(var/index = length(candidates); index >= 1; index--)
+		var/quirk_name = candidates[index]
+		var/points = quirk_points_by_name(quirk_name)
+		if(points <= 0)
+			continue
+		var/previous_length = length(best_by_sum)
+		best_by_sum.len += points
+		// Обратный обход не даёт учесть один квирк дважды.
+		for(var/source = previous_length; source >= 1; source--)
+			var/list/subset = best_by_sum[source]
+			if(isnull(subset))
 				continue
-			else
-				our_quirks -= i
-				cut += i
-				pointscut += quirk_points_by_name(i)
-			if (pointscut >= 0)
-				break
-	/*	//Code to automatically reduce positive quirks until balance is even.
-	var/points_used = total_points(our_quirks)
-	if(points_used > 0)
-		//they owe us points, let's collect.
-		for(var/i in our_quirks)
-			var/points = quirk_points_by_name(i)
-			if(points > 0)
-				cut += i
-				our_quirks -= i
-				points_used -= points
-			if(points_used <= 0)
-				break
+			var/list/current = best_by_sum[source + points]
+			if(isnull(current) || length(subset) + 1 < length(current))
+				best_by_sum[source + points] = subset + quirk_name
 
-	 //Nah, let's null all non-neutrals out.
-	if (pointscut < 0)// only if the pointscutting didn't work.
-		if(cut.len)
-			for(var/i in our_quirks)
-				if(quirk_points_by_name(i) != 0)
-					//cut += i		-- Commented out: Only show the ones that triggered the quirk purge.
-					our_quirks -= i
-	*/
-
-	return cut
+	// Если положительных квирков не хватает, снимаем только их, оставляя прочие настройки как есть.
+	for(var/index = min(deficit + 1, length(best_by_sum)); index <= length(best_by_sum); index++)
+		if(!isnull(best_by_sum[index]))
+			return best_by_sum[index]
 
 /mob/proc/get_quirk(typepath)
 	for(var/datum/quirk/Q in SSquirks.quirk_objects)

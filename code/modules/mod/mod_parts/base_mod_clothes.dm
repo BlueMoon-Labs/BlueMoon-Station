@@ -32,6 +32,32 @@
 	icon_state = "[get_visual_skin()]-[initial(icon_state)][sealed_suffix]"
 	item_state = "[get_visual_skin()]-[initial(item_state)][sealed_suffix]"
 
+/obj/item/clothing/mod_part/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state, style_flags = NONE, use_mob_overlay_icon = TRUE, alpha_mask)
+	if(!isinhands && mod?.theme?.hide_worn_sprites && !mod.visual_skin && !paint_skin)
+		return mutable_appearance('icons/effects/effects.dmi', "nothing", layer = -default_layer)
+	if(!isinhands && mod?.theme)
+		override_state = mod.theme.resolve_worn_state(mod, override_state || item_state || icon_state)
+		// У некоторых скинов нет пальцеходящего варианта нагрудника или ботинок.
+		if((style_flags & STYLE_DIGITIGRADE) && !icon_exists(default_icon_file, override_state))
+			default_icon_file = mob_overlay_icon
+			style_flags &= ~STYLE_DIGITIGRADE
+	return ..()
+
+/obj/item/clothing/mod_part/worn_overlays(isinhands = FALSE, icon_file, used_state, style_flags = NONE)
+	. = ..()
+	if(isinhands || !mod || !(slot_flags & (ITEM_SLOT_OCLOTHING|ITEM_SLOT_FEET)))
+		return
+	var/tier = mod.get_armor_visual_tier()
+	if(!tier)
+		return
+	// У тавров оставляем только верхнюю пластину, даже если скин не меняет силуэт костюма.
+	if((style_flags & STYLE_ALL_TAURIC) || mod.wearer?.have_tauric_body())
+		tier = MOD_ARMOR_LIGHT
+	if(tier == MOD_ARMOR_LIGHT && slot_flags == ITEM_SLOT_FEET)
+		return
+	var/use_anthro_overlay = icon_file == anthro_mob_worn_overlay
+	. += mod.get_armor_plate_overlays(initial(icon_state), tier, use_anthro_overlay, get_visual_skin())
+
 /obj/item/clothing/mod_part/proc/restore_normal_features()
 	return
 

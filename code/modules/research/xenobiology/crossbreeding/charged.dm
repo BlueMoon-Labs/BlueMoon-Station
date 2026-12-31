@@ -153,7 +153,7 @@ Charged extracts:
 	if(!istype(H))
 		to_chat(user, "<span class='warning'>You must be a humanoid to use this!</span>")
 		return
-	var/racechoice = input(H, "Choose your slime subspecies.", "Slime Selection") as null|anything in subtypesof(/datum/species/jelly)
+	var/racechoice = tgui_input_list(H, "Выберите подвид слайма.", "Выбор слайма", subtypesof(/datum/species/jelly))
 	if(!racechoice)
 		to_chat(user, "<span class='notice'>You decide not to become a slime for now.</span>")
 		return
@@ -304,7 +304,7 @@ Charged extracts:
 
 /obj/item/slimepotion/spaceproof
 	name = "slime pressurization potion"
-	desc = "A potent chemical sealant that will render any article of clothing airtight. Has two uses."
+	desc = "Герметизирует одежду. Хватает на два применения."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potblue"
 	var/uses = 2
@@ -395,7 +395,7 @@ Charged extracts:
 	if(M.mind)
 		M.mind.store_memory("You are in love with [user].")
 	M.faction |= "[REF(user)]"
-	M.apply_status_effect(STATUS_EFFECT_INLOVE, user)
+	M.apply_status_effect(STATUS_EFFECT_INLOVE_POTION, user)
 	qdel(src)
 
 /obj/item/slimepotion/peacepotion

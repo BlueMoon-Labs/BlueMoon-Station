@@ -492,6 +492,9 @@
 			continue
 
 		mover_old_loc = mover.loc
+		if(!isturf(mover_old_loc))
+			movers -= mover
+			continue
 		mover_old_area = mover_old_loc.loc
 
 		mover_new_loc = vertical ? get_step_multiz(mover, movement_direction) : get_step(mover, movement_direction)

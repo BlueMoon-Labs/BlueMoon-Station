@@ -199,7 +199,7 @@ const OOC_PROFILE = (data: ChatData, act: Function) => {
         </div>
         <div className="GamePreferences__hint">Профиль виден другим игрокам при включённой публичности участника.</div>
       </Stack.Item>
-      {dropdownRow('Иконка', data.ooc_icon_options || [], data.ooc_icon || 'nuke',
+      {dropdownRow('Иконка', data.ooc_icon_options || [], data.ooc_icon || 'plushie_nuke',
         value => act('set_ooc_profile', { flag: 'icon', value }))}
       {dropdownRow('Эффект имени', data.ooc_effect_options || [], data.ooc_effect || 'none',
         value => act('set_ooc_profile', { flag: 'effect', value }))}

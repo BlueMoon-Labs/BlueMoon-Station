@@ -67,11 +67,18 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	flags_1 |= INITIALIZED_1
 
 	// Турф нижнего этажа стопки живёт на смещённых плоскостях, чтобы его собирал свой набор plane master'ов.
-	if(SSmapping.max_plane_offset)
-		SET_PLANE_W_SCALAR(src, PLANE_TO_TRUE(plane), GET_Z_PLANE_OFFSET(z))
+	var/max_plane_offset = SSmapping.max_plane_offset
+	if(max_plane_offset)
+		var/plane_offset = GET_Z_PLANE_OFFSET(z)
+		if(plane_offset)
+			var/true_plane = SSmapping.plane_offset_to_true?["[plane]"]
+			if(isnull(true_plane))
+				true_plane = plane
+			SET_PLANE_W_SCALAR(src, true_plane, plane_offset)
 
 	// by default, vis_contents is inherited from the turf that was here before
-	vis_contents.Cut()
+	if(length(vis_contents))
+		vis_contents.Cut()
 
 	if(color) // is this being used? This is here because parent isn't being called
 		add_atom_colour(color, FIXED_COLOUR_PRIORITY)
@@ -82,13 +89,21 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	// покупала слот под значение, которое там и так стояло.
 	if(temperature != initial_temperature)
 		temperature = initial_temperature
-	assemble_baseturfs()
+	if(islist(baseturfs))
+		if(!length(baseturfs))
+			assemble_baseturfs()
+	else
+		var/turf/initial_target = baseturfs
+		if(!initial_target || initial(initial_target.baseturfs) != initial_target)
+			assemble_baseturfs()
 
-	levelupdate()
+	if(length(contents))
+		levelupdate()
 	if(smooth)
 		queue_smooth(src)
 
-	visibilityChanged()
+	if(GLOB.cameranet && length(GLOB.cameranet.chunks))
+		visibilityChanged()
 
 	if(length(contents))
 		//Снимок: Entered() у дыры роняет группу целиком и правит contents по ходу.
@@ -105,19 +120,30 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	if (light_power && light_range)
 		update_light()
 
-	var/turf/T = SSmapping.get_turf_above(src)
-	if(T)
-		T.multiz_turf_new(src, DOWN)
-	T = SSmapping.get_turf_below(src)
-	if(T)
-		T.multiz_turf_new(src, UP)
+	// Уведомляем вертикальных соседей о новом турфе: для этого достаточно
+	// прямого поиска по таблице связок, без вызова get_turf_above/below.
+	var/list/z_above = SSmapping.z_level_above
+	if(z_above && z <= length(z_above))
+		var/above_z = z_above[z]
+		if(above_z)
+			var/turf/T = locate(x, y, above_z)
+			if(T)
+				T.multiz_turf_new(src, DOWN)
+	var/list/z_below = SSmapping.z_level_below
+	if(z_below && z <= length(z_below))
+		var/below_z = z_below[z]
+		if(below_z)
+			var/turf/T = locate(x, y, below_z)
+			if(T)
+				T.multiz_turf_new(src, UP)
 
 
 	if (opacity)
 		lighting_flags |= TURF_HAS_OPAQUE_ATOM
 
 	// apply materials properly from the default custom_materials value
-	set_custom_materials(custom_materials)
+	if(length(custom_materials))
+		set_custom_materials(custom_materials)
 
 	ComponentInitialize()
 	if(isopenturf(src))
@@ -433,7 +459,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/Entered(atom/movable/AM)
 	..()
 	if(explosion_level && AM.ex_check(explosion_id))
-		AM.ex_act(explosion_level)
+		AM.ex_act(EXPLOSION_SEVERITY_FOR(AM, explosion_level))
 
 	// If an opaque movable atom moves around we need to potentially update visibility.
 	// During bulk operations (shuttle moves), skip — batch recalc handles it after.
@@ -479,6 +505,11 @@ GLOBAL_LIST_EMPTY(station_turfs)
 			current_target = initial(baseturfs) || type // This should never happen but just in case...
 			stack_trace("baseturfs var was null for [type]. Failsafe activated and it has been given a new baseturfs value of [current_target].")
 		else
+			// Однослойный baseturf уже собран: не тратим lookup в created_baseturf_lists на каждый турф.
+			if(!islist(baseturfs))
+				var/turf/initial_target = baseturfs
+				if(initial(initial_target.baseturfs) == initial_target)
+					return baseturfs
 			current_target = baseturfs
 
 	// If we've made the output before we don't need to regenerate it
@@ -516,6 +547,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return new_baseturfs
 
 /turf/proc/levelupdate()
+	if(!length(contents))
+		return
 	for(var/obj/O in src)
 		if(O.flags_1 & INITIALIZED_1)
 			// SEND_SIGNAL(O, COMSIG_OBJ_HIDE, intact)
@@ -579,6 +612,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 ////////////////////////////////////////////////////
 
 /turf/singularity_act()
+	if(in_virtual_safe_zone(src))
+		return 0
 	if(turf_flags & TURF_INTACT)
 		for(var/obj/O in contents) //this is for deleting things like wires contained in the turf
 			if(O.level != 1)
@@ -595,10 +630,15 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return can_have_cabling() & !(turf_flags & TURF_INTACT)
 
 /turf/proc/visibilityChanged()
-	GLOB.cameranet.updateVisibility(src)
+	var/datum/cameranet/camnet = GLOB.cameranet
+	// Чанки камер создаются лениво глазами ИИ; до первого такого запроса
+	// обновлять нечего, а вызов на каждый турф старта стоил десятки секунд.
+	if(!camnet || !length(camnet.chunks))
+		return
+	camnet.updateVisibility(src)
 	// Обычно за статику отвечает сама сеть камер, но турф мог быть только что
 	// пересоздан (ChangeTurf) - перевешиваем образ статики на новый турф.
-	var/datum/camerachunk/chunk = GLOB.cameranet.chunkGenerated(x, y, z)
+	var/datum/camerachunk/chunk = camnet.chunkGenerated(x, y, z)
 	if(chunk)
 		chunk.reattach_static(src)
 
@@ -624,10 +664,12 @@ GLOBAL_LIST_EMPTY(station_turfs)
 				var/atom/movable/AM = A
 				if(!AM.ex_check(explosion_id))
 					continue
-			A.ex_act(severity, target, origin)
+			A.ex_act(EXPLOSION_SEVERITY_FOR(A, severity), target, origin)
 			CHECK_TICK
 
 /turf/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	if(in_virtual_safe_zone(src))
+		return power
 	. = ..()
 	var/affecting_level
 	if(is_shielded())
@@ -697,6 +739,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return
 
 /turf/acid_act(acidpwr, acid_volume)
+	if(in_virtual_safe_zone(src))
+		return 0
 	. = 1
 	var/acid_type = /obj/effect/acid
 	if(acidpwr >= 200) //alien acid power

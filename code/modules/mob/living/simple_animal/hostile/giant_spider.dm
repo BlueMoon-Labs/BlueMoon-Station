@@ -93,8 +93,8 @@
 		var/mob/dead/observer/O = user
 		if(!O.can_reenter_round())
 			return FALSE
-	var/spider_ask = alert("Become a spider?", "Are you australian?", "Yes", "No")
-	if(spider_ask == "No" || !src || QDELETED(src))
+	var/spider_ask = tgui_alert(usr, "Стать пауком?", "Вы из Австралии?", list("Да", "Нет"))
+	if(spider_ask != "Да" || !src || QDELETED(src))
 		return TRUE
 	if(key)
 		to_chat(user, "<span class='notice'>Someone else already took this spider.</span>")

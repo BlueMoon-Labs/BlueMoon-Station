@@ -142,6 +142,8 @@
 		if(SLIME_ACTIVATE_MINOR)
 			var/food_type = get_random_food()
 			var/obj/O = new food_type
+			if(istype(O, /obj/item/reagent_containers/food))
+				ADD_TRAIT(O, TRAIT_FOOD_SILVER, INNATE_TRAIT)
 			if(!user.put_in_active_hand(O))
 				O.forceMove(user.drop_location())
 			playsound(user, 'sound/effects/splat.ogg', 50, 1)
@@ -570,6 +572,7 @@
 
 /obj/item/slime_extract/sepia
 	name = "sepia slime extract"
+	desc = "При смешивании с плазмой через 3 секунды останавливает время в квадрате 5×5 на 5 секунд. Антимагия защищает от поля. Вознёсшиеся только замедляются."
 	icon_state = "sepia slime extract"
 	effectmod = "lengthened"
 	activate_reagents = list(/datum/reagent/blood, /datum/reagent/toxin/plasma, /datum/reagent/water)
@@ -587,7 +590,7 @@
 		if(SLIME_ACTIVATE_MAJOR)
 			to_chat(user, "<span class='warning'>You feel time slow down...</span>")
 			if(do_after(user, 30, target = user))
-				new /obj/effect/timestop(get_turf(user), 2, 50, list(user))
+				new /obj/effect/timestop/sepia(get_turf(user), null, null, list(user))
 				return 900
 
 /obj/item/slime_extract/rainbow
@@ -753,7 +756,7 @@
 /obj/item/slimepotion/transference/proc/try_transfer_mind(mob/living/simple_animal/SM, mob/user)
 	set waitfor = FALSE
 	prompted = 1
-	if(alert("This will permanently transfer your consciousness to [SM]. Are you sure you want to do this?",,"Да","Нет")=="Нет")
+	if(tgui_alert(usr, "Это навсегда перенесёт ваше сознание в [SM]. Вы уверены?", null, list("Да", "Нет")) != "Да")
 		prompted = 0
 		return
 
@@ -846,38 +849,56 @@
 	M.mutator_used = TRUE
 	qdel(src)
 
+#define SPEED_POTION_VEHICLE_DELAY_MULTIPLIER 0.85
+
 /obj/item/slimepotion/speed
 	name = "slime speed potion"
-	desc = "Мощная химическая смесь, которая уберет замедление с любого предмета."
+	desc = "Мощная химическая смесь, которая убирает замедление с предметов и ускоряет медленный транспорт немного выше обычной скорости бега."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "potred"
 
-/obj/item/slimepotion/speed/afterattack(obj/C, mob/user)
+/obj/item/slimepotion/speed/afterattack(obj/target, mob/user, proximity)
 	. = ..()
-	if(!istype(C))
-		to_chat(user, "<span class='warning'>Зелье применимо только на предметы и транспорт!</span>")
+	if(!proximity || QDELETED(target) || QDELETED(src))
 		return
-	if(isitem(C))
-		var/obj/item/I = C
-		if(I.slowdown <= 0 || I.obj_flags & IMMUTABLE_SLOW)
-			to_chat(user, "<span class='warning'>С замедлением [C] нельзя что-либо сделать!</span>")
-			return ..()
-		I.slowdown = 0
+	if(!istype(target))
+		to_chat(user, span_warning("Зелье можно наносить только на предметы и транспорт!"))
+		return
+	if(target.obj_flags & SPEED_POTION_EFFECT)
+		to_chat(user, span_warning("На [target] уже нанесено красное зелье!"))
+		return
+	if(isitem(target))
+		var/obj/item/item = target
+		if(item.slowdown <= 0 || item.obj_flags & IMMUTABLE_SLOW)
+			to_chat(user, span_warning("С замедлением [target] ничего нельзя сделать!"))
+			return
+		item.slowdown = 0
+	else if(istype(target, /obj/vehicle))
+		var/obj/vehicle/vehicle = target
+		var/datum/component/riding/riding = vehicle.GetComponent(/datum/component/riding)
+		if(!riding)
+			to_chat(user, span_warning("Этот транспорт нельзя ускорить зельем!"))
+			return
+		if(vehicle.has_buckled_mobs())
+			to_chat(user, span_warning("Нельзя наносить зелье на транспорт, пока на нём кто-то едет!"))
+			return
+		// Ограничение /tg/station привязано к бегу, а не к фиксированной задержке шага.
+		var/speed_limit = round(CONFIG_GET(number/movedelay/run_delay) * SPEED_POTION_VEHICLE_DELAY_MULTIPLIER, 0.01)
+		if(min(riding.vehicle_move_delay, riding.speed_potion_move_delay) <= speed_limit)
+			to_chat(user, span_warning("[target] уже достаточно быстр: зелье не поможет!"))
+			return
+		riding.speed_potion_move_delay = speed_limit
+	else
+		to_chat(user, span_warning("Зелье можно наносить только на предметы и транспорт!"))
+		return
 
-	if(istype(C, /obj/vehicle))
-		var/obj/vehicle/V = C
-		var/datum/component/riding/R = V.GetComponent(/datum/component/riding)
-		if(R)
-			if(R.vehicle_move_delay <= 1 )
-				to_chat(user, "<span class='warning'>С замедлением [C] нельзя что-либо сделать!</span>")
-				return ..()
-			R.vehicle_move_delay = 1
-
-	to_chat(user, "<span class='notice'>Вы размазали зелье по поверхности [C], делая предмет легче и быстрее.</span>")
-	C.remove_atom_colour(WASHABLE_COLOUR_PRIORITY)
-	C.add_atom_colour("#FF0000", FIXED_COLOUR_PRIORITY)
-	C.obj_flags |= SPEED_POTION_EFFECT
+	to_chat(user, span_notice("Вы размазываете зелье по поверхности [target], делая предмет легче и быстрее."))
+	target.remove_atom_colour(WASHABLE_COLOUR_PRIORITY)
+	target.add_atom_colour("#FF0000", FIXED_COLOUR_PRIORITY)
+	target.obj_flags |= SPEED_POTION_EFFECT
 	qdel(src)
+
+#undef SPEED_POTION_VEHICLE_DELAY_MULTIPLIER
 
 /obj/item/slimepotion/fireproof
 	name = "slime chill potion"

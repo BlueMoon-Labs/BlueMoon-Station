@@ -96,6 +96,49 @@
 	shuttle_creator.set_machine_stat(BROKEN | NOPOWER | MAINT)
 	TEST_ASSERT(shuttle_creator.is_operational(), "shuttle_creator reports operational even with stat flags")
 
+// Индекс по типу не отдаёт свой кэш вызывающему и инвалидируется при создании/удалении машин.
+/datum/unit_test/machinery_registry_snapshots/Run()
+	var/machines_before = SSmachines.get_machine_count()
+	var/obj/machinery/first = allocate(/obj/machinery, run_loc_floor_bottom_left)
+	var/list/cached = SSmachines.get_machines_by_type_and_subtypes(/obj/machinery)
+	TEST_ASSERT(first in cached, "Созданная машина отсутствует в индексе")
+	cached.Cut()
+	TEST_ASSERT(first in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery), "Изменение результата повредило кэш индекса")
+
+	var/obj/machinery/computer/second = allocate(/obj/machinery/computer, run_loc_floor_bottom_left)
+	var/obj/machinery/third = allocate(/obj/machinery, run_loc_floor_bottom_left)
+	var/list/ordered = SSmachines.get_all_machines()
+	TEST_ASSERT_EQUAL(SSmachines.get_machine_count(), machines_before + 3, "Создание машин не обновило счётчик")
+	TEST_ASSERT(ordered.Find(first) < ordered.Find(second) && ordered.Find(second) < ordered.Find(third), "Снимок всех машин потерял порядок регистрации между разными типами")
+	TEST_ASSERT(second in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery), "Создание подтипа не обновило ранее заполненный кэш")
+	ordered.Cut()
+	TEST_ASSERT_EQUAL(SSmachines.get_machine_count(), machines_before + 3, "Изменение снимка повредило реестр машин")
+
+	qdel(second)
+	TEST_ASSERT(!(second in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery)), "Кэш удерживает удалённую машину")
+	TEST_ASSERT(!(second in SSmachines.get_machines_by_type(/obj/machinery/computer)), "Индекс точного типа удерживает удалённую машину")
+	TEST_ASSERT(!(second in SSmachines.get_all_machines()), "Общий реестр удерживает удалённую машину")
+	TEST_ASSERT_EQUAL(SSmachines.get_machine_count(), machines_before + 2, "Удаление машины не обновило счётчик")
+
+/datum/unit_test/bluespace_miner_reuses_alert_radio/Run()
+	var/obj/machinery/mineral/bluespace_miner/miner = allocate(/obj/machinery/mineral/bluespace_miner, run_loc_floor_bottom_left)
+	miner.bsm_radio_science("Проверка научного канала")
+	var/obj/item/radio/radio = miner.alert_radio
+	TEST_ASSERT(!QDELETED(radio), "Оповещение удалило рацию до резервной передачи")
+	TEST_ASSERT_EQUAL(get_turf(radio), get_turf(miner), "У рации нет координат майнера")
+	TEST_ASSERT(!radio.listening && !radio.broadcasting, "Служебная рация не должна ретранслировать местную речь")
+	miner.bsm_radio_common_loud("Проверка общего канала")
+	TEST_ASSERT_EQUAL(miner.alert_radio, radio, "Каждое оповещение создаёт новую рацию")
+	qdel(miner)
+	TEST_ASSERT(QDELETED(radio), "Удаление майнера не освободило его рацию")
+
+/datum/unit_test/delivery_chute_ignores_nullspace_item/Run()
+	var/obj/machinery/disposal/deliveryChute/chute = allocate(/obj/machinery/disposal/deliveryChute, run_loc_floor_bottom_left)
+	var/obj/item/reagent_containers/food/snacks/egg/egg = allocate(/obj/item/reagent_containers/food/snacks/egg)
+	egg.moveToNullspace()
+	chute.Bumped(egg)
+	TEST_ASSERT_NULL(egg.loc, "Лоток втянул уже исчезнувший с карты предмет")
+
 /// Counts how many times the miner rebuilds its overlays.
 /obj/machinery/mineral/bluespace_miner/unit_test_icon_counter
 	var/icon_rebuilds = 0

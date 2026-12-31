@@ -13,12 +13,6 @@
 	var/checkoutperiod = 5 // Minutes
 	var/obj/machinery/libraryscanner/scanner
 	var/bibledelay = FALSE
-	/// Archive results are fetched on demand, never on each TGUI update.
-	var/list/archive_books = list()
-	var/archive_loaded = FALSE
-	/// Only the newest request may publish its page and result counts.
-	var/archive_request_id = 0
-	var/archive_error
 	var/datum/cachedbook/preview_book
 	var/notice
 
@@ -96,10 +90,10 @@
 		scanner = nearby
 		break
 
-/obj/machinery/computer/library/checkout/proc/archive_connected()
+/obj/machinery/computer/library/proc/archive_connected()
 	return SSdbcore.IsConnected()
 
-/obj/machinery/computer/library/checkout/proc/refresh_archive(requested_page)
+/obj/machinery/computer/library/proc/refresh_archive(requested_page)
 	var/request_id = ++archive_request_id
 	if(isnull(requested_page))
 		requested_page = page_num

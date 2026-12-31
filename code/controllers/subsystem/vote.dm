@@ -32,10 +32,6 @@ SUBSYSTEM_DEF(vote)
 	var/roundtype_hard_team_runoff_ballot = FALSE
 	// Флаг для второго тура Хард/Тим-База: переживает reset() внутри initiate_vote().
 	var/roundtype_hard_team_runoff_pending = FALSE
-	// BLUEMOON MAP VOTE RUNOFF ADD
-	var/map_runoff_active = FALSE
-	var/map_runoff_initiated = FALSE
-
 	var/setting_up_custom = FALSE
 	var/custom_question = ""
 	var/custom_vote_type = PLURALITY_VOTING
@@ -106,8 +102,6 @@ SUBSYSTEM_DEF(vote)
 	remove_action_buttons()
 	roundtype_prime_runoff_ballot = FALSE
 	roundtype_hard_team_runoff_ballot = FALSE
-	map_runoff_active = FALSE
-	map_runoff_initiated = FALSE
 
 /datum/controller/subsystem/vote/proc/_clear_custom_setup()
 	setting_up_custom = FALSE
@@ -197,6 +191,8 @@ SUBSYSTEM_DEF(vote)
 	var/votes = choices[option]
 	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_LIGHT)
 		votes *= CONFIG_GET(number/dynamic_light_vote_multiplier)
+	if(mode == "roundtype" && option == ROUNDTYPE_DYNAMIC_TEAMBASED)
+		votes *= CONFIG_GET(number/dynamic_teambased_vote_multiplier)
 	if(mode == "map")
 		var/datum/map_config/MC = config.maplist[option]
 		if(MC && MC.voteweight > 0)
@@ -455,6 +451,16 @@ SUBSYSTEM_DEF(vote)
 				if(SSticker.current_state > GAME_STATE_PREGAME)
 					return message_admins("A vote has tried to change the gamemode, but the game has already started. Aborting.")
 
+				var/forced_roundtype = forced_roundtype_after_previous_round()
+				if(forced_roundtype)
+					. = forced_roundtype
+					SSpersistence.RecordDynamicType(.)
+					GLOB.round_type = .
+					GLOB.master_mode = .
+					log_vote("После [SSpersistence.previous_round_type] принудительно назначен [.].")
+					reset()
+					return .
+
 				if(roundtype_prime_runoff_ballot)
 					var/winner_pick = .
 					roundtype_prime_runoff_ballot = FALSE
@@ -544,19 +550,6 @@ SUBSYSTEM_DEF(vote)
 						SSticker.SetTimeLeft(2400)
 					return .
 
-				// Map runoff logic: if first vote picked boxstation_variants_rand and players > 100, do second vote including syndicatestation
-				var/syn_players_req = 100
-				var/datum/map_config/syn_check = config.maplist["syndicatestation"] || config.maplist["Syndicate Station"]
-				if(syn_check && syn_check.config_min_users > 0)
-					syn_players_req = syn_check.config_min_users
-				if(!map_runoff_initiated && ( . == "boxstation_variants_rand" || . == "Box Stations" ) && GLOB.clients.len >= syn_players_req)
-					map_runoff_active = TRUE
-					map_runoff_initiated = TRUE
-					message_admins("Map vote runoff triggered: boxstation variants won first round with >= [syn_players_req] players, starting second round including syndicatestation.")
-					log_admin("Map vote runoff triggered for boxstation variants with syndicatestation option.")
-					SSvote.initiate_vote("map", "server", display = SHOW_RESULTS|SHOW_WINNER, votesystem = vote_system, forced = TRUE)
-					return .
-
 				var/datum/map_config/VM = config.maplist[.]
 				message_admins("The map has been voted for and will change to: [VM.map_name]")
 				log_admin("The map has been voted for and will change to: [VM.map_name]")
@@ -582,7 +575,7 @@ SUBSYSTEM_DEF(vote)
 			if("transfer") // austation begin -- Crew autotransfer vote
 				if(. == VOTE_TRANSFER)
 					SSshuttle.autoEnd()
-					var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+					var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 					if(C)
 						C.post_status("shuttle") // austation end
 	// BLUEMOON ADD START - воут на карту без голосов; roundtype без голосов (иначе SSvote/fire зацикливает result)
@@ -768,29 +761,7 @@ SUBSYSTEM_DEF(vote)
 						continue
 					if(targetmap.max_round_search_span && count_occurences_of_value(lastmaps, M, targetmap.max_round_search_span) >= targetmap.max_rounds_played)
 						continue
-					// BLUEMOON MAP RUNOFF: if this is a second round of voting for boxstation_variants_rand context,
-					// allow syndicatestation to appear when players > 100
-					var/syn_players_req2 = 100
-					var/datum/map_config/syn_check2 = config.maplist["syndicatestation"] || config.maplist["Syndicate Station"]
-					if(syn_check2 && syn_check2.config_min_users > 0)
-						syn_players_req2 = syn_check2.config_min_users
-					if(M == "syndicatestation" || M == "Syndicate Station")
-						if(map_runoff_active && players >= syn_players_req2)
-							choices |= M
-						continue  // never add syndicatestation as a separate option outside of runoff
 					choices |= M
-				// If it's a map runoff and syndicatestation wasn't added normally but should be, ensure it's added
-				var/syn_players_req3 = 100
-				var/datum/map_config/syn_check3 = config.maplist["syndicatestation"] || config.maplist["Syndicate Station"]
-				if(syn_check3 && syn_check3.config_min_users > 0)
-					syn_players_req3 = syn_check3.config_min_users
-				if(map_runoff_active && players >= syn_players_req3 && !("syndicatestation" in choices) && !("Syndicate Station" in choices))
-					// check if it's valid - try both keys
-					var/datum/map_config/syn = config.maplist["syndicatestation"] || config.maplist["Syndicate Station"]
-					var/syn_key = config.maplist["syndicatestation"] ? "syndicatestation" : (config.maplist["Syndicate Station"] ? "Syndicate Station" : null)
-					if(syn && syn_key && istype(syn) && syn.voteweight && !(syn.config_max_users && players > syn.config_max_users) && !(syn.config_min_users && players < syn.config_min_users))
-						if(!(syn.max_round_search_span && count_occurences_of_value(lastmaps, syn_key, syn.max_round_search_span) >= syn.max_rounds_played))
-							choices |= syn_key
 				shuffle_inplace(choices)
 			if("transfer") // austation begin -- Crew autotranfer vote
 				choices.Add(VOTE_TRANSFER,VOTE_CONTINUE) // austation end
@@ -918,7 +889,17 @@ SUBSYSTEM_DEF(vote)
 		player_count = get_total_player_count()
 	return player_count >= CONFIG_GET(number/roundtype_rotation_min_players)
 
+// После Харда или Тим-Базы следующий раунд всегда Медиум, независимо от обычной ротации.
+/datum/controller/subsystem/vote/proc/forced_roundtype_after_previous_round()
+	switch(SSpersistence.previous_round_type)
+		if(ROUNDTYPE_DYNAMIC_HARD, ROUNDTYPE_DYNAMIC_TEAMBASED)
+			return ROUNDTYPE_DYNAMIC_MEDIUM
+	return null
+
 /datum/controller/subsystem/vote/proc/roundtype_ballot_choices(combo, rotation_applies)
+	var/forced_roundtype = forced_roundtype_after_previous_round()
+	if(forced_roundtype)
+		return list(forced_roundtype)
 	var/secondary_roundtype = use_dynamic_light_roundtype_vote_window() ? ROUNDTYPE_EXTENDED : get_roundtype_vote_secondary_choice()
 	if(rotation_applies)
 		if(combo == ROUNDTYPE_ROTATION_HEAVY)
@@ -928,6 +909,9 @@ SUBSYSTEM_DEF(vote)
 	return list(ROUNDTYPE_DYNAMIC, secondary_roundtype)
 
 /datum/controller/subsystem/vote/proc/pick_roundtype_without_votes()
+	var/forced_roundtype = forced_roundtype_after_previous_round()
+	if(forced_roundtype)
+		return forced_roundtype
 	if(GLOB.round_counts_for_rotation)
 		switch(check_combo())
 			if(ROUNDTYPE_ROTATION_HEAVY)

@@ -4,7 +4,7 @@
 #define GHC_BEACH "Beach"
 #define GHC_STATION "Station"
 #define GHC_WINTER "Winter"
-#define GHC_SPECIAL "Special"
+#define GHC_PERSONAL "Personal"
 #define GHC_DONATOR "Donator"
 
 /datum/map_template/hilbertshotel
@@ -13,8 +13,9 @@
 	var/landingZoneRelativeX = 2
 	var/landingZoneRelativeY = 8
 	var/category = GHC_MISC //Room categorizing
-	var/donator_tier = DONATOR_GROUP_NONE //For donator rooms // WIP content
+	var/donator_tier = DONATOR_GROUP_NONE //For donator rooms
 	var/list/ckeywhitelist = list() // Original keys, normalized ckeys and enc1 IDs; empty allows everyone.
+	var/spawn_room_service_panel = TRUE
 
 /datum/map_template/hilbertshotel/proc/is_allowed_for(user_key)
 	return is_key_in_whitelist(user_key, ckeywhitelist)
@@ -72,7 +73,7 @@
 	mappath = '_maps/templates/hilbertshotel/apartment_dojo.dmm'
 	landingZoneRelativeX = 2
 	landingZoneRelativeY = 11
-	category = GHC_SPECIAL
+	category = GHC_MISC
 
 /datum/map_template/hilbertshotel/apartment/sauna
 	name = "Apartment-Sauna"
@@ -159,25 +160,42 @@
 	category = GHC_STATION
 
 /datum/map_template/hilbertshotel/apartment/donator_holiday
-	name = "Apartment-Holiday"
+	name = "Donator-Holiday"
 	mappath = '_maps/templates/hilbertshotel/apartment_donator_holiday.dmm'
 	landingZoneRelativeX = 15
 	landingZoneRelativeY = 2
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
 
-/datum/map_template/hilbertshotel/apartment/donator_longe
-	name = "Apartment-Lounge"
-	mappath = '_maps/templates/hilbertshotel/apartment_donator_lounge.dmm'
+/datum/map_template/hilbertshotel/apartment/donator_cave
+	name = "Donator-Cave"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_cave.dmm'
 	landingZoneRelativeX = 16
 	landingZoneRelativeY = 29
 	category = GHC_DONATOR
 	donator_tier = DONATOR_GROUP_TIER_1
+
+/datum/map_template/hilbertshotel/apartment/pomoyka
+	name = "Donator-Pomoyka"
+	mappath = '_maps/templates/hilbertshotel/apartment_donator_pomoyka.dmm'
+	landingZoneRelativeX = 8
+	landingZoneRelativeY = 2
+	category = GHC_DONATOR
+	donator_tier = DONATOR_GROUP_TIER_1
+
+/datum/map_template/hilbertshotel/apartment/soviet_living_room
+	name = "Gaia Room"
+	mappath = '_maps/templates/hilbertshotel/apartament_personal_gaiaroom.dmm'
+	landingZoneRelativeX = 2
+	landingZoneRelativeY = 3
+	category = GHC_PERSONAL
+	spawn_room_service_panel = FALSE
+	ckeywhitelist = list("ordinarylife", "na6eratop", "bautidy", "hatered_Soul", "pingva", "ninjapikachusker", "cupteazee")
 
 #undef GHC_MISC
 #undef GHC_APARTMENT
 #undef GHC_BEACH
 #undef GHC_STATION
 #undef GHC_WINTER
-#undef GHC_SPECIAL
+#undef GHC_PERSONAL
 #undef GHC_DONATOR

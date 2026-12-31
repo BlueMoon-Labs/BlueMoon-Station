@@ -6,7 +6,7 @@
 /** Открывает заряжаемую способность экстренного оповещения через все голопады станции. */
 /datum/ai_project/emergency_holo_broadcast
 	name = "Экстренное голооповещение"
-	description = "ИИ проецирует себя на всех свободных голопадах станции и зачитывает экстренное сообщение. Занятые вызовом и защищённые голопады не перехватываются. Требуется работающий координатор ИИ."
+	description = "ИИ проецирует себя на всех свободных голопадах станции и зачитывает экстренное сообщение. Занятые вызовом и защищённые голопады не перехватываются."
 	research_cost = 500
 	ram_required = 0
 	can_be_run = FALSE
@@ -28,26 +28,28 @@
 	/// Время жизни проекции; вынесено для проверок и настройки.
 	var/broadcast_duration = AI_HOLO_BROADCAST_DURATION
 
-/datum/action/innate/ai/holo_emergency_broadcast/IsAvailable(feedback = FALSE)
+/datum/action/innate/ai/holo_emergency_broadcast/IsAvailable(silent = FALSE)
 	if(!uses)
+		if(!silent && owner)
+			to_chat(owner, span_warning("Экстренное голооповещение не имеет зарядов. Дождитесь перезарядки через нейронную панель."))
 		return FALSE
 	. = ..()
-	if(!.)
-		return FALSE
 	if(QDELETED(owner_AI) || owner_AI.control_disabled || owner_AI.incapacitated() || !owner_AI.in_network_core())
+		if(!silent && owner && !QDELETED(owner_AI))
+			to_chat(owner, span_warning("Экстренное голооповещение доступно только ИИ в рабочем ядре с включённым управлением."))
 		return FALSE
-	return !!owner_AI.find_subcontroller()
+	return .
 
 /datum/action/innate/ai/holo_emergency_broadcast/adjust_uses(amt, silent)
 	uses = clamp(uses + amt, 0, max_uses)
 	UpdateButtons()
 
 /datum/action/innate/ai/holo_emergency_broadcast/Activate()
-	if(!IsAvailable())
-		to_chat(owner, span_warning("Экстренное голооповещение требует работающего ядра и исправного координатора ИИ."))
+	if(!IsAvailable(TRUE))
+		to_chat(owner, span_warning("Экстренное голооповещение доступно только ИИ в рабочем ядре с включённым управлением."))
 		return
 	var/input = tgui_input_text(owner, "Напишите экстренное сообщение для голопад-оповещения.", "Экстренное голооповещение", multiline = TRUE, max_length = MAX_MESSAGE_LEN)
-	if(!input || QDELETED(owner_AI) || !IsAvailable())
+	if(!input || QDELETED(owner_AI) || !IsAvailable(TRUE))
 		return
 	var/message = trim(copytext_char(sanitize(input), 1, MAX_MESSAGE_LEN))
 	if(!length(message))

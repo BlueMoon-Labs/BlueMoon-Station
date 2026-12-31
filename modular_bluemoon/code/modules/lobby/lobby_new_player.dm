@@ -408,9 +408,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 				if(tgui_alert(src, "У вас включена возможность стать антагонистом. Вы уверены, что не хотите выключить её?", "...Клянусь, что не сдам роль...", list("Я готов", "Прошу временно отключить")) == "Прошу временно отключить")
 					if(QDELETED(src) || !client)
 						return
-					client.prefs.toggles ^= NO_ANTAG
-					to_chat(src, "<span class='redtext'>На этот раунд, у вас отключена возможность стать антагонистом (её можно включить через кнопку роли антагониста).</span>")
-					client << output(!(client.prefs.toggles & NO_ANTAG), "bm_lobby_browser:bm_toggle_antag")
+					client.prefs.set_antag_roles_enabled(FALSE)
+					to_chat(src, span_warning("На этот раунд у вас отключена возможность стать антагонистом (её можно включить через кнопку роли антагониста)."))
 			if(QDELETED(src) || !client)
 				return
 			ready = !ready
@@ -426,14 +425,8 @@ function bm_set_loading_progress(p){p=Math.max(0,Math.min(100,parseInt(p)||0));v
 			_bm_play_click_sound()
 			var/datum/preferences/prefs = client.prefs
 			if(prefs)
-				prefs.toggles ^= NO_ANTAG
-				var/antag_on = !(prefs.toggles & NO_ANTAG)
-				if(antag_on)
-					prefs.toggles |= MIDROUND_ANTAG
-				else
-					prefs.toggles &= ~MIDROUND_ANTAG
+				prefs.set_antag_roles_enabled(!!(prefs.toggles & NO_ANTAG))
 				prefs.save_pref_var("toggles")
-				client << output(antag_on, "bm_lobby_browser:bm_toggle_antag")
 			return
 
 		if("next_slide")

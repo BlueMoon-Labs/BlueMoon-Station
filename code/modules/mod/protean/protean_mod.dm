@@ -10,7 +10,7 @@
 	applied_core = /obj/item/mod/core/protean
 	equip_cell = null
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
-	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo)
+	initial_modules = list(/obj/item/mod/module/storage/extended, /obj/item/mod/module/protean_servo, /obj/item/mod/module/protean_kinetic_recharger, /obj/item/mod/module/protean_paint)
 	var/modlocked = FALSE
 	COOLDOWN_DECLARE(movement_cooldown)
 	var/obj/item/mod/control/stored_modsuit
@@ -64,7 +64,7 @@
 	stored_skin = null
 	return ..()
 
-/obj/item/mod/control/pre_equipped/protean/proc/get_protean()
+/obj/item/mod/control/pre_equipped/protean/proc/get_protean() as /mob/living/carbon/human
 	var/obj/item/mod/core/protean/protean_core = core
 	return protean_core?.linked_protean
 
@@ -139,12 +139,12 @@
 
 /obj/item/mod/control/pre_equipped/protean/ui_status(mob/user, datum/ui_state/state)
 	if(user == get_protean() && user.loc == src)
-		return UI_INTERACTIVE
+		return GLOB.protean_internal_state.can_use_topic(src, user)
 	return ..()
 
 /obj/item/mod/control/pre_equipped/protean/ui_state(mob/user)
 	if(user == get_protean() && user.loc == src)
-		return GLOB.contained_state
+		return GLOB.protean_internal_state
 	return ..()
 
 /obj/item/mod/control/pre_equipped/protean/attackby(obj/item/item, mob/living/user, params)
@@ -210,7 +210,11 @@
 	QDEL_NULL(hardlight_effect)
 	theme = new_theme
 	visual_skin = null // косметический скин профессии не должен перекрывать новую тему
+	clear_part_skins()
 	theme.setup_theme(src, new_skin)
+	// Применяем флаги новой темы, чтобы нагрудник не наследовал скрытие формы от старой.
+	update_flags()
+	update_control_overlay()
 	resistance_flags |= INDESTRUCTIBLE // смена темы снова перезаписала флаги частей
 	for(var/obj/item/mod/module/armor/plate in armor_modules)
 		if(theme.compatible_with_armor_modules)
@@ -376,6 +380,43 @@
 	if(servo?.active)
 		servo.on_deactivation()
 
+/obj/item/mod/control/pre_equipped/protean/proc/toggle_corpse_mount(mob/living/carbon/human/protean)
+	if(protean != get_protean() || protean.loc != src || is_active() || is_activating())
+		return FALSE
+	if(wearer?.stat == DEAD)
+		if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+			return FALSE
+		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
+			return FALSE
+		drop_suit()
+		return TRUE
+	if(wearer || !isturf(loc))
+		return FALSE
+	var/mob/living/carbon/human/corpse
+	for(var/mob/living/carbon/human/candidate in range(1, src))
+		if(candidate == protean || candidate.stat != DEAD || candidate.get_item_by_slot(ITEM_SLOT_BACK))
+			continue
+		var/mob/dead/observer/candidate_ghost = candidate.get_ghost(TRUE)
+		if(candidate_ghost?.can_reenter_corpse)
+			continue
+		corpse = candidate
+		break
+	if(!corpse)
+		balloon_alert(protean, "рядом нет подходящего трупа")
+		return FALSE
+	visible_message(span_notice("[src] начинает прикрепляться к [corpse]..."))
+	if(!do_after(protean, 1 SECONDS, src, timed_action_flags = IGNORE_INCAPACITATED, progress_loc = get_turf(src)))
+		return FALSE
+	if(QDELETED(src) || QDELETED(protean) || QDELETED(corpse) || get_protean() != protean || protean.loc != src || wearer || corpse.stat != DEAD || !Adjacent(corpse) || corpse.get_item_by_slot(ITEM_SLOT_BACK))
+		return FALSE
+	var/mob/dead/observer/corpse_ghost = corpse.get_ghost(TRUE)
+	if(corpse_ghost?.can_reenter_corpse)
+		return FALSE
+	if(!corpse.equip_to_slot_if_possible(src, ITEM_SLOT_BACK, qdel_on_fail = FALSE, disable_warning = TRUE))
+		return FALSE
+	ADD_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
+	return TRUE
+
 /obj/item/modular_computer/pda/protean
 	name = "protean integrated PDA"
 	desc = "Встроенный микрокомпьютер Protean для сообщений и доступа к станции."
@@ -393,17 +434,33 @@
 /obj/item/modular_computer/pda/protean/use_power(amount = 0)
 	var/obj/item/mod/core/protean/core = loc
 	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	return suit?.get_protean()?.stat != DEAD
+	var/mob/living/carbon/human/human = suit?.get_protean()
+	return !QDELETED(human) && human.stat != DEAD
 
 /obj/item/modular_computer/pda/protean/ui_state(mob/user)
-	return GLOB.protean_pda_state
+	return GLOB.protean_internal_state
 
-GLOBAL_DATUM_INIT(protean_pda_state, /datum/ui_state/protean_pda_state, new)
+/obj/item/modular_computer/pda/protean/ui_status(mob/user, datum/ui_state/state)
+	// Встроенный интерфейс не требует свободных рук, в отличие от обычного предмета.
+	return GLOB.protean_internal_state.can_use_topic(src, user)
 
-/datum/ui_state/protean_pda_state/can_use_topic(atom/src_object, mob/user)
-	var/obj/item/modular_computer/pda/protean/pda = src_object
-	var/obj/item/mod/core/protean/core = pda?.loc
-	var/obj/item/mod/control/pre_equipped/protean/suit = astype(core?.mod, /obj/item/mod/control/pre_equipped/protean)
-	if(!suit || suit.integrated_pda != pda || user != suit.get_protean() || user.loc != suit)
+GLOBAL_DATUM_INIT(protean_internal_state, /datum/ui_state/protean_internal_state, new)
+
+/datum/ui_state/protean_internal_state/can_use_topic(atom/src_object, mob/user)
+	if(!isprotean(user))
 		return UI_CLOSE
-	return user.shared_ui_interaction(src_object)
+	var/mob/living/carbon/human/human = user
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
+	if(QDELETED(suit) || suit.get_protean() != human || (human.loc != suit && suit.wearer != human))
+		return UI_CLOSE
+	// Разрешение относится только к собственному корпусу и встроенным устройствам.
+	if(src_object != human && src_object != suit && src_object != suit.integrated_pda)
+		return UI_CLOSE
+	if(!user.client)
+		return UI_CLOSE
+	var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
+	if(user.stat != CONSCIOUS || !istype(brain) || brain.dead || brain.transform_user || brain.rebuilding)
+		return UI_DISABLED
+	if(user.loc != suit)
+		return user.shared_ui_interaction(src_object)
+	return UI_INTERACTIVE

@@ -1345,11 +1345,11 @@
 	if(!src || !blastdoor_id)
 		return
 	var/doors_closed = 0
-	for(var/obj/machinery/door/poddoor/D in GLOB.machines)
+	for(var/obj/machinery/door/poddoor/D in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/poddoor))
 		if(D && D.id == blastdoor_id)
 			D.close()
 			doors_closed++
-	for(var/obj/machinery/door/window/brigdoor/W in GLOB.machines)
+	for(var/obj/machinery/door/window/brigdoor/W in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/window/brigdoor))
 		if(W && W.id == blastdoor_id)
 			W.close()
 			doors_closed++

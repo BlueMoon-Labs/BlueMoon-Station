@@ -1,4 +1,0 @@
-author: "BlueMoon Station"
-delete-after: true
-changes:
-  - bugfix: "Персонажи на тяжёлой каталке теперь располагаются по центру, без смещения вправо."

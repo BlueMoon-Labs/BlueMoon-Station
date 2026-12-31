@@ -90,11 +90,13 @@ Will print: "/mob/living/carbon/human/death" (you can optionally embed it in a s
 
 #define BODY_HARDLIGHT_LAYER       50
 #define TOP_LAYER                  51
-#define TOTAL_LAYERS              51
+// Предметы в руках, которые в части направлений должны уходить под тело.
+#define HANDS_BEHIND_LAYER         52
+#define TOTAL_LAYERS              52
 /// Tops have a separate overlay cache, but render just underneath shirts.
 #define TOP_WORN_LAYER (SHIRT_LAYER + 0.1)
-/// При Always visible грудь и регулируемый бюстгальтер образуют пару над верхней одеждой.
-#define EXPOSED_BREASTS_LAYER (SUIT_LAYER - 0.1)
+// Видимые поверх костюма части тела должны оставаться под регулируемым бюстгальтером.
+#define EXPOSED_OVER_SUIT_LAYER (SUIT_LAYER - 0.1)
 #define EXPOSED_BRA_LAYER (SUIT_LAYER - 0.2)
 
 /// Задняя половина составной конечности без своего слоя рисуется на столько глубже передней.
@@ -460,6 +462,7 @@ GLOBAL_LIST_INIT(payed_ert, list(
 #define SHUTTLE_HIJACK 24
 #define GANG_DESTROYED 25
 #define GANG_OPERATING 26
+#define SUPERMATTER_CASCADE 27
 
 #define FIELD_TURF 1
 #define FIELD_EDGE 2

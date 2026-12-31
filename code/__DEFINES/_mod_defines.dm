@@ -34,6 +34,10 @@
 //Почти как пассивный модуль, но их не может быть больше чем max_armor_module_count
 #define MODULE_ARMOR  4
 
+// Комплекты видимых бронепластин по числу установленных модулей.
+#define MOD_ARMOR_LIGHT 1
+#define MOD_ARMOR_HEAVY 2
+
 //Defines used by the theme for clothing flags and similar
 #define CONTROL_LAYER "control_layer"
 #define HELMET_FLAGS "helmet_flags"

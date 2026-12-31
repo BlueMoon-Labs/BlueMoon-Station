@@ -82,24 +82,14 @@ GLOBAL_LIST_INIT(channel_tokens, list(
 	amplified_frequencies = null
 	return ..()
 
-/obj/item/radio/headset/ui_data(mob/user)
-	. = ..()
-	.["amplifiedFrequency"] = (frequency in amplified_frequencies)
-	var/list/amplified_channels = list()
-	if(amplified_frequencies)
-		for(var/channel in channels)
-			if(GLOB.radiochannels[channel] in amplified_frequencies)
-				amplified_channels[channel] = TRUE
-	.["amplifiedChannels"] = amplified_channels
-
-/obj/item/radio/headset/proc/toggle_receive_amplification(list/params)
-	var/target_frequency = frequency
+/obj/item/radio/headset/proc/toggle_receive_amplification(list/params, tuned_frequency = frequency)
+	var/target_frequency = tuned_frequency
 	var/channel = params["channel"]
 	if(!isnull(channel))
 		if(!istext(channel) || !(channel in channels))
 			return
 		target_frequency = GLOB.radiochannels[channel]
-	else if(params["frequency"] != frequency)
+	else if(params["frequency"] != tuned_frequency)
 		return
 	if(!target_frequency)
 		return

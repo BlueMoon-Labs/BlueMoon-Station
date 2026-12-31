@@ -361,7 +361,7 @@
 		/obj/item/clothing/under/syndicate/combat/civil = 0,
 		/obj/item/clothing/head/soft/sec/syndicate/civil = 0,
 		/obj/item/clothing/head/beret/sec/syndicate/civil = 0,
-		/obj/item/gun/ballistic/revolver/gatfruit = 0, //Спасибо дорогой публику ДС-1!
+		/obj/item/gun/ballistic/revolver/gatfruit = 0, //Спасибо дорогой публике ДС-1!
 		/obj/item/clothing/under/syndicate/maid/civil = 0,
 		/obj/item/gun/ballistic/automatic/ak12/r = 0, // ПОШЁЛ НАХУЙ НОКС!!!
 		/obj/item/gun/ballistic/automatic/pistol/sigsauer = 0,
@@ -370,8 +370,10 @@
 		/obj/item/broken/terror_spider_egg/tier2 = 5750,
 		/obj/item/broken/terror_spider_egg/tier3 = 7000,
 		/obj/item/broken/terror_spider_egg/tier4 = 12000,
-		/obj/item/broken/necromorph_biomass = 2500,
-		/obj/item/broken/necromorph_biomass/dense = 4500,
+		/obj/item/broken/necromorph_biomass = 2000,
+		/obj/item/broken/necromorph_biomass/dense = 3000,
+		/obj/item/broken/xenotail = 2000,
+		/obj/item/broken/xenochest = 3000,
 		//Mechs
 		/obj/vehicle/sealed/mecha/combat/five_stars = 100000,
 		/obj/vehicle/sealed/mecha/combat/durand/zeus = 25000,
@@ -636,9 +638,9 @@
 	if(istype(I, /obj/item/card/id))
 		var/obj/item/card/id/id_card = I
 		to_chat(user, span_info("Вы проводите [id_card] по [src]  и начинаете процесс передачи."))
-		var/choice = alert(user, "Вы желаете перенести очки на или со счёта карты?", "Передача очков награды", "Со счёта карточки", "На счёт карточки", "Отменить")
-		if(choice != "Отменить")
-			var/amount = input(user, "Сколько очков вы желаете перенести? Баланс ID-карты: [id_card.contraband_points], баланс карточки: [points]", "Перенос очков") as num|null
+		var/choice = tgui_alert(user, "Вы желаете перенести очки на или со счёта карты?", "Передача очков награды", list("Со счёта карточки", "На счёт карточки", "Отменить"))
+		if(!isnull(choice) && choice != "Отменить")
+			var/amount = tgui_input_number(user, "Сколько очков вы желаете перенести? Баланс ID-карты: [id_card.contraband_points], баланс карточки: [points]", "Перенос очков", null)
 			if(!amount || amount <= 0)
 				return
 			amount = round(amount, 1)

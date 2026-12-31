@@ -1,88 +1,47 @@
-/datum/song/proc/instrument_status_ui()
-	. = list()
-	. += "<div class='statusDisplay'>"
-	. += "<b><a href='?src=[REF(src)];switchinstrument=1'>Current instrument</a>:</b> "
-	if(!using_instrument)
-		. += "<span class='danger'>No instrument loaded!</span><br>"
-	else
-		. += "[using_instrument.name]<br>"
-	. += "Playback Settings:<br>"
+/datum/song/ui_interact(mob/user, datum/tgui/ui)
+	if(user && check_can_use(user))
+		ui = open_simple_menu(user, ui, parent?.name || "Музыкальный инструмент")
+		if(!QDELETED(ui))
+			ui.set_autoupdate(FALSE)
+
+/datum/song/ui_host(mob/user)
+	return parent
+
+/datum/song/ui_status(mob/user, datum/ui_state/state)
+	if(QDELETED(parent) || !user || !check_can_use(user))
+		return UI_CLOSE
+	return min(user.shared_ui_interaction(parent), UI_INTERACTIVE)
+
+/datum/song/ui_data(mob/user)
+	var/list/settings = list(
+		tgui_menu_row("Инструмент", using_instrument?.name || "Не выбран", list(tgui_menu_button("Выбрать", "switchinstrument"))),
+		tgui_menu_row("Состояние", using_instrument?.ready() ? "Готов" : "Ошибка определения инструмента"),
+		tgui_menu_row("Тип", legacy ? "Старый" : "Синтезируемый"),
+		tgui_menu_row("Режим затухания", sustain_mode == SUSTAIN_LINEAR ? "Линейный" : "Экспоненциальный", list(tgui_menu_button("Изменить", "setsustainmode"))),
+		tgui_menu_row("Линейное затухание", "[sustain_linear_duration / 10] с", list(tgui_menu_button("Изменить", "setlinearfalloff"))),
+		tgui_menu_row("Экспоненциальное затухание", "[sustain_exponential_dropoff]% / дс", list(tgui_menu_button("Изменить", "setexpfalloff"))),
+		tgui_menu_row("Громкость", volume, list(tgui_menu_button("Изменить", "setvolume"))),
+		tgui_menu_row("Порог затухания", sustain_dropoff_volume, list(tgui_menu_button("Изменить", "setdropoffvolume"))),
+		tgui_menu_row("Удерживать последнюю ноту", full_sustain_held_note ? "Да" : "Нет", list(tgui_menu_button("Переключить", "togglesustainhold")))
+	)
 	if(can_noteshift)
-		. += "<a href='?src=[REF(src)];setnoteshift=1'>Note Shift/Note Transpose</a>: [note_shift] keys / [round(note_shift / 12, 0.01)] octaves<br>"
-	var/smt
-	var/modetext = ""
-	switch(sustain_mode)
-		if(SUSTAIN_LINEAR)
-			smt = "Linear"
-			modetext = "<a href='?src=[REF(src)];setlinearfalloff=1'>Linear Sustain Duration</a>: [sustain_linear_duration / 10] seconds<br>"
-		if(SUSTAIN_EXPONENTIAL)
-			smt = "Exponential"
-			modetext = "<a href='?src=[REF(src)];setexpfalloff=1'>Exponential Falloff Factor</a>: [sustain_exponential_dropoff]% per decisecond<br>"
-	. += "<a href='?src=[REF(src)];setsustainmode=1'>Sustain Mode</a>: [smt]<br>"
-	. += modetext
-	. += using_instrument?.ready()? "Status: <span class='good'>Ready</span><br>" : "Status: <span class='bad'>!Instrument Definition Error!</span><br>"
-	. += "Instrument Type: [legacy? "Legacy" : "Synthesized"]<br>"
-	. += "<a href='?src=[REF(src)];setvolume=1'>Volume</a>: [volume]<br>"
-	. += "<a href='?src=[REF(src)];setdropoffvolume=1'>Volume Dropoff Threshold</a>: [sustain_dropoff_volume]<br>"
-	. += "<a href='?src=[REF(src)];togglesustainhold=1'>Sustain indefinitely last held note</a>: [full_sustain_held_note? "Enabled" : "Disabled"].<br>"
-	. += "</div>"
-
-/datum/song/ui_interact(mob/user)
-	var/list/dat = list()
-
-	dat += instrument_status_ui()
-
-	if(lines.len > 0)
-		dat += "<H3>Playback</H3>"
-		if(!playing)
-			dat += "<A href='?src=[REF(src)];play=1'>Play</A> <SPAN CLASS='linkOn'>Stop</SPAN><BR><BR>"
-			dat += "Repeat Song: "
-			dat += repeat > 0 ? "<A href='?src=[REF(src)];repeat=-10'>-</A><A href='?src=[REF(src)];repeat=-1'>-</A>" : "<SPAN CLASS='linkOff'>-</SPAN><SPAN CLASS='linkOff'>-</SPAN>"
-			dat += " [repeat] times "
-			dat += repeat < max_repeats ? "<A href='?src=[REF(src)];repeat=1'>+</A><A href='?src=[REF(src)];repeat=10'>+</A>" : "<SPAN CLASS='linkOff'>+</SPAN><SPAN CLASS='linkOff'>+</SPAN>"
-			dat += "<BR>"
-		else
-			dat += "<SPAN CLASS='linkOn'>Play</SPAN> <A href='?src=[REF(src)];stop=1'>Stop</A><BR>"
-			dat += "Repeats left: <B>[repeat]</B><BR>"
-	if(!editing)
-		dat += "<BR><B><A href='?src=[REF(src)];edit=2'>Show Editor</A></B><BR>"
-	else
-		dat += "<H3>Editing</H3>"
-		dat += "<B><A href='?src=[REF(src)];edit=1'>Hide Editor</A></B>"
-		dat += " <A href='?src=[REF(src)];newsong=1'>Start a New Song</A>"
-		dat += " <A href='?src=[REF(src)];import=1'>Import a Song</A><BR><BR>"
-		var/bpm = round(600 / tempo)
-		dat += "Tempo: <A href='?src=[REF(src)];tempo=[world.tick_lag]'>-</A> [bpm] BPM <A href='?src=[REF(src)];tempo=-[world.tick_lag]'>+</A><BR><BR>"
-		var/linecount = 0
-		for(var/line in lines)
-			linecount += 1
-			dat += "Line [linecount]: <A href='?src=[REF(src)];modifyline=[linecount]'>Edit</A> <A href='?src=[REF(src)];deleteline=[linecount]'>X</A> [line]<BR>"
-		dat += "<A href='?src=[REF(src)];newline=1'>Add Line</A><BR><BR>"
-		if(help)
-			dat += "<B><A href='?src=[REF(src)];help=1'>Hide Help</A></B><BR>"
-			dat += {"
-					Lines are a series of chords, separated by commas (,), each with notes separated by hyphens (-).<br>
-					Every note in a chord will play together, with chord timed by the tempo.<br>
-					<br>
-					Notes are played by the names of the note, and optionally, the accidental, and/or the octave number.<br>
-					By default, every note is natural and in octave 3. Defining otherwise is remembered for each note.<br>
-					Example: <i>C,D,E,F,G,A,B</i> will play a C major scale.<br>
-					After a note has an accidental placed, it will be remembered: <i>C,C4,C,C3</i> is <i>C3,C4,C4,C3</i><br>
-					Chords can be played simply by seperating each note with a hyphon: <i>A-C#,Cn-E,E-G#,Gn-B</i><br>
-					A pause may be denoted by an empty chord: <i>C,E,,C,G</i><br>
-					To make a chord be a different time, end it with /x, where the chord length will be length<br>
-					defined by tempo / x: <i>C,G/2,E/4</i><br>
-					Combined, an example is: <i>E-E4/4,F#/2,G#/8,B/8,E3-E4/4</i>
-					<br>
-					Lines may be up to [MUSIC_MAXLINECHARS] characters.<br>
-					A song may only contain up to [MUSIC_MAXLINES] lines.<br>
-					"}
-		else
-			dat += "<B><A href='?src=[REF(src)];help=2'>Show Help</A></B><BR>"
-
-	var/datum/browser/popup = new(user, "instrument", parent?.name || "instrument", 700, 500)
-	popup.set_content(dat.Join(""))
-	popup.open()
+		settings += list(tgui_menu_row("Транспонирование", "[note_shift] полутонов", list(tgui_menu_button("Изменить", "setnoteshift"))))
+	var/list/playback = list(
+		tgui_menu_row("Воспроизведение", playing ? "Играет" : "Остановлено", list(tgui_menu_button("Играть", "play", disabled = playing || !length(lines)), tgui_menu_button("Стоп", "stop", disabled = !playing))),
+		tgui_menu_row("Повторы", repeat, list(tgui_menu_button("−10", "repeat", list("value" = -10), playing), tgui_menu_button("−1", "repeat", list("value" = -1), playing), tgui_menu_button("+1", "repeat", list("value" = 1), playing), tgui_menu_button("+10", "repeat", list("value" = 10), playing))),
+		tgui_menu_row("Редактор", null, list(tgui_menu_button(editing ? "Скрыть" : "Открыть", "edit", list("value" = editing ? 1 : 2))))
+	)
+	var/list/sections = list(tgui_menu_section("Инструмент", settings), tgui_menu_section("Воспроизведение", playback))
+	if(editing)
+		var/list/editor_rows = list(
+			tgui_menu_row("Композиция", null, list(tgui_menu_button("Новая", "newsong"), tgui_menu_button("Импортировать", "import"), tgui_menu_button("Добавить строку", "newline"))),
+			tgui_menu_row("Темп", "[round(600 / tempo)] уд/мин", list(tgui_menu_button("−", "tempo", list("value" = world.tick_lag)), tgui_menu_button("+", "tempo", list("value" = -world.tick_lag)))),
+			tgui_menu_row("Справка", null, list(tgui_menu_button(help ? "Скрыть" : "Показать", "help", list("value" = help ? 1 : 2))))
+		)
+		for(var/index in 1 to length(lines))
+			editor_rows += list(tgui_menu_row("Строка [index]", html_decode(lines[index]), list(tgui_menu_button("Изменить", "modifyline", list("value" = index)), tgui_menu_button("Удалить", "deleteline", list("value" = index)))))
+		sections += list(tgui_menu_section("Редактор", editor_rows, help ? "Аккорды разделяются запятыми, ноты в аккорде — дефисами. Пустой аккорд означает паузу. После буквы ноты можно указать знак альтерации и номер октавы; по умолчанию используется третья октава. Знак и октава запоминаются для соответствующей ноты. Суффикс /x делит длительность аккорда на x. Не более [MUSIC_MAXLINES] строк по [MUSIC_MAXLINECHARS] символов." : null))
+	return list("sections" = sections)
 
 /datum/song/proc/ParseSong(text)
 	set waitfor = FALSE
@@ -109,13 +68,25 @@
 		updateDialog(usr)		// make sure updates when complete
 
 /datum/song/proc/check_can_use(mob/user)
-	return user.canUseTopic(parent, TRUE, FALSE, FALSE, FALSE)
+	return !QDELETED(parent) && !QDELETED(user) && user.canUseTopic(parent, TRUE, FALSE, FALSE, FALSE)
 
-/datum/song/Topic(href, href_list)
-	if(!check_can_use(usr))
-		usr << browse(null, "window=instrument")
-		usr.unset_machine()
+/datum/song/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
 		return
+	if(!check_can_use(usr))
+		return
+	if(!(action in list("newsong", "import", "help", "edit", "repeat", "tempo", "play", "newline", "deleteline", "modifyline", "stop", "setlinearfalloff", "setexpfalloff", "setvolume", "setdropoffvolume", "switchinstrument", "setnoteshift", "setsustainmode", "togglesustainhold")))
+		return
+	if(action == "repeat" && !(params["value"] in list(-10, -1, 1, 10)))
+		return
+	if(action == "tempo" && !(params["value"] in list(world.tick_lag, -world.tick_lag)))
+		return
+	if((action == "edit" || action == "help") && !(params["value"] in list(1, 2)))
+		return
+	if((action == "modifyline" || action == "deleteline") && (!isnum(params["value"]) || params["value"] != round(params["value"]) || params["value"] < 1 || params["value"] > length(lines)))
+		return
+	var/list/href_list = list()
+	href_list[action] = isnull(params["value"]) ? "1" : "[params["value"]]"
 
 	parent.add_fingerprint(usr)
 
@@ -127,12 +98,17 @@
 	else if(href_list["import"])
 		var/t = ""
 		do
-			t = html_encode(input(usr, "Please paste the entire song, formatted:", text("[]", name), t)  as message)
+			var/song_input = tgui_input_text(usr, "Вставьте всю песню в нужном формате:", text("[]", name), t, multiline = TRUE, trim_input = FALSE)
+			if(isnull(song_input) || QDELETED(src) || !check_can_use(usr))
+				return
+			t = html_encode(song_input)
 			if(!in_range(parent, usr))
 				return
 
 			if(length_char(t) >= MUSIC_MAXLINES * MUSIC_MAXLINECHARS)
-				var/cont = input(usr, "Your message is too long! Would you like to continue editing it?", "", "yes") in list("yes", "no")
+				var/cont = tgui_input_list(usr, "Текст слишком длинный! Продолжить редактирование?", "Редактирование песни", list("yes", "no"), "yes", localize = TRUE)
+				if(isnull(cont) || QDELETED(src) || !check_can_use(usr))
+					return
 				if(cont == "no")
 					break
 		while(length_char(t) > MUSIC_MAXLINES * MUSIC_MAXLINECHARS)
@@ -160,10 +136,10 @@
 		INVOKE_ASYNC(src, PROC_REF(start_playing), usr)
 
 	else if(href_list["newline"])
-		var/newline = html_encode(input("Enter your line: ", parent.name) as text|null)
-		if(!newline || !in_range(parent, usr))
+		var/newline = html_encode(tgui_input_text(usr, "Введите строку:", parent.name, trim_input = FALSE))
+		if(!newline || QDELETED(src) || !check_can_use(usr))
 			return
-		if(lines.len > MUSIC_MAXLINES)
+		if(lines.len >= MUSIC_MAXLINES)
 			return
 		if(length(newline) > MUSIC_MAXLINECHARS)
 			newline = copytext(newline, 1, MUSIC_MAXLINECHARS)
@@ -177,10 +153,13 @@
 
 	else if(href_list["modifyline"])
 		var/num = round(text2num(href_list["modifyline"]),1)
-		var/content = stripped_input(usr, "Enter your line: ", parent.name, html_decode(lines[num]), MUSIC_MAXLINECHARS)
-		if(!content || !in_range(parent, usr))
-			return
 		if(num > lines.len || num < 1)
+			return
+		var/previous_line = lines[num]
+		var/content = tgui_input_text(usr, "Введите строку:", parent.name, html_decode(previous_line), MUSIC_MAXLINECHARS, encode = TRUE)
+		if(!content || QDELETED(src) || !check_can_use(usr))
+			return
+		if(num > lines.len || num < 1 || lines[num] != previous_line)
 			return
 		lines[num] = content
 
@@ -188,23 +167,23 @@
 		stop_playing()
 
 	else if(href_list["setlinearfalloff"])
-		var/amount = input(usr, "Set linear sustain duration in seconds", "Linear Sustain Duration") as null|num
-		if(!isnull(amount))
+		var/amount = tgui_input_number(usr, "Задайте длительность линейного затухания в секундах.", "Линейное затухание")
+		if(!isnull(amount) && !QDELETED(src) && check_can_use(usr))
 			set_linear_falloff_duration(round(amount * 10, world.tick_lag))
 
 	else if(href_list["setexpfalloff"])
-		var/amount = input(usr, "Set exponential sustain factor", "Exponential sustain factor") as null|num
-		if(!isnull(amount))
+		var/amount = tgui_input_number(usr, "Задайте коэффициент экспоненциального затухания.", "Экспоненциальное затухание")
+		if(!isnull(amount) && !QDELETED(src) && check_can_use(usr))
 			set_exponential_drop_rate(round(amount, 0.00001))
 
 	else if(href_list["setvolume"])
-		var/amount = input(usr, "Set volume", "Volume") as null|num
-		if(!isnull(amount))
+		var/amount = tgui_input_number(usr, "Задайте громкость.", "Громкость")
+		if(!isnull(amount) && !QDELETED(src) && check_can_use(usr))
 			set_volume(round(amount, 1))
 
 	else if(href_list["setdropoffvolume"])
-		var/amount = input(usr, "Set dropoff threshold", "Dropoff Threshold Volume") as null|num
-		if(!isnull(amount))
+		var/amount = tgui_input_number(usr, "Задайте порог затухания.", "Порог громкости")
+		if(!isnull(amount) && !QDELETED(src) && check_can_use(usr))
 			set_dropoff_volume(round(amount, 0.01))
 
 	else if(href_list["switchinstrument"])
@@ -212,30 +191,33 @@
 			return
 		else if(length(allowed_instrument_ids) == 1)
 			set_instrument(allowed_instrument_ids[1])
+			updateDialog()
 			return
 		var/list/categories = list()
 		for(var/i in allowed_instrument_ids)
 			var/datum/instrument/I = SSinstruments.get_instrument(i)
 			if(I)
 				LAZYSET(categories[I.category || "ERROR CATEGORY"], I.name, I.id)
-		var/cat = input(usr, "Select Category", "Instrument Category") as null|anything in categories
-		if(!cat)
+		var/cat = tgui_input_list(usr, "Выберите категорию.", "Категория инструмента", categories)
+		if(!cat || QDELETED(src) || !check_can_use(usr))
 			return
 		var/list/instruments = categories[cat]
-		var/choice = input(usr, "Select Instrument", "Instrument Selection") as null|anything in instruments
-		if(!choice)
+		var/choice = tgui_input_list(usr, "Выберите инструмент.", "Выбор инструмента", instruments)
+		if(!choice || QDELETED(src) || !check_can_use(usr))
 			return
 		choice = instruments[choice]		//get id
 		if(choice)
 			set_instrument(choice)
 
 	else if(href_list["setnoteshift"])
-		var/amount = input(usr, "Set note shift", "Note Shift") as null|num
-		if(!isnull(amount))
+		var/amount = tgui_input_number(usr, "Задайте смещение нот.", "Смещение нот")
+		if(!isnull(amount) && can_noteshift && !QDELETED(src) && check_can_use(usr))
 			note_shift = clamp(amount, note_shift_min, note_shift_max)
 
 	else if(href_list["setsustainmode"])
-		var/choice = input(usr, "Choose a sustain mode", "Sustain Mode") as null|anything in list("Linear", "Exponential")
+		var/choice = tgui_input_list(usr, "Выберите режим затухания.", "Режим затухания", list("Linear", "Exponential"), localize = TRUE)
+		if(QDELETED(src) || !check_can_use(usr))
+			return
 		switch(choice)
 			if("Linear")
 				sustain_mode = SUSTAIN_LINEAR
@@ -246,3 +228,4 @@
 		full_sustain_held_note = !full_sustain_held_note
 
 	updateDialog()
+	return TRUE

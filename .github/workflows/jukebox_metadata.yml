@@ -22,6 +22,7 @@ permissions:
 jobs:
   update:
     name: "Update jukebox metadata"
+    if: github.repository == 'BlueMoon-Labs/BlueMoon-Station'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:

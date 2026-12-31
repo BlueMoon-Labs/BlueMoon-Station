@@ -1,7 +1,7 @@
 //does toxin damage, hallucination, targets think they're not hurt at all
 /datum/blobstrain/reagent/regenerative_materia
 	name = "Regenerative Materia"
-	description = "will do toxin damage and cause targets to believe they are fully healed."
+	description = "наносит урон токсинами и заставляет цели думать, что они полностью исцелились."
 	analyzerdescdamage = "Does toxin damage and injects a toxin that causes the target to believe they are fully healed."
 	color = "#C8A5DC"
 	complementary_color = "#CD7794"

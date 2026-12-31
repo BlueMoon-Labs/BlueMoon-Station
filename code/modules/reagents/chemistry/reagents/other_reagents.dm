@@ -299,7 +299,7 @@
 
 /datum/reagent/water/on_mob_life(mob/living/carbon/M)
 	. = ..()
-	if(M.blood_volume)
+	if(M.blood_volume && !isjellyperson(M))
 		var/blood_restoration_multiplier = 0.5
 		if(isrobotic(M) && HAS_TRAIT(M, TRAIT_BLUEMOON_COOLANT_GENERATOR))
 			blood_restoration_multiplier *= 5 // ~0.5 юнитов крови в тик
@@ -366,8 +366,15 @@
 	if(!istype(M))
 		return
 	if(method == TOUCH)
+		if(HAS_TRAIT(M, TRAIT_HYDROPHILIC) && !HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
+			M.blood_volume = max(M.blood_volume - 30, 0)
+			to_chat(M, span_warning("Вода заставляет вас буквально растекаться!"))
+		if(!HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
+			M.adjust_wet_stacks(reac_volume * 0.5)
 		M.adjust_fire_stacks(-(reac_volume / 10))
 		M.ExtinguishMob()
+	else if(method == VAPOR && !HAS_TRAIT(M, TRAIT_SLIME_HYDROPHOBIA))
+		M.adjust_wet_stacks(reac_volume * 0.1)
 	..()
 
 /datum/reagent/water/overdose_start(mob/living/M)
@@ -790,7 +797,7 @@
 
 /datum/reagent/mutationtoxin/on_mob_life(mob/living/carbon/human/H)
 	..()
-	if(!istype(H))
+	if(!istype(H) || !H.has_genes())
 		return
 	to_chat(H, "<span class='warning'><b>You crumple in agony as your flesh wildly morphs into new forms!</b></span>")
 	H.visible_message("<b>[H]</b> falls to the ground and screams as [H.ru_ego()] skin bubbles and froths!") //'froths' sounds painful when used with SKIN.
@@ -799,7 +806,7 @@
 	return
 
 /datum/reagent/mutationtoxin/proc/mutate(mob/living/carbon/human/H)
-	if(QDELETED(H))
+	if(QDELETED(H) || !H.has_genes())
 		return
 	var/current_species = H.dna.species.type
 	var/datum/species/mutation = race
@@ -957,7 +964,7 @@
 	..()
 	if(!istype(H))
 		return
-	if(!H.dna || !H.dna.species || !(H.mob_biotypes & MOB_ORGANIC))
+	if(!H.has_genes() || !H.dna.species || !(H.mob_biotypes & MOB_ORGANIC))
 		return
 
 	if(isjellyperson(H))
@@ -993,7 +1000,7 @@
 
 /datum/reagent/mulligan/on_mob_life(mob/living/carbon/human/H)
 	..()
-	if (!istype(H))
+	if(!istype(H) || !H.has_genes())
 		return
 	to_chat(H, "<span class='warning'><b>You grit your teeth in pain as your body rapidly mutates!</b></span>")
 	H.visible_message("<b>[H]</b> suddenly transforms!")
@@ -1007,7 +1014,7 @@
 	value = REAGENT_VALUE_VERY_RARE
 
 /datum/reagent/aslimetoxin/reaction_mob(mob/living/L, method=TOUCH, reac_volume, affected_bodypart)
-	if(method != TOUCH)
+	if(method != TOUCH && !HAS_TRAIT(L, TRAIT_GENELESS))
 		L.ForceContractDisease(new /datum/disease/transformation/slime(), FALSE, TRUE)
 
 /datum/reagent/gluttonytoxin
@@ -2768,7 +2775,7 @@
 	value = REAGENT_VALUE_GLORIOUS
 
 /datum/reagent/changeling_string/on_mob_metabolize(mob/living/carbon/C)
-	if(ishuman(C) && C.dna && data["desired_dna"])
+	if(ishuman(C) && C.has_genes() && data["desired_dna"])
 		original_dna = new C.dna.type
 		C.dna.copy_dna(original_dna)
 		var/datum/dna/new_dna = data["desired_dna"]

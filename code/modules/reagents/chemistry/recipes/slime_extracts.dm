@@ -176,6 +176,8 @@
 		var/obj/B = new chosen(T)
 		if(prob(5))//Fry it!
 			B.fry() // actually set the name and colour it
+		if(istype(B, /obj/item/reagent_containers/food))
+			ADD_TRAIT(B, TRAIT_FOOD_SILVER, INNATE_TRAIT)
 		if(prob(50))
 			for(var/j in 1 to rand(1, 3))
 				step(B, pick(NORTH,SOUTH,EAST,WEST))
@@ -588,7 +590,7 @@
 	// Таймстоп ставится на само ядро: активировал и бросил - поле появится там, где ядро оказалось.
 	var/turf/activation_turf = get_turf(extract)
 	if(activation_turf)
-		new /obj/effect/timestop(activation_turf, null, null, null)
+		new /obj/effect/timestop/sepia(activation_turf)
 	if(istype(extract) && extract.Uses > 0)
 		var/mob/lastheld = get_mob_by_key(extract.fingerprintslast)
 		if(lastheld && !lastheld.equip_to_slot_if_possible(extract, ITEM_SLOT_HANDS, disable_warning = TRUE))

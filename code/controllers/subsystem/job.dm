@@ -488,6 +488,7 @@ SUBSYSTEM_DEF(job)
 /datum/controller/subsystem/job/proc/EquipRank(mob/M, rank, joined_late = FALSE)
 	var/mob/dead/new_player/N
 	var/mob/living/H
+	var/atom/spawn_point
 	if(!joined_late)
 		N = M
 		H = N.new_character
@@ -500,10 +501,10 @@ SUBSYSTEM_DEF(job)
 
 	//If we joined at roundstart we should be positioned at our workstation
 	if(!joined_late)
-		var/atom/S = job.get_roundstart_spawn_point(H)
-		if(S)
-			S.JoinPlayerHere(H, FALSE)
-		if(!S) //if there isn't a spawnpoint send them to latejoin, if there's no latejoin go yell at your mapper
+		spawn_point = job.get_roundstart_spawn_point(H)
+		if(spawn_point)
+			spawn_point.JoinPlayerHere(H, FALSE)
+		if(!spawn_point) //if there isn't a spawnpoint send them to latejoin, if there's no latejoin go yell at your mapper
 			log_world("Couldn't find a round start spawn point for [rank]")
 			SendToLateJoin(H)
 
@@ -586,6 +587,8 @@ SUBSYSTEM_DEF(job)
 					headset = crew_member.ears_extra
 				if(istype(headset))
 					headset.amplify_department_channel()
+		if(!joined_late && spawn_point && H.loc != get_turf(spawn_point))
+			spawn_point.JoinPlayerHere(H, FALSE)
 	to_chat(M, examine_block(flavor_display_text))
 
 	var/list/tcg_cards

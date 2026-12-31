@@ -1036,41 +1036,42 @@
 	. = ..()
 	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
 	STR.max_items = 2
-	STR.max_w_class = WEIGHT_CLASS_BULKY + WEIGHT_CLASS_NORMAL //katana and waki.
-	STR.max_combined_w_class = 7
+	STR.max_w_class = WEIGHT_CLASS_HUGE
+	STR.max_combined_w_class = WEIGHT_CLASS_HUGE + WEIGHT_CLASS_BULKY
+	STR.can_hold = GLOB.forge_sword_sheath_types
 
 /obj/item/melee/smith/twohand/katana/on_exit_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/unsheath.ogg', 25, 1)
 	. = ..()
 
 /obj/item/melee/smith/twohand/katana/on_enter_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/sheath.ogg', 25, 1)
 	. = ..()
 
 /obj/item/melee/smith/wakizashi/on_exit_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/unsheath.ogg', 25, 1)
 	. = ..()
 
 /obj/item/melee/smith/wakizashi/on_enter_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/sheath.ogg', 25, 1)
 	. = ..()
 
 /obj/item/melee/bokken/on_exit_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/unsheath.ogg', 25, 1)
 	. = ..()
 
 /obj/item/melee/bokken/on_enter_storage(datum/component/storage/S)
-	var/obj/item/storage/belt/sabre/twin/B = S.parent
+	var/obj/item/storage/belt/sabre/B = S.parent
 	if(istype(B))
 		playsound(B, 'sound/items/sheath.ogg', 25, 1)
 	. = ..()

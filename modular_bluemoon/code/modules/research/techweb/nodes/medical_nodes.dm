@@ -28,7 +28,7 @@
 /datum/techweb_node/basicxenoorgans
 	id = "basicxenoorgans"
 	display_name = "Basic Xenochimeric Fleshcrafting"
-	description = "Экспериментальные конструкции ксенорганов."
+	description = "Экспериментальные конструкции ксенохимерных органов."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("exp_surgery")
 	design_ids = list("alientongue", "neurotoxin", "plasmavessel", "alientongue_alt", "neurotoxin_alt", "plasmavessel_alt")
@@ -37,7 +37,7 @@
 /datum/techweb_node/advxenoorgans
 	id = "advxenoorgans"
 	display_name = "Advanced Xenochimeric Fleshcrafting"
-	description = "Продвинутые конструкции ксенорганов."
+	description = "Продвинутые конструкции ксенохимерных органов."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("basicxenoorgans")
 	design_ids = list("hivenode", "eggsac", "acidgland", "resinspinner", "hivenode_alt", "eggsac_alt", "acidgland_alt", "resinspinner_alt")
@@ -48,7 +48,7 @@
 /datum/techweb_node/bioaegis1 //Very basic organs, barely an improvement.
 	id = "bioaegis1"
 	display_name = "Bio-Organic Theory"
-	description = "Было известно, что с определённой технологией можно воспроизводить плоть и даже улучшать её — но, как заявил отдел NanoTrasen, это едва законно."
+	description = "Было известно, что с определённой технологией можно воспроизводить плоть и даже улучшать её — но, как заявил отдел NanoTrasen, это на грани законности."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("adv_biotech")
 	design_ids = list("bioaegisboard", "hearttier1", "livertier1", "lungstier1")

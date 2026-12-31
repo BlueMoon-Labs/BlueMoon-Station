@@ -76,8 +76,25 @@
 	owner.special_role = job_rank
 	assign_traitor_kind()
 	finalize_traitor()
-	uplink = owner.find_syndicate_uplink()
+	if(!uplink)
+		set_uplink(owner.find_syndicate_uplink())
 	return ..()
+
+/datum/antagonist/traitor/proc/set_uplink(datum/component/uplink/new_uplink)
+	if(uplink == new_uplink)
+		return
+	if(uplink)
+		UnregisterSignal(uplink, COMSIG_PARENT_QDELETING)
+	uplink = new_uplink
+	if(uplink)
+		RegisterSignal(uplink, COMSIG_PARENT_QDELETING, PROC_REF(on_uplink_deleted))
+	update_static_data_for_all_viewers()
+
+/datum/antagonist/traitor/proc/on_uplink_deleted(datum/source)
+	SIGNAL_HANDLER
+	if(source == uplink)
+		uplink = null
+		INVOKE_ASYNC(src, PROC_REF(update_static_data_for_all_viewers))
 
 /// Класс по весам раунда и учёт в режиме; учебный подтип ставит выбранный класс без учёта.
 /datum/antagonist/traitor/proc/assign_traitor_kind()

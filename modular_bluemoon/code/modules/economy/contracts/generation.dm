@@ -16,6 +16,7 @@ GLOBAL_LIST_INIT(econ_bounty_department, list(
 	/datum/bounty/item/chef = ACCOUNT_SRV,
 	/datum/bounty/item/gardencook = ACCOUNT_SRV,
 	/datum/bounty/item/mining = ACCOUNT_CAR,
+	/datum/bounty/item/forge = ACCOUNT_CAR,
 	/datum/bounty/item/security = ACCOUNT_SEC,
 	/datum/bounty/item/assistant = ACCOUNT_CIV,
 	/datum/bounty/item/silly = ACCOUNT_CIV,
@@ -321,7 +322,7 @@ GLOBAL_LIST_INIT(econ_bounty_unobtainable, typecacheof(list(
 
 /// Номера штампует только пресс, а его плату не напечатать.
 /datum/bounty/item/security/plates/econ_available()
-	for(var/obj/machinery/plate_press/press in GLOB.machines)
+	for(var/obj/machinery/plate_press/press in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/plate_press))
 		if(is_station_level(press.z))
 			return TRUE
 	return FALSE

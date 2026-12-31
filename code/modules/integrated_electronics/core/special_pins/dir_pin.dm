@@ -3,16 +3,16 @@
 	name = "dir pin"
 
 /datum/integrated_io/dir/ask_for_pin_data(mob/user)
-	var/new_data = input("Please type in a valid dir number.  \
-	Valid dirs are;\n\
-	North/Fore = [NORTH],\n\
-	South/Aft = [SOUTH],\n\
-	East/Starboard = [EAST],\n\
-	West/Port = [WEST],\n\
-	Northeast = [NORTHEAST],\n\
-	Northwest = [NORTHWEST],\n\
-	Southeast = [SOUTHEAST],\n\
-	Southwest = [SOUTHWEST]","[src] dir writing") as null|num
+	var/new_data = tgui_input_number(usr, "Введите допустимый номер направления. \
+	Допустимые направления:\n\
+	Север/нос = [NORTH],\n\
+	Юг/корма = [SOUTH],\n\
+	Восток/правый борт = [EAST],\n\
+	Запад/левый борт = [WEST],\n\
+	Северо-восток = [NORTHEAST],\n\
+	Северо-запад = [NORTHWEST],\n\
+	Юго-восток = [SOUTHEAST],\n\
+	Юго-запад = [SOUTHWEST]", "Запись направления: [src]")
 	if(isnum(new_data) && holder.check_interactivity(user) )
 		to_chat(user, "<span class='notice'>You input [new_data] into the pin.</span>")
 		write_data_to_pin(new_data)

@@ -37,8 +37,9 @@ export const LogViewer = (props) => {
   const { act, data } = useBackend();
   const {
     logs = [],
-    log_count = 0,
     log_count_total = 0,
+    log_page = 0,
+    log_page_count = 1,
     target_name,
     target_ckey,
     source_type,
@@ -299,9 +300,24 @@ export const LogViewer = (props) => {
         </Section>
 
         <Section
-          title={"Лог (" + safeLogCount + " записей)"}
+          title={"Лог (" + log_count_total + " записей)"}
           buttons={
             <Flex align="center" gap={0.5}>
+              <Button
+                icon="chevron-up"
+                tooltip="Более новые записи"
+                disabled={log_page <= 0}
+                onClick={() => act('set_page', { page: log_page - 1 })}
+              />
+              <Box style={{ color: '#999', fontSize: '11px', minWidth: '72px', textAlign: 'center' }}>
+                {log_page + 1} / {log_page_count}
+              </Box>
+              <Button
+                icon="chevron-down"
+                tooltip="Более старые записи"
+                disabled={log_page >= log_page_count - 1}
+                onClick={() => act('set_page', { page: log_page + 1 })}
+              />
               <Button.Checkbox
                 checked={autoRefresh}
                 content="Авто"

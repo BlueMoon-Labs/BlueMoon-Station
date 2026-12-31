@@ -42,6 +42,8 @@ export const GenitalConfig = (props) => {
   const { act, data } = useBackend<GenitalInfo>();
   const genitals = data.genitals || [];
   const [tabIndex, setTabIndex] = useLocalState('tabIndex', 0);
+  const selectedTabIndex = Math.min(Math.max(tabIndex, 0), genitals.length - 1);
+  const genital = genitals[selectedTabIndex];
   return (
     <Window
       width={850}
@@ -62,7 +64,7 @@ export const GenitalConfig = (props) => {
                     {genitals.map((genital, index) => (
                       <Tabs.Tab
                         key={index}
-                        selected={tabIndex === index}
+                        selected={selectedTabIndex === index}
                         onClick={() => setTabIndex(index)}
                       >
                         {genital.name}
@@ -71,7 +73,7 @@ export const GenitalConfig = (props) => {
                   </Tabs>
                 </Stack.Item>
                 <Stack.Item>
-                  {genitals[tabIndex].description}
+                  {genital.description}
                 </Stack.Item>
               </Stack>
             </Section>
@@ -83,10 +85,10 @@ export const GenitalConfig = (props) => {
                       <Section>
                         Fluid level:
                         <ProgressBar
-                          key={genitals[tabIndex].key}
+                          key={genital.key}
                           value={
-                            genitals[tabIndex].fluid
-                              ? genitals[tabIndex].fluid
+                            genital.fluid
+                              ? genital.fluid
                               : 0.0
                           }
                           color="white"
@@ -94,7 +96,7 @@ export const GenitalConfig = (props) => {
                       </Section>
                     </Stack.Item>
                     {data.istargetself
-                      ? <SelfConfig /> : null}
+                      ? <SelfConfig genital={genital} /> : null}
                   </Stack>
                 </Stack.Item>
               </Stack>
@@ -106,13 +108,13 @@ export const GenitalConfig = (props) => {
                   fluid
                   content="Insert Item"
                   onClick={() => act('equipment', {
-                    genital: genitals[tabIndex].key,
+                    genital: genital.key,
                     equipment_action: "insert",
                   })}
                 />
               )}
             >
-              <Equipments />
+              <Equipments genital={genital} />
             </Section>
           </>
         ) : (
@@ -126,10 +128,7 @@ export const GenitalConfig = (props) => {
   );
 };
 
-const SelfConfig = (props) => {
-  const [tabIndex] = useLocalState('tabIndex', 0);
-  const { act, data } = useBackend<GenitalInfo>();
-  const genital = data.genitals[tabIndex];
+const SelfConfig = ({ genital }: { genital: GenitalData }) => {
   return (
     <Stack.Item>
       <Stack grow>
@@ -143,21 +142,19 @@ const SelfConfig = (props) => {
         ) : null}
         {typeof genital.max_size === "number" ? (
           <Stack.Item>
-            <SizeButtons />
+            <SizeButtons genital={genital} />
           </Stack.Item>
         ) : null}
         <Stack.Item grow>
-          <ToggleSettings />
+          <ToggleSettings genital={genital} />
         </Stack.Item>
       </Stack>
     </Stack.Item>
   );
 };
 
-const SizeButtons = (props) => {
-  const [tabIndex] = useLocalState('tabIndex', 0);
-  const { act, data } = useBackend<GenitalInfo>();
-  const genital = data.genitals[tabIndex];
+const SizeButtons = ({ genital }: { genital: GenitalData }) => {
+  const { act } = useBackend<GenitalInfo>();
   return (
     <Section>
       <Stack>
@@ -200,10 +197,8 @@ const ModeToIcon = {
   "Allows toys and egg stuffing": "egg",
 };
 
-const ToggleSettings = (props) => {
-  const [tabIndex] = useLocalState('tabIndex', 0);
-  const { act, data } = useBackend<GenitalInfo>();
-  const genital = data.genitals[tabIndex];
+const ToggleSettings = ({ genital }: { genital: GenitalData }) => {
+  const { act } = useBackend<GenitalInfo>();
   return (
     <Stack grow>
       {genital.possible_choices.map(choice => (
@@ -259,10 +254,8 @@ const ToggleSettings = (props) => {
   );
 };
 
-const Equipments = (props) => {
-  const [tabIndex] = useLocalState('tabIndex', 0);
-  const { act, data } = useBackend<GenitalInfo>();
-  const genital = data.genitals[tabIndex];
+const Equipments = ({ genital }: { genital: GenitalData }) => {
+  const { act } = useBackend<GenitalInfo>();
   const [searchText, setSearchText] = useState('');
   const items = prepareSearch(genital.equipments, searchText) || [];
   return (

@@ -78,9 +78,10 @@
 /obj/item/bath_whisk
 	name = "bath whisk"
 	desc = "Веник из берёзовых ветвей для парной. Попарьте им человека — поднимется жаркий пар, кожа покраснеет, а настроение заметно улучшится."
-	icon = 'icons/obj/janitor.dmi'
-	icon_state = "broom0"
-	color = "#8aa653"
+	icon = 'modular_bluemoon/icons/obj/bath_whisk.dmi'
+	icon_state = "bath_whisk"
+	lefthand_file = 'modular_bluemoon/icons/mob/inhands/bath_whisk_lefthand.dmi'
+	righthand_file = 'modular_bluemoon/icons/mob/inhands/bath_whisk_righthand.dmi'
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 5
 	throwforce = 5

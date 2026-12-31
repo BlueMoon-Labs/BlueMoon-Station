@@ -1,7 +1,7 @@
 //after a delay, creates a rune below you. for constructs creating runes.
 /datum/action/innate/cult/create_rune
 	name = "Summon Rune"
-	desc = "Summons a rune"
+	desc = "Призывает руну"
 	background_icon_state = "bg_demon"
 	var/obj/effect/rune/rune_type
 	var/cooldown = 0
@@ -83,7 +83,7 @@
 //teleport rune
 /datum/action/innate/cult/create_rune/tele
 	name = "Summon Teleport Rune"
-	desc = "Summons a teleport rune to your location, as though it has been there all along..."
+	desc = "Призывает к вам руну телепортации, словно она всегда здесь и была..."
 	button_icon_state = "telerune"
 	rune_type = /obj/effect/rune/teleport
 	rune_word_type = /obj/effect/temp_visual/cult/rune_spawn/rune2
@@ -93,7 +93,7 @@
 
 /datum/action/innate/cult/create_rune/wall
 	name = "Summon Barrier Rune"
-	desc = "Summons an active barrier rune to your location, as though it has been there all along..."
+	desc = "Призывает к вам действующую руну барьера, словно она всегда здесь и была..."
 	button_icon_state = "barrier"
 	rune_type = /obj/effect/rune/wall
 	rune_word_type = /obj/effect/temp_visual/cult/rune_spawn/rune4
@@ -109,7 +109,7 @@
 
 /datum/action/innate/cult/create_rune/revive
 	name = "Summon Revive Rune"
-	desc = "Summons a revive rune to your location, as though it has been there all along..."
+	desc = "Призывает к вам руну воскрешения, словно она всегда здесь и была..."
 	button_icon_state = "revive"
 	rune_type = /obj/effect/rune/raise_dead
 	rune_word_type = /obj/effect/temp_visual/cult/rune_spawn/rune1

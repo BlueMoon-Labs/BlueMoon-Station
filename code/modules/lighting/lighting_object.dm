@@ -52,6 +52,26 @@
 	var/blended_contact_shadow = 1
 	var/blended_ambient = AMBIENT_LIGHT_DEFAULT
 
+/atom/movable/lighting_object/Initialize(mapload)
+	// Служебному объекту света не нужны компоненты и прочая обвязка
+	// /atom/Initialize: 60 тыс. вызовов на старте шли через неё впустую.
+	SHOULD_CALL_PARENT(FALSE)
+	if(flags_1 & INITIALIZED_1)
+		stack_trace("Warning: [src]([type]) initialized multiple times!")
+	flags_1 |= INITIALIZED_1
+	if(loc)
+		SEND_SIGNAL(loc, COMSIG_ATOM_CREATED, src)
+	if(SSmapping.max_plane_offset)
+		var/true_plane = SSmapping.plane_offset_to_true?["[plane]"]
+		if(isnull(true_plane))
+			true_plane = plane
+		SET_PLANE_IMPLICIT(src, true_plane)
+	if(length(GLOB.antag_training_z) && isturf(loc))
+		var/turf/spot = loc
+		if(GLOB.antag_training_z[spot.z])
+			register_training_atom()
+	return INITIALIZE_HINT_NORMAL
+
 /atom/movable/lighting_object/New(turf/source)
 	// Объект лежит на турфе (loc = source) и в vis_contents турфа не дублируется.
 	// loc обязателен: у nullspace-атома, видимого только через vis_contents, animate() цвета
@@ -77,7 +97,7 @@
 		stack_trace("a lighting object was assigned to a turf that already had a lighting object!")
 
 	affected_turf.lighting_object = src
-	affected_turf.luminosity = 0
+	affected_turf.set_lighting_luminosity(0)
 
 	if(SSlighting.init_in_progress)
 		// During init, collect space turfs for batch processing (deduped via assoc list)
@@ -108,7 +128,7 @@
 		// affected_turf уже занят свежим оверлеем нового жильца - гасить его состояние нельзя
 		if (affected_turf.lighting_object == src)
 			affected_turf.lighting_object = null
-			affected_turf.luminosity = 1
+			affected_turf.set_lighting_luminosity(1)
 	affected_turf = null
 	// Cancel any in-progress animation to release BYOND's internal reference that prevents GC.
 	// ANIMATION_END_NOW alone is a no-op — BYOND only runs the "end current" path when there is a
@@ -317,8 +337,8 @@
 	var/set_luminosity = max > 1e-6
 	#endif
 
-	// Luminosity is a cheap boolean — always update
-	affected_turf.luminosity = set_luminosity
+	if(affected_turf.luminosity != set_luminosity)
+		affected_turf.set_lighting_luminosity(set_luminosity)
 	prev_was_dark = !set_luminosity
 
 	affected_turf.cached_lumcount = null

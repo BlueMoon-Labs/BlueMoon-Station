@@ -117,7 +117,7 @@
 
 /atom/movable/screen/alert/status_effect/agent_pinpointer/hunter_edition
 	name = "Monster Tracking"
-	desc = "You always know where the hellspawn are."
+	desc = "Вы всегда знаете, где находятся исчадия ада."
 
 
 /datum/status_effect/agent_pinpointer/hunter_edition/on_creation(mob/living/new_owner, ...)
@@ -168,7 +168,7 @@
 
 /datum/action/cooldown/bloodsucker/trackvamp/
 	name = "Track Monster"//"Cellular Emporium"
-	desc = "Take a moment to look for clues of any nearby monsters.<br>These creatures are slippery, and often look like the crew."
+	desc = "Оглядитесь и поищите признаки присутствия монстров поблизости.<br>Эти существа умеют скрываться и часто выглядят как члены экипажа."
 	button_icon = 'icons/mob/actions/bloodsucker.dmi'	//This is the file for the BACKGROUND icon
 	background_icon_state = "vamp_power_off"		//And this is the state for the background icon
 	icon_icon = 'icons/mob/actions/bloodsucker.dmi'		//This is the file for the ACTION icon

@@ -3,8 +3,8 @@
 
 /datum/action/changeling/augmented_eyesight
 	name = "Augmented Eyesight"
-	desc = "Creates heat receptors in our eyes and dramatically increases light sensing ability, or protects your vision from flashes."
-	helptext = "Grants us thermal vision or flash protection. We will become a lot more vulnerable to flash-based devices while thermal vision is active."
+	desc = "Создаёт в глазах рецепторы тепла и значительно усиливает светочувствительность либо защищает зрение от вспышек."
+	helptext = "Даёт тепловое зрение или защиту от вспышек. Пока активно тепловое зрение, мы гораздо уязвимее для устройств со вспышкой."
 	button_icon_state = "augmented_eyesight"
 	dna_cost = 2 //Would be 1 without thermal vision
 	active = FALSE

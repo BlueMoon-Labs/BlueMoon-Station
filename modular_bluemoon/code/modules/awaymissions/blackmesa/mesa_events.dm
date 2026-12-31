@@ -321,7 +321,7 @@
 		SSblackmesa_events.mesa_announce("Внимание! Энергоснабжение Сектора H восстановлено. Все системы функционируют в штатном режиме.", "Power Restored", 'modular_bluemoon/sound/ambience/mesa/BMAS1.ogg')
 
 // Светильники собираем одним проходом по machines_by_type - только
-// /obj/machinery/light и подтипы, вместо скана всех 35к машин станции в GLOB.machines.
+// /obj/machinery/light и подтипы, вместо скана всех 35к машин станции.
 /datum/round_event/blackmesa/power_outage/proc/collect_outage_lights(list/areas)
 	var/lookup = alist()
 	for(var/area/A in areas)
@@ -368,7 +368,7 @@
 		return
 
 	// Шлюзы берём из SSmachines по типу: один проход по machines_by_type
-	// вместо скана GLOB.machines + GLOB.airlocks (десятки тысяч машин станции).
+	// вместо скана полного реестра машин и GLOB.airlocks (десятки тысяч машин станции).
 	// /obj/machinery/door/poddoor - не подтип airlock, "поддвери" в выборку
 	// не попадают и не трогаются.
 	var/lookup = alist()

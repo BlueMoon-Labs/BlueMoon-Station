@@ -15,6 +15,9 @@
 #define ZCLEAR_MAX_NEW_DYNAMIC_LEVELS 4
 //Дольше засев не идёт даже на Layenia; если он оборвался рантаймом, уровни снова выдаются.
 #define ZCLEAR_POOL_SEEDING_TIMEOUT (10 MINUTES)
+// Небольшие порции инициализации не занимают весь бюджет фонового тика.
+#define ZCLEAR_INIT_TICK_BUDGET 5
+#define ZCLEAR_INIT_BATCH_SIZE 64
 
 GLOBAL_LIST_EMPTY(zclear_atoms)
 GLOBAL_LIST_EMPTY(zclear_blockers)
@@ -32,6 +35,8 @@ SUBSYSTEM_DEF(zclear)
 
 	//List of free, empty z-levels.
 	var/list/datum/space_level/free_levels
+	//Уровни из пула, уже выданные генератору, но ещё не начавшие отслеживаться.
+	var/list/datum/space_level/pending_tracking_levels
 
 	//WHITE-STEEL FIX: количество готовых z-уровней, создаваемых в пул на старте раунда.
 	var/seeded_pool_levels = ZCLEAR_SEEDED_POOL_LEVELS
@@ -234,10 +239,12 @@ SUBSYSTEM_DEF(zclear)
  * Уровни возвращаются в пул после автозатирки, пока их не заняли снова.
  */
 /datum/controller/subsystem/zclear/proc/seed_initial_pool()
-	if(LAZYLEN(free_levels) || seeded_pool_levels <= 0)
+	if(is_seeding_pool() || LAZYLEN(free_levels) || seeded_pool_levels <= 0)
 		return
-	pool_seeding_started = world.time
+	pool_seeding_started = max(world.time, world.tick_lag)
 	for(var/i in 1 to seeded_pool_levels)
+		// Даже недорогой предыдущий уровень не запускает следующий в том же тике.
+		stoplag()
 		var/datum/space_level/picked_level = SSmapping.add_new_zlevel("Dynamic free level [i]", ZTRAITS_SPACE, orbital_body_type = null)
 		initialize_space_level(picked_level.z_value)
 		LAZYADD(free_levels, picked_level)
@@ -256,6 +263,7 @@ SUBSYSTEM_DEF(zclear)
 	while(LAZYLEN(free_levels))
 		var/datum/space_level/picked_level = pick(free_levels)
 		LAZYREMOVE(free_levels, picked_level)
+		LAZYADD(pending_tracking_levels, picked_level)
 		//In 1 minute we will begine tracking when all mobs have left the z-level.
 		//Begin tracking. In the rare case that someone got into a free z-level then just allow them to float there with no ruins. Space is pretty empty you know.
 		addtimer(CALLBACK(src, .proc/begin_tracking, picked_level), 60 SECONDS)
@@ -277,6 +285,7 @@ SUBSYSTEM_DEF(zclear)
 	if(dynamic_levels_created < max_dynamic_levels)
 		dynamic_levels_created++
 		var/datum/space_level/picked_level = SSmapping.add_new_zlevel("Dynamic free level [seeded_pool_levels + dynamic_levels_created]", ZTRAITS_SPACE, orbital_body_type = null)
+		LAZYADD(pending_tracking_levels, picked_level)
 		//Новый уровень BYOND заполнен world.turf (/turf/open/space/basic) без Initialize - вокруг
 		//руины оставался «мёртвый» космос без параллакса. Заменяем на полноценный /turf/open/space.
 		initialize_space_level(picked_level.z_value)
@@ -299,12 +308,24 @@ SUBSYSTEM_DEF(zclear)
 /datum/controller/subsystem/zclear/proc/initialize_space_level(z_level)
 	if(!z_level)
 		return
-	for(var/turf/open/space/T in block(locate(1, 1, z_level), locate(world.maxx, world.maxy, z_level)))
-		if(!(T.flags_1 & INITIALIZED_1))
-			SSatoms.InitAtom(T, list(FALSE))
-		CHECK_TICK
+	var/list/mapload_arguments = list(TRUE)
+	var/list/runtime_arguments = list(FALSE)
+	var/slice_started = TICK_USAGE
+	var/checked = 0
+	// Не создаём временный block() со всем уровнем и список аргументов на каждый турф.
+	for(var/y in 1 to world.maxy)
+		for(var/x in 1 to world.maxx)
+			var/turf/open/space/space_turf = locate(x, y, z_level)
+			if(istype(space_turf) && !(space_turf.flags_1 & INITIALIZED_1))
+				// Свежий точный basic ещё не зарегистрирован в атмосе: подходит
+				// штатный быстрый маплоад с space_gas и сигналом успешного Initialize.
+				SSatoms.InitAtom(space_turf, space_turf.type == /turf/open/space/basic ? mapload_arguments : runtime_arguments)
+			if(!(++checked % ZCLEAR_INIT_BATCH_SIZE) && (TICK_CHECK || TICK_USAGE - slice_started >= ZCLEAR_INIT_TICK_BUDGET))
+				stoplag()
+				slice_started = TICK_USAGE
 
 /datum/controller/subsystem/zclear/proc/begin_tracking(datum/space_level/sl)
+	LAZYREMOVE(pending_tracking_levels, sl)
 	LAZYOR(autowipe, sl)
 
 
@@ -405,7 +426,8 @@ SUBSYSTEM_DEF(zclear)
 			//Finalize area
 			SSair.unpause_z(cleardata.zvalue)
 			var/area/spaceA = GLOB.areas_by_type[/area/space]
-			spaceA.reg_in_areas_in_z()	//<< Potentially slow proc
+			// Добавились клетки только очищенного этажа; остальные миллионы клеток космоса не менялись.
+			spaceA.reg_on_floors(list(cleardata.zvalue))
 			//Reset the orbital body only after the level is fully wiped. Doing it at wipe start
 			//left aborted wipes with a null orbital_body and made shuttles launch toward the
 			//map center instead of from the POI they were actually at.
@@ -539,6 +561,16 @@ SUBSYSTEM_DEF(zclear)
 	for(var/datum/space_level/D as() in SSmapping.z_list)
 		if(!D)
 			continue
+		// Не отправляем атомы на уровни временных миссий: их позже удалит zclear.
+		if((D in free_levels) || (D in pending_tracking_levels) || (D in autowipe))
+			continue
+		var/is_being_wiped = FALSE
+		for(var/datum/zclear_data/clear_data as() in processing_levels)
+			if(clear_data.zvalue == D.z_value)
+				is_being_wiped = TRUE
+				break
+		if(is_being_wiped)
+			continue
 		if (D.linkage == CROSSLINKED)
 			possible_transtitons += D.z_value
 	var/_z = safepick(possible_transtitons)
@@ -580,3 +612,6 @@ SUBSYSTEM_DEF(zclear)
 	var/tracking
 	//Callback when completed, z value passed as parameters
 	var/datum/callback/completion_callback
+
+#undef ZCLEAR_INIT_TICK_BUDGET
+#undef ZCLEAR_INIT_BATCH_SIZE

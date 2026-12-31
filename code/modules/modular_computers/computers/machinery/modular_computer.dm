@@ -137,6 +137,17 @@
 		return cpu.attackby(W, user)
 	return ..()
 
+/** Устанавливает intelliCard в слот ИИ напрямую: attackby пропускает вставку при намерении не HELP. */
+/obj/machinery/modular_computer/base_item_interaction(mob/living/user, obj/item/tool, params)
+	. = ..()
+	if(. || !istype(tool, /obj/item/aicard) || !cpu)
+		return
+	var/obj/item/computer_hardware/ai_slot/slot = cpu.all_components[MC_AI]
+	if(!slot)
+		balloon_alert(user, "нет слота intelliCard!")
+		return ITEM_INTERACT_BLOCKING
+	return slot.try_insert(tool, user) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
+
 
 // Stronger explosions cause serious damage to internal components
 // Minor explosions are mostly mitigitated by casing.

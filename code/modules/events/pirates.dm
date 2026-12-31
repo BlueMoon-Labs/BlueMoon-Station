@@ -127,6 +127,7 @@
 		spawn_timer_id = null
 
 	var/datum/map_template/shuttle/pirate/ship = new ship_template
+	ship.ensure_size()
 	var/x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width)
 	var/y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height)
 	var/turf/T = locate(x,y,z)
@@ -244,7 +245,7 @@
 
 /obj/machinery/shuttle_scrambler/interact(mob/user)
 	if(!active)
-		if(alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Scrambler", "Да", "Нет") == "Нет")
+		if(tgui_alert(user, "Включение устройства позволит отследить шаттл с помощью GPS. Вы уверены?", "Глушитель", list("Да", "Нет")) != "Да")
 			return
 		if(active || !user.canUseTopic(src, BE_CLOSE))
 			return
@@ -256,7 +257,7 @@
 
 //interrupt_research
 /obj/machinery/shuttle_scrambler/proc/interrupt_research()
-	for(var/obj/machinery/rnd/server/S in GLOB.machines)
+	for(var/obj/machinery/rnd/server/S in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
 		if(S.machine_stat & (NOPOWER|BROKEN))
 			continue
 		S.emp_act(80)
@@ -472,7 +473,7 @@
 /obj/machinery/computer/piratepad_control/LateInitialize()
 	. = ..()
 	if(cargo_hold_id)
-		for(var/obj/machinery/piratepad/P in GLOB.machines)
+		for(var/obj/machinery/piratepad/P in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/piratepad))
 			if(P.cargo_hold_id == cargo_hold_id)
 				pad_ref = WEAKREF(P)
 				return

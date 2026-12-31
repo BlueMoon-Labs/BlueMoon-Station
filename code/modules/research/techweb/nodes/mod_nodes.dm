@@ -57,7 +57,7 @@
 /datum/techweb_node/mod_engineering
 	id = "mod_engineering"
 	display_name = "Engineering Modular Suits"
-	description = "Инженерные костюмы для инженеров-силовиков."
+	description = "Инженерные МОДы для продвинутых инженеров."
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("mod_advanced", "engineering")
 	design_ids = list(
@@ -75,7 +75,7 @@
 /datum/techweb_node/mod_advanced_engineering
 	id = "mod_advanced_engineering"
 	display_name = "Advanced Engineering Modular Suits"
-	description = "Продвинутые инженерные костюмы для продвинутых инженеров-силовиков."
+	description = "Инженерные МОДы для продвинутых инженеров"
 	informing_radio_channels = list(RADIO_CHANNEL_SCIENCE)
 	prereq_ids = list("mod_engineering", "adv_engi")
 	design_ids = list(

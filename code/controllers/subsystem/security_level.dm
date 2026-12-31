@@ -63,10 +63,10 @@ SUBSYSTEM_DEF(security_level)
 						emergency_shuttle.modTimer(1.66)
 				GLOB.security_level = SEC_LEVEL_GREEN
 				GLOB.keycard_secured_level = 0
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				if(C)
 					C.post_status("alert", "greenalert")
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -83,12 +83,12 @@ SUBSYSTEM_DEF(security_level)
 						else
 							emergency_shuttle.modTimer(1.5)
 				GLOB.security_level = SEC_LEVEL_BLUE
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				if(C)
 					C.post_status("alert", "bluealert")
 				unset_stationwide_emergency_lighting()
 				sound_to_playing_players('sound/misc/alerts/violet.ogg', volume = 50, sound_id = "announcements")
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -105,12 +105,12 @@ SUBSYSTEM_DEF(security_level)
 						else
 							emergency_shuttle.modTimer(1.5)
 				GLOB.security_level = SEC_LEVEL_ORANGE
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				if(C)
 					C.post_status("alert", "orangealert")
 				unset_stationwide_emergency_lighting()
 				sound_to_playing_players('sound/misc/alerts/orange.ogg', volume = 50, sound_id = "announcements")
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -127,7 +127,7 @@ SUBSYSTEM_DEF(security_level)
 						else
 							emergency_shuttle.modTimer(1.5)
 				GLOB.security_level = SEC_LEVEL_VIOLET
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				var/use_secret = pick_secret_alert_variant(secret_variant_override)
 				if(use_secret)
 					C?.post_status("alert", "violetalert_secret")
@@ -136,7 +136,7 @@ SUBSYSTEM_DEF(security_level)
 					C?.post_status("alert", "violetalert")
 					sound_to_playing_players('sound/misc/alerts/violet.ogg', volume = 50, sound_id = "announcements")
 				unset_stationwide_emergency_lighting()
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -153,7 +153,7 @@ SUBSYSTEM_DEF(security_level)
 					if(emergency_shuttle)
 						emergency_shuttle.modTimer(1.6)
 				GLOB.security_level = SEC_LEVEL_AMBER
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				var/use_secret = pick_secret_alert_variant(secret_variant_override)
 				if(use_secret)
 					C?.post_status("alert", "amberalert_secret")
@@ -162,7 +162,7 @@ SUBSYSTEM_DEF(security_level)
 					C?.post_status("alert", "amberalert")
 					sound_to_playing_players('sound/misc/alerts/amber.ogg', volume = 50, sound_id = "announcements")
 				unset_stationwide_emergency_lighting()
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -181,7 +181,7 @@ SUBSYSTEM_DEF(security_level)
 				unset_stationwide_emergency_lighting()
 				sound_to_playing_players('sound/misc/alerts/red.ogg', volume = 50, sound_id = "announcements")
 				GLOB.security_level = SEC_LEVEL_RED
-				var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+				var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 				var/use_secret = pick_secret_alert_variant(secret_variant_override)
 				if(use_secret)
 					C?.post_status("alert", "redalert_secret")
@@ -189,7 +189,7 @@ SUBSYSTEM_DEF(security_level)
 				else
 					C?.post_status("alert", "redalert")
 					sound_to_playing_players('sound/misc/alerts/amber.ogg', volume = 50, sound_id = "announcements")
-				for(var/obj/machinery/firealarm/FA in GLOB.machines)
+				for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 					if(is_station_level(FA.z))
 						FA.update_icon()
 
@@ -307,7 +307,7 @@ SUBSYSTEM_DEF(security_level)
 	announce_security_level_change(SEC_LEVEL_LAMBDA, CONFIG_GET(string/alert_lambda), TRUE)
 	sound_to_playing_players('modular_bluemoon/kovac_shitcode/sound/lambda_code.ogg', sound_id = "announcements")
 	SSnightshift.check_nightshift()
-	for(var/obj/machinery/firealarm/FA in GLOB.machines)
+	for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 		if(is_station_level(FA.z))
 			FA.update_icon()
 	var/obj/docking_port/mobile/emergency/emergency_shuttle = SSsecurity_level.get_called_emergency_shuttle()
@@ -318,7 +318,7 @@ SUBSYSTEM_DEF(security_level)
 			emergency_shuttle.modTimer(0.416)
 		else
 			emergency_shuttle.modTimer(0.625)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "lambdaalert")
 
@@ -328,7 +328,7 @@ SUBSYSTEM_DEF(security_level)
 	announce_security_level_change(SEC_LEVEL_GAMMA, CONFIG_GET(string/alert_gamma), TRUE)
 	sound_to_playing_players('sound/misc/alerts/gamma_alert.ogg', sound_id = "announcements")
 	SSnightshift.check_nightshift()
-	for(var/obj/machinery/firealarm/FA in GLOB.machines)
+	for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 		if(is_station_level(FA.z))
 			FA.update_icon()
 	var/obj/docking_port/mobile/emergency/emergency_shuttle = SSsecurity_level.get_called_emergency_shuttle()
@@ -339,7 +339,7 @@ SUBSYSTEM_DEF(security_level)
 			emergency_shuttle.modTimer(0.416)
 		else
 			emergency_shuttle.modTimer(0.625)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "gammaalert")
 
@@ -355,10 +355,10 @@ SUBSYSTEM_DEF(security_level)
 		if(10)
 			sound_to_playing_players('sound/misc/alerts/epsilon_elevator.ogg', sound_id = "announcements")
 	SSnightshift.check_nightshift()
-	for(var/obj/machinery/firealarm/FA in GLOB.machines)
+	for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 		if(is_station_level(FA.z))
 			FA.update_icon()
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	if(C)
 		C.post_status("alert", "epsilonalert")
 
@@ -369,7 +369,7 @@ SUBSYSTEM_DEF(security_level)
 	// Bluemoon EDIT START
 	if(!silent)
 		announce_security_level_change(SEC_LEVEL_DELTA, CONFIG_GET(string/alert_delta), TRUE)
-	var/obj/machinery/computer/communications/C = locate() in GLOB.machines
+	var/obj/machinery/computer/communications/C = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/communications)
 	var/use_secret = pick_secret_alert_variant(secret_variant_override)
 	C?.post_status("alert", use_secret ? "deltaalert_secret" : "deltaalert")
 	if(!silent)
@@ -377,7 +377,7 @@ SUBSYSTEM_DEF(security_level)
 	// Bluemoon EDIT END
 
 	SSnightshift.check_nightshift()
-	for(var/obj/machinery/firealarm/FA in GLOB.machines)
+	for(var/obj/machinery/firealarm/FA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/firealarm))
 		if(is_station_level(FA.z))
 			FA.update_icon()
 

@@ -1,8 +1,8 @@
 //HIVEMIND COMMUNICATION (:g)
 /datum/action/changeling/hivemind_comms
 	name = "Hivemind Communication"
-	desc = "We tune our senses to the airwaves to allow us to discreetly communicate and exchange DNA with other changelings."
-	helptext = "We will be able to talk with other changelings with :g. Exchanged DNA do not count towards absorb objectives."
+	desc = "Настраиваем чувства на эфир, чтобы тайно общаться и обмениваться ДНК с другими генокрадами."
+	helptext = "Позволяет общаться с другими генокрадами через :g. Полученная при обмене ДНК не засчитывается для целей поглощения."
 	needs_button = FALSE
 	dna_cost = 1
 	chemical_cost = -1
@@ -49,7 +49,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 
 /datum/action/changeling/hivemind_upload
 	name = "Hive Channel DNA"
-	desc = "Allows us to channel DNA in the airwaves to allow other changelings to absorb it. Costs 10 chemicals."
+	desc = "Передаёт ДНК в эфир, чтобы другие генокрады могли её поглотить. Стоимость: 10 ед. химикатов."
 	button_icon_state = "hivemind_channel"
 	chemical_cost = 10
 
@@ -68,7 +68,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 		to_chat(user, "<span class='notice'>The airwaves already have all of our DNA.</span>")
 		return
 
-	var/chosen_name = input("Select a DNA to channel: ", "Channel DNA", null) as null|anything in names
+	var/chosen_name = tgui_input_list(usr, "Выберите ДНК для передачи:", "Передача ДНК", names, null)
 	if(!chosen_name)
 		return
 
@@ -84,7 +84,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 
 /datum/action/changeling/hivemind_download
 	name = "Hive Absorb DNA"
-	desc = "Allows us to absorb DNA that has been channeled to the airwaves. Does not count towards absorb objectives. Costs 10 chemicals."
+	desc = "Позволяет поглотить ДНК, переданную в эфир. Не засчитывается для целей поглощения. Стоимость: 10 ед. химикатов."
 	button_icon_state = "hive_absorb"
 	chemical_cost = 10
 
@@ -112,7 +112,7 @@ GLOBAL_LIST_EMPTY(hivemind_bank)
 		to_chat(user, "<span class='notice'>There's no new DNA to absorb from the air.</span>")
 		return
 
-	var/S = input("Select a DNA absorb from the air: ", "Absorb DNA", null) as null|anything in names
+	var/S = tgui_input_list(usr, "Выберите ДНК для поглощения из воздуха:", "Поглощение ДНК", names, null)
 	if(!S)
 		return
 	var/datum/changelingprofile/chosen_prof = names[S]
