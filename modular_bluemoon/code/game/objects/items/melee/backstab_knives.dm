@@ -296,7 +296,7 @@
 	if(QDELETED(user) || !user.is_holding(src) || silent_backstab || !speech_after_backstab)
 		return
 	// За время задержки агент мог умереть, замолчать или потерять возможность говорить.
-	if(user.stat != CONSCIOUS || user.InCritical() || user.mind?.miming || HAS_TRAIT(user, TRAIT_MUTE) || user.is_muzzled() || !user.IsVocal())
+	if(user.stat != CONSCIOUS || user.InCritical() || user.silent || user.mind?.miming || HAS_TRAIT(user, TRAIT_MUTE) || user.is_muzzled() || !user.IsVocal())
 		return
 	playsound(user, phrase_sound, 50, FALSE, ignore_walls = FALSE, sound_id = "emote")
 
