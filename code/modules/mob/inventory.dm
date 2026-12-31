@@ -239,7 +239,7 @@
 		if(!(I.item_flags & NO_PIXEL_RANDOM_DROP))
 			I.pixel_x = I.base_pixel_x
 			I.pixel_y = I.base_pixel_y
-		I.transform = initial(I.transform)
+		I.handle_pickup_transform()
 		return hand_index || TRUE
 	return FALSE
 

@@ -858,6 +858,11 @@
 		B.mode_addons -= addon
 	else
 		B.mode_addons += addon
+
+	if("Digest Bones" in B.mode_addons)
+		for(var/I in B.items_preserved)
+			if(istype(i, /obj/item/digestion_remains))
+				B.items_preserved -= I
 	unsaved_changes = TRUE
 	return TRUE
 

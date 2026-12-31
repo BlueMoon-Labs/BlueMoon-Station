@@ -58,6 +58,7 @@ GLOBAL_LIST_INIT(vore_addon_options, list(
 	"TURBO MODE",
 	"Leave Remains",
 	"Absorbed Prey Can Devour",
+	"Digest Bones"
 ))
 
 /// Доступные жидкости для нутра
@@ -141,6 +142,24 @@ GLOBAL_LIST_INIT(belly_vfx, list(
 GLOBAL_LIST_INIT(player_sizes_list, list("Macro" = SIZESCALE_HUGE, "Big" = SIZESCALE_BIG, "Normal" = SIZESCALE_NORMAL, "Small" = SIZESCALE_SMALL, "Tiny" = SIZESCALE_TINY))
 // Edited to make the new travis check go away
 */
+
+//For the mechanic of leaving remains. Ones listed below are basically ones that got no bones or leave no trace after death.
+GLOBAL_LIST_INIT(remainless_species, list(
+		SPECIES_JELLY,
+		SPECIES_NUCLEATION,
+		SPECIES_POD,
+		SPECIES_PROTEAN,
+		SPECIES_XENOHYBRID,
+		SPECIES_DIONA,
+		SPECIES_DIONA_POD,
+		SPECIES_ETHEREAL,
+		SPECIES_GOLEM,
+		SPECIES_SHADEKIN,	// Shadefluffers just poof away
+		SPECIES_SHADOW,
+		SPECIES_NIGHTMARE,
+		SPECIES_XENOCHIMERA,
+		SPECIES_MUSHROOM,
+		))
 
 GLOBAL_LIST_INIT(pred_vore_sounds, list(
 		"Gulp" = 'sound/vore/pred/swallow_01.ogg',
