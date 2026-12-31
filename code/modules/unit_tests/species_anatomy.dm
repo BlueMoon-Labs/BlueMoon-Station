@@ -30,6 +30,22 @@
 	TEST_ASSERT(!copied.resolve_organ_socket(ORGAN_SLOT_TONGUE) && copied.resolve_organ_socket(ORGAN_SLOT_EYES), "Удаление листа затронуло соседний сокет.")
 	TEST_ASSERT(original.resolve_organ_socket(ORGAN_SLOT_TONGUE) == mouth, "Копия инвалидировала индекс исходного вида.")
 
+/datum/unit_test/species_anatomy/vital_index/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/control = allocate(/mob/living/carbon/human)
+	var/datum/species/form = body.dna.species
+	var/list/original = form.organ_layout
+	var/list/control_slots = control.dna.species.get_vital_organ_slots()
+	var/list/slots = form.get_vital_organ_slots()
+	TEST_ASSERT(slots[ORGAN_SLOT_BRAIN] == /obj/item/organ/brain && body.has_vital_organs(TRUE), "В индексе человека отсутствует тип обязательного мозга.")
+	form.set_organ_socket(ORGAN_SLOT_BRAIN, new /datum/organ_socket/consciousness/posibrain)
+	var/list/changed = form.get_vital_organ_slots()
+	TEST_ASSERT(changed != slots && !(ORGAN_SLOT_BRAIN in changed) && !body.has_vital_organs(TRUE), "Смена схемы оставила прежний тип мозга или засчитала его вместо отсутствующего носителя.")
+	form.organ_layout = original
+	var/list/restored = form.get_vital_organ_slots()
+	TEST_ASSERT(restored != changed && restored[ORGAN_SLOT_BRAIN] == /obj/item/organ/brain && body.has_vital_organs(TRUE), "Возврат корня схемы не пересобрал жизненно важные роли.")
+	TEST_ASSERT(control.dna.species.get_vital_organ_slots() == control_slots && control_slots[ORGAN_SLOT_BRAIN] == /obj/item/organ/brain && control.has_vital_organs(TRUE), "Изменение схемы затронуло индекс второго тела.")
+
 /datum/unit_test/species_anatomy/accepted_types/Run()
 	var/list/allowed = list(/obj/item/mmi, /obj/item/test_memory_crystal)
 	var/datum/organ_socket/consciousness/socket = allocate(/datum/organ_socket/consciousness, /obj/item/mmi/posibrain, FALSE, allowed)
@@ -495,6 +511,8 @@
 /datum/unit_test/species_anatomy/preference_device_claim/proc/claim_stock(obj/item/mmi/stock, mob/living/carbon/body)
 	SIGNAL_HANDLER
 	if(occupy_stock)
+		if(!stock.brainmob)
+			stock.disconnect_from_chassis(body, FALSE)
 		stock.brainmob.mind_initialize()
 		resident = stock.brainmob.mind
 		allocated += resident
@@ -517,6 +535,23 @@
 		TEST_ASSERT(!QDELETED(stock) && stock.loc == (occupied ? body.drop_location() : run_loc_floor_top_right), "Редактор удалил или вернул себе изъятый обработчиком носитель.")
 		if(occupied)
 			TEST_ASSERT(stock.brainmob?.mind == resident && resident.current == stock.brainmob, "Редактор потерял личность, занявшую снятый носитель.")
+
+/datum/unit_test/species_anatomy/preference_device_claim/species_change/Run()
+	for(var/occupied in list(FALSE, TRUE))
+		occupy_stock = occupied
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		TEST_ASSERT(body.set_species(/datum/species/ipc), "Не удалось создать IPC.")
+		body.mind_initialize()
+		var/datum/mind/person = body.mind
+		var/obj/item/mmi/posibrain/stock = body.consciousness_carrier
+		allocated += list(person, stock)
+		RegisterSignal(stock, COMSIG_ITEM_CARRIER_UNBOUND, PROC_REF(claim_stock))
+		TEST_ASSERT(body.set_species(/datum/species/human), "Смена вида прервалась при освобождении штатного носителя.")
+		UnregisterSignal(stock, COMSIG_ITEM_CARRIER_UNBOUND)
+		TEST_ASSERT(body.mind == person && person.current == body && !body.consciousness_carrier, "Смена вида перенесла личность исходного тела в снятый носитель.")
+		TEST_ASSERT(!QDELETED(stock) && stock.loc == (occupied ? body.drop_location() : run_loc_floor_top_right), "Смена вида присвоила или уничтожила занятый обработчиком носитель.")
+		if(occupied)
+			TEST_ASSERT(resident && resident != person && stock.brainmob?.mind == resident && resident.current == stock.brainmob, "Смена вида потеряла вторую личность.")
 
 /datum/unit_test/species_anatomy/adaptive_organs/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -1680,6 +1715,20 @@
 	var/datum/preferences/prefs = allocate(/datum/preferences)
 	prefs.pref_species = new /datum/species/human
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	prefs.custom_speech_verb_ru = TRUE
+	TEST_ASSERT(prefs.apply_organ_mod(body, body.dna.species, /obj/item/organ/tongue/lizard, ORGAN_SLOT_TONGUE), "Редактор не установил раздвоенный язык.")
+	var/obj/item/organ/tongue/lizard/tongue = body.getorganslot(ORGAN_SLOT_TONGUE)
+	TEST_ASSERT(istype(tongue) && body.dna.species.say_mod == "шипит", "Язык не получил выбранный русский глагол.")
+	tongue.setOrganDamage(3)
+	prefs.custom_speech_verb_ru = FALSE
+	TEST_ASSERT(prefs.apply_organ_mod(body, body.dna.species, tongue.type, ORGAN_SLOT_TONGUE), "Повторная настройка языка отклонена.")
+	TEST_ASSERT(tongue.installed_in(body) && tongue.damage == 3 && body.dna.species.say_mod == "hisses", "Изменение глагола заменило язык, вылечило его или потеряло явный выбор английского.")
+	prefs.custom_speech_verb_ru = TRUE
+	prefs.apply_organ_mod(body, body.dna.species, tongue.type, ORGAN_SLOT_TONGUE)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	tongue.Remove(TRUE)
+	TEST_ASSERT(tongue.Insert(recipient, drop_if_replaced = FALSE) && recipient.dna.species.say_mod == "hisses", "Хирургическая пересадка перенесла настройку речи донора.")
+	TEST_ASSERT(!prefs.apply_organ_mod(recipient, recipient.dna.species, tongue.type, ORGAN_SLOT_TONGUE) && recipient.dna.species.say_mod == "hisses", "Редактор изменил речь чужого трансплантата.")
 	var/obj/item/organ/liver/original = body.getorganslot(ORGAN_SLOT_LIVER)
 	RegisterSignal(body, COMSIG_MOB_ORGAN_ADD, PROC_REF(reject_liver))
 	TEST_ASSERT(!prefs.apply_organ_mod(body, body.dna.species, /obj/item/organ/liver/cybernetic, ORGAN_SLOT_LIVER), "Редактор подтвердил отклонённую модификацию.")
@@ -2115,6 +2164,160 @@
 	allocated += shape
 	shape.death()
 	TEST_ASSERT(person.current == body && body.stat != DEAD && body.getStaminaLoss() > 0 && QDELETED(holder), "Гибель временного облика должна оглушить прежнее тело без его гибели.")
+
+/datum/unit_test/species_anatomy/temporary_form_caster_deleted/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/other = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	person.AddSpell(other)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить удаление исходного тела.")
+	var/mob/living/shape = holder.shape
+	allocated += shape
+	var/datum/soullink/shapeshift/link = holder.slink
+	TEST_ASSERT(body.loc == holder && holder.loc == shape && link?.source == holder && spell.granted_to(shape) && other.granted_to(shape), "Форма не получила тело, связь или способности.")
+	qdel(body)
+	for(var/attempt in 1 to 5)
+		if(QDELETED(holder))
+			break
+		sleep(world.tick_lag)
+	TEST_ASSERT(QDELETED(body) && !body.loc && QDELETED(holder) && !holder.loc && QDELETED(link) && !link.source, "Удаление исходного тела не завершило очистку держателя и связи.")
+	TEST_ASSERT(!QDELETED(shape) && shape.loc == run_loc_floor_bottom_left && shape.mind == person && person.current == shape, "Удаление исходного тела потеряло занятую форму или её личность.")
+	TEST_ASSERT(QDELETED(spell) && !(spell in shape.mob_spell_list) && other.granted_to(shape), "При удалении тела перепутаны способности тела и разума.")
+
+/datum/unit_test/species_anatomy/temporary_form_holder_deleted/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить удаление держателя облика.")
+	var/mob/living/shape = holder.shape
+	allocated += shape
+	var/datum/soullink/shapeshift/link = holder.slink
+	TEST_ASSERT(body.loc == holder && holder.loc == shape && link?.source == holder && shape.mind == person && person.current == shape && spell.granted_to(shape), "Перед удалением держателя исходное тело или личность не перешли к форме.")
+	qdel(holder)
+	for(var/attempt in 1 to 5)
+		if(QDELETED(shape))
+			break
+		sleep(world.tick_lag)
+	TEST_ASSERT(!QDELETED(body) && body.loc == run_loc_floor_bottom_left && !body.mob_transforming && body.mind == person && person.current == body && spell.granted_to(body), "Удаление держателя не вернуло тело, личность или способность.")
+	TEST_ASSERT(QDELETED(holder) && !holder.loc && QDELETED(link) && !link.source && QDELETED(shape) && !shape.loc, "При удалении держателя осталась пустая форма или временная связь.")
+
+/datum/unit_test/species_anatomy/temporary_form_interrupted
+	var/tried_holder = FALSE
+	var/tried_bodies = FALSE
+
+/datum/unit_test/species_anatomy/temporary_form_interrupted/proc/delete_holder(datum/mind/person, mob/living/target)
+	SIGNAL_HANDLER
+	if(!istype(target.loc, /obj/shapeshift_holder))
+		return
+	tried_holder = TRUE
+	qdel(target.loc)
+
+/datum/unit_test/species_anatomy/temporary_form_interrupted/proc/delete_bodies(datum/mind/person, mob/living/target, mob/living/previous)
+	SIGNAL_HANDLER
+	tried_bodies = TRUE
+	qdel(previous)
+	qdel(target)
+
+/datum/unit_test/species_anatomy/temporary_form_interrupted/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить прерывание возврата.")
+	var/mob/living/shape = holder.shape
+	allocated += shape
+	RegisterSignal(person, COMSIG_PRE_MIND_TRANSFER, PROC_REF(delete_holder))
+	RegisterSignal(person, COMSIG_MIND_TRANSFER, PROC_REF(delete_bodies))
+	qdel(holder)
+	UnregisterSignal(person, list(COMSIG_PRE_MIND_TRANSFER, COMSIG_MIND_TRANSFER))
+	TEST_ASSERT(tried_holder && tried_bodies, "Вложенное удаление не дошло до обоих этапов переноса.")
+	TEST_ASSERT(!QDELETED(body) && body.loc == run_loc_floor_bottom_left && !body.mob_transforming && body.mind == person && person.current == body && spell.granted_to(body), "Вложенное удаление во время возврата потеряло тело, личность или способность.")
+	TEST_ASSERT(QDELETED(holder) && QDELETED(shape) && !holder.loc && !shape.loc, "После вложенного удаления остались держатель или пустая форма.")
+
+/datum/unit_test/species_anatomy/temporary_form_displaced/Run()
+	// Выход из Мансуса перемещает исходное тело и новую форму прямо в обработчике переноса разума.
+	var/list/fixture = make_mansus_fixture()
+	var/mob/living/carbon/human/body = fixture["victim"]
+	var/datum/mind/person = fixture["soul"]
+	var/datum/heretic_mansus_visit/visit = fixture["visit"]
+	var/turf/destination = visit.return_turf
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	var/mob/living/shape = person.current
+	if(!QDELETED(shape) && shape != body)
+		allocated += shape
+	TEST_ASSERT(QDELETED(visit) && !QDELETED(shape) && shape != body && shape.mind == person && shape.loc == destination, "Переход в новую форму не завершил посещение Мансуса с сохранением разума.")
+	TEST_ASSERT(!QDELETED(holder) && holder.shape == shape && holder.loc == shape && body.loc == holder && body.mob_transforming && spell.granted_to(shape), "Высадка на общем тайле разорвала связь временной формы с телом или лишила её возврата.")
+	TEST_ASSERT(spell.Restore(shape) && body.mind == person && person.current == body && body.loc == destination && !body.mob_transforming && spell.granted_to(body), "После выхода из Мансуса не удалось вернуться в исходное тело.")
+	TEST_ASSERT(QDELETED(holder) && QDELETED(shape), "После возврата из Мансуса остались держатель или временная форма.")
+
+/datum/unit_test/species_anatomy/temporary_form_reclaimed/proc/occupy_shape(datum/mind/person, mob/living/target, mob/living/previous)
+	SIGNAL_HANDLER
+	if(!QDELETED(previous) && !previous.mind)
+		previous.mind_initialize()
+		allocated += previous.mind
+
+/datum/unit_test/species_anatomy/temporary_form_reclaimed/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить смену владельца освобождаемой формы.")
+	var/mob/living/shape = holder.shape
+	allocated += shape
+	RegisterSignal(person, COMSIG_MIND_TRANSFER, PROC_REF(occupy_shape))
+	qdel(shape)
+	UnregisterSignal(person, COMSIG_MIND_TRANSFER)
+	TEST_ASSERT(!QDELETED(shape) && shape.mind && shape.mind != person && shape.mind.current == shape && shape.loc == run_loc_floor_bottom_left, "Возврат уничтожил форму, занятую новым владельцем.")
+	TEST_ASSERT(!QDELETED(body) && body.mind == person && person.current == body && body.loc == run_loc_floor_bottom_left && !body.mob_transforming, "Новая личность формы заперла прежнего владельца в держателе.")
+	TEST_ASSERT(QDELETED(holder) && spell.granted_to(body) && !(spell in shape.mob_spell_list), "Прежняя связь или способность осталась у нового владельца формы.")
+
+/datum/unit_test/species_anatomy/temporary_form_nullspace/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/effect/proc_holder/spell/targeted/shapeshift/spell = allocate(/obj/effect/proc_holder/spell/targeted/shapeshift)
+	spell.shapeshift_type = /mob/living/simple_animal/pet/dog/corgi
+	body.AddSpell(spell)
+	var/obj/shapeshift_holder/holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить возврат вне карты.")
+	var/mob/living/shape = holder.shape
+	allocated += shape
+	shape.moveToNullspace()
+	qdel(holder)
+	TEST_ASSERT(!QDELETED(holder) && !QDELETED(body) && body.loc == holder && body.mob_transforming && !get_turf(shape) && shape.mind == person && person.current == shape && spell.granted_to(shape), "Без тайла обычное удаление держателя потеряло тело или возможность повторить возврат.")
+	shape.forceMove(run_loc_floor_top_right)
+	TEST_ASSERT(spell.Restore(shape) && QDELETED(holder) && QDELETED(shape) && body.loc == run_loc_floor_top_right && body.mind == person && spell.granted_to(body), "После появления тайла повторный возврат не восстановил тело.")
+	holder = spell.cast(list(body), body)
+	TEST_ASSERT_NOTNULL(holder, "Не удалось подготовить принудительное удаление вне карты.")
+	shape = holder.shape
+	allocated += shape
+	shape.moveToNullspace()
+	qdel(holder, force = TRUE)
+	TEST_ASSERT(QDELETED(holder) && !QDELETED(body) && !body.loc && !body.mob_transforming && spell.granted_to(body), "Принудительная очистка вне карты уничтожила сохранённое тело или его способность.")
+	TEST_ASSERT(!QDELETED(shape) && shape.mind == person && person.current == shape && !(spell in shape.mob_spell_list), "Принудительное удаление держателя перепутало владельцев разума и способности.")
 
 /datum/unit_test/species_anatomy/corgium/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)

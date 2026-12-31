@@ -449,7 +449,7 @@
 				dna.remove_mutation(HM.type)
 
 	radiation -= min(radiation, RAD_LOSS_PER_TICK)
-	if(radiation > RAD_MOB_SAFE && !LIFE_FUNCTION_HANDLED(COMSIG_CARBON_RADIATION_DAMAGE, 0, 0))
+	if(radiation > RAD_MOB_SAFE && !LIFE_FUNCTION_HANDLED(src, COMSIG_CARBON_RADIATION_DAMAGE, 0, 0))
 		adjustToxLoss(log(radiation - RAD_MOB_SAFE) * RAD_TOX_COEFFICIENT)
 
 /mob/living/carbon/handle_stomach()

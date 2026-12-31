@@ -238,13 +238,24 @@
 	P.implant_mods = list("hide_backpack" = TRUE)
 	P.modified_limbs = list(BODY_ZONE_R_ARM = list(LOADOUT_LIMB_PROSTHETIC, "prosthetic"))
 	P.organ_mods = list(ORGAN_SLOT_EYES = "glow")
+	P.left_eye_color = "a12345"
+	P.right_eye_color = "23b456"
+	P.blink_enabled = FALSE
+	P.blink_speed = BLINK_SPEED_MAX
+	P.eyelid_color = "789abc"
 
 	var/mob/living/carbon/human/H = allocate(/mob/living/carbon/human)
 	P.copy_to(H, icon_updates = FALSE, roundstart_checks = FALSE, initial_spawn = TRUE)
 
 	TEST_ASSERT(locate(/obj/item/implant/hide_backpack) in H.implants, "Implant from preferences should be applied")
 	TEST_ASSERT(istype(H.get_bodypart(BODY_ZONE_R_ARM), /obj/item/bodypart/r_arm/robot/surplus), "Prosthetic from preferences should be applied")
-	TEST_ASSERT(istype(H.getorganslot(ORGAN_SLOT_EYES), /obj/item/organ/eyes/robotic/toggled/glow), "Organ modification from preferences should be applied")
+	var/obj/item/organ/eyes/robotic/toggled/glow/eyes = H.getorganslot(ORGAN_SLOT_EYES)
+	TEST_ASSERT(istype(eyes), "При создании персонажа не установлена выбранная оптика.")
+	TEST_ASSERT(eyes.left_eye_color == P.left_eye_color && eyes.right_eye_color == P.right_eye_color && eyes.current_color_string == "#[P.left_eye_color]", "При замене оптики потеряны разные цвета глаз или цвет луча.")
+	TEST_ASSERT(!eyes.blink_enabled && eyes.blink_speed == P.blink_speed && eyes.eyelid_color == P.eyelid_color, "Настройки моргания остались у заменённых глаз.")
+	eyes.Remove(TRUE)
+	TEST_ASSERT(H.left_eye_color == P.left_eye_color && H.right_eye_color == P.right_eye_color, "Извлечение оптики вернуло цвет глаз до настройки персонажа.")
+	qdel(eyes)
 
 	qdel(P)
 

@@ -345,6 +345,312 @@
 	UnregisterSignal(body, COMSIG_CARBON_CHECK_POWER)
 	requester.Remove(TRUE)
 
+/datum/unit_test/species_power_module_order/Run()
+	var/saver = /obj/item/organ/accessory/power_module/power_saving
+	var/generator = /obj/item/organ/accessory/power_module/coolant_generator
+	var/reserve = /obj/item/organ/accessory/power_module/backup
+	var/list/orders = list(
+		list(saver, generator, reserve), list(saver, reserve, generator),
+		list(generator, saver, reserve), list(generator, reserve, saver),
+		list(reserve, saver, generator), list(reserve, generator, saver),
+	)
+	for(var/list/order as anything in orders)
+		check_order(order)
+
+/datum/unit_test/species_power_module_order/proc/check_order(list/order)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/datum/component/mood/mood = body.GetComponent(/datum/component/mood)
+	if(mood)
+		mood.sanity = SANITY_DISTURBED
+	body.satiety = 0
+	var/datum/reagent/water/water = allocate(/datum/reagent/water)
+	body.blood_volume = BLOOD_VOLUME_NORMAL / 2
+	body.integrating_blood = 0
+	water.on_mob_life(body)
+	var/normal = body.integrating_blood
+	var/before = cell.charge
+	body.dna.species.consume_nutrition(body)
+	var/stock_cost = before - cell.charge
+	TEST_ASSERT(stock_cost > 0 && normal > 0, "У штатного IPC нет расхода заряда или восстановления от воды.")
+	// Все одиночные модули и пары встречаются среди первых шагов шести перестановок.
+	for(var/module_type in order)
+		var/obj/item/organ/accessory/power_module/module = allocate(module_type)
+		TEST_ASSERT(module.Insert(body), "Не удалось установить [module_type] в порядке [order.Join(", ")].")
+		var/has_generator = !!body.getorganslot(ORGAN_SLOT_COOLANT_GENERATOR)
+		var/has_saver = !!body.getorganslot(ORGAN_SLOT_POWER_SAVING)
+		var/expected_ratio = has_generator ? (has_saver ? 0.69 : 1.15) : (has_saver ? 0.6 : 1)
+		before = cell.charge
+		body.dna.species.consume_nutrition(body)
+		var/spent = before - cell.charge
+		TEST_ASSERT(abs(spent - stock_cost * expected_ratio) < 0.01, "После [module_type] потрачено [spent] GQ при штатных [stock_cost] GQ и коэффициенте [expected_ratio].")
+		body.integrating_blood = 0
+		water.on_mob_life(body)
+		TEST_ASSERT_EQUAL(body.integrating_blood, normal * (has_generator ? 5 : 1), "После [module_type] неверное восстановление от воды.")
+
+	var/obj/item/organ/accessory/power_module/backup/backup = body.getorganslot(ORGAN_SLOT_BACKUP_POWER)
+	var/datum/biological_tick/tick = allocate(/datum/biological_tick, body)
+	before = cell.charge
+	GLOB.default_carbon_biology.process_organs(body, 2, 1, tick)
+	TEST_ASSERT(backup.charge == 10 && cell.charge == before - 10, "Неверная передача в резерв при порядке [order.Join(", ")].")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, -cell.charge, TRUE)
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_DEVICE, src)
+	TEST_ASSERT(!cell.charge && backup.charge == 9 && !body.IsUnconscious(), "После разрядки ячейки резерв не оплатил устройство ровно один раз.")
+	TEST_ASSERT(extract_cell(body, cell), "Не удалось отключить основную ячейку.")
+	allocated += cell
+	GLOB.default_carbon_biology.process_organs(body, 2, 2, tick)
+	TEST_ASSERT(backup.charge == 9 && !body.IsUnconscious(), "Снятие батареи отключило шасси или позволило резерву зарядиться от себя.")
+	cell.give(100)
+	TEST_ASSERT(body.get_organ_socket(ORGAN_SLOT_POWER_CELL)?.install(cell), "Не удалось вернуть основную ячейку.")
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_DEVICE, src)
+	GLOB.default_carbon_biology.process_organs(body, 2, 3, tick)
+	TEST_ASSERT(backup.charge == 19 && cell.charge == 89, "После возврата ячейки не восстановились приоритет питания и зарядка резерва.")
+	backup.Remove(TRUE)
+	TEST_ASSERT(!backup.signal_procs?[body]?[COMSIG_CARBON_POST_ORGAN_LIFE], "Снятый резерв остался подписан на завершение тика.")
+	GLOB.default_carbon_biology.process_organs(body, 2, 4, tick)
+	TEST_ASSERT(backup.charge == 19 && cell.charge == 89, "Снятый резерв продолжил заряжаться.")
+	TEST_ASSERT(backup.Insert(body), "Резерв не вернулся в шасси после извлечения.")
+	GLOB.default_carbon_biology.process_organs(body, 2, 5, tick)
+	TEST_ASSERT(backup.charge == 29 && cell.charge == 79, "При повторной установке резерв пропустил зарядку или получил её дважды.")
+
+// При почти пустой ячейке в этом же тике приходят энергия из пищи и запрос на зарядку резерва.
+/datum/unit_test/species_power_generation_order/Run()
+	var/processor = ORGAN_SLOT_LIVER
+	var/converter = ORGAN_SLOT_BIOGENERATOR
+	var/reserve = ORGAN_SLOT_BACKUP_POWER
+	var/list/orders = list(
+		list(processor, converter, reserve), list(processor, reserve, converter),
+		list(converter, processor, reserve), list(converter, reserve, processor),
+		list(reserve, processor, converter), list(reserve, converter, processor),
+	)
+	for(var/list/order as anything in orders)
+		check_generation(order)
+
+/datum/unit_test/species_power_generation_order/proc/check_generation(list/order)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/liver/ipc/processor = body.getorganslot(ORGAN_SLOT_LIVER)
+	var/obj/item/organ/biogenerator/converter = allocate(/obj/item/organ/biogenerator)
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	processor.Remove(TRUE)
+	allocated += processor
+	var/list/parts = list(ORGAN_SLOT_LIVER = processor, ORGAN_SLOT_BIOGENERATOR = converter, ORGAN_SLOT_BACKUP_POWER = backup)
+	for(var/slot in order)
+		var/obj/item/organ/part = parts[slot]
+		TEST_ASSERT(part.Insert(body), "Не удалось установить [slot] в порядке [order.Join(", ")].")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, 1 - cell.charge, TRUE)
+	TEST_ASSERT(cell.charge == 1 && !backup.charge && !body.IsUnconscious(), "Не удалось подготовить последний 1 GQ в ячейке.")
+	body.reagents.add_reagent(/datum/reagent/consumable/nutriment, 1)
+	TEST_ASSERT(body.BiologicalLife(1, body.life_periodic_phase), "Тик с преобразованием пищи прерван.")
+	// За две секунды процессор перерабатывает одну дозу в 2 единицы питания. Первый GQ уходит на шасси.
+	var/generated = 2 * SYNTH_GQ_PER_NUTRITION * 1.25
+	TEST_ASSERT(!body.IsUnconscious() && cell.charge + backup.charge == generated, "При порядке [order.Join(", ")] получено [cell.charge] + [backup.charge] GQ вместо [generated] GQ.")
+	TEST_ASSERT_EQUAL(backup.charge, 10, "При порядке [order.Join(", ")] резерв не получил свою порцию энергии из пищи.")
+
+/datum/unit_test/species_biogenerator_failure/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/biogenerator/converter = allocate(/obj/item/organ/biogenerator)
+	var/datum/reagent/consumable/food = allocate(/datum/reagent/consumable)
+	TEST_ASSERT(converter.Insert(body), "Не установлен биогенератор для проверки отказа.")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, -cell.charge, TRUE)
+	for(var/level in list(0.5, 1, 0))
+		converter.setOrganDamage(level * converter.maxHealth)
+		check_converter(body, cell, food, level < 1)
+	converter.organ_flags |= ORGAN_SYNTHETIC_EMP
+	check_converter(body, cell, food, FALSE)
+	converter.emp_act(1)
+	TEST_ASSERT(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT), "При отказе от ЭМИ видовой запрет питания не вернулся.")
+	converter.clear_emp_damage()
+	check_converter(body, cell, food, TRUE)
+
+/datum/unit_test/species_biogenerator_failure/proc/check_converter(mob/living/carbon/human/body, obj/item/stock_parts/cell/cell, datum/reagent/consumable/food, working)
+	var/before = cell.charge
+	SEND_SIGNAL(body, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, 10, 0)
+	var/gain = cell.charge - before
+	TEST_ASSERT_EQUAL(gain, SYNTH_GQ_PER_NUTRITION * (working ? 1.25 : 1), "Неверный коэффициент внешней зарядки при исправности биогенератора [working].")
+	TEST_ASSERT_EQUAL(!is_reagent_processing_invalid(food, body), working, "Пригодность пищи не соответствует состоянию биогенератора.")
+
+/datum/unit_test/species_biogenerator_pump/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/biogenerator/converter = allocate(/obj/item/organ/biogenerator)
+	var/obj/item/organ/cyberimp/chest/nutriment/pump = allocate(/obj/item/organ/cyberimp/chest/nutriment)
+	TEST_ASSERT(converter.Insert(body) && pump.Insert(body), "Не установлены биогенератор и питательный насос.")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, 1000 - cell.charge, TRUE)
+	TEST_ASSERT(cell.charge == 1000 && body.nutrition <= pump.hunger_threshold, "Не удалось подготовить шасси к работе насоса.")
+	converter.setOrganDamage(converter.maxHealth)
+	pump.on_life(2, 1)
+	TEST_ASSERT(!pump.synthesizing && cell.charge == 1000, "Насос восполнил питание при сломанном биогенераторе.")
+	TEST_ASSERT(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT), "Поломка не вернула видовой запрет питания.")
+	converter.Remove(TRUE)
+	TEST_ASSERT(converter.Insert(body) && HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT), "Повторная установка сломанного биогенератора разрешила питание.")
+	ADD_TRAIT(body, TRAIT_NO_PROCESS_FOOD, TRAIT_SOURCE_UNIT_TESTS)
+	converter.fully_heal_organ(TRUE)
+	TEST_ASSERT(!HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT) && HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, TRAIT_SOURCE_UNIT_TESTS), "Ремонт изменил чужое ограничение или оставил видовой запрет.")
+	REMOVE_TRAIT(body, TRAIT_NO_PROCESS_FOOD, TRAIT_SOURCE_UNIT_TESTS)
+	pump.on_life(2, 2)
+	TEST_ASSERT(pump.synthesizing && cell.charge > 1000, "Насос не возобновил питание после ремонта.")
+	converter.Remove(TRUE)
+	TEST_ASSERT(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT), "Извлечение отремонтированного модуля не вернуло ограничение.")
+
+/datum/unit_test/species_biogenerator_emp/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/biogenerator/converter = allocate(/obj/item/organ/biogenerator)
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	TEST_ASSERT(converter.Insert(body) && backup.Insert(body), "Не установлены преобразователь и резерв.")
+	backup.on_life(2, 1)
+	var/before = cell.charge
+	TEST_ASSERT(before > 0 && backup.charge == 10, "Не подготовлены оба физических источника.")
+	// Ячейка получает собственный импульс на этапе COMSIG_CARBON_POWER_EMP.
+	converter.emp_act(1)
+	if(cell.charge != before)
+		TEST_FAIL("ЭМИ биогенератора дополнительно списал [before - cell.charge] GQ с основной ячейки.")
+	TEST_ASSERT(extract_cell(body, cell), "Не удалось извлечь ячейку после импульса.")
+	allocated += cell
+	converter.emp_act(1)
+	TEST_ASSERT(backup.charge == 10 && !body.IsUnconscious(), "ЭМИ биогенератора опустошил подключённый резерв.")
+
+/datum/unit_test/species_biogenerator_shared_reserve/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/spectrebot)
+	var/obj/item/organ/stomach/ipc/stomach = body.getorganslot(ORGAN_SLOT_STOMACH)
+	var/obj/item/organ/biogenerator/converter = allocate(/obj/item/organ/biogenerator)
+	TEST_ASSERT(istype(stomach) && converter.Insert(body), "Не подготовлен общий запас с двумя органами.")
+	body.set_nutrition(NUTRITION_LEVEL_FULL / 2)
+	converter.emp_act(1)
+	TEST_ASSERT_EQUAL(body.nutrition, NUTRITION_LEVEL_FULL / 2, "Дополнительный орган вызвал вторую утечку общего запаса.")
+	stomach.emp_act(1)
+	TEST_ASSERT_EQUAL(body.nutrition, NUTRITION_LEVEL_FULL / 2 - 50, "Штатный накопитель не списал 50 единиц общего запаса.")
+	stomach.Remove(TRUE)
+	allocated += stomach
+	TEST_ASSERT(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_RESERVE, "Биогенератор не принял роль отсутствующего штатного накопителя.")
+	converter.setOrganDamage(converter.maxHealth)
+	TEST_ASSERT(!(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_RESERVE), "Сломанный биогенератор продолжил предлагать общий запас.")
+	converter.setOrganDamage(0)
+	converter.emp_act(1)
+	TEST_ASSERT_EQUAL(body.nutrition, NUTRITION_LEVEL_FULL / 2 - 100, "После ремонта биогенератор не принял ЭМИ как единственный накопитель.")
+
+/datum/unit_test/species_power_module_damage/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/datum/component/mood/mood = body.GetComponent(/datum/component/mood)
+	if(mood)
+		mood.sanity = SANITY_DISTURBED
+	body.satiety = 0
+	body.blood_volume = BLOOD_VOLUME_NORMAL / 2
+	body.integrating_blood = 0
+	var/datum/reagent/water/water = allocate(/datum/reagent/water)
+	water.on_mob_life(body)
+	var/normal = body.integrating_blood
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/before = cell.charge
+	body.dna.species.consume_nutrition(body)
+	var/stock_cost = before - cell.charge
+	TEST_ASSERT(stock_cost > 0 && normal > 0, "Не измерены базовые расход энергии и восстановление от воды.")
+	var/obj/item/organ/accessory/power_module/power_saving/saver = allocate(/obj/item/organ/accessory/power_module/power_saving)
+	var/obj/item/organ/accessory/power_module/coolant_generator/generator = allocate(/obj/item/organ/accessory/power_module/coolant_generator)
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	for(var/obj/item/organ/part as anything in list(saver, generator, backup))
+		TEST_ASSERT(part.Insert(body), "Не установлен модуль [part] для проверки повреждений.")
+		part.setOrganDamage(part.maxHealth / 2)
+	check_output(body, water, stock_cost * 0.69, normal * 5, 10)
+	saver.setOrganDamage(saver.maxHealth)
+	check_output(body, water, stock_cost * 1.15, normal * 5, 10)
+	generator.setOrganDamage(generator.maxHealth)
+	check_output(body, water, stock_cost, normal, 10)
+	backup.setOrganDamage(backup.maxHealth)
+	saver.setOrganDamage(0)
+	check_output(body, water, stock_cost * 0.6, normal, 0)
+	TEST_ASSERT_EQUAL(backup.charge, 30, "Отказ резерва уничтожил или создал заряд.")
+	backup.setOrganDamage(0)
+	generator.setOrganDamage(0)
+	check_output(body, water, stock_cost * 0.69, normal * 5, 10)
+
+/datum/unit_test/species_power_module_damage/proc/check_output(mob/living/carbon/human/body, datum/reagent/water/water, expected_cost, expected_recovery, expected_transfer)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/accessory/power_module/backup/backup = body.getorganslot(ORGAN_SLOT_BACKUP_POWER)
+	var/before = cell.charge
+	var/stored = backup.charge
+	body.dna.species.consume_nutrition(body)
+	backup.on_life(2, 1)
+	var/spent = before + stored - cell.charge - backup.charge
+	TEST_ASSERT(abs(spent - expected_cost) < 0.01, "Шасси потратило [spent] GQ вместо [expected_cost] GQ.")
+	TEST_ASSERT_EQUAL(backup.charge - stored, expected_transfer, "Неверная скорость подзарядки повреждённого резерва.")
+	body.integrating_blood = 0
+	water.on_mob_life(body)
+	TEST_ASSERT_EQUAL(body.integrating_blood, expected_recovery, "Восстановление хладагента не соответствует состоянию генератора.")
+
+/datum/unit_test/species_power_module_emp/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	var/obj/item/organ/accessory/power_module/power_saving/saver = allocate(/obj/item/organ/accessory/power_module/power_saving)
+	var/obj/item/organ/accessory/power_module/coolant_generator/generator = allocate(/obj/item/organ/accessory/power_module/coolant_generator)
+	TEST_ASSERT(backup.Insert(body) && saver.Insert(body) && generator.Insert(body), "Не собран комплект для проверки ЭМИ.")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, 1010 - cell.charge, TRUE)
+	backup.on_life(2, 1)
+	TEST_ASSERT(cell.charge == 1000 && backup.charge == 10, "Не удалось подготовить независимые запасы энергии.")
+	var/normal = body.physiology.hunger_mod
+	// Раздельные этапы воздействия исключают случайные повреждения прочих органов и оглушение от самого удара.
+	SEND_SIGNAL(body, COMSIG_CARBON_PRE_ORGAN_EMP, 1)
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_EMP, 1)
+	TEST_ASSERT(abs(body.physiology.hunger_mod - normal * 5) < 0.001, "Защита от ЭМИ заменила модификаторы шасси.")
+	// Мгновенная потеря 40%, затем первая доля утечки до 10% от остатка.
+	TEST_ASSERT(cell.charge >= 540 && cell.charge < 600 && backup.charge == 10, "ЭМИ нарушило изоляцию источников или размер списания: [cell.charge] и [backup.charge] GQ.")
+	var/after_emp = cell.charge
+	TEST_ASSERT(extract_cell(body, cell), "Не удалось отсоединить затронутую ЭМИ ячейку.")
+	allocated += cell
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_EMP, 1)
+	TEST_ASSERT(cell.charge == after_emp && backup.charge == 10 && !body.IsUnconscious(), "Разряд пустого гнезда затронул резерв или извлечённую ячейку.")
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_DEVICE, src)
+	TEST_ASSERT_EQUAL(backup.charge, 9, "После ЭМИ временная защита умножила разовый расход устройства.")
+
+// Один и тот же запас в 1 000 GQ при нейтральной сытости. Резерв перераспределяет заряд, но не добавляет циклов.
+/datum/unit_test/species_power_autonomy/Run()
+	var/saver = /obj/item/organ/accessory/power_module/power_saving
+	var/generator = /obj/item/organ/accessory/power_module/coolant_generator
+	for(var/with_backup in list(FALSE, TRUE))
+		check_discharge(list(), with_backup, 55)
+		check_discharge(list(saver), with_backup, 91)
+		check_discharge(list(generator), with_backup, 48)
+		check_discharge(list(saver, generator), with_backup, 79)
+
+/datum/unit_test/species_power_autonomy/proc/check_discharge(list/modules, with_backup, expected_cycles)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	var/datum/component/mood/mood = body.GetComponent(/datum/component/mood)
+	if(mood)
+		mood.sanity = SANITY_DISTURBED
+	body.satiety = 0
+	if(with_backup)
+		modules += /obj/item/organ/accessory/power_module/backup
+	for(var/module_type in modules)
+		var/obj/item/organ/accessory/power_module/module = allocate(module_type)
+		TEST_ASSERT(module.Insert(body), "Не установлен [module_type] для проверки автономности.")
+	var/obj/item/organ/accessory/power_module/backup/backup = body.getorganslot(ORGAN_SLOT_BACKUP_POWER)
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, 1000 - cell.charge, TRUE)
+	TEST_ASSERT(cell.charge == 1000 && !backup?.charge && !body.IsUnconscious(), "Не удалось задать одинаковый начальный заряд.")
+	var/used_backup = FALSE
+	for(var/cycle in 1 to expected_cycles)
+		body.dna.species.consume_nutrition(body)
+		if(backup)
+			var/remaining = cell.charge + backup.charge
+			backup.on_life(2, cycle)
+			TEST_ASSERT(abs(cell.charge + backup.charge - remaining) < 0.001, "Передача в резерв изменила запас энергии на цикле [cycle].")
+			if(!cell.charge && backup.charge > 0)
+				used_backup = TRUE
+		TEST_ASSERT_EQUAL(!!body.IsUnconscious(), cycle == expected_cycles, "Неверный момент отключения: [cycle] из [expected_cycles], модули: [modules.Join(", ")].")
+	TEST_ASSERT(!cell.charge && !backup?.charge && used_backup == with_backup, "После разряда осталась энергия или не было перехода на резерв.")
+
 /datum/unit_test/species_power_priority/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.set_species(/datum/species/ipc)
@@ -358,6 +664,19 @@
 	allocated += cell
 	TEST_ASSERT(SEND_SIGNAL(body, COMSIG_CARBON_POWER_DEVICE, src) & COMPONENT_POWER_TRANSFERRED, "Встроенный потребитель остался без питания.")
 	TEST_ASSERT(first.energy == 9 && second.energy == 10, "Приоритет источников зависел от порядка установки.")
+	var/datum/component/power_supply/supply = body.GetComponent(/datum/component/power_supply)
+	var/datum/power_source/secondary
+	for(var/datum/power_source/offer as anything in supply.sources.outputs)
+		if(offer.device == second)
+			secondary = offer
+			break
+	TEST_ASSERT_NOTNULL(secondary, "Второй конденсатор не предложил своё питание.")
+	TEST_ASSERT(supply.transfer(body, src, -1, TRUE, secondary) & COMPONENT_POWER_REJECTED, "Явная передача в обход приоритета списала энергию со второго конденсатора.")
+	TEST_ASSERT(first.energy == 9 && second.energy == 10, "Отклонённый расход изменил запас конденсаторов.")
+	// Дополнительная заявка со спорным адресом исключает обе привязки первого слота.
+	supply.sources.offer_supply(second, first.slot, TYPE_PROC_REF(/obj/item/organ/test_capacitor, supply_level), TYPE_PROC_REF(/obj/item/organ/test_capacitor, discharge))
+	SEND_SIGNAL(body, COMSIG_CARBON_POWER_UPDATED)
+	TEST_ASSERT(supply.sources.select_output(body) == secondary && body.nutrition == second.energy / SYNTH_GQ_PER_NUTRITION, "Показания шасси или выбор поставщика учитывают конфликтующий слот.")
 	second.Remove(TRUE)
 	TEST_ASSERT(second.Insert(body), "Повторное подключение не удалось.")
 	SEND_SIGNAL(body, COMSIG_CARBON_POWER_DEVICE, src)
@@ -378,6 +697,94 @@
 	UnregisterSignal(body, COMSIG_CARBON_CHECK_POWER)
 	if(istype(target))
 		target.Remove(TRUE)
+
+// Считаем вызовы самой перерисовки, не добавляя батарее подписку на обновление иконки.
+/obj/item/stock_parts/cell/test_power_indicator
+	maxcharge = 1000
+	var/redraws = 0
+
+/obj/item/stock_parts/cell/test_power_indicator/update_icon(updates = ALL)
+	redraws++
+	return ..()
+
+/datum/unit_test/species_power_cell_indicator
+	var/notifications = 0
+
+/datum/unit_test/species_power_cell_indicator/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/test_power_indicator/cell = allocate(/obj/item/stock_parts/cell/test_power_indicator)
+	TEST_ASSERT(body.get_organ_socket(ORGAN_SLOT_POWER_CELL)?.install(cell, replace_stock = TRUE), "Не установлена батарея для проверки индикатора.")
+	// Ровно на порогах 98%, 6% и 1% уже отображается более высокий уровень.
+	check_indicator(body, cell, 980, "cell-o2", 0)
+	check_indicator(body, cell, 979, "cell-o1", 1)
+	check_indicator(body, cell, 60, "cell-o1", 0)
+	check_indicator(body, cell, 59, "cell-o1_blink", 1)
+	check_indicator(body, cell, 10, "cell-o1_blink", 0)
+	check_indicator(body, cell, 9, null, 1)
+	check_indicator(body, cell, 0, null, 0)
+	check_indicator(body, cell, 10, "cell-o1_blink", 1)
+	check_indicator(body, cell, 60, "cell-o1", 1)
+	check_indicator(body, cell, 980, "cell-o2", 1)
+	check_indicator(body, cell, 981, "cell-o2", 0)
+	// Предыдущая запись миновала перерисовку, а следующий расход не пересекает порог.
+	cell.charge = 700
+	check_indicator(body, cell, 699, "cell-o1", 1)
+	RegisterSignal(cell, COMSIG_ATOM_UPDATED_ICON, PROC_REF(on_updated_icon))
+	check_indicator(body, cell, 698, "cell-o1", 1)
+	UnregisterSignal(cell, COMSIG_ATOM_UPDATED_ICON)
+	TEST_ASSERT_EQUAL(notifications, 1, "Подписчик не получил обычное обновление иконки.")
+	check_indicator(body, cell, 697, "cell-o1", 0)
+	// Экипировка и снятие предмета меняют флаг его блокера даже внутри одного диапазона заряда.
+	cell.blocks_emissive = EMISSIVE_BLOCK_GENERIC
+	cell.update_icon()
+	var/original_flags = cell.appearance_flags
+	check_blocker(cell)
+	cell.appearance_flags = original_flags ^ NO_CLIENT_COLOR
+	check_indicator(body, cell, 696, "cell-o1", 1)
+	check_blocker(cell)
+	check_indicator(body, cell, 695, "cell-o1", 0)
+	cell.appearance_flags = original_flags
+	check_indicator(body, cell, 694, "cell-o1", 1)
+	check_blocker(cell)
+	check_indicator(body, cell, 693, "cell-o1", 0)
+
+/datum/unit_test/species_power_cell_indicator/proc/check_blocker(obj/item/stock_parts/cell/cell)
+	var/blockers = 0
+	for(var/mutable_appearance/overlay as anything in cell.overlays)
+		if(overlay.icon_state != cell.icon_state)
+			continue
+		blockers++
+		TEST_ASSERT_EQUAL(overlay.appearance_flags & NO_CLIENT_COLOR, cell.appearance_flags & NO_CLIENT_COLOR, "При [cell.charge] GQ блокер не повторил флаг ячейки. Флаги слоя [overlay.appearance_flags], предмета [cell.appearance_flags].")
+	TEST_ASSERT_EQUAL(blockers, 1, "При [cell.charge] GQ ожидался один блокер. Режим [cell.blocks_emissive], слои [overlays2text(cell.overlays)].")
+
+/datum/unit_test/species_power_cell_indicator/proc/on_updated_icon(obj/item/stock_parts/cell/cell)
+	SIGNAL_HANDLER
+	notifications++
+
+/datum/unit_test/species_power_cell_indicator/proc/check_indicator(mob/living/carbon/body, obj/item/stock_parts/cell/test_power_indicator/cell, target, expected_state, expected_redraws)
+	var/before = cell.redraws
+	var/result = SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, target - cell.charge, TRUE)
+	TEST_ASSERT((result & COMPONENT_POWER_TRANSFERRED) && cell.charge == target, "Не удалось установить [target] GQ штатным обменом.")
+	var/indicator
+	for(var/mutable_appearance/overlay as anything in cell.overlays)
+		if(overlay.icon_state in list("cell-o2", "cell-o1", "cell-o1_blink"))
+			TEST_ASSERT_NULL(indicator, "При [target] GQ на батарее сразу два индикатора.")
+			indicator = overlay.icon_state
+	TEST_ASSERT_EQUAL(indicator, expected_state, "Неверное отображение [target] GQ на батарее.")
+	TEST_ASSERT_EQUAL(cell.redraws - before, expected_redraws, "Лишняя или пропущенная перерисовка при [target] GQ.")
+
+/datum/unit_test/species_power_cell_custom_indicator/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	var/obj/item/stock_parts/cell/microfusion/cell = allocate(/obj/item/stock_parts/cell/microfusion)
+	TEST_ASSERT(body.get_organ_socket(ORGAN_SLOT_POWER_CELL)?.install(cell, replace_stock = TRUE), "Не установлена ячейка с собственным индикатором.")
+	// У микротермоядерной ячейки первый огонёк виден даже ниже одного процента.
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, 1, TRUE)
+	TEST_ASSERT_EQUAL(cell.charge, 1, "Зарядка особой ячейки прервана.")
+	TEST_ASSERT(iconstate2appearance(cell.icon, "cell-o1") in cell.overlays, "При малом заряде особая ячейка потеряла собственный индикатор.")
+	SEND_SIGNAL(body, COMSIG_CARBON_TRANSFER_POWER, src, cell.maxcharge - cell.charge, TRUE)
+	TEST_ASSERT((iconstate2appearance(cell.icon, "cell-o2") in cell.overlays) && !(iconstate2appearance(cell.icon, "cell-o1") in cell.overlays), "Полная особая ячейка не переключила индикатор.")
 
 // Имитирует отказ оборудования на последнем этапе, когда обе стороны уже согласовали обмен.
 /obj/item/stock_parts/cell/test_reject_charge

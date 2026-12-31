@@ -107,6 +107,7 @@
 	ru_name = "резервный аккумулятор"
 	ru_name_capital = "Резервный аккумулятор"
 	processes_on_life = TRUE
+	organ_life_stage = COMSIG_CARBON_POST_ORGAN_LIFE
 	var/charge = 0
 	var/capacity = 2000
 	var/charge_rate = 5
@@ -141,20 +142,23 @@
 // Пустой модуль не вытесняет общий запас шасси без установленной ячейки.
 /obj/item/organ/accessory/power_module/backup/proc/offer_power(mob/living/carbon/body, datum/power_sources/choices)
 	SIGNAL_HANDLER
-	if(supply_level(body) > 0)
+	if(charge > 0 && can_supply(body))
 		choices.offer_supply(src, slot, PROC_REF(supply_level), PROC_REF(discharge), POWER_SOURCE_BACKUP)
 
 /obj/item/organ/accessory/power_module/backup/proc/report_power(mob/living/carbon/body, datum/power_report/report)
 	SIGNAL_HANDLER
-	if(!QDELETED(report) && !isnull(supply_level(body)))
+	if(!QDELETED(report) && can_supply(body))
 		report.reserve_percent = round(100 * charge / capacity, 1)
 
+/obj/item/organ/accessory/power_module/backup/proc/can_supply(mob/living/carbon/body)
+	return effects_applied && installed_in(body) && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+
 /obj/item/organ/accessory/power_module/backup/proc/supply_level(mob/living/carbon/body)
-	if(effects_applied && installed_in(body) && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+	if(can_supply(body))
 		return charge > 0 ? clamp(round(charge / capacity * NUTRITION_LEVEL_FULL, 1), 1, NUTRITION_LEVEL_FULL) : 0
 
 /obj/item/organ/accessory/power_module/backup/proc/discharge(mob/living/carbon/body, datum/requester, amount, exact)
-	if(amount >= 0 || !supply_level(body) || (exact && charge < -amount))
+	if(amount >= 0 || charge <= 0 || (exact && charge < -amount) || !can_supply(body))
 		return COMPONENT_POWER_REJECTED
 	charge = max(0, charge + amount)
 	if(!charge)
@@ -162,13 +166,13 @@
 	return COMPONENT_POWER_TRANSFERRED
 
 /obj/item/organ/accessory/power_module/backup/on_life(seconds, times_fired, processed = NONE)
-	if(!effects_applied || charge >= capacity || seconds <= 0 || isnull(supply_level(owner)) || owner.stat == DEAD)
+	if(charge >= capacity || seconds <= 0 || !can_supply(owner) || owner.stat == DEAD)
 		return
 	SEND_SIGNAL(owner, COMSIG_CARBON_CHARGE_RESERVE, src, min(capacity - charge, charge_rate * seconds))
 
 /obj/item/organ/accessory/power_module/backup/proc/receive_charge(obj/item/organ/recipient, mob/living/carbon/body, amount)
 	SIGNAL_HANDLER
-	if(isnull(supply_level(body)) || !isnum(amount) || amount <= 0 || amount > capacity - charge || body.stat == DEAD)
+	if(!isnum(amount) || amount <= 0 || amount > capacity - charge || !can_supply(body) || body.stat == DEAD)
 		return COMPONENT_POWER_REJECTED
 	. = COMPONENT_POWER_TRANSFERRED
 	if(!charge)

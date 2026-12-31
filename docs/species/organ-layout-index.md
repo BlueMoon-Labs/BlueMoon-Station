@@ -58,7 +58,7 @@
 | [`ipc`](../../code/modules/mob/living/carbon/human/species_types/ipc.dm#L458) | [`ipc`](#layout-ipc) | 10 | 8 | 1 | 1 |
 | [`ipc/hk`](../../modular_bluemoon/code/modules/hk_droids/body_render.dm#L1) | [`ipc/hk`](#layout-ipc-hk) | 10 | 8 | 1 | 1 |
 | [`ipc/hk/hk47`](../../modular_bluemoon/code/modules/hk_droids/species.dm#L158) | [`ipc/hk`](#layout-ipc-hk) | 10 | 8 | 1 | 1 |
-| [`ipc/hk/hk50`](../../modular_bluemoon/code/modules/hk_droids/species.dm#L179) | [`ipc/hk`](#layout-ipc-hk) | 10 | 8 | 1 | 1 |
+| [`ipc/hk/hk50`](../../modular_bluemoon/code/modules/hk_droids/species.dm#L166) | [`ipc/hk`](#layout-ipc-hk) | 10 | 8 | 1 | 1 |
 | [`ipc/hk/hk51`](../../modular_bluemoon/code/modules/hk_droids/hk51_droid.dm#L1) | [`ipc/hk`](#layout-ipc-hk) | 10 | 8 | 1 | 1 |
 | [`jelly`](../../code/modules/mob/living/carbon/human/species_types/jellypeople.dm#L1) | [`jelly`](#layout-jelly) | 8 | 8 | 0 | 0 |
 | [`jelly/luminescent`](../../code/modules/mob/living/carbon/human/species_types/jellypeople.dm#L630) | [`jelly/luminescent`](#layout-jelly-luminescent) | 9 | 8 | 0 | 1 |
@@ -77,10 +77,10 @@
 | [`mammal/synthetic`](../../code/modules/mob/living/carbon/human/species_types/anthropomorph.dm#L29) | [`mammal/synthetic`](#layout-mammal-synthetic) | 11 | 9 | 1 | 1 |
 | [`mammal/teshari`](../../modular_splurt/code/game/machinery/limbgrower.dm#L13) | [`mammal/teshari`](#layout-mammal-teshari) | 9 | 9 | 0 | 0 |
 | [`mammal/undead`](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/zombies2.dm#L16) | [`mammal/undead`](#layout-mammal-undead) | 9 | 9 | 0 | 0 |
-| [`mammal/vox`](../../modular_bluemoon/kovac_shitcode/code/vox.dm#L61) | [`mammal/vox`](#layout-mammal-vox) | 8 | 8 | 0 | 0 |
-| [`mammal/xenochimera`](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/xenochimera.dm#L8) | [`mammal/xenochimera`](#layout-mammal-xenochimera) | 9 | 9 | 0 | 0 |
+| [`mammal/vox`](../../modular_bluemoon/kovac_shitcode/code/vox.dm#L89) | [`mammal/vox`](#layout-mammal-vox) | 8 | 8 | 0 | 0 |
+| [`mammal/xenochimera`](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/xenochimera.dm#L3) | [`mammal/xenochimera`](#layout-mammal-xenochimera) | 9 | 9 | 0 | 0 |
 | [`mush`](../../code/modules/mob/living/carbon/human/species_types/mushpeople.dm#L1) | [`mush`](#layout-mush) | 8 | 8 | 0 | 0 |
-| [`nucleation`](../../modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/code/nucleation.dm#L37) | [`nucleation`](#layout-nucleation) | 8 | 8 | 0 | 0 |
+| [`nucleation`](../../modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/code/nucleation.dm#L51) | [`nucleation`](#layout-nucleation) | 8 | 8 | 0 | 0 |
 | [`plasmaman`](../../code/game/machinery/limbgrower.dm#L516) | [`plasmaman`](#layout-plasmaman) | 7 | 7 | 0 | 0 |
 | [`pod`](../../code/modules/mob/living/carbon/human/species_types/podpeople.dm#L1) | [`pod`](#layout-pod) | 9 | 9 | 0 | 0 |
 | [`pod/pseudo_weak`](../../code/modules/mob/living/carbon/human/species_types/podpeople.dm#L77) | [`pod`](#layout-pod) | 9 | 9 | 0 | 0 |
@@ -620,7 +620,7 @@
 
 ### `mammal/teshari`
 
-[Исходник дерева](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/teshari.dm#L63)
+[Исходник дерева](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/teshari.dm#L64)
 
 | Роль | Физическое место | Зона доступа | Вид сокета | Штатный предмет | Обычное отрастание |
 | --- | --- | --- | --- | --- | --- |
@@ -656,7 +656,7 @@
 
 ### `mammal/vox`
 
-[Исходник дерева](../../modular_bluemoon/kovac_shitcode/code/vox.dm#L95)
+[Исходник дерева](../../modular_bluemoon/kovac_shitcode/code/vox.dm#L123)
 
 | Роль | Физическое место | Зона доступа | Вид сокета | Штатный предмет | Обычное отрастание |
 | --- | --- | --- | --- | --- | --- |
@@ -673,7 +673,7 @@
 
 ### `mammal/xenochimera`
 
-[Исходник дерева](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/xenochimera.dm#L18)
+[Исходник дерева](../../modular_splurt/code/modules/mob/living/carbon/human/species_types/xenochimera.dm#L13)
 
 | Роль | Физическое место | Зона доступа | Вид сокета | Штатный предмет | Обычное отрастание |
 | --- | --- | --- | --- | --- | --- |
@@ -708,7 +708,7 @@
 
 ### `nucleation`
 
-[Исходник дерева](../../modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/code/nucleation.dm#L62)
+[Исходник дерева](../../modular_bluemoon/krashly/code/modules/mobs/carbon/nucleation/code/nucleation.dm#L76)
 
 | Роль | Физическое место | Зона доступа | Вид сокета | Штатный предмет | Обычное отрастание |
 | --- | --- | --- | --- | --- | --- |

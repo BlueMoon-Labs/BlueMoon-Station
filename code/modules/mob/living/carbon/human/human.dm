@@ -1071,6 +1071,9 @@
 /mob/living/carbon/human/vv_get_dropdown()
 	. = ..()
 	VV_DROPDOWN_OPTION("", "---------")
+	if(!QDELETED(physiology))
+		var/report_url = VV_HREF_TARGET_INTERNAL(physiology, VV_HK_PHYSIOLOGY_SOURCES)
+		. += "<option value='[report_url]'>Источники физиологии</option>"
 	VV_DROPDOWN_OPTION(VV_HK_COPY_OUTFIT, "Copy Outfit")
 	VV_DROPDOWN_OPTION(VV_HK_MOD_QUIRKS, "Add/Remove Quirks")
 	VV_DROPDOWN_OPTION(VV_HK_MAKE_MONKEY, "Make Monkey")

@@ -55,7 +55,7 @@
 	if(bodytemperature >= TCRYO && !(HAS_TRAIT(src, TRAIT_HUSK))) //cryosleep or husked people do not pump the blood.
 		var/datum/species/current_species = dna.species
 		integrate_blood()
-		var/replaced = LIFE_FUNCTION_HANDLED(COMSIG_CARBON_BLOOD_RECOVERY, delta_time, times_fired)
+		var/replaced = LIFE_FUNCTION_HANDLED(src, COMSIG_CARBON_BLOOD_RECOVERY, delta_time, times_fired)
 		if(QDELETED(src) || dna?.species != current_species)
 			return
 		if(!replaced)

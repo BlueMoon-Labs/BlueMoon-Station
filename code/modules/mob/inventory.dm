@@ -273,6 +273,15 @@
 /mob/proc/put_in_inactive_hand(obj/item/I)
 	return put_in_hand(I, get_inactive_hand_index())
 
+// Только размещение: без объединения стопок, повторного dropped() и удаления при отказе.
+/mob/proc/try_put_in_hands(obj/item/item, forced = FALSE)
+	if(put_in_active_hand(item))
+		return TRUE
+	var/hand = get_empty_held_index_for_side("l") || get_empty_held_index_for_side("r")
+	if(hand && put_in_hand(item, hand, forced))
+		return TRUE
+	return forced && put_in_active_hand(item, TRUE)
+
 
 //Puts the item our active hand if possible. Failing that it tries other hands. Returns TRUE on success.
 //If both fail it drops it on the floor and returns FALSE.
@@ -304,15 +313,7 @@
 						to_chat(usr, "<span class='notice'>Your [inactive_stack.name] stack now contains [inactive_stack.get_amount()] [inactive_stack.singular_name]\s.</span>")
 						return TRUE
 
-	if(put_in_active_hand(I)) // Пробуем поместить без forced
-		return TRUE
-
-	var/hand = get_empty_held_index_for_side("l")
-	if(!hand)
-		hand =  get_empty_held_index_for_side("r")
-	if(hand && put_in_hand(I, hand, forced))
-		return TRUE
-	else if(forced && put_in_active_hand(I, forced))
+	if(try_put_in_hands(I, forced))
 		return TRUE
 
 	if(del_on_fail)

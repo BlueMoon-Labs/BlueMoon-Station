@@ -292,17 +292,43 @@
 
 /obj/item/organ/biogenerator/proc/offer_reserve(mob/living/carbon/body, datum/power_sources/choices)
 	SIGNAL_HANDLER
-	if(owner == body && !QDELETED(src) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET))
+	if(can_use_socket(body) && !QDELETED(choices))
 		choices.offer_reserve(src, slot, POWER_RESERVE_AUXILIARY)
+
+/obj/item/organ/biogenerator/proc/can_use_socket(mob/living/carbon/body)
+	if(QDELETED(src) || QDELETED(body) || owner != body || !(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET))
+		return FALSE
+	return installed_in(body) && can_perform_life_function(body)
+
+/obj/item/organ/biogenerator/check_damage_thresholds()
+	var/was_failing = organ_flags & ORGAN_FAILING
+	. = ..()
+	if(was_failing != (organ_flags & ORGAN_FAILING))
+		update_food_access(owner)
+
+/obj/item/organ/biogenerator/clear_emp_damage()
+	var/was_emped = organ_flags & ORGAN_SYNTHETIC_EMP
+	. = ..()
+	if(was_emped && !(organ_flags & ORGAN_FAILING))
+		update_food_access(owner)
 
 /obj/item/organ/biogenerator/proc/update_food_access(mob/living/carbon/body, datum/species/new_species)
 	SIGNAL_HANDLER
-	if(QDELETED(src) || owner != body || QDELETED(body) || (new_species && new_species != body.dna?.species))
+	if(!installed_in(body) || (new_species && !new_species.is_active_on(body)))
 		return
-	var/capabilities = SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES)
 	refresh_power_sources(body)
-	if(!(capabilities & POWER_CAP_SOCKET) || !(TRAIT_NO_PROCESS_FOOD in body.dna?.species?.inherent_traits))
+	var/working = can_use_socket(body)
+	if(!installed_in(body) || (new_species && !new_species.is_active_on(body)))
+		return
+	var/datum/species/species = body.dna?.species
+	if(!species?.is_active_on(body) || !(TRAIT_NO_PROCESS_FOOD in species.inherent_traits))
 		unlocked_food = FALSE
+		return
+	// Насосы и пищевые реагенты проверяют сам признак. Возвращаем только снятый нами видовой запрет.
+	if(!working)
+		if(unlocked_food)
+			unlocked_food = FALSE
+			ADD_TRAIT(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT)
 		return
 	if(HAS_TRAIT_FROM(body, TRAIT_NO_PROCESS_FOOD, SPECIES_TRAIT))
 		unlocked_food = TRUE
@@ -328,12 +354,12 @@
 
 /obj/item/organ/biogenerator/proc/process_food(mob/living/carbon/body, datum/reagent/food)
 	SIGNAL_HANDLER
-	if(!QDELETED(src) && owner == body && !HAS_TRAIT(body, TRAIT_NO_PROCESS_FOOD) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET))
+	if(can_use_socket(body) && !HAS_TRAIT(body, TRAIT_NO_PROCESS_FOOD))
 		return COMPONENT_FOOD_SUPPORTED
 
 /obj/item/organ/biogenerator/proc/convert_charge(mob/living/carbon/body, datum/power_conversion/conversion)
 	SIGNAL_HANDLER
-	if(QDELETED(src) || owner != body || QDELETED(conversion) || conversion.amount <= 0 || body.getorganslot(slot) != src)
+	if(!installed_in(body) || !can_perform_life_function(body) || QDELETED(conversion) || conversion.amount <= 0)
 		return
 	// Коэффициент действует на все поступления, включая станцию и кабель. Заряд принимает сама батарея.
 	conversion.offer(charge_multiplier)
@@ -345,7 +371,11 @@
 
 /obj/item/organ/biogenerator/emp_act(severity)
 	. = ..()
-	if(owner && !(. & EMP_PROTECT_SELF))
+	if(!installed_in(owner) || (. & EMP_PROTECT_SELF))
+		return
+	if(organ_flags & ORGAN_SYNTHETIC_EMP)
+		update_food_access(owner)
+	else if(!(organ_flags & ORGAN_FAILING))
 		SEND_SIGNAL(owner, COMSIG_CARBON_RESERVE_EMP, src, severity)
 
 /datum/body_store/bioelectric

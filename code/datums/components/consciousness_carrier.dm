@@ -306,8 +306,8 @@
 		return FALSE
 	var/obj/item/item = socket.create_item(src)
 	if(!install_consciousness_carrier(item, FALSE))
-		if(!QDELETED(item) && item.loc == src && !item.GetComponent(/datum/component/consciousness_carrier)?.body)
-			qdel(item)
+		if(!QDELETED(src))
+			socket.discard_starting_candidate(src, item)
 		return FALSE
 	carrier_granted_by_species = TRUE
 	return TRUE
@@ -374,9 +374,11 @@
 		return
 	var/obj/item/item = consciousness_carrier
 	var/datum/component/consciousness_carrier/component = item.GetComponent(/datum/component/consciousness_carrier)
-	if(!carrier_granted_by_species || component?.preserve_on_clear)
-		remove_consciousness_carrier(FALSE)
+	var/stock = carrier_granted_by_species && !component?.preserve_on_clear
+	// Сначала даём предмету завершить отключение. Обработчик может забрать его или заселить.
+	if(QDELETED(component) || !component.detach(src, FALSE) || QDELETED(src) || !item?.is_unclaimed_in(src))
 		return
-	component?.unbind()
-	if(!QDELETED(item) && item.loc == src && !component?.body && consciousness_carrier != item)
+	if(stock && !QDELETED(component) && component.can_discard_starting_item())
 		qdel(item)
+	else
+		item.forceMove(drop_location())

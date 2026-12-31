@@ -69,6 +69,8 @@
 	)
 	// Штатный обработчик уступает органу, явно заменяющему функцию, независимо от имён слотов.
 	var/life_function_priority = LIFE_PRIORITY_ORGAN
+	// Тип выбирает ровно одну стадию для своей живой подписки.
+	var/organ_life_stage = COMSIG_CARBON_ORGAN_LIFE
 
 /obj/item/organ/Initialize(mapload)
 	. = ..()
@@ -85,6 +87,12 @@
 		Remove(TRUE)
 	QDEL_NULL(limb_mount)
 	return ..()
+
+// Редактор может повторно применить выбор к тому же экземпляру без извлечения и лечения.
+/obj/item/organ/proc/apply_starting_preferences(mob/living/carbon/human/body, datum/preferences/prefs)
+	if(owner)
+		return installed_in(body)
+	return Insert(body, drop_if_replaced = FALSE)
 
 // Настройка меняет сам предмет до установки и остаётся с ним при пересадке.
 /obj/item/organ/proc/apply_organ_modification(modification_type)
@@ -169,7 +177,7 @@
 		return FALSE
 	if(limb_mount || !slot)
 		return src in body.internal_organs
-	return body.getorganslot(slot) == src
+	return body.internal_organs_slot?[slot] == src
 
 // Привязка хранилища к действующей установке, включая парные и дополнительные модули.
 /obj/item/organ/proc/installed_owner()
@@ -351,7 +359,7 @@
 	for(var/organ_slot in taken_slots)
 		M.internal_organs_slot[organ_slot] = src
 	if(processes_on_life)
-		RegisterSignal(M, COMSIG_CARBON_ORGAN_LIFE, PROC_REF(on_body_organ_life))
+		RegisterSignal(M, initial(organ_life_stage), PROC_REF(on_body_organ_life))
 	RegisterSignal(M, COMSIG_CARBON_ORGAN_DECAY, PROC_REF(on_body_organ_decay))
 	for(var/signal in organ_signal_handlers)
 		RegisterSignal(M, signal, organ_signal_handlers[signal])
@@ -360,7 +368,7 @@
 	if(supported_operations)
 		RegisterSignal(M, COMSIG_CARBON_CHECK_SURGERY, PROC_REF(on_check_surgery))
 	if(length(life_functions))
-		RegisterSignals(M, life_functions, PROC_REF(on_life_function))
+		RegisterSignal(M, life_functions, PROC_REF(on_life_function))
 	if(nanite_overflow_stage)
 		RegisterSignal(M, COMSIG_CARBON_NANITE_OVERFLOW, PROC_REF(on_nanite_overflow))
 	var/atom/previous_location = loc
@@ -396,7 +404,8 @@
 	SHOULD_CALL_PARENT(TRUE)
 	if(owner && !(src in owner.internal_organs))
 		return
-	UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED)
+	if(owner && signal_procs?[owner]?[COMSIG_MOVABLE_Z_CHANGED])
+		UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED)
 	deactivate(TRUE)
 	organ_origin = ORGAN_ORIGIN_TRANSPLANT
 	var/list/taken_slots = limb_mount ? limb_mount.organ_slots : get_organ_slots()
@@ -411,7 +420,7 @@
 		if(nanite_overflow_stage)
 			UnregisterSignal(owner, COMSIG_CARBON_NANITE_OVERFLOW)
 		owner.internal_organs -= src
-		UnregisterSignal(owner, list(COMSIG_CARBON_ORGAN_LIFE, COMSIG_CARBON_ORGAN_DECAY))
+		UnregisterSignal(owner, list(initial(organ_life_stage), COMSIG_CARBON_ORGAN_DECAY))
 		for(var/organ_slot in taken_slots)
 			if(owner.internal_organs_slot[organ_slot] == src)
 				owner.internal_organs_slot.Remove(organ_slot)
@@ -429,7 +438,8 @@
 	START_PROCESSING(SSobj, src)
 	for(var/datum/action/action in actions)
 		UnregisterSignal(action, list(COMSIG_ACTION_TRIGGER, COMSIG_ACTION_ISAVAILABLE))
-	UnregisterSignal(SSsecurity_level, COMSIG_SECURITY_LEVEL_CHANGED)
+	if(signal_procs?[SSsecurity_level]?[COMSIG_SECURITY_LEVEL_CHANGED])
+		UnregisterSignal(SSsecurity_level, COMSIG_SECURITY_LEVEL_CHANGED)
 	if(limb_mount && .)
 		var/datum/limb_mount/previous_mount = limb_mount
 		limb_mount = null

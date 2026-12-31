@@ -198,7 +198,8 @@ jobs:
       - name: Compile
         run: |
           set -o pipefail
-          tools/build/build --ci dm-test-build -DCITESTING -D${{ matrix.define }} --warnings-as-errors 2>&1 | tee compile.log
+          /usr/bin/time -f 'Peak RSS: %M KiB, elapsed: %E, exit: %x' \
+            tools/build/build --ci dm-test-build -DCITESTING -D${{ matrix.define }} --warnings-as-errors 2>&1 | tee compile.log
       - name: Annotate compile errors
         if: ${{ failure() && hashFiles('compile.log') != '' }}
         run: node tools/ci/annotate.mjs dm compile.log

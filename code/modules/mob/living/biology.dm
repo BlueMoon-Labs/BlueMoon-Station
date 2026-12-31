@@ -21,15 +21,16 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 	dna = null
 	species = null
 	organ_layout = null
-	return ..()
+	. = ..()
+	// Этот снимок живёт только на стеке синхронной рассылки. Не ставим его в очередь на каждый Life.
+	if(type == /datum/biological_tick && . == QDEL_HINT_QUEUE)
+		return QDEL_HINT_IWILLGC
 
 // allow_dead сохраняет посмертные этапы, но не разрешает смену ДНК или вида.
 /datum/biological_tick/proc/valid(allow_dead = FALSE)
-	if(QDELETED(src) || QDELETED(body) || body.has_dna() != dna)
+	if(QDELETED(src) || QDELETED(body) || (!allow_dead && body.stat == DEAD))
 		return FALSE
-	if((dna && QDELETED(dna)) || (species && QDELETED(species)) || dna?.species != species || dna?.losing_species || species?.organ_layout != organ_layout)
-		return FALSE
-	return allow_dead || body.stat != DEAD
+	return !LIFE_ANATOMY_CHANGED(body.has_dna(), dna, species, organ_layout)
 
 // Один контракт для установленного органа и статического обработчика его отсутствия.
 /datum/biological_tick/proc/valid_organ_context(obj/item/organ/organ, slot)
@@ -43,53 +44,68 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 // Общая последовательность не содержит состояния конкретного тела или тика.
 /datum/biology
 
+// Сохраняем только ссылки на исходную схему. После каждого внешнего вызова сверяем актуальное состояние.
+#define BIOLOGY_CHANGED(actual_dna) (QDELETED(tick) || tick.body != body || QDELETED(body) \
+	|| LIFE_ANATOMY_CHANGED(actual_dna, original_dna, original_species, original_layout))
+#define BIOLOGY_INTERRUPTED(actual_dna) (BIOLOGY_CHANGED(actual_dna) || body.stat == DEAD)
+
 /datum/biology/proc/run_biological_tick(mob/living/body, delta_time, times_fired, datum/biological_tick/tick)
 	SHOULD_CALL_PARENT(TRUE)
-	if(!tick.valid(TRUE))
+	if(!tick || tick.body != body || !tick.valid(TRUE))
 		return FALSE
-	SEND_SIGNAL(body, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-	if(!tick.valid(TRUE))
-		return FALSE
-	body.handle_diseases()
-	if(!tick.valid(TRUE))
-		return FALSE
-	body.handle_wounds()
-	if(!tick.valid())
+	var/datum/dna/original_dna = tick.dna
+	var/datum/species/original_species = tick.species
+	var/list/original_layout = tick.organ_layout
+	var/mob/living/carbon/carbon = astype(body, /mob/living/carbon)
+	if(body.comp_lookup?[COMSIG_LIVING_BIOLOGICAL_LIFE])
+		SEND_SIGNAL(body, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
+		if(BIOLOGY_CHANGED(body.has_dna()))
+			return FALSE
+	if(!carbon || length(body.diseases))
+		body.handle_diseases()
+		if(BIOLOGY_CHANGED(body.has_dna()))
+			return FALSE
+	if(!carbon || length(carbon.all_wounds))
+		body.handle_wounds()
+		if(BIOLOGY_INTERRUPTED(body.has_dna()))
+			return FALSE
+	else if(body.stat == DEAD)
 		return FALSE
 
 	body.handle_mutations_and_radiation()
-	if(!tick.valid())
-		return FALSE
 	var/breathing_handled = process_organ_stage(body, COMSIG_LIVING_HANDLE_BREATHING, delta_time, times_fired, tick)
-	if(!tick.valid())
+	if(BIOLOGY_INTERRUPTED(body.has_dna()))
 		return FALSE
 	if(!breathing_handled)
 		body.handle_breathing(times_fired)
-	if(!tick.valid())
-		return FALSE
+		if(BIOLOGY_INTERRUPTED(body.has_dna()))
+			return FALSE
 
 	body.handle_random_events()
-	if(!tick.valid())
+	if(BIOLOGY_INTERRUPTED(body.has_dna()))
 		return FALSE
 	// Это содержимое тела, проглоченное целиком; питание обрабатывает орган.
-	body.handle_stomach()
-	if(!tick.valid())
-		return FALSE
-	body.handle_block_parry(delta_time)
-	if(!tick.valid())
-		return FALSE
+	if(!carbon || length(carbon.stomach_contents))
+		body.handle_stomach()
+		if(BIOLOGY_INTERRUPTED(body.has_dna()))
+			return FALSE
+	if(body.combat_flags & COMBAT_FLAG_ACTIVE_BLOCKING)
+		body.handle_block_parry(delta_time)
+		if(BIOLOGY_INTERRUPTED(body.has_dna()))
+			return FALSE
 	body.handle_traits()
-	if(!tick.valid())
+	if(BIOLOGY_INTERRUPTED(body.has_dna()))
 		return FALSE
+	if(!body.comp_lookup?[COMSIG_CARBON_BRAIN_EFFECTS])
+		return TRUE
 	SEND_SIGNAL(body, COMSIG_CARBON_BRAIN_EFFECTS, delta_time, times_fired, tick)
-	return tick.valid()
+	return !BIOLOGY_INTERRUPTED(body.has_dna())
 
 // Исполнитель владеет механикой; анатомия задаёт обработчик на случай отсутствия предмета.
 /datum/biology/proc/process_organ_stage(mob/living/body, stage, delta_time, times_fired, datum/biological_tick/tick)
 	if(tick?.body != body || !tick.valid())
 		return TRUE
-	var/handled = body.dispatch_life_function(stage, delta_time, times_fired, subject = tick)
-	if(handled || !tick.valid())
+	if(body.comp_lookup?[stage] && body.dispatch_life_function(stage, delta_time, times_fired, subject = tick))
 		return TRUE
 	return tick.species?.process_absent_organs(body, stage, delta_time, times_fired, tick)
 
@@ -97,23 +113,26 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 
 /datum/biology/carbon/run_biological_tick(mob/living/body, delta_time, times_fired, datum/biological_tick/tick)
 	var/mob/living/carbon/carbon = body
-	if(!tick.valid(TRUE))
+	if(!tick || tick.body != body || !tick.valid(TRUE))
 		return FALSE
+	var/datum/dna/original_dna = tick.dna
+	var/datum/species/original_species = tick.species
+	var/list/original_layout = tick.organ_layout
 	if(carbon.stat != DEAD && tick.species && !(carbon.status_flags & GODMODE) && !carbon.has_vital_organs(require_functional = TRUE, life_tick = TRUE))
 		carbon.death()
-		if(!tick.valid(TRUE))
+		if(BIOLOGY_CHANGED(carbon.dna))
 			return FALSE
 
 	if(carbon.stat != DEAD)
-		var/handled = carbon.dispatch_life_function(COMSIG_CARBON_BIOLOGY, delta_time, times_fired)
-		if(!handled && tick.valid())
-			if(carbon.dispatch_life_function(COMSIG_CARBON_METABOLISM, delta_time, times_fired))
+		var/handled = LIFE_FUNCTION_HANDLED(carbon, COMSIG_CARBON_BIOLOGY, delta_time, times_fired)
+		if(!handled)
+			if(carbon.comp_lookup?[COMSIG_CARBON_METABOLISM] && !BIOLOGY_INTERRUPTED(carbon.dna) && carbon.dispatch_life_function(COMSIG_CARBON_METABOLISM, delta_time, times_fired))
 				tick.processed |= ORGAN_TICK_METABOLIZED
-			if(tick.valid() && carbon.dispatch_life_function(COMSIG_CARBON_DIGESTION, delta_time, times_fired))
+			if(carbon.comp_lookup?[COMSIG_CARBON_DIGESTION] && !BIOLOGY_INTERRUPTED(carbon.dna) && carbon.dispatch_life_function(COMSIG_CARBON_DIGESTION, delta_time, times_fired))
 				tick.processed |= ORGAN_TICK_DIGESTED
 		if(QDELETED(carbon))
 			return FALSE
-		if(handled || !tick.valid(TRUE))
+		if(handled || BIOLOGY_CHANGED(carbon.dna))
 			// При полной замене или прерывании родительского этапа оповещаем один раз.
 			SEND_SIGNAL(carbon, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
 			return FALSE
@@ -121,72 +140,70 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 	// Реагенты обрабатываются до дыхания, каденс органов без клиента сохранён.
 	if(carbon.client || ((times_fired + carbon.life_periodic_phase) % 2 == 0))
 		process_organs(carbon, carbon.client ? delta_time : delta_time * 2, times_fired, tick)
-	if(QDELETED(carbon))
-		return FALSE
-	if(!tick.valid(TRUE))
-		SEND_SIGNAL(carbon, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-		return FALSE
+		if(BIOLOGY_CHANGED(carbon.dna))
+			if(!QDELETED(carbon))
+				SEND_SIGNAL(carbon, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
+			return FALSE
 	. = ..()
-	if(!tick.valid(TRUE))
+	// Успешный родитель уже проверил живое тело после последнего обработчика.
+	if(!. && BIOLOGY_CHANGED(carbon.dna))
 		return FALSE
 	if(carbon.stat == DEAD)
 		carbon.stop_sound_channel(CHANNEL_HEARTBEAT)
 		carbon.handle_death()
-		if(!tick.valid(TRUE))
+		if(BIOLOGY_CHANGED(carbon.dna))
 			return FALSE
 		carbon.rot()
 		return FALSE
 	if(!.)
 		return FALSE
 
-	var/blood_handled = carbon.dispatch_life_function(COMSIG_CARBON_BLOOD, delta_time, times_fired)
-	if(!tick.valid(TRUE))
-		return FALSE
+	var/blood_handled = LIFE_FUNCTION_HANDLED(carbon, COMSIG_CARBON_BLOOD, delta_time, times_fired)
 	if(!blood_handled)
 		carbon.handle_blood(delta_time, times_fired)
-	if(!tick.valid(TRUE))
+	if(BIOLOGY_CHANGED(carbon.dna))
 		return FALSE
 	if(carbon.stat != DEAD)
 		var/bodypart_result = carbon.handle_bodyparts()
-		if(!tick.valid(TRUE))
+		if(BIOLOGY_CHANGED(carbon.dna))
 			return FALSE
 		if(bodypart_result & BODYPART_LIFE_UPDATE_HEALTH)
 			carbon.updatehealth()
-	if(!tick.valid(TRUE))
-		return FALSE
+			if(BIOLOGY_CHANGED(carbon.dna))
+				return FALSE
 	carbon.update_stamina()
-	if(!tick.valid(TRUE))
+	if(BIOLOGY_CHANGED(carbon.dna))
 		return FALSE
 	carbon.update_mobility_if_dirty(times_fired)
-	if(!tick.valid(TRUE))
+	if(BIOLOGY_CHANGED(carbon.dna))
 		return FALSE
 	carbon.doSprintBufferRegen()
-	if(!tick.valid(TRUE))
-		return FALSE
-
-	if(carbon.stat != DEAD)
-		process_organ_stage(carbon, COMSIG_CARBON_BRAIN_TRAUMAS, delta_time, times_fired, tick)
-	if(!tick.valid())
+	process_organ_stage(carbon, COMSIG_CARBON_BRAIN_TRAUMAS, delta_time, times_fired, tick)
+	if(BIOLOGY_INTERRUPTED(carbon.dna))
 		return FALSE
 	if(!(tick.processed & ORGAN_TICK_METABOLIZED))
 		process_organ_stage(carbon, COMSIG_CARBON_LIVER_FAILURE, delta_time, times_fired, tick)
-	if(!tick.valid())
-		return FALSE
-	SEND_SIGNAL(carbon, COMSIG_CARBON_POST_METABOLISM, delta_time, times_fired)
-	if(!tick.valid())
-		return FALSE
+		if(BIOLOGY_INTERRUPTED(carbon.dna))
+			return FALSE
+	if(carbon.comp_lookup?[COMSIG_CARBON_POST_METABOLISM])
+		SEND_SIGNAL(carbon, COMSIG_CARBON_POST_METABOLISM, delta_time, times_fired)
+		if(BIOLOGY_INTERRUPTED(carbon.dna))
+			return FALSE
 	if(!ishuman(carbon))
 		return TRUE
 
 	var/mob/living/carbon/human/human = carbon
 	human.handle_active_genes()
-	if(!tick.valid())
-		return FALSE
 	process_organ_stage(human, COMSIG_CARBON_HEARTBEAT, delta_time, times_fired, tick)
-	if(!tick.valid())
+	if(BIOLOGY_INTERRUPTED(carbon.dna))
 		return FALSE
+	if(!human.comp_lookup?[COMSIG_CARBON_POST_BIOLOGY])
+		return TRUE
 	SEND_SIGNAL(human, COMSIG_CARBON_POST_BIOLOGY, delta_time, times_fired)
-	return tick.valid()
+	return !BIOLOGY_INTERRUPTED(carbon.dna)
+
+#undef BIOLOGY_INTERRUPTED
+#undef BIOLOGY_CHANGED
 
 // Снимок получателей создаёт DCS; каждый орган проверяет контекст перед работой.
 /datum/biology/carbon/proc/process_organs(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
@@ -195,6 +212,8 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 		return
 	if(body.stat != DEAD)
 		SEND_SIGNAL(body, COMSIG_CARBON_ORGAN_LIFE, seconds_per_tick, times_fired, tick)
+		if(body.comp_lookup?[COMSIG_CARBON_POST_ORGAN_LIFE] && tick.valid())
+			SEND_SIGNAL(body, COMSIG_CARBON_POST_ORGAN_LIFE, seconds_per_tick, times_fired, tick)
 		return
 	if(body.reagents?.has_reagent(/datum/reagent/toxin/formaldehyde, 1) || body.reagents?.has_reagent(/datum/reagent/preservahyde, 1))
 		return

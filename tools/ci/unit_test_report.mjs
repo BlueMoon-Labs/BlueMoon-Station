@@ -7,9 +7,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { canRetry, cleanRun, FAILED, failedTests, finished, PASSED, passedRetry, SKIPPED } from './dm_test_results.mjs';
 
-const PASSED = 0;
-const FAILED = 1;
 // A clock step back counts as a midnight and adds a day to one test, such times are dropped.
 const MAX_TEST_WALL = 3600;
 const SKIPPED_BY_PROFILE = 'Skipped by unit test profile';
@@ -35,39 +34,60 @@ const readJson = (file, fallback) => {
   }
 };
 
-const findFiles = (directory, name) => fs.readdirSync(directory, { withFileTypes: true })
+const findWorlds = (directory) => fs.readdirSync(directory, { withFileTypes: true })
   .flatMap((entry) => {
     const entryPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      return findFiles(entryPath, name);
+      return findWorlds(entryPath);
     }
-    return entry.name === name ? [entryPath] : [];
+    return entry.name === 'unit_tests.json' || entry.name === 'world.json' ? [directory] : [];
   });
 
 const allWorlds = new Map();
-for (const file of fs.existsSync(resultsRoot) ? findFiles(resultsRoot, 'unit_tests.json') : []) {
-  const directory = path.dirname(file);
+for (const directory of new Set(fs.existsSync(resultsRoot) ? findWorlds(resultsRoot) : [])) {
+  const results = readJson(path.join(directory, 'unit_tests.json'), null);
   allWorlds.set(path.basename(directory), {
     name: path.basename(directory),
-    results: readJson(file, {}),
-    info: readJson(path.join(directory, 'world.json'), {}),
+    results,
+    failed: failedTests(results),
+    info: readJson(path.join(directory, 'world.json'), null),
   });
 }
 const worlds = [...allWorlds.values()]
   .filter((world) => !world.name.endsWith(RETRY_SUFFIX))
   .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 
-const summary = ['## Юнит-тесты', '', '| Мир | Прошло | Упало |', '| --- | ---: | ---: |'];
+const termination = ({ info, failed }) => {
+  if (!info) return 'нет world.json';
+  if (info.timed_out) return 'таймаут';
+  if (info.signal) return 'сигнал ' + info.signal;
+  if (!finished(info)) return 'код выхода: ' + info.exit;
+  if (failed === null) return 'отсутствует или повреждён unit_tests.json';
+  if (!info.clean) return 'нет clean_run.lk';
+  return failed.length ? 'есть отказы при clean_run.lk' : 'штатно';
+};
+
+const summary = ['## Юнит-тесты', '', '| Мир | Прошло | Упало | Завершение |', '| --- | ---: | ---: | --- |'];
 const failures = [];
 const flaky = [];
+let incomplete = false;
 for (const world of worlds) {
-  const entries = Object.entries(world.results);
-  const failed = entries.filter(([, result]) => result.status === FAILED);
-  summary.push(`| ${world.name} | ${entries.filter(([, result]) => result.status === PASSED).length} | ${failed.length} |`);
+  const entries = Object.entries(world.results || {});
+  const failed = entries.filter(([, result]) => result?.status === FAILED);
   const retry = allWorlds.get(world.name + RETRY_SUFFIX);
+  const recovered = canRetry(world.info, world.failed) && passedRetry(retry?.info, world.failed, retry?.results);
+  const accepted = recovered || cleanRun(world.info, world.failed);
+  incomplete ||= !accepted;
+  let verdict = recovered ? 'прошёл при повторе' : termination(world);
+  if (retry && !recovered) {
+    const reason = !canRetry(world.info, world.failed) ? 'исходный мир нельзя повторять'
+      : cleanRun(retry.info, retry.failed) ? 'не все исходные тесты прошли' : termination(retry);
+    verdict += '; повтор не принят: ' + reason;
+  }
+  summary.push(`| ${world.name} | ${entries.filter(([, result]) => result?.status === PASSED).length} | ${failed.length} | ${verdict} |`);
   for (const [name, result] of failed) {
-    const entry = { world: world.name, name, message: result.message || '' };
-    if (retry?.results[name]?.status === PASSED) {
+    const entry = { world: world.name, name, message: typeof result.message === 'string' ? result.message : '' };
+    if (recovered) {
       flaky.push(entry);
     }
     else {
@@ -83,15 +103,13 @@ if (shards.length === 0) {
 }
 const runs = new Map();
 for (const shard of shards) {
-  for (const [name, result] of Object.entries(shard.results)) {
+  for (const [name, result] of Object.entries(shard.results || {})) {
+    if (!result || (result.status === SKIPPED && result.message === SKIPPED_BY_PROFILE)) continue;
     if (!runs.has(name)) {
       runs.set(name, []);
     }
     if (result.status === PASSED || result.status === FAILED) {
       runs.get(name).push(shard.name);
-    }
-    else if (result.message === SKIPPED_BY_PROFILE) {
-      runs.delete(name);
     }
   }
 }
@@ -128,7 +146,7 @@ const pastInitTimes = readJson(initTimesFile, {});
 const initTimes = {};
 for (const world of worlds) {
   const map = MAP_WORLD.exec(world.name)?.[1];
-  if (map && typeof world.info.init_seconds === 'number') {
+  if (map && typeof world.info?.init_seconds === 'number') {
     initTimes[map] = world.info.init_seconds;
   }
 }
@@ -156,7 +174,7 @@ console.log(text);
 
 const durations = readJson(durationsFile, {});
 for (const shard of shards) {
-  for (const [name, result] of Object.entries(shard.results)) {
+  for (const [name, result] of Object.entries(shard.results || {})) {
     if (typeof result?.wall === 'number' && result.wall >= 0 && result.wall < MAX_TEST_WALL) {
       durations[name] = Math.round(result.wall * 1000) / 1000;
     }
@@ -174,4 +192,4 @@ for (const problem of problems.slice(0, 10)) {
 if (problems.length > 10) {
   console.log(`::error title=Покрытие шардов::Всего проблем: ${problems.length}, список в сводке прогона.`);
 }
-process.exit(problems.length > 0 ? 1 : 0);
+process.exitCode = incomplete || problems.length > 0 ? 1 : 0;

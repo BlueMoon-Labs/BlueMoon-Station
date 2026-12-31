@@ -85,6 +85,7 @@
 
 /mob/living/Destroy()
 	QDEL_NULL(life_request)
+	QDEL_NULL(nested_life_request)
 	end_parry_sequence()
 	stop_active_blocking()
 	if(LAZYLEN(status_effects))

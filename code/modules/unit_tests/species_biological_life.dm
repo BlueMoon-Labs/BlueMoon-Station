@@ -166,6 +166,95 @@
 #undef TEST_ABSENT_ORGAN_STAGE
 #undef TEST_ABSENT_ORGAN_CALLED
 
+// Одиночный слушатель подключает второго на вложенный запрос. Его снятие не меняет уже начатую рассылку.
+/datum/unit_test/species_biological_life/dispatch_listeners
+	var/datum/unit_test_signal_listener/observer
+	var/stage = "test_life_listeners"
+	var/nested_result
+	var/completed = 0
+
+/datum/unit_test/species_biological_life/dispatch_listeners/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	observer = allocate(/datum/unit_test_signal_listener)
+	observer.RegisterSignal(body, stage, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+	observer.signal_enabled = FALSE
+	TEST_ASSERT(!body.dispatch_life_function(stage, 2, 1) && !observer.calls, "Вызван отключённый одиночный слушатель.")
+	observer.signal_enabled = TRUE
+	TEST_ASSERT(!body.dispatch_life_function(stage, 2, 2) && observer.calls == 1, "Наблюдение без предложения ошибочно заменило функцию.")
+	observer.UnregisterSignal(body, stage)
+	RegisterSignal(body, stage, PROC_REF(offer))
+	TEST_ASSERT(body.dispatch_life_function(stage, 2, 3, LIFE_FUNCTION_CHECK, observer) && !completed, "Проверка готовности вызвала действие или потеряла предложение.")
+	TEST_ASSERT_EQUAL(body.dispatch_life_function(stage, 2, 4, LIFE_FUNCTION_QUERY, observer), 4, "Внешняя заявка потеряла свои аргументы.")
+	TEST_ASSERT(nested_result == 5 && observer.calls == 2 && completed == 2, "При снятии второго слушателя изменился снимок вложенной рассылки.")
+	TEST_ASSERT(body.dispatch_life_function(stage, 2, 6, LIFE_FUNCTION_QUERY, observer) == 6 && observer.calls == 2 && completed == 3, "После снятия второго слушателя нарушена одиночная рассылка.")
+	UnregisterSignal(body, stage)
+	TEST_ASSERT(!body.dispatch_life_function(stage, 2, 7) && completed == 3, "Запрос без слушателей повторил последнюю функцию.")
+	observer = null
+
+/datum/unit_test/species_biological_life/dispatch_listeners/proc/offer(mob/living/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
+	SIGNAL_HANDLER
+	if(delta_time != 2 || function_signal != stage || subject != observer)
+		return
+	request.offer(src, PROC_REF(perform), stage)
+	if(times_fired == 4)
+		observer.RegisterSignal(body, stage, TYPE_PROC_REF(/datum/unit_test_signal_listener, receive))
+		nested_result = body.dispatch_life_function(stage, 2, 5, LIFE_FUNCTION_QUERY, observer)
+	else if(times_fired == 5)
+		observer.UnregisterSignal(body, stage)
+
+/datum/unit_test/species_biological_life/dispatch_listeners/proc/perform(mob/living/body, delta_time, times_fired, function_signal, datum/subject)
+	completed++
+	return times_fired
+
+/datum/unit_test/species_biological_life/nested_requests
+	var/outer_signal = "test_life_outer"
+	var/inner_signal = "test_life_inner"
+	var/list/requests = list()
+	var/datum/life_function/outer
+	var/inside = FALSE
+	var/remove_body = FALSE
+	var/completed = 0
+
+/datum/unit_test/species_biological_life/nested_requests/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	RegisterSignals(body, list(outer_signal, inner_signal), PROC_REF(offer))
+	for(var/index in 1 to 8)
+		TEST_ASSERT_EQUAL(body.dispatch_life_function(outer_signal, 2, index, LIFE_FUNCTION_QUERY), 17, "Вложенная заявка испортила ответ внешнего исполнителя.")
+	TEST_ASSERT_EQUAL(completed, 8, "При вложенной проверке потеряны или продублированы заявки.")
+	TEST_ASSERT_EQUAL(length(requests), 2, "Повторный вложенный вызов каждый раз создаёт новую заявку.")
+	for(var/datum/life_function/request as anything in requests)
+		TEST_ASSERT(!QDELETED(request) && !request.collecting && !length(request.offers), "Свободная заявка сохраняет исполнителя или уже удалена.")
+	remove_body = TRUE
+	TEST_ASSERT_NULL(body.dispatch_life_function(outer_signal, 2, 9, LIFE_FUNCTION_QUERY), "Удалённое во вложенном вызове тело вернуло ответ.")
+	TEST_ASSERT(QDELETED(body) && completed == 8, "Внешняя функция выполнилась после удаления тела.")
+	for(var/datum/life_function/request as anything in requests)
+		TEST_ASSERT(QDELETED(request) && !length(request.offers), "Активная заявка пережила владельца или удерживает исполнителей.")
+	requests.Cut()
+	outer = null
+
+/datum/unit_test/species_biological_life/nested_requests/proc/offer(mob/living/body, delta_time, times_fired, function_signal, datum/life_function/request)
+	SIGNAL_HANDLER
+	requests |= request
+	if(function_signal == outer_signal)
+		outer = request
+		request.offer(src, PROC_REF(perform), "outer", check = PROC_REF(ready))
+	else if(request != outer && inside)
+		request.offer(src, PROC_REF(perform), "inner")
+
+/datum/unit_test/species_biological_life/nested_requests/proc/ready(mob/living/body)
+	inside = TRUE
+	var/result = body.dispatch_life_function(inner_signal, 2, 1, LIFE_FUNCTION_QUERY)
+	inside = FALSE
+	return result == 11 || remove_body
+
+/datum/unit_test/species_biological_life/nested_requests/proc/perform(mob/living/body, delta_time, times_fired, function_signal)
+	if(function_signal == inner_signal)
+		if(remove_body)
+			qdel(body)
+		return 11
+	completed++
+	return 17
+
 /datum/unit_test/species_biological_life/dispatch_layout_change
 	var/change_context = FALSE
 	var/lose_species = FALSE
@@ -218,6 +307,61 @@
 	performed++
 	body.adjustToxLoss(7, TRUE, TRUE)
 
+// Во время проверки готовности ссылка на вид ещё может существовать после его удаления.
+/datum/unit_test/species_biological_life/dispatch_deleted_species
+	var/performed = 0
+
+/datum/unit_test/species_biological_life/dispatch_deleted_species/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/species/installed = body.dna.species
+	var/datum/species/temporary = new /datum/species/human
+	var/stage = "test_biological_dispatch_deleted_species"
+	RegisterSignal(body, stage, PROC_REF(offer_function))
+	// Изолируем удаление от смены ДНК, схемы и подписок настоящего вида.
+	body.dna.species = temporary
+	var/datum/biological_tick/tick = allocate(/datum/biological_tick, body)
+	GLOB.default_carbon_biology.process_organ_stage(body, stage, 2, 1, tick)
+	var/interrupted = QDELETED(temporary) && body.dna.species == temporary && !tick.valid()
+	body.dna.species = installed
+	if(!QDELETED(temporary))
+		qdel(temporary)
+	TEST_ASSERT(interrupted, "Проверка не удалила вид с сохранением исходной ссылки.")
+	TEST_ASSERT_EQUAL(performed, 0, "Функция удалённого вида выполнилась после проверки готовности.")
+
+/datum/unit_test/species_biological_life/dispatch_deleted_species/proc/offer_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request)
+	SIGNAL_HANDLER
+	request.offer(src, PROC_REF(perform_function), "test_deleted_species", check = PROC_REF(delete_species))
+
+/datum/unit_test/species_biological_life/dispatch_deleted_species/proc/delete_species(mob/living/carbon/body, function_signal, datum/subject)
+	qdel(body.dna.species)
+	return TRUE
+
+/datum/unit_test/species_biological_life/dispatch_deleted_species/proc/perform_function(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	performed++
+
+/datum/unit_test/species_biological_life/physical_layout_change
+	var/completed = 0
+
+/datum/unit_test/species_biological_life/physical_layout_change/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	RegisterSignal(body, COMSIG_CARBON_POST_PHYSICAL_LIFE, PROC_REF(on_complete))
+	TEST_ASSERT(body.PhysicalLife(2, 1) && completed == 1, "Не завершилась контрольная физическая стадия.")
+	RegisterSignal(body, COMSIG_LIVING_PHYSICAL_LIFE, PROC_REF(change_layout))
+	var/list/previous = body.dna.species.organ_layout
+	var/finished = body.PhysicalLife(2, 2)
+	TEST_ASSERT(previous != body.dna.species.organ_layout, "Слушатель не изменил схему органов.")
+	TEST_ASSERT(!finished && completed == 1, "После смены анатомии продолжилась физическая стадия старой схемы.")
+	UnregisterSignal(body, COMSIG_LIVING_PHYSICAL_LIFE)
+	TEST_ASSERT(body.PhysicalLife(2, 3) && completed == 2, "Новая схема не получила следующую физическую стадию.")
+
+/datum/unit_test/species_biological_life/physical_layout_change/proc/change_layout(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	body.dna.species.set_organ_socket(ORGAN_SLOT_APPENDIX, null)
+
+/datum/unit_test/species_biological_life/physical_layout_change/proc/on_complete(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	completed++
+
 /obj/item/organ/test_biological_life
 	name = "test biological organ"
 	slot = "test_biological_life"
@@ -236,14 +380,68 @@
 	death_ticks++
 	return ..()
 
+// Болезни и раны работают и после смерти. Проглоченные предметы обрабатываются только при жизни.
+/mob/living/carbon/human/biology_stage_spy
+	var/list/observed_stages = list()
+	var/die_during_diseases = FALSE
+
+/mob/living/carbon/human/biology_stage_spy/handle_diseases()
+	observed_stages += "diseases"
+	. = ..()
+	if(die_during_diseases)
+		death()
+
+/mob/living/carbon/human/biology_stage_spy/handle_wounds()
+	observed_stages += "wounds"
+	return ..()
+
+/mob/living/carbon/human/biology_stage_spy/handle_stomach()
+	observed_stages += "stomach"
+	return ..()
+
+/mob/living/carbon/human/biology_stage_spy/handle_block_parry(seconds = 1)
+	// У тестового тела нет предмета с параметрами блока. Проверяем только вход и длительность.
+	observed_stages += "block-[seconds]"
+
+/datum/unit_test/species_biological_life/conditional_stages/Run()
+	var/mob/living/carbon/human/biology_stage_spy/body = allocate(/mob/living/carbon/human/biology_stage_spy)
+	var/datum/disease/disease = allocate(/datum/disease)
+	disease.infectivity = 0
+	body.diseases += disease
+	var/datum/wound/wound = allocate(/datum/wound)
+	LAZYADD(body.all_wounds, wound)
+	var/obj/item/pen/swallowed = allocate(/obj/item/pen, body)
+	body.add_to_stomach(swallowed)
+	body.combat_flags |= COMBAT_FLAG_ACTIVE_BLOCKING
+	var/live = body.BiologicalLife(2, 1)
+	body.combat_flags &= ~COMBAT_FLAG_ACTIVE_BLOCKING
+	TEST_ASSERT(live && body.observed_stages.Join(",") == "diseases,wounds,stomach,block-2", "Изменились порядок или длительность активных стадий.")
+	body.observed_stages.Cut()
+	body.die_during_diseases = TRUE
+	TEST_ASSERT(!body.BiologicalLife(2, 2) && body.stat == DEAD && body.observed_stages.Join(",") == "diseases,wounds", "При смерти на стадии болезней потеряна обработка раны или продолжены живые стадии.")
+	body.diseases -= disease
+	LAZYREMOVE(body.all_wounds, wound)
+	body.observed_stages.Cut()
+	TEST_ASSERT(!body.BiologicalLife(2, 3) && !length(body.observed_stages), "Пустые стадии возобновили живой цикл после смерти.")
+
+/datum/unit_test/species_biological_life/foreign_tick/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	var/datum/biological_tick/tick = allocate(/datum/biological_tick, other)
+	TEST_ASSERT(!GLOB.default_living_biology.run_biological_tick(body, 2, 1, tick), "Общая физиология приняла снимок другого тела.")
+	TEST_ASSERT(!GLOB.default_carbon_biology.run_biological_tick(body, 2, 1, tick), "Органная стадия приняла снимок другого тела.")
+	TEST_ASSERT(tick.valid() && tick.body == other && !tick.processed, "Отклонение чужого вызова изменило исходный снимок.")
+
 /datum/unit_test/species_biological_life/stage_order
 	var/list/stages = list()
+	var/tick_reference
 
 /datum/unit_test/species_biological_life/stage_order/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	RegisterSignals(body, list(COMSIG_CARBON_METABOLISM, COMSIG_LIVING_HANDLE_BREATHING), PROC_REF(offer_stage))
 	RegisterSignal(body, COMSIG_CARBON_ORGAN_LIFE, PROC_REF(observe_organs))
 	TEST_ASSERT(body.BiologicalLife(2, body.life_periodic_phase), "Обычный биологический тик оборвался.")
+	TEST_ASSERT(tick_reference && !istype(locate(tick_reference), /datum/biological_tick), "После выхода из биологического цикла осталась сильная ссылка на снимок тика.")
 	TEST_ASSERT_EQUAL(length(stages), 3, "Биологическая стадия была пропущена или выполнена повторно.")
 	TEST_ASSERT_EQUAL(stages[1], COMSIG_CARBON_METABOLISM, "Обмен веществ должен предшествовать органной стадии и дыханию.")
 	TEST_ASSERT_EQUAL(stages[2], COMSIG_CARBON_ORGAN_LIFE, "Органы должны обрабатываться после замены обмена веществ и до дыхания.")
@@ -258,6 +456,7 @@
 
 /datum/unit_test/species_biological_life/stage_order/proc/observe_organs(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
 	SIGNAL_HANDLER
+	tick_reference = REF(tick)
 	stages += COMSIG_CARBON_ORGAN_LIFE
 
 // Поздний слушатель уже входит в снимок DCS, когда ранний меняет контекст тела.
@@ -265,6 +464,7 @@
 	abstract_type = /datum/unit_test/species_biological_life/context_change
 	var/replace_dna = FALSE
 	var/datum/dna/replacement
+	var/completed_stages = 0
 
 /datum/unit_test/species_biological_life/context_change/species
 
@@ -280,6 +480,7 @@
 		replacement.species = original_dna.species
 		replacement.delete_species = FALSE
 	RegisterSignal(body, COMSIG_CARBON_ORGAN_LIFE, PROC_REF(change_context))
+	RegisterSignal(body, COMSIG_CARBON_POST_ORGAN_LIFE, PROC_REF(observe_completion))
 	var/obj/item/organ/test_biological_life/organ = allocate(/obj/item/organ/test_biological_life)
 	TEST_ASSERT(organ.Insert(body), "Не удалось установить поздний орган.")
 	var/times_fired = body.life_periodic_phase
@@ -288,10 +489,16 @@
 	if(replace_dna)
 		body.dna = original_dna
 	TEST_ASSERT(!life_result, "Старый биологический тик продолжился после смены контекста.")
+	TEST_ASSERT_EQUAL(completed_stages, 0, "Завершающая стадия органов получила снимок прежнего тела.")
 	TEST_ASSERT_EQUAL(length(organ.life_ticks), 0, "Поздний орган получил тик прежней ДНК или вида.")
 	TEST_ASSERT(organ.installed_in(body), "Смена контекста потеряла пересаженный орган.")
 	body.BiologicalLife(2, times_fired + 2)
 	TEST_ASSERT_EQUAL(length(organ.life_ticks), 1, "После смены контекста орган не вернулся к обработке со следующего тика.")
+	TEST_ASSERT_EQUAL(completed_stages, 1, "Завершающая стадия не восстановилась со следующего тика.")
+
+/datum/unit_test/species_biological_life/context_change/proc/observe_completion(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	completed_stages++
 
 /datum/unit_test/species_biological_life/context_change/proc/change_context(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)
 	SIGNAL_HANDLER
@@ -479,6 +686,55 @@
 	SEND_SIGNAL(body, COMSIG_CARBON_BRAIN_EFFECTS, 2, 1, tick)
 	TEST_ASSERT_NULL(mood.mood_events["brain_damage"], "Ксеноморф получил человеческие симптомы повреждения мозга.")
 
+/datum/unit_test/species_biological_life/trauma_subscription/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/brain = body.get_trauma_brain()
+	TEST_ASSERT(brain && !length(brain.traumas), "У контрольного тела нет здорового мозга.")
+	TEST_ASSERT(!body.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS], "Мозг без травм вызывает пустой опрос исполнителей каждый тик.")
+	var/obj/item/organ/test_physiology_core/core = allocate(/obj/item/organ/test_physiology_core)
+	TEST_ASSERT(core.Insert(body), "Не удалось установить альтернативного исполнителя.")
+	body.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
+	TEST_ASSERT_EQUAL(core.calls[COMSIG_CARBON_BRAIN_TRAUMAS], 1, "Без травм тела потеряна сторонняя функция.")
+	var/datum/brain_trauma/test_biological_life/first = body.gain_trauma(/datum/brain_trauma/test_biological_life)
+	var/datum/brain_trauma/unit_test_counter/second = body.gain_trauma(/datum/brain_trauma/unit_test_counter)
+	TEST_ASSERT(first && second, "Не удалось выдать две независимые травмы.")
+	body.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 2)
+	TEST_ASSERT(core.calls[COMSIG_CARBON_BRAIN_TRAUMAS] == 2 && !first.life_ticks && !second.life_ticks, "Мозг отобрал приоритет у действующего органа или продублировал его работу.")
+	core.organ_flags |= ORGAN_FAILING
+	body.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 3)
+	TEST_ASSERT(first.life_ticks == 1 && second.life_ticks == 1, "При отказе исполнителя мозг не обработал каждую травму ровно раз.")
+	qdel(first)
+	body.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 4)
+	TEST_ASSERT_EQUAL(second.life_ticks, 2, "Удаление первой травмы отключило оставшуюся.")
+	qdel(second)
+	core.organ_flags &= ~ORGAN_FAILING
+	body.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 5)
+	TEST_ASSERT_EQUAL(core.calls[COMSIG_CARBON_BRAIN_TRAUMAS], 3, "Лечение последней травмы сняло чужую подписку.")
+	core.Remove(TRUE)
+	TEST_ASSERT(!body.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS], "После лечения последней травмы остался пустой обработчик.")
+
+/datum/unit_test/species_biological_life/trauma_transfer/Run()
+	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
+	var/datum/brain_trauma/test_biological_life/trauma = donor.gain_trauma(/datum/brain_trauma/test_biological_life)
+	TEST_ASSERT_NOTNULL(trauma, "Не удалось подготовить перенос травмы.")
+	var/obj/machinery/self_actualization_device/device = allocate(/obj/machinery/self_actualization_device)
+	var/list/detached = device.detach_traumas(donor)
+	allocated |= trauma
+	TEST_ASSERT(!donor.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS] && !trauma.owner, "Снятие травм оставило обработчик на доноре.")
+	device.restore_traumas(recipient, detached)
+	recipient.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
+	TEST_ASSERT(trauma.life_ticks == 1 && trauma.owner == recipient, "Восстановленная устройством травма потеряла тик нового владельца.")
+	var/obj/item/organ/brain/brain = recipient.get_trauma_brain()
+	TEST_ASSERT(brain.Remove(TRUE, TRUE) == recipient, "Не удалось извлечь мозг после восстановления травмы.")
+	allocated |= brain
+	TEST_ASSERT(!recipient.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS] && !trauma.owner, "Извлечённый мозг сохранил подписку или владельца травмы.")
+	TEST_ASSERT(brain.Insert(donor, special = TRUE, no_id_transfer = TRUE, drop_if_replaced = FALSE), "Не удалось пересадить мозг с травмой.")
+	donor.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 2)
+	TEST_ASSERT(trauma.life_ticks == 2 && trauma.owner == donor, "После пересадки потерян или удвоен тик травмы.")
+	qdel(brain)
+	TEST_ASSERT(QDELETED(trauma) && !donor.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS], "Удалённый мозг оставил травму или её обработчик.")
+
 /datum/unit_test/species_biological_life/failing_brain_trauma/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	var/obj/item/organ/brain/brain = body.get_trauma_brain()
@@ -505,6 +761,7 @@
 	TEST_ASSERT(interface.prepare_starting_item(body) && body.install_consciousness_carrier(device, FALSE), "Не удалось подготовить и установить ММИ с физическим мозгом.")
 	var/obj/item/organ/brain/brain = device.brain
 	TEST_ASSERT(brain.linked_body == body && !brain.owner && brain.loc == device, "ММИ не подключил вложенный мозг к шасси.")
+	TEST_ASSERT(!body.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS], "ММИ подключил обработчик травм пустого мозга.")
 	var/datum/brain_trauma/test_biological_life/trauma = brain.gain_trauma(/datum/brain_trauma/test_biological_life)
 	TEST_ASSERT_NOTNULL(trauma, "Не удалось подготовить травму вложенного мозга.")
 	var/times_fired = body.life_periodic_phase
@@ -512,11 +769,14 @@
 	TEST_ASSERT(trauma.life_ticks == 1 && trauma.owner == body, "Вложенный мозг не получил обработку травмы своего шасси.")
 	TEST_ASSERT_EQUAL(body.remove_consciousness_carrier(FALSE), device, "Не удалось извлечь ММИ с травмой.")
 	TEST_ASSERT(!brain.linked_body && !trauma.owner, "После извлечения травма сохранила связь с прежним телом.")
+	TEST_ASSERT(!body.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS], "Извлечённый ММИ остался подписан на прежнее шасси.")
 	body.BiologicalLife(2, times_fired + 2)
 	TEST_ASSERT_EQUAL(trauma.life_ticks, 1, "Извлечённый ММИ продолжил получать тик прежнего тела.")
 	TEST_ASSERT(body.install_consciousness_carrier(device, FALSE) && body.revive(), "Не удалось вернуть ММИ и оживить шасси.")
 	body.BiologicalLife(2, times_fired + 4)
 	TEST_ASSERT(trauma.life_ticks == 2 && trauma.owner == body, "После повторной установки потеряна травма вложенного мозга или удвоен её тик.")
+	qdel(trauma)
+	TEST_ASSERT(!body.comp_lookup?[COMSIG_CARBON_BRAIN_TRAUMAS] && body.get_trauma_brain() == brain, "Лечение в ММИ оставило пустую подписку или отключило сам мозг.")
 
 /datum/unit_test/species_biological_life/interrupted_alien_burst
 	abstract_type = /datum/unit_test/species_biological_life/interrupted_alien_burst

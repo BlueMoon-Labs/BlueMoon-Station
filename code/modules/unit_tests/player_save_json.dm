@@ -485,7 +485,11 @@
 	prefs.character_presets = list(
 		"Legacy" = list("job_preferences" = list(), "all_quirks" = list("Глаза с Повышенной Светимостью"), "loadout" = list()),
 		"Full" = list("job_preferences" = list(), "all_quirks" = list("Глаза с Повышенной Светимостью"), "organ_mods" = list(), "implant_mods" = list("subdermal_armor" = TRUE), "loadout" = list()),
+		"Missing" = list("job_preferences" = list(), "loadout" = list()),
+		"Broken" = list("job_preferences" = list(), "all_quirks" = "invalid", "loadout" = list()),
+		"Empty" = list("job_preferences" = list(), "all_quirks" = list(), "loadout" = list(), "organ_mods" = list(ORGAN_SLOT_BREATHING_TUBE = "legacy")),
 	)
+	prefs.active_character_preset = "Missing"
 	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE), "Не записан синтетический корень настроек.")
 	TEST_ASSERT(prefs.save_character(TRUE, TRUE, update_active_preset = FALSE), "Не записан синтетический слот.")
 	var/savefile/seed = prefs.open_player_save("/character1")
@@ -496,6 +500,10 @@
 	TEST_ASSERT(prefs.load_character(1, TRUE), "Старый слот не загружен.")
 	TEST_ASSERT_EQUAL(prefs.organ_mods[ORGAN_SLOT_EYES], "kiroshi", "Санитизация удалила старую оптику до миграции.")
 	TEST_ASSERT(prefs.implant_mods["breathing_tube"] && !prefs.implant_mods["kiroshi_optics"], "Старые ключи органов не перенесены при загрузке.")
+	TEST_ASSERT(!prefs.active_character_preset && !prefs.character_presets["Missing"] && !prefs.character_presets["Broken"], "Миграция сделала повреждённый пресет допустимым или оставила его активным.")
+	var/list/empty_preset = prefs.character_presets["Empty"]
+	var/list/empty_implants = empty_preset?["implant_mods"]
+	TEST_ASSERT(empty_implants?["breathing_tube"], "Пустой список квирков помешал переносу старой трубки.")
 	var/list/preset = prefs.character_presets["Legacy"]
 	var/list/preset_organs = preset?["organ_mods"]
 	TEST_ASSERT_EQUAL(preset_organs?[ORGAN_SLOT_EYES], "glow", "Пресет не получил собственную миграцию органного бюджета.")
@@ -548,6 +556,22 @@
 	TEST_ASSERT(prefs.save_character(TRUE, TRUE, update_active_preset = FALSE) && prefs.load_character(1, TRUE), "Не удалось повторно загрузить обновлённый слот.")
 	free = prefs.character_presets["Free"]
 	TEST_ASSERT(prefs.implant_mods["power_saving"] && !prefs.implant_mods["coolant_generator"] && !length(free?["implant_mods"]), "Загрузка вернула демонтированные генераторы.")
+
+/datum/unit_test/player_save_json/body_mod_migration_notices/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.all_quirks = list(/datum/quirk/hungry::name, "Эффективное Энергопотребление")
+	prefs.character_presets = list(
+		"Free" = list("job_preferences" = list(), "all_quirks" = list("Эффективное Энергопотребление"), "loadout" = list()),
+		"Full" = list("job_preferences" = list(), "all_quirks" = list("Генератор Хладагента"), "implant_mods" = list("subdermal_armor" = TRUE), "loadout" = list()),
+	)
+	var/list/notices = prefs.update_character(99)
+	var/list/free = prefs.character_presets["Free"]
+	var/list/free_modules = free["implant_mods"]
+	TEST_ASSERT(free_modules?["power_saving"] && !prefs.implant_mods["power_saving"], "Пресет должен получить модуль независимо от несовместимого квирка слота.")
+	TEST_ASSERT_EQUAL(length(notices), 2, "Ожидаются два отказа: конфликт слота и бюджет пресета.")
+	TEST_ASSERT(findtext(notices[1], /datum/quirk/hungry::name) && findtext(notices[2], "Full") && findtext(notices[2], "очков"), "В отказе потеряна причина или имя пресета.")
+	TEST_ASSERT(!length(prefs.update_character(99)), "Повторный проход по перенесённым данным снова выдал предупреждение.")
 
 /datum/unit_test/player_save_json/pda_album_migration
 	var/fixture_directory

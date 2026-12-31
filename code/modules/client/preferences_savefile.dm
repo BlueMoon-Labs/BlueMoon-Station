@@ -598,21 +598,19 @@
 		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
+	// У повреждённого пресета нет списка квирков, у допустимого он может быть пустым.
+	sanitize_character_presets()
 	if(current_version < 100)
 		organ_mods = SANITIZE_LIST(organ_mods)
 		implant_mods = SANITIZE_LIST(implant_mods)
 		// Старые органы переносим и без квирков. Отсутствующее поле заполнит load_character().
-		migrate_legacy_body_mods(SANITIZE_LIST(all_quirks), current_version = current_version)
+		. = migrate_legacy_body_mods(SANITIZE_LIST(all_quirks), current_version = current_version)
 		// Каждый пресет хранит независимый набор органов и собственный остаток бюджета.
-		if(islist(character_presets))
-			for(var/preset_name in character_presets)
-				var/list/preset = character_presets[preset_name]
-				if(!islist(preset))
-					continue
-				preset["all_quirks"] = SANITIZE_LIST(preset["all_quirks"])
-				preset["organ_mods"] = SANITIZE_LIST(preset["organ_mods"])
-				preset["implant_mods"] = SANITIZE_LIST(preset["implant_mods"])
-				migrate_legacy_body_mods(preset["all_quirks"], preset["organ_mods"], preset["implant_mods"], current_version)
+		for(var/preset_name in character_presets)
+			var/list/preset = character_presets[preset_name]
+			var/list/rejected = migrate_legacy_body_mods(preset["all_quirks"], preset["organ_mods"], preset["implant_mods"], current_version)
+			for(var/reason in rejected)
+				LAZYADD(., "Пресет «[preset_name]»: [reason]")
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -2395,10 +2393,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "loadout_enabled", loadout_enabled)
 	// BLUEMOON ADD END
 
-	//try to fix any outdated data if necessary
-	//preference updating will handle saving the updated data for us.
+	var/list/migration_notices
 	if(needs_update >= 0)
-		update_character(needs_update, S, document)		//needs_update == savefile_version if we need an update (positive integer)
+		migration_notices = update_character(needs_update, S, document)
+	else
+		sanitize_character_presets()
 	sanitize_body_mods()
 	drop_locked_body_mods()
 
@@ -2770,7 +2769,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	splurt_character_pref_load(S, document)
 
 	bluemoon_character_pref_load(S, document)
-	sanitize_character_presets()
 	loadout_slot = sanitize_num_clamp(loadout_slot, LOADOUT_PRESET_SLOT, MAXIMUM_LOADOUT_SAVES, active_character_preset ? LOADOUT_PRESET_SLOT : initial(loadout_slot), TRUE)
 	if(restore_preset_loadout && active_character_preset)
 		var/list/active_preset = character_presets[active_character_preset]
@@ -2781,6 +2779,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	load_tattoo_prefs(S, document) // BLUEMOON ADD - загрузка татуировок
 	if(!provided)
 		character_setup_ui?.record_saved_state()
+		if(length(migration_notices) && parent && (!parent.prefs || parent.prefs == src))
+			to_chat(parent, span_warning("Слот [slot]. Не удалось перенести особенности в модули:<br>[html_encode(jointext(migration_notices, "; "))]"))
 
 	if(parent?.prefs == src)
 		parent.tgui_panel?.emotes_send_list()

@@ -82,6 +82,9 @@
 #define VV_HK_FIND_CLIENT_REFS "findclientrefs"
 #define VV_HK_REFCOUNT_MONITOR "refcountmonitor"
 
+// /datum/physiology
+#define VV_HK_PHYSIOLOGY_SOURCES "physiology_sources"
+
 // /datum/gas_mixture
 #define VV_HK_SET_MOLES "set_moles"
 #define VV_HK_EMPTY "empty"

@@ -43,6 +43,9 @@
 	///times_fired последнего ВХОДА в Life(). Нужен, чтобы троттл начислял долг
 	///времени и за те фаеры, которые бакет пропустил мимо Life() целиком.
 	var/life_last_fire = 0
+	// Две свободные заявки для обычного и вложенного вызова. Более глубокие вызовы освобождают излишек при возврате.
+	var/tmp/datum/life_function/life_request
+	var/tmp/datum/life_function/nested_life_request
 	///Подпись входов update_mobility() на момент прошлого кэтч-олла в Life.
 	///Пустая строка = пересчитать (см. update_mobility_if_dirty).
 	var/cached_mobility_signature = ""

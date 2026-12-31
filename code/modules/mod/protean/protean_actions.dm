@@ -59,9 +59,12 @@
 
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
-	desc = "Восстановить органы и конечности внутри MOD за 6 единиц металла."
 	button_icon_state = "health"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_heal)
+
+/datum/action/protean/heal/New(Target)
+	. = ..()
+	desc = "Восстановить органы и конечности внутри MOD за [PROTEAN_REBUILD_COST] ед. металла."
 
 /datum/action/protean/lock
 	name = "Блокировка MOD"

@@ -264,6 +264,120 @@
 	qdel(body)
 	TEST_ASSERT(QDELETED(brain) && !brain.shadowwalk && QDELETED(walk), "Удаление тела оставило мозг с заклинанием кошмара.")
 
+/datum/unit_test/species_effects_lifecycle/nightmare_heart_transfer
+	var/mob/living/carbon/human/recipient
+	var/obj/item/organ/heart/nightmare/heart
+	var/transferred = FALSE
+
+/datum/unit_test/species_effects_lifecycle/nightmare_heart_transfer/proc/transfer_heart(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, COMSIG_LIVING_REVIVE)
+	transferred = heart.Remove(TRUE) && heart.Insert(recipient, TRUE, FALSE)
+
+/datum/unit_test/species_effects_lifecycle/nightmare_heart_transfer/proc/finish_heart_cycle(mob/living/carbon/human/body)
+	// Порог уже пройден, поэтому освещение тестовой клетки не влияет на проверку пересадки.
+	heart.respawn_progress = INFINITY
+	var/datum/biological_tick/tick = new(body)
+	GLOB.default_carbon_biology.process_organs(body, SSmobs.wait / (1 SECONDS), 1, tick)
+	qdel(tick)
+
+/datum/unit_test/species_effects_lifecycle/nightmare_heart_transfer/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/shadow/nightmare)
+	heart = body.getorganslot(ORGAN_SLOT_HEART)
+	TEST_ASSERT(istype(heart), "Кошмар не получил сердце тьмы.")
+	recipient = allocate(/mob/living/carbon/human)
+	var/datum/species/original = recipient.dna.species
+	recipient.mind_initialize()
+	var/datum/mind/person = recipient.mind
+	allocated += person
+	var/obj/item/organ/brain/brain = recipient.getorganslot(ORGAN_SLOT_BRAIN)
+	body.death()
+	TEST_ASSERT_EQUAL(body.stat, DEAD, "Сердце должно начать оживление в мёртвом теле.")
+	RegisterSignal(body, COMSIG_LIVING_REVIVE, PROC_REF(transfer_heart))
+	finish_heart_cycle(body)
+	TEST_ASSERT(transferred && heart.owner == recipient && recipient.getorganslot(ORGAN_SLOT_HEART) == heart, "Пересадка сердца во время оживления не сохранилась.")
+	TEST_ASSERT_EQUAL(recipient.dna.species, original, "Оживление прежнего владельца сердца превратило получателя в тень.")
+	heart.ui_action_click(recipient)
+	var/obj/item/light_eater/blade = heart.blade
+	TEST_ASSERT(!QDELETED(blade), "Пересаженное сердце не выдало клинок.")
+	recipient.death()
+	TEST_ASSERT_EQUAL(recipient.stat, DEAD, "Получатель должен умереть до собственного оживления.")
+	finish_heart_cycle(recipient)
+	TEST_ASSERT(recipient.stat != DEAD && recipient.dna.species.id == SPECIES_SHADOW, "При собственной смерти получатель не ожил в облике тени.")
+	TEST_ASSERT(heart.installed_in(recipient) && heart.blade == blade && !QDELETED(blade), "При превращении в тень потеряно физическое сердце или его клинок.")
+	TEST_ASSERT(person.current == recipient && recipient.mind == person && recipient.getorganslot(ORGAN_SLOT_BRAIN) == brain, "При превращении в тень сменился мозг или разум получателя.")
+	allocated += heart
+	TEST_ASSERT(heart.Remove(TRUE) && QDELETED(blade), "После извлечения сердца сохранился клинок.")
+
+/datum/unit_test/species_effects_lifecycle/shadow_walk/proc/enter_shadow(mob/living/carbon/human/body, obj/effect/proc_holder/spell/targeted/shadowwalk/walk)
+	var/turf/spot = get_turf(body)
+	var/atom/movable/lighting_object/temporary
+	if(!spot.lighting_object)
+		temporary = new(spot)
+	var/light_before = spot.dynamic_lumcount
+	spot.dynamic_lumcount = -1
+	walk.cast(list(body), body)
+	spot.dynamic_lumcount = light_before
+	qdel(temporary)
+	return astype(body.loc, /obj/effect/dummy/phased_mob/shadow)
+
+/datum/unit_test/species_effects_lifecycle/shadow_walk/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.set_species(/datum/species/shadow/nightmare)
+	var/obj/item/organ/brain/nightmare/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/effect/proc_holder/spell/targeted/shadowwalk/independent = allocate(/obj/effect/proc_holder/spell/targeted/shadowwalk)
+	body.AddSpell(independent)
+	var/obj/effect/dummy/phased_mob/shadow/shade = enter_shadow(body, brain.shadowwalk)
+	TEST_ASSERT(shade?.jaunter == body, "Кошмар не вошёл в тень.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(QDELETED(shade) && isturf(body.loc) && !QDELETED(body) && !(shade in SSobj.processing), "Человек остался в тени после снятия создавшего её заклинания.")
+	body.set_species(/datum/species/shadow/nightmare)
+	shade = enter_shadow(body, independent)
+	TEST_ASSERT(shade?.jaunter == body, "Стороннее хождение в тени не сработало.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(!QDELETED(shade) && body.loc == shade && independent.action.owner == body, "Смена вида прервала независимое хождение в тени.")
+	body.forceMove(run_loc_floor_top_right)
+	shade.process()
+	TEST_ASSERT(QDELETED(shade) && !shade.jaunter && body.loc == run_loc_floor_top_right, "Обработка пустой тени вернула персонажа назад или оставила ссылку.")
+	shade = enter_shadow(body, independent)
+	TEST_ASSERT(shade?.jaunter == body, "Не удалось повторно войти в тень.")
+	body.forceMove(run_loc_floor_bottom_left)
+	qdel(independent)
+	TEST_ASSERT(QDELETED(shade) && !shade.jaunter && body.loc == run_loc_floor_bottom_left, "После внешнего выхода тень вернула персонажа на прежний тайл или сохранила ссылку.")
+	body.set_species(/datum/species/shadow/nightmare)
+	brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	shade = enter_shadow(body, brain.shadowwalk)
+	TEST_ASSERT(shade?.jaunter == body, "Не удалось подготовить удаление кошмара в тени.")
+	qdel(body)
+	for(var/attempt in 1 to 5)
+		if(QDELETED(shade))
+			break
+		sleep(world.tick_lag)
+	TEST_ASSERT(QDELETED(shade) && !shade.jaunter && !body.loc && !(shade in SSobj.processing), "Удаление кошмара оставило тень на обработке или вернуло тело в мир.")
+
+/datum/unit_test/species_effects_lifecycle/shadow_walk/nullspace/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	body.set_species(/datum/species/shadow/nightmare)
+	var/obj/item/organ/brain/nightmare/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/effect/dummy/phased_mob/shadow/shade = enter_shadow(body, brain.shadowwalk)
+	TEST_ASSERT(shade?.jaunter == body, "Не удалось подготовить выход из тени вне карты.")
+	allocated += shade
+	shade.moveToNullspace()
+	shade.process()
+	TEST_ASSERT(!QDELETED(body) && body.mind == person && person.current == body && brain.installed_in(body), "Потеря тайла тенью уничтожила персонажа, разум или его мозг.")
+	TEST_ASSERT(QDELETED(shade) && !shade.jaunter && !body.loc && !(shade in SSobj.processing), "При потере тайла тень оставила пассажира внутри или продолжила обработку.")
+	body.forceMove(run_loc_floor_top_right)
+	shade = enter_shadow(body, brain.shadowwalk)
+	TEST_ASSERT(shade?.jaunter == body, "Персонаж не смог повторно войти в тень после возвращения на карту.")
+	allocated += shade
+	shade.moveToNullspace()
+	qdel(brain.shadowwalk)
+	TEST_ASSERT(QDELETED(shade) && !QDELETED(body) && !body.loc && person.current == body && body.mind == person && !brain.shadowwalk, "Отзыв заклинания вне карты уничтожил тело или сохранил тень.")
+
 /datum/unit_test/species_effects_lifecycle/shadow_nested/proc/change_again(mob/living/carbon/human/body, datum/species/gained)
 	SIGNAL_HANDLER
 	if(istype(gained, /datum/species/shadow))
@@ -454,13 +568,16 @@
 	body.Paralyze(5 SECONDS)
 	var/datum/status_effect/incapacitating/paralyzed/external_paralysis = body.IsParalyzed()
 	var/external_paralysis_until = external_paralysis.duration
-	body.chimera_regenerate()
+	var/datum/species/mammal/xenochimera/form = body.dna.species
+	var/datum/component/chimera_regeneration/regen = form.begin_regeneration(body)
+	var/timer = regen.regen_timer
+	body.set_species(/datum/species/mammal/xenochimera)
+	TEST_ASSERT(body.GetComponent(/datum/component/chimera_regeneration) == regen && regen.regen_timer == timer, "Повторный выбор ксенохимеры заменил текущую реконструкцию.")
 	body.dna.species.spec_life(body)
-	TEST_ASSERT(body.chimera_regen_timer && body.AmountParalyzed() > 5 SECONDS, "Реконструкция не началась.")
+	TEST_ASSERT(timer && body.AmountParalyzed() > 5 SECONDS, "Реконструкция не началась.")
 	body.set_species(/datum/species/human)
-	TEST_ASSERT_NULL(body.chimera_regen_timer, "После потери вида остался таймер реконструкции.")
-	TEST_ASSERT_NULL(body.revive_started_stat, "Сохранилось исходное состояние реконструкции.")
-	TEST_ASSERT_EQUAL(body.revive_ready, initial(body.revive_ready), "Реконструкция не сброшена.")
+	TEST_ASSERT(QDELETED(regen) && isnull(timeleft(timer)) && !body.GetComponent(/datum/component/chimera_regeneration), "После потери вида остались таймер или состояние реконструкции.")
+	TEST_ASSERT(!body.alerts["regen"] && !body.alerts["hatch"], "После потери вида остались уведомления реконструкции.")
 	TEST_ASSERT_EQUAL(body.IsParalyzed(), external_paralysis, "Отмена реконструкции должна сохранить исходный эффект внешнего паралича.")
 	// Дробный world.time может дать остаток чуть больше пяти секунд уже при наложении эффекта.
 	TEST_ASSERT_EQUAL(external_paralysis.duration, external_paralysis_until, "Отмена реконструкции изменила срок внешнего паралича.")
@@ -470,12 +587,50 @@
 	TEST_ASSERT(!(/mob/living/carbon/human/proc/tie_hair in body.verbs), "У человека осталась укладка шерсти ксенохимеры.")
 	body.SetParalyzed(0)
 	body.set_species(/datum/species/mammal/xenochimera)
-	body.chimera_regenerate()
+	form = body.dna.species
+	TEST_ASSERT(form.begin_regeneration(body), "После прерывания невозможно начать следующую реконструкцию.")
 	body.dna.species.spec_life(body)
 	body.AdjustParalyzed(-4 SECONDS)
 	body.dna.species.spec_life(body)
 	body.set_species(/datum/species/human)
 	TEST_ASSERT(!body.IsParalyzed(), "Сокращённый лекарством паралич реконструкции сохранился после смены вида.")
+
+/datum/unit_test/species_effects_lifecycle/chimera_hatch/proc/change_form(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, COMSIG_LIVING_REVIVE)
+	body.set_species(/datum/species/human)
+
+/datum/unit_test/species_effects_lifecycle/chimera_hatch/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/mammal/xenochimera)
+	var/datum/species/mammal/xenochimera/form = body.dna.species
+	var/datum/component/chimera_regeneration/regen = form.begin_regeneration(body)
+	var/timer = regen.regen_timer
+	TEST_ASSERT(timer, "Не удалось начать реконструкцию ксенохимеры.")
+	deltimer(timer)
+	regen.finish()
+	TEST_ASSERT(/mob/living/carbon/human/proc/hatch in body.verbs, "Реконструкция не дошла до выхода из оболочки.")
+	RegisterSignal(body, COMSIG_LIVING_REVIVE, PROC_REF(change_form))
+	regen.hatch()
+	TEST_ASSERT(body.dna.species.type == /datum/species/human, "При возрождении не сработала контрольная смена вида.")
+	var/obj/item/organ/heart/heart = body.getorganslot(ORGAN_SLOT_HEART)
+	TEST_ASSERT(istype(heart) && !heart.damage, "Ксенохимера повредила сердце другой формы после возрождения.")
+	TEST_ASSERT(QDELETED(regen) && !body.GetComponent(/datum/component/chimera_regeneration) && !(/mob/living/carbon/human/proc/hatch in body.verbs), "Новая форма унаследовала таймер, откат или команду выхода из оболочки.")
+	body.set_species(/datum/species/mammal/xenochimera)
+	form = body.dna.species
+	regen = form.begin_regeneration(body)
+	deltimer(regen.regen_timer)
+	regen.finish()
+	TEST_ASSERT(regen.hatch() && regen.cooldown_timer, "Штатное завершение реконструкции не запустило откат.")
+	heart = body.getorganslot(ORGAN_SLOT_HEART)
+	TEST_ASSERT_EQUAL(heart.damage, heart.maxHealth * 0.2, "Изменилась цена успешной реконструкции для органического органа.")
+	var/cooldown = regen.cooldown_timer
+	body.set_species(/datum/species/human)
+	body.set_species(/datum/species/mammal/xenochimera)
+	form = body.dna.species
+	TEST_ASSERT(!form.begin_regeneration(body) && regen.cooldown_timer == cooldown && timeleft(cooldown) > 0, "Возврат вида позволяет обойти откат реконструкции.")
+	qdel(body)
+	TEST_ASSERT(QDELETED(regen) && isnull(timeleft(cooldown)), "После удаления тела остался таймер ксенохимеры.")
 
 /datum/unit_test/species_effects_lifecycle/diona/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -495,12 +650,131 @@
 	TEST_ASSERT(body.has_language(/datum/language/rootsong, UNDERSTOOD_LANGUAGE), "Потеря вида забрала выученный язык.")
 	TEST_ASSERT(!body.has_language(/datum/language/rootsong, SPOKEN_LANGUAGE), "Сохранилась расовая способность говорить на языке дион.")
 
+/datum/unit_test/species_effects_lifecycle/shadekin/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	for(var/pass in 1 to 2)
+		TEST_ASSERT(body.set_species(/datum/species/mammal/shadekin), "Не удалось выдать форму шейдкина.")
+		var/datum/language_holder/languages = body.get_language_holder()
+		TEST_ASSERT(languages.get_selected_language() == /datum/language/marish && body.has_language(/datum/language/marish, UNDERSTOOD_LANGUAGE), "Marish не выбран или не понятен шейдкину.")
+		body.set_species(/datum/species/human)
+		languages = body.get_language_holder()
+		TEST_ASSERT(!body.has_language(/datum/language/marish, SPOKEN_LANGUAGE) && languages.get_selected_language() != /datum/language/marish, "Человек унаследовал речь шейдкина.")
+		TEST_ASSERT_EQUAL(body.has_language(/datum/language/marish, UNDERSTOOD_LANGUAGE), pass == 2, "Пересборка языков не различает выученное и видовое понимание Marish.")
+		body.grant_language(/datum/language/marish, UNDERSTOOD_LANGUAGE, LANGUAGE_MIND)
+
+/datum/unit_test/species_effects_lifecycle/role_effects/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_ABDUCTOR]
+	hud.add_hud_to(body)
+	ADD_TRAIT(body, TRAIT_VIRUSIMMUNE, TRAIT_SOURCE_UNIT_TESTS)
+	var/original_threshold = body.crit_threshold
+	for(var/pass in 1 to 2)
+		TEST_ASSERT(body.set_species(/datum/species/abductor), "Не удалось выдать вид похитителя.")
+		TEST_ASSERT_EQUAL(hud.hudusers[body], 2, "Нарушен счётчик независимого и видового HUD.")
+		TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_HEART) && !body.getorganslot(ORGAN_SLOT_LUNGS) && istype(body.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/abductor), "Похититель не получил штатную схему органов.")
+	TEST_ASSERT(body.set_species(/datum/species/corporate), "Не удалось перейти в корпоративного агента.")
+	TEST_ASSERT(hud.hudusers[body] == 1 && !HAS_TRAIT(body, TRAIT_NOBREATH), "При уходе от похитителя потерян чужой HUD или сохранена ненужность дыхания.")
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_HEART) && body.getorganslot(ORGAN_SLOT_LUNGS) && HAS_TRAIT(body, TRAIT_PIERCEIMMUNE) && HAS_TRAIT(body, CAN_BE_OPERATED_WITHOUT_PAIN), "Корпоративный агент получил чужие органы или потерял защиту.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_HEART) && body.getorganslot(ORGAN_SLOT_LUNGS) && body.crit_threshold == original_threshold, "Не вернулись органы или порог критического состояния человека.")
+	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_PIERCEIMMUNE) && !HAS_TRAIT(body, CAN_BE_OPERATED_WITHOUT_PAIN) && HAS_TRAIT_FROM(body, TRAIT_VIRUSIMMUNE, TRAIT_SOURCE_UNIT_TESTS), "Смена вида оставила защиту агента или сняла независимый иммунитет.")
+	qdel(body)
+	TEST_ASSERT(!(body in hud.hudusers), "Удалённое тело осталось подписчиком HUD.")
+
+/datum/unit_test/species_effects_lifecycle/language_sources/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.grant_language(/datum/language/draconic, UNDERSTOOD_LANGUAGE, LANGUAGE_ATOM)
+	body.set_species(/datum/species/lizard)
+	TEST_ASSERT(body.has_language(/datum/language/draconic, SPOKEN_LANGUAGE), "Ящер не получил речь своего вида.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(!body.has_language(/datum/language/draconic, SPOKEN_LANGUAGE) && body.has_language(/datum/language/draconic, UNDERSTOOD_LANGUAGE), "Видовая речь не отделена от независимого понимания языка телом.")
+	body.set_species(/datum/species/lizard/ashwalker)
+	TEST_ASSERT(!body.has_language(/datum/language/common, SPOKEN_LANGUAGE), "Пеплоход получил Common из временного хранилища прежнего вида.")
+
+/datum/unit_test/species_effects_lifecycle/language_transfer/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	body.set_species(/datum/species/lizard)
+	var/list/learned = list(/datum/language/rootsong, /datum/language/marish, /datum/language/xenocommon)
+	var/list/blocked = list(/datum/language/ratvar, /datum/language/narsie, /datum/language/codespeak)
+	for(var/language in learned)
+		body.grant_language(language, ALL, LANGUAGE_MIND)
+	body.add_blocked_language(blocked, LANGUAGE_MIND)
+	body.grant_language(/datum/language/rootsong, UNDERSTOOD_LANGUAGE, LANGUAGE_ATOM)
+	body.add_blocked_language(/datum/language/ratvar, LANGUAGE_ATOM)
+	TEST_ASSERT(person.try_transfer_from(body, other), "Не удалось перенести разум с несколькими языками.")
+	var/datum/language_holder/old_holder = body.get_language_holder()
+	var/datum/language_holder/new_holder = other.get_language_holder()
+	for(var/language in learned)
+		TEST_ASSERT((LANGUAGE_MIND in new_holder.understood_languages?[language]) && (LANGUAGE_MIND in new_holder.spoken_languages?[language]), "При переносе утрачено понимание или произношение [language].")
+		TEST_ASSERT(!(LANGUAGE_MIND in old_holder.understood_languages?[language]) && !(LANGUAGE_MIND in old_holder.spoken_languages?[language]), "У прежнего тела осталось знание [language] от разума.")
+	for(var/language in blocked)
+		TEST_ASSERT((LANGUAGE_MIND in new_holder.blocked_languages?[language]) && !(LANGUAGE_MIND in old_holder.blocked_languages?[language]), "Запрет [language] не последовал за разумом.")
+	TEST_ASSERT((LANGUAGE_ATOM in old_holder.understood_languages?[/datum/language/rootsong]) && (LANGUAGE_ATOM in old_holder.blocked_languages?[/datum/language/ratvar]) && body.has_language(/datum/language/draconic, SPOKEN_LANGUAGE), "С разумом ушли независимые права, ограничения или речь вида.")
+
+/datum/unit_test/species_effects_lifecycle/ashwalker_transfer/Run()
+	for(var/form in list(/datum/species/lizard/ashwalker, /datum/species/lizard/ashwalker/eastern, /datum/species/lizard/ashwalker/western))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+		body.mind_initialize()
+		var/datum/mind/person = body.mind
+		allocated += person
+		var/obj/effect/proc_holder/spell/aimed/fireball/independent = allocate(/obj/effect/proc_holder/spell/aimed/fireball)
+		person.AddSpell(independent)
+		body.set_species(form)
+		var/datum/component/ash_age/age = body.GetComponent(/datum/component/ash_age)
+		TEST_ASSERT(!QDELETED(age), "[form] не получил возраст.")
+		for(var/stage in 1 to 5)
+			age.evo_time = world.time - age.stage_time - 1 SECONDS
+			SEND_SIGNAL(body, COMSIG_RUNE_EVOLUTION)
+		var/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/dragon = locate() in body.mob_spell_list
+		var/obj/effect/proc_holder/spell/aimed/fireball/flame = locate() in body.mob_spell_list
+		person.transfer_to(other)
+		TEST_ASSERT(other.mind == person && independent.action.owner == other, "[form] потерял заклинание разума при переносе.")
+		TEST_ASSERT(dragon?.action.owner == body && flame?.action.owner == body && length(person.spell_list) == 1, "Заклинания эволюции [form] перешли с разумом в чужое тело.")
+		person.transfer_to(body)
+		var/obj/shapeshift_holder/holder = dragon.cast(list(body), body)
+		TEST_ASSERT(istype(holder) && holder.shape?.mind == person, "[form] не принял временную форму дракона.")
+		var/mob/living/shape = holder.shape
+		allocated += shape
+		TEST_ASSERT(dragon.granted_to(shape) && flame.action.owner == shape && (flame in shape.mob_spell_list), "Временная форма [form] потеряла свои заклинания.")
+		if(form == /datum/species/lizard/ashwalker/western)
+			body.set_species(/datum/species/human)
+			TEST_ASSERT(QDELETED(flame) && !QDELETED(dragon) && dragon.granted_to(shape), "При утрате возраста не снят огненный шар или потеряна возможность вернуться.")
+		TEST_ASSERT(dragon.Restore(shape) && person.current == body && QDELETED(shape), "[form] потерял связь при возврате.")
+		if(!QDELETED(age))
+			TEST_ASSERT(flame.action.owner == body && dragon.granted_to(body), "Вернувшееся тело [form] не получило исходные заклинания.")
+			body.set_species(/datum/species/human)
+		TEST_ASSERT(QDELETED(age) && QDELETED(flame) && QDELETED(dragon) && !(FACTION_ASHWALKER in body.faction), "Человек сохранил возраст, заклинания или фракцию [form].")
+		TEST_ASSERT(independent.action.owner == body && (independent in person.spell_list), "Снятие [form] затронуло чужой огненный шар.")
+
+/datum/unit_test/species_effects_lifecycle/ashwalker_factions/Run()
+	for(var/form in list(/datum/species/lizard/ashwalker, /datum/species/lizard/ashwalker/eastern, /datum/species/lizard/ashwalker/western))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form)
+		TEST_ASSERT(FACTION_ASHWALKER in body.faction, "[form] не получил фракцию племени.")
+		TEST_ASSERT(!(FACTION_ASHWALKER in body.copy_permanent_factions()), "Снимок для клона сохранил временную фракцию [form].")
+		body.grant_factions(src, FACTION_ASHWALKER)
+		body.set_species(/datum/species/human)
+		TEST_ASSERT(FACTION_ASHWALKER in body.faction, "Потеря [form] отозвала членство в племени от другого источника.")
+		body.revoke_factions(src)
+		TEST_ASSERT(!(FACTION_ASHWALKER in body.faction), "После отзыва последнего источника сохранилась фракция [form].")
+		body.set_species(form)
+		body.add_faction(FACTION_ASHWALKER)
+		body.set_species(/datum/species/human)
+		TEST_ASSERT((FACTION_ASHWALKER in body.faction) && (FACTION_ASHWALKER in body.copy_permanent_factions()), "Потеря [form] отозвала постоянное членство в племени.")
+
 /datum/unit_test/species_effects_lifecycle/ashwalker/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.mind_initialize()
+	allocated += body.mind
 	var/obj/effect/proc_holder/spell/aimed/fireball/independent = allocate(/obj/effect/proc_holder/spell/aimed/fireball)
 	body.mind.AddSpell(independent)
 	var/previous_spell_count = length(body.mind.spell_list)
+	var/previous_body_spells = length(body.mob_spell_list)
 	body.faction |= "independent"
 	var/previous_faction_count = length(body.faction)
 	body.set_species(/datum/species/lizard/ashwalker)
@@ -514,10 +788,12 @@
 		TEST_ASSERT_EQUAL(age.current_stage, stage, "Эволюция не достигла очередной ступени.")
 	var/evolved_burnmod = body.dna.species.burnmod
 	TEST_ASSERT(HAS_TRAIT(body, TRAIT_LAVA_IMMUNE), "Пеплоход не получил защиту от лавы.")
-	TEST_ASSERT_EQUAL(length(body.mind.spell_list), previous_spell_count + 2, "Эволюция не выдала оба заклинания.")
+	TEST_ASSERT_EQUAL(length(body.mob_spell_list), previous_body_spells + 2, "Эволюция не выдала оба заклинания телу.")
+	TEST_ASSERT_EQUAL(length(body.mind.spell_list), previous_spell_count, "Эволюция изменила список заклинаний разума.")
 	body.set_species(/datum/species/lizard/ashwalker)
 	TEST_ASSERT_EQUAL(body.GetComponent(/datum/component/ash_age), age, "Повторное применение сбросило возраст.")
 	TEST_ASSERT_EQUAL(body.dna.species.burnmod, evolved_burnmod, "Повторное применение изменило защиту от ожогов.")
+	TEST_ASSERT_EQUAL(length(body.mob_spell_list), previous_body_spells + 2, "Повторное применение продублировало способности эволюции.")
 	body.set_species(/datum/species/human)
 	TEST_ASSERT(QDELETED(age) && !(age in SSprocessing.processing), "Компонент эволюции продолжает обрабатывать человека.")
 	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_LAVA_IMMUNE), "У человека осталась защита от лавы.")
@@ -526,6 +802,7 @@
 	TEST_ASSERT_EQUAL(length(body.faction), previous_faction_count, "Потеря вида не восстановила состав фракций.")
 	TEST_ASSERT("independent" in body.faction, "Потеря вида сбросила чужую фракцию.")
 	TEST_ASSERT_EQUAL(length(body.mind.spell_list), previous_spell_count, "У человека остались заклинания эволюции.")
+	TEST_ASSERT_EQUAL(length(body.mob_spell_list), previous_body_spells, "Тело сохранило способности эволюции после выхода из вида.")
 	TEST_ASSERT(independent in body.mind.spell_list, "Удалено стороннее заклинание того же типа.")
 	body.add_quirk(/datum/quirk/estrous_detection)
 	body.set_species(/datum/species/lizard/ashwalker)

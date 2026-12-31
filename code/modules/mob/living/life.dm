@@ -193,6 +193,11 @@
 		index += LIFE_OFFER_SIZE
 	offers.Insert(index, priority, id, provider, perform, check)
 
+// Внутри dispatch эти условия проверяют снимок после каждого внешнего вызова.
+#define LIFE_REQUEST_INTERRUPTED (QDELETED(body) || (subject && QDELING(subject)) || (body.stat == DEAD) != was_dead \
+	|| LIFE_ANATOMY_CHANGED(body.has_dna(), original_dna, original_species, original_layout))
+#define LIFE_PROVIDER_AVAILABLE (!QDELETED(provider) && provider.signal_enabled && provider.signal_procs?[body]?[function_signal])
+
 /datum/life_function/proc/dispatch(mob/living/body, function_signal, delta_time, times_fired, flags, datum/subject)
 	SHOULD_NOT_SLEEP(TRUE)
 	var/interrupted_result = (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
@@ -201,29 +206,36 @@
 	var/list/original_layout = original_species?.organ_layout
 	var/was_dead = body.stat == DEAD
 	collecting = TRUE
-	SEND_SIGNAL(body, function_signal, delta_time, times_fired, function_signal, src, subject)
+	// Для одного слушателя аргументы DCS передаются напрямую. Снимок нескольких получателей и диагностика остаются в _SendSignal.
+	var/datum/listener = body.comp_lookup?[function_signal]
+	var/handler = !islist(listener) && istype(listener) && listener.signal_enabled ? listener.signal_procs?[body]?[function_signal] : null
+	if(handler)
+		call(listener, handler)(body, delta_time, times_fired, function_signal, src, subject)
+	else
+		SEND_SIGNAL(body, function_signal, delta_time, times_fired, function_signal, src, subject)
 	collecting = FALSE
 	for(var/index in 1 to length(offers) step LIFE_OFFER_SIZE)
-		if(QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna || original_dna?.losing_species || original_species?.organ_layout != original_layout)
+		if(LIFE_REQUEST_INTERRUPTED)
 			return interrupted_result
 		var/datum/provider = offers[index + LIFE_OFFER_SOURCE]
-		if(QDELETED(provider) || !provider.signal_enabled || !provider.signal_procs?[body]?[function_signal])
+		if(!LIFE_PROVIDER_AVAILABLE)
 			continue
 		var/check = offers[index + LIFE_OFFER_CHECK]
-		if(check && !call(provider, check)(body, function_signal, subject))
-			continue
-		if(QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna || original_dna?.losing_species || original_species?.organ_layout != original_layout)
-			return interrupted_result
-		if(QDELETED(provider) || !provider.signal_enabled || !provider.signal_procs?[body]?[function_signal])
-			continue
+		if(check)
+			if(!call(provider, check)(body, function_signal, subject))
+				continue
+			if(LIFE_REQUEST_INTERRUPTED)
+				return interrupted_result
+			if(!LIFE_PROVIDER_AVAILABLE)
+				continue
 		if(flags & LIFE_FUNCTION_CHECK)
 			return TRUE
 		// Побочный эффект выполняется один раз. Исполнитель может явно разрешить продолжение.
 		var/result = call(provider, offers[index + LIFE_OFFER_PROC])(body, delta_time, times_fired, function_signal, subject)
 		if(flags & LIFE_FUNCTION_FILTER)
-			return result || QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna || original_dna?.losing_species || original_species?.organ_layout != original_layout
+			return result || LIFE_REQUEST_INTERRUPTED
 		if(flags & LIFE_FUNCTION_QUERY)
-			if(!QDELETED(body) && (!subject || !QDELETED(subject)) && (body.stat == DEAD) == was_dead && body.has_dna() == original_dna && original_dna?.species == original_species && !original_dna?.losing_species && original_species?.organ_layout == original_layout && !QDELETED(provider) && provider.signal_enabled && provider.signal_procs?[body]?[function_signal])
+			if(!LIFE_REQUEST_INTERRUPTED && LIFE_PROVIDER_AVAILABLE)
 				return result
 			return null
 		return TRUE
@@ -231,17 +243,16 @@
 		return FALSE
 	if(flags & LIFE_FUNCTION_QUERY)
 		return null
-	return QDELETED(body) || (subject && QDELETED(subject)) || (body.stat == DEAD) != was_dead || original_dna?.species != original_species || body.has_dna() != original_dna || original_dna?.losing_species || original_species?.organ_layout != original_layout
+	return LIFE_REQUEST_INTERRUPTED
+
+#undef LIFE_REQUEST_INTERRUPTED
+#undef LIFE_PROVIDER_AVAILABLE
 
 #undef LIFE_OFFER_SIZE
 #undef LIFE_OFFER_ID
 #undef LIFE_OFFER_SOURCE
 #undef LIFE_OFFER_PROC
 #undef LIFE_OFFER_CHECK
-
-/mob/living
-	// Переиспользуем пустую заявку между этапами и тиками, без ссылок на бывшие органы.
-	var/tmp/datum/life_function/life_request
 
 /mob/living/proc/dispatch_life_function(function_signal, delta_time, times_fired, flags = NONE, datum/subject)
 	SHOULD_CALL_PARENT(TRUE)
@@ -250,14 +261,25 @@
 		return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
 	if(!comp_lookup?[function_signal])
 		return (flags & LIFE_FUNCTION_QUERY) && !(flags & LIFE_FUNCTION_CHECK) ? null : FALSE
-	var/datum/life_function/request = life_request || new /datum/life_function
-	life_request = null
+	// Берём только свободную заявку. Вложенный запрос из проверки или исполнения не видит внешние предложения.
+	var/datum/life_function/request = life_request
+	if(request)
+		life_request = null
+	else if(nested_life_request)
+		request = nested_life_request
+		nested_life_request = null
+	else
+		request = new
 	. = request.dispatch(src, function_signal, delta_time, times_fired, flags, subject)
 	request.offers.Cut()
-	if(QDELETED(src) || life_request)
+	if(QDELETED(src))
 		qdel(request)
-	else
+	else if(!life_request)
 		life_request = request
+	else if(!nested_life_request)
+		nested_life_request = request
+	else
+		qdel(request)
 
 // Внешний виртуальный API сохраняется у мобов; последовательностью владеет физиология вида.
 /mob/living/proc/BiologicalLife(delta_time, times_fired)
@@ -269,8 +291,8 @@
 		. = biology.run_biological_tick(src, delta_time, times_fired, tick)
 	qdel(tick)
 
-// Физическая стадия также прекращается после замены ДНК или вида.
-#define LIFE_CONTEXT_CHANGED (QDELETED(src) || current_dna?.species != current_species || (current_dna && current_dna != has_dna()))
+// Вызовы обработчиков могут заменить схему даже без смены экземпляра вида.
+#define LIFE_CONTEXT_CHANGED (QDELETED(src) || LIFE_ANATOMY_CHANGED(has_dna(), current_dna, current_species, current_layout))
 
 /**
   * Handles physical life processes like being on fire. Don't ask why this is considered "Life".
@@ -279,6 +301,7 @@
 /mob/living/proc/PhysicalLife(seconds, times_fired)
 	var/datum/dna/current_dna = has_dna()
 	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
 	SEND_SIGNAL(src, COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)
 	if(LIFE_CONTEXT_CHANGED)
 		return FALSE
@@ -315,7 +338,7 @@
 
 	handle_gravity()
 
-	if(!LIFE_CONTEXT_CHANGED && machine)
+	if(machine && !LIFE_CONTEXT_CHANGED)
 		machine.check_eye(src)
 	return !LIFE_CONTEXT_CHANGED
 

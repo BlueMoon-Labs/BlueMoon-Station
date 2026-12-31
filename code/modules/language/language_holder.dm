@@ -75,6 +75,30 @@ Key procs
 	if(owner)
 		get_selected_language()
 
+// В шаблонах одни и те же языки используются и у самостоятельных мобов, и у видов.
+// Только при выдаче вида исходный набор принадлежит форме, включая запреты.
+/datum/language_holder/proc/mark_species_sources()
+	for(var/language in understood_languages)
+		understood_languages[language] = list(LANGUAGE_SPECIES)
+	for(var/language in spoken_languages)
+		spoken_languages[language] = list(LANGUAGE_SPECIES)
+	for(var/language in blocked_languages)
+		blocked_languages[language] = list(LANGUAGE_SPECIES)
+
+/datum/language_holder/proc/copy_independent_languages(datum/language_holder/previous)
+	for(var/language in previous.understood_languages)
+		var/list/sources = previous.understood_languages[language] - LANGUAGE_SPECIES
+		if(length(sources))
+			grant_language(language, UNDERSTOOD_LANGUAGE, sources)
+	for(var/language in previous.spoken_languages)
+		var/list/sources = previous.spoken_languages[language] - LANGUAGE_SPECIES
+		if(length(sources))
+			grant_language(language, SPOKEN_LANGUAGE, sources)
+	for(var/language in previous.blocked_languages)
+		var/list/sources = previous.blocked_languages[language] - LANGUAGE_SPECIES
+		if(length(sources))
+			add_blocked_language(language, sources)
+
 /datum/language_holder/Destroy()
 	QDEL_NULL(language_menu)
 	owner = null

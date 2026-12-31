@@ -589,6 +589,77 @@
 	TEST_ASSERT(finished && suicide_result == BRUTELOSS, "Действие дубинки не завершилось.")
 	TEST_ASSERT(!QDELETED(brain) && brain.owner == recipient && recipient.getorganslot(ORGAN_SLOT_BRAIN) == brain, "Отложенное действие удалило мозг у нового владельца.")
 
+// Действие клинка не меняет свойства мозга до удара и не следует за пересаженной головой.
+/datum/unit_test/species_blade_head_transfer
+	var/finished = FALSE
+	var/damage_type
+
+/datum/unit_test/species_blade_head_transfer/proc/start_spin(obj/item/blade, mob/living/carbon/body)
+	damage_type = blade.suicide_act(body)
+	finished = TRUE
+
+/datum/unit_test/species_blade_head_transfer/Run()
+	for(var/blade_type in list(/obj/item/dualsaber, /obj/item/crucible))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
+		var/obj/item/bodypart/head/original = body.get_bodypart(BODY_ZONE_HEAD)
+		var/obj/item/bodypart/head/replacement = recipient.get_bodypart(BODY_ZONE_HEAD)
+		var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+		var/obj/item/organ/brain/other_brain = recipient.getorganslot(ORGAN_SLOT_BRAIN)
+		var/obj/item/blade = allocate(blade_type)
+		var/datum/component/two_handed/grip = blade.GetComponent(/datum/component/two_handed)
+		TEST_ASSERT(body.put_in_active_hand(blade), "Свободная рука не приняла клинок.")
+		grip.wield(body)
+		TEST_ASSERT(grip.wielded, "Не удалось взять [blade_type] двумя руками.")
+		finished = FALSE
+		INVOKE_ASYNC(src, PROC_REF(start_spin), blade, body)
+		TEST_ASSERT(!finished, "Действие [blade_type] не дошло до ожидания.")
+		original.drop_limb(TRUE)
+		replacement.drop_limb(TRUE)
+		TEST_ASSERT(original.attach_limb(recipient, TRUE) && replacement.attach_limb(body, TRUE), "Не удалось обменять головы во время ожидания.")
+		for(var/attempt in 1 to 100)
+			if(finished)
+				break
+			sleep(0.1 SECONDS)
+		TEST_ASSERT(finished, "Действие [blade_type] не завершилось после пересадки головы.")
+		if(recipient.get_bodypart(BODY_ZONE_HEAD) != original || body.get_bodypart(BODY_ZONE_HEAD) != replacement)
+			TEST_FAIL("[blade_type] отделил пересаженную или новую голову.")
+		if(!(brain.organ_flags & ORGAN_VITAL) || brain.owner != body || other_brain.owner != recipient)
+			TEST_FAIL("[blade_type] изменил владельца или жизненную важность мозга при пересадке головы.")
+
+/datum/unit_test/species_blade_head_transfer/interrupted/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/dualsaber/blade = allocate(/obj/item/dualsaber)
+	var/datum/component/two_handed/grip = blade.GetComponent(/datum/component/two_handed)
+	TEST_ASSERT(body.put_in_active_hand(blade), "Свободная рука не приняла клинок.")
+	grip.wield(body)
+	TEST_ASSERT(grip.wielded, "Не удалось взять клинок двумя руками.")
+	INVOKE_ASYNC(src, PROC_REF(start_spin), blade, body)
+	TEST_ASSERT(!finished, "Ожидание не началось.")
+	body.dropItemToGround(blade, TRUE)
+	for(var/attempt in 1 to 10)
+		if(finished)
+			break
+		sleep(0.1 SECONDS)
+	TEST_ASSERT(finished && damage_type == OXYLOSS, "Прерванное действие не вернуло штатный тип урона.")
+	TEST_ASSERT(brain.owner == body && (brain.organ_flags & ORGAN_VITAL), "Прерванное действие сняло с мозга признак жизненно важного органа.")
+
+/datum/unit_test/species_blade_head_transfer/completed/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	var/obj/item/bodypart/head/original = body.get_bodypart(BODY_ZONE_HEAD)
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	allocated += list(person, original)
+	var/obj/item/crucible/blade = allocate(/obj/item/crucible)
+	var/datum/component/two_handed/grip = blade.GetComponent(/datum/component/two_handed)
+	TEST_ASSERT(body.put_in_active_hand(blade), "Рука не приняла клинок.")
+	grip.wield(body)
+	TEST_ASSERT_EQUAL(blade.suicide_act(body), BRUTELOSS, "Завершённое действие клинка вернуло неверный тип урона.")
+	TEST_ASSERT(!original.owner && original.brain == brain && brain.loc == original && (brain.organ_flags & ORGAN_VITAL), "Клинок потерял или изменил мозг отделённой головы.")
+	TEST_ASSERT(!body.mind && person.current == original.brainmob && original.brainmob?.mind == person, "В отделённую голову не перешла исходная личность.")
+
 // Воск использует фактическую анатомию, а отказавшие органы чинит до проверки возможности оживления.
 /datum/unit_test/species_wax_anatomy_revival/Run()
 	for(var/species_type in list(/datum/species/human, /datum/species/ipc, /datum/species/abductor, /datum/species/skeleton))

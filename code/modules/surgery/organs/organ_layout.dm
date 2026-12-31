@@ -38,7 +38,7 @@
 /datum/organ_socket/proc/create_item(mob/living/carbon/body, candidate_type = item_type)
 	return candidate_type && accepts_type(candidate_type) ? new candidate_type(body) : null
 
-/datum/organ_socket/proc/replace_starting_item(mob/living/carbon/body, slot, candidate_type)
+/datum/organ_socket/proc/replace_starting_item(mob/living/carbon/body, slot, candidate_type, list/issued_items)
 	return FALSE
 
 // Физическая совместимость и допуск стартовой детали проверяются одним владельцем.
@@ -68,7 +68,7 @@
 /datum/organ_socket/consciousness/create_item(mob/living/carbon/body, candidate_type = item_type)
 	return candidate_type && accepts_type(candidate_type) ? new candidate_type(body, TRUE) : null
 
-/datum/organ_socket/consciousness/replace_starting_item(mob/living/carbon/body, slot, candidate_type)
+/datum/organ_socket/consciousness/replace_starting_item(mob/living/carbon/body, slot, candidate_type, list/issued_items)
 	var/datum/species/form = body.dna?.species
 	if(!form?.is_active_on(body) || form.resolve_organ_socket(slot)?.socket != src || !allows_starting_type(candidate_type))
 		return FALSE
@@ -122,7 +122,7 @@
 		if(!ispath(allowed_type, supported_type))
 			CRASH("Тип [allowed_type] в сокете [type] не поддерживается компонентом [socket_type].")
 
-/datum/organ_socket/item/replace_starting_item(mob/living/carbon/body, slot, candidate_type)
+/datum/organ_socket/item/replace_starting_item(mob/living/carbon/body, slot, candidate_type, list/issued_items)
 	var/datum/species/form = body.dna?.species
 	if(!form?.is_active_on(body) || form.resolve_organ_socket(slot)?.socket != src || !allows_starting_type(candidate_type))
 		return FALSE
@@ -132,8 +132,12 @@
 	if(socket.item?.type == candidate_type)
 		return TRUE
 	var/obj/item/candidate = create_item(body, candidate_type)
+	// Унесённый в ходе установки предмет остаётся в расходах, пока физически существует.
+	if(issued_items && !QDELETED(candidate))
+		issued_items += candidate
 	if(!QDELETED(candidate) && socket.install(candidate, stock = TRUE, replace_stock = TRUE))
-		return TRUE
+		// При удалении прежнего предмета обработчик мог подменить даже однотипную деталь.
+		return form.is_active_on(body) && !QDELETED(socket) && !QDELETED(candidate) && socket.item == candidate && candidate.loc == body && socket.granted_by_species
 	if(candidate?.is_unclaimed_in(body))
 		qdel(candidate)
 	return FALSE

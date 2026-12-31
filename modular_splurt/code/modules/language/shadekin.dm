@@ -18,6 +18,7 @@
 	syllables = list("mar", "mwrrr", "maaAr", "'aarrr", "wrurrl", "mmar")
 
 /datum/language_holder/shadekin
+	selected_language = /datum/language/marish
 	understood_languages = list(
 		/datum/language/common = list(LANGUAGE_ATOM),
 		/datum/language/marish = list(LANGUAGE_ATOM)

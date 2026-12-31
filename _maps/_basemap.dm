@@ -12,7 +12,8 @@
 #endif
 
 #ifndef LOWMEMORYMODE
-	#ifdef ALL_MAPS
+	// 516.1694 падает при записи всех 41 уровней в один DMB. Сборщик проверяет обе группы.
+	#if defined(ALL_MAPS) && !defined(ALL_MAPS_SECOND_HALF)
 		#include "map_files\Mining\Lavaland.dmm"
 		#include "map_files\debug\runtimestation.dmm"
 		#include "map_files\BoxStations\BoxStation.dmm"
@@ -24,6 +25,8 @@
 		#include "map_files\CogStation\CogStation.dmm"
 		#include "map_files\TauStation\TauStation.dmm"
 		#include "map_files\bluemoon_maps\icemoonstation.dmm"
+	#endif
+	#if defined(ALL_MAPS) && !defined(ALL_MAPS_FIRST_HALF)
 		#include "map_files\tramstation\tramstation.dmm"
 		#include "map_files\NorthStar\north_star.dmm"
 		#include "map_files\VoidRaptor\VoidRaptor.dmm"

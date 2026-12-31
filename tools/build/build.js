@@ -18,6 +18,7 @@ import { DreamDaemon, DreamMaker, dreamDaemonArguments, getDmPath, getDreamDaemo
 import { yarn } from './lib/yarn.js';
 import { NanomapsTarget, isLowMemoryBuild } from './lib/nanomaps.js';
 import { RustGDllTarget } from './lib/rustg.js';
+import { canRetry, cleanRun, failedTests, finished, passedRetry } from '../ci/dm_test_results.mjs';
 import Juke from './juke/index.js';
 
 export { NanomapsTarget, RustGDllTarget };
@@ -185,6 +186,21 @@ const dmMapInputs = (defines) => (
     : ['_maps/*.dm', '_maps/map_files/generic/**']
 );
 
+// У строгой проверки отдельный выход Juke. Перед пересборкой сбрасываем его:
+// обычная компиляция и прерванная группа не подтверждают отсутствие предупреждений.
+const warningsStamp = (base) => `data/${base}.warnings-checked`;
+const dmOutputs = (base, get) => [
+  `${base}.dmb`,
+  `${base}.rsc`,
+  ...(get(WarningsAsErrorsParameter) ? [warningsStamp(base)] : []),
+];
+
+const compileDm = async (base, defines, get) => {
+  fs.mkdirSync('data', { recursive: true });
+  fs.rmSync(warningsStamp(base), { force: true });
+  await DreamMaker(`${base}.dme`, { defines, warningsAsErrors: get(WarningsAsErrorsParameter) });
+};
+
 export const DmTarget = new Juke.Target({
   dependsOn: ({ get }) => [
     LoadoutCryptoRuntimeTarget,
@@ -210,20 +226,14 @@ export const DmTarget = new Juke.Target({
     'modular_citadel/**',
     'modular_sand/**',
   ],
-  outputs: [
-    `${DME_NAME}.dmb`,
-    `${DME_NAME}.rsc`,
-  ],
+  outputs: ({ get }) => dmOutputs(DME_NAME, get),
   parameters: [DefineParameter, WarningsAsErrorsParameter],
   executes: async ({ get }) => {
     const defines = get(DefineParameter);
     if (defines.length > 0) {
       Juke.logger.info('Using defines:', defines.join(', '));
     }
-    await DreamMaker(`${DME_NAME}.dme`, {
-      defines: ['CBT', ...defines],
-      warningsAsErrors: get(WarningsAsErrorsParameter),
-    });
+    await compileDm(DME_NAME, ['CBT', ...defines], get);
   },
 });
 
@@ -250,7 +260,7 @@ const getUnitTestDefines = (get) => {
   return [...new Set(['CBT', 'CIBUILDING', ...profileDefines, ...get(DefineParameter)])];
 };
 
-const getUnitTestArtifactBase = (get) => {
+const getUnitTestArtifactBase = (get, defines) => {
   const profile = getUnitTestProfile(get);
   const userDefines = get(DefineParameter);
   if (profile === 'all' && userDefines.length === 0) {
@@ -258,10 +268,27 @@ const getUnitTestArtifactBase = (get) => {
   }
   const signature = crypto
     .createHash('sha256')
-    .update(JSON.stringify(getUnitTestDefines(get).slice().sort()))
+    .update(JSON.stringify(defines.slice().sort()))
     .digest('hex')
     .slice(0, 12);
   return `${DME_NAME}.test.${profile}.${signature}`;
+};
+
+// На 516.1694 общий DMB с картами падает при записи и на Linux, и на Windows.
+// У каждой группы свой ключ кэша; цель принимает результат только целиком.
+const getUnitTestBuilds = (get) => {
+  const defines = getUnitTestDefines(get);
+  const halves = ['ALL_MAPS_FIRST_HALF', 'ALL_MAPS_SECOND_HALF'];
+  if (halves.some(half => defines.includes(half))) {
+    Juke.logger.error('Группы карт выбирает сборщик. Используйте -DALL_MAPS.');
+    throw new Juke.ExitCode(1);
+  }
+  if (defines.includes('ALL_MAPS') && (isLowMemoryBuild(defines) || defines.includes('ALL_TEMPLATES'))) {
+    Juke.logger.error('ALL_MAPS требует отдельной сборки без LOWMEMORYMODE и ALL_TEMPLATES.');
+    throw new Juke.ExitCode(1);
+  }
+  const groups = defines.includes('ALL_MAPS') ? halves.map(half => [...defines, half]) : [defines];
+  return groups.map(group => ({ defines: group, artifactBase: getUnitTestArtifactBase(get, group) }));
 };
 
 const getUnitTestLogDirectory = (get) => {
@@ -271,8 +298,6 @@ const getUnitTestLogDirectory = (get) => {
 
 const dmTestInputs = [
   'dependencies.sh',
-  '_maps/*.dm',
-  '_maps/map_files/generic/**',
   'code/**',
   'goon/**',
   'html/**',
@@ -299,27 +324,21 @@ export const DmTestBuildTarget = new Juke.Target({
     get(DefineParameter).includes('ALL_TEMPLATES') && DmMapsIncludeTarget,
     getUnitTestProfile(get) === 'hermetic' && CentComHermeticTarget,
   ],
-  inputs: async () => [
+  inputs: async ({ get }) => [
     ...dmTestInputs,
+    ...dmMapInputs(getUnitTestDefines(get)),
     await getDmPath(),
   ],
-  outputs: ({ get }) => {
-    const artifactBase = getUnitTestArtifactBase(get);
-    return [
-      `${artifactBase}.dme`,
-      `${artifactBase}.dmb`,
-      `${artifactBase}.rsc`,
-    ];
-  },
+  outputs: ({ get }) => getUnitTestBuilds(get).flatMap(({ artifactBase }) => [
+    `${artifactBase}.dme`,
+    ...dmOutputs(artifactBase, get),
+  ]),
   executes: async ({ get }) => {
-    const artifactBase = getUnitTestArtifactBase(get);
-    const defines = getUnitTestDefines(get);
-    Juke.logger.info('Using unit test defines:', defines.join(', '));
-    fs.copyFileSync(`${DME_NAME}.dme`, `${artifactBase}.dme`);
-    await DreamMaker(`${artifactBase}.dme`, {
-      defines,
-      warningsAsErrors: get(WarningsAsErrorsParameter),
-    });
+    for (const { artifactBase, defines } of getUnitTestBuilds(get)) {
+      Juke.logger.info('Using unit test defines:', defines.join(', '));
+      fs.copyFileSync(`${DME_NAME}.dme`, `${artifactBase}.dme`);
+      await compileDm(artifactBase, defines, get);
+    }
   },
 });
 
@@ -327,11 +346,6 @@ const UNIT_TEST_DURATIONS = 'data/unit_test_durations.json';
 /** A world that printed "Shutdown complete" and is still alive after this long is hung. */
 const SHARD_HANG_GRACE_MS = 30000;
 const MERGED_SHARD_LOGS = ['tests.log', 'runtime.log', 'harddels.log'];
-/** More failures than this in one world are a broken change, not a flaky test. */
-const MAX_RETRIED_TESTS = 10;
-/** Statuses in unit_tests.json, as in code/modules/unit_tests/_unit_tests.dm. */
-const UNIT_TEST_PASSED = 0;
-const UNIT_TEST_FAILED = 1;
 
 const getShardCount = (get) => {
   const shards = Number(get(ShardsParameter) || 1);
@@ -473,10 +487,10 @@ const runTestWorld = (ddPath, dmbFile, params, outputFile, timeoutMs) => new Pro
   };
   child.stdout.on('data', onData);
   child.stderr.on('data', onData);
-  child.on('close', (code) => {
+  child.on('close', (code, signal) => {
     clearTimeout(hangTimer);
     clearTimeout(deadline);
-    sink.end(() => resolve({ code, timedOut }));
+    sink.end(() => resolve({ exit: code, signal, timed_out: timedOut }));
   });
 });
 
@@ -525,24 +539,18 @@ const startWorlds = async (get, artifactBase, logDirectory, worlds) => {
     const output = fs.readFileSync(worldOutputFile(logDirectory, world), 'utf-8');
     const init = /Initializations complete within ([\d.]+) seconds/.exec(output);
     fs.mkdirSync(`data/logs/${world.directory}`, { recursive: true });
+    const info = outcomes[index];
+    info.clean = finished(info) && isWorldClean(world);
     fs.writeFileSync(`data/logs/${world.directory}/world.json`, JSON.stringify({
       name: world.name,
-      exit: outcomes[index].code,
-      timed_out: outcomes[index].timedOut,
-      clean: outcomes[index].code === 0 && !outcomes[index].timedOut && isWorldClean(world),
+      ...info,
       init_seconds: init ? Number(init[1]) : null,
     }, null, 1));
   });
   return outcomes;
 };
 
-/** Failed tests of a world that finished its run, or null when it did not finish. */
-const failedTests = (world) => {
-  const results = readJson(`data/logs/${world.directory}/unit_tests.json`);
-  return results && Object.entries(results)
-    .filter(([, result]) => result.status === UNIT_TEST_FAILED)
-    .map(([name]) => name);
-};
+const readWorldResults = (directory) => readJson(`data/logs/${directory}/unit_tests.json`);
 
 /** Runs the failed tests of each unclean world once more in a fresh world. A world whose
  * failed tests all pass there, with no runtimes, counts as clean: its failures were flaky.
@@ -550,9 +558,10 @@ const failedTests = (world) => {
 const retryFailedTests = async (get, artifactBase, logDirectory, worlds, outcomes) => {
   const retries = worlds
     // Нативную аварию или таймаут нельзя скрывать повтором отдельных тестов.
-    .filter((world, index) => outcomes[index].code === 0 && !outcomes[index].timedOut && !isWorldClean(world))
-    .map((world) => ({ world, failed: failedTests(world) }))
-    .filter(({ failed }) => failed && failed.length > 0 && failed.length <= MAX_RETRIED_TESTS)
+    .map((world, index) => ({ world, info: outcomes[index] }))
+    .filter(({ info }) => !info.clean)
+    .map(({ world, info }) => ({ world, info, failed: info.failed }))
+    .filter(({ info, failed }) => canRetry(info, failed))
     .map(({ world, failed }) => {
       const listFile = `data/logs/${logDirectory}/${world.name}-retry.txt`;
       fs.writeFileSync(listFile, failed.join('\n') + '\n');
@@ -578,9 +587,8 @@ const retryFailedTests = async (get, artifactBase, logDirectory, worlds, outcome
   const retryOutcomes = await startWorlds(get, artifactBase, logDirectory, retryWorlds);
   const flaky = [];
   for (const [index, { world, failed, retry }] of retries.entries()) {
-    const results = readJson(`data/logs/${retry.directory}/unit_tests.json`) || {};
-    if (retryOutcomes[index].code === 0 && !retryOutcomes[index].timedOut
-      && isWorldClean(retry) && failed.every((name) => results[name]?.status === UNIT_TEST_PASSED)) {
+    const results = readWorldResults(retry.directory);
+    if (passedRetry(retryOutcomes[index], failed, results)) {
       world.recovered = true;
       flaky.push(...failed.map((test) => ({ world: world.name, test })));
     }
@@ -591,6 +599,9 @@ const retryFailedTests = async (get, artifactBase, logDirectory, worlds, outcome
 const runWorlds = async (get, artifactBase, logDirectory, worlds) => {
   const startedAt = Date.now();
   const outcomes = await startWorlds(get, artifactBase, logDirectory, worlds);
+  worlds.forEach((world, index) => {
+    outcomes[index].failed = failedTests(readWorldResults(world.directory));
+  });
   for (const name of MERGED_SHARD_LOGS) {
     const merged = worlds
       .map((world) => `data/logs/${world.directory}/${name}`)
@@ -615,15 +626,17 @@ const runWorlds = async (get, artifactBase, logDirectory, worlds) => {
   }
   let clean = true;
   worlds.forEach((world, index) => {
-    const { code, timedOut } = outcomes[index];
-    const worldClean = code === 0 && !timedOut && isWorldClean(world);
+    const { exit, signal, timed_out: timedOut } = outcomes[index];
+    const worldClean = cleanRun(outcomes[index], outcomes[index].failed);
     clean &&= worldClean || world.recovered === true;
     const testsFile = `data/logs/${world.directory}/tests.log`;
     const testsLog = fs.existsSync(testsFile) ? fs.readFileSync(testsFile, 'utf-8') : '';
     const passed = (testsLog.match(/\] PASS: /g) || []).length;
     const failed = (testsLog.match(/\] FAIL: /g) || []).length;
-    const verdict = worldClean ? 'clean' : world.recovered ? 'flaky, passed on retry' : 'NOT clean';
-    Juke.logger.info(`${world.name}: exit ${code}${timedOut ? ' (killed by timeout)' : ''}, ${passed} passed, ${failed} failed, ${verdict}`);
+    const verdict = worldClean ? 'clean' : world.recovered ? 'flaky, passed on retry'
+      : outcomes[index].failed === null ? 'missing or invalid unit_tests.json' : 'NOT clean';
+    const termination = signal ? `signal ${signal}` : `exit ${exit}`;
+    Juke.logger.info(`${world.name}: ${termination}${timedOut ? ' (killed by timeout)' : ''}, ${passed} passed, ${failed} failed, ${verdict}`);
     for (const block of testsLog.split(/\n(?=\[)/)) {
       if (block.includes('] FAIL: ')) {
         console.log(block);
@@ -661,7 +674,12 @@ export const DmTestRunTarget = new Juke.Target({
     !get(PrebuiltParameter) && DmTestBuildTarget,
   ],
   executes: async ({ get }) => {
-    const artifactBase = getUnitTestArtifactBase(get);
+    const builds = getUnitTestBuilds(get);
+    if (builds.length !== 1) {
+      Juke.logger.error('ALL_MAPS проверяет компиляцию. Для запуска карт используйте --unit-test-profile=full-map --maps=...');
+      throw new Juke.ExitCode(1);
+    }
+    const [{ artifactBase }] = builds;
     if (!fs.existsSync(`${artifactBase}.dmb`)) {
       Juke.logger.error(`${artifactBase}.dmb is missing, build it with dm-test-build.`);
       throw new Juke.ExitCode(1);
@@ -683,14 +701,12 @@ export const DmTestRunTarget = new Juke.Target({
       '-params', runWorldParams(logDirectory, [testListParam(get)])
     );
     recordUnitTestDurations([logDirectory]);
-    try {
-      const cleanRun = fs.readFileSync(`data/logs/${logDirectory}/clean_run.lk`, 'utf-8');
-      console.log(cleanRun);
-    }
-    catch (err) {
-      Juke.logger.error('Test run was not clean, exiting');
+    const failed = failedTests(readWorldResults(logDirectory));
+    if (!isWorldClean({ directory: logDirectory }) || failed?.length !== 0) {
+      Juke.logger.error(failed === null ? 'Missing or invalid unit_tests.json' : 'Test run was not clean, exiting');
       throw new Juke.ExitCode(1);
     }
+    console.log('Success!');
   },
 });
 

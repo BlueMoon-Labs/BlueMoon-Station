@@ -84,13 +84,16 @@
 		return COMPONENT_ITEM_INSTALLED
 
 /datum/component/organ_socket/proc/valid_target(mob/living/carbon/body, datum/species/species, obj/item/bodypart/part, obj/item/candidate, obj/item/expected, atom/origin)
+	// Ответ о занятости может сам переместить предмет или изменить тело.
+	if(QDELETED(candidate) || candidate.loc != origin || candidate.is_in_organ_socket())
+		return FALSE
 	if(QDELETED(src) || !species?.is_active_on(body) || QDELETED(candidate) || candidate.loc != origin || item != expected || candidate == expected)
 		return FALSE
 	if(QDELETED(part) || part.detaching || body.get_bodypart(body.anatomy_limb_id(slot)) != part || body.get_organ_socket(slot) != src)
 		return FALSE
 	if(expected && (QDELETED(expected) || expected.loc != body || !granted_by_species))
 		return FALSE
-	return accepts(candidate) && candidate != body.consciousness_carrier && !(SEND_SIGNAL(candidate, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)
+	return accepts(candidate) && candidate != body.consciousness_carrier
 
 // Оба запроса проверяют прежний вид, физическую опору, предмет и место, откуда его передали.
 /datum/component/organ_socket/proc/can_install(mob/living/carbon/body, datum/species/species, obj/item/bodypart/part, obj/item/candidate, obj/item/expected, atom/origin)
@@ -129,8 +132,9 @@
 	RegisterSignal(item, COMSIG_ITEM_CHECK_SOCKET, PROC_REF(on_check_item))
 	RegisterSignal(item, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equipped))
 	on_change(body, previous, candidate)
+	var/previous_free = previous?.is_unclaimed_in(body)
 	var/installed = !QDELETED(src) && !QDELETED(body) && !QDELETED(candidate) && item == candidate && candidate.loc == body
-	if(previous?.is_unclaimed_in(body))
+	if(previous_free)
 		if(installed || QDELETED(body))
 			qdel(previous)
 		else if(QDELETED(src) || item || !species.is_active_on(body) || body.get_bodypart(body.anatomy_limb_id(slot)) != part || !install(previous, null, TRUE))
@@ -138,7 +142,21 @@
 				previous.forceMove(body.drop_location())
 	if(!installed)
 		return_candidate(candidate, body, origin, user)
-	return installed
+	return installed && !QDELETED(src) && !QDELETED(body) && !QDELETED(candidate) && item == candidate && candidate.loc == body
+
+// Отменяем только свою неоплаченную выдачу. При снятии обработчик может сам занять освободившееся место.
+/datum/component/organ_socket/proc/cancel_starting_item(mob/living/carbon/body, datum/species/form, obj/item/issued)
+	if(QDELETED(src) || QDELETED(issued) || parent != body || item != issued || issued.loc != body || !granted_by_species)
+		return
+	disconnect()
+	if(issued?.is_unclaimed_in(body))
+		qdel(issued)
+	if(QDELETED(src) || item || !form.is_active_on(body) || body.get_organ_socket(slot) != src)
+		return
+	var/datum/organ_slot/place = form.resolve_organ_socket(slot)
+	var/datum/organ_socket/socket = place?.socket
+	if(socket?.item_type)
+		socket.replace_starting_item(body, slot, socket.item_type)
 
 /datum/component/organ_socket/proc/return_candidate(obj/item/candidate, mob/living/carbon/body, atom/origin, mob/user)
 	if(QDELETED(body) || !candidate?.is_unclaimed_in(body))

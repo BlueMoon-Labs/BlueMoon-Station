@@ -49,7 +49,10 @@
 	return stomach.metal / PROTEAN_CHARGE_METAL_PER_UNIT
 
 /obj/item/mod/core/protean/max_charge_amount()
-	return PROTEAN_METAL_MAX / PROTEAN_CHARGE_METAL_PER_UNIT
+	var/obj/item/organ/stomach/protean/stomach = charge_source()
+	// Индикатор делит на ёмкость даже при снятом рефактории.
+	var/capacity = istype(stomach) && stomach.metal_max > 0 ? stomach.metal_max : PROTEAN_METAL_MAX
+	return capacity / PROTEAN_CHARGE_METAL_PER_UNIT
 
 /obj/item/mod/core/protean/add_charge(amount)
 	var/obj/item/organ/stomach/protean/stomach = charge_source()

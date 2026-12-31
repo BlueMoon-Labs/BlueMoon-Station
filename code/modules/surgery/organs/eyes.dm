@@ -11,6 +11,7 @@
 	zone = BODY_ZONE_PRECISE_EYES
 	slot = ORGAN_SLOT_EYES
 	nanite_overflow_stage = NANITE_OVERFLOW_SENSORY
+	installed_signals = list(COMSIG_HUMAN_PREFS_COPIED_TO = PROC_REF(on_preferences_copied))
 	gender = PLURAL
 
 	healing_factor = STANDARD_ORGAN_HEALING
@@ -81,6 +82,24 @@
 		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
 		"replacements" = list(/obj/item/organ/eyes),
 	)
+
+// До смены вида: при извлечении прежние глаза должны вернуть выбранный цвет тела.
+/obj/item/organ/eyes/proc/remember_body_colors(mob/living/carbon/human/body)
+	old_left_eye_color = body.left_eye_color
+	old_right_eye_color = body.right_eye_color
+	if(!initial(left_eye_color))
+		left_eye_color = body.left_eye_color
+		right_eye_color = body.right_eye_color
+
+/obj/item/organ/eyes/proc/on_preferences_copied(mob/living/carbon/human/body, datum/preferences/prefs)
+	SIGNAL_HANDLER
+	if(!installed_in(body) || !body.dna?.species)
+		return
+	var/datum/species/form = body.dna.species
+	blink_enabled = prefs.blink_enabled
+	blink_style = form.can_blink_style(prefs.blink_style) ? prefs.blink_style : form.default_blink_style
+	blink_speed = prefs.blink_speed
+	eyelid_color = prefs.eyelid_color
 
 /obj/item/organ/eyes/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = FALSE)
 	. = ..()
@@ -428,6 +447,15 @@
 /datum/body_modification/organ_eyes_robotic_toggled_glow
 	item_type = /obj/item/organ/eyes/robotic/toggled/glow
 	option = list("id" = "glow", "label" = "Светящиеся", "cost" = 1, "path" = /obj/item/organ/eyes/robotic/toggled/glow)
+
+/obj/item/organ/eyes/robotic/toggled/glow/apply_starting_preferences(mob/living/carbon/human/body, datum/preferences/prefs)
+	if(!owner)
+		if(length(body.left_eye_color))
+			left_eye_color = body.left_eye_color
+			current_color_string = "#[left_eye_color]"
+		if(length(body.right_eye_color))
+			right_eye_color = body.right_eye_color
+	return ..()
 
 /obj/item/organ/eyes/robotic/toggled/glow/Initialize(mapload)
 	. = ..()

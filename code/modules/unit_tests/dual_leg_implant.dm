@@ -43,26 +43,43 @@
 	TEST_ASSERT_NULL(patient.getorganslot(ORGAN_SLOT_LEFT_LEG_AUG), "Обычный имплант занял вторую ногу")
 	single.Remove()
 
-/// Усиленные сухожилия действительно разрешают второй прыжок, находясь в воздухе.
+// Усиленные сухожилия разрешают ровно один дополнительный прыжок в воздухе.
+/datum/unit_test/leg_implant_double_jump
+	var/air_jumps_checked = FALSE
+
 /datum/unit_test/leg_implant_double_jump/Run()
 	var/mob/living/carbon/human/jumper = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/obj/item/organ/cyberimp/leg/tendons/implant = allocate(/obj/item/organ/cyberimp/leg/tendons)
+	TEST_ASSERT(implant.Insert(jumper), "Усиленные сухожилия не установились")
 	var/datum/component/jump/leap = jumper.GetComponent(/datum/component/jump)
 	TEST_ASSERT_NOTNULL(leap, "У пациента нет компонента прыжка")
 
-	leap.air_jumps = 1
-	leap.jump_cooldown = 0.1 SECONDS
-	leap.jump_duration = 0.5 SECONDS
 	leap.do_jump(jumper)
 	TEST_ASSERT(HAS_TRAIT(jumper, TRAIT_JUMPING), "Первый прыжок не начался")
+	TEST_ASSERT_EQUAL(leap.jumps_performed, 1, "Первый прыжок не учтён")
+	TEST_ASSERT(TIMER_COOLDOWN_CHECK(jumper, JUMP_COMPONENT_COOLDOWN), "Первый прыжок не запустил откат")
 
-	sleep(0.2 SECONDS)
+	// SStimer добавляет таймер в хвост того же бакета за end_cooldown. На COMSIG_CD_STOP индекс ещё занят.
+	addtimer(CALLBACK(src, PROC_REF(check_air_jump), jumper, leap), leap.jump_cooldown)
+	TEST_ASSERT(wait_for_var(src, NAMEOF(src, air_jumps_checked), TRUE), "Не дождались проверки прыжков в воздухе")
+	TEST_ASSERT(wait_for_var(leap, NAMEOF(leap, jumps_performed), 0), "Счётчик прыжков не сбросился")
+	TEST_ASSERT(!QDELETED(jumper), "Прыгун удалён до приземления")
+	TEST_ASSERT(!HAS_TRAIT(jumper, TRAIT_JUMPING), "Двойной прыжок не завершился")
+
+/datum/unit_test/leg_implant_double_jump/proc/check_air_jump(mob/living/carbon/human/jumper, datum/component/jump/leap, extra_attempt = FALSE)
+	air_jumps_checked = TRUE
+	TEST_ASSERT(!QDELETED(jumper) && !QDELETED(leap) && leap.parent == jumper, "До повторного прыжка потерян прыгун или компонент")
+	TEST_ASSERT(!TIMER_COOLDOWN_CHECK(jumper, JUMP_COMPONENT_COOLDOWN), "Откат не завершился до повторной попытки")
 	TEST_ASSERT(HAS_TRAIT(jumper, TRAIT_JUMPING), "Прыжок закончился раньше времени")
 	leap.do_jump(jumper)
+	if(extra_attempt)
+		TEST_ASSERT_EQUAL(leap.jumps_performed, 2, "Имплант разрешил третий прыжок в воздухе")
+		TEST_ASSERT(!TIMER_COOLDOWN_CHECK(jumper, JUMP_COMPONENT_COOLDOWN), "Лишняя попытка запустила откат")
+		return
 	TEST_ASSERT_EQUAL(leap.jumps_performed, 2, "Второй прыжок в воздухе не сработал")
-
-	sleep(leap.jump_duration + 2)
-	TEST_ASSERT(!HAS_TRAIT(jumper, TRAIT_JUMPING), "Двойной прыжок не завершился")
-	TEST_ASSERT_EQUAL(leap.jumps_performed, 0, "Счётчик прыжков не сбросился")
+	TEST_ASSERT(TIMER_COOLDOWN_CHECK(jumper, JUMP_COMPONENT_COOLDOWN), "Второй прыжок не запустил откат")
+	air_jumps_checked = FALSE
+	addtimer(CALLBACK(src, PROC_REF(check_air_jump), jumper, leap, TRUE), leap.jump_cooldown)
 
 /obj/item/organ/cyberimp/leg/single_test
 	occupies_both_legs = FALSE

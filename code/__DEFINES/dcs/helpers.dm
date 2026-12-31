@@ -7,7 +7,12 @@
 #define SEND_GLOBAL_SIGNAL(sigtype, arguments...) ( SEND_SIGNAL(SSdcs, sigtype, ##arguments) )
 
 // Внутри Life не входим в диспетчер и не создаём список аргументов без подписчиков.
-#define LIFE_FUNCTION_HANDLED(signal, seconds, tick) (comp_lookup?[signal] && dispatch_life_function(signal, seconds, tick))
+#define LIFE_FUNCTION_HANDLED(target, signal, seconds, tick) (target.comp_lookup?[signal] && target.dispatch_life_function(signal, seconds, tick))
+
+// Ссылка на вид или ДНК может пережить qdel. Все стадии Life проверяют один и тот же снимок.
+#define LIFE_ANATOMY_CHANGED(actual_dna, saved_dna, saved_species, saved_layout) ((actual_dna) != (saved_dna) \
+	|| (saved_dna && (QDELING(saved_dna) || saved_dna.losing_species)) || saved_dna?.species != (saved_species) \
+	|| (saved_species && QDELING(saved_species)) || saved_species?.organ_layout != (saved_layout))
 
 /// Signifies that this proc is used to handle signals.
 /// Every proc you pass to RegisterSignal must have this.

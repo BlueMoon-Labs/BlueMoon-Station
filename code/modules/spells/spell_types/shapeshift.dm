@@ -163,7 +163,10 @@
 			if(caster.loc == src)
 				caster.forceMove(!QDELETED(origin) ? origin : get_turf(shape))
 		return FALSE
-	if(QDELETED(src) || QDELETED(shape) || QDELETED(caster) || caster.loc != src || loc != shape)
+	// При выходе из Мансуса обработчик переноса высаживает обе формы на один тайл.
+	if(!QDELETED(src) && !QDELETED(person) && can_finish_entry(caster, person) && isturf(shape.loc) && caster.loc == shape.loc)
+		caster.forceMove(src)
+	if(QDELETED(src) || !can_finish_entry(caster, person) || caster.loc != src)
 		if(!QDELETED(caster))
 			caster.mob_transforming = FALSE
 		return FALSE
@@ -172,7 +175,9 @@
 	original_ckey = shape.ckey
 	slink = soullink(/datum/soullink/shapeshift, caster, shape)
 	slink.source = src
+	RegisterSignal(src, COMSIG_PARENT_PREQDELETED, PROC_REF(on_holder_deleting))
 	RegisterSignal(shape, COMSIG_PARENT_PREQDELETED, PROC_REF(on_shape_deleting))
+	RegisterSignal(caster, COMSIG_PARENT_PREQDELETED, PROC_REF(on_caster_predelete))
 	RegisterSignal(caster, COMSIG_PARENT_QDELETING, PROC_REF(on_caster_deleting))
 	if(!QDELETED(spell))
 		RegisterSignal(spell, COMSIG_PARENT_QDELETING, PROC_REF(on_spell_deleting))
@@ -189,6 +194,14 @@
 		allow_retry()
 	busy = FALSE
 	return !QDELETED(src)
+
+/obj/shapeshift_holder/proc/can_finish_entry(mob/living/caster, datum/mind/person)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(caster) || QDELETED(shape) || stored != caster || loc != shape || caster.training_origin != shape.training_origin)
+		return FALSE
+	if(!caster.mob_transforming || caster.mind || caster.key || caster.client)
+		return FALSE
+	return !person || (!QDELETED(person) && shape.mind == person && person.current == shape)
 
 /obj/shapeshift_holder/proc/can_enter(atom/origin, datum/mind/person, old_key, mob/granted, datum/callback/validate)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -208,20 +221,41 @@
 		return !QDELETED(shape.mind) && shape.mind == person_ref.resolve() && shape.mind.current == shape
 	return !shape.mind && shape.ckey == original_ckey
 
+/obj/shapeshift_holder/proc/on_holder_deleting(obj/shapeshift_holder/holder, force)
+	SIGNAL_HANDLER
+	if(!slink || QDELETED(stored) || QDELETED(shape) || stored.loc != src || loc != shape)
+		return
+	// До Destroy ещё можно отменить удаление при вложенном вызове или невозможности возврата.
+	if(!busy && restore(deleting_holder = TRUE))
+		return
+	if(!force && slink)
+		return TRUE
+
 /obj/shapeshift_holder/proc/on_shape_deleting(mob/living/body, force)
 	SIGNAL_HANDLER
 	if(!slink || body != shape)
 		return
-	if(!busy && restore(deleting_shape = TRUE))
-		return
-	// Сохраняем занятую форму при запрете переноса. Принудительную очистку мира не блокируем.
+	// После записи разума форма ещё хранит способности тела до завершения возврата.
+	if(busy && !force)
+		return TRUE
+	if(!busy)
+		restore(deleting_shape = TRUE)
+	// Даже при успешном возврате обработчик переноса мог отдать форму другому игроку.
 	if(!force && !QDELETED(body) && (body.key || body.mind || body.client))
+		return TRUE
+
+/obj/shapeshift_holder/proc/on_caster_predelete(mob/living/body, force)
+	SIGNAL_HANDLER
+	if(!force && busy && body == stored && (body.mind || body.key || body.client))
 		return TRUE
 
 /obj/shapeshift_holder/proc/on_caster_deleting(mob/living/body)
 	SIGNAL_HANDLER
-	if(body == stored)
-		qdel(src)
+	if(body != stored)
+		return
+	// Разрываем связь до ownerDies, а держатель удаляем после выхода тела из contents.
+	unlink_form()
+	QDEL_IN(src, 0)
 
 /obj/shapeshift_holder/proc/on_spell_deleting(obj/effect/proc_holder/spell/spell)
 	SIGNAL_HANDLER
@@ -247,16 +281,17 @@
 		holder.restore()
 
 /obj/shapeshift_holder/Destroy()
-	if(slink && !busy)
-		restore()
 	busy = TRUE
 	if(slink)
 		unlink_form()
 	QDEL_NULL(retry)
 	if(!QDELETED(stored) && stored.loc == src)
 		stored.mob_transforming = FALSE
-		if(get_turf(shape) || get_turf(src))
-			stored.forceMove(get_turf(shape) || get_turf(src))
+		var/turf/destination = get_turf(shape) || get_turf(src)
+		if(destination)
+			stored.forceMove(destination)
+		else
+			stored.moveToNullspace()
 	stored = null
 	shape = null
 	source = null
@@ -308,10 +343,11 @@
 
 /obj/shapeshift_holder/proc/unlink_form()
 	QDEL_NULL(slink)
+	UnregisterSignal(src, COMSIG_PARENT_PREQDELETED)
 	if(shape)
 		UnregisterSignal(shape, COMSIG_PARENT_PREQDELETED)
 	if(stored)
-		UnregisterSignal(stored, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(stored, list(COMSIG_PARENT_PREQDELETED, COMSIG_PARENT_QDELETING))
 	if(QDELETED(source))
 		return
 	UnregisterSignal(source, COMSIG_PARENT_QDELETING)
@@ -324,7 +360,7 @@
 		stored.AddSpell(source)
 	source = null
 
-/obj/shapeshift_holder/proc/restore(deleting_shape = FALSE)
+/obj/shapeshift_holder/proc/restore(deleting_shape = FALSE, deleting_holder = FALSE)
 	if(busy || !slink)
 		return FALSE
 	var/turf/destination = get_turf(shape)
@@ -333,7 +369,12 @@
 	busy = TRUE
 	var/mob/living/body = stored
 	var/mob/living/temporary = shape
-	if(!temporary.try_transfer_identity(body, validate = CALLBACK(src, PROC_REF(can_return), destination)))
+	var/transferred = temporary.try_transfer_identity(body, validate = CALLBACK(src, PROC_REF(can_return), destination))
+	// Общий перенос требует пустого источника. Если его уже заняли, завершаем только подтверждённый возврат своего разума.
+	if(!transferred && slink && !QDELETED(body) && !QDELETED(temporary) && body.loc == src && loc == temporary && temporary.mind)
+		var/datum/mind/person = person_ref?.resolve()
+		transferred = person && temporary.mind != person && body.mind == person && person.current == body
+	if(!transferred)
 		busy = FALSE
 		if(!QDELETED(src) && (QDELETED(body) || body.loc != src || loc != temporary))
 			recover_connection(FALSE)
@@ -350,6 +391,9 @@
 		body.mob_transforming = FALSE
 		if(body.loc == src)
 			body.forceMove(destination)
+	// При внешнем удалении держателя его уже уберёт исходный qdel после сигнала.
+	if(deleting_holder && loc == temporary)
+		moveToNullspace()
 	if(!QDELETED(body))
 		if(was_dead)
 			body.death()
@@ -363,7 +407,7 @@
 		temporary.release_shape_equipment(body, destination)
 		if(!deleting_shape && !QDELETED(temporary) && !temporary.key && !temporary.mind && !temporary.client)
 			qdel(temporary)
-	if(!QDELETED(src))
+	if(!deleting_holder && !QDELETED(src))
 		qdel(src)
 	return TRUE
 

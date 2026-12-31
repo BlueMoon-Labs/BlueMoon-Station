@@ -333,12 +333,23 @@
 	outputs.Insert(index, offer)
 	return offer
 
-// Расход получает ровно один действующий поставщик. При равных приоритете и ID спорные привязки пропускаются.
+// Получаем источник и его уровень за один проход, без временного списка и хранения показаний между вызовами.
+#define READ_POWER_OUTPUT(candidates, target_body, selected, selected_level) \
+	for(var/datum/power_source/offer as anything in candidates) { \
+		if(offer.ambiguous) { continue; } \
+		selected_level = offer.level(target_body); \
+		if(selected_level > 0) { \
+			selected = offer; \
+			break; \
+		} \
+	}
+
 /datum/power_sources/proc/select_output(mob/living/carbon/body)
 	RETURN_TYPE(/datum/power_source)
-	for(var/datum/power_source/offer as anything in outputs)
-		if(!offer.ambiguous && offer.level(body) > 0)
-			return offer
+	var/datum/power_source/output
+	var/level
+	READ_POWER_OUTPUT(outputs, body, output, level)
+	return output
 
 // Занятый порт принимает заряд и при нулевом уровне. Отдельный орган сам решает, предоставлять ли такой доступ.
 /datum/power_sources/proc/offer_port(datum/source, slot, datum/power_source/device, priority = POWER_SOURCE_CELL)
@@ -442,7 +453,8 @@
 
 /datum/component/power_supply/proc/on_reserve_emp(mob/living/carbon/body, datum/source, severity)
 	SIGNAL_HANDLER
-	if(QDELETED(src) || body != parent || source != sources?.reserve || QDELETED(source))
+	// Когда питание отражает физическую ячейку или аккумулятор, разрядом управляет сам разъём.
+	if(QDELETED(src) || body != parent || source != sources?.reserve || !sources?.uses_shared_reserve())
 		return
 	switch(severity)
 		if(1 to 50)
@@ -585,31 +597,39 @@
 	SIGNAL_HANDLER
 	if(QDELETED(src) || body != parent || QDELETED(report) || !sources)
 		return
-	var/datum/power_source/output = sources.select_output(body)
 	if(sources.uses_shared_reserve())
 		report.shared_percent = clamp(round(body.nutrition / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
-	else if(output && output != sources.charge_target && isnull(report.reserve_percent))
-		report.reserve_percent = clamp(round(output.level(body) / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
+		return
+	if(!isnull(report.reserve_percent))
+		return
+	var/datum/power_source/output
+	var/level
+	READ_POWER_OUTPUT(sources.outputs, body, output, level)
+	if(output && output != sources.charge_target)
+		report.reserve_percent = clamp(round(level / NUTRITION_LEVEL_FULL * 100, 1), 0, 100)
 
 /datum/component/power_supply/proc/on_set_nutrition(mob/living/carbon/body, amount)
 	SIGNAL_HANDLER
 	if(QDELETED(src) || body != parent || !sources?.mirrors_supply())
 		return
-	var/datum/power_source/output = sources.select_output(body)
-	if(amount != (output ? output.level(body) : 0))
+	var/datum/power_source/output
+	var/level
+	READ_POWER_OUTPUT(sources.outputs, body, output, level)
+	if(amount != (output ? level : 0))
 		return COMPONENT_NUTRITION_BLOCKED
 
 /datum/component/power_supply/proc/on_adjust_nutrition(mob/living/carbon/body, change, limit, datum/requester, datum/storage)
 	SIGNAL_HANDLER
 	if(QDELETED(src) || body != parent || !sources?.mirrors_supply())
 		return
-	var/datum/power_source/target = change > 0 ? sources.charge_target : sources.select_output(body)
-	if(!target || (storage && target.device != storage) || !change)
+	// Зарядка привязана к порту до сигнала преобразования. Для расхода выбираем источник при передаче.
+	var/datum/power_source/target = change > 0 ? sources.charge_target : null
+	if(!change || (change > 0 && (!target || (storage && target.device != storage))))
 		return COMPONENT_NUTRITION_BLOCKED
 	var/amount = converted_energy(body, requester, change)
-	if(!amount || QDELETED(target))
+	if(!amount || (change > 0 && QDELETED(target)))
 		return COMPONENT_NUTRITION_BLOCKED
-	var/result = transfer(body, requester || body, amount, FALSE, target)
+	var/result = route_transfer(body, requester || body, amount, FALSE, storage, target)
 	return (result & COMPONENT_POWER_TRANSFERRED) ? COMPONENT_NUTRITION_APPLIED : COMPONENT_NUTRITION_BLOCKED
 
 /datum/component/power_supply/proc/converted_energy(mob/living/carbon/body, datum/requester, change)
@@ -629,9 +649,11 @@
 	SIGNAL_HANDLER
 	if(QDELETED(src) || parent != body || !sources || (!sources.port && !length(sources.consumers)))
 		return
+	if(length(sources.consumers))
+		return route_transfer(body, consumer, -1, TRUE)
 	var/datum/power_source/output = sources.select_output(body)
 	// У автономного вычислителя прежний расход 0,1 из общего запаса. Отдельный накопитель отдаёт 1 GQ.
-	if(!length(sources.consumers) && (!output || output == sources.charge_target) && body.nutrition > 0.1)
+	if((!output || output == sources.charge_target) && body.nutrition > 0.1)
 		body.nutrition -= 0.1
 		return COMPONENT_POWER_TRANSFERRED
 	if(output)
@@ -640,21 +662,31 @@
 
 /datum/component/power_supply/proc/on_transfer(mob/living/carbon/body, datum/requester, amount, exact, datum/expected)
 	SIGNAL_HANDLER
-	if(QDELETED(src) || body != parent || !sources || !amount)
-		return COMPONENT_POWER_REJECTED
-	var/datum/power_source/target = amount > 0 ? sources.charge_target : sources.select_output(body)
-	if(!target || (expected && expected != target.device))
-		return COMPONENT_POWER_REJECTED
-	return transfer(body, requester, amount, exact, target)
+	return route_transfer(body, requester, amount, exact, expected)
 
 /datum/component/power_supply/proc/transfer(mob/living/carbon/body, datum/requester, amount, exact, datum/power_source/target)
-	if(QDELETED(target) || target.ambiguous || target.device == requester)
+	if(QDELETED(target))
 		return COMPONENT_POWER_REJECTED
-	if(SEND_SIGNAL(body, COMSIG_CARBON_CHECK_POWER, requester, amount, exact, target.device) & COMPONENT_POWER_REJECTED)
+	return route_transfer(body, requester, amount, exact, target.device, target)
+
+/datum/component/power_supply/proc/route_transfer(mob/living/carbon/body, datum/requester, amount, exact, datum/expected, datum/power_source/target)
+	if(QDELETED(src) || QDELETED(body) || body != parent || !sources || !amount)
 		return COMPONENT_POWER_REJECTED
-	if(QDELETED(src) || QDELETED(body) || QDELETED(target) || !sources || (requester && QDELETED(requester)))
+	// Переданную привязку проверяем всегда. Свой выбор повторяем, только если его мог изменить обработчик.
+	var/recheck_output = !!target
+	if(!target)
+		target = amount > 0 ? sources.charge_target : sources.select_output(body)
+	if(QDELETED(target) || target.ambiguous || target.device == requester || (expected && target.device != expected))
 		return COMPONENT_POWER_REJECTED
-	if(amount > 0 ? (target != sources.charge_target || isnull(target.level(body))) : (target != sources.select_output(body)))
+	if(body.comp_lookup?[COMSIG_CARBON_CHECK_POWER])
+		recheck_output = TRUE
+		if(SEND_SIGNAL(body, COMSIG_CARBON_CHECK_POWER, requester, amount, exact, target.device) & COMPONENT_POWER_REJECTED)
+			return COMPONENT_POWER_REJECTED
+		if(QDELETED(src) || QDELETED(body) || parent != body || QDELETED(target) || target.ambiguous || !sources)
+			return COMPONENT_POWER_REJECTED
+	if(requester && QDELETED(requester))
+		return COMPONENT_POWER_REJECTED
+	if(amount > 0 ? (target != sources.charge_target || isnull(target.level(body))) : (recheck_output && target != sources.select_output(body)))
 		return COMPONENT_POWER_REJECTED
 	var/result = call(target.device, target.transfer)(body, requester, amount, exact)
 	if(!QDELETED(src) && parent == body && !QDELETED(body))
@@ -662,30 +694,39 @@
 	return result
 
 // Кабель и станция привязаны к месту зарядки, независимо от текущего поставщика питания.
+/datum/component/power_supply/proc/storage_level(mob/living/carbon/body, datum/power_source/output, output_level)
+	if(!length(sources.consumers) && QDELETED(sources.reserve))
+		return
+	var/datum/power_source/target = sources.charge_target
+	if(target?.prepare_exchange && !target.ambiguous)
+		return target == output ? output_level : target.level(body)
+	if(sources.uses_shared_reserve())
+		return body.nutrition
+
 /datum/component/power_supply/proc/available_storage()
 	var/mob/living/carbon/body = parent
-	if(QDELETED(src) || QDELETED(body) || !sources || (!length(sources.consumers) && QDELETED(sources.reserve)))
+	if(QDELETED(src) || QDELETED(body) || !sources || isnull(storage_level(body)))
 		return
-	if(sources.charge_target?.prepare_exchange && !sources.charge_target.ambiguous && !isnull(sources.charge_target.level(body)))
-		return sources.charge_target.device
-	if(sources.uses_shared_reserve())
-		return sources.reserve
+	return sources.charge_target ? sources.charge_target.device : sources.reserve
 
 /datum/component/power_supply/proc/on_power_query(mob/living/carbon/body, datum/power_connection/connection)
 	SIGNAL_HANDLER
-	if(QDELETED(src) || body != parent || !sources)
+	if(QDELETED(src) || QDELETED(body) || body != parent || !sources)
 		return NONE
-	var/datum/power_source/output = sources.select_output(body)
+	var/datum/power_source/output
+	var/output_level
+	READ_POWER_OUTPUT(sources.outputs, body, output, output_level)
+	var/shared = sources.uses_shared_reserve()
 	. = NONE
-	if(output || (sources.uses_shared_reserve() && body.nutrition > 0))
+	if(output || (shared && body.nutrition > 0))
 		. |= POWER_CAP_SUPPLIED
-	if(sources.uses_shared_reserve() || (output && output != sources.charge_target))
+	if(shared || (output && output != sources.charge_target))
 		. |= POWER_CAP_RESERVE
-	var/datum/storage = available_storage()
-	if(QDELETED(storage))
+	var/level = storage_level(body, output, output_level)
+	if(isnull(level))
 		return
-	var/level = sources.charge_target ? sources.charge_target.level(body) : body.nutrition
-	if(connection && (connection.body != body || !connection.bind(src, storage, level)))
+	var/datum/storage = sources.charge_target ? sources.charge_target.device : sources.reserve
+	if(QDELETED(storage) || (connection && (connection.body != body || !connection.bind(src, storage, level))))
 		return
 	. |= POWER_CAP_CABLE
 	if(level <= NUTRITION_LEVEL_STARVING)
@@ -772,9 +813,12 @@
 	var/datum/power_sources/current = sources
 	if(QDELETED(src) || QDELETED(body) || !current)
 		return
-	var/datum/power_source/output = current.select_output(body)
+	var/datum/power_source/output
+	var/level
+	READ_POWER_OUTPUT(current.outputs, body, output, level)
 	if(current.mirrors_supply() && (sync_level || !output || output != current.charge_target))
-		var/level = output ? output.level(body) : 0
+		if(!output)
+			level = 0
 		if(body.nutrition != level)
 			body.set_nutrition(level)
 	if(QDELETED(src) || QDELETED(body) || sources != current)
@@ -809,3 +853,4 @@
 
 #undef SYNTH_SHUTDOWN_RANGE
 #undef SYNTH_SHUTDOWN_DURATION
+#undef READ_POWER_OUTPUT

@@ -87,7 +87,22 @@ export const DreamMaker = async (dmeFile, options = {}) => {
   testOutputFile(`${dmeBaseName}.rsc`);
   // Compile
   const { defines, warningsAsErrors } = options;
-  let output;
+  const compile = async (project) => {
+    try {
+      const { combined } = await Juke.exec(dmPath, [project]);
+      // Не публикуем временные DMB и RSC, пока результат не принят целиком.
+      if (warningsAsErrors && / - \d+ errors?, [1-9]\d* warnings?/.test(combined)) {
+        Juke.logger.error('Compile warnings are treated as errors.');
+        throw new Juke.ExitCode(1);
+      }
+    }
+    catch (error) {
+      if (error.signal) {
+        Juke.logger.error(`DreamMaker (${project}): процесс завершён сигналом ${error.signal}.`);
+      }
+      throw error;
+    }
+  };
   if (defines && defines.length > 0) {
     const injectedContent = defines
       .map(x => `#define ${x}\n`)
@@ -95,17 +110,13 @@ export const DreamMaker = async (dmeFile, options = {}) => {
     fs.writeFileSync(`${dmeBaseName}.m.dme`, injectedContent);
     const dmeContent = fs.readFileSync(`${dmeBaseName}.dme`);
     fs.appendFileSync(`${dmeBaseName}.m.dme`, dmeContent);
-    ({ combined: output } = await Juke.exec(dmPath, [`${dmeBaseName}.m.dme`]));
+    await compile(`${dmeBaseName}.m.dme`);
     fs.renameSync(`${dmeBaseName}.m.dmb`, `${dmeBaseName}.dmb`);
     fs.renameSync(`${dmeBaseName}.m.rsc`, `${dmeBaseName}.rsc`);
     fs.unlinkSync(`${dmeBaseName}.m.dme`);
   }
   else {
-    ({ combined: output } = await Juke.exec(dmPath, [dmeFile]));
-  }
-  if (warningsAsErrors && / - \d+ errors?, [1-9]\d* warnings?/.test(output)) {
-    Juke.logger.error('Compile warnings are treated as errors.');
-    throw new Juke.ExitCode(1);
+    await compile(dmeFile);
   }
 };
 

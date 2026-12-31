@@ -1692,8 +1692,21 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/command, 27)
 	new /obj/item/clothing/suit/toggle/jacket/hawaiian(src)
 	new /obj/item/clothing/shoes/sandal(src)
 
-// Обработчик смены гнезда мог забрать предмет в другой разъём или экипировать его в том же теле.
-/obj/item/proc/is_unclaimed_in(mob/living/carbon/body)
-	if(QDELETED(src) || !body || loc != body || (item_flags & IN_INVENTORY) || body.is_holding(src) || body.consciousness_carrier == src)
+// При вложенной установке новый разъём ещё не входит в снимок получателей текущего сигнала.
+/obj/item/proc/is_in_organ_socket()
+	if(!comp_lookup?[COMSIG_ITEM_CHECK_SOCKET])
 		return FALSE
-	return !(SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)
+		return TRUE
+	var/mob/living/carbon/body = loc
+	if(istype(body))
+		for(var/slot in body.anatomy_devices)
+			if(body.get_organ_socket(slot)?.item == src)
+				return TRUE
+	return FALSE
+
+// После ответа разъёма заново проверяем место, руки, экипировку и носитель личности.
+/obj/item/proc/is_unclaimed_in(mob/living/carbon/body)
+	if(QDELETED(src) || !body || loc != body || is_in_organ_socket())
+		return FALSE
+	return !QDELETED(src) && loc == body && !(item_flags & IN_INVENTORY) && !body.is_holding(src) && body.consciousness_carrier != src

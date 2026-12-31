@@ -346,6 +346,40 @@
 	sharpened_increase = min(amount, (max_amount - wielded_val))
 	return COMPONENT_BLOCK_SHARPEN_APPLIED
 
+// За время вращения владелец может потерять двуручный хват, а голову могут пересадить.
+/datum/component/two_handed/proc/spinning_blade_suicide(mob/living/carbon/user, start_message)
+	var/obj/item/blade = parent
+	if(!wielded || wield_user != user)
+		user.visible_message(span_suicide("[user] бьёт себя рукоятью [blade]. Похоже, клинок так и не включился!"))
+		return BRUTELOSS
+	var/obj/item/bodypart/head/original = user.get_bodypart(BODY_ZONE_HEAD)
+	user.visible_message(span_suicide(start_message))
+	for(var/step_index in 1 to 24)
+		if(QDELETED(user))
+			return MANUAL_SUICIDE
+		if(QDELETED(src) || QDELETED(blade) || !wielded || wield_user != user || !user.is_holding(blade))
+			user.visible_message(span_suicide("[user] в панике начинает задыхаться!"))
+			return OXYLOSS
+		var/direction = pick(GLOB.alldirs)
+		user.Move(get_step(user, direction), direction)
+		if(QDELETED(user))
+			return MANUAL_SUICIDE
+		user.emote("spin")
+		if(QDELETED(user))
+			return MANUAL_SUICIDE
+		if(step_index == 3 && original)
+			if(QDELETED(original) || original.owner != user || user.get_bodypart(BODY_ZONE_HEAD) != original)
+				return BRUTELOSS
+			if(QDELETED(src) || QDELETED(blade) || !wielded || wield_user != user || !user.is_holding(blade))
+				return OXYLOSS
+			original.drop_limb()
+			if(QDELETED(user))
+				return MANUAL_SUICIDE
+			if(user.stat == DEAD)
+				return BRUTELOSS
+		sleep(0.3 SECONDS)
+	return BRUTELOSS
+
 /datum/component/two_handed/proc/get_wielded(obj/item/source)
 	SIGNAL_HANDLER
 

@@ -524,18 +524,6 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 			return
 		dna.species = new_race
 		dna.species.on_species_gain(src, old_species, pref_load)
-		// Вложенный set_species() уже создал языки окончательного вида.
-		if(ishuman(src) && !QDELETED(src) && !QDELETED(original_dna) && dna == original_dna && dna.species == new_race)
-			var/datum/language_holder/lang_holder = new
-			lang_holder.copy_languages(get_language_holder())
-			lang_holder.remove_all_languages(source = LANGUAGE_SPECIES)
-
-			qdel(language_holder)
-			var/species_holder = new_race.species_language_holder
-			language_holder = new species_holder(src)
-
-			language_holder.copy_languages(lang_holder)
-			qdel(lang_holder)
 		if(selected != mrace && new_race.is_active_on(src))
 			new_race.on_form_selected(src)
 		return new_race.is_active_on(src)

@@ -12,11 +12,6 @@
 	override_bp_icon = DEFAULT_BODYPART_ICON_ORGANIC
 	species_language_holder = /datum/language_holder/shadekin // BLUEMOON ADD - язык Marish
 
-/datum/species/mammal/shadekin/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	if(is_active_on(C))
-		C.set_active_language(/datum/language/marish)
-
 /datum/species/mammal/shadekin/style_speech(list/speech_args, imitated = FALSE)
 	if(!imitated)
 		speech_args[SPEECH_SPANS] |= SPAN_SHADEKINVOICE

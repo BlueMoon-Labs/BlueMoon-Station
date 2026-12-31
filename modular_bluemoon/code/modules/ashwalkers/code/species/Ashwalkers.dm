@@ -1,3 +1,7 @@
+#define ESTROUS_CYCLE_LENGTH 32
+#define ESTROUS_CYCLE_OFFSET 11
+#define ASH_AGE_DRAGON_STAGE 4
+#define ASH_AGE_FIREBALL_STAGE 5
 #define ASH_AGE_RESISTANCE_STAGE 2
 #define ASH_AGE_LAVA_STAGE 3
 #define ASH_AGE_RESISTANCE_FACTOR 0.9
@@ -13,9 +17,9 @@
 	/// the human target the element is attached to
 	var/mob/living/carbon/human/human_target
 	COOLDOWN_DECLARE(ash_regen)
-	var/added_faction = FALSE
 	var/list/granted_quirks
-	var/list/granted_spells
+	var/datum/weakref/dragon_ref
+	var/datum/weakref/fireball_ref
 
 /datum/component/ash_age/process()
 	var/bruteheal = human_target.getBruteLoss()
@@ -29,9 +33,7 @@
 		return COMPONENT_INCOMPATIBLE
 	// set the target for the element so we can reference in other parts
 	human_target = parent
-	if(!(FACTION_ASHWALKER in human_target.faction))
-		human_target.faction |= FACTION_ASHWALKER
-		added_faction = TRUE
+	human_target.grant_factions(src, FACTION_ASHWALKER)
 	grant_ashwalker_quirks()
 	// set the time that it was attached then we will compare current world time versus the evo_time plus stage_time
 	evo_time = world.time
@@ -42,21 +44,38 @@
 /datum/component/ash_age/Destroy(force, silent)
 	STOP_PROCESSING(SSprocessing, src)
 	if(!QDELETED(human_target))
-		if(added_faction)
-			human_target.faction -= FACTION_ASHWALKER
 		REMOVE_TRAIT(human_target, TRAIT_LAVA_IMMUNE, REF(src))
 		for(var/datum/weakref/quirk_ref as anything in granted_quirks)
 			var/datum/quirk/granted_quirk = quirk_ref.resolve()
 			if(granted_quirk?.quirk_holder == human_target)
 				qdel(granted_quirk)
-	// У разума может быть другое заклинание того же типа. При удалении
-	// конкретного экземпляра mind.on_spell_qdeleting убирает его из списка.
-	for(var/datum/weakref/spell_ref as anything in granted_spells)
-		qdel(spell_ref.resolve())
+	// Утрата возраста не должна отрезать обратный путь из облика дракона.
+	var/obj/effect/proc_holder/spell/dragon = dragon_ref?.resolve()
+	var/obj/effect/proc_holder/spell/fireball = fireball_ref?.resolve()
+	dragon?.revoke()
+	fireball?.revoke()
+	dragon_ref = null
+	fireball_ref = null
 	granted_quirks = null
-	granted_spells = null
 	human_target = null
 	return ..()
+
+/datum/component/ash_age/proc/grant_ashwalker_quirk(quirk_type)
+	if(human_target.has_quirk(quirk_type) || !human_target.add_quirk(quirk_type, spawn_effects = TRUE))
+		return
+	var/datum/quirk/granted_quirk = locate(quirk_type) in human_target.roundstart_quirks
+	if(granted_quirk)
+		LAZYADD(granted_quirks, WEAKREF(granted_quirk))
+
+/datum/component/ash_age/proc/grant_ashwalker_quirks()
+	grant_ashwalker_quirk(/datum/quirk/estrous_detection)
+	var/round_id = text2num(GLOB.round_id) || null
+	var/round_season = ((round_id + (ESTROUS_CYCLE_OFFSET + 2)) % ESTROUS_CYCLE_LENGTH)
+
+	// Без номера раунда сезон по умолчанию активен.
+	if((!round_id) || round_season <= 2 && round_season >= 0)
+		to_chat(human_target, span_userlove("Снова наступил брачный сезон. Вас охватывает желание найти партнёра."))
+		grant_ashwalker_quirk(/datum/quirk/estrous_active)
 
 /datum/component/ash_age/proc/update_resistances(datum/species/target, old_stage, new_stage)
 	if((old_stage >= ASH_AGE_RESISTANCE_STAGE) != (new_stage >= ASH_AGE_RESISTANCE_STAGE))
@@ -87,19 +106,20 @@
 		if(ASH_AGE_LAVA_STAGE)
 			ADD_TRAIT(human_target, TRAIT_LAVA_IMMUNE, REF(src))
 			to_chat(human_target, span_notice("Ты чувствуешь, как тело становится горячее..."))
-		if(4)
-			if(human_target.mind)
-				to_chat(human_target, "<span class='notice'>Вы чувствуете, будто были избраны Некрополисом для его охраны.</span>")
-				var/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/D = new
-				human_target.mind.AddSpell(D)
-				LAZYADD(granted_spells, WEAKREF(D))
-		if(5)
-			// кидание огненных шаров
-			if(human_target.mind)
-				var/obj/effect/proc_holder/spell/aimed/fireball/F = new
-				human_target.mind.AddSpell(F)
-				LAZYADD(granted_spells, WEAKREF(F))
-		if(6 to INFINITY)
+		if(ASH_AGE_DRAGON_STAGE)
+			to_chat(human_target, span_notice("Вы чувствуете, будто были избраны Некрополисом для его охраны."))
+			var/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/ashwalker/dragon = new
+			if(human_target.AddSpell(dragon))
+				dragon_ref = WEAKREF(dragon)
+			else
+				qdel(dragon)
+		if(ASH_AGE_FIREBALL_STAGE)
+			var/obj/effect/proc_holder/spell/aimed/fireball/fireball = new
+			if(human_target.AddSpell(fireball))
+				fireball_ref = WEAKREF(fireball)
+			else
+				qdel(fireball)
+		if((ASH_AGE_FIREBALL_STAGE + 1) to INFINITY)
 			to_chat(human_target, span_warning("Вы уже достигли вершины своего нынешнего тела!"))
 
 
@@ -110,6 +130,25 @@
 		return
 	examine_list += span_warning("[human_target] достиг возраста для развития!")
 
+// Огненный шар следует только за драконом от этой же эволюции.
+/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/ashwalker
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/ashwalker/on_shift(mob/living/caster, mob/living/shape)
+	var/datum/component/ash_age/age = caster.GetComponent(/datum/component/ash_age)
+	var/obj/effect/proc_holder/spell/fireball = age?.fireball_ref?.resolve()
+	if(age?.dragon_ref?.resolve() == src && fireball && (fireball in caster.mob_spell_list))
+		shape.AddSpell(fireball)
+
+/obj/effect/proc_holder/spell/targeted/shapeshift/dragon/ashwalker/on_return(mob/living/caster, mob/living/shape)
+	var/datum/component/ash_age/age = caster.GetComponent(/datum/component/ash_age)
+	var/obj/effect/proc_holder/spell/fireball = age?.fireball_ref?.resolve()
+	if(age?.dragon_ref?.resolve() == src && fireball && (fireball in shape.mob_spell_list))
+		caster.AddSpell(fireball)
+
+#undef ESTROUS_CYCLE_LENGTH
+#undef ESTROUS_CYCLE_OFFSET
+#undef ASH_AGE_DRAGON_STAGE
+#undef ASH_AGE_FIREBALL_STAGE
 #undef ASH_AGE_RESISTANCE_STAGE
 #undef ASH_AGE_LAVA_STAGE
 #undef ASH_AGE_RESISTANCE_FACTOR

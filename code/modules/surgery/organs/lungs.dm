@@ -133,7 +133,7 @@
 /obj/item/organ/lungs/proc/process_breathing_cycle(mob/living/carbon/body, times_fired)
 	if(QDELETED(body) || body.stat == DEAD || (src && !installed_in(body)))
 		return
-	var/datum/dna/current_dna = body.has_dna()
+	var/datum/dna/current_dna = body.dna
 	var/datum/species/current_species = current_dna?.species
 	var/list/current_layout = current_species?.organ_layout
 	if(current_dna?.losing_species || (current_species && !current_species.resolve_organ_type(ORGAN_SLOT_LUNGS)))
@@ -154,7 +154,7 @@
 			container.handle_internal_lifeform(body, 0)
 		return
 	body.breathe()
-	if(QDELETED(body) || body.stat == DEAD || body.has_dna() != current_dna || current_dna?.losing_species || current_dna?.species != current_species || current_species?.organ_layout != current_layout || body.getorganslot(ORGAN_SLOT_LUNGS) != lungs || (src && QDELETED(src)))
+	if(QDELETED(body) || body.stat == DEAD || LIFE_ANATOMY_CHANGED(body.dna, current_dna, current_species, current_layout) || body.getorganslot(ORGAN_SLOT_LUNGS) != lungs || (src && QDELETED(src)))
 		return
 	if(body.failed_last_breath)
 		if(!HAS_TRAIT(body, TRAIT_CHOKE_SLUT))

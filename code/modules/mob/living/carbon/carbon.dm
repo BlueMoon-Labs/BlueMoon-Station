@@ -9,6 +9,8 @@
 	var/tmp/list/native_organ_layout
 	// Индекс физических предметных разъёмов этого тела.
 	var/tmp/list/anatomy_devices
+	// Синхронный обработчик установки не может начать второй комплект на том же теле.
+	var/tmp/applying_body_mods = FALSE
 
 /mob/living/carbon/proc/get_organ_socket(slot)
 	RETURN_TYPE(/datum/component/organ_socket)
@@ -1269,7 +1271,7 @@
 		return !QDELETED(brain) && !brain.brain_death && !brain.brainmob?.suiciding && !(brain.organ_flags & ORGAN_FAILING)
 
 	for(var/slot in vital_slots)
-		var/obj/item/organ/organ_type = species.resolve_organ_type(slot)
+		var/obj/item/organ/organ_type = vital_slots[slot]
 		var/obj/item/organ/organ = getorganslot(slot)
 		// При пересадке мозг донора может принадлежать другому виду.
 		if(slot == ORGAN_SLOT_BRAIN && ispath(organ_type, /obj/item/organ/brain))

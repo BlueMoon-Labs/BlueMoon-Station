@@ -1,8 +1,3 @@
-// Xenochimera thing mostly
-#define REVIVING_NOW		-1
-#define REVIVING_DONE		0
-#define REVIVING_READY		1
-
 // Okay so basically it was like any other day. I woke up and got dressed in my favorite hoodie with the gray hoodie strings, and my favorite jeans which were a little faded, and I ate breakfast which was lemon flavored cereal in lemon juice. I was supposed to attend classes today, but I remembered the Area 51 raid was going to happen in a few hours and missing 1 day of class can't be the end of the world, can it? https://www.reddit.com/r/copypasta/comments/cdhlvt/i_fucked_an_alien/
 
 /datum/species/mammal/xenochimera
@@ -45,79 +40,71 @@
 	medium_light_cutoff = list(10, 30, 20)
 	high_light_cutoff = list(20, 50, 35)
 
-/datum/species/mammal/xenochimera/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
-	. = ..() // BLUEMOON ADD - явная ошибка, этой штуки не было
-	if(ishuman(C))
-		grant_species_verbs(C, list(/mob/living/carbon/human/proc/reconstitute_form, /mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/tie_hair))
+/datum/species/mammal/xenochimera/on_species_gain(mob/living/carbon/human/body, datum/species/old_species, pref_load)
+	. = ..()
+	if(ishuman(body) && is_active_on(body))
+		grant_species_verbs(body, list(/mob/living/carbon/human/proc/reconstitute_form, /mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/tie_hair))
 
-/datum/species/mammal/xenochimera/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
-	if(ishuman(C))
-		revoke_species_verbs(C)
-		if(!istype(new_species, /datum/species/mammal/xenochimera))
-			C.cancel_chimera_regeneration(species_loss = TRUE)
+/datum/species/mammal/xenochimera/on_species_loss(mob/living/carbon/human/body, datum/species/new_species, pref_load)
+	if(ishuman(body))
+		revoke_species_verbs(body)
+		var/datum/component/chimera_regeneration/regen = body.GetComponent(/datum/component/chimera_regeneration)
+		if(regen && !regen.cooldown_timer && (!istype(new_species, /datum/species/mammal/xenochimera) || regen.hatching))
+			qdel(regen)
 	return ..()
 
-/datum/species/mammal/xenochimera/spec_life(mob/living/carbon/human/H)
-	//If they're KO'd/dead, or reviving, they're probably not thinking a lot about much of anything.
-	//if(!H.stat || !(H.revive_ready == REVIVING_NOW || H.revive_ready == REVIVING_DONE))
-	//	handle_feralness(H)
+/datum/species/mammal/xenochimera/spec_life(mob/living/carbon/human/body)
+	var/datum/component/chimera_regeneration/regen = body.GetComponent(/datum/component/chimera_regeneration)
+	if(regen && !regen.cooldown_timer && !regen.cancel_if_recovered())
+		regen.sustain()
+		return
+	if(!is_active_on(body))
+		return
+	var/datum/gas_mixture/environment = body.loc?.return_air()
+	if(environment && body.calculate_affecting_pressure(environment.return_pressure()) <= 20)
+		body.take_overall_damage(LOW_PRESSURE_DAMAGE, 0)
+	if(is_active_on(body) && BODYTEMP_NORMAL - body.bodytemperature >= 50)
+		body.eye_blurry = max(5, body.eye_blurry)
 
-	// External healing must release a regenerating body once it recovers from its starting state.
-	if(H.chimera_regeneration_recovered())
-		H.cancel_chimera_regeneration()
+/datum/species/mammal/xenochimera/proc/is_uninjured(mob/living/carbon/human/body)
+	return !(body.getBruteLoss() || body.getFireLoss() || body.getToxLoss() || body.getOxyLoss())
 
-	//While regenerating
-	if(H.revive_ready == REVIVING_NOW || H.revive_ready == REVIVING_DONE)
-		H.extend_chimera_paralysis()
-		var/regen_sounds = list(
-		'modular_splurt/sound/effects/regen_1.ogg',
-		'modular_splurt/sound/effects/regen_2.ogg',
-		'modular_splurt/sound/effects/regen_4.ogg',
-		'modular_splurt/sound/effects/regen_3.ogg',
-		'modular_splurt/sound/effects/regen_5.ogg'
-		)
-		if(prob(2)) // 2% chance of playing squelchy noise while reviving, which is run roughly every 2 seconds/tick while regenerating.
-			playsound(H, pick(regen_sounds), 30)
-			H.visible_message("<span class='danger'><p><font size=4>[H.name]'s motionless form shudders grotesquely, rippling unnaturally.</font></p></span>")
+/datum/species/mammal/xenochimera/proc/begin_regeneration(mob/living/carbon/human/body)
+	if(!is_active_on(body))
+		return
+	var/datum/component/chimera_regeneration/regen = body.GetComponent(/datum/component/chimera_regeneration)
+	if(regen)
+		if(regen.cooldown_timer)
+			to_chat(body, span_warning("Вы ещё не готовы к новой реконструкции."))
+		else if(regen.ready_to_hatch)
+			to_chat(body, span_notice("Восстановление завершено. Можно покинуть оболочку."))
+		else
+			to_chat(body, span_notice("Реконструкция уже идёт."))
+		return
+	var/duration = is_uninjured(body) ? 30 : min(900, 120 + 780 / (1 + body.nutrition / 100))
+	if(body.stat == DEAD && !body.nutrition)
+		duration *= 2
+	return body.AddComponent(/datum/component/chimera_regeneration, duration SECONDS)
 
-	//Cold/pressure effects when not regenerating
-	else
-		//loc бывает null (моб в нульспейсе посреди трансформации/телепорта), а
-		//return_air() на null валил Life ксенохимеры каждые 2 секунды
-		var/datum/gas_mixture/environment = H.loc?.return_air()
-		if(environment)
-			var/pressure2 = environment.return_pressure()
-			var/adjusted_pressure2 = H.calculate_affecting_pressure(pressure2)
-
-			//Very low pressure damage
-			if(adjusted_pressure2 <= 20)
-				H.take_overall_damage(LOW_PRESSURE_DAMAGE, 0)
-
-
-		//Cold hurts and gives them pain messages, eventually weakening and paralysing, but doesn't damage or trigger feral.
-		//NB: 'body_temperature' used here is the 'setpoint' species var
-		var/body_temperature = 310.15
-		var/temp_diff = body_temperature - H.bodytemperature
-		if(temp_diff >= 50)
-			H.eye_blurry = max(5,H.eye_blurry)
-
-/mob/living/carbon/human/proc/reconstitute_form() //Scree's race ability.in exchange for: No cloning.
+/mob/living/carbon/human/proc/reconstitute_form()
 	set name = "Reconstitute Form"
 	set category = "Abilities"
 
-	// Sanity is mostly handled in chimera_regenerate()
-	if(stat == DEAD)
-		var/confirm = tgui_alert(usr, "Are you sure you want to regenerate your corpse? This process can take up to thirty minutes.", "Confirm Regeneration", list("Yes", "No"))
-		if(confirm == "Yes")
-			chimera_regenerate()
-	else if (quickcheckuninjured())
-		var/confirm = tgui_alert(usr, "Are you sure you want to regenerate? As you are uninjured this will only take 30 seconds and match your appearance to your character slot.", "Confirm Regeneration", list("Yes", "No"))
-		if(confirm == "Yes")
-			chimera_regenerate()
-	else
-		var/confirm = tgui_alert(usr, "Are you sure you want to completely reconstruct your form? This process can take up to fifteen minutes, depending on how hungry you are, and you will be unable to move.", "Confirm Regeneration", list("Yes", "No"))
-		if(confirm == "Yes")
-			chimera_regenerate()
+	var/datum/species/mammal/xenochimera/form = dna?.species
+	if(!istype(form) || !form.is_active_on(src) || usr != src)
+		return
+	var/datum/mind/person = mind
+	var/was_dead = stat == DEAD
+	var/uninjured = form.is_uninjured(src)
+	var/prompt = "Полностью перестроить тело? До 15 минут вы не сможете двигаться. Срок зависит от сытости."
+	if(was_dead)
+		prompt = "Восстановить тело после смерти? Это может занять до 30 минут."
+	else if(uninjured)
+		prompt = "Восстановить неповреждённое тело? Это займёт 30 секунд."
+	if(tgui_alert(src, prompt, "Реконструкция", list("Да", "Нет")) != "Да")
+		return
+	if(form.is_active_on(src) && mind == person && (stat == DEAD) == was_dead && form.is_uninjured(src) == uninjured)
+		form.begin_regeneration(src)
 
 /mob/living/carbon/human/proc/tie_hair()
 	set name = "Tie Hair"
@@ -145,216 +132,216 @@
 	visible_message(span_notice("[src] pauses a moment to style their hair."))
 	return TRUE
 
-/mob/living/carbon/human
-	var/revive_ready = REVIVING_READY	// Only used for creatures that have the xenochimera regen ability, so far.
-	var/revive_finished = 0				// Only used for xenochimera regen, allows us to find out when the regen will finish.
-	var/revive_started_stat
-	var/chimera_regen_timer
-	var/datum/weakref/chimera_paralysis
-	var/chimera_paralysis_until
-	var/chimera_paralysis_added = 0
+// Состояние одной реконструкции остаётся у тела при повторном выборе того же вида.
+/datum/component/chimera_regeneration
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+	var/started_stat
+	var/finish_time
+	var/regen_timer
+	var/ready_to_hatch = FALSE
+	var/hatching = FALSE
+	var/cooldown_timer
+	var/datum/weakref/added_paralysis
+	var/paralysis_until
+	var/paralysis_added = 0
+	var/static/list/regen_sounds = list(
+		'modular_splurt/sound/effects/regen_1.ogg',
+		'modular_splurt/sound/effects/regen_2.ogg',
+		'modular_splurt/sound/effects/regen_3.ogg',
+		'modular_splurt/sound/effects/regen_4.ogg',
+		'modular_splurt/sound/effects/regen_5.ogg',
+	)
 
-// Учитываем только добавленное время. Лекарства могут сократить общий эффект между тиками.
-/mob/living/carbon/human/proc/extend_chimera_paralysis()
-	var/datum/status_effect/incapacitating/paralyzed/paralysis = IsParalyzed()
-	if(paralysis && paralysis.duration < 0)
-		return
-	if(!paralysis || paralysis != chimera_paralysis?.resolve() || paralysis.duration > chimera_paralysis_until)
-		chimera_paralysis_added = 0
-	var/previous_end = max(world.time, paralysis?.duration)
-	paralysis = Paralyze(100 SECONDS)
-	if(paralysis)
-		chimera_paralysis = WEAKREF(paralysis)
-		chimera_paralysis_until = paralysis.duration
-		chimera_paralysis_added += max(0, paralysis.duration - previous_end)
+/datum/component/chimera_regeneration/Initialize(duration)
+	var/mob/living/carbon/human/body = parent
+	if(!istype(body) || !istype(body.dna?.species, /datum/species/mammal/xenochimera) || duration <= 0)
+		return COMPONENT_INCOMPATIBLE
+	started_stat = body.stat
+	finish_time = world.time + duration
+	regen_timer = addtimer(CALLBACK(src, PROC_REF(finish)), duration, TIMER_STOPPABLE)
 
-/mob/living/carbon/human/proc/release_chimera_paralysis(species_loss)
-	var/datum/status_effect/incapacitating/paralyzed/paralysis = IsParalyzed()
-	if(paralysis && paralysis.duration >= 0)
-		if(!species_loss)
-			SetParalyzed(0)
-		else if(paralysis == chimera_paralysis?.resolve() && paralysis.duration <= chimera_paralysis_until && chimera_paralysis_added)
-			SetParalyzed(max(0, paralysis.duration - world.time - chimera_paralysis_added))
-	chimera_paralysis = null
-	chimera_paralysis_until = null
-	chimera_paralysis_added = 0
+/datum/component/chimera_regeneration/RegisterWithParent()
+	var/mob/living/carbon/human/body = parent
+	body.throw_alert("regen", /atom/movable/screen/alert/xenochimera/reconstitution)
+	to_chat(body, span_notice("Ваше тело начинает восстанавливаться. Вы не сможете двигаться примерно [round((finish_time - world.time) / (1 SECONDS))] сек."))
 
-/mob/living/carbon/human/proc/chimera_regeneration_recovered()
-	if(isnull(revive_started_stat) || !(revive_ready == REVIVING_NOW || revive_ready == REVIVING_DONE))
+/datum/component/chimera_regeneration/Destroy(force, silent)
+	if(regen_timer)
+		deltimer(regen_timer)
+		regen_timer = null
+	if(cooldown_timer)
+		deltimer(cooldown_timer)
+		cooldown_timer = null
+	else if(!QDELETED(parent) && !isnull(started_stat))
+		var/mob/living/carbon/human/body = parent
+		remove_verb(body, /mob/living/carbon/human/proc/hatch)
+		body.clear_alert("regen")
+		body.clear_alert("hatch")
+		release_paralysis(body, TRUE)
+	added_paralysis = null
+	return ..()
+
+/datum/component/chimera_regeneration/proc/cancel_if_recovered()
+	var/mob/living/carbon/human/body = parent
+	if(hatching || cooldown_timer || QDELETED(body) || isnull(started_stat))
 		return FALSE
-	if(revive_started_stat == DEAD)
-		return stat != DEAD
-	return revive_started_stat != CONSCIOUS && stat == CONSCIOUS
-
-/mob/living/carbon/human/proc/cancel_chimera_regeneration(species_loss = FALSE)
-	if(revive_ready != REVIVING_NOW && revive_ready != REVIVING_DONE)
+	if(started_stat == DEAD ? body.stat == DEAD : (started_stat == CONSCIOUS || body.stat != CONSCIOUS))
 		return FALSE
-	if(!species_loss && !chimera_regeneration_recovered())
-		return FALSE
-	if(chimera_regen_timer)
-		deltimer(chimera_regen_timer)
-		chimera_regen_timer = null
-	revive_started_stat = null
-	revive_ready = REVIVING_READY
-	revive_finished = 0
-	remove_verb(src, /mob/living/carbon/human/proc/hatch)
-	if(QDELETED(src))
-		return TRUE
-	clear_alert("regen")
-	clear_alert("hatch")
-	release_chimera_paralysis(species_loss)
-	if(!species_loss)
-		to_chat(src, span_notice("Ваше тело восстановилось раньше срока. Реконструкция прервана, вы снова можете двигаться."))
+	release_paralysis(body, FALSE)
+	to_chat(body, span_notice("Ваше тело восстановилось раньше срока. Реконструкция прервана, вы снова можете двигаться."))
+	qdel(src)
 	return TRUE
 
-/mob/living/carbon/human/proc/chimera_regenerate()
-	if(QDELETED(src) || !istype(dna?.species, /datum/species/mammal/xenochimera))
+/datum/component/chimera_regeneration/proc/sustain()
+	var/mob/living/carbon/human/body = parent
+	if(hatching || cooldown_timer || QDELETED(body))
 		return
-	//If they're already regenerating
-	switch(revive_ready)
-		if(REVIVING_NOW)
-			to_chat(src, "You are already reconstructing, just wait for the reconstruction to finish!")
-			return
-		if(REVIVING_DONE)
-			to_chat(src, "Your reconstruction is done, but you need to hatch now.")
-			return
-	if(revive_ready > world.time)
-		to_chat(src, "You can't use that ability again so soon!")
-		return
+	extend_paralysis(body)
+	if(!QDELETED(src) && !QDELETED(body) && prob(2))
+		playsound(body, pick(regen_sounds), 30)
+		body.visible_message(span_danger("По неподвижному телу [body] пробегает судорога."))
 
-	var/time = min(900, (120+780/(1 + nutrition/100))) //capped at 15 mins, roughly 6 minutes at 250 (yellow) nutrition, 4.1 minutes at 500 (grey), cannot be below 2 mins
-	if (quickcheckuninjured()) //if you're completely uninjured, then you get a speedymode - check health first for quickness
-		time = 30
-
-	if(stat == DEAD && !nutrition)
-		time *= 2
-	to_chat(src, span_notice("Ваше тело начинает восстанавливаться. Вы не сможете двигаться примерно [round(time)] сек."))
-	revive_ready = REVIVING_NOW
-	revive_started_stat = stat
-	revive_finished = world.time + time SECONDS
-	throw_alert("regen", /atom/movable/screen/alert/xenochimera/reconstitution)
-	chimera_regen_timer = addtimer(CALLBACK(src, PROC_REF(finish_chimera_regeneration), revive_finished), time SECONDS, TIMER_STOPPABLE)
-
-/mob/living/carbon/human/proc/finish_chimera_regeneration(expected_finish)
-	if(QDELETED(src) || revive_ready != REVIVING_NOW || revive_finished != expected_finish)
+// Учитываем только добавленное время. Лекарства могут сократить общий эффект между тиками.
+/datum/component/chimera_regeneration/proc/extend_paralysis(mob/living/carbon/human/body)
+	var/datum/status_effect/incapacitating/paralyzed/paralysis = body.IsParalyzed()
+	if(paralysis && paralysis.duration < 0)
 		return
-	chimera_regen_timer = null
-	if(cancel_chimera_regeneration())
+	if(!paralysis || paralysis != added_paralysis?.resolve() || paralysis.duration > paralysis_until)
+		paralysis_added = 0
+	var/previous_end = max(world.time, paralysis?.duration)
+	paralysis = body.Paralyze(100 SECONDS)
+	if(paralysis && !QDELETED(src))
+		added_paralysis = WEAKREF(paralysis)
+		paralysis_until = paralysis.duration
+		paralysis_added += max(0, paralysis.duration - previous_end)
+
+/datum/component/chimera_regeneration/proc/release_paralysis(mob/living/carbon/human/body, species_loss)
+	var/datum/status_effect/incapacitating/paralyzed/paralysis = body.IsParalyzed()
+	if(paralysis && paralysis.duration >= 0)
+		if(!species_loss)
+			body.SetParalyzed(0)
+		else if(paralysis == added_paralysis?.resolve() && paralysis.duration <= paralysis_until && paralysis_added)
+			body.SetParalyzed(max(0, paralysis.duration - world.time - paralysis_added))
+	added_paralysis = null
+	paralysis_until = null
+	paralysis_added = 0
+
+/datum/component/chimera_regeneration/proc/finish()
+	var/mob/living/carbon/human/body = parent
+	if(QDELETED(src) || !regen_timer || QDELETED(body))
 		return
-	if(revive_started_stat == DEAD || stat != DEAD || nutrition > 0)
-		to_chat(src, span_notice("Сознание возвращается. Новое тело готово покинуть старую оболочку."))
+	regen_timer = null
+	var/datum/species/mammal/xenochimera/form = body.dna?.species
+	if(!istype(form) || !form.is_active_on(body))
+		qdel(src)
+		return
+	if(cancel_if_recovered())
+		return
+	ready_to_hatch = TRUE
+	body.clear_alert("regen")
+	add_verb(body, /mob/living/carbon/human/proc/hatch)
+	body.throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
+	if(started_stat == DEAD || body.stat != DEAD || body.nutrition > 0)
+		to_chat(body, span_notice("Сознание возвращается. Новое тело готово покинуть старую оболочку."))
 	else
-		to_chat(src, span_warning("Сознание возвращается, но ваше истощённое тело с трудом приходит в себя."))
-	add_verb(src, /mob/living/carbon/human/proc/hatch)
-	revive_ready = REVIVING_DONE
-	clear_alert("regen")
-	throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
+		to_chat(body, span_warning("Сознание возвращается, но ваше истощённое тело с трудом приходит в себя."))
 
 /mob/living/carbon/human/proc/hatch()
 	set name = "Hatch"
 	set category = "Abilities"
 
-	if(revive_ready != REVIVING_DONE)
-		//Hwhat?
-		verbs -= /mob/living/carbon/human/proc/hatch
+	var/datum/component/chimera_regeneration/regen = GetComponent(/datum/component/chimera_regeneration)
+	var/datum/species/mammal/xenochimera/form = dna?.species
+	if(!istype(form) || !form.is_active_on(src) || !regen?.ready_to_hatch || usr != src)
 		return
+	var/datum/mind/person = mind
+	if(tgui_alert(src, "Покинуть оболочку сейчас? Все вокруг это заметят.", "Реконструкция", list("Да", "Нет")) != "Да")
+		return
+	if(form.is_active_on(src) && mind == person && !QDELETED(regen) && regen.parent == src)
+		regen.hatch()
 
-	var/confirm = tgui_alert(usr, "Are you sure you want to hatch right now? This will be very obvious to anyone in view.", "Confirm Regeneration", list("Yes", "No"))
-	if(confirm == "Yes" && !QDELETED(src) && revive_ready == REVIVING_DONE && istype(dna?.species, /datum/species/mammal/xenochimera))
-
-		//Dead when hatching
-		if(stat == DEAD)
-
-			//Reviving from ded takes extra nutrition - if it isn't provided from outside sources, it comes from you
-			if(nutrition > 0)
-				adjust_nutrition(-nutrition * 0.25)
-			chimera_hatch()
-
-			visible_message("<span class='warning'><p><font size=4>The former corpse staggers to its feet, all its former wounds having vanished...</font></p></span>") //Bloody hell...
-			clear_alert("hatch")
-			return
-
-		//Alive when hatching
-		else
-			chimera_hatch()
-
-			visible_message("<span class='warning'><p><font size=4>[src] rises to \his feet.</font></p></span>") //Bloody hell... How beautiful!
-			clear_alert("hatch")
-
-/mob/living/carbon/human/proc/chimera_hatch()
-	remove_verb(src, /mob/living/carbon/human/proc/hatch)
-	to_chat(src, "<span class='notice'>Your new body awakens, bursting free from your old skin.</span>")
-	//Modify and record values (half nutrition and braindamage)
-	var/old_nutrition = nutrition
-	var/uninjured=quickcheckuninjured()
-	//I did have special snowflake code, but this is easier.
-	revive(full_heal = TRUE)
-	cure_husk()
-
-	for(var/obj/item/organ/O in internal_organs)
-		if(!(O.organ_flags & ORGAN_SYNTHETIC))
-			O.setOrganDamage(O.maxHealth * 0.2) // 20% повреждение органов при возраждении за ксенохимерку
-
-
+/datum/component/chimera_regeneration/proc/hatch()
+	var/mob/living/carbon/human/body = parent
+	var/datum/species/mammal/xenochimera/form = body?.dna?.species
+	if(!ready_to_hatch || !istype(form) || !form.is_active_on(body) || cancel_if_recovered())
+		return FALSE
+	var/was_dead = body.stat == DEAD
+	var/uninjured = form.is_uninjured(body)
+	ready_to_hatch = FALSE
+	hatching = TRUE
+	remove_verb(body, /mob/living/carbon/human/proc/hatch)
+	body.clear_alert("hatch")
+	if(was_dead && body.nutrition > 0)
+		body.adjust_nutrition(-body.nutrition * 0.25)
+		if(QDELETED(src) || !form.is_active_on(body))
+			return FALSE
+	var/old_nutrition = body.nutrition
+	body.revive(full_heal = TRUE)
+	// Сигнал возрождения может заменить вид или удалить тело до окончания лечения.
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
+	if(body.stat == DEAD)
+		hatching = FALSE
+		ready_to_hatch = TRUE
+		add_verb(body, /mob/living/carbon/human/proc/hatch)
+		body.throw_alert("hatch", /atom/movable/screen/alert/xenochimera/readytohatch)
+		return FALSE
+	body.cure_husk()
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
+	for(var/obj/item/organ/organ as anything in body.internal_organs.Copy())
+		if(QDELETED(src) || !form.is_active_on(body))
+			return FALSE
+		if(organ.installed_in(body) && !(organ.organ_flags & ORGAN_SYNTHETIC))
+			organ.setOrganDamage(organ.maxHealth * 0.2)
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
+	body.set_nutrition(old_nutrition * (uninjured ? 0.9 : 0.5))
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
 	if(!uninjured)
-		set_nutrition(old_nutrition * 0.5)
-		//Drop everything
-		for(var/obj/item/W in src)
-			dropItemToGround(W, 1)
-		//Visual effects
-		var/T = get_turf(src)
-
-		new /obj/effect/gibspawner/human(T, src)
-		visible_message("<span class='danger'><p><font size=4>The lifeless husk of [src] bursts open, revealing a new, intact copy in the pool of viscera.</font></p></span>") //Bloody hell...
-
-	else //lower cost for doing a quick cosmetic revive
-		set_nutrition(old_nutrition * 0.9)
-
-	//Unfreeze some things
-	//does_not_breathe = FALSE
-	//update_canmove()
-	//weakened = 2
-	release_chimera_paralysis(FALSE)
-	revive_started_stat = null
-	revive_ready = world.time + 10 MINUTES //set the cooldown CHOMPEdit: Reduced this to 10 minutes, you're playing with fire if you're reviving that often.
-
+		for(var/obj/item/item in body.contents.Copy())
+			if(QDELETED(src) || !form.is_active_on(body))
+				return FALSE
+			if(!QDELETED(item) && item.loc == body)
+				body.dropItemToGround(item, TRUE)
+		if(QDELETED(src) || !form.is_active_on(body))
+			return FALSE
+		new /obj/effect/gibspawner/human(get_turf(body), body)
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
+	release_paralysis(body, FALSE)
+	if(QDELETED(src) || !form.is_active_on(body))
+		return FALSE
+	hatching = FALSE
+	started_stat = null
+	// Откат остаётся на этом теле, даже если персонаж на время сменил вид.
+	cooldown_timer = QDEL_IN_STOPPABLE(src, 10 MINUTES)
+	body.visible_message(span_warning("[body] вырывается из старой оболочки и встаёт на ноги."), span_notice("Вы покидаете старую оболочку в новом теле."))
+	return TRUE
 
 /atom/movable/screen/alert/xenochimera/reconstitution
 	name = "Reconstructing Form"
-	desc = "You're still rebuilding your body! Click the alert to find out how long you have left."
+	desc = "Ваше тело восстанавливается. Нажмите, чтобы узнать оставшееся время."
 	icon_state = "regenerating"
 
- // Commenting this out for now, will revisit later once I can figure out how to override Click() appropriately.
 /atom/movable/screen/alert/xenochimera/reconstitution/Click()
-	if(ishuman(usr)) // If you're somehow able to click this while not a chimera, this should prevent weird runtimes. Will need changing if regeneration is ever opened to non-chimera using the same alert.
-		var/mob/living/carbon/human/H = usr
-		if(istype(H.dna.species, /datum/species/mammal/xenochimera))
-			if(H.revive_ready == REVIVING_NOW)
-				to_chat(usr, "We are currently reviving, and will be done in [(H.revive_finished - world.time) / 10] seconds.")
-			else if(H.revive_ready == REVIVING_DONE)
-				to_chat(usr, "You should have a notification + alert for this! Bug report that this is still here!")
-
+	if(!ishuman(usr))
+		return
+	var/mob/living/carbon/human/body = usr
+	var/datum/component/chimera_regeneration/regen = body.GetComponent(/datum/component/chimera_regeneration)
+	if(regen?.regen_timer && body.alerts["regen"] == src)
+		to_chat(body, span_notice("До завершения реконструкции осталось [max(0, round((regen.finish_time - world.time) / (1 SECONDS)))] сек."))
 
 /atom/movable/screen/alert/xenochimera/readytohatch
 	name = "Ready to Hatch"
-	desc = "You're done reconstructing your cells! Click me to Hatch!"
+	desc = "Ваше тело восстановилось. Нажмите, чтобы покинуть оболочку."
 	icon_state = "hatch_ready"
 
-	// Commenting this out for now, will revisit later once I can figure out how to override Click() appropriately.
 /atom/movable/screen/alert/xenochimera/readytohatch/Click()
-	if(ishuman(usr)) // If you're somehow able to click this while not a chimera, this should prevent weird runtimes. Will need changing if regeneration is ever opened to non-chimera using the same alert.
-		var/mob/living/carbon/human/H = usr
-		if(istype(H.dna.species, /datum/species/mammal/xenochimera))
-			if(H.revive_ready == REVIVING_DONE) // Sanity check.
-				H.hatch() // Hatch.
-
-
-/mob/living/carbon/human/proc/quickcheckuninjured()
-	if (getBruteLoss() || getFireLoss() || getToxLoss() || getOxyLoss()) //fails if they have any of the main damage types
-		return FALSE
-	return TRUE
-
-#undef REVIVING_NOW
-#undef REVIVING_DONE
-#undef REVIVING_READY
+	if(!ishuman(usr))
+		return
+	var/mob/living/carbon/human/body = usr
+	if(body.alerts["hatch"] == src)
+		body.hatch()
 

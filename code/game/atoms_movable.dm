@@ -885,6 +885,21 @@
 		language_holder = new initial_language_holder(src)
 	return language_holder
 
+// Меняем хранилище один раз, до уведомления подписчиков о получении вида.
+/atom/movable/proc/replace_species_languages(datum/species/form)
+	var/datum/language_holder/previous = language_holder
+	var/holder_type = form.species_language_holder
+	var/datum/language_holder/replacement = new holder_type(src)
+	if(!form.is_active_on(src) || language_holder != previous)
+		qdel(replacement)
+		return FALSE
+	replacement.mark_species_sources()
+	if(!QDELETED(previous))
+		replacement.copy_independent_languages(previous)
+	language_holder = replacement
+	qdel(previous)
+	return TRUE
+
 /// Grants the supplied language and sets omnitongue true.
 /atom/movable/proc/grant_language(language, language_flags = ALL, source = LANGUAGE_ATOM)
 	return get_language_holder().grant_language(language, language_flags, source)

@@ -180,9 +180,8 @@
 
 	var/brute_damage = patient.getBruteLoss()
 	var/burn_damage = patient.getFireLoss()
-	var/datum/language_holder/lang_holder = new
-	lang_holder.copy_languages(patient.get_language_holder())
-	lang_holder.remove_all_languages(source = LANGUAGE_SPECIES)
+	var/datum/language_holder/empty/lang_holder = new
+	lang_holder.copy_independent_languages(patient.get_language_holder())
 
 	patient.client?.prefs?.copy_to(patient)
 	patient.dna.update_dna_identity()
@@ -268,6 +267,7 @@
 		trauma.brain = null
 		. += trauma
 	old_brain.traumas = list()
+	old_brain.update_trauma_subscription()
 
 /// Возвращает снятые траумы на новый мозг. Тип, который уже завели заново квирки,
 /// не дублируем - лишний экземпляр просто удаляем.
@@ -283,6 +283,8 @@
 			continue
 		new_brain.traumas += trauma
 		trauma.brain = new_brain
+		if(length(new_brain.traumas) == 1)
+			new_brain.update_trauma_subscription()
 		if(new_brain.owner)
 			trauma.owner = new_brain.owner
 			trauma.on_gain()

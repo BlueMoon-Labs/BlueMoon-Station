@@ -93,24 +93,28 @@ GLOBAL_LIST_INIT(articulated_languages, typecacheof(list(
 		SSblackbox.record_feedback("tally", "fermi_chem", 1, "Tongues lost to Fermi")
 		qdel(src)
 
-/**
- * custom_speech_verb_ru – аргумент следует передавать, если наша цель потенциально имеет русское имя или должен использоваться
- * русский глагол, можно передать булевым TRUE/FALSE. Вызов в preferences.dm сразу передаёт булевый выбор русских глаголов у клиента, например,
- * в то время как неявно указанные пройдут нулл проверку, удобно при смене языка внутри раунда.
- */
+/obj/item/organ/tongue/apply_starting_preferences(mob/living/carbon/human/body, datum/preferences/prefs)
+	if(!owner)
+		return Insert(body, drop_if_replaced = FALSE, custom_speech_verb_ru = prefs.custom_speech_verb_ru)
+	if(!installed_in(body))
+		return FALSE
+	apply_speech_verb(body, prefs.custom_speech_verb_ru)
+	return TRUE
+
+// При пересадке используем выбор получателя. Явный FALSE из редактора не заменяем выбором клиента.
+/obj/item/organ/tongue/proc/apply_speech_verb(mob/living/carbon/body, use_ru_verb)
+	if(!say_mod || !body.dna?.species)
+		return
+	if(isnull(use_ru_verb))
+		var/datum/preferences/prefs = body.client?.ckey ? GLOB.preferences_datums[body.client.ckey] : null
+		use_ru_verb = prefs?.custom_speech_verb_ru
+	body.dna.species.say_mod = (use_ru_verb && say_mod_ru) ? say_mod_ru : say_mod
+
 /obj/item/organ/tongue/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE, custom_speech_verb_ru)
 	. = ..()
 	if(!.)
 		return
-	if(say_mod && M.dna && M.dna.species)
-		var/use_ru_verb = custom_speech_verb_ru
-		if(isnull(use_ru_verb))
-			var/datum/preferences/prefs = M.client?.ckey ? GLOB.preferences_datums[M.client.ckey] : null
-			use_ru_verb = prefs?.custom_speech_verb_ru
-		if(say_mod_ru)
-			M.dna.species.say_mod = use_ru_verb ? say_mod_ru : say_mod
-		else
-			M.dna.species.say_mod = say_mod
+	apply_speech_verb(M, custom_speech_verb_ru)
 	if(length(initial_accents) || length(accents))
 		RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	M.UnregisterSignal(M, COMSIG_MOB_SAY)

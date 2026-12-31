@@ -160,6 +160,71 @@
 	thirst_mod = totals["thirst_mod"] + additions["thirst_mod"]
 	armor = getArmor(arglist(ratings))
 
+/datum/physiology/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION(VV_HK_PHYSIOLOGY_SOURCES, "Источники физиологии")
+
+/datum/physiology/vv_do_topic(list/href_list)
+	. = ..()
+	if(!. || !href_list[VV_HK_PHYSIOLOGY_SOURCES] || QDELETED(src) || !check_rights(NONE))
+		return
+	var/datum/browser/popup = new(usr, "physiology[REF(src)]", "Источники физиологии", 820, 680)
+	popup.add_head_content({"<style>
+		.uiContent table { width:100%; text-align:left; margin-top:8px; border-collapse:collapse; }
+		.uiContent th, .uiContent td { vertical-align:top; padding:5px; }
+		.uiContent th:first-child { width:22%; overflow-wrap:anywhere; }
+		.uiContent td { white-space:nowrap; }
+		.uiContent td:last-child { white-space:normal; overflow-wrap:anywhere; }
+		.uiContent tbody tr:nth-child(odd) { background:#303030; }
+	</style>"})
+	var/refresh = VV_HREF_TARGET(src, VV_HK_PHYSIOLOGY_SOURCES, "Обновить")
+	popup.set_content("[refresh] Сначала применяются множители, затем прибавки.[vv_modifier_report()]")
+	popup.open(use_onclose = FALSE)
+	qdel(popup)
+
+// Снимок по запросу VV. Читаем фактические значения, не пересчитываем эффекты и не удерживаем источники.
+/datum/physiology/proc/vv_modifier_report()
+	var/list/sources = list()
+	for(var/key in modifiers)
+		var/datum/physiology_modifier/entry = modifiers[key]
+		var/datum/weakref/source_ref = modifier_sources?[entry.source_key]
+		var/datum/source = source_ref?.resolve()
+		var/label = source ? "[source.type]" : "Источник недоступен"
+		if(isatom(source))
+			var/atom/item = source
+			label = "[item.name] ([label])"
+		sources[key] = html_encode("[label] [key]")
+
+	var/list/ratings = armor?.getList()
+	var/list/active = list()
+	var/list/inactive = list()
+	for(var/field in scalar_keys + armor_keys)
+		var/is_armor = (field in armor_keys)
+		var/base = is_armor ? base_armor[field] : base_modifiers[field]
+		var/total = is_armor ? ratings?[field] : vars[field]
+		var/list/factors = list()
+		var/list/offsets = list()
+		for(var/key in modifiers)
+			var/datum/physiology_modifier/entry = modifiers[key]
+			var/factor = entry.multipliers?[field]
+			var/offset = is_armor ? entry.armor?[field] : entry.additions?[field]
+			if(isnum(factor))
+				factors += "<b>×[factor]</b> [sources[key]]"
+			if(isnum(offset))
+				offsets += "<b>[offset >= 0 ? "+" : ""][offset]</b> [sources[key]]"
+		var/list/changes = factors + offsets
+		var/field_name = is_armor ? "armor.[field]" : field
+		var/row = "<tr><th scope='row'>[html_encode(field_name)]</th><td>[html_encode("[base]")]</td><td><b>[html_encode("[total]")]</b></td><td>[length(changes) ? changes.Join("<br>") : "—"]</td></tr>"
+		if(length(changes))
+			active += row
+		else
+			inactive += row
+	return {"
+		<table>
+		<thead class='highlight'><tr><th scope='col'>Поле</th><th scope='col'>База</th><th scope='col'>Итог</th><th scope='col'>Вклад, источник и ID эффекта</th></tr></thead>
+		<tbody>[active.Join()][inactive.Join()]</tbody></table>
+	"}
+
 /datum/physiology/vv_edit_var(var_name, var_value, massedit)
 	if(var_name in scalar_keys)
 		if(!isnum(var_value))

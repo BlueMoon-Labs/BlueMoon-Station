@@ -1,5 +1,4 @@
 #define HEART_RESPAWN_THRESHHOLD 40
-#define HEART_SPECIAL_SHADOWIFY 2
 
 /datum/species/shadow
 	// Humans cursed to stay in the darkness, lest their life forces drain. They regain health in shadow and die in light.
@@ -171,8 +170,9 @@
 
 /obj/item/organ/heart/nightmare/Remove(special = FALSE)
 	respawn_progress = 0
-	if(!QDELETED(owner) && blade && special != HEART_SPECIAL_SHADOWIFY)
-		owner.visible_message("<span class='warning'>\The [blade] disintegrates!</span>")
+	if(blade)
+		if(!QDELETED(owner))
+			owner.visible_message(span_warning("[blade] рассыпается в прах!"))
 		QDEL_NULL(blade)
 	return ..()
 
@@ -180,26 +180,28 @@
 	return FALSE
 
 /obj/item/organ/heart/nightmare/on_death()
-	if(!owner)
+	var/mob/living/carbon/body = installed_owner()
+	if(!body || body.stat != DEAD)
 		return
-	var/turf/T = get_turf(owner)
-	if(istype(T))
-		var/light_amount = T.get_lumcount()
-		if(light_amount < SHADOW_SPECIES_LIGHT_THRESHOLD)
-			respawn_progress++
-			playsound(owner,'sound/effects/singlebeat.ogg',40,1)
-	if(respawn_progress >= HEART_RESPAWN_THRESHHOLD)
-		owner.revive(full_heal = TRUE)
-		if(!(owner.dna.species.id == SPECIES_SHADOW || owner.dna.species.id == SPECIES_NIGHTMARE))
-			var/mob/living/carbon/old_owner = owner
-			Remove(HEART_SPECIAL_SHADOWIFY)
-			old_owner.set_species(/datum/species/shadow)
-			Insert(old_owner, HEART_SPECIAL_SHADOWIFY)
-			to_chat(owner, "<span class='userdanger'>You feel the shadows invade your skin, leaping into the center of your chest! You're alive!</span>")
-			SEND_SOUND(owner, sound('sound/effects/ghost.ogg'))
-		owner.visible_message("<span class='warning'>[owner] staggers to [owner.ru_ego()] feet!</span>")
-		playsound(owner, 'sound/hallucinations/far_noise.ogg', 50, 1)
-		respawn_progress = 0
+	var/turf/spot = get_turf(body)
+	if(spot && spot.get_lumcount() < SHADOW_SPECIES_LIGHT_THRESHOLD)
+		respawn_progress++
+		playsound(body, 'sound/effects/singlebeat.ogg', 40, TRUE)
+	if(respawn_progress < HEART_RESPAWN_THRESHHOLD)
+		return
+	respawn_progress = 0
+	var/datum/species/original = body.dna?.species
+	// Обработчик оживления может пересадить сердце или сменить вид прежнего владельца.
+	if(!original?.is_active_on(body) || !body.revive(full_heal = TRUE) || !installed_in(body) || !original.is_active_on(body) || body.stat == DEAD)
+		return
+	if(original.id != SPECIES_SHADOW && original.id != SPECIES_NIGHTMARE)
+		// У тени нет штатного сердца. Смена вида сохраняет трансплантат вместе с клинком.
+		if(!body.set_species(/datum/species/shadow) || !installed_in(body) || body.dna?.species?.id != SPECIES_SHADOW || body.stat == DEAD)
+			return
+		to_chat(body, span_userdanger("Тени проникают под кожу и устремляются к сердцу. Вы снова живы!"))
+		SEND_SOUND(body, sound('sound/effects/ghost.ogg'))
+	body.visible_message(span_warning("[body], пошатываясь, поднимается на ноги!"))
+	playsound(body, 'sound/hallucinations/far_noise.ogg', 50, TRUE)
 
 /obj/item/organ/heart/nightmare/ui_action_click(mob/living/carbon/M, action)
 	if(QDELETED(blade))
@@ -379,6 +381,5 @@
 		)
 		playsound(get_turf(owner), pick(temp_sounds), 100, FALSE)
 
-#undef HEART_SPECIAL_SHADOWIFY
 #undef HEART_RESPAWN_THRESHHOLD
 #undef NIGHTMARE_LIGHT_OFF_PROC

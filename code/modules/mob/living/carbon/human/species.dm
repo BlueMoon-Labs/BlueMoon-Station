@@ -341,7 +341,7 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		if(istype(socket, /datum/organ_socket/organ))
 			var/obj/item/organ/organ_type = socket.item_type
 			if(initial(organ_type.organ_flags) & ORGAN_VITAL)
-				vital_organ_slots += key
+				vital_organ_slots[key] = organ_type
 			var/stage = initial(organ_type.absence_stage)
 			var/handler = initial(organ_type.absence_handler)
 			if(!isnull(stage) || !isnull(handler))
@@ -716,15 +716,17 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 			if(part.native_limb && !C.extra_limb_slots?[part.limb_slot_id])
 				part.change_bodypart_status(BODYPART_HYBRID, FALSE, TRUE)
 
-	// All languages associated with this language holder are added with source [LANGUAGE_SPECIES]
-	// rather than source [LANGUAGE_ATOM], so we can track what to remove if our species changes again
-	var/datum/language_holder/gaining_holder = GLOB.prototype_language_holders[species_language_holder]
-	for(var/language in gaining_holder.understood_languages)
-		C.grant_language(language, UNDERSTOOD_LANGUAGE, LANGUAGE_SPECIES)
-	for(var/language in gaining_holder.spoken_languages)
-		C.grant_language(language, SPOKEN_LANGUAGE, LANGUAGE_SPECIES)
-	for(var/language in gaining_holder.blocked_languages)
-		C.add_blocked_language(language, LANGUAGE_SPECIES)
+	if(!is_active_on(C))
+		return
+	if(ishuman(C))
+		if(!C.replace_species_languages(src) || !is_active_on(C))
+			return
+	else
+		// У остальных углеродных тел собственный языковой шаблон сохраняется.
+		var/datum/language_holder/gaining_holder = GLOB.prototype_language_holders[species_language_holder]
+		C.copy_languages(gaining_holder, LANGUAGE_SPECIES)
+		for(var/language in gaining_holder.blocked_languages)
+			C.add_blocked_language(language, LANGUAGE_SPECIES)
 
 	SEND_SIGNAL(C, COMSIG_SPECIES_GAIN, src, old_species)
 	if(length(inherent_factions) && is_active_on(C))
@@ -878,21 +880,23 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 // Обработчик принадлежит типу ожидаемого органа и вызывается без физического экземпляра.
 /datum/species/proc/process_absent_organs(mob/living/carbon/body, stage, delta_time, times_fired, datum/biological_tick/tick)
-	if(!tick || tick.body != body || tick.species != src || !tick.valid() || !is_active_on(body))
+	// Для стадии без обработчика достаточно готового индекса. Изменившуюся схему надо сначала пересобрать.
+	if(indexed_organ_layout == organ_layout && organ_slot_index && !absent_organ_functions?[stage])
+		return FALSE
+	if(!tick || tick.body != body || tick.species != src || !tick.valid())
 		return FALSE
 	var/list/slots = organ_slots()
 	var/list/functions = absent_organ_functions
 	var/list/stage_functions = functions[stage]
 	. = FALSE
 	for(var/slot in stage_functions)
-		if(!tick.valid() || !is_active_on(body) || organ_slot_index != slots || absent_organ_functions != functions)
-			return
 		if(body.get_anatomy_item(slot))
 			continue
 		var/callback = stage_functions[slot]
 		. = TRUE
 		call(callback)(body, delta_time, times_fired, stage, tick)
-		if(!tick.valid() || !is_active_on(body) || organ_slot_index != slots || absent_organ_functions != functions)
+		// Только обработчик мог подменить контекст или пересобрать индексы между слотами.
+		if(!tick.valid() || organ_slot_index != slots || absent_organ_functions != functions)
 			return
 
 /datum/species/proc/on_styled_speech(mob/living/carbon/source, list/speech_args)

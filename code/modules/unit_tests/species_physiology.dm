@@ -131,6 +131,44 @@
 	replaced_ticks++
 	return TRUE
 
+/datum/unit_test/species_physiology/modifier_report/Run()
+	var/datum/physiology/body = allocate(/datum/physiology)
+	var/obj/item/organ/source = allocate(/obj/item/organ/test_physiology_filter)
+	source.name = "<filter> & резерв"
+	var/id = "test/</td>&"
+	var/source_key = html_encode("[REF(source)]/[id]")
+	var/other_key = html_encode("[REF(src)]/[id]")
+	TEST_ASSERT(body.vv_edit_var(NAMEOF(body, brute_mod), 2) && body.vv_edit_var(NAMEOF(body, armor), getArmor(melee = 15)), "Не удалось задать базу через VV.")
+	body.set_modifier(source, id, list("brute_mod" = 0.5), list("brute_mod" = -0.25), list("melee" = 10))
+	body.set_modifier(src, id, list("brute_mod" = 0), list("brute_mod" = 0.5), list("melee" = -5))
+	var/report = body.vv_modifier_report()
+	TEST_ASSERT(findtext(report, source_key) && findtext(report, other_key), "Отчёт объединил разные источники одного ID.")
+	TEST_ASSERT(findtext(report, html_encode(source.name)) && !findtext(report, source.name) && !findtext(report, id), "Имя предмета или ID попали в HTML без экранирования.")
+	TEST_ASSERT(findtext(report, "brute_mod</th><td>2</td><td><b>0.25</b>") && findtext(report, "armor.melee</th><td>15</td><td><b>20</b>"), "В отчёте искажена база или итог характеристик и брони.")
+	var/zero_factor = findtext(report, "×0</b>")
+	TEST_ASSERT(zero_factor && findtext(report, "-0.25</b>") > zero_factor && findtext(report, "+0.5</b>") > zero_factor, "Пропал нулевой множитель или прибавка стоит перед множителями.")
+	TEST_ASSERT_EQUAL(body.vv_modifier_report(), report, "Чтение отчёта изменило данные.")
+	qdel(source)
+	report = body.vv_modifier_report()
+	TEST_ASSERT(!findtext(report, source_key) && findtext(report, other_key) && body.brute_mod == 0.5 && body.armor.melee == 10, "После удаления предмета осталась его запись или пропал независимый эффект.")
+	body.remove_modifier(src, id)
+	TEST_ASSERT(!findtext(body.vv_modifier_report(), other_key) && body.brute_mod == 2 && body.armor.melee == 15, "После снятия всех эффектов отчёт или база не восстановились.")
+
+// Непредставимые точно дроби выявляют обратное деление или вычитание из накопленного итога.
+/datum/unit_test/species_physiology/modifier_precision/Run()
+	var/datum/physiology/body = allocate(/datum/physiology)
+	var/datum/temporary = allocate(/datum)
+	TEST_ASSERT(body.set_modifier(src, "stable", list("stamina_mod" = 0.73), list("stamina_mod" = 0.17), list("melee" = 7)), "Не установлен постоянный эффект.")
+	var/expected = body.stamina_mod
+	var/datum/armor/expected_armor = body.armor
+	for(var/cycle in 1 to 64)
+		TEST_ASSERT(body.set_modifier(temporary, "pulse", list("stamina_mod" = 0.13), list("stamina_mod" = -0.27), list("melee" = -2)), "Не установлен временный эффект.")
+		TEST_ASSERT(body.set_modifier(temporary, "pulse", list("stamina_mod" = 1.37), list("stamina_mod" = 0.11), list("melee" = 3)), "Не обновлён временный эффект.")
+		TEST_ASSERT(body.stamina_mod != expected && body.armor.melee == 10, "Замена не изменила итог на цикле [cycle].")
+		TEST_ASSERT(body.remove_modifier(temporary, "pulse"), "Не снят временный эффект.")
+		TEST_ASSERT(body.stamina_mod == expected && body.armor == expected_armor, "После цикла [cycle] изменилась точность коэффициента или профиль брони.")
+	TEST_ASSERT(length(body.modifiers) == 1 && length(body.modifier_sources) == 1, "После повторных снятий остались лишние записи или источники.")
+
 /datum/unit_test/species_physiology/layouts/Run()
 	var/list/reserved = list(
 		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
@@ -211,6 +249,16 @@
 	variant.set_organ_socket(ORGAN_SLOT_BRAIN, new /datum/organ_socket/consciousness(/obj/item/test_memory_crystal, display_name = "кристалл памяти"), BODY_ZONE_L_ARM)
 	body.set_species(variant)
 	return body.get_anatomy_item(ORGAN_SLOT_BRAIN)
+
+/datum/unit_test/species_physiology/crystal_species_change/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/obj/item/test_memory_crystal/crystal = install_crystal(body)
+	allocated += crystal
+	TEST_ASSERT(crystal?.connected && body.carrier_granted_by_species, "Кристалл не подключился как штатный носитель.")
+	TEST_ASSERT(body.set_species(/datum/species/human), "Не удалось вернуть человеческую анатомию.")
+	TEST_ASSERT(!QDELETED(crystal) && !crystal.connected && crystal.loc == body.drop_location(), "Носитель без проверки личности уничтожен или остался подключён.")
+	body.adjustOrganLoss(ORGAN_SLOT_BRAIN, 3)
+	TEST_ASSERT_EQUAL(crystal.stress, 0, "Снятый носитель продолжает получать урон прежнего владельца.")
 
 /datum/unit_test/species_physiology/quirk_organs/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)

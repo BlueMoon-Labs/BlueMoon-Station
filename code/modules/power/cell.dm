@@ -106,15 +106,52 @@
 	if(grown_battery)
 		. += image('icons/obj/power.dmi', "grown_wires")
 		return
-	var/charge_percent = percent() // Если это неочевидно, расчёт вызывается один раз здесь для юза во всех последующих участках этого прока
-	if(!has_charge_overlay || charge_percent < 1)
+	if(has_charge_overlay)
+		var/indicator = charge_overlay_state()
+		if(indicator)
+			. += indicator
+
+/obj/item/stock_parts/cell/proc/charge_overlay_state()
+	var/charge_percent = percent()
+	if(charge_percent < 1)
 		return
 	if(charge_percent >= 98)
-		. += "cell-o2"
-	else if(charge_percent >= 6)
-		. += "cell-o1"
+		return "cell-o2"
+	if(charge_percent >= 6)
+		return "cell-o1"
+	return "cell-o1_blink"
+
+// Заряд мог измениться вне обмена с телом. Сверяемся с последней отрисовкой самой ячейки.
+/obj/item/stock_parts/cell/proc/charge_indicator_is_current()
+	if(grown_battery || !has_charge_overlay || (resistance_flags & ON_FIRE) || LAZYLEN(managed_vis_overlays))
+		return FALSE
+	if(comp_lookup?[COMSIG_ATOM_UPDATE_ICON] || comp_lookup?[COMSIG_ATOM_UPDATE_ICON_STATE] || comp_lookup?[COMSIG_ATOM_UPDATE_OVERLAYS] || comp_lookup?[COMSIG_ATOM_UPDATED_ICON])
+		return FALSE
+	var/indicator = charge_overlay_state()
+	var/expected = indicator ? iconstate2appearance(icon, indicator) : null
+	if(blocks_emissive == EMISSIVE_BLOCK_NONE)
+		return managed_overlays == expected
+	if(blocks_emissive != EMISSIVE_BLOCK_GENERIC)
+		return FALSE
+	// Штатный блокер идёт первым. Без индикатора update_icon хранит его без списка.
+	var/mutable_appearance/blocker
+	if(indicator)
+		if(!islist(managed_overlays) || length(managed_overlays) != 2 || managed_overlays[2] != expected)
+			return FALSE
+		blocker = managed_overlays[1]
 	else
-		. += "cell-o1_blink"
+		blocker = managed_overlays
+	if(!isappearance(blocker) || blocker.icon != icon || blocker.icon_state != icon_state || blocker.dir != dir || blocker.alpha != alpha)
+		return FALSE
+	// update_emissive_block добавляет флаги предмета к исходным флагам нового слоя.
+	var/static/base_blocker_flags
+	if(isnull(base_blocker_flags))
+		var/mutable_appearance/base_blocker = new()
+		base_blocker_flags = base_blocker.appearance_flags
+	if(blocker.appearance_flags != (base_blocker_flags | appearance_flags))
+		return FALSE
+	var/turf/location = SSmapping.max_plane_offset ? get_turf(src) : null
+	return blocker.plane == MUTATE_PLANE(EMISSIVE_PLANE, location)
 
 /obj/item/stock_parts/cell/proc/percent()		// return % charge of cell
 	return 100*charge/maxcharge
@@ -301,7 +338,8 @@
 	// Взведённая ячейка может взорваться, а её место в том же вызове может занять другая.
 	if(!installed_in_body(body))
 		return COMPONENT_POWER_REJECTED
-	update_icon()
+	if(!charge_indicator_is_current())
+		update_icon()
 	return success ? COMPONENT_POWER_TRANSFERRED : COMPONENT_POWER_REJECTED
 
 /obj/item/stock_parts/cell/examine(mob/user)

@@ -612,6 +612,8 @@
 #define COMSIG_CARBON_BRAIN_TRAUMAS "carbon_brain_traumas"
 // Рассылка всем установленным органам: (тело, секунды, номер тика, /datum/biological_tick). Биты не используются.
 #define COMSIG_CARBON_ORGAN_LIFE "carbon_organ_life"
+// Завершающая стадия того же живого тика. Распределение запасов после их пополнения органами.
+#define COMSIG_CARBON_POST_ORGAN_LIFE "carbon_post_organ_life"
 #define COMSIG_CARBON_ORGAN_DECAY "carbon_organ_decay"
 // Неврологические симптомы после обработки traits: (тело, секунды, номер тика, /datum/biological_tick).
 #define COMSIG_CARBON_BRAIN_EFFECTS "carbon_brain_effects"

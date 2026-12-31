@@ -30,7 +30,7 @@
 		var/datum/component/organ_socket/socket = get_organ_socket(slot)
 		if(!socket?.granted_by_species || socket.item != device || socket.disconnect() != device)
 			continue
-		if(!QDELETED(device) && device.loc == src && !(SEND_SIGNAL(device, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED))
+		if(device?.is_unclaimed_in(src))
 			qdel(device)
 
 // Перенос между формами одного вида сохраняет источник выдачи. Квирки передают свои органы отдельно.

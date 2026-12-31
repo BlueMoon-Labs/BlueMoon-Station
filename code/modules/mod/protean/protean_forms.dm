@@ -52,15 +52,13 @@
 	puddle_into_effect_alt = /obj/effect/temp_visual/protean_to_suit
 	puddle_from_effect = /obj/effect/temp_visual/protean_from_puddle
 	puddle_from_effect_alt = /obj/effect/temp_visual/protean_from_puddle
+	var/beast_state
+	// Применённая к телу форма: лужа, зверь или null для гуманоида.
+	var/applied_form_state
 
 /datum/action/innate/ability/slime_blobform/protean/IsAvailable()
 	var/datum/species/mammal/protean/species = target
 	return ..() && istype(species) && species.body_form_available(owner)
-
-/datum/action/innate/ability/slime_blobform/protean
-	var/beast_state
-	// Какая форма сейчас применена к телу: PROTEAN_FORM_PUDDLE, PROTEAN_FORM_BEAST или null (гуманоид).
-	var/applied_form_state
 
 /datum/action/innate/ability/slime_blobform/protean/Activate()
 	. = ..()

@@ -57,7 +57,8 @@
 	fullscreens -= category
 	if(!screen)
 		return
-	if(animated > 0)
+	// Таймер, созданный во время Destroy(), удерживал бы удалённое тело до следующего кадра.
+	if(animated > 0 && !QDELETED(src))
 		animate(screen, alpha = 0, time = animated)
 		addtimer(CALLBACK(src, PROC_REF(_remove_fullscreen_direct), screen), animated, TIMER_CLIENT_TIME)
 	else

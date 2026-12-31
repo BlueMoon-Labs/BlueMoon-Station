@@ -115,8 +115,7 @@
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	if(suit)
 		if(human.loc == suit)
-			human.forceMove(get_turf(suit))
-			human.SetStun(0)
+			suit.release_folded_body(human, get_turf(suit))
 		suit.unassimilate_modsuit(human, TRUE)
 		suit.drop_suit()
 		var/obj/item/mod/core/protean/protean_core = suit.core
