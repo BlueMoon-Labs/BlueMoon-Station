@@ -551,6 +551,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	SEND_SIGNAL(src, COMSIG_ITEM_DROPPED,user)
 	if(!silent)
 		playsound(src, drop_sound, DROP_SOUND_VOLUME, ignore_walls = FALSE)
+	handle_turf_transform()
 	user?.update_equipment_speed_mods()
 
 	if(ishuman(user))
@@ -813,6 +814,13 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 		throw_at(S,14,3, spin=0)
 	else
 		return
+
+
+/obj/item/proc/handle_inventory_transform()
+	transform = initial(transform)
+
+/obj/item/proc/handle_turf_transform()
+	return
 
 /obj/item/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	if(hit_atom && !QDELETED(hit_atom))
