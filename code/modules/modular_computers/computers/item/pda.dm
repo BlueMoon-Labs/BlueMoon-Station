@@ -50,6 +50,7 @@
 	var/static/list/datum/computer_file/pda_programs = list(
 		/datum/computer_file/program/messenger,
 		/datum/computer_file/program/pda_camera,
+		/datum/computer_file/program/job_management,
 		/datum/computer_file/program/syndimatic,
 		/datum/computer_file/program/notepad,
 		/datum/computer_file/program/crew_manifest,
