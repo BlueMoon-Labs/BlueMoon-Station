@@ -9,6 +9,13 @@
 // HUMAN_LIFE_BENCH разбирает Life по частям. MATRIX разделяет замер времени и учёт вызовов.
 /datum/unit_test/human_life_benchmark
 	priority = TEST_LONGER
+#ifdef HUMAN_LIFE_BENCH_LOAD
+	var/rotate_load_cohorts = FALSE
+
+// Отдельный диагностический порядок выявляет влияние первого замера без исключения нагрузки.
+/datum/unit_test/human_life_benchmark/rotated_load
+	rotate_load_cohorts = TRUE
+#endif
 
 /datum/unit_test/human_life_benchmark/Run()
 	var/list/organic = list(/datum/species/human, /datum/species/mammal, /datum/species/lizard, /datum/species/human/felinid)
@@ -20,11 +27,14 @@
 		"mixed" = organic + list(/datum/species/jelly/roundstartslime, /datum/species/ipc),
 		"damaged" = humans, "species" = humans, "organ" = humans,
 	)
+	if(rotate_load_cohorts)
+		cohorts -= "human_50"
+		cohorts["human_50"] = humans
 	var/list/sizes = list("human_50" = 50, "human_200" = 200)
-	var/report_path = "data/human_life_load.json"
+	var/report_path = "[GLOB.log_directory]/human_life_load.json"
 #else
 	var/list/cohorts = list("organic" = organic, "ipc" = list(/datum/species/ipc), "slime" = list(/datum/species/jelly/roundstartslime))
-	var/report_path = "data/human_life_matrix.json"
+	var/report_path = "[GLOB.log_directory]/human_life_matrix.json"
 #endif
 	var/list/report = list()
 	// Сначала все замеры времени, затем те же нагрузки на свежих телах с профилировщиком.
@@ -41,6 +51,16 @@
 				report[cohort] = summary
 	fdel(report_path)
 	text2file(json_encode(report), report_path)
+#ifdef HUMAN_LIFE_BENCH_LOAD
+	var/list/conditions = list(
+		"schema" = 1, "byond_version" = world.byond_version, "byond_build" = world.byond_build,
+		"map" = SSmapping.config.map_name, "fps" = world.fps, "tick_lag" = world.tick_lag,
+		"delta_time" = SSMOBS_DT, "warmup" = 4, "rounds" = 8, "clients" = FALSE,
+		"nearby_player" = TRUE, "timings_profiled" = FALSE,
+		"cohort_order" = jointext(cohorts, ","),
+	)
+	text2file(json_encode(conditions), "[GLOB.log_directory]/human_life_conditions.json")
+#endif
 #else
 	measure_life(organic)
 #endif
@@ -156,7 +176,7 @@
 		QDEL_LIST(humans)
 		if(with_profile)
 			TEST_ASSERT(length(profile_data), "Нет профиля для [cohort].")
-			var/profile_path = "data/human_life_profile_[cohort].json"
+			var/profile_path = "[GLOB.log_directory]/human_life_profile_[cohort].json"
 			fdel(profile_path)
 			text2file(profile_data, profile_path)
 			return
@@ -165,7 +185,8 @@
 		summary["subscriptions"] = listeners
 		return summary
 
-	// части Life по отдельности: мкс на вызов на одного человека, за вычетом пустого вызова
+#ifndef HUMAN_LIFE_BENCH_LOAD
+	// Части Life по отдельности используют API текущей ветки; общий LOAD не зависит от них.
 	var/list/parts = list("noop", "signal_life", "physical", "biological", "status_effects", "environment", "species_environment", "thermal_cold", "affecting_pressure", "plasma_clothing", "fire", "gravity", "visible_name", "organs", "breathing", "breathe", "blood", "bodyparts", "stamina", "mobility_dirty", "mobility_signature", "update_mobility", "sprint_regen", "brain_damage", "liver", "corruption", "diseases", "wounds", "mutations", "random_events", "stomach", "block_parry", "traits", "active_genes", "heart", "spec_life", "updatehealth", "mood_clear", "breath_gas", "check_breath", "internal", "smell")
 	var/list/part_costs = list()
 	for(var/part in parts)
@@ -329,6 +350,8 @@
 			subject.air_update_turf()
 		if("internal")
 			subject.get_breath_from_internal(BREATH_VOLUME)
+
+#endif
 
 /datum/unit_test/human_life_benchmark/proc/summarize_samples(list/samples)
 	var/count = length(samples)

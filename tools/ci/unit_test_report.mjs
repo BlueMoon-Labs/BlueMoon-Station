@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { canRetry, cleanRun, FAILED, failedTests, finished, PASSED, passedRetry, SKIPPED } from './dm_test_results.mjs';
+import { gcSummary, summarizeGcLogs } from './dm_gc_report.mjs';
 
 // A clock step back counts as a midnight and adds a day to one test, such times are dropped.
 const MAX_TEST_WALL = 3600;
@@ -44,6 +45,10 @@ const findWorlds = (directory) => fs.readdirSync(directory, { withFileTypes: tru
   });
 
 const allWorlds = new Map();
+const readLog = (directory, name) => {
+  const file = path.join(directory, name);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+};
 for (const directory of new Set(fs.existsSync(resultsRoot) ? findWorlds(resultsRoot) : [])) {
   const results = readJson(path.join(directory, 'unit_tests.json'), null);
   allWorlds.set(path.basename(directory), {
@@ -51,6 +56,7 @@ for (const directory of new Set(fs.existsSync(resultsRoot) ? findWorlds(resultsR
     results,
     failed: failedTests(results),
     info: readJson(path.join(directory, 'world.json'), null),
+    gc: summarizeGcLogs(readLog(directory, 'runtime.log'), readLog(directory, 'harddels.log')),
   });
 }
 const worlds = [...allWorlds.values()]
@@ -141,6 +147,8 @@ if (problems.length > 0) {
     summary.push(`- ...и ещё ${problems.length - 50}`);
   }
 }
+
+summary.push(...gcSummary([...allWorlds.values()]));
 
 const pastInitTimes = readJson(initTimesFile, {});
 const initTimes = {};

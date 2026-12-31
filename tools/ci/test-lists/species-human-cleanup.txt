@@ -1,0 +1,7 @@
+/datum/unit_test/gc_human_destroy_no_runtimes
+/datum/unit_test/gc_human_hud_list_cleanup
+/datum/unit_test/gc_human_last_mind_cleanup
+/datum/unit_test/gc_human_wound_cleanup
+/datum/unit_test/heretic_plague_harvest_mech
+/datum/unit_test/heretic_plague_mech_clog
+/datum/unit_test/heretic_plague_mech_clog_tools
