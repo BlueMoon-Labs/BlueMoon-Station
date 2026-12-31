@@ -43,6 +43,7 @@
 		CH.cavity_item = null
 
 	var/mob/living/carbon/monkey/O = new /mob/living/carbon/monkey( loc )
+	O.was_player_body = was_player_body
 
 	// hash the original name?
 	if(tr_flags & TR_HASHNAME)
@@ -207,6 +208,10 @@
 		CH.cavity_item = null
 
 	var/mob/living/carbon/human/O = new( loc )
+	// Возврат игрока из обезьяньей формы сохраняет его происхождение. Обычная макака донором не станет.
+	O.was_player_body = was_player_body
+	if(ismonkey(src) && !was_player_body)
+		ADD_TRAIT(O, TRAIT_NO_DNA_COPY, INNATE_TRAIT)
 	for(var/obj/item/C in O.loc)
 		if(C.anchored)
 			continue

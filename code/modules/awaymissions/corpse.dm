@@ -148,6 +148,9 @@
 	if(disease)
 		M.ForceContractDisease(new disease)
 	if(death)
+		// Трупы со спавнеров не дают генокраду ДНК даже после реанимации и пересадки мозга.
+		if(!ckey && ishuman(M))
+			ADD_TRAIT(M, TRAIT_NO_DNA_COPY, INNATE_TRAIT)
 		M.death(1) //Kills the new mob
 
 	M.adjustOxyLoss(oxy_damage)

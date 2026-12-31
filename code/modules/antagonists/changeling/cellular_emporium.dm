@@ -30,7 +30,7 @@
 
 	// Антаг-датум мог исчезнуть (снятие генлинга), пока окно открыто:
 	// без гарда SStgui спамит рантаймом каждый апдейт, а окно висит мёртвым.
-	if(!changeling)
+	if(QDELETED(changeling) || changeling.evolution_active)
 		SStgui.close_uis(src)
 		return data
 
@@ -75,7 +75,7 @@
 /datum/cellular_emporium/ui_act(action, params)
 	if(..())
 		return
-	if(!changeling)
+	if(QDELETED(changeling) || changeling.evolution_active)
 		return
 
 	switch(action)

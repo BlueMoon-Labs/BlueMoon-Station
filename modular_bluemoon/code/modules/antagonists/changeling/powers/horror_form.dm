@@ -19,6 +19,10 @@
 	var/mob/living/carbon/human/H = user
 	if(!istype(H))
 		return FALSE
+	// Horror Form осталась только у ERP-генокрада и генокрада на полигоне.
+	var/datum/antagonist/changeling/ling = H.mind?.has_antag_datum(/datum/antagonist/changeling)
+	if(!ling || ling.evolution_active)
+		return FALSE
 	H.visible_message("<span class='warning'>[H] convulses as flesh spills outward!</span>", "<span class='danger'>We tear free of our shell!</span>")
 	if(!do_after(H, 3 SECONDS, H))
 		to_chat(H, "<span class='warning'>Our transformation was interrupted!</span>")

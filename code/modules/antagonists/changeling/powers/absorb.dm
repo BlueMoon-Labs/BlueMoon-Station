@@ -1,6 +1,6 @@
 /datum/action/changeling/absorbDNA
 	name = "Absorb DNA"
-	desc = "Поглотите ДНК жертвы. Для этого нужно её душить."
+	desc = "Поглощаем ДНК живого или погибшего персонажа игрока. До конца поглощения нужно удерживать жертву в удушающем захвате."
 	button_icon_state = "absorb_dna"
 	dna_cost = 0
 	req_human = TRUE
@@ -17,19 +17,30 @@
 	if(!user.pulling || !iscarbon(user.pulling))
 		to_chat(user, "<span class='warning'>We must be grabbing a creature to absorb them!</span>")
 		return
-	if(user.grab_state <= GRAB_NECK)
-		to_chat(user, "<span class='warning'>We must have a tighter grip to absorb this creature!</span>")
+	if(user.grab_state < GRAB_KILL)
+		to_chat(user, span_warning("Для поглощения нужен удушающий захват."))
 		return
 
 	var/mob/living/carbon/target = user.pulling
-	return changeling.can_absorb_dna(target)
+	if(!changeling.can_absorb_dna(target))
+		return
+	if(changeling.evolution_active)
+		if(changeling.harvest_uses >= changeling.evolution_harvest_limit)
+			to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+			return
+		if(!COOLDOWN_FINISHED(changeling, evolution_absorb_cd))
+			to_chat(user, span_warning("Снова поглотить жертву можно через [DisplayTimeText(COOLDOWN_TIMELEFT(changeling, evolution_absorb_cd))]."))
+			return
+	return TRUE
 
-
+/datum/action/changeling/absorbDNA/proc/maintains_grab(mob/user, mob/living/carbon/human/target)
+	return !QDELETED(src) && owner == user && user.pulling == target && user.grab_state >= GRAB_KILL
 
 /datum/action/changeling/absorbDNA/sting_action(mob/user)
 	var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
 	var/mob/living/carbon/human/target = user.pulling
-	changeling.isabsorbing = 1
+	var/datum/callback/grab_check = CALLBACK(src, PROC_REF(maintains_grab), user, target)
+	changeling.isabsorbing = TRUE
 	for(var/i in 1 to 3)
 		switch(i)
 			if(1)
@@ -43,19 +54,30 @@
 
 		if(!is_antag_training_atom(user))
 			SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "[i]"))
-		if(!do_mob(user, target, 150) || QDELETED(target) || !target.has_genes())
-			to_chat(user, "<span class='warning'>Our absorption of [target] has been interrupted!</span>")
-			changeling.isabsorbing = 0
-			return
+		var/completed = do_mob(user, target, 15 SECONDS, extra_checks = grab_check)
+		if(QDELETED(changeling))
+			return FALSE
+		if(!completed || QDELETED(user) || !maintains_grab(user, target) \
+			|| user.mind?.has_antag_datum(/datum/antagonist/changeling) != changeling \
+			|| !changeling.can_absorb_dna(target, FALSE))
+			changeling.isabsorbing = FALSE
+			if(!QDELETED(user))
+				to_chat(user, span_warning("Поглощение прервано."))
+			return FALSE
 
+	if(changeling.evolution_active && changeling.harvest_uses >= changeling.evolution_harvest_limit)
+		to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+		changeling.isabsorbing = FALSE
+		return FALSE
 	if(!is_antag_training_atom(user))
 		SSblackbox.record_feedback("nested tally", "changeling_powers", 1, list("Absorb DNA", "4"))
+
 	user.visible_message("<span class='danger'>[user] sucks the fluids from [target]!</span>", "<span class='notice'>We have absorbed [target].</span>")
 	to_chat(target, "<span class='userdanger'>You are absorbed by the changeling!</span>")
 
-	if(!changeling.has_dna(target.dna))
-		changeling.add_new_profile(target)
-		changeling.trueabsorbs++
+	changeling.add_new_profile(target)
+	changeling.trueabsorbs++
+	changeling.register_evolution_harvest(20)
 
 	if(user.nutrition < NUTRITION_LEVEL_WELL_FED)
 		user.adjust_nutrition(target.nutrition, NUTRITION_LEVEL_WELL_FED)
@@ -119,11 +141,22 @@
 			changeling.absorbedcount += (target_ling.absorbedcount)
 			target_ling.stored_profiles.len = 1
 			target_ling.absorbedcount = 0
+			var/ling_biomass_bonus = 20 + target_ling.evolution_biomass
+			target_ling.evolution_biomass = 0
+			target_ling.evolution_stage = 0
+			target_ling.harvest_uses = 0
+			if(target_ling.evolution_active)
+				target_ling.refresh_evolution_component()
+				SStgui.update_uis(target_ling)
+			changeling.add_evolution_biomass(ling_biomass_bonus)
 
+
+	if(changeling.evolution_active)
+		COOLDOWN_START(changeling, evolution_absorb_cd, 3.5 MINUTES)
 
 	changeling.chem_charges=min(changeling.chem_charges+10, changeling.chem_storage)
 
-	changeling.isabsorbing = 0
+	changeling.isabsorbing = FALSE
 	changeling.can_respec = 1
 
 	target.death(0)

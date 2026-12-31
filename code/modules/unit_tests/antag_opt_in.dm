@@ -74,6 +74,8 @@
 
 /datum/unit_test/proc/antag_opt_in_crew(level, role = "Assistant", body_type = /mob/living/carbon/human)
 	var/mob/living/carbon/human/body = allocate(body_type, run_loc_floor_bottom_left)
+	// Тестовый экипаж имитирует игроков без подключения клиентов.
+	body.was_player_body = TRUE
 	body.mind_initialize()
 	body.mind.assigned_role = role
 	body.mind.antag_opt_in_level = level

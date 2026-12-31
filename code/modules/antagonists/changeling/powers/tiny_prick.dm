@@ -185,13 +185,25 @@
 /datum/action/changeling/sting/extract_dna/can_sting(mob/user, mob/target)
 	if(..())
 		var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
-		return changeling.can_absorb_dna(target)
+		if(!changeling.can_absorb_dna(target))
+			return
+		if(changeling.evolution_active)
+			if(changeling.harvest_uses >= changeling.evolution_harvest_limit)
+				to_chat(user, span_warning("Лимит заборов ДНК исчерпан. Использовано: [changeling.harvest_uses] из [changeling.evolution_harvest_limit]."))
+				return
+			if(!COOLDOWN_FINISHED(changeling, evolution_extract_cd))
+				to_chat(user, span_warning("Жало снова будет готово через [DisplayTimeText(COOLDOWN_TIMELEFT(changeling, evolution_extract_cd))]."))
+				return
+		return TRUE
 
 /datum/action/changeling/sting/extract_dna/sting_action(mob/user, mob/living/carbon/human/target)
 	log_combat(user, target, "stung", "extraction sting")
 	var/datum/antagonist/changeling/changeling = user.mind.has_antag_datum(/datum/antagonist/changeling)
 	if(!(changeling.has_dna(target.dna)))
 		changeling.add_new_profile(target)
+		changeling.register_evolution_harvest(5)
+	if(changeling.evolution_active)
+		COOLDOWN_START(changeling, evolution_extract_cd, 105 SECONDS)
 	return TRUE
 
 /datum/action/changeling/sting/mute

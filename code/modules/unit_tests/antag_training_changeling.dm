@@ -32,11 +32,15 @@
 			return TRUE
 	return FALSE
 
+// Покупки в эмпориуме проверяются на классическом генокраде независимо от режима тестового раунда.
+/datum/antagonist/changeling/antag_training_classic_test/evolution_allowed()
+	return FALSE
+
 /datum/unit_test/proc/antag_training_station_ling(turf/spot)
 	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human, spot)
 	crew.mind_initialize()
 	allocated += crew.mind
-	var/datum/antagonist/changeling/station_ling = new
+	var/datum/antagonist/changeling/station_ling = new /datum/antagonist/changeling/antag_training_classic_test
 	station_ling.silent = TRUE
 	station_ling.give_objectives = FALSE
 	crew.mind.add_antag_datum(station_ling)

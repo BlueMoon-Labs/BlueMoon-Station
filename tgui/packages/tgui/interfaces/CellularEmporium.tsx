@@ -24,28 +24,32 @@ export const CellularEmporium = (props) => {
   return (
     <Window width={900} height={480}>
       <Window.Content>
-        <Section
-          fill
-          scrollable
-          title={'Genetic Points'}
-          buttons={
-            <Stack>
-              <Stack.Item fontSize="16px">
-                {genetic_points_remaining && genetic_points_remaining}{' '}
-                <Icon name="dna" color="#DD66DD" />
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  icon="undo"
-                  content="Readapt"
-                  disabled={!can_readapt}
-                  onClick={() => act('readapt')}
-                />
-              </Stack.Item>
-            </Stack>
-          }>
-          <AbilityList />
-        </Section>
+        <Stack fill vertical>
+          <Stack.Item grow>
+            <Section
+              fill
+              scrollable
+              title={'Genetic Points'}
+              buttons={
+                <Stack>
+                  <Stack.Item fontSize="16px">
+                    {genetic_points_remaining && genetic_points_remaining}{' '}
+                    <Icon name="dna" color="#DD66DD" />
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      icon="undo"
+                      content="Readapt"
+                      disabled={!can_readapt}
+                      onClick={() => act('readapt')}
+                    />
+                  </Stack.Item>
+                </Stack>
+              }>
+              <AbilityList />
+            </Section>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );
