@@ -7,8 +7,8 @@
 	lefthand_file = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_baton.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_baton.dmi'
 	w_class = WEIGHT_CLASS_SMALL
-	max_integrity = /obj/vehicle/ridden/light_cycle::max_integrity
-	resistance_flags = /obj/vehicle/ridden/light_cycle::resistance_flags
+	max_integrity = /obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle::max_integrity
+	resistance_flags = /obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle::resistance_flags
 	var/overdrive = FALSE
 	var/glow_enabled = TRUE
 	var/stripe_color = COLOR_RED
@@ -22,8 +22,14 @@
 
 /obj/item/light_cycle_baton/examine(mob/user)
 	. = ..()
+	. += span_notice("В сложенном виде светоцикл восстанавливает прочность.")
 	. += span_notice("<b>Ctrl-клик</b>, чтобы [glow_enabled ? "выключить" : "включить"] подсветку.")
 	. += span_notice("<b>Alt-клик</b> для смены цвета полос жезла и светоцикла.")
+
+/obj/item/light_cycle_baton/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)
+	. = ..()
+	if(. && !QDELETED(src))
+		START_PROCESSING(SSobj, src)
 
 /obj/item/light_cycle_baton/proc/can_configure(mob/user)
 	return isliving(user) && user.client && get_atom_on_turf(src, /mob) == user && user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE)
@@ -106,7 +112,7 @@
 	if(!istype(spot) || driver.buckled || spot.is_blocked_turf(ignore_atoms = list(driver)))
 		to_chat(driver, span_warning("Чтобы развернуть светоцикл, встаньте на свободную клетку."))
 		return
-	var/obj/vehicle/ridden/light_cycle/cycle = new(spot, stripe_color, glow_enabled)
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = new(spot, stripe_color, glow_enabled)
 	if(!driver.transferItemToLoc(src, cycle, animated = FALSE))
 		qdel(cycle)
 		return
@@ -154,7 +160,7 @@
 	if(!COOLDOWN_TIMELEFT(src, motion))
 		clip_length = 5.042 SECONDS
 		return mid_sounds
-	var/obj/vehicle/ridden/light_cycle/cycle = parent
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = parent
 	if(cycle.overdrive)
 		clip_length = 7.691 SECONDS
 		return 'modular_bluemoon/fluffs/sound/light_cycle/move_fast.ogg'
@@ -226,13 +232,8 @@
 // Между двумя посадками выбираем ближайшую по росту. На середине берём длинную раму.
 #define LIGHT_CYCLE_NAGA_WIDE 1.1
 #define LIGHT_CYCLE_FELINE_WIDE 1.2
-#define LIGHT_CYCLE_REPAIR_FRACTION 0.025
 #define LIGHT_CYCLE_LIGHT_PROJECTILE_LIMIT 30
 #define LIGHT_CYCLE_THROW_DEFLECTION 20
-// Задержка шага, потеря выносливости и пауза после удара взяты у ховерборда.
-#define LIGHT_CYCLE_FAST_DELAY (0.1 SECONDS)
-#define LIGHT_CYCLE_CRASH_STAMINA (/obj/vehicle/ridden/scooter/skateboard/hoverboard::instability * 6)
-#define LIGHT_CYCLE_CRASH_TIME (1 SECONDS)
 #define LIGHT_CYCLE_GLITCH_TIME (0.5 SECONDS)
 #define LIGHT_CYCLE_TRAIL_HOLD (0.3 SECONDS)
 #define LIGHT_CYCLE_TRAIL_FADE (0.3 SECONDS)
@@ -244,7 +245,7 @@
 #define LIGHT_CYCLE_FELINE_AXLE_X 35
 #define LIGHT_CYCLE_AXLE_Y 10
 
-/obj/vehicle/ridden/light_cycle
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle
 	name = "Light Cycle"
 	desc = "Светоцикл! Имеет адаптивную форму и крутой дизайн."
 	icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle.dmi'
@@ -253,6 +254,12 @@
 	pixel_x = -32
 	max_integrity = /mob/living/simple_animal/hostile/asteroid/ice_whelp::maxHealth // Прямо с донатных животных копируем
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | FREEZE_PROOF
+	buckle_prevents_pull = TRUE
+	adjust_rider_height = FALSE
+	board_item_type = null
+	can_slow_down = FALSE
+	can_ollie = FALSE
+	spin_on_rebound = FALSE
 	var/chassis_state
 	var/cycle_animation
 	var/transform_timer
@@ -265,11 +272,10 @@
 	var/obj/effect/overlay/light_cycle_trail/trail_head
 	var/obj/effect/overlay/light_cycle_trail/trail_end
 	var/datum/looping_sound/light_cycle/engine_sound
-	COOLDOWN_DECLARE(crash_cooldown)
 	COOLDOWN_DECLARE(trail_lifetime)
 	COOLDOWN_DECLARE(hit_glitch)
 
-/obj/vehicle/ridden/light_cycle/Initialize(mapload, new_color = COLOR_RED, lit = TRUE)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/Initialize(mapload, new_color = COLOR_RED, lit = TRUE)
 	. = ..()
 	engine_sound = new(src, TRUE)
 	chassis_state = initial(icon_state)
@@ -280,25 +286,25 @@
 		ride.set_vehicle_dir_layer(direction, OBJ_LAYER)
 	set_stripe_color(new_color)
 
-/obj/vehicle/ridden/light_cycle/Destroy()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/Destroy()
 	QDEL_NULL(engine_sound)
 	clear_trail()
 	return ..()
 
-/obj/vehicle/ridden/light_cycle/examine(mob/user)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/examine(mob/user)
 	. = ..()
 	. += span_notice("<b>Alt-клик</b> сидя на светоцикле, сложит его в жезл.")
 	. += span_notice("<b>Ctrl-кликом</b> сидя на светоцикле [glow_enabled ? "выключает" : "включает"] подсветку.")
 
-/obj/vehicle/ridden/light_cycle/proc/can_configure(mob/user)
-	return !QDELETED(user) && user.client && user.buckled == src && is_driver(user) && !transform_timer && !COOLDOWN_TIMELEFT(src, crash_cooldown)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/can_configure(mob/user)
+	return !QDELETED(user) && user.client && user.buckled == src && is_driver(user) && !transform_timer && world.time >= next_crash
 
-/obj/vehicle/ridden/light_cycle/on_attack_hand(mob/living/user, act_intent = user.a_intent, unarmed_attack_flags)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/on_attack_hand(mob/living/user, act_intent = user.a_intent, unarmed_attack_flags)
 	if(has_buckled_mobs())
 		return TRUE
 	return ..()
 
-/obj/vehicle/ridden/light_cycle/CtrlClick(mob/user)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/CtrlClick(mob/user)
 	if(!is_driver(user))
 		return ..()
 	if(!can_configure(user) || !user.canUseTopic(src, BE_CLOSE, NO_DEXTERY, NO_TK, check_resting = FALSE))
@@ -309,41 +315,41 @@
 	to_chat(user, span_notice("Вы [glow_enabled ? "включаете" : "выключаете"] подсветку светоцикла."))
 	return TRUE
 
-/obj/vehicle/ridden/light_cycle/proc/set_stripe_color(new_color)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/set_stripe_color(new_color)
 	stripe_color = new_color
 	stripe_tint = build_circuit_tint(stripe_color)
 	trail_tint = build_circuit_tint(stripe_color, preserve_alpha = TRUE)
 	refresh_trail()
 	update_appearance(UPDATE_ICON)
 
-/obj/vehicle/ridden/light_cycle/generate_actions()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/generate_actions()
 	. = ..()
-	initialize_controller_action_type(/datum/action/vehicle/ridden/light_cycle/overdrive, VEHICLE_CONTROL_DRIVE)
-	initialize_controller_action_type(/datum/action/vehicle/ridden/light_cycle/stripes, VEHICLE_CONTROL_DRIVE)
+	initialize_controller_action_type(/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/overdrive, VEHICLE_CONTROL_DRIVE)
+	initialize_controller_action_type(/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/stripes, VEHICLE_CONTROL_DRIVE)
 
-/datum/action/vehicle/ridden/light_cycle
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle
 	icon_icon = 'modular_bluemoon/fluffs/icons/light_cycle/light_cycle_baton.dmi'
 
-/datum/action/vehicle/ridden/light_cycle/Destroy()
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/Destroy()
 	vehicle_target = null
 	vehicle_ridden_target = null
 	return ..()
 
-/datum/action/vehicle/ridden/light_cycle/Trigger(trigger_flags)
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
-	var/obj/vehicle/ridden/light_cycle/cycle = vehicle_ridden_target
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = vehicle_ridden_target
 	return istype(cycle) && !QDELETED(cycle) && cycle.can_configure(owner)
 
-/datum/action/vehicle/ridden/light_cycle/stripes
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/stripes
 	name = "Цвет полос светоцикла"
 	desc = "Изменить цвет полос, светового следа и жезла."
 	button_icon_state = "light_cycle_color"
 
-/datum/action/vehicle/ridden/light_cycle/stripes/Trigger(trigger_flags)
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/stripes/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
-	var/obj/vehicle/ridden/light_cycle/cycle = vehicle_ridden_target
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = vehicle_ridden_target
 	var/mob/driver = owner
 	var/choice = tgui_input_color(driver, "Чтобы вернуть исходную палитру, выберите [COLOR_RED].", "Цвет полос светоцикла", cycle.stripe_color)
 	if(!choice || QDELETED(src) || QDELETED(cycle) || owner != driver || vehicle_ridden_target != cycle)
@@ -353,41 +359,44 @@
 	cycle.set_stripe_color(choice)
 	return TRUE
 
-/datum/action/vehicle/ridden/light_cycle/overdrive
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/overdrive
 	name = "Light Cycle Overdrive"
-	desc = "Переключить светоцикл между обычной и быстрой ездой. На высокой скорости удар оглушает на секунду и отнимает выносливость."
+	desc = "Переключить светоцикл между обычной и быстрой ездой. На высокой скорости удар отнимает выносливость. При её нехватке или наезде на человека вы слетите со светоцикла."
 	button_icon_state = "light_cycle_speed"
 
-/datum/action/vehicle/ridden/light_cycle/overdrive/Grant(mob/grant_to)
-	var/obj/vehicle/ridden/light_cycle/cycle = vehicle_ridden_target
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/overdrive/Grant(mob/grant_to)
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = vehicle_ridden_target
 	button_icon_state = cycle?.overdrive ? "light_cycle_speed_on" : initial(button_icon_state)
 	return ..()
 
-/datum/action/vehicle/ridden/light_cycle/overdrive/Trigger(trigger_flags)
+/datum/action/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/overdrive/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
-	var/obj/vehicle/ridden/light_cycle/cycle = vehicle_ridden_target
+	var/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle = vehicle_ridden_target
 	cycle.set_overdrive(!cycle.overdrive)
 	button_icon_state = cycle.overdrive ? "light_cycle_speed_on" : initial(button_icon_state)
 	UpdateButtons()
 	to_chat(owner, span_notice(cycle.overdrive ? "Включён быстрый режим." : "Включён обычный режим."))
 	return TRUE
 
-/obj/vehicle/ridden/light_cycle/proc/set_overdrive(enabled)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/set_overdrive(enabled)
 	if(overdrive == enabled)
 		return
 	overdrive = enabled
 	if(engine_sound.loop_started && COOLDOWN_TIMELEFT(engine_sound, motion))
 		engine_sound.sound_loop()
-	var/datum/component/riding/ride = GetComponent(/datum/component/riding)
-	ride.vehicle_move_delay = enabled ? LIGHT_CYCLE_FAST_DELAY : CONFIG_GET(number/movedelay/run_delay)
+	configure_board_speed(GetComponent(/datum/component/riding))
 	if(!enabled)
 		clear_trail()
 	update_appearance(UPDATE_ICON)
 
-/obj/vehicle/ridden/light_cycle/driver_move(mob/user, direction)
-	if(COOLDOWN_TIMELEFT(src, crash_cooldown))
-		return FALSE
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/configure_board_speed(datum/component/riding/ride)
+	. = ..()
+	// В обычном режиме ограничиваем скорость бегом. В ускоренном оставляем скорость ховерборда.
+	if(!overdrive)
+		ride.vehicle_move_delay = max(ride.vehicle_move_delay, CONFIG_GET(number/movedelay/run_delay))
+
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/driver_move(mob/user, direction)
 	// Два внутренних шага по диагонали оставляют одну секцию. При неудаче loc не меняется.
 	var/turf/previous = loc
 	. = ..()
@@ -400,26 +409,21 @@
 	if(overdrive)
 		extend_trail(previous)
 
-/obj/vehicle/ridden/light_cycle/Bump(atom/obstacle)
-	. = ..()
-	if(QDELETED(src) || !overdrive || !obstacle?.density || !has_buckled_mobs() || COOLDOWN_TIMELEFT(src, crash_cooldown))
-		return
-	var/mob/living/driver = buckled_mobs[1]
-	COOLDOWN_START(src, crash_cooldown, LIGHT_CYCLE_CRASH_TIME)
-	// После удара на первом шаге диагонали запрещаем Move() пробовать обход сбоку.
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/can_crash(mob/living/rider)
+	return overdrive && ..()
+
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/play_crash_effects()
+	// После удара на первом подшаге диагонали отменяем попытку объехать препятствие сбоку.
 	if(moving_diagonally == FIRST_DIAG_STEP)
 		moving_diagonally = 0
 	clear_trail()
 	// При ударе во время превращения его таймер не должен сложить светоцикл под водителем.
 	if(transform_timer)
 		deltimer(transform_timer)
-		finish_transformation()
 	play_cycle_animation("crash", LIGHT_CYCLE_GLITCH_TIME)
 	play_attack_sound(0)
-	driver.adjustStaminaLoss(LIGHT_CYCLE_CRASH_STAMINA)
-	driver.Stun(LIGHT_CYCLE_CRASH_TIME)
 
-/obj/vehicle/ridden/light_cycle/play_attack_sound(damage_amount, damage_type = BRUTE, damage_flag = 0)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/play_attack_sound(damage_amount, damage_type = BRUTE, damage_flag = 0)
 	playsound(src, pick(
 		'modular_bluemoon/fluffs/sound/light_cycle/hit_1.ogg',
 		'modular_bluemoon/fluffs/sound/light_cycle/hit_2.ogg',
@@ -441,7 +445,7 @@
 /obj/effect/overlay/light_cycle_trail/end
 	icon_state = "light_cycle_trail_end"
 
-/obj/effect/overlay/light_cycle_trail/proc/apply_style(obj/vehicle/ridden/light_cycle/cycle)
+/obj/effect/overlay/light_cycle_trail/proc/apply_style(obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/cycle)
 	color = cycle.trail_tint
 	// Стена указывает на ускорение даже без подсветки. Переключаем только маску свечения.
 	if(cycle.glow_enabled && !trail_glow)
@@ -466,7 +470,7 @@
 		animate(time = remaining - fade_time)
 	animate(alpha = 0, time = fade_time)
 
-/obj/vehicle/ridden/light_cycle/proc/refresh_trail()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/refresh_trail()
 	if(!trail_head)
 		return
 	// После клиентской анимации секции остаются в vis_contents. Не возвращаем их при перекраске.
@@ -480,7 +484,7 @@
 		trail_end.apply_style(src)
 		trail_end.fade_segment(remaining)
 
-/obj/vehicle/ridden/light_cycle/proc/extend_trail(turf/previous)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/extend_trail(turf/previous)
 	var/direction = get_dir(previous, src)
 	var/previous_direction = trail_head?.dir
 	if(!trail_head)
@@ -514,12 +518,12 @@
 		QDEL_NULL(trail_end)
 	COOLDOWN_START(src, trail_lifetime, LIGHT_CYCLE_TRAIL_DURATION)
 
-/obj/vehicle/ridden/light_cycle/proc/clear_trail()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/clear_trail()
 	QDEL_NULL(trail_end)
 	QDEL_NULL(trail_head)
 	COOLDOWN_RESET(src, trail_lifetime)
 
-/obj/vehicle/ridden/light_cycle/AltClick(mob/user)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/AltClick(mob/user)
 	if(!is_driver(user))
 		return ..()
 	if(can_fold(user))
@@ -527,7 +531,7 @@
 		start_transformation(user)
 	return TRUE
 
-/obj/vehicle/ridden/light_cycle/proc/can_fold(mob/living/driver)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/can_fold(mob/living/driver)
 	if(!can_configure(driver) || !driver.canUseTopic(src, BE_CLOSE))
 		return FALSE
 	for(var/index in driver.get_empty_held_indexes())
@@ -537,17 +541,17 @@
 	return FALSE
 
 // Общая анимация подогнана под контур каждой рамы. При складывании кадры идут в обратном порядке.
-/obj/vehicle/ridden/light_cycle/proc/start_transformation(mob/living/folding_driver)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/start_transformation(mob/living/folding_driver)
 	play_cycle_animation(folding_driver ? "fold" : "deploy", LIGHT_CYCLE_TRANSFORM_TIME, folding_driver)
 	playsound(src, folding_driver ? 'modular_bluemoon/fluffs/sound/light_cycle/off.ogg' : 'modular_bluemoon/fluffs/sound/light_cycle/on.ogg', 40, FALSE)
 
-/obj/vehicle/ridden/light_cycle/proc/play_cycle_animation(animation, duration, mob/living/folding_driver)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/play_cycle_animation(animation, duration, mob/living/folding_driver)
 	engine_sound.stop()
 	cycle_animation = animation
 	update_appearance(UPDATE_ICON)
 	transform_timer = addtimer(CALLBACK(src, PROC_REF(finish_transformation), folding_driver), duration, TIMER_STOPPABLE)
 
-/obj/vehicle/ridden/light_cycle/proc/finish_transformation(mob/living/folding_driver)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/proc/finish_transformation(mob/living/folding_driver)
 	transform_timer = null
 	cycle_animation = null
 	if(!folding_driver || !can_fold(folding_driver) || !unbuckle_mob(folding_driver))
@@ -556,16 +560,22 @@
 		return
 	var/obj/item/light_cycle_baton/baton = new(src, stripe_color, glow_enabled)
 	baton.obj_integrity = obj_integrity
+	if(baton.obj_integrity < baton.max_integrity)
+		START_PROCESSING(SSobj, baton)
 	baton.overdrive = overdrive
 	transfer_fingerprints_to(baton)
 	folding_driver.put_in_hands(baton)
 	qdel(src)
 
-/obj/vehicle/ridden/light_cycle/post_buckle_mob(mob/living/M)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/post_buckle_mob(mob/living/M)
 	. = ..()
 	// Родитель может сразу высадить водителя без опорных конечностей.
 	if(M.buckled != src)
 		return
+	move_force = MOVE_FORCE_STRONG
+	move_resist = MOVE_FORCE_STRONG
+	pull_force = MOVE_FORCE_STRONG
+	pulledby?.check_pulling()
 	if(datum_flags & DF_ISPROCESSING)
 		STOP_PROCESSING(SSobj, src)
 	var/side_offset = 0
@@ -609,25 +619,27 @@
 	icon = chassis_icon || initial(icon)
 	update_appearance(UPDATE_ICON)
 
-/obj/vehicle/ridden/light_cycle/post_unbuckle_mob(mob/living/M)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/post_unbuckle_mob(mob/living/M)
 	. = ..()
 	REMOVE_TRAIT(M, TRAIT_ASHSTORM_IMMUNE, REF(src))
 	REMOVE_TRAIT(M, TRAIT_LAVA_IMMUNE, REF(src))
 	if(QDELETED(src))
 		return
+	move_force = initial(move_force)
+	move_resist = initial(move_resist)
+	pull_force = initial(pull_force)
 	clear_trail()
 	COOLDOWN_RESET(engine_sound, motion)
-	COOLDOWN_RESET(src, crash_cooldown)
 	if(!has_buckled_mobs() && obj_integrity < max_integrity)
 		START_PROCESSING(SSobj, src)
-	// Досрочная высадка отменяет складывание даже при немедленной повторной посадке.
-	if(transform_timer)
+	// Высадка отменяет превращение, но при падении водителя доигрываем анимацию удара.
+	if(transform_timer && cycle_animation != "crash")
 		deltimer(transform_timer)
 		return finish_transformation()
 	// Сохраняем последнюю форму корпуса до следующей успешной посадки.
 	update_appearance(UPDATE_ICON)
 
-/obj/vehicle/ridden/light_cycle/update_icon_state()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/update_icon_state()
 	. = ..()
 	// Превращения и удар общие для обоих режимов. Кадры движения выбирает BYOND.
 	if(cycle_animation)
@@ -639,7 +651,7 @@
 	else
 		icon_state = overdrive ? "[chassis_state]_overdrive" : chassis_state
 
-/obj/vehicle/ridden/light_cycle/update_overlays()
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/update_overlays()
 	. = ..()
 	if(stripe_tint)
 		. += mutable_appearance(icon, icon_state, color = stripe_tint)
@@ -655,13 +667,13 @@
 		. += emissive_appearance(icon, "[icon_state]_front_emissive", ABOVE_MOB_LAYER, offset_spokesman = src)
 
 // Как у астероидной фауны, мелкие брошенные предметы отскакивают от корпуса.
-/obj/vehicle/ridden/light_cycle/hitby(atom/movable/hit_by, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/hitby(atom/movable/hit_by, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	if(isitem(hit_by) && hit_by.throwforce <= LIGHT_CYCLE_THROW_DEFLECTION)
 		visible_message(span_notice("[hit_by] отскакивает от корпуса [src]."))
 		return
 	return ..()
 
-/obj/vehicle/ridden/light_cycle/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)
 	// Снижаем урон слабых выстрелов только по корпусу, не меняя снаряд и урон водителю.
 	if(damage_type != BRUTE && damage_amount < LIGHT_CYCLE_LIGHT_PROJECTILE_LIMIT)
 		switch(damage_flag)
@@ -678,14 +690,22 @@
 	update_appearance(UPDATE_ICON)
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_appearance), UPDATE_ICON), LIGHT_CYCLE_GLITCH_TIME)
 
-// Как у ледяного щенка, один цикл восстановления занимает две секунды.
-/obj/vehicle/ridden/light_cycle/process()
+// Жезл и пустой светоцикл восстанавливаются раз в две секунды, как ледяной щенок.
+#define LIGHT_CYCLE_REPAIR_FRACTION 0.025
+
+/obj/item/light_cycle_baton/process()
+	obj_integrity = min(max_integrity, obj_integrity + max_integrity * LIGHT_CYCLE_REPAIR_FRACTION)
+	if(obj_integrity >= max_integrity)
+		return PROCESS_KILL
+
+/obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/process()
 	if(has_buckled_mobs())
 		return PROCESS_KILL
 	obj_integrity = min(max_integrity, obj_integrity + max_integrity * LIGHT_CYCLE_REPAIR_FRACTION)
 	if(obj_integrity >= max_integrity)
 		return PROCESS_KILL
 
+#undef LIGHT_CYCLE_REPAIR_FRACTION
 #undef LIGHT_CYCLE_TRANSFORM_TIME
 #undef LIGHT_CYCLE_SEAT_HEIGHT
 #undef LIGHT_CYCLE_NAGA_OFFSET
@@ -693,12 +713,8 @@
 #undef LIGHT_CYCLE_WIDE_OFFSET
 #undef LIGHT_CYCLE_NAGA_WIDE
 #undef LIGHT_CYCLE_FELINE_WIDE
-#undef LIGHT_CYCLE_REPAIR_FRACTION
 #undef LIGHT_CYCLE_LIGHT_PROJECTILE_LIMIT
 #undef LIGHT_CYCLE_THROW_DEFLECTION
-#undef LIGHT_CYCLE_FAST_DELAY
-#undef LIGHT_CYCLE_CRASH_STAMINA
-#undef LIGHT_CYCLE_CRASH_TIME
 #undef LIGHT_CYCLE_GLITCH_TIME
 #undef LIGHT_CYCLE_TRAIL_HOLD
 #undef LIGHT_CYCLE_TRAIL_FADE

@@ -7,6 +7,8 @@
 	name = "scooter"
 	desc = "A fun way to get around."
 	icon_state = "scooter"
+	// У транспорта с сиденьем высоту уже задают смещения компонента езды.
+	var/adjust_rider_height = TRUE
 
 /obj/vehicle/ridden/scooter/Initialize(mapload)
 	. = ..()
@@ -29,6 +31,8 @@
 
 /obj/vehicle/ridden/scooter/Moved()
 	. = ..()
+	if(!adjust_rider_height)
+		return
 	for(var/m in buckled_mobs)
 		var/mob/living/buckled_mob = m
 		if(buckled_mob.get_num_supporting_limbs(FALSE) > 0)
@@ -65,24 +69,30 @@
 	var/board_move_delay = 1.5
 	// Ходьба замедляет доску, но защищает от столкновений.
 	var/can_slow_down = TRUE
+	var/can_ollie = TRUE
+	var/spin_on_rebound = TRUE
 
 /obj/vehicle/ridden/scooter/skateboard/Initialize(mapload)
 	. = ..()
 	var/datum/component/riding/D = LoadComponent(/datum/component/riding)
-	D.vehicle_move_delay = board_move_delay
-	D.walk_move_delay = can_slow_down ? SKATEBOARD_WALK_SLOWDOWN : 0
+	configure_board_speed(D)
 	D.set_vehicle_dir_layer(SOUTH, ABOVE_MOB_LAYER)
 	D.set_vehicle_dir_layer(NORTH, OBJ_LAYER)
 	D.set_vehicle_dir_layer(EAST, OBJ_LAYER)
 	D.set_vehicle_dir_layer(WEST, OBJ_LAYER)
-	sparks = new
-	sparks.set_up(1, 0, src)
-	sparks.attach(src)
+	if(can_ollie)
+		sparks = new
+		sparks.set_up(1, 0, src)
+		sparks.attach(src)
+
+/obj/vehicle/ridden/scooter/skateboard/proc/configure_board_speed(datum/component/riding/ride)
+	ride.vehicle_move_delay = board_move_delay
+	ride.walk_move_delay = can_slow_down ? SKATEBOARD_WALK_SLOWDOWN : 0
 
 /obj/vehicle/ridden/scooter/skateboard/examine(mob/user)
 	. = ..()
 	if(can_slow_down)
-		. += span_notice("Режим ходьбы замедляет езду и позволяет безопасно упираться в препятствия, не падая с доски.")
+		. += span_notice("В режиме ходьбы вы едете медленнее и можете безопасно упираться в препятствия.")
 
 /obj/vehicle/ridden/scooter/skateboard/Destroy()
 	if(sparks)
@@ -96,7 +106,8 @@
 
 /obj/vehicle/ridden/scooter/skateboard/generate_actions()
 	. = ..()
-	initialize_controller_action_type(/datum/action/vehicle/ridden/scooter/skateboard/ollie, VEHICLE_CONTROL_DRIVE)
+	if(can_ollie)
+		initialize_controller_action_type(/datum/action/vehicle/ridden/scooter/skateboard/ollie, VEHICLE_CONTROL_DRIVE)
 
 /obj/vehicle/ridden/scooter/skateboard/post_buckle_mob(mob/living/M)//allows skateboards to be non-dense but still allows 2 skateboarders to collide with each other
 	density = TRUE
@@ -107,17 +118,23 @@
 		density = FALSE
 	return ..()
 
+/obj/vehicle/ridden/scooter/skateboard/proc/can_crash(mob/living/rider)
+	return world.time >= next_crash && !(can_slow_down && rider.m_intent == MOVE_INTENT_WALK)
+
+/obj/vehicle/ridden/scooter/skateboard/proc/play_crash_effects()
+	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
+
 /obj/vehicle/ridden/scooter/skateboard/Bump(atom/A)
 	. = ..()
-	if(!A.density || !has_buckled_mobs() || world.time < next_crash)
+	if(QDELETED(src) || !A?.density || !has_buckled_mobs())
 		return
 	var/mob/living/rider = buckled_mobs[1]
-	if(rider.m_intent == MOVE_INTENT_WALK && can_slow_down)
+	if(!can_crash(rider))
 		return
 
 	next_crash = world.time + 1 SECONDS
 	rider.adjustStaminaLoss(instability * SKATEBOARD_CRASH_STAMINA_MULTIPLIER)
-	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
+	play_crash_effects()
 	if(!iscarbon(rider) || rider.getStaminaLoss() >= SKATEBOARD_CRASH_STAMINA_THRESHOLD || grinding || iscarbon(A))
 		var/atom/throw_target = get_edge_target_turf(rider, pick(GLOB.cardinals))
 		unbuckle_mob(rider)
@@ -134,10 +151,13 @@
 	else
 		var/backdir = turn(dir, 180)
 		vehicle_move(backdir)
-		rider.spin(4, 1)
+		if(spin_on_rebound)
+			rider.spin(4, 1)
 
 ///Moves the vehicle forward and if it lands on a table, repeats
 /obj/vehicle/ridden/scooter/skateboard/proc/grind()
+	if(!can_ollie)
+		return
 	vehicle_move(dir)
 	if(has_buckled_mobs() && locate(/obj/structure/table) in loc.contents)
 		var/mob/living/L = buckled_mobs[1]
@@ -164,6 +184,8 @@
 
 /obj/vehicle/ridden/scooter/skateboard/MouseDrop(atom/over_object)
 	. = ..()
+	if(!board_item_type)
+		return
 	var/mob/living/carbon/M = usr
 	if(!istype(M) || M.incapacitated() || !Adjacent(M))
 		return
