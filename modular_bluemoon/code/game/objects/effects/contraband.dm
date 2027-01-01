@@ -51,6 +51,18 @@
 	desc = "What is it? Your masculinity is too fragile to wear these tactical socks?"
 	icon_state = "poster_femsec"
 
+// Спрайт предоставлен CassieRogue.
+/obj/structure/sign/poster/contraband/poplach
+	name = "Поплачь"
+	desc = "Яркий плакат, предлагающий поплакать об этом."
+	icon = 'modular_bluemoon/icons/obj/contraband.dmi'
+	icon_state = "poster_poplach"
+
+/obj/item/poster/poplach
+	name = "Поплачь"
+	poster_type = /obj/structure/sign/poster/contraband/poplach
+	icon_state = "rolled_contraband"
+
 /obj/structure/sign/poster/contraband/lusty2
 	name = "Lusty Girl"
 	desc = "A heretical poster depicting the titular star of an equally heretical book."
