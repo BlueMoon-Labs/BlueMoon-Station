@@ -151,16 +151,18 @@
 		return
 
 	if(brainmob)
+		var/mob/living/brain/resident = brainmob
+		var/datum/callback/validate = CALLBACK(src, PROC_REF(can_transfer_identity_to_body), C, resident)
 		// При запрете извлечения личность остаётся в теле даже с пустым слотом.
 		var/blocked_removal = previous_person && C.mind == previous_person
 		var/transferred = TRUE
 		if((C.mind || C.key || C.client) && (brainmob.mind || brainmob.key))
 			transferred = FALSE
-		else if(brainmob.mind)
-			transferred = brainmob.mind.try_transfer_from(brainmob, C)
-		else if(brainmob.key)
-			var/resident_key = brainmob.key
-			transferred = brainmob.transfer_ckey(C) && !QDELETED(C) && C.key == resident_key
+		else if(resident.mind)
+			transferred = resident.mind.try_transfer_from(resident, C, validate = validate)
+		else if(resident.key)
+			var/resident_key = resident.key
+			transferred = resident.transfer_ckey(C, validate = validate) && !QDELETED(C) && C.key == resident_key
 		if(!transferred)
 			if(!QDELETED(src) && owner == C)
 				Remove(TRUE, TRUE)
@@ -172,6 +174,9 @@
 					previous.organ_origin = previous_origin
 			return FALSE
 
+		// Перенос вызывает и завершающие сигналы: они также могли заменить физический носитель.
+		if(QDELETED(src) || !installed_in(C) || brainmob != resident || QDELETED(resident) || resident.loc != src)
+			return FALSE
 		QDEL_NULL(brainmob)
 
 	name = "brain"
@@ -179,6 +184,11 @@
 
 	//Update the body's icon so it doesnt appear debrained anymore
 	C.update_hair()
+
+// Проверяем тот же мозг и его содержимое после сигналов непосредственно перед переносом личности.
+/obj/item/organ/brain/proc/can_transfer_identity_to_body(mob/living/carbon/body, mob/living/brain/resident)
+	return !QDELETED(src) && installed_in(body) && body.getorganslot(ORGAN_SLOT_BRAIN) == src && !linked_body \
+		&& !QDELETED(resident) && brainmob == resident && resident.loc == src && !body.mind && !body.key && !body.client
 
 /obj/item/organ/brain/Remove(special = FALSE, no_id_transfer = FALSE)
 	// Снимаем подписку до сигналов извлечения, пока новая установка ещё невозможна.
@@ -352,13 +362,15 @@
 	var/mob/living/carbon/expected_owner = owner
 	var/atom/expected_location = loc
 	name = "[L.name]'s brain"
-	if(brainmob)
+	// Во время завершающего сигнала установки прежний внутренний моб уже пуст, но ещё существует.
+	// При немедленном извлечении возвращаем личность в него, сохраняя тот же физический мозг.
+	if(brainmob && (QDELETED(brainmob) || brainmob.loc != src || brainmob.mind || brainmob.key || brainmob.client))
 		return
 
 	var/datum/mind/original = L.mind
 	if(QDELETED(original))
 		return
-	var/mob/living/brain/recipient = new(src)
+	var/mob/living/brain/recipient = brainmob || new /mob/living/brain(src)
 	brainmob = recipient
 	// Мозг из тела лежит в nullspace: метку полигона brainmob берёт у владельца.
 	brainmob.training_origin = L.training_origin

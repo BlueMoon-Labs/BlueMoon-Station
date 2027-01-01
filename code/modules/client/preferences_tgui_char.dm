@@ -3382,35 +3382,12 @@
 	return prefs.quirk_balance(selected_quirks)
 
 /datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks, list/selected_implants = prefs.implant_mods)
-	if(!initial(quirk_datum.character_setup_available))
-		return "Этот модуль теперь выбирается во вкладке «Модификации»."
 	if(isnull(selected_quirks))
 		selected_quirks = prefs.all_quirks
-	if(!SSquirks)
-		return "Подсистема особенностей не готова."
-	if(initial(quirk_datum.mood_quirk) && CONFIG_GET(flag/disable_human_mood))
-		return "Настроение отключено."
-	for(var/id in selected_implants)
-		var/list/option = prefs.body_mod_implant_option(id)
-		if(quirk_name in option?["incompatible_quirks"])
-			return "Несовместимо с модулем «[option["label"]]»."
-	for(var/list/blacklist in SSquirks.quirk_blacklist)
-		if(!(quirk_name in blacklist))
-			continue
-		for(var/other in selected_quirks)
-			if(other == quirk_name)
-				continue
-			if(other in blacklist)
-				return "Несовместимо с: [other]"
-	return null
+	return prefs.character_quirk_lock_reason(quirk_name, quirk_datum, selected_quirks, selected_implants)
 
 /datum/character_setup/proc/sanitize_quirks()
-	if(!SSquirks || !length(prefs.all_quirks))
-		return
-	for(var/quirk_name in prefs.all_quirks.Copy())
-		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
-		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum))
-			prefs.all_quirks -= quirk_name
+	return prefs.sanitize_character_quirks()
 
 /datum/character_setup/proc/quirk_matches_category(value, category)
 	if(value > 0)

@@ -833,7 +833,9 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 		if ("update_appearance")
 			if(!ishuman(targetMob) || !targetMob.client?.prefs)
 				return
-			targetMob.client.prefs.apply_to_existing_character(targetMob)
+			if(!targetMob.client.prefs.apply_to_existing_character(targetMob))
+				to_chat(admin, span_warning("Не удалось полностью применить персонажа из настроек. Проверьте анатомию, совместимость и бюджет модификаций."))
+				return
 			log_admin("[key_name(admin)] применил персонажа из настроек [key_name(targetMob)], включая квирки и стартовые предметы.")
 			message_admins(span_notice("[key_name_admin(admin)] применил персонажа из настроек [key_name_admin(targetMob)], включая квирки и стартовые предметы."))
 

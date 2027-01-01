@@ -331,6 +331,48 @@
 	SEND_SIGNAL(spectre, COMSIG_CARBON_POWER_UPDATED)
 	TEST_ASSERT(!spectre.IsUnconscious() && !backup.charge && spectre.nutrition == 10, "Внутреннее питание не восстановилось после разряда съёмного накопителя.")
 
+// Последний запуск принудительно снимает оба бакета: все 80 секунд должны дойти до резерва.
+/datum/unit_test/species_backup_life_time/Run()
+	for(var/outer_phase in 0 to 3)
+		for(var/organ_phase in 0 to 1)
+			check_phases(outer_phase, organ_phase)
+
+/datum/unit_test/species_backup_life_time/proc/check_phases(outer_phase, organ_phase)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	body.environment_processing_immune = TRUE
+	body.life_stagger_phase = outer_phase
+	body.life_periodic_phase = organ_phase
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	TEST_ASSERT(backup.Insert(body), "Не удалось установить резерв для фаз [outer_phase]/[organ_phase].")
+	var/turf/location = get_turf(body)
+	var/mob/living/carbon/human/player_mob = allocate(/mob/living/carbon/human, locate(1, 1, location.z))
+	TEST_ASSERT(ssmobs_bucket_register_far_player(body, player_mob), "Не удалось задать дальний Life.")
+	for(var/times_fired in 1 to 39)
+		if(body.life_next_fire <= times_fired)
+			body.Life(2, times_fired)
+	// При возвращении к игроку остаток времени меньше четырёх секунд тоже обязан обработаться.
+	body.life_next_fire = 0
+	body.life_stagger_phase = 0
+	body.life_periodic_phase = 0
+	body.Life(2, 40)
+	ssmobs_bucket_unregister_far_player(body, player_mob)
+	TEST_ASSERT_EQUAL(backup.charge, 400, "За 80 секунд фазы [outer_phase]/[organ_phase] дали [backup.charge] GQ вместо 400.")
+	TEST_ASSERT_EQUAL(body.organ_life_time_debt, 0, "После обработки последнего интервала остался долг органной стадии.")
+
+/datum/unit_test/species_backup_irregular_time/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/ipc)
+	body.life_periodic_phase = 0
+	var/obj/item/organ/accessory/power_module/backup/backup = allocate(/obj/item/organ/accessory/power_module/backup)
+	TEST_ASSERT(backup.Insert(body), "Не удалось установить резерв для нерегулярного интервала.")
+	body.BiologicalLife(2, 1)
+	TEST_ASSERT_EQUAL(backup.charge, 0, "Органный бакет не сохранил короткий отложенный интервал.")
+	body.BiologicalLife(3, 3)
+	TEST_ASSERT_EQUAL(backup.charge, 25, "Нечётная фаза заблокировала накопленные пять секунд или повторно умножила их.")
+	body.BiologicalLife(1, 4)
+	TEST_ASSERT_EQUAL(backup.charge, 30, "Короткий фазовый тик потерял секунду или учёл её дважды.")
+
 /datum/unit_test/species_backup_accumulator/proc/block_charge(mob/living/carbon/body)
 	SIGNAL_HANDLER
 	return POWER_CAP_BLOCKED
@@ -444,10 +486,10 @@
 	TEST_ASSERT(cell.charge == 1 && !backup.charge && !body.IsUnconscious(), "Не удалось подготовить последний 1 GQ в ячейке.")
 	body.reagents.add_reagent(/datum/reagent/consumable/nutriment, 1)
 	TEST_ASSERT(body.BiologicalLife(1, body.life_periodic_phase), "Тик с преобразованием пищи прерван.")
-	// За две секунды процессор перерабатывает одну дозу в 2 единицы питания. Первый GQ уходит на шасси.
+	// Процессор перерабатывает одну дозу в 2 единицы питания. Первый GQ уходит на шасси.
 	var/generated = 2 * SYNTH_GQ_PER_NUTRITION * 1.25
 	TEST_ASSERT(!body.IsUnconscious() && cell.charge + backup.charge == generated, "При порядке [order.Join(", ")] получено [cell.charge] + [backup.charge] GQ вместо [generated] GQ.")
-	TEST_ASSERT_EQUAL(backup.charge, 10, "При порядке [order.Join(", ")] резерв не получил свою порцию энергии из пищи.")
+	TEST_ASSERT_EQUAL(backup.charge, 5, "При порядке [order.Join(", ")] резерв не получил порцию энергии за переданную секунду.")
 
 /datum/unit_test/species_biogenerator_failure/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
@@ -942,24 +984,29 @@
 	TEST_ASSERT(generator.owner == body && transplant.owner == body && stomach.owner == body, "Снятие квирка удалило одну из пересаженных деталей.")
 	TEST_ASSERT(!is_reagent_processing_invalid(food, body), "Установленный вручную генератор не работает без квирка.")
 
+// Только тестовый подтип участвует в пользовательском выборе; прежний квирк остаётся скрытым.
+/datum/quirk/biogenerator/test_initial_power
+	name = "Initial power test"
+	character_setup_available = TRUE
+
 /datum/unit_test/species_initial_power/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.set_species(/datum/species/ipc)
 	var/datum/preferences/preferences = allocate(/datum/preferences)
-	preferences.all_quirks = list(SSquirks.quirk_name_by_path(/datum/quirk/biogenerator))
+	preferences.all_quirks = list(SSquirks.quirk_name_by_path(/datum/quirk/biogenerator/test_initial_power))
 	SSquirks.AssignQuirks(body, null, TRUE, preferences_source = preferences)
 	var/obj/item/organ/cord = body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
 	TEST_ASSERT(cord && body.getorganslot(ORGAN_SLOT_BIOGENERATOR), "Повторная загрузка настроек убрала штатный кабель.")
 	SSquirks.AssignQuirks(body, null, TRUE, preferences_source = preferences, creating_character = TRUE)
 	TEST_ASSERT_EQUAL(body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), cord, "При выдаче стороннего набора сработал старый квирк.")
-	body.remove_quirk(/datum/quirk/biogenerator)
+	body.remove_quirk(/datum/quirk/biogenerator/test_initial_power)
 	SSquirks.AssignQuirks(body, null, TRUE, preferences_source = preferences, creating_character = TRUE)
 	TEST_ASSERT(QDELETED(cord) && body.getorganslot(ORGAN_SLOT_BIOGENERATOR), "Стартовая выдача из настроек не заменила штатный кабель.")
 	var/obj/item/organ/radio = body.getorganslot(ORGAN_SLOT_SYNTH_RADIO)
 	body.set_species(/datum/species/ipc/hk/hk50)
 	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "Совместимая модель вернула штатный кабель.")
 	TEST_ASSERT_EQUAL(body.getorganslot(ORGAN_SLOT_SYNTH_RADIO), radio, "Смена модели заменила совместимый радиомодуль.")
-	body.remove_quirk(/datum/quirk/biogenerator)
+	body.remove_quirk(/datum/quirk/biogenerator/test_initial_power)
 	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG) && !body.getorganslot(ORGAN_SLOT_BIOGENERATOR), "При снятии стартового квирка вернулся кабель или остался генератор.")
 
 /datum/unit_test/species_station_power/Run()
@@ -1038,9 +1085,21 @@
 	var/base_cost = body.physiology.hunger_mod
 	var/other_cost = other.physiology.hunger_mod
 	var/datum/quirk/powersharing/source = allocate(/datum/quirk/powersharing, body)
-	var/obj/item/organ/power_sharing/module = body.getorganslot(ORGAN_SLOT_POWER_SHARING)
+	var/obj/item/organ/accessory/power_module/power_sharing/module = body.getorganslot(ORGAN_SLOT_POWER_SHARING)
 	TEST_ASSERT(istype(module) && (SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING), "Квирк не подключил раздачу энергии.")
 	TEST_ASSERT_EQUAL(body.physiology.hunger_mod, base_cost * 1.05, "Изменился расход при раздаче энергии.")
+	module.setOrganDamage(module.maxHealth)
+	TEST_ASSERT(!(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING) && !HAS_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING), "Сломанный модуль сохранил раздачу энергии.")
+	TEST_ASSERT_EQUAL(body.physiology.hunger_mod, base_cost, "Отказавший модуль продолжил увеличивать расход.")
+	module.setOrganDamage(0)
+	TEST_ASSERT((SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING) && HAS_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING), "Ремонт не восстановил раздачу энергии.")
+	module.organ_flags |= ORGAN_SYNTHETIC_EMP
+	module.refresh_effects()
+	TEST_ASSERT(!(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING) && !HAS_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING), "ЭМИ-отказ оставил модуль активным.")
+	TEST_ASSERT_EQUAL(body.physiology.hunger_mod, base_cost, "После ЭМИ остался модификатор расхода.")
+	module.clear_emp_damage()
+	TEST_ASSERT((SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SHARING) && HAS_TRAIT(body, TRAIT_BLUEMOON_POWERSHARING), "Восстановление после ЭМИ не включило модуль.")
+	TEST_ASSERT_EQUAL(body.physiology.hunger_mod, base_cost * 1.05, "Восстановление продублировало модификатор расхода.")
 	body.set_species(/datum/species/ipc/hk/hk50)
 	TEST_ASSERT_EQUAL(body.physiology.hunger_mod, base_cost * 1.05, "Смена шасси наложила расход дважды.")
 	source.transfer_mob(other)

@@ -1,6 +1,8 @@
 GLOBAL_DATUM_INIT(default_living_biology, /datum/biology, new)
 GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 
+#define CLIENTLESS_ORGAN_INTERVAL_SECONDS (4 SECONDS / (1 SECONDS))
+
 // Контекст принадлежит одному вызову BiologicalLife и не хранится на теле.
 /datum/biological_tick
 	var/mob/living/body
@@ -158,9 +160,13 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 			SEND_SIGNAL(carbon, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
 			return FALSE
 
-	// Реагенты обрабатываются до дыхания, каденс органов без клиента сохранён.
-	if(carbon.client || ((times_fired + carbon.life_periodic_phase) % 2 == 0))
-		process_organs(carbon, carbon.client ? delta_time : delta_time * 2, times_fired, tick)
+	// Life уже передал долг внешнего троттла. Фаза только распределяет короткие тики;
+	// накопленный интервал не может зависеть от совпадения двух независимых бакетов.
+	carbon.organ_life_time_debt += delta_time
+	if(carbon.client || carbon.organ_life_time_debt >= CLIENTLESS_ORGAN_INTERVAL_SECONDS || ((times_fired + carbon.life_periodic_phase) % 2 == 0))
+		var/organ_seconds = carbon.organ_life_time_debt
+		carbon.organ_life_time_debt = 0
+		process_organs(carbon, organ_seconds, times_fired, tick)
 		if(BIOLOGY_CHANGED(carbon.dna))
 			if(!QDELETED(carbon))
 				SEND_SIGNAL(carbon, COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
@@ -228,6 +234,7 @@ GLOBAL_DATUM_INIT(default_carbon_biology, /datum/biology/carbon, new)
 #undef BIOLOGY_INTERRUPTED
 #undef BIOLOGY_CHANGED
 #undef BIOLOGY_HAS_ORGAN_STAGE
+#undef CLIENTLESS_ORGAN_INTERVAL_SECONDS
 
 // Снимок получателей создаёт DCS; каждый орган проверяет контекст перед работой.
 /datum/biology/carbon/proc/process_organs(mob/living/carbon/body, seconds_per_tick, times_fired, datum/biological_tick/tick)

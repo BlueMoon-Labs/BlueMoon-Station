@@ -1035,6 +1035,8 @@
 		var/value = SSquirks.quirk_points[quirk_name]
 		if(value < 1 || value > BASE_QUIRK_BALANCE)
 			continue
+		if(prefs.character_quirk_lock_reason(quirk_name, SSquirks.quirks[quirk_name], list(), list()))
+			continue
 		var/blacklisted = FALSE
 		for(var/list/pair in SSquirks.quirk_blacklist)
 			if(quirk_name in pair)
@@ -1400,6 +1402,38 @@ GLOBAL_VAR_INIT(unit_test_legacy_probe_loaded, FALSE)
 	TEST_ASSERT_EQUAL(prefs.real_name, "Protected Character", "импорт экипировки изменил персонажа")
 	prefs.path = null
 
+
+/datum/unit_test/player_save_json/hidden_synthetic_quirks_load/Run()
+	prepare()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.real_name = "Hidden Module Load"
+	prefs.implant_mods = list("subdermal_armor" = TRUE)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE) && prefs.save_character(TRUE, TRUE), "Не подготовлен синтетический персонаж.")
+	var/savefile/seed = prefs.open_player_save("/character1")
+	seed.cd = "/character1"
+	seed["all_quirks"] << list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name, /datum/quirk/hungry::name)
+	seed["character_presets"] << list("Hidden" = list("job_preferences" = list(), "all_quirks" = list(/datum/quirk/powersharing::name), "loadout" = list()))
+	TEST_ASSERT(prefs.commit_player_save(seed, "/character1") && prefs.load_character(1, TRUE), "Не загружен текущий слот со скрытыми квирками.")
+	TEST_ASSERT(length(prefs.all_quirks) == 1 && (/datum/quirk/hungry::name in prefs.all_quirks), "Загрузка сохранила скрытый квирк или удалила допустимый.")
+	TEST_ASSERT(prefs.implant_mods["subdermal_armor"] && length(prefs.implant_mods) == 1 && prefs.organ_modification_balance() == 0, "Загрузка текущей версии выдала скрытый модуль вне бюджета.")
+	var/list/preset = prefs.character_presets["Hidden"]
+	TEST_ASSERT_NOTNULL(preset, "Недоступный квирк удалил весь пресет.")
+	TEST_ASSERT(!length(preset["all_quirks"]) && !length(preset["implant_mods"]), "Загрузка пресета сохранила скрытый квирк или повторно мигрировала его.")
+
+/datum/unit_test/player_save_json/hidden_synthetic_quirks_import/Run()
+	prepare()
+	var/datum/preferences/prefs = new_preferences()
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.real_name = "Hidden Module Import"
+	prefs.implant_mods = list("subdermal_armor" = TRUE)
+	TEST_ASSERT(prefs.save_preferences(TRUE, TRUE) && prefs.save_character(TRUE, TRUE), "Не подготовлен получатель импорта.")
+	var/list/quirks = list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name, /datum/quirk/hungry::name)
+	var/text = json_encode(list("format" = "bluemoon-character", "version" = 1, "fields" = list("all_quirks" = player_save_encode_value(quirks))))
+	TEST_ASSERT(prefs.import_character_json(text), "Скрытый модуль отклонил весь файл: [prefs.player_transfer_error]")
+	TEST_ASSERT(length(prefs.all_quirks) == 1 && (/datum/quirk/hungry::name in prefs.all_quirks), "Импорт выдал скрытый модуль через квирк или потерял допустимый выбор.")
+	TEST_ASSERT(prefs.implant_mods["subdermal_armor"] && length(prefs.implant_mods) == 1 && prefs.organ_modification_balance() == 0, "Импорт изменил комплектацию 6/6 или добавил неоплаченный модуль.")
+	TEST_ASSERT(length(prefs.player_transfer_notices), "Импорт не сообщил об исключённых недоступных квирках.")
 
 /datum/unit_test/player_save_json/name_cache_recovery/Run()
 	prepare()

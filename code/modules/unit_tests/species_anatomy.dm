@@ -965,6 +965,107 @@
 	TEST_ASSERT(patient.mind == person && person.current == patient && !patient.getorganslot(ORGAN_SLOT_BRAIN), "Отказ вставки изменил владельца тела или оставил в нём мозг.")
 	TEST_ASSERT(original.brainmob?.mind == patient_person && patient_person.current == original.brainmob && original.loc == get_turf(patient), "Повторная вставка в занятое тело потеряла донора.")
 
+/datum/unit_test/species_anatomy/brain_insert_changed_carrier
+	var/obj/item/organ/brain/transplanted
+	var/mob/living/brain/replacement_resident
+	var/change_contents = FALSE
+
+/datum/unit_test/species_anatomy/brain_insert_changed_carrier/Run()
+	for(var/mode in 1 to 3)
+		var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
+		donor.mind_initialize()
+		var/datum/mind/person = donor.mind
+		allocated += person
+		transplanted = donor.getorganslot(ORGAN_SLOT_BRAIN)
+		transplanted.Remove(TRUE)
+		transplanted.forceMove(get_turf(donor))
+		allocated += transplanted
+		var/mob/living/brain/resident = transplanted.brainmob
+		var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
+		change_contents = mode == 2
+		replacement_resident = change_contents ? allocate(/mob/living/brain, transplanted) : null
+		var/transfer_signal = mode == 3 ? COMSIG_MIND_TRANSFER : COMSIG_PRE_MIND_TRANSFER
+		RegisterSignal(person, transfer_signal, PROC_REF(change_carrier))
+		var/inserted = transplanted.Insert(patient)
+		UnregisterSignal(person, transfer_signal)
+		TEST_ASSERT(!inserted && !patient.mind && !patient.getorganslot(ORGAN_SLOT_BRAIN), "Изменённый сигналом носитель завершил пересадку в режиме [mode].")
+		TEST_ASSERT(!QDELETED(resident) && resident.loc == transplanted && resident.mind == person && person.current == resident, "Изменение носителя уничтожило или перенесло личность в режиме [mode].")
+		TEST_ASSERT(transplanted.brainmob == (change_contents ? replacement_resident : resident), "Установка затронула подменённое содержимое в режиме [mode].")
+		// Подмена принадлежит обработчику; возвращаем указатель перед очисткой тестового носителя.
+		transplanted.brainmob = resident
+	transplanted = null
+	replacement_resident = null
+
+/datum/unit_test/species_anatomy/brain_insert_changed_carrier/proc/change_carrier()
+	SIGNAL_HANDLER
+	if(change_contents)
+		transplanted.brainmob = replacement_resident
+		return
+	// При завершающем сигнале Remove сам возвращает личность в физический мозг.
+	transplanted.Remove(TRUE)
+	transplanted.forceMove(run_loc_floor_bottom_left)
+
+/datum/preferences/test_character_creation_failure
+	var/nif_applied = FALSE
+
+/datum/preferences/test_character_creation_failure/copy_to(mob/living/carbon/human/character, icon_updates = 1, roundstart_checks = TRUE, initial_spawn = FALSE, force_random_name = FALSE)
+	return FALSE
+
+/datum/preferences/test_character_creation_failure/apply_persistent_nif(mob/living/carbon/human/target)
+	nif_applied = TRUE
+
+/datum/unit_test/species_anatomy/lobby_creation_failure/Run()
+	var/datum/preferences/test_character_creation_failure/prefs = allocate(/datum/preferences/test_character_creation_failure)
+	var/mob/dead/new_player/lobby = allocate(/mob/dead/new_player)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	lobby.spawning = TRUE
+	lobby.ready = PLAYER_READY_TO_PLAY
+	TEST_ASSERT(!lobby.prepare_character_body(body, prefs), "Отказ copy_to не остановил подготовку персонажа.")
+	TEST_ASSERT(!prefs.nif_applied, "После отказа комплектации продолжилась выдача NIF.")
+	lobby.cancel_character_creation(body)
+	TEST_ASSERT(QDELETED(body) && !lobby.spawning && lobby.ready == PLAYER_NOT_READY && !lobby.new_character, "Отмена не удалила пустую оболочку или оставила лобби заблокированным.")
+	var/mob/living/carbon/human/occupied = allocate(/mob/living/carbon/human)
+	occupied.mind_initialize()
+	allocated += occupied.mind
+	lobby.cancel_character_creation(occupied)
+	TEST_ASSERT(!QDELETED(occupied) && occupied.mind, "Отмена уничтожила уже занятую сторонним обработчиком оболочку.")
+
+/datum/unit_test/species_anatomy/lobby_mind_transfer/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	var/mob/dead/new_player/lobby = allocate(/mob/dead/new_player)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/mind/person = allocate(/datum/mind)
+	lobby.mind = person
+	person.set_current(lobby)
+	person.active = TRUE
+	RegisterSignal(person, COMSIG_PRE_MIND_TRANSFER, PROC_REF(block_transfer))
+	TEST_ASSERT(!lobby.prepare_character_mind(body, prefs), "Лобби приняло отказанный перенос разума за успех.")
+	UnregisterSignal(person, COMSIG_PRE_MIND_TRANSFER)
+	TEST_ASSERT(lobby.mind == person && person.current == lobby && person.active && !body.mind, "Отказ изменил владельца или активность разума.")
+	TEST_ASSERT(!person.original_character && !length(prefs.slots_joined_as) && !lobby.new_character, "Отказ опубликовал исходное тело или факт входа.")
+	TEST_ASSERT(lobby.prepare_character_mind(body, prefs), "После снятия запрета нельзя повторить перенос.")
+	TEST_ASSERT(body.mind == person && person.current == body && !lobby.mind && !person.active, "Успех не передал разум в подготовленное тело.")
+	TEST_ASSERT(lobby.new_character == body && person.original_character?.resolve() == body && length(prefs.slots_joined_as), "Подтверждённый перенос не опубликовал тело и слот.")
+
+/datum/unit_test/species_anatomy/lobby_transfer_retry/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	var/mob/dead/new_player/lobby = allocate(/mob/dead/new_player)
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	var/datum/mind/person = allocate(/datum/mind)
+	lobby.mind = person
+	person.set_current(lobby)
+	TEST_ASSERT(lobby.prepare_character_mind(body, prefs), "Не удалось подготовить перенос для проверки повторного входа.")
+	lobby.spawning = TRUE
+	lobby.ready = PLAYER_READY_TO_PLAY
+	TEST_ASSERT(!lobby.transfer_character(TRUE), "Вход без клиента ошибочно завершился успешно.")
+	TEST_ASSERT(!lobby.spawning && lobby.ready == PLAYER_NOT_READY, "Отказ без клиента заблокировал повторный вход из лобби.")
+	TEST_ASSERT(lobby.new_character == body && !QDELETED(body) && body.mind == person && person.current == body, "Отказ без клиента потерял подготовленное тело или личность.")
+	qdel(body)
+	lobby.spawning = TRUE
+	lobby.ready = PLAYER_READY_TO_PLAY
+	TEST_ASSERT(!lobby.transfer_character(TRUE), "Вход в удалённое тело ошибочно завершился успешно.")
+	TEST_ASSERT(!lobby.new_character && !lobby.spawning && lobby.ready == PLAYER_NOT_READY, "Отказ удалённого тела оставил устаревшую ссылку или заблокированное лобби.")
+
 /datum/unit_test/species_anatomy/occupied_decoy/Run()
 	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
 	donor.mind_initialize()

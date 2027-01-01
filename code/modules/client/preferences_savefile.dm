@@ -2703,6 +2703,10 @@ GLOBAL_VAR(player_save_migration_timer)
 			entry -= "group"
 
 	all_quirks = SANITIZE_LIST(all_quirks)
+	sanitize_character_quirks()
+	for(var/preset_name in character_presets)
+		var/list/preset = character_presets[preset_name]
+		sanitize_character_quirks(preset["all_quirks"], preset["implant_mods"])
 
 	language = SANITIZE_LIST(language)
 

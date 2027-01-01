@@ -11,6 +11,8 @@
 	var/tmp/list/anatomy_devices
 	// Синхронный обработчик установки не может начать второй комплект на том же теле.
 	var/tmp/applying_body_mods = FALSE
+	// Фактическое время между органными стадиями; внешний Life уже учитывает пропущенные запуски.
+	var/tmp/organ_life_time_debt = 0
 
 /mob/living/carbon/proc/get_organ_socket(slot)
 	RETURN_TYPE(/datum/component/organ_socket)

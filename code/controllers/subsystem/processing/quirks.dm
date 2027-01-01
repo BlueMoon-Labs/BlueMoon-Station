@@ -65,6 +65,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	var/datum/preferences/prefs = preferences_source || cli?.prefs
 	if(!prefs)
 		return
+	// Проверяем только сохранённый выбор игрока; прямые add_quirk() сохраняют ролевые возможности.
+	prefs.sanitize_character_quirks()
 	var/badquirk = FALSE
 	var/list/my_quirks = prefs.all_quirks.Copy()
 	var/list/conflicts

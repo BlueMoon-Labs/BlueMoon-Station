@@ -478,3 +478,139 @@ GLOBAL_DATUM_INIT(body_modifications, /datum/body_modification_catalogue, new)
 		if(initial(eyes_type.flash_protect) >= 1)
 			return FALSE
 	return TRUE
+
+// Единая проверка каталога для редактора, миграций и планов физической выдачи.
+/datum/body_modification_catalogue/proc/body_mod_organ_group(slot, datum/species/body_species)
+	if(!istext(slot))
+		return null
+	var/list/group = groups[slot]
+	if(!group || group["socket_type"] || group["anchor"] || group["additional"])
+		return group
+	var/organ_type = body_species?.resolve_organ_type(slot)
+	var/list/catalogue = organ_type ? organs[organ_type] : null
+	return catalogue?["slot"] == slot ? catalogue : group
+
+/datum/body_modification_catalogue/proc/body_mod_organ_option_available(slot, list/option, datum/species/body_species)
+	if(!option)
+		return FALSE
+	if(!body_species)
+		return TRUE
+	if(body_mod_organ_locked(slot, body_species) || !requirements_met(option["requires"], body_species))
+		return FALSE
+	var/list/group = body_mod_organ_group(slot, body_species)
+	if(group?["socket_type"])
+		var/datum/organ_socket/socket = body_species.resolve_organ_socket(slot)?.socket
+		return !option["path"] || socket?.allows_starting_type(option["path"])
+	if(group?["anchor"])
+		var/obj/item/organ/anchor = body_species.resolve_organ_type(group["anchor"])
+		if(option["biological"] && (initial(anchor.organ_flags) & ORGAN_SYNTHETIC))
+			return FALSE
+	if(option["modification"])
+		return option["path"] == body_species.resolve_organ_type(slot) && organ_modification_supported(option["path"], option["modification"])
+	return TRUE
+
+/datum/body_modification_catalogue/proc/body_mod_organ_option(slot, option_id, datum/species/body_species)
+	var/list/group = body_mod_organ_group(slot, body_species)
+	if(!group)
+		return null
+	for(var/list/option in group["options"])
+		if(option["id"] == option_id && body_mod_organ_option_available(slot, option, body_species))
+			return option
+	return null
+
+/datum/body_modification_catalogue/proc/body_mod_organ_option_for_body(slot, option_id, datum/species/body_species, datum/species/preferred_species)
+	if(body_mod_organ_locked(slot, preferred_species) || body_mod_organ_locked(slot, body_species))
+		return null
+	var/list/option = body_mod_organ_option(slot, option_id, preferred_species)
+	if(!option || body_species == preferred_species)
+		return option
+	var/list/actual_option = body_mod_organ_option(slot, option_id, body_species)
+	if(!actual_option || option["path"] != actual_option["path"] || option["modification"] != actual_option["modification"] || option["remove"] != actual_option["remove"] || option["cost"] != actual_option["cost"])
+		return null
+	return option
+
+/datum/body_modification_catalogue/proc/body_mod_implant_option(implant_id)
+	if(!istext(implant_id))
+		return null
+	return implants[implant_id]
+
+/datum/body_modification_catalogue/proc/body_mod_implant_lock_reason(list/option, datum/species/body_species, list/selected_quirks)
+	if(!option || !body_species)
+		return null
+	if(!requirements_met(option["requires"], body_species))
+		return "В анатомии отсутствует необходимый разъём."
+	for(var/quirk_name in option["incompatible_quirks"])
+		if(islist(selected_quirks) && (quirk_name in selected_quirks))
+			return "Несовместимо с особенностью «[quirk_name]»."
+	var/list/slots = option["slots"]
+	for(var/slot in slots)
+		var/datum/organ_socket/socket = body_species.resolve_organ_socket(slot)?.socket
+		if(socket && !(istype(socket, /datum/organ_socket/optional) && socket.accepts_type(option["path"])))
+			return "Место для импланта занято штатным органом или устройством."
+	return null
+
+/datum/body_modification_catalogue/proc/body_mod_implant_locked(list/option, datum/species/body_species, list/selected_quirks)
+	return !!body_mod_implant_lock_reason(option, body_species, selected_quirks)
+
+/datum/body_modification_catalogue/proc/body_mod_organ_locked(slot, datum/species/body_species)
+	if(!body_species)
+		return FALSE
+	var/list/group = body_mod_organ_group(slot, body_species)
+	if(!group || !requirements_met(group["requires"], body_species))
+		return TRUE
+	if(group["socket_type"])
+		var/datum/organ_socket/socket = body_species.resolve_organ_socket(slot)?.socket
+		if(!istype(socket, group["socket_type"]))
+			return TRUE
+		for(var/list/option as anything in group["options"])
+			if(option["path"] && socket.allows_starting_type(option["path"]))
+				return FALSE
+		return TRUE
+	var/native_type = body_species.resolve_organ_type(slot)
+	if(group["additional"])
+		return native_type && !ispath(native_type, group["base"])
+	if(group["anchor"])
+		return !body_species.resolve_organ_type(group["anchor"]) || !!native_type
+	return native_type != group["base"]
+
+/datum/body_modification_catalogue/proc/organ_modifications_cost(list/selected_organs, list/selected_implants, datum/species/body_species, list/selected_quirks, datum/species/preferred_species)
+	. = 0
+	for(var/slot in selected_organs)
+		if(!istext(slot))
+			continue
+		var/list/option = body_mod_organ_option_for_body(slot, selected_organs[slot], body_species, preferred_species)
+		if(option)
+			. += option["cost"]
+	for(var/id in selected_implants)
+		var/list/option = body_mod_implant_option(id)
+		if(option?["organ"] && !body_mod_implant_locked(option, preferred_species, selected_quirks) && (body_species == preferred_species || !body_mod_implant_locked(option, body_species, selected_quirks)))
+			. += option["cost"]
+
+/datum/body_modification_catalogue/proc/relocatable_organ(slot, datum/species/form, datum/species/preferred_species, list/selected_organs, list/selected_implants, list/selected_quirks)
+	RETURN_TYPE(/datum/body_modification)
+	if(!istext(slot) || !form)
+		return
+	var/datum/organ_slot/place = form.resolve_organ_socket(slot)
+	var/obj/item/organ/organ_type = form.resolve_organ_type(slot)
+	if(organ_type)
+		var/datum/body_modification/native = declarations[organ_type]
+		if(!length(native?.placement_zones) || place.limb_id != check_zone(place.zone) || !(place.zone in native.placement_zones))
+			return
+		if(selected_organs[slot])
+			var/list/option = body_mod_organ_option_for_body(slot, selected_organs[slot], form, preferred_species)
+			if(!option || option["remove"])
+				return
+			organ_type = option["path"] || organ_type
+	else if(!place || istype(place.socket, /datum/organ_socket/optional))
+		for(var/id in selected_implants)
+			var/list/implant = body_mod_implant_option(id)
+			var/list/slots = implant?["slots"]
+			if(!implant?["organ"] || !slots?[slot] || length(slots) != 1 || length(implant["paths"]) != 1 || body_mod_implant_locked(implant, form, selected_quirks))
+				continue
+			organ_type = implant["path"]
+			break
+	if(!ispath(organ_type, /obj/item/organ) || initial(organ_type.slot) != slot || initial(organ_type.limb_socket) || initial(organ_type.associated_slot) || (initial(organ_type.organ_flags) & (ORGAN_VITAL | ORGAN_UNREMOVABLE | ORGAN_NO_DISMEMBERMENT)))
+		return
+	var/datum/body_modification/metadata = declarations[organ_type]
+	if(length(metadata?.placement_zones))
+		return metadata

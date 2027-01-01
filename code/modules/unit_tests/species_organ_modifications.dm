@@ -1527,3 +1527,64 @@
 	ears.organ_flags |= ORGAN_FAILING
 	body.sonar_ping()
 	TEST_ASSERT_EQUAL(body.next_sonar_ping, 0, "Сонар сработал при отказе органа слуха.")
+
+/datum/unit_test/species_organ_modifications/legacy_synthetic_budget/Run()
+	var/list/legacy_modules = list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name, "Эффективное Энергопотребление", "Генератор Хладагента")
+	for(var/legacy_name in legacy_modules)
+		var/datum/preferences/prefs = allocate_ipc_preferences(list("subdermal_armor" = TRUE))
+		prefs.all_quirks = list(legacy_name)
+		TEST_ASSERT_EQUAL(prefs.organ_modification_balance(), 0, "Исходный комплект должен занимать весь бюджет.")
+		var/list/rejected = prefs.migrate_legacy_body_mods(current_version = 98)
+		TEST_ASSERT_EQUAL(length(rejected), 1, "Отказ переноса «[legacy_name]» не объяснён игроку.")
+		TEST_ASSERT(!length(prefs.all_quirks), "Отклонённый модуль остался активным бесплатным квирком.")
+		TEST_ASSERT(prefs.implant_mods["subdermal_armor"] && length(prefs.implant_mods) == 1 && prefs.organ_modification_balance() == 0, "Миграция «[legacy_name]» вытеснила выбранную броню или превысила бюджет.")
+		TEST_ASSERT_NULL(prefs.organ_mods[ORGAN_SLOT_LEFT_ARM_AUG], "Отказанный биогенератор изменил выбранный зарядный кабель.")
+
+/datum/unit_test/species_organ_modifications/legacy_synthetic_presets/Run()
+	var/datum/preferences/prefs = allocate_ipc_preferences(list("backup_power" = TRUE, "power_saving" = TRUE, "coolant_generator" = TRUE))
+	prefs.all_quirks = list(/datum/quirk/powersharing::name)
+	prefs.character_presets = list(
+		"Free" = list("job_preferences" = list(), "all_quirks" = list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name), "loadout" = list()),
+		"Full" = list("job_preferences" = list(), "all_quirks" = list(/datum/quirk/biogenerator::name), "implant_mods" = list("subdermal_armor" = TRUE), "loadout" = list()),
+	)
+	var/list/notices = prefs.update_character(98)
+	var/list/free = prefs.character_presets["Free"]
+	var/list/full = prefs.character_presets["Full"]
+	var/list/free_modules = free["implant_mods"]
+	var/list/full_modules = full["implant_mods"]
+	TEST_ASSERT_EQUAL(length(notices), 2, "Отказы слота и пресета не сообщены независимо.")
+	TEST_ASSERT(prefs.organ_modification_balance() == 0 && !prefs.implant_mods["power_sharing"], "Перенос бесплатного квирка превратил комплект 6/6 в 7/6.")
+	TEST_ASSERT(free_modules["biogenerator"] && free_modules["power_sharing"] && length(free_modules) == 2, "Свободный пресет получил ограничения или детали текущего слота.")
+	TEST_ASSERT(full_modules["subdermal_armor"] && length(full_modules) == 1, "Миграция вытеснила ранее выбранные детали пресета.")
+	var/list/free_organs = free["organ_mods"]
+	var/list/full_organs = full["organ_mods"]
+	TEST_ASSERT(free_organs[ORGAN_SLOT_LEFT_ARM_AUG] == "none" && !full_organs[ORGAN_SLOT_LEFT_ARM_AUG], "Настройка кабеля изменилась вне успешного переноса биогенератора.")
+	free_modules -= "biogenerator"
+	prefs.update_character(100)
+	free = prefs.character_presets["Free"]
+	free_modules = free["implant_mods"]
+	TEST_ASSERT(!free_modules["biogenerator"], "Повторная загрузка вернула снятый модуль пресета.")
+
+/datum/unit_test/species_organ_modifications/hidden_quirk_selection/Run()
+	var/datum/preferences/prefs = allocate_ipc_preferences(list("subdermal_armor" = TRUE))
+	prefs.all_quirks = list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name, /datum/quirk/hungry::name)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	TEST_ASSERT_EQUAL(setup.quirk_lock_reason(/datum/quirk/powersharing::name, /datum/quirk/powersharing), prefs.character_quirk_lock_reason(/datum/quirk/powersharing::name, /datum/quirk/powersharing), "Редактор и загрузчик используют разные правила скрытого квирка.")
+	setup.sanitize_quirks()
+	TEST_ASSERT(length(prefs.all_quirks) == 1 && (/datum/quirk/hungry::name in prefs.all_quirks), "Проверка скрытых модулей повредила допустимую особенность.")
+	var/mob/living/carbon/human/body = allocate_ipc_body()
+	prefs.all_quirks = list(/datum/quirk/biogenerator::name, /datum/quirk/powersharing::name)
+	SSquirks.AssignQuirks(body, null, FALSE, preferences_source = prefs)
+	TEST_ASSERT(!length(prefs.all_quirks) && !length(body.roundstart_quirks), "Конечная выдача применила недоступный квирк из настроек.")
+	body.add_quirk(/datum/quirk/powersharing, FALSE, FALSE)
+	TEST_ASSERT_NOTNULL(locate(/datum/quirk/powersharing) in body.roundstart_quirks, "Защита пользовательского выбора запретила прямую ролевую выдачу.")
+
+/datum/unit_test/species_organ_modifications/quirk_sanitization_balance/Run()
+	var/datum/preferences/prefs = allocate_ipc_preferences(list("power_saving" = TRUE))
+	prefs.body_weight = NAME_WEIGHT_NORMAL
+	prefs.modified_limbs = list()
+	prefs.all_quirks = list(/datum/quirk/freerunning::name, /datum/quirk/selfaware::name, /datum/quirk/hungry::name, /datum/quirk/powersharing::name, "Unknown negative quirk")
+	TEST_ASSERT_EQUAL(prefs.quirk_balance(), 0, "Фикстура должна зависеть от очка отрицательного квирка.")
+	prefs.sanitize_character_quirks()
+	TEST_ASSERT(length(prefs.all_quirks) == 2 && (/datum/quirk/freerunning::name in prefs.all_quirks) && (/datum/quirk/selfaware::name in prefs.all_quirks), "Санация компенсировала удалённый отрицательный квирк изменением положительного выбора.")
+	TEST_ASSERT(prefs.quirk_balance() < 0, "После исключения недоступного отрицательного квирка должен сохраниться дефицит для ручного исправления.")

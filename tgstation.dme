@@ -4598,6 +4598,7 @@
 #include "code\modules\surgery\organs\lungs.dm"
 #include "code\modules\surgery\organs\organ_internal.dm"
 #include "code\modules\surgery\organs\organ_layout.dm"
+#include "code\modules\surgery\organs\organ_modification_plan.dm"
 #include "code\modules\surgery\organs\organ_modifications.dm"
 #include "code\modules\surgery\organs\parasites.dm"
 #include "code\modules\surgery\organs\stomach.dm"

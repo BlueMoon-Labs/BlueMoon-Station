@@ -784,14 +784,12 @@
 		if(CONFIG_GET(number/max_languages) >= 0 && length(staged.language) > CONFIG_GET(number/max_languages))
 			throw EXCEPTION("Превышен лимит языков")
 	if(("all_quirks" in fields) || ("body_weight" in fields) || ("modified_limbs" in fields))
-		var/list/known = list()
-		for(var/quirk in staged.all_quirks)
-			if(istext(quirk) && SSquirks.quirks[quirk] && !(quirk in known))
-				known += quirk
-		if(length(known) != length(staged.all_quirks))
-			player_transfer_notices += "убраны неизвестные квирки"
-			fields["all_quirks"] = known
-		staged.all_quirks = known
+		var/list/submitted = ("all_quirks" in fields) ? fields["all_quirks"] : all_quirks
+		submitted = SANITIZE_LIST(submitted)
+		staged.sanitize_character_quirks()
+		if(length(submitted) != length(staged.all_quirks) || length(submitted - staged.all_quirks))
+			player_transfer_notices += "убраны неизвестные или недоступные в редакторе квирки"
+			fields["all_quirks"] = staged.all_quirks.Copy()
 		// Баланс считается так же, как в редакторе; файл с другим балансом не отклоняется, квирки сбрасываются, как при входе.
 		if(staged.quirk_balance() < 0 || staged.GetPositiveQuirkCount() > MAX_QUIRKS || SSquirks.check_blacklist_conflicts(staged.all_quirks))
 			staged.all_quirks = list()

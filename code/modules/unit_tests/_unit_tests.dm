@@ -223,6 +223,7 @@
 #include "blood_burn_damage.dm"
 #include "blood_groups.dm"
 #include "blood_mind_reference.dm"
+#include "body_modification_plan.dm"
 #include "bodybag_open_sprite.dm"
 // #include "bloody_footprints.dm"
 // #include "breath.dm"
