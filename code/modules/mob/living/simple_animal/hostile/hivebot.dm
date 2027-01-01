@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/hivebot
 	name = "hivebot"
-	desc = "A strange robot that does not seem pleased to meet you."
+	desc = "Странный робот, который, похоже, не рад встрече с вами."
 	icon = 'icons/mob/hivebot.dmi'
 	icon_state = "basic"
 	icon_living = "basic"
@@ -39,7 +39,7 @@
 
 /mob/living/simple_animal/hostile/hivebot/range
 	name = "combat hivebot"
-	desc = "An armed robot that does not seem pleased to meet you."
+	desc = "Вооруженный робот, который, похоже, не рад встрече с вами."
 	icon_state = "ranged"
 	icon_living = "ranged"
 	icon_dead = "ranged"
@@ -62,7 +62,7 @@
 	icon_state = "EngBot"
 	icon_living = "EngBot"
 	icon_dead = "EngBot"
-	desc = "A strange engineering robot that does not seem pleased to meet you."
+	desc = "Странный инженерный робот, который, кажется, не рад встрече с вами."
 	health = 75
 	maxHealth = 75
 
@@ -71,7 +71,7 @@
 	icon_state = "strong"
 	icon_living = "strong"
 	icon_dead = "strong"
-	desc = "A heavily armed and armored robot that does not seem pleased to meet you."
+	desc = "Тяжеловооруженный и бронированный робот, который, похоже, не рад встрече с вами."
 	health = 100
 	maxHealth = 100
 	ranged = 1

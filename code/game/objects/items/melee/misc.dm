@@ -61,7 +61,7 @@
 
 /obj/item/melee/chainofcommand
 	name = "Chain Of Command"
-	desc = "A tool used by great men to placate the frothing masses."
+	desc = "Инструмент великих людей для усмирения беснующихся масс."
 	icon_state = "chain"
 	item_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -84,7 +84,7 @@
 
 /obj/item/melee/synthetic_arm_blade
 	name = "Synthetic Arm Blade"
-	desc = "A grotesque blade that on closer inspection seems made of synthetic flesh, it still feels like it would hurt very badly as a weapon."
+	desc = "Гротескный клинок, который при ближайшем рассмотрении кажется сделанным из синтетической плоти, но все же кажется, что в качестве оружия он может очень сильно повредить."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "arm_blade"
 	item_state = "arm_blade"
@@ -252,7 +252,7 @@
 
 /obj/item/melee/rapier
 	name = "Plastitanium Rapier"
-	desc = "A thin blade made of plastitanium with a diamond tip. It appears to be coated in a persistent layer of an unknown substance."
+	desc = "Тонкий клинок из пластитана с алмазным остриём. Похоже, он покрыт стойким слоем неизвестного вещества."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "rapier"
 	item_state = "rapier"
@@ -339,7 +339,7 @@
 
 /obj/item/melee/classic_baton
 	name = "police baton"
-	desc = "A wooden truncheon for beating criminal scum."
+	desc = "Деревянная дубинка для избиения преступных подонков."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "baton"
 	item_state = "classic_baton"
@@ -500,7 +500,7 @@
 
 /obj/item/melee/classic_baton/telescopic
 	name = "Telescopic Baton"
-	desc = "A compact yet robust personal defense weapon. Can be concealed when folded."
+	desc = "Компактное, но надежное оружие индивидуальной защиты. Можно спрятать в сложенном виде."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "telebaton_0"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -573,7 +573,7 @@
   */
 /obj/item/melee/classic_baton/ntcane
 	name = "Fancy Cane"
-	desc = "A cane with special engraving on it. It seems well suited for fending off assailants..."
+	desc = "Трость с особой гравировкой. Похоже, она хорошо подходит для отпора нападающим..."
 	icon_state = "cane_nt"
 	item_state = "cane_nt"
 	item_flags = ITEM_CAN_PARRY | NEEDS_PERMIT
@@ -600,7 +600,7 @@
 
 /obj/item/melee/classic_baton/telescopic/newspaper
 	name = "The Daily Whiplash"
-	desc = "A newspaper wrapped around a telescopic baton in such a way that it looks like you're beating people with a rolled up newspaper."
+	desc = "Газета обернута вокруг телескопической дубинки таким образом, что создается впечатление, что вы избиваете людей свернутой газетой."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "newspaper"
 	lefthand_file = 'icons/mob/inhands/misc/books_lefthand.dmi'
@@ -612,7 +612,7 @@
 
 /obj/item/melee/classic_baton/telescopic/contractor_baton
 	name = "contractor baton"
-	desc = "A compact, specialised baton assigned to Syndicate contractors. Applies light electrical shocks to targets."
+	desc = "Компактная специализированная дубинка контрактников Синдиката. Поражает цели слабыми электрическими разрядами."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "contractor_baton_0"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -647,7 +647,7 @@
 
 /obj/item/melee/supermatter_sword
 	name = "supermatter sword"
-	desc = "In a station full of bad ideas, this might just be the worst."
+	desc = "На станции, полной плохих идей, эта вполне может оказаться худшей."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "supermatter_sword"
 	item_state = "supermatter_sword"
@@ -734,7 +734,7 @@
 
 /obj/item/melee/curator_whip
 	name = "curator's whip"
-	desc = "Somewhat eccentric and outdated, it still stings like hell to be hit by."
+	desc = "Несколько эксцентричный и устаревший, он всё ещё причиняет адскую боль при ударе."
 	icon_state = "whip"
 	item_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
@@ -756,7 +756,7 @@
 
 /obj/item/melee/roastingstick
 	name = "advanced roasting stick"
-	desc = "A telescopic roasting stick with a miniature shield generator designed to ensure entry into various high-tech shielded cooking ovens and firepits."
+	desc = "Телескопическая палочка для жарки с миниатюрным генератором щита, предназначенная для обеспечения доступа в различные высокотехнологичные экранированные кухонные печи и кострища."
 	icon_state = "roastingstick_0"
 	item_state = "null"
 	slot_flags = ITEM_SLOT_BELT
@@ -862,13 +862,13 @@
 	playsound(src,'sound/items/welder2.ogg',50,1)
 	held_sausage.add_atom_colour(rgb(103,63,24), FIXED_COLOUR_PRIORITY)
 	held_sausage.name = "[target.name]-roasted [held_sausage.name]"
-	held_sausage.desc = "[held_sausage.desc] It has been cooked to perfection on \a [target]."
+	held_sausage.desc = "[held_sausage.desc] Приготовлено до совершенства на \a [target]."
 	held_sausage.roasted = TRUE
 	update_icon()
 
 /obj/item/melee/cleric_mace
 	name = "cleric mace"
-	desc = "The grandson of the club, yet the grandfather of the baseball bat. Most notably used by holy orders in days past."
+	desc = "Внук дубины и дедушка бейсбольной биты. В былые времена особенно почитался религиозными орденами."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "mace_greyscale"
 	item_state = "mace_greyscale"

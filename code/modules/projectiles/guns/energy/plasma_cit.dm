@@ -1,6 +1,6 @@
 /obj/item/gun/energy/plasma //Not intended to be used, use its children instead.
 	name = "plasma gun"
-	desc = "A high-power plasma gun. You shouldn't ever see this."
+	desc = "Мощная плазменная пушка. Ты никогда не должен этого видеть."
 	icon_state = "xray"
 	w_class = WEIGHT_CLASS_NORMAL
 	ammo_type = list(/obj/item/ammo_casing/energy/plasmagun)
@@ -13,7 +13,7 @@
 
 /obj/item/gun/energy/plasma/rifle
 	name = "plasma cannon"
-	desc = "A state of the art cannon utilizing plasma in a uranium-235 lined core to output hi-power, radiating bolts of energy."
+	desc = "Передовая пушка, использующая плазму в сердечнике с облицовкой из урана-235 для выпуска мощных радиоактивных энергетических зарядов."
 	icon_state = "alienrifle"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
@@ -26,7 +26,7 @@
 
 /obj/item/gun/energy/plasma/light
 	name = "plasma rifle"
-	desc = "A state of the art rifle utilizing plasma in a uranium-235 lined core to output radiating bolts of energy."
+	desc = "Передовая винтовка, использующая плазму в сердечнике с облицовкой из урана-235 для выпуска радиоактивных энергетических зарядов."
 	icon_state = "lightalienrifle"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
@@ -37,7 +37,7 @@
 
 /obj/item/gun/energy/plasma/MP40k
 	name = "Plasma MP40k"
-	desc = "A plasma MP40k. Ich liebe den geruch von plasma am morgen."
+	desc = "Плазменный MP40k. Люблю запах плазмы по утрам."
 	icon_state = "PlasMP"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
@@ -48,7 +48,7 @@
 
 /obj/item/gun/energy/laser/rifle
 	name = "laser rifle"
-	desc = "A laser rifle issued to high ranking members of a certain shadow corporation."
+	desc = "Лазерная винтовка, выданная высокопоставленным членам некой теневой корпорации."
 	icon_state = "xcomlasergun"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
@@ -60,7 +60,7 @@
 
 /obj/item/gun/energy/laser/LaserAK
 	name = "Laser AK470"
-	desc = "A laser AK. Death solves all problems -- No man, no problem."
+	desc = "Лазерный АК. Смерть решает все проблемы. Нет человека, нет проблемы."
 	icon_state = "LaserAK"
 	item_state = null
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'

@@ -1,9 +1,9 @@
 /obj/effect/countdown
 	name = "countdown"
-	desc = "We're leaving together\n\
-		But still it's farewell\n\
-		And maybe we'll come back\n\
-		To Earth, who can tell?"
+	desc = "Мы уходим вместе\n\
+		Но всё же прощание\n\
+		И, может быть, мы вернёмся\n\
+		На Землю, кто знает?"
 
 	invisibility = INVISIBILITY_OBSERVER
 	anchored = TRUE

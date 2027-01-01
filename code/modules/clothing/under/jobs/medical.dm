@@ -1,5 +1,5 @@
 /obj/item/clothing/under/rank/medical/chief_medical_officer
-	desc = "It's a jumpsuit worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection."
+	desc = "Комбинезон для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз."
 	name = "chief medical officer's jumpsuit"
 	icon_state = "cmo"
 	item_state = "w_suit"
@@ -8,7 +8,7 @@
 
 /obj/item/clothing/under/rank/medical/chief_medical_officer/skirt
 	name = "chief medical officer's jumpskirt"
-	desc = "It's a jumpskirt worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection."
+	desc = "Юбка-комбинезон для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз."
 	icon_state = "cmo_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -18,7 +18,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/chief_medical_officer/turtleneck
-	desc = "It's a turtleneck worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection, for an officer with a superior sense of style and practicality."
+	desc = "Водолазка для тех, кому хватает опыта стать \"главным врачом\". Даёт небольшую защиту от биологических угроз — для руководителя с превосходным чувством стиля и практичности."
 	name = "chief medical officer's turtleneck"
 	icon_state = "cmoturtle"
 	item_state = "w_suit"
@@ -26,7 +26,7 @@
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_TAUR_CLIP_MASK
 
 /obj/item/clothing/under/rank/medical/virologist
-	desc = "It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it."
+	desc = "Ткань из специального волокна обеспечивает особую защиту от биологических угроз. Нашивка указывает на должность вирусолога."
 	name = "virologist's jumpsuit"
 	icon_state = "virology"
 	item_state = "w_suit"
@@ -35,7 +35,7 @@
 
 /obj/item/clothing/under/rank/medical/virologist/skirt
 	name = "virologist's jumpskirt"
-	desc = "It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it."
+	desc = "Ткань из специального волокна обеспечивает особую защиту от биологических угроз. Нашивка указывает на должность вирусолога."
 	icon_state = "virology_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -45,7 +45,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/chemist
-	desc = "It's made of a special fiber that gives special protection against biohazards. It has a chemist rank stripe on it."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность химика."
 	name = "chemist's jumpsuit"
 	icon_state = "chemistry"
 	item_state = "w_suit"
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/under/rank/medical/chemist/skirt
 	name = "chemist's jumpskirt"
-	desc = "It's made of a special fiber that gives special protection against biohazards. It has a chemist rank stripe on it."
+	desc = "Изготовлено из специального волокна, обеспечивающего особую защиту от биологических угроз. Нашивка указывает на должность химика."
 	icon_state = "chemistry_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -64,7 +64,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/paramedic
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a white cross on the chest denoting that the wearer is a trained paramedic."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Белый крест на груди указывает, что владелец — квалифицированный парамедик."
 	name = "paramedic jumpsuit"
 	icon_state = "paramedic-dark"
 	item_state = "w_suit"
@@ -81,12 +81,12 @@
 	anthro_mob_worn_overlay = 'modular_bluemoon/phenyamomota/icon/mob/clothing/under_digi.dmi'
 
 /obj/item/clothing/under/rank/medical/paramedic/light
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a dark blue cross on the chest denoting that the wearer is a trained paramedic."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Тёмно-синий крест на груди указывает, что владелец — квалифицированный парамедик."
 	icon_state = "paramedic-light"
 
 /obj/item/clothing/under/rank/medical/paramedic/skirt
 	name = "paramedic jumpskirt"
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a white cross on the chest denoting that the wearer is a trained paramedic."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Белый крест на груди указывает, что владелец — квалифицированный парамедик."
 	icon_state = "paramedic-dark_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -96,11 +96,11 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/paramedic/skirt/light
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a dark blue cross on the chest denoting that the wearer is a trained paramedic."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Тёмно-синий крест на груди указывает, что владелец — квалифицированный парамедик."
 	icon_state = "paramedic_skirt"
 
 /obj/item/clothing/under/rank/medical/doctor/nurse
-	desc = "It's a jumpsuit commonly worn by nursing staff in the medical department."
+	desc = "Это комбинезон, который обычно носят медсестры в медицинском отделении."
 	name = "nurse's suit"
 	icon_state = "nursesuit"
 	item_state = "w_suit"
@@ -114,7 +114,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/medical/doctor
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Крест на груди указывает, что владелец — квалифицированный медработник."
 	name = "medical doctor's jumpsuit"
 	icon_state = "medical"
 	item_state = "w_suit"
@@ -126,32 +126,32 @@
 
 /obj/item/clothing/under/rank/medical/doctor/util
 	name = "medical utility uniform"
-	desc = "Utility jumpsuit for medical personnel"
+	desc = "Рабочий комбинезон для медицинского персонала"
 	icon_state = "utilmed"
 	item_state = "utilmed"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/medical/doctor/blue
 	name = "blue medical scrubs"
-	desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in baby blue."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Этот комплект — нежно-голубой."
 	icon_state = "scrubsblue"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/medical/doctor/green
 	name = "green medical scrubs"
-	desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in dark green."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Этот комплект — тёмно-зелёный."
 	icon_state = "scrubsgreen"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/medical/doctor/purple
 	name = "purple medical scrubs"
-	desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in deep purple."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Этот комплект — тёмно-фиолетовый."
 	icon_state = "scrubspurple"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/medical/doctor/skirt
 	name = "medical doctor's jumpskirt"
-	desc = "It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel."
+	desc = "Ткань из специального волокна обеспечивает небольшую защиту от биологических угроз. Крест на груди указывает, что владелец — квалифицированный медработник."
 	icon_state = "medical_skirt"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|ARMS

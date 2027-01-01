@@ -480,7 +480,7 @@
 
 /obj/item/reagent_containers/pill/labebium
 	name = "happiness pill"
-	desc = "It has a creepy smiling face on it."
+	desc = "На нем жутко улыбающееся лицо."
 	icon_state = "pill5"
 	list_reagents = list(/datum/reagent/drug/labebium = 10)
 

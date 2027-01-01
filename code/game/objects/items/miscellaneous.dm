@@ -1,6 +1,6 @@
 /obj/item/choice_beacon
 	name = "choice beacon"
-	desc = "Hey, why are you viewing this?!! Please let Centcom know about this odd occurance."
+	desc = "Эй, зачем ты это смотришь?!! Пожалуйста, сообщите ЦентКому об этом странном происшествии."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "gangtool-blue"
 	item_state = "radio"
@@ -71,7 +71,7 @@
 
 /obj/item/choice_beacon/ingredients
 	name = "ingredient box delivery beacon"
-	desc = "Summon a box of ingredients from a wide selection!"
+	desc = "Призовите коробку с ингредиентами на выбор из широкого ассортимента!"
 	icon_state = "gangtool-red"
 
 /obj/item/choice_beacon/ingredients/generate_display_names()
@@ -86,7 +86,7 @@
 
 /obj/item/choice_beacon/hero
 	name = "heroic beacon"
-	desc = "To summon heroes from the past to protect the future."
+	desc = "Призвать героев из прошлого, чтобы защитить будущее."
 
 /obj/item/choice_beacon/hero/generate_display_names()
 	var/static/list/hero_item_list
@@ -128,7 +128,7 @@
 
 /obj/item/choice_beacon/hosgun
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal Blueshield issued firearm!"
+	desc = "Используйте, чтобы призвать личное огнестрельное оружие, выданное «Синему щиту»!"
 
 /obj/item/choice_beacon/hosgun/generate_display_names()
 	var/static/list/hos_gun_list
@@ -142,7 +142,7 @@
 
 /obj/item/choice_beacon/augments
 	name = "augment beacon"
-	desc = "Summons augmentations."
+	desc = "Призывает аугментации."
 
 /obj/item/choice_beacon/augments/generate_display_names()
 	var/static/list/augment_list
@@ -166,7 +166,7 @@
 
 /obj/item/choice_beacon/pet //donator beacon that summons a small friendly animal
 	name = "pet beacon"
-	desc = "Straight from the outerspace pet shop to your feet."
+	desc = "Прямо из космического зоомагазина к вашим ногам."
 	var/list/pets = list("Crab" = /mob/living/simple_animal/crab,
 		"Cat" = /mob/living/simple_animal/pet/cat,
 		"Space cat" = /mob/living/simple_animal/pet/cat/space,
@@ -210,7 +210,7 @@
 //choice boxes (they just open in your hand instead of making a pod)
 /obj/item/choice_beacon/box
 	name = "choice box (default)"
-	desc = "Think really hard about what you want, and then rip it open!"
+	desc = "Подумайте хорошенько о том, чего вы хотите, а затем разорвите это!"
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "deliverypackage3"
 	item_state = "deliverypackage3"
@@ -238,7 +238,7 @@
 
 /obj/item/choice_beacon/box/carpet //donator carpet beacon
 	name = "choice box (carpet)"
-	desc = "Contains 50 of a selected carpet inside!"
+	desc = "Содержит 50 плиток выбранного коврового покрытия!"
 	radial_menu = TRUE
 	var/static/list/carpet_list = list(
 		"Black Carpet" = /obj/item/stack/tile/carpet/black/fifty,
@@ -259,7 +259,7 @@
 
 /obj/item/choice_beacon/box/plushie
 	name = "choice box (plushie)"
-	desc = "Using the power of quantum entanglement, this box contains every plush, until the moment it is opened!"
+	desc = "Благодаря квантовой запутанности эта коробка содержит все плюшевые игрушки разом — до самого момента открытия!"
 	icon = 'icons/obj/plushes.dmi'
 	lefthand_file = 'icons/mob/inhands/misc/plushes-lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/plushes-right.dmi'
@@ -323,7 +323,7 @@
 	return bad_plushies
 
 /obj/item/skub
-	desc = "It's skub."
+	desc = "Это скуб."
 	name = "skub"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "skub"
@@ -332,7 +332,7 @@
 
 /obj/item/choice_beacon/box/desk
 	name = "choice box office toys"
-	desc = "Contains desk toys, simple!"
+	desc = "Содержит настольные игрушки. Всё просто!"
 	var/static/list/toy_desk = list("Office toy" = /obj/item/toy/desk/officetoy,
 		"Dipping bird toy" = /obj/item/toy/desk/dippingbird,
 		"Newton's cradle" = /obj/item/toy/desk/newtoncradle,
@@ -344,7 +344,7 @@
 
 /obj/item/choice_beacon/departmental_protholate
 	name = "Spare departmental protolathe circuitbords!"
-	desc = "For those in need when your lathe have been stolen or eaten! Opens with Department head acces. ATTENTION: case made from pure adminium, and indesctructable"
+	desc = "Для тех, кто нуждается в помощи, когда ваш станок украли или съели! Открывается при наличии доступа руководителя отдела. ВНИМАНИЕ: корпус сделан из чистого админиума и не поддается разрушению."
 
 /obj/item/choice_beacon/departmental_protholate/generate_display_names()
 	var/static/list/departmental_protholate_list

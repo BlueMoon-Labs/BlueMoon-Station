@@ -2,7 +2,7 @@
     name = "Lesser Carp Rift"
     icon_icon = 'icons/effects/effects.dmi'
     button_icon_state = "rift"
-    desc = "Open a rift through the carp stream, allowing passage to somewhere close by."
+    desc = "Откройте разлом в потоке карпов, чтобы пройти куда-нибудь поблизости."
     var/cooldown_time = 15 SECONDS
     var/melee_cooldown_time = 0 SECONDS // Handled by rift
     /// How far away can you place a rift?

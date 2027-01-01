@@ -4,7 +4,7 @@ Prismatic extracts:
 */
 /obj/item/slimecross/prismatic
 	name = "prismatic extract"
-	desc = "It's constantly wet with a semi-transparent, colored goo."
+	desc = "Он постоянно мокрый от полупрозрачной цветной слизи."
 	effect = "prismatic"
 	icon_state = "prismatic"
 	var/paintcolor = "#FFFFFF"
@@ -19,7 +19,7 @@ Prismatic extracts:
 
 /obj/item/slimecross/prismatic/grey/
 	colour = "grey"
-	desc = "It's constantly wet with a pungent-smelling, clear chemical."
+	desc = "Он постоянно пропитан прозрачным химикатом с резким запахом."
 
 /obj/item/slimecross/prismatic/grey/afterattack(turf/target, mob/user, proximity)
 	. = ..()

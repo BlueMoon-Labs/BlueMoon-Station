@@ -1,6 +1,6 @@
 /obj/item/toy/cards/singlecard
 	name = "card"
-	desc = "A card"
+	desc = "Карта"
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "singlecard_down_nanotrasen"
 	w_class = WEIGHT_CLASS_TINY

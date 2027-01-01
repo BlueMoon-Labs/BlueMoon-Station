@@ -4,7 +4,7 @@
 
 /obj/item/gavelhammer
 	name = "gavel hammer"
-	desc = "Order, order! No bombs in my courthouse."
+	desc = "Порядок, порядок! Никаких бомб в моём зале суда."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "gavelhammer"
 	force = 5
@@ -20,7 +20,7 @@
 
 /obj/item/gavelblock
 	name = "gavel block"
-	desc = "Smack it with a gavel hammer when the assistants get rowdy."
+	desc = "Ударьте по ней судейским молотком, когда ассистенты начнут буянить."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "gavelblock"
 	force = 2

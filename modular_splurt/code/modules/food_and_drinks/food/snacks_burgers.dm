@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/burger/cumburger
 	name = "Cumburger"
-	desc = "A sticky and salty burger."
+	desc = "Липкий и соленый бургер."
 	icon = 'modular_splurt/icons/obj/food/burgerbread.dmi'
 	icon_state = "cumburger"
 	tastes = list("bun" = 4, "salt" = 5)

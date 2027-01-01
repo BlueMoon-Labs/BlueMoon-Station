@@ -1,7 +1,7 @@
 // Bluespace wallet
 /obj/item/storage/wallet/bluespace
 	name = "\improper wallet of holding"
-	desc = "A testament to science's hubris. It holds thrice as many stolen ID cards."
+	desc = "Свидетельство высокомерия науки. Здесь хранится в три раза больше украденных удостоверений личности."
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "wallet_bluespace"
 
@@ -22,7 +22,7 @@
 // Tailbags
 /obj/item/storage/wallet/tailbag
 	name = "tailbag"
-	desc = "A bag for holding small items. It fastens around the base of the tail."
+	desc = "Сумка для хранения мелких вещей. Крепится вокруг основания хвоста."
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "tailbag"
 
@@ -68,7 +68,7 @@
 
 /obj/item/storage/wallet/tailbag/xtralg
 	name = "XL Tailbag"
-	desc = "A larger tail bag for larger creatures"
+	desc = "Большая хвостовая сумка для более крупных существ."
 	icon = 'modular_splurt/icons/obj/storage.dmi'
 	icon_state = "tailbag_xl"
 

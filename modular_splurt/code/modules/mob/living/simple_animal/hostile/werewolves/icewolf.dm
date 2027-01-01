@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/ice_wolf
 	name = "Ice Werewolf"
-	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match."
+	desc = "Массивное существо, похожее на ледяного волка, с мощными мускулами, блестящими холодными когтями и соответствующей агрессией."
 	icon = 'modular_splurt/icons/mobs/werewolf.dmi'
 	icon_state = "Ice_Wolf_idle"
 	icon_living = "Ice_Wolf_idle"
@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/hostile/ice_wolf/pacifist
 	name = "Friendly Ice Werewolf"
-	desc = "A massive, ice wolf like creature with powerful muscles, gleaming-cold claws, and aggression to match."
+	desc = "Массивное существо, похожее на ледяного волка, с мощными мускулами, блестящими холодными когтями и соответствующей агрессией."
 	werewolf_mode = "friendly"
 	friendly_verb_continuous = "howls at"
 	friendly_verb_simple = "howl at"

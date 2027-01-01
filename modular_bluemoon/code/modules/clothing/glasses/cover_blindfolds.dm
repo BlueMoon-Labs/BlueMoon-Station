@@ -133,13 +133,13 @@
 
 /obj/item/clothing/glasses/cover/eyepatch
 	name = "eyepatch"
-	desc = "Yarr."
+	desc = "Ярр."
 	icon_state = "eyepatch"
 	base_icon_state = "eyepatch"
 
 /obj/item/clothing/glasses/cover/fakeblindfold
 	name = "thin blindfold"
-	desc = "Covers the eyes, but not thick enough to obscure vision. Mostly for aesthetic."
+	desc = "Закрывает глаза, но не настолько плотно, чтобы закрывать обзор. В основном для эстетики."
 	icon_state = "blindfoldwhite"
 	base_icon_state = "blindfoldwhite"
 	can_switch_eye = FALSE
@@ -147,13 +147,13 @@
 
 /obj/item/clothing/glasses/cover/obsolete
 	name = "obsolete fake blindfold"
-	desc = "An ornate fake blindfold, devoid of any electronics. It's believed to be originally worn by members of bygone military force that sought to protect humanity."
+	desc = "Богато украшенная декоративная повязка на глаза без какой-либо электроники. Считается, что такие носили бойцы давно исчезнувшей армии, стремившейся защитить человечество."
 	icon_state = "fold"
 	base_icon_state = "fold"
 
 /obj/item/clothing/glasses/cover/lace
 	name = "silk blindfold"
-	desc = "A blindfold made from black silk, it feels nice to the touch."
+	desc = "Повязка для глаз из черного шелка, приятная на ощупь."
 	icon_state = "fold_silk"
 	base_icon_state = "fold_silk"
 	can_switch_eye = FALSE
@@ -161,7 +161,7 @@
 
 /obj/item/clothing/glasses/cover/tac_veil
 	name = "Veil (adaptive)"
-	desc = "Furui's company have brought this from far lands using culture of Jingdai."
+	desc = "Компания Фуруи привезла это из далеких стран, используя культуру Цзиндай."
 	icon_state = "aveil"
 	base_icon_state = "aveil"
 	can_switch_eye = FALSE

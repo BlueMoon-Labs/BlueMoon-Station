@@ -1,6 +1,6 @@
 /obj/item/seeds/garlic
 	name = "pack of garlic seeds"
-	desc = "A packet of extremely pungent seeds."
+	desc = "Пакетик чрезвычайно острых семян."
 	icon_state = "seed-garlic"
 	species = "garlic"
 	plantname = "Garlic Sprouts"
@@ -17,7 +17,7 @@
 /obj/item/reagent_containers/food/snacks/grown/garlic
 	seed = /obj/item/seeds/garlic
 	name = "garlic"
-	desc = "Delicious, but with a potentially overwhelming odor."
+	desc = "Вкусный, но с потенциально резким запахом."
 	icon_state = "garlic"
 	filling_color = "#C0C9A0"
 	bitesize_mod = 2
@@ -26,7 +26,7 @@
 
 /obj/item/clothing/neck/garlic_necklace
 	name = "garlic necklace"
-	desc = "A clove of garlic on a cable, tied to itself in a circle, just might fit around your neck. For <strike>loonies<strike> people who fear getting their blood sucked."
+	desc = "Зубчик чеснока на завязанной в кольцо верёвке. Вполне поместится на шее. Для <strike>психов<strike> людей, которые боятся, что у них выпьют кровь."
 	icon_state = "garlic_necklace"
 	item_state = "garlic_necklace"
 	

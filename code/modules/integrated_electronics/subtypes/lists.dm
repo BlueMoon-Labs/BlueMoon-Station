@@ -17,7 +17,7 @@
 
 /obj/item/integrated_circuit/lists/pick
 	name = "pick circuit"
-	desc = "This circuit will pick a random element from the input list, and output that element."
+	desc = "Эта схема выберет случайный элемент из входного списка и выведет этот элемент."
 	extended_desc = "The input list is not modified."
 	icon_state = "addition"
 	outputs = list(
@@ -43,7 +43,7 @@
 
 /obj/item/integrated_circuit/lists/append
 	name = "append circuit"
-	desc = "This circuit will add an element to a list."
+	desc = "Эта схема добавит элемент в список."
 	extended_desc = "The new element will always be at the bottom of the list."
 	inputs = list(
 		"list to append" = IC_PINTYPE_LIST,
@@ -69,7 +69,7 @@
 
 /obj/item/integrated_circuit/lists/search
 	name = "search circuit"
-	desc = "This circuit will get the index location of the desired element in a list."
+	desc = "Эта схема получит индексное положение нужного элемента в списке."
 	extended_desc = "Search will start at position 1 and will return the first matching position."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST,
@@ -103,8 +103,8 @@
 
 /obj/item/integrated_circuit/lists/filter
 	name = "filter circuit"
-	desc = "This circuit will search through a list for anything matching the desired element(s) and outputs two lists: \
-	one containing only the matching elements, and one with the matching elements filtered out."
+	desc = "Эта схема будет искать в списке все, что соответствует желаемому элементу(ам), и выводит два списка: \
+	один содержит только совпадающие элементы, а из другого совпадающие элементы удалены."
 	extended_desc = "Sample accepts lists. If no match is found, the original list is sent to output 1."
 	inputs = list(
 		"input list" = IC_PINTYPE_LIST,
@@ -167,7 +167,7 @@
 
 /obj/item/integrated_circuit/lists/listset
 	name = "list set circuit"
-	desc = "This circuit will remove any duplicate entries from a list."
+	desc = "Эта схема удалит любые повторяющиеся записи из списка."
 	extended_desc = "If there are no duplicate entries, the output list will be unchanged."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST
@@ -188,7 +188,7 @@
 
 /obj/item/integrated_circuit/lists/at
 	name = "at circuit"
-	desc = "This circuit will pick an element from a list by the input index."
+	desc = "Эта схема выберет элемент из списка по входному индексу."
 	extended_desc = "If there is no element at the given index, the result will be null."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST,
@@ -223,7 +223,7 @@
 
 /obj/item/integrated_circuit/lists/delete
 	name = "delete circuit"
-	desc = "This circuit will remove an element from a list by the index."
+	desc = "Эта схема удалит элемент из списка по индексу."
 	extended_desc = "If there is no element at the given index, the result list will be unchanged."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST,
@@ -252,7 +252,7 @@
 
 /obj/item/integrated_circuit/lists/write
 	name = "write circuit"
-	desc = "This circuit will write an element to a list at the given index location."
+	desc = "Эта схема запишет элемент в список по заданному индексу."
 	extended_desc = "If there is no element at the given index, it will output the same list as before."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST,
@@ -291,7 +291,7 @@
 
 /obj/item/integrated_circuit/lists/len
 	name = "len circuit"
-	desc = "This circuit will return the length of the list."
+	desc = "Эта схема вернет длину списка."
 	inputs = list(
 		"list" = IC_PINTYPE_LIST,
 		)
@@ -311,7 +311,7 @@
 
 /obj/item/integrated_circuit/lists/jointext
 	name = "join text circuit"
-	desc = "This circuit will combine two lists into one, and output it as a string."
+	desc = "Эта схема объединит два списка в один и выведет его в виде строки."
 	extended_desc = "Default settings will encode the entire list into a string."
 	icon_state = "join"
 	inputs = list(
@@ -349,7 +349,7 @@
 
 /obj/item/integrated_circuit/lists/constructor
 	name = "large list constructor"
-	desc = "This circuit will build a list out of up to sixteen input values."
+	desc = "Эта схема построит список не более чем из шестнадцати входных значений."
 	icon_state = "constr8"
 	inputs = list()
 	outputs = list(
@@ -381,20 +381,20 @@
 
 /obj/item/integrated_circuit/lists/constructor/small
 	name = "list constructor"
-	desc = "This circuit will build a list out of up to four input values."
+	desc = "Эта схема построит список не более чем из четырёх входных значений."
 	icon_state = "constr"
 	number_of_pins = 4
 
 /obj/item/integrated_circuit/lists/constructor/medium
 	name = "medium list constructor"
-	desc = "This circuit will build a list out of up to eight input values."
+	desc = "Эта схема построит список не более чем из восьми входных значений."
 	icon_state = "constr8"
 	number_of_pins = 8
 
 
 /obj/item/integrated_circuit/lists/deconstructor
 	name = "large list deconstructor"
-	desc = "This circuit will write the first sixteen entries of its input list, starting with the index, into the output values."
+	desc = "Эта схема запишет первые шестнадцать записей своего входного списка, начиная с индекса, в выходные значения."
 	icon_state = "deconstr8"
 	inputs = list(
 		"input" = IC_PINTYPE_LIST,
@@ -426,11 +426,11 @@
 
 /obj/item/integrated_circuit/lists/deconstructor/small
 	name = "list deconstructor"
-	desc = "This circuit will write the first four entries of its input list, starting with the index, into the output values."
+	desc = "Эта схема запишет первые четыре записи своего входного списка, начиная с индекса, в выходные значения."
 	icon_state = "deconstr"
 	number_of_pins = 4
 
 /obj/item/integrated_circuit/lists/deconstructor/medium
 	name = "medium list deconstructor"
-	desc = "This circuit will write the first eight entries of its input list, starting with the index, into the output values."
+	desc = "Эта схема запишет первые восемь записей своего входного списка, начиная с индекса, в выходные значения."
 	number_of_pins = 8

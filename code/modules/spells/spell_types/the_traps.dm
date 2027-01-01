@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/aoe_turf/conjure/the_traps
 	name = "The Traps!"
-	desc = "Summon a number of traps to confuse and knockdown your enemies, and possibly you."
+	desc = "Призовите несколько ловушек, которые запутают и собьют с ног ваших врагов, а возможно, и вас."
 
 	charge_max = 250
 	cooldown_min = 50

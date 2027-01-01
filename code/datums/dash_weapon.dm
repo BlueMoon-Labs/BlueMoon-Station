@@ -1,6 +1,6 @@
 /datum/action/innate/dash
 	name = "Dash"
-	desc = "Teleport to the targeted location."
+	desc = "Телепортируйтесь в указанное место."
 	icon_icon = 'icons/mob/actions/actions_items.dmi'
 	button_icon_state = "jetboot"
 	background_icon_state = "background_green"

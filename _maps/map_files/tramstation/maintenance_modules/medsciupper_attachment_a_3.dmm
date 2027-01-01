@@ -44,7 +44,7 @@
 /obj/structure/sign/warning/securearea{
 	pixel_x = 32;
 	name = "TESTING RANGE sign";
-	desc = "A warning sign which reads 'TESTING RANGE'."
+	desc = "Предупреждающий знак с надписью «ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН»."
 	},
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 5
@@ -61,7 +61,7 @@
 /obj/structure/sign/warning/securearea{
 	pixel_x = 32;
 	name = "TESTING RANGE sign";
-	desc = "A warning sign which reads 'TESTING RANGE'."
+	desc = "Предупреждающий знак с надписью «ИСПЫТАТЕЛЬНЫЙ ПОЛИГОН»."
 	},
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 6

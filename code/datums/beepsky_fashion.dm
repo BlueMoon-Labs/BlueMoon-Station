@@ -44,7 +44,7 @@
 /datum/beepsky_fashion/wizard
 	obj_icon_state = "wizard"
 	name = "Archmage Beepsky"
-	desc = "A secbot stolen from the wizard federation."
+	desc = "Секбот, украденный у федерации волшебников."
 	death_emote = "BOT casts EI NATH on themselves!"
 	capture_one = "BOT is casting cable ties on CRIMINAL!"
 	capture_two = "BOT is casting cable ties on you!"
@@ -66,7 +66,7 @@
 /datum/beepsky_fashion/cowboy
 	obj_icon_state = "cowboy"
 	name = "Sheriff Beepsky"
-	desc = "The sheriff of this here station."
+	desc = "Шериф этой станции."
 	capture_one = "BOT is tying CRIMINAL up!"
 	capture_two = "BOT is tying you up!"
 	infraction = "Outlaws with a bounty of THREAT_LEVEL000 space dollars detected!"
@@ -84,7 +84,7 @@
 /datum/beepsky_fashion/chef
 	obj_icon_state = "chef"
 	name = "Chef Beepsky"
-	desc = "Cooking up the finest foods the station has ever seen."
+	desc = "Готовим лучшие блюда, которые когда-либо видела станция."
 	death_emote = "Mamma-mia!"
 	infraction = "Grade THREAT_LEVEL prosciutto detected!"
 	taunt = "BOT glares at CRIMINAL."
@@ -100,7 +100,7 @@
 /datum/beepsky_fashion/cat
 	obj_icon_state = "cat"
 	name = "OwOfficer Bweepskwee"
-	desc = "A beepsky unit with cat ears. Catgirl science has gone too far."
+	desc = "Бипски с кошачьими ушками. Наука о кошкодевочках зашла слишком далеко."
 	death_emote = "Nya!"
 	capture_one = "BOT is tying CRIMINAL up!!"
 	capture_two = "BOT is tying you up!"
@@ -122,7 +122,7 @@
 		playsound(src, 'sound/weapons/sonic_jackhammer.ogg', 50, 1)
 		var/obj/effect/overlay_holder = new(target_turf)
 		overlay_holder.name = "Catboy Table"
-		overlay_holder.desc = "Where bad catboys go."
+		overlay_holder.desc = "Куда идут плохие кэтбои."
 		var/image/table_overlay = image('icons/obj/smooth_structures/table.dmi', "table")
 		overlay_holder.add_overlay(table_overlay)
 		QDEL_IN(overlay_holder, 10)
@@ -130,12 +130,12 @@
 /datum/beepsky_fashion/cake //nothing else. it's just beepsky. with a cake on his head.
 	obj_icon_state = "cake"
 	name = "Cakesky"
-	desc = "It's a secbot, wearing a cake on his head!"
+	desc = "Это секбот с тортом на голове!"
 
 /datum/beepsky_fashion/captain
 	obj_icon_state = "captain"
 	name = "Captainsky"
-	desc = "The real captain of this station."
+	desc = "Настоящий капитан этой станции."
 	capture_one = "BOT is lecturing CRIMINAL on why he is the captain!"
 	capture_two = "BOT is lecturing you on why he is the captain!"
 	infraction = "Level THREAT_LEVEL greytider detected."
@@ -150,7 +150,7 @@
 /datum/beepsky_fashion/king
 	obj_icon_state = "king"
 	name = "King Beepsky"
-	desc = "He who has ascended to bare the right of king, sits atop the throne."
+	desc = "На троне восседает тот, кто возвысился и обрёл право быть королём."
 	capture_one = "BOT is calling the guards onto CRIMINAL!"
 	capture_two = "BOT is calling the guards onto you!"
 	infraction = "Treason of level THREAT_LEVEL detected!"
@@ -168,7 +168,7 @@
 /datum/beepsky_fashion/pirate
 	obj_icon_state = "pirate"
 	name = "Beepsbeard the Pirate"
-	desc = "Sailor of the seven seas, all sea-faring bots fear the one known as Beepsbeard."
+	desc = "Моряк семи морей, все морские боты боятся того, кто известен как Бипсберд."
 	capture_one = "BOT is making CRIMINAL walk the plank!"
 	capture_two = "BOT is making you walk the plank!"
 	infraction = "Enemy vessel spotted with threat level THREAT_LEVEL!"
@@ -183,7 +183,7 @@
 /datum/beepsky_fashion/engineer
 	obj_icon_state = "engineer"
 	name = "Chief Engineer Beepsky"
-	desc = "He fixes criminals with a wrench to the face."
+	desc = "Он чинит преступников гаечным ключом по лицу."
 	capture_one = "BOT is tying CRIMINAL up!"
 	capture_two = "BOT is tying you up!"
 	infraction = "Structural integrity issue spotted with threat level THREAT_LEVEL"
@@ -196,22 +196,22 @@
 /datum/beepsky_fashion/tophat
 	obj_icon_state = "tophat"
 	name = "Fancy Beepsky"
-	desc = "It's a secbot, wearing a top hat! How fancy."
+	desc = "Это секбот в цилиндре! Как элегантно."
 
 /datum/beepsky_fashion/fedora
 	obj_icon_state = "fedora"
 	name = "Fedorasky"
-	desc = "It's a secbot, wearing a fedora!"
+	desc = "Это секбот в шляпе-федоре!"
 
 /datum/beepsky_fashion/sombrero
 	obj_icon_state = "sombrero"
 	name = "Sombrerosky"
-	desc = "A secbot wearing a sombrero. Truly, a hombre to all."
+	desc = "Секбот в сомбреро. Действительно, хомбре для всех."
 
 /datum/beepsky_fashion/santa
 	obj_icon_state = "santa"
 	name = "Saint Beepsky"
-	desc = "Have you been a level 7 infraction this holiday season?"
+	desc = "Были ли у вас нарушения 7-го уровня в этот праздничный сезон?"
 	capture_one = "BOT is tying CRIMINAL up with fairy lights!"
 	capture_two = "BOT is tying you up with fairy lights!"
 	infraction = "Level THREAT_LEVEL threat to holiday cheer spotted!"

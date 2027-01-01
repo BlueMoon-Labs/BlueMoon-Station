@@ -4,7 +4,7 @@
 	icon = 'modular_splurt/icons/turf/layeniasand.dmi'
 	baseturfs = /turf/open/floor/plating/layeniaredder
 	heat_capacity = INFINITY
-	desc = "Looks cold."
+	desc = "Выглядит холодно."
 	icon_state = "mapping"
 	ore_type = /obj/item/stack/ore/glass/basalt
 	planetary_atmos = TRUE
@@ -41,7 +41,7 @@
 
 /turf/open/floor/plating/layeniaredder
 	name = "crimson rock"
-	desc = "crimson rocks surround you."
+	desc = "малиновые скалы окружают тебя."
 	icon = 'modular_splurt/icons/turf/layenia.dmi'
 	icon_state = "layenia"
 	base_icon_state = "layenia"

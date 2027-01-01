@@ -40,7 +40,7 @@
 /datum/supply_pack/materials/glass50
 	crate_type = /obj/structure/closet/secure_closet/cargo
 	name = "50 Стеклянных листов"
-	desc = "Let some nice light in with fifty glass sheets!"
+	desc = "Впустите немного хорошего света с помощью пятидесяти стеклянных листов!"
 	cost = 3000
 	contains = list(/obj/item/stack/sheet/glass/fifty)
 

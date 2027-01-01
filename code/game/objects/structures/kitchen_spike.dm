@@ -5,7 +5,7 @@
 	name = "meatspike frame"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "spikeframe"
-	desc = "The frame of a meat spike."
+	desc = "Каркас мясного стержня."
 	density = TRUE
 	anchored = FALSE
 	max_integrity = 200
@@ -40,7 +40,7 @@
 	name = "meat spike"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "spike"
-	desc = "A spike for collecting meat from animals."
+	desc = "Шип для сбора мяса животных."
 	density = TRUE
 	anchored = TRUE
 	buckle_lying = 0

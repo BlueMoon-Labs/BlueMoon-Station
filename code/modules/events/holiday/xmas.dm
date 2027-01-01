@@ -2,7 +2,7 @@
 	name = "xmas cracker"
 	icon = 'icons/obj/christmas.dmi'
 	icon_state = "cracker"
-	desc = "Directions for use: Requires two people, one to pull each end."
+	desc = "Указания по применению: нужны два человека, каждый тянет за свой конец."
 	var/cracked = 0
 
 /obj/item/toy/xmas_cracker/attack(mob/target, mob/user)
@@ -36,7 +36,7 @@
 	armor_type = /datum/armor/none
 	name = "festive paper hat"
 	icon_state = "xmashat"
-	desc = "A crappy paper hat that you are REQUIRED to wear."
+	desc = "Дрянная бумажная шляпа, которую ОБЯЗАТЕЛЬНО носить."
 	flags_inv = 0
 
 

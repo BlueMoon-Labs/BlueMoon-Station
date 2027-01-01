@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/werewolf
 	name = "Werewolf"
-	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match."
+	desc = "Массивное, похожее на волка существо с мощными мускулами, острыми как бритва когтями и соответствующей агрессией."
 	icon = 'modular_splurt/icons/mobs/werewolf.dmi'
 	icon_state = "Werewolf_idle"
 	icon_living = "Werewolf_idle"
@@ -50,7 +50,7 @@
 
 /mob/living/simple_animal/hostile/werewolf/pacifist
 	name = "Friendly Werewolf"
-	desc = "A massive, wolf like creature with powerful muscles, razor-sharp claws, and aggression to match."
+	desc = "Массивное, похожее на волка существо с мощными мускулами, острыми как бритва когтями и соответствующей агрессией."
 	werewolf_mode = "friendly"
 	friendly_verb_continuous = "howls at"
 	friendly_verb_simple = "howl at"

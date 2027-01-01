@@ -1,6 +1,6 @@
 /obj/machinery/rnd/production/protolathe/bioaegis
 	name = "Experimental Bio-Organical Printer"
-	desc = "Experimental printer that can print advanced biological designs. Ruled illegal in several sectors under Nanotrasen banner."
+	desc = "Экспериментальный принтер, способный печатать усовершенствованные биологические модели. Признан незаконным в нескольких секторах под флагом НаноТрейзен."
 	icon = 'modular_bluemoon/icons/obj/machines/research.dmi'
 	icon_state = "protolathe"
 	circuit = /obj/item/circuitboard/machine/protolathe/bioaegis
@@ -25,7 +25,7 @@
 
 /obj/machinery/rnd/production/protolathe/bioaegis/syndicate
 	name = "Syndicate Bio-Organical Printer"
-	desc = "Experimental printer that can print advanced biological designs. Ruled illegal in several sectors under Nanotrasen banner. This one was modified by Bioaegis Directive and 'accepted' by Cybersun."
+	desc = "Экспериментальный принтер, способный печатать усовершенствованные биологические модели. Признан незаконным в нескольких секторах под флагом НаноТрейзен. Этот вариант был изменен Директивой Bioaegis и «принят» Cybersun."
 	icon = 'modular_bluemoon/icons/obj/machines/research.dmi'
 	icon_state = "protolathe-syn"
 	production_animation = "protolathe_n-syn"

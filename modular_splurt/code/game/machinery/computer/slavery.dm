@@ -2,7 +2,7 @@
 
 /obj/machinery/computer/slavery
 	name = "\improper slave management console"
-	desc = "Used to track and manage collared slaves. The limited range reaches only as far as the hideout perimeter."
+	desc = "Используется для отслеживания и управления рабами в ошейниках. Ограниченная дальность действия достигает только периметра убежища."
 	icon_screen = "explosive"
 	icon_keyboard = "security_key"
 	clockwork = TRUE

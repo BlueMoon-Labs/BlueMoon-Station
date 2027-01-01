@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/wizard
 	name = "Space Wizard"
-	desc = "EI NATH?"
+	desc = "ЭИ НАТ?"
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "wizard"
 	icon_living = "wizard"

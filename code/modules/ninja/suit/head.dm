@@ -7,7 +7,7 @@
   *
   */
 /obj/item/clothing/head/helmet/space/space_ninja
-	desc = "What may appear to be a simple black garment is in fact a highly sophisticated nano-weave helmet. Standard issue ninja gear."
+	desc = "То, что может показаться простой черной одеждой, на самом деле представляет собой сложнейший шлем из наноплетения. Стандартное снаряжение ниндзя."
 	name = "ninja hood"
 	icon_state = "s-ninja"
 	item_state = "s-ninja_mask"

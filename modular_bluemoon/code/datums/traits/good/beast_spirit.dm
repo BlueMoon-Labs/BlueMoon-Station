@@ -4,7 +4,7 @@
 
 /mob/living/simple_animal/hostile/beastspirit
 	name = "beast spirit"
-	desc = "Feral, probably abnormal, animal."
+	desc = "Дикое, возможно, ненормальное животное."
 	icon = 'modular_bluemoon/icons/mob/beast_spirit.dmi'
 	icon_state = "male"
 	icon_living = "male"
@@ -59,7 +59,7 @@
 
 /datum/action/innate/beastchange
 	name = "Change Appearance"
-	desc = "Change your feral appearance."
+	desc = "Изменить внешность звериной формы."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "change"
 	var/beastskin = ""
@@ -102,7 +102,7 @@
 
 /datum/action/innate/beastsex
 	name = "Toggle Aroused"
-	desc = "Switch between horny and not horny."
+	desc = "Переключить состояние возбуждения."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "sex"
 
@@ -126,7 +126,7 @@
 
 /datum/action/innate/beastpose
 	name = "Toggle Pose"
-	desc = "Switch between poses."
+	desc = "Переключайтесь между позами."
 	icon_icon = 'modular_bluemoon/icons/mob/actions/traits_actions.dmi'
 	button_icon_state = "pose"
 
@@ -175,7 +175,7 @@
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/beast
 	name = "Beast Form"
-	desc = "Transform in or out of your feral form."
+	desc = "Принять звериную форму или вернуться из неё."
 	invocation_type = "none"
 	charge_max = 50
 	cooldown_min = 50

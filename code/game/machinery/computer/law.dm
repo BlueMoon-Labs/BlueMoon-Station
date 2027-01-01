@@ -87,7 +87,7 @@
 
 /obj/machinery/computer/upload/ai
 	name = "\improper AI upload console"
-	desc = "Used to upload laws to the AI."
+	desc = "Используется для загрузки законов в ИИ."
 	circuit = /obj/item/circuitboard/computer/aiupload
 
 /obj/machinery/computer/upload/ai/interact(mob/user)
@@ -111,7 +111,7 @@
 
 /obj/machinery/computer/upload/borg
 	name = "cyborg upload console"
-	desc = "Used to upload laws to Cyborgs."
+	desc = "Используется для загрузки законов киборгам."
 	circuit = /obj/item/circuitboard/computer/borgupload
 
 /obj/machinery/computer/upload/borg/interact(mob/user)

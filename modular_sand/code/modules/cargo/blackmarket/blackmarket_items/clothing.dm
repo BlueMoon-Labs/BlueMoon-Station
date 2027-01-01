@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/syndi/clothing/ds_hardsuit
 	name = "MK.III SWAT Suit"
-	desc = "A very powerful hardsuit, very costly, hardly available."
+	desc = "Очень мощный скафандр, очень дорогой, труднодоступный."
 	item = /obj/item/clothing/suit/space/hardsuit/deathsquad
 	price = 10000000
 	stock = 3

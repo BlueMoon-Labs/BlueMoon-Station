@@ -102,7 +102,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/drinks/bottle/sake{
-	desc = "Nearly identical to Ryo's, just a tad laxer.";
+	desc = "Почти такой же, как у Рё, только чуть слабее.";
 	name = "Kel's modernized sake";
 	pixel_x = -3;
 	pixel_y = 8

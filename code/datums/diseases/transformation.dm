@@ -100,7 +100,7 @@
 	permeability_mod = 1
 	cure_chance = 1
 	disease_flags = CAN_CARRY|CAN_RESIST
-	desc = "Monkeys with this disease will bite humans, causing humans to mutate into a monkey."
+	desc = "Обезьяны с этим заболеванием кусают людей, в результате чего люди мутируют в обезьян."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	stage_prob = 4
 	visibility_flags = 0
@@ -164,7 +164,7 @@
 	cures = list(/datum/reagent/copper)
 	cure_chance = 5
 	agent = "R2D2 Nanomachines"
-	desc = "This disease, actually acute nanomachine infection, converts the victim into a cyborg."
+	desc = "Это заболевание, на самом деле острая наномашинная инфекция, превращает жертву в киборга."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= null
@@ -197,7 +197,7 @@
 	cures = list(/datum/reagent/medicine/spaceacillin, /datum/reagent/glycerol)
 	cure_chance = 5
 	agent = "Rip-LEY Alien Microbes"
-	desc = "This disease changes the victim into a xenomorph."
+	desc = "Эта болезнь превращает жертву в ксеноморфа."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= null
@@ -226,7 +226,7 @@
 	cures = list(/datum/reagent/consumable/frostoil, /datum/reagent/medicine/mutadone)
 	cure_chance = 80
 	agent = "Advanced Mutation Toxin"
-	desc = "This highly concentrated extract converts anything into more of itself."
+	desc = "Этот высококонцентрированный экстракт превращает всё в новые порции самого себя."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= list("You don't feel very well.")
@@ -250,7 +250,7 @@
 	cure_text = "Death"
 	cures = list(/datum/reagent/medicine/adminordrazine)
 	agent = "Fell Doge Majicks"
-	desc = "This disease transforms the victim into a corgi."
+	desc = "Эта болезнь превращает жертву в корги."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= list("BARK.")
@@ -275,7 +275,7 @@
 	cure_text = "nothing"
 	cures = list(/datum/reagent/medicine/adminordrazine)
 	agent = "Gluttony's Blessing"
-	desc = "A 'gift' from somewhere terrible."
+	desc = "«Подарок» откуда-то ужасного."
 	stage_prob = 20
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
@@ -294,7 +294,7 @@
 	cure_chance = 80
 	stage_prob = 5
 	agent = "Tranquility"
-	desc = "Consuming the flesh of a Gondola comes at a terrible price."
+	desc = "Поедание плоти гондолы обходится ужасной ценой."
 	severity = DISEASE_SEVERITY_BIOHAZARD
 	visibility_flags = 0
 	stage1	= list("You seem a little lighter in your step.")

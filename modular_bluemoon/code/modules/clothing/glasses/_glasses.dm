@@ -9,7 +9,7 @@
 
 /obj/item/clothing/gloves/poly_evening
 	name = "polychromic evening gloves"
-	desc = "Thin, pretty polychromic gloves intended for use in regal feminine attire."
+	desc = "Тонкие, красивые полихромные перчатки, предназначенные для использования в царственном женском наряде."
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	icon_state = "poly_evening"
@@ -27,7 +27,7 @@
 
 /obj/item/clothing/gloves/transparent
 	name = "transparent bracers"
-	desc = "A pair of transparent bracers, they look fancy."
+	desc = "Пара прозрачных наручей, они выглядят необычно."
 	icon = 'modular_bluemoon/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hands.dmi'
 	icon_state = "transparent_bracers"

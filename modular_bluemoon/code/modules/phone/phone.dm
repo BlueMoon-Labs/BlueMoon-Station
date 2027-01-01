@@ -79,7 +79,7 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 	name = "rotary telephone"
 	icon = 'modular_bluemoon/icons/obj/structures/phone.dmi'
 	icon_state = "rotary_phone"
-	desc = "The finger plate is a little stiff."
+	desc = "Диск набора номера немного туговат."
 	anchored = TRUE
 	layer = OBJ_LAYER + 0.01
 	pass_flags = PASSTABLE
@@ -716,7 +716,7 @@ GLOBAL_LIST_EMPTY_TYPED(transmitters, /obj/structure/transmitter)
 // mounted in a wall machine
 /obj/structure/transmitter/mounted
 	name = "telephone receiver"
-	desc = "It is a wall mounted telephone. The fine text reads: To log your details with the mainframe please insert your keycard into the slot below. Unfortunately the slot is jammed. You can still use the phone, however."
+	desc = "Это настенный телефон. Мелкий текст гласит: Чтобы зарегистрировать свои данные в мейнфрейме, вставьте карту-ключ в слот ниже. К сожалению, слот заклинил. Однако вы все равно можете пользоваться телефоном."
 	icon_state = "wall_phone"
 
 /obj/structure/transmitter/mounted/no_dnd

@@ -19,7 +19,7 @@ Nothing else in the console has ID requirements.
 */
 /obj/machinery/computer/rdconsole
 	name = "R&D Console"
-	desc = "A console used to interface with R&D tools."
+	desc = "Консоль, используемая для взаимодействия с инструментами исследований и разработок."
 	icon_screen = "rdcomp"
 	icon_keyboard = "rd_key"
 	circuit = /obj/item/circuitboard/computer/rdconsole

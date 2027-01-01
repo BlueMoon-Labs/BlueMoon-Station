@@ -1,6 +1,6 @@
 /obj/machinery/power/port_gen/pacman/mclunky
 	name = "\improper McLunky-type portable generator"
-	desc = "Because botanists have literally nothing better to do."
+	desc = "Потому что ботаникам буквально нечего делать."
 	icon_state = "portgen1_0"
 	base_icon = "portgen1"
 	circuit = /obj/item/circuitboard/machine/pacman/mclunky

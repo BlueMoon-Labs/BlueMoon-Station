@@ -3,7 +3,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 /obj/item/reagent_containers/food/drinks
 	name = "drink"
-	desc = "yummy"
+	desc = "вкусный"
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = null
 	lefthand_file = 'icons/mob/inhands/misc/food_lefthand.dmi'
@@ -176,7 +176,7 @@
 	else
 		B.force = 0
 		B.throwforce = 0
-		B.desc = "A carton with the bottom half burst open. Might give you a papercut."
+		B.desc = "Картонный пакет с разорванной нижней половиной. Можно порезаться о бумагу."
 	transfer_fingerprints_to(B)
 	qdel(src)
 
@@ -258,7 +258,7 @@
 
 /obj/item/reagent_containers/food/drinks/trophy
 	name = "pewter cup"
-	desc = "Everyone gets a trophy."
+	desc = "Каждый получает трофей."
 	icon_state = "pewter_cup"
 	w_class = WEIGHT_CLASS_TINY
 	force = 1
@@ -274,7 +274,7 @@
 
 /obj/item/reagent_containers/food/drinks/trophy/gold_cup
 	name = "gold cup"
-	desc = "You're winner!"
+	desc = "Ты победитель!"
 	icon_state = "golden_cup"
 	w_class = WEIGHT_CLASS_BULKY
 	force = 14
@@ -285,7 +285,7 @@
 
 /obj/item/reagent_containers/food/drinks/trophy/silver_cup
 	name = "silver cup"
-	desc = "Best loser!"
+	desc = "Лучший неудачник!"
 	icon_state = "silver_cup"
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 10
@@ -296,7 +296,7 @@
 
 /obj/item/reagent_containers/food/drinks/trophy/bronze_cup
 	name = "bronze cup"
-	desc = "At least you ranked!"
+	desc = "По крайней мере, вы в рейтинге!"
 	icon_state = "bronze_cup"
 	w_class = WEIGHT_CLASS_SMALL
 	force = 5
@@ -312,7 +312,7 @@
 
 /obj/item/reagent_containers/food/drinks/coffee
 	name = "robust coffee"
-	desc = "Careful, the beverage you're about to enjoy is extremely hot."
+	desc = "Будьте осторожны: напиток, который вы собираетесь попробовать, очень горячий."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "coffee"
 	list_reagents = list(/datum/reagent/consumable/coffee = 30)
@@ -328,13 +328,13 @@
 //Used by MREs
 /obj/item/reagent_containers/food/drinks/coffee/type2
 	name = "\improper Coffee, instant (type 2)"
-	desc = "Coffee that's been blow dried into a granulated powder. This packet includes self heating water for your nutritional pleasure."
+	desc = "Кофе, высушенный горячим воздухом до гранулированного порошка. В пакет входит самонагревающаяся вода — всё для вашего удовольствия от напитка."
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "condi_cornoil"
 
 /obj/item/reagent_containers/food/drinks/ice
 	name = "ice cup"
-	desc = "Careful, cold ice, do not chew."
+	desc = "Осторожно, холодный лед, не жевать."
 	custom_price = PRICE_CHEAP_AS_FREE
 	icon_state = "coffee"
 	list_reagents = list(/datum/reagent/consumable/ice = 30)
@@ -346,7 +346,7 @@
 
 /obj/item/reagent_containers/food/drinks/mug/ // parent type is literally just so empty mug sprites are a thing
 	name = "mug"
-	desc = "A drink served in a classy mug."
+	desc = "Напиток подается в стильной кружке."
 	icon_state = "tea_empty"
 	item_state = "coffee"
 	spillable = TRUE
@@ -361,37 +361,37 @@
 /obj/item/reagent_containers/food/drinks/mug/tea
 	name = "Duke Purple tea"
 	icon_state = "tea_cup_purple"
-	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
+	desc = "Оскорбление Герцога Пурпурного — это оскорбление Космической Королевы! Любой порядочный джентльмен будет с тобой драться, если ты испортишь этот чай."
 	list_reagents = list(/datum/reagent/consumable/tea/red/purple = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/red
 	name = "Dutchess Red tea"
 	icon_state = "tea_cup_red"
-	desc = "Duchess Red's personal blend of red tea leaves and hot water. Great addition to any meal."
+	desc = "Личная смесь листьев красного чая и горячей воды от Красной Герцогини. Прекрасное дополнение к любому блюду."
 	list_reagents = list(/datum/reagent/consumable/tea/red = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/green
 	name = "Prince Green tea"
 	icon_state = "tea_cup_green"
-	desc = "Prince Green's brew of tea. The blend may be different from time to time, but Prince Green swears by it!"
+	desc = "Чай Зелёного Принца. Смесь время от времени меняется, но Зелёный Принц неизменно её нахваливает!"
 	list_reagents = list(/datum/reagent/consumable/tea/green = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/forest
 	name = "Royal Forest tea"
 	icon_state = "tea_cup_forest"
-	desc = "Tea fit for anyone with a sweet tooth like Royal Forest."
+	desc = "Чай для всех сладкоежек вроде Ройал Форест."
 	list_reagents = list(/datum/reagent/consumable/tea/forest = 30)
 
 /obj/item/reagent_containers/food/drinks/mug/tea/mush
 	name = "Rebel Mush tea"
 	icon_state = "tea_cup_mush"
-	desc = "Rebel Mush, a hallucinogenic tea to help people find their inner self."
+	desc = "Rebel Mush — галлюциногенный чай, помогающий людям обрести свою внутреннюю сущность."
 	list_reagents = list(/datum/reagent/consumable/tea/mush = 30)
 
 
 /obj/item/reagent_containers/food/drinks/mug/coco
 	name = "Dutch hot coco"
-	desc = "Made in Space South America."
+	desc = "Сделано в Космической Южной Америке."
 	icon_state = "coco"
 	list_reagents = list(/datum/reagent/consumable/hot_coco = 30, /datum/reagent/consumable/sugar = 5)
 	foodtype = SUGAR
@@ -400,7 +400,7 @@
 
 /obj/item/reagent_containers/food/drinks/dry_ramen
 	name = "cup ramen"
-	desc = "Just add 10ml of water, self heats! A taste that reminds you of your school years."
+	desc = "Просто добавьте 10 мл воды, самонагревается! Вкус, который напоминает школьные годы."
 	icon_state = "ramen"
 	list_reagents = list(/datum/reagent/consumable/dry_ramen = 30)
 	foodtype = GRAIN
@@ -409,7 +409,7 @@
 
 /obj/item/reagent_containers/food/drinks/beer
 	name = "space beer"
-	desc = "Beer. In space."
+	desc = "Пиво. В космосе."
 	icon_state = "beer"
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 30)
 	spillable = FALSE //BlueMoon Edit
@@ -431,12 +431,12 @@
 
 /obj/item/reagent_containers/food/drinks/beer/light
 	name = "Carp Lite"
-	desc = "Brewed with \"Pure Ice Asteroid Spring Water\"."
+	desc = "Сварено на \"Чистой родниковой воде с ледяного астероида\"."
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer/light = 30)
 
 /obj/item/reagent_containers/food/drinks/ale
 	name = "Magm-Ale"
-	desc = "A true dorf's drink of choice."
+	desc = "Любимый напиток настоящего дварфа."
 	icon_state = "alebottle"
 	item_state = "beer"
 	list_reagents = list(/datum/reagent/consumable/ethanol/ale = 30)
@@ -444,7 +444,7 @@
 
 /obj/item/reagent_containers/food/drinks/sillycup
 	name = "paper cup"
-	desc = "A paper water cup."
+	desc = "Бумажный стаканчик для воды."
 	icon_state = "water_cup_e"
 	possible_transfer_amounts = list()
 	volume = 10
@@ -459,7 +459,7 @@
 
 /obj/item/reagent_containers/food/drinks/sillycup/smallcarton
 	name = "small carton"
-	desc = "A small carton, intended for holding drinks."
+	desc = "Небольшая картонная коробка, предназначенная для хранения напитков."
 	icon_state = "juicebox"
 	volume = 15 //I figure if you have to craft these it should at least be slightly better than something you can get for free from a watercooler
 
@@ -469,42 +469,42 @@
 			if("orangejuice")
 				icon_state = "orangebox"
 				name = "orange juice box"
-				desc = "A great source of vitamins. Stay healthy!"
+				desc = "Отличный источник витаминов. Будьте здоровы!"
 				foodtype = FRUIT | BREAKFAST
 			if("milk")
 				icon_state = "milkbox"
 				name = "carton of milk"
-				desc = "An excellent source of calcium for growing space explorers."
+				desc = "Отличный источник кальция для растущих исследователей космоса."
 				foodtype = DAIRY | BREAKFAST
 			if("applejuice")
 				icon_state = "juicebox"
 				name = "apple juice box"
-				desc = "Sweet apple juice. Don't be late for school!"
+				desc = "Сладкий яблочный сок. Не опаздывайте в школу!"
 				foodtype = FRUIT | BREAKFAST
 			if("grapejuice")
 				icon_state = "grapebox"
 				name = "grape juice box"
-				desc = "Tasty grape juice in a fun little container. Non-alcoholic!"
+				desc = "Вкусный виноградный сок в забавной маленькой упаковке. Безалкогольный!"
 				foodtype = FRUIT | BREAKFAST
 			if(/datum/reagent/consumable/pineapplejuice)
 				icon_state = "pineapplebox"
 				name = "pineapple juice box"
-				desc = "Why would you even want this?"
+				desc = "Зачем вам вообще это нужно?"
 				foodtype = FRUIT | PINEAPPLE
 			if("chocolate_milk")
 				icon_state = "chocolatebox"
 				name = "carton of chocolate milk"
-				desc = "Milk for cool kids!"
+				desc = "Молоко для крутых деток!"
 				foodtype = SUGAR | BREAKFAST
 			if("eggnog")
 				icon_state = "nog2"
 				name = "carton of eggnog"
-				desc = "For enjoying the most wonderful time of the year."
+				desc = "Чтобы насладиться самым чудесным временем года."
 				foodtype = MEAT
 	else
 		icon_state = "juicebox"
 		name = "small carton"
-		desc = "A small carton, intended for holding drinks."
+		desc = "Небольшая картонная коробка, предназначенная для хранения напитков."
 
 
 //////////////////////////drinkingglass and shaker/////////////////////////////////////////////////////////////////////////////////////
@@ -514,7 +514,7 @@
 
 /obj/item/reagent_containers/food/drinks/shaker
 	name = "shaker"
-	desc = "A metal shaker to mix drinks in."
+	desc = "Металлический шейкер для смешивания напитков."
 	icon_state = "shaker"
 	custom_materials = list(/datum/material/iron=1500)
 	amount_per_transfer_from_this = 10
@@ -524,7 +524,7 @@
 
 /obj/item/reagent_containers/food/drinks/flask
 	name = "flask"
-	desc = "Every good spaceman knows it's a good idea to bring along a couple of pints of whiskey wherever they go."
+	desc = "Каждый толковый космонавт знает: куда бы он ни направлялся, стоит прихватить пару пинт виски."
 	icon_state = "flask"
 	custom_materials = list(/datum/material/iron=250)
 	volume = 60
@@ -533,19 +533,19 @@
 
 /obj/item/reagent_containers/food/drinks/flask/gold
 	name = "captain's flask"
-	desc = "A gold flask belonging to the captain."
+	desc = "Золотая фляжка капитана."
 	icon_state = "flask_gold"
 	custom_materials = list(/datum/material/gold=500)
 
 /obj/item/reagent_containers/food/drinks/flask/det
 	name = "detective's flask"
-	desc = "The detective's only true friend."
+	desc = "Единственный настоящий друг детектива."
 	icon_state = "detflask"
 	list_reagents = list(/datum/reagent/consumable/ethanol/whiskey = 30)
 
 /obj/item/reagent_containers/food/drinks/britcup
 	name = "cup"
-	desc = "A cup with the british flag emblazoned on it."
+	desc = "Чашка с изображением британского флага."
 	icon_state = "britcup"
 	volume = 30
 	spillable = TRUE
@@ -591,26 +591,26 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/cola
 	name = "Space Cola"
-	desc = "Cola. in space."
+	desc = "Кола. в космосе."
 	icon_state = "cola"
 	list_reagents = list(/datum/reagent/consumable/space_cola = 30)
 	foodtype = SUGAR
 
 /obj/item/reagent_containers/food/drinks/soda_cans/tonic
 	name = "T-Borg's tonic water"
-	desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away."
+	desc = "Хинин имеет странный вкус, но, по крайней мере, он убережет от космической малярии."
 	icon_state = "tonic"
 	list_reagents = list(/datum/reagent/consumable/tonic = 50)
 
 /obj/item/reagent_containers/food/drinks/soda_cans/sodawater
 	name = "soda water"
-	desc = "A can of soda water. Why not make a scotch and soda?"
+	desc = "Банка газированной воды. Почему бы не сделать скотч с содовой?"
 	icon_state = "sodawater"
 	list_reagents = list(/datum/reagent/consumable/sodawater = 50)
 
 /obj/item/reagent_containers/food/drinks/soda_cans/lemon_lime
 	name = "orange soda"
-	desc = "You wanted ORANGE. It gave you Lemon Lime."
+	desc = "Вы хотели АПЕЛЬСИН. А получили лимон-лайм."
 	icon_state = "lemon-lime"
 	list_reagents = list(/datum/reagent/consumable/lemon_lime = 30)
 	foodtype = FRUIT
@@ -621,95 +621,95 @@
 
 /obj/item/reagent_containers/food/drinks/soda_cans/sol_dry
 	name = "Sol Dry"
-	desc = "Maybe this will help your tummy feel better. Maybe not."
+	desc = "Возможно, это поможет вашему животику почувствовать себя лучше. Может быть, нет."
 	icon_state = "ginger_ale"
 	list_reagents = list(/datum/reagent/consumable/sol_dry = 30)
 	foodtype = SUGAR
 
 /obj/item/reagent_containers/food/drinks/soda_cans/space_up
 	name = "Space-Up!"
-	desc = "Tastes like a hull breach in your mouth."
+	desc = "Во рту вкус пробоины корпуса."
 	icon_state = "space-up"
 	list_reagents = list(/datum/reagent/consumable/space_up = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/starkist
 	name = "Star-kist"
-	desc = "The taste of a star in liquid form. And, a bit of tuna...?"
+	desc = "Вкус звезды в жидком виде. И немного тунца...?"
 	icon_state = "starkist"
 	list_reagents = list(/datum/reagent/consumable/space_cola = 15, /datum/reagent/consumable/orangejuice = 15)
 	foodtype = SUGAR | FRUIT | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/space_mountain_wind
 	name = "Space Mountain Wind"
-	desc = "Blows right through you like a space wind."
+	desc = "Дует сквозь тебя, как космический ветер."
 	icon_state = "space_mountain_wind"
 	list_reagents = list(/datum/reagent/consumable/spacemountainwind = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/thirteenloko
 	name = "Thirteen Loko"
-	desc = "The CMO has advised crew members that consumption of Thirteen Loko may result in seizures, blindness, drunkenness, or even death. Please Drink Responsibly."
+	desc = "Главный врач предупредил экипаж, что употребление «Тринадцати Локо» может привести к судорогам, слепоте, опьянению или даже смерти. Пожалуйста, пейте ответственно."
 	icon_state = "thirteen_loko"
 	list_reagents = list(/datum/reagent/consumable/ethanol/thirteenloko = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/dr_gibb
 	name = "Dr. Gibb"
-	desc = "A delicious mixture of 42 different flavors."
+	desc = "Восхитительная смесь 42 различных вкусов."
 	icon_state = "dr_gibb"
 	list_reagents = list(/datum/reagent/consumable/dr_gibb = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/pwr_game
 	name = "Pwr Game"
-	desc = "The only drink with the PWR that true gamers crave."
+	desc = "Единственный напиток с той самой мощью PWR, которой жаждут настоящие геймеры."
 	icon_state = "purple_can"
 	list_reagents = list(/datum/reagent/consumable/pwr_game = 30)
 
 /obj/item/reagent_containers/food/drinks/soda_cans/shamblers
 	name = "Shambler's juice"
-	desc = "~Shake me up some of that Shambler's Juice!~"
+	desc = "~Взболтай-ка мне соку Шамблера!~"
 	icon_state = "shamblers"
 	list_reagents = list(/datum/reagent/consumable/shamblers = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/buzz_fuzz
 	name = "Buzz Fuzz"
-	desc = "The sister drink of Shambler's Juice! Uses real honey, making it a sweet tooth's dream drink. The slogan reads ''A Hive of Flavour'', there's also a label about how it is adddicting."
+	desc = "Собрат сока Шамблера! Содержит настоящий мёд, что делает его мечтой сладкоежки. Слоган гласит: «Улей вкуса». Также есть надпись о том, что он вызывает привыкание."
 	icon_state = "honeysoda_can"
 	list_reagents = list(/datum/reagent/consumable/buzz_fuzz = 30)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/grey_bull
 	name = "Grey Bull"
-	desc = "Grey Bull, it gives you gloves!"
+	desc = "Серый Бык, он дает тебе перчатки!"
 	icon_state = "energy_drink"
 	list_reagents = list(/datum/reagent/consumable/grey_bull = 20)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/soda_cans/air
 	name = "canned air"
-	desc = "There is no air shortage. Do not drink."
+	desc = "Дефицита воздуха нет. Не пейте."
 	icon_state = "air"
 	list_reagents = list(/datum/reagent/nitrogen = 24, /datum/reagent/oxygen = 6)
 
 /obj/item/reagent_containers/food/drinks/soda_cans/monkey_energy
 	name = "Monkey Energy"
-	desc = "Unleash the ape!"
+	desc = "Дай волю обезьяне!"
 	icon_state = "monkey_energy"
 	list_reagents = list(/datum/reagent/consumable/monkey_energy = 50)
 	foodtype = SUGAR | JUNKFOOD
 
 /obj/item/reagent_containers/food/drinks/dwarf_mug //dwarf family heirloom (just a cup that always has the manly dorf icon!)
 	name = "ale mug"
-	desc = "An old stained mug used for filling with dwarven ale."
+	desc = "Старая испачканная кружка для дварфийского эля."
 	icon_state = "manlydorfglass"
 	isGlass = FALSE //it's a wooden mug!
 
 /obj/item/reagent_containers/food/drinks/coffee_cup
 	name = "Coffee Cup"
-	desc = "A heat-formed plastic coffee cup. Can theoretically be used for other hot drinks, if you're feeling adventurous."
+	desc = "Пластиковый кофейный стаканчик, изготовленный методом термоформования. Теоретически можно использовать для других горячих напитков, если вы любите приключения."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "coffee_cup_e"
 	base_icon_state = "coffee_cup"

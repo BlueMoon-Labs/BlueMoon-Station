@@ -1,6 +1,6 @@
 /obj/machinery/jukebox
 	name = "jukebox"
-	desc = "A classic music player."
+	desc = "Классический музыкальный плеер."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "jukebox"
 	verb_say = "states"
@@ -32,14 +32,14 @@
 
 /obj/machinery/jukebox/disco
 	name = "radiant dance machine mark IV"
-	desc = "The first three prototypes were discontinued after mass casualty incidents."
+	desc = "Первые три прототипа были сняты с производства из-за инцидентов с массовыми жертвами."
 	icon_state = "disco"
 	anchored = FALSE
 	jukebox_type = /datum/component/jukebox/disco
 
 /obj/machinery/jukebox/disco/indestructible
 	name = "radiant dance machine mark V"
-	desc = "Now redesigned with data gathered from the extensive disco and plasma research."
+	desc = "Теперь переработан с учетом данных, собранных в результате обширных исследований дискотек и плазмы."
 	req_one_access = null
 	anchored = TRUE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF

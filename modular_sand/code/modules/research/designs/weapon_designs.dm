@@ -1,6 +1,6 @@
 /datum/design/luger_pistol
 	name = "Luger P08"
-	desc = "A non-easily concealable handgun modified to use 10mm bullets. Agents with this are trying to show off, and will probably die."
+	desc = "Трудно скрываемый пистолет, модифицированный для использования 10-мм пуль. Агенты с этим пытаются выпендриваться и наверняка погибнут."
 	id = "luger"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000)

@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/friendly/gaslamp
 	name = "gaslamp"
-	desc = "Some sort of floaty alien with a warm glow. This creature is endemic to Virgo-3B."
+	desc = "Какой-то летающий инопланетянин с теплым свечением. Это существо является эндемиком Девы-3Б."
 
 	icon_state = "gaslamp"
 	icon_living = "gaslamp"

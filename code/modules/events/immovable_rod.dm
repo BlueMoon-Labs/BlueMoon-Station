@@ -6,7 +6,7 @@ The rod will spawn at some location outside the station, and travel in a straigh
 /// "What the fuck was that?!"
 /obj/effect/immovablerod
 	name = "immovable rod"
-	desc = "What the fuck is that?"
+	desc = "Что это за хрень?"
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "immrod"
 	throwforce = 100

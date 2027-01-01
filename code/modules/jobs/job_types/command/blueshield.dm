@@ -112,7 +112,7 @@
 
 /obj/item/radio/headset/headset_blueshield
 	name = "blueshield bowman headset"
-	desc = "This is used by the blueshield. It protects from flashbangs"
+	desc = "Используется офицером «Синий щит». Защищает от светошумовых гранат"
 	icon_state = "com_headset_alt"
 	item_state = "com_headset_alt"
 	keyslot = new /obj/item/encryptionkey/headset_blueshield

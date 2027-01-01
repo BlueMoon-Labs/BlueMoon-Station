@@ -17,7 +17,7 @@
 
 /obj/item/leash
 	name = "leash"
-	desc = "A simple tether that can easily be hooked onto a collar. Perfect for your pet."
+	desc = "Простой ремень, который можно легко закрепить на ошейнике. Идеально подходит для вашего питомца."
 	icon = 'modular_splurt/icons/obj/leash.dmi'
 	righthand_file = 'modular_bluemoon/icons/obj/leash/leash_righthand.dmi'
 	lefthand_file = 'modular_bluemoon/icons/obj/leash/leash_lefthand.dmi'

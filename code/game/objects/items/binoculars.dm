@@ -1,6 +1,6 @@
 /obj/item/binoculars
 	name = "binoculars"
-	desc = "Used for long-distance surveillance."
+	desc = "Используется для наблюдения на больших расстояниях."
 	item_state = "binoculars"
 	icon_state = "binoculars"
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
@@ -58,5 +58,5 @@
 
 /obj/item/binoculars/strong
 	name = "advanced binoculars"
-	desc = "A high-grade pair of binoculars with reinforced titanium optics, granting significantly better magnification."
+	desc = "Высококачественный бинокль с усиленной титановой оптикой, обеспечивающий значительно лучшее увеличение."
 	scope_range = 6

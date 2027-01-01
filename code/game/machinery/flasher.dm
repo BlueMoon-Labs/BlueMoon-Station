@@ -2,7 +2,7 @@
 
 /obj/machinery/flasher
 	name = "mounted flash"
-	desc = "A wall-mounted flashbulb device."
+	desc = "Настенное устройство-вспышка."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "mflash1"
 	plane = ABOVE_WALL_PLANE
@@ -19,7 +19,7 @@
 
 /obj/machinery/flasher/portable //Portable version of the flasher. Only flashes when anchored
 	name = "portable flasher"
-	desc = "A portable flashing device. Wrench to activate and deactivate. Cannot detect slow movements."
+	desc = "Переносная ослепляющая вспышка. Активируется и отключается гаечным ключом. Не обнаруживает медленные движения."
 	icon_state = "pflash1-p"
 	plane = GAME_PLANE
 	strength = 80
@@ -195,7 +195,7 @@
 
 /obj/item/wallframe/flasher
 	name = "mounted flash frame"
-	desc = "Used for building wall-mounted flashers."
+	desc = "Используется для изготовления настенных ослепляющих вспышек."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "mflash_frame"
 	result_path = /obj/machinery/flasher

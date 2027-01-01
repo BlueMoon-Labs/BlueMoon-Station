@@ -3,7 +3,7 @@
 	density = FALSE
 
 	name = "gas mixer"
-	desc = "Very useful for mixing gasses."
+	desc = "Очень полезен для смешивания газов."
 
 	can_unwrench = TRUE
 

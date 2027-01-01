@@ -1,6 +1,6 @@
 /turf/open/floor/light
 	name = "light floor"
-	desc = "A wired glass tile embedded into the floor."
+	desc = "Стеклянная плитка с проводкой, встроенная в пол."
 	light_range = 5
 	icon_state = "light_on"
 	floor_tile = /obj/item/stack/tile/light
@@ -94,10 +94,10 @@
 // (also has a longer delay than colour_cycle between cycling colours)
 /turf/open/floor/light/colour_cycle/dancefloor_a
 	name = "dancefloor"
-	desc = "Funky floor."
+	desc = "Прикольный пол."
 	coloredlights = list("dancefloor_A")
 
 /turf/open/floor/light/colour_cycle/dancefloor_b
 	name = "dancefloor"
-	desc = "Funky floor."
+	desc = "Прикольный пол."
 	coloredlights = list("dancefloor_B")

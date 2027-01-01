@@ -3,7 +3,7 @@
 	unique_reskin = list(
 		"Default" = list(
 			"name" = "Radiation Voidsuit Helmet",
-			"desc" = "A special helmet that protects against radiation and space. Not much else unfortunately.",
+			"desc" = "Специальный шлем, защищающий от радиации и космоса. Больше ничего, к сожалению.",
 			"icon" = 'icons/obj/clothing/hats.dmi',
 			"icon_state" = "cespace_helmet",
 			"mob_overlay_icon" = null,
@@ -11,7 +11,7 @@
 		),
 		"Hazard" = list(
 			"name" = "Hazard Helmet",
-			"desc" = "The helmet that completes the hazard suit, stop looking at this and bring the company profits.",
+			"desc" = "Шлем, дополняющий защитный костюм. Хватит на него смотреть, идите приносить компании прибыль.",
 			"icon" = 'modular_sand/icons/obj/clothing/hats.dmi',
 			"icon_state" = "lethalhelmet",
 			"mob_overlay_icon" = 'modular_sand/icons/mob/clothing/head.dmi',
@@ -28,7 +28,7 @@
 	unique_reskin = list(
 		"Default" = list(
 			"name" = "Radiation Voidsuit",
-			"desc" = "A special suit that protects against radiation and space. Not much else unfortunately.",
+			"desc" = "Специальный костюм, защищающий от радиации и космоса. Больше ничего, к сожалению.",
 			"icon" = 'icons/obj/clothing/suits.dmi',
 			"icon_state" = "hardsuit-rad",
 			"mob_overlay_icon" = null,
@@ -37,7 +37,7 @@
 		),
 		"Hazard" = list(
 			"name" = "Hazard Suit",
-			"desc" = "A suit fit for the company workers, radiation and space-proof, now get moving before you get fired for your laziness.",
+			"desc" = "Костюм, подходящий для сотрудников компании, защищенный от радиации и космоса, теперь вперед, пока вас не уволили за лень.",
 			"icon" = 'modular_sand/icons/obj/clothing/suits.dmi',
 			"icon_state" = "lethalsuit",
 			"mob_overlay_icon" = 'modular_sand/icons/mob/clothing/suit.dmi',

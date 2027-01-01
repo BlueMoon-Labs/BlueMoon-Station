@@ -3,7 +3,7 @@
 	icon_state = "pipe11-3"
 
 	name = "pipe"
-	desc = "A one meter section of heat-exchanging pipe."
+	desc = "Метровый отрезок теплообменной трубы."
 
 	dir = SOUTH
 	initialize_directions = SOUTH|NORTH

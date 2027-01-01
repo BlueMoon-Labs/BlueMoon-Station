@@ -8,7 +8,7 @@
 	icon_state = "crystallizer-off"
 	base_icon_state = "crystallizer"
 	name = "crystallizer"
-	desc = "Used to crystallize or solidify gases."
+	desc = "Используется для кристаллизации или затвердевания газов."
 	layer = ABOVE_MOB_LAYER
 	density = TRUE
 	max_integrity = 300

@@ -1,6 +1,6 @@
 /obj/item/extra_arm
 	name = "extra arm installer"
-	desc = "Distantly related to the technology of the Man-Machine Interface, this state-of-the-art syndicate device adapts your nervous and circulatory system to the presence of an extra limb. Supports up to four arms in total."
+	desc = "Это современное синдикатное устройство, отдаленно связанное с технологией человеко-машинного интерфейса, адаптирует вашу нервную и кровеносную системы к наличию дополнительной конечности. Всего поддерживает до четырех рук."
 	icon = 'modular_sand/icons/obj/device.dmi'
 	icon_state = "extra_arm"
 

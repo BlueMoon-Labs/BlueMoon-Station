@@ -107,7 +107,7 @@
 
 /datum/action/vehicle/sealed/climb_out
 	name = "Climb Out"
-	desc = "Climb out of your vehicle!"
+	desc = "Вылезайте из автомобиля!"
 	button_icon_state = "car_eject"
 
 /datum/action/vehicle/sealed/climb_out/Trigger()
@@ -119,7 +119,7 @@
 
 /datum/action/vehicle/sealed/remove_key
 	name = "Remove key"
-	desc = "Take your key out of the vehicle's ignition"
+	desc = "Выньте ключ из зажигания автомобиля"
 	button_icon_state = "car_removekey"
 
 /datum/action/vehicle/sealed/remove_key/Trigger()
@@ -128,7 +128,7 @@
 //CLOWN CAR ACTION DATUMS
 /datum/action/vehicle/sealed/horn
 	name = "Honk Horn"
-	desc = "Honk your classy horn."
+	desc = "Посигнальте своим классным рожком."
 	button_icon_state = "car_horn"
 	var/hornsound = 'sound/items/carhorn.ogg'
 
@@ -145,7 +145,7 @@
 
 /datum/action/vehicle/sealed/dump_kidnapped_mobs
 	name = "Dump Kidnapped Mobs"
-	desc = "Dump all objects and people in your car on the floor."
+	desc = "Выбросьте все предметы и людей из машины на пол."
 	button_icon_state = "car_dump"
 
 /datum/action/vehicle/sealed/dump_kidnapped_mobs/Trigger()
@@ -154,7 +154,7 @@
 
 /datum/action/vehicle/sealed/roll_the_dice
 	name = "Press Colorful Button"
-	desc = "Press one of those colorful buttons on your display panel!"
+	desc = "Нажмите одну из этих красочных кнопок на панели дисплея!"
 	button_icon_state = "car_rtd"
 
 /datum/action/vehicle/sealed/roll_the_dice/Trigger()
@@ -165,7 +165,7 @@
 
 /datum/action/vehicle/sealed/cannon
 	name = "Toggle Siege Mode"
-	desc = "Destroy them with their own fodder!"
+	desc = "Уничтожьте их их же пушечным мясом!"
 	button_icon_state = "car_cannon"
 
 /datum/action/vehicle/sealed/cannon/Trigger()
@@ -177,7 +177,7 @@
 
 /datum/action/vehicle/sealed/thank
 	name = "Thank the Clown Car Driver"
-	desc = "They're just doing their job."
+	desc = "Они просто делают свою работу."
 	button_icon_state = "car_thanktheclown"
 	COOLDOWN_DECLARE(thank_time_cooldown)
 
@@ -199,7 +199,7 @@
 
 /datum/action/vehicle/ridden/scooter/skateboard/ollie
 	name = "Ollie"
-	desc = "Get some air! Land on a table to do a gnarly grind."
+	desc = "Взмойте в воздух! Приземлитесь на стол, чтобы выполнить крутой грайнд."
 	button_icon_state = "skateboard_ollie"
 	///Cooldown to next jump
 	var/next_ollie

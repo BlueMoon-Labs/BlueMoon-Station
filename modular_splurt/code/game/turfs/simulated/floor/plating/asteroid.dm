@@ -1,7 +1,7 @@
 /turf/open/floor/plating/asteroid/layenia
 	gender = MALE //fuck you, you're a massive noonot
 	name = "crimson Rock"
-	desc = "A cold rock, rusted scarlet in color."
+	desc = "Холодная скала ржавого алого цвета."
 	icon = 'modular_splurt/icons/turf/floors.dmi'
 	baseturfs = /turf/open/floor/plating/asteroid/layenia
 	icon_state = "layenia"

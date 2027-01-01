@@ -1,7 +1,7 @@
 // Carrot
 /obj/item/seeds/carrot
 	name = "pack of carrot seeds"
-	desc = "These seeds grow into carrots."
+	desc = "Из этих семян вырастает морковь."
 	icon_state = "seed-carrot"
 	species = "carrot"
 	plantname = "Carrots"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/carrot
 	seed = /obj/item/seeds/carrot
 	name = "carrot"
-	desc = "It's good for the eyes!"
+	desc = "Это полезно для глаз!"
 	icon_state = "carrot"
 	filling_color = "#FFA500"
 	bitesize_mod = 2
@@ -39,7 +39,7 @@
 // Parsnip
 /obj/item/seeds/carrot/parsnip
 	name = "pack of parsnip seeds"
-	desc = "These seeds grow into parsnips."
+	desc = "Из этих семян вырастает пастернак."
 	icon_state = "seed-parsnip"
 	species = "parsnip"
 	plantname = "Parsnip"
@@ -51,7 +51,7 @@
 /obj/item/reagent_containers/food/snacks/grown/parsnip
 	seed = /obj/item/seeds/carrot/parsnip
 	name = "parsnip"
-	desc = "Closely related to carrots."
+	desc = "Близкий родственник моркови."
 	icon_state = "parsnip"
 	bitesize_mod = 2
 	foodtype = VEGETABLES
@@ -62,7 +62,7 @@
 // White-Beet
 /obj/item/seeds/whitebeet
 	name = "pack of white-beet seeds"
-	desc = "These seeds grow into sugary beet producing plants."
+	desc = "Из этих семян вырастают растения, производящие сахарную свеклу."
 	icon_state = "seed-whitebeet"
 	species = "whitebeet"
 	plantname = "White-Beet Plants"
@@ -79,7 +79,7 @@
 /obj/item/reagent_containers/food/snacks/grown/whitebeet
 	seed = /obj/item/seeds/whitebeet
 	name = "white-beet"
-	desc = "You can't beat white-beet."
+	desc = "Белой свёкле нет равных."
 	icon_state = "whitebeet"
 	filling_color = "#F4A460"
 	bitesize_mod = 2
@@ -89,7 +89,7 @@
 // Red Beet
 /obj/item/seeds/redbeet
 	name = "pack of redbeet seeds"
-	desc = "These seeds grow into red beet producing plants."
+	desc = "Из этих семян вырастают растения, производящие красную свеклу."
 	icon_state = "seed-redbeet"
 	species = "redbeet"
 	plantname = "Red-Beet Plants"
@@ -105,7 +105,7 @@
 /obj/item/reagent_containers/food/snacks/grown/redbeet
 	seed = /obj/item/seeds/redbeet
 	name = "red beet"
-	desc = "You can't beat red beet."
+	desc = "Красной свёкле нет равных."
 	icon_state = "redbeet"
 	bitesize_mod = 2
 	foodtype = VEGETABLES

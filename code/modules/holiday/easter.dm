@@ -36,7 +36,7 @@
 
 /mob/living/simple_animal/chicken/rabbit
 	name = "\improper rabbit"
-	desc = "The hippiest hop around."
+	desc = "Самый хипповый зайчик."
 	icon = 'icons/mob/Easter.dmi'
 	icon_state = "rabbit_white"
 	icon_living = "rabbit_white"
@@ -93,13 +93,13 @@
 	name = "Easter Bunny Head"
 	icon_state = "bunnyhead"
 	item_state = "bunnyhead"
-	desc = "Considerably more cute than 'Frank'."
+	desc = "Гораздо более милый, чем «Фрэнк»."
 	slowdown = -1
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 
 /obj/item/clothing/suit/bunnysuit
 	name = "Easter Bunny Suit"
-	desc = "Hop Hop Hop!"
+	desc = "Хоп-хоп-хоп!"
 	icon_state = "bunnysuit"
 	item_state = "bunnysuit"
 	slowdown = -1

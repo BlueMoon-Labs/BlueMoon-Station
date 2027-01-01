@@ -35,7 +35,7 @@
 
 /obj/item/circuit_component/airlock
 	display_name = "Airlock"
-	desc = "The general interface with an airlock. Includes general statuses of the airlock"
+	desc = "Базовый интерфейс шлюза. Предоставляет сведения о его состоянии."
 
 	/// Called when attack_hand is called on the shell.
 	var/obj/machinery/door/airlock/attached_airlock

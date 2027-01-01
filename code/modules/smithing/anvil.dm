@@ -35,7 +35,7 @@
 
 /obj/structure/anvil
 	name = "anvil"
-	desc = "Base class of anvil. This shouldn't exist, but is useable."
+	desc = "Базовый класс наковальни. Это не должно существовать, но можно использовать."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "anvil"
 	density = TRUE
@@ -254,19 +254,19 @@
 					finisheditem.quality = min(currentquality, itemqualitymax)
 			switch(finisheditem.quality)
 				if(-1000 to -8)
-					finisheditem.desc =  "It looks to be the most awfully made object you've ever seen."
+					finisheditem.desc =  "Пожалуй, это самая скверно сделанная вещь из всех, что вы когда-либо видели."
 				if(-8)
-					finisheditem.desc =  "It looks to be the second most awfully made object you've ever seen."
+					finisheditem.desc =  "Пожалуй, по скверности изготовления эта вещь уступает лишь одной из всех, что вы когда-либо видели."
 				if(-8 to 0)
-					finisheditem.desc =  "It looks to be barely passable as... whatever it's trying to pass for."
+					finisheditem.desc =  "С трудом сойдёт за... то, чем эта вещь пытается быть."
 				if(0)
-					finisheditem.desc =  "It looks to be totally average."
+					finisheditem.desc =  "На вид совершенно заурядная работа."
 				if(0 to 5)
-					finisheditem.desc =  "It looks to be better than average."
+					finisheditem.desc =  "На вид работа выше среднего качества."
 				if(6 to 8)
-					finisheditem.desc =  "It looks to be a masterpiece."
+					finisheditem.desc =  "Похоже, это шедевр."
 				if(9 to INFINITY)
-					finisheditem.desc =  "It is positively radiant, a legendary piece."
+					finisheditem.desc =  "Поистине блистательная работа, легендарное изделие."
 			var/stepexperience = currentsteps + finisheditem.quality
 			var/finalexperience = (150 *(stepexperience + finisheditem.quality))/5 //A total of 16x the amount of EXP at MAX, with a minimum gain of 150, Keep in mind that this is of course only possible with a max-tier anvil and an already insanely high level. Just makes earlier levels faster.
 			if(user.mind.skill_holder)
@@ -287,7 +287,7 @@
 
 /obj/structure/anvil/debugsuper
 	name = "super ultra epic anvil of debugging."
-	desc = "WOW. A DEBUG <del>ITEM</DEL> STRUCTURE. EPIC."
+	desc = "ВАУ. ОТЛАДОЧНЫЙ <del>ПРЕДМЕТ</DEL> ОБЪЕКТ. ЭПИЧНО."
 	icon_state = "anvil"
 	anvilquality = 10
 	itemqualitymax = 9001
@@ -295,14 +295,14 @@
 
 /obj/structure/anvil/obtainable
 	name = "anvil"
-	desc = "Base class of anvil. This shouldn't exist, but is useable."
+	desc = "Базовый класс наковальни. Это не должно существовать, но можно использовать."
 	anvilquality = 0
 	outrightfailchance = 5
 	rng = TRUE
 
 /obj/structure/anvil/obtainable/table
 	name = "table anvil"
-	desc = "A slightly reinforced table. Good luck."
+	desc = "Слегка усиленный стол. Удачи."
 	icon_state = "tablevil"
 	anvilquality = -2
 	itemqualitymax = 0
@@ -318,7 +318,7 @@
 
 /obj/structure/anvil/obtainable/bronze
 	name = "slab of bronze"
-	desc = "A big block of bronze. Useable as an anvil."
+	desc = "Большой блок бронзы. Можно использовать как наковальню."
 	custom_materials = list(/datum/material/bronze=8000)
 	icon_state = "ratvaranvil"
 	anvilquality = -0.5
@@ -326,7 +326,7 @@
 
 /obj/structure/anvil/obtainable/sandstone
 	name = "sandstone brick anvil"
-	desc = "A big block of sandstone. Useable as an anvil."
+	desc = "Большой блок песчаника. Можно использовать как наковальню."
 	custom_materials = list(/datum/material/sandstone=8000)
 	icon_state = "sandvil"
 	anvilquality = -1
@@ -334,27 +334,27 @@
 
 /obj/structure/anvil/obtainable/basalt
 	name = "basalt brick anvil"
-	desc = "A big block of basalt. Useable as an anvil, better than sandstone. Igneous!"
+	desc = "Большая глыба базальта. Можно использовать как наковальню, лучше песчаниковой. Магматическая!"
 	icon_state = "sandvilnoir"
 	anvilquality = -0.5
 	itemqualitymax = 4
 
 /obj/structure/anvil/obtainable/basic
 	name = "anvil"
-	desc = "An anvil. It's got wheels bolted to the bottom."
+	desc = "Наковальня. К днищу прикручены колеса."
 	anvilquality = 0
 	itemqualitymax = 6
 
 /obj/structure/anvil/obtainable/bone
 	name = "bone anvil"
-	desc = "An anvil. It's made of goliath bones and hide and held together by watcher sinews."
+	desc = "Наковальня из костей и шкуры голиафа, скреплённых сухожилиями наблюдателя."
 	icon_state = "bonevil"
 	anvilquality = 0
 	itemqualitymax = 6
 
 /obj/structure/anvil/obtainable/ratvar
 	name = "brass anvil"
-	desc = "A big block of what appears to be brass. Useable as an anvil, if whatever's holding the brass together lets you."
+	desc = "Большой блок чего-то похожего на латунь. Можно использовать как наковальню, если то, что удерживает латунь вместе, позволит."
 	custom_materials = list(/datum/material/bronze=8000)
 	icon_state = "ratvaranvil"
 	anvilquality = 1
@@ -368,7 +368,7 @@
 
 /obj/structure/anvil/obtainable/narsie
 	name = "runic anvil"
-	desc = "An anvil made of a strange, runic metal."
+	desc = "Наковальня из странного рунического металла."
 	custom_materials = list(/datum/material/runedmetal=8000)
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "evil"

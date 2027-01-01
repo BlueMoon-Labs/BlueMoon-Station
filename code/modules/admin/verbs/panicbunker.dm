@@ -18,7 +18,7 @@
 /client/proc/addbunkerbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Add PB Bypass"
-	set desc = "Allows a given ckey to connect despite the panic bunker for a given round."
+	set desc = "Разрешает указанному ckey подключаться в обход панического бункера в этом раунде."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder
@@ -40,7 +40,7 @@
 /client/proc/revokebunkerbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Revoke PB Bypass"
-	set desc = "Revoke's a ckey's permission to bypass the panic bunker for a given round."
+	set desc = "Отзывает разрешение указанного ckey на обход панического бункера в этом раунде."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder

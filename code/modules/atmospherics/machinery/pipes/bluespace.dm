@@ -1,7 +1,7 @@
 GLOBAL_LIST_EMPTY(bluespace_pipe_networks)
 /obj/machinery/atmospherics/pipe/bluespace
 	name = "bluespace pipe"
-	desc = "Transmits gas across large distances of space. Developed using bluespace technology."
+	desc = "Передаёт газ на большие расстояния. Разработана с использованием блюспейс-технологий."
 	icon = 'icons/obj/atmospherics/pipes/bluespace.dmi'
 	icon_state = "map"
 	pipe_state = "bluespace"

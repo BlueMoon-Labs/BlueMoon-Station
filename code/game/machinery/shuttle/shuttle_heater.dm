@@ -6,13 +6,13 @@
 //-----------------------------------------------
 /obj/machinery/atmospherics/components/unary/shuttle
 	name = "shuttle atmospherics device"
-	desc = "This does something to do with shuttle atmospherics"
+	desc = "Это как-то связано с атмосферой шаттла."
 	icon_state = "heater"
 	icon = 'icons/turf/shuttle.dmi'
 
 /obj/machinery/atmospherics/components/unary/shuttle/heater
 	name = "engine heater"
-	desc = "Directs energy into compressed particles in order to power an attached thruster."
+	desc = "Направляет энергию в сжатые частицы, чтобы привести в действие прикрепленный двигатель."
 	icon_state = "heater_pipe"
 	var/icon_state_closed = "heater_pipe"
 	var/icon_state_open = "heater_pipe_open"

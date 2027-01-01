@@ -17,7 +17,7 @@
 // MODULAR SPLURT NEW DESIGNS
 /datum/design/ultimatespray
 	name = "Ultimate Spray"
-	desc = "The ultimate sprayer, no mess shall go unclean today."
+	desc = "Непревзойдённый распылитель: сегодня не останется ни единого грязного пятна."
 	id = "ultimatespray"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2250, /datum/material/glass = 2250, /datum/material/plasma = 2250, /datum/material/diamond = 370, /datum/material/bluespace = 370)

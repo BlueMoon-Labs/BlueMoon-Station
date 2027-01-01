@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/compare/comparison
 	display_name = "Comparison"
-	desc = "A component that compares two objects."
+	desc = "Компонент, который сравнивает два объекта."
 
 	var/datum/port/input/option/comparison_option
 

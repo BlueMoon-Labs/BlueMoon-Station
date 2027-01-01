@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/cultistranged
 	name = "Blood Cultist"
-	desc = "Blood for the blood goddess."
+	desc = "Кровь для кровавой богини."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "cultistranged"
 	icon_living = "cultistranged"

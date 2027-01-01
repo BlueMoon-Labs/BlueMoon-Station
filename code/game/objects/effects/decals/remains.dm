@@ -19,24 +19,24 @@
 	qdel(src)
 
 /obj/effect/decal/remains/human
-	desc = "They look like human remains. They have a strange aura about them."
+	desc = "Они похожи на человеческие останки. Вокруг них странная аура."
 	icon_state = "remains"
 
 /obj/effect/decal/remains/plasma
 	icon_state = "remainsplasma"
 
 /obj/effect/decal/remains/xeno
-	desc = "They look like the remains of something... alien. They have a strange aura about them."
+	desc = "Они похожи на останки чего-то... инопланетного. Вокруг них странная аура."
 	icon_state = "remainsxeno"
 
 /obj/effect/decal/remains/xeno/larva
 	icon_state = "remainslarva"
 
 /obj/effect/decal/remains/robot
-	desc = "They look like the remains of something mechanical. They have a strange aura about them."
+	desc = "Они выглядят как остатки чего-то механического. Вокруг них странная аура."
 	icon = 'icons/mob/robots.dmi'
 	icon_state = "remainsrobot"
 
 /obj/effect/decal/cleanable/robot_debris/old
 	name = "dusty robot debris"
-	desc = "Looks like nobody has touched this in a while."
+	desc = "Похоже, давно никто к этому не прикасался."

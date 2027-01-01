@@ -5,7 +5,7 @@
 /obj/effect/timestop
 	anchored = TRUE
 	name = "chronofield"
-	desc = "ZA WARUDO"
+	desc = "ЗА ВАРУДО"
 	icon = 'icons/effects/160x160.dmi'
 	icon_state = "time"
 	layer = FLY_LAYER

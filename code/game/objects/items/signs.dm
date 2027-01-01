@@ -38,7 +38,7 @@
 /obj/item/picket_sign
 	icon_state = "picket"
 	name = "blank picket sign"
-	desc = "It's blank."
+	desc = "Это пусто."
 	force = 5
 	w_class = WEIGHT_CLASS_BULKY
 	attack_verb = list("bashed","smacked")
@@ -51,7 +51,7 @@
 
 /obj/item/picket_sign/cyborg
 	name = "metallic nano-sign"
-	desc = "A high tech picket sign used by silicons that can reprogram its surface at will. Probably hurts to get hit by, too."
+	desc = "Высокотехнологичный плакат для пикетов, поверхность которого синтетики могут перепрограммировать по своему желанию. Удар таким тоже наверняка болезненный."
 	force = 13
 	resistance_flags = NONE
 	plantable = FALSE
@@ -75,7 +75,7 @@
 	label = new_label || ""
 	if(label)
 		name = "[label] sign"
-		desc = "It reads: [label]"
+		desc = "Там написано: [label]."
 	else
 		name = initial(name)
 		desc = initial(desc)
@@ -215,7 +215,7 @@
  */
 /obj/structure/picket_sign
 	name = "blank picket sign"
-	desc = "It's blank."
+	desc = "Это пусто."
 	icon = 'icons/obj/picket_sign.dmi' //спрайты floor_sign/wall_sign из ParadiseSS13, CC-BY-SA 3.0
 	icon_state = "planted"
 	anchored = TRUE
@@ -247,7 +247,7 @@
 	label = new_label || ""
 	if(label)
 		name = "[label] sign"
-		desc = "It reads: [label]"
+		desc = "Там написано: [label]."
 	else
 		name = initial(name)
 		desc = initial(desc)

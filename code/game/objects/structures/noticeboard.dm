@@ -2,7 +2,7 @@
 
 /obj/structure/noticeboard
 	name = "notice board"
-	desc = "A board for pinning important notices upon. It is made of the finest Spanish cork."
+	desc = "Доска для важных объявлений из лучшей испанской пробки."
 	icon = 'icons/obj/wallmounts.dmi'
 	icon_state = "noticeboard"
 	density = FALSE
@@ -131,7 +131,7 @@
 
 /obj/item/wallframe/noticeboard
 	name = "notice board"
-	desc = "Right now it's more of a clipboard. Attach to a wall to use."
+	desc = "Пока это скорее планшет для бумаг. Для использования прикрепите к стене."
 	icon = 'icons/obj/wallframe.dmi'
 	icon_state = "noticeboard"
 	pixel_shift = -32
@@ -160,42 +160,42 @@
 
 /obj/structure/noticeboard/captain
 	name = "Captain's Notice Board"
-	desc = "Important notices from the Captain."
+	desc = "Важные уведомления от капитана."
 	req_access = list(ACCESS_CAPTAIN)
 
 /obj/structure/noticeboard/hop
 	name = "Head of Personnel's Notice Board"
-	desc = "Important notices from the Head of Personnel."
+	desc = "Важные объявления от главы персонала."
 	req_access = list(ACCESS_HOP)
 
 /obj/structure/noticeboard/ce
 	name = "Chief Engineer's Notice Board"
-	desc = "Important notices from the Chief Engineer."
+	desc = "Важные объявления от старшего инженера."
 	req_access = list(ACCESS_CE)
 
 /obj/structure/noticeboard/hos
 	name = "Head of Security's Notice Board"
-	desc = "Important notices from the Head of Security."
+	desc = "Важные уведомления от начальника службы безопасности."
 	req_access = list(ACCESS_HOS)
 
 /obj/structure/noticeboard/cmo
 	name = "Chief Medical Officer's Notice Board"
-	desc = "Important notices from the Chief Medical Officer."
+	desc = "Важные уведомления от главного врача."
 	req_access = list(ACCESS_CMO)
 
 /obj/structure/noticeboard/rd
 	name = "Research Director's Notice Board"
-	desc = "Important notices from the Research Director."
+	desc = "Важные объявления от научного руководителя."
 	req_access = list(ACCESS_RD)
 
 /obj/structure/noticeboard/qm
 	name = "Quartermaster's Notice Board"
-	desc = "Important notices from the Quartermaster."
+	desc = "Важные уведомления от интенданта."
 	req_access = list(ACCESS_QM)
 
 /obj/structure/noticeboard/staff
 	name = "Staff Notice Board"
-	desc = "Important notices from the heads of staff."
+	desc = "Важные объявления от глав отделов."
 	req_access = list(ACCESS_HEADS)
 
 #undef MAX_NOTICES

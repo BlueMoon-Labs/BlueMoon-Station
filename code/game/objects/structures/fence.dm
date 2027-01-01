@@ -12,7 +12,7 @@
 
 /obj/structure/fence
 	name = "fence"
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out."
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти."
 	density = TRUE
 	anchored = TRUE
 	pass_flags_self = PASSFENCE // Allow mobs with PASSFENCE to pass through
@@ -125,7 +125,7 @@
 
 /obj/structure/fence/door
 	name = "fence door"
-	desc = "Not very useful without a real lock."
+	desc = "Не очень полезно без настоящего замка."
 	icon_state = "door_closed"
 	cuttable = FALSE
 	var/open = FALSE

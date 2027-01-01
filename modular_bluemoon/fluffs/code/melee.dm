@@ -51,13 +51,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/electric_whip)
 
 /obj/item/modkit/shigu_kit
 	name = "Butcher Knife Kit"
-	desc = "A modkit for making a Butcher Knife into a Shigu Knife."
+	desc = "Модкомплект для превращения ножа мясника в нож Shigu."
 	product = /obj/item/kitchen/knife/butcher/shigu_knife
 	fromitem = list(/obj/item/kitchen/knife/butcher)
 
 /obj/item/kitchen/knife/butcher/shigu_knife
 	name = "Shigu Butcher Knife"
-	desc = "A ultra-sharp butcher knife. Maybe his seemingly glaring surface can scare!"
+	desc = "Сверхострый нож мясника. Даже блеск его поверхности способен напугать!"
 	icon_state = "Shigu_Knife"
 DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/butcher/shigu_knife)
 
@@ -65,7 +65,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/butcher/shigu_knife)
 
 /obj/item/modkit/kukri_kit
 	name = "Kukri Kit"
-	desc = "A modkit for making an combat knife into a Kukri."
+	desc = "Модкит для превращения боевого ножа в Кукри."
 	product = /obj/item/kitchen/knife/combat/kukri
 	fromitem = list(/obj/item/kitchen/knife/combat)
 
@@ -93,13 +93,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/combat/kukri)
 
 /obj/item/modkit/impactbaton_kit
 	name = "Impact Baton Kit"
-	desc = "A modkit for making a police baton into a jitte baton."
+	desc = "Модкомплект для превращения полицейской дубинки в дубинку джитте."
 	product = /obj/item/melee/classic_baton/impactbaton_jitte
 	fromitem = list(/obj/item/melee/classic_baton)
 
 /obj/item/melee/classic_baton/impactbaton_jitte
 	name = "Impact Baton 1/62-H"
-	desc = "Impact Baton model 1, year 62th \"Hardlight\". Standard carbon fiber baton of Yernela catcrin law enforcements with hardlight technology sword-cutter."
+	desc = "Ударная дубинка модели 1, образца 62-го года, «Твёрдый свет». Стандартная углеволоконная дубинка каткринских правоохранителей Йернелы с клинком-резаком на основе твёрдого света."
 	icon = 'modular_bluemoon/fluffs/icons/obj/melee.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/belt.dmi'
 	icon_state = "impactbaton"
@@ -110,13 +110,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/classic_baton/impactbaton_jitte)
 
 /obj/item/modkit/catcrinbaton_kit
 	name = "3/51-H Telescopic Baton Kit"
-	desc = "A modkit for making a telescopic baton into an impact baton."
+	desc = "Модкит для превращения телескопической дубинки в ударную дубинку."
 	product = /obj/item/melee/classic_baton/telescopic/catcrin
 	fromitem = list(/obj/item/melee/classic_baton/telescopic)
 
 /obj/item/melee/classic_baton/telescopic/catcrin
 	name = "Impact Baton 3/51-H"
-	desc = "Impact Baton model 3, year 51th \"Hardlight\". Easy conсealable telescopic baton of hight-position catcrins with paralitic hardlight elements on the tip and as handguard."
+	desc = "Ударная дубинка модели 3, 51-го года выпуска, «Твёрдый свет». Легко скрываемая телескопическая дубинка высокопоставленных каткринов с парализующими твердосветовыми элементами на конце и в гарде."
 	icon = 'modular_bluemoon/fluffs/icons/obj/melee.dmi'
 	icon_state = "hardlightbaton_0"
 	item_state = "hardlightbaton_0"
@@ -131,13 +131,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/classic_baton/telescopic/catcrin)
 
 /obj/item/modkit/portalabomination_kit
 	name = "Telescopic Abomination Tool Kit"
-	desc = "A modkit for making an telescopic baton into a god forbidden weapon. Hold it tight."
+	desc = "Модкит для превращения телескопической дубинки в запрещенное Богом оружие. Держи его крепче."
 	product = /obj/item/melee/classic_baton/telescopic/portal_abomination
 	fromitem = list(/obj/item/melee/classic_baton/telescopic)
 
 /obj/item/melee/classic_baton/telescopic/portal_abomination
 	name = "Otherworld Portal Weapon"
-	desc = "A portal tool, revealing some part of otherworld undescribable abomination. Use it carefully or it will use you. Who openned the gates to this thing?!"
+	desc = "Портальный инструмент, открывающий часть неописуемой мерзости потустороннего мира. Используйте его осторожно, иначе он будет использовать вас. Кто открыл этому существу ворота?!"
 	icon_state = "portalabomination"
 	icon = 'modular_bluemoon/fluffs/icons/obj/UngodlyAbomination.dmi'
 	item_state = "portalabomination"
@@ -151,7 +151,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/classic_baton/telescopic/portal_abomi
 
 /obj/item/modkit/dark_sabre_kit
 	name = "Dark Omen Sword Kit"
-	desc = "A modkit for making a energy/plasma sword into an Dark Omen Sword."
+	desc = "Модкомплект для превращения энергетического/плазменного меча в Меч Темного Знамения."
 	product = /obj/item/melee/transforming/energy/sword/saber/dark_sabre
 	fromitem = list(/obj/item/melee/transforming/plasmasword, /obj/item/melee/transforming/energy/sword/saber, /obj/item/melee/transforming/energy/sword/saber/red)
 
@@ -198,7 +198,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/saber/dark_
 
 /obj/item/modkit/twilight_spike
 	name = "Twilight Spike"
-	desc = "A modkit for making stunbaton into Twilight Spike."
+	desc = "Модкит для превращения электрошоковой дубинки в Twilight Spike."
 	product = /obj/item/melee/baton/twilight_spike
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
@@ -236,7 +236,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 	AddElement(/datum/element/sword_point)
 
 /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/toy
-	desc = "An elegant weapon, its concentrated beam of energy capable of cutting through armor and flesh alike. This one seems to be souvenir version without combat properties."
+	desc = "Элегантное оружие, его концентрированный луч энергии способен прорезать как броню, так и плоть. Судя по всему, это сувенирная версия без боевых свойств."
 	force = 0
 	throwforce = 0
 	throw_range = 7
@@ -260,7 +260,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 	AddElement(/datum/element/sword_point)
 
 /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/syndicate
-	desc = "An elegant weapon, its concentrated beam of energy capable of cutting through armor and flesh alike. This one seems to be more thin and poisoned with unknown substance"
+	desc = "Элегантное оружие, сосредоточенный луч энергии которого способен рассекать и броню, и плоть. Этот экземпляр, похоже, тоньше обычного и покрыт неизвестным ядом."
 	force = 10
 	throwforce = 15
 	throw_speed = 2
@@ -303,7 +303,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 			H.Sleeping(180)
 
 /obj/item/melee/transforming/energy/sword/energy_sabre/fluff/captain
-	desc = "An elegant weapon, its concentrated beam of energy capable of cutting through armor and flesh alike. This one seems to be made for station captains"
+	desc = "Элегантное оружие, сосредоточенный луч энергии которого способен рассекать и броню, и плоть. Этот экземпляр, похоже, предназначен для капитанов станций."
 	flags_1 = CONDUCT_1
 	force = 10
 	throwforce = 10
@@ -356,13 +356,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/transforming/energy/sword/energy_sabr
 
 /obj/item/modkit/scream_knife_kit
 	name = "Knife of scream Kit"
-	desc = "A modkit for making a combat knife into a scream Knife."
+	desc = "Модкит для превращения боевого ножа в Нож-крик."
 	product = /obj/item/kitchen/knife/combat/scream_knife
 	fromitem = list(/obj/item/kitchen/knife/combat)
 
 /obj/item/kitchen/knife/combat/scream_knife
 	name = "Knife of scream"
-	desc = "A cool hunting knife bought at a random 24-hour store. For some unknown reason, it is much more comfortable to hold it in a reverse grip.."
+	desc = "Крутой охотничий нож, купленный в случайном круглосуточном магазине. По непонятной причине держать его обратным хватом гораздо удобнее."
 	item_state = "scream"
 	icon_state = "scream"
 	icon = 'modular_bluemoon/fluffs/icons/obj/melee.dmi'
@@ -374,7 +374,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/combat/scream_knife)
 
 /obj/item/modkit/trenchknife_kit
 	name = "Trench Knife Kit"
-	desc = "A modkit for making a kitchen knife into a Trench Knife."
+	desc = "Модкомплект для превращения кухонного ножа в траншейный нож."
 	product = /obj/item/kitchen/knife/trenchknife
 	fromitem = list(/obj/item/kitchen/knife)
 
@@ -389,7 +389,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/kitchen/knife/trenchknife)
 
 /obj/item/modkit/bowie_kit
 	name = "Bowie Knife Kit"
-	desc = "A modkit for making a combat knife into a Bowie Knife."
+	desc = "Модкит для превращения боевого ножа в нож Боуи."
 	product = /obj/item/kitchen/knife/combat/bowie
 	fromitem = list(/obj/item/kitchen/knife/combat)
 
@@ -425,7 +425,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunsword/melatonin)
 
 /obj/item/modkit/melatonin_stunsword_kit
 	name = "Dunwall Folding Stun-Sword Kit"
-	desc = "A modkit for making a stunsword into a Dunwall Folding Stun-Sword."
+	desc = "Модкомплект для превращения электрошокового меча в складной электрошоковый меч Данволла."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/melee/baton/stunsword/melatonin
@@ -433,7 +433,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunsword/melatonin)
 
 /obj/item/modkit/katana_kit
 	name = "Stun-Katana Kit"
-	desc = "A modkit for making a stunsword into a Stun-Katana."
+	desc = "Модкомплект для превращения электрошокового меча в электрошоковую катану."
 	icon_state = "stun-katana_kit"
 	product = /obj/item/melee/baton/stunsword/stunkatana
 	fromitem = list(/obj/item/melee/baton/stunsword)
@@ -553,7 +553,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/restraints/legcuffs/bola/energy/melatonin)
 
 /obj/item/modkit/entangling_bola_kit
 	name = "Entangling Bola Kit"
-	desc = "A modkit for making a energy bola into a Entangling Bola."
+	desc = "Модкит для превращения энергетического бола в опутывающую болу."
 	icon = 'modular_bluemoon/fluffs/icons/obj/storage.dmi'
 	icon_state = "melatonin_modkit"
 	product = /obj/item/restraints/legcuffs/bola/energy/melatonin
@@ -561,7 +561,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/restraints/legcuffs/bola/energy/melatonin)
 
 /obj/item/modkit/nul_kit
 	name = "Nul Kit"
-	desc = "A modkit for making an combat knife into a Sword of Nul."
+	desc = "Модкит для превращения боевого ножа в Меч Нула."
 	product = /obj/item/kitchen/knife/combat/nul
 	fromitem = list(/obj/item/kitchen/knife/combat)
 

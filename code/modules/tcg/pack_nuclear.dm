@@ -3,7 +3,7 @@
 
 /datum/tcg_card/pack_nuclear/cayenne
 	name = "Cayenne"
-	desc = "A failed Syndicate experiment in weaponized space carp technology, it now serves as a lovable mascot."
+	desc = "Результат неудачного эксперимента Синдиката по превращению космического карпа в оружие. Теперь служит милым талисманом."
 	rules = "Only playable when there are other Syndicate units on the field."
 	icon_state = "cayenne"
 
@@ -17,7 +17,7 @@
 
 /datum/tcg_card/pack_nuclear/esword
 	name = "Energy Sword"
-	desc = "Hard-light sword that doesn't leave burns. Don't ask questions."
+	desc = "Меч из твёрдого света, не оставляющий ожогов. Не задавайте вопросов."
 	rules = ""
 	icon_state = "esword"
 
@@ -31,7 +31,7 @@
 
 /datum/tcg_card/pack_nuclear/stechkin
 	name = "Stechkin Pistol"
-	desc = "A small, easily concealable 10mm handgun. Has a threaded barrel for suppressors."
+	desc = "Небольшой, легко скрываемый пистолет калибра 10 мм. Имеет ствол с резьбой для глушителей."
 	rules = "When equipping this card, flip it so opponent won't see it. Flip the card after the first attack."
 	icon_state = "stechkin"
 
@@ -45,7 +45,7 @@
 
 /datum/tcg_card/pack_nuclear/c20r
 	name = "C-20R SMG"
-	desc = "A bullpup two-round burst .45 SMG, designated 'C-20r'. Has a 'Scarborough Arms - Per falcis, per pravitas' buttstamp."
+	desc = "Пистолет-пулемёт калибра .45 компоновки булл-пап, стреляющий очередями по два патрона, под обозначением C-20r. На прикладе клеймо «Scarborough Arms — Per falcis, per pravitas»."
 	rules = "After attack, flip a coin. If heads, leave the weapon. If tails, unequip this card."
 	icon_state = "c20r"
 
@@ -59,7 +59,7 @@
 
 /datum/tcg_card/pack_nuclear/l6saw
 	name = "L6 Saw LMG"
-	desc = "A heavily modified 7.12x82mm light machine gun, designated 'L6 SAW'. Has 'Aussec Armoury - 2531' engraved on the receiver below the designation."
+	desc = "Сильно модифицированный ручной пулемёт калибра 7.12x82 мм, получивший обозначение L6 SAW. На ствольной коробке под обозначением выгравировано «Aussec Armoury - 2531»."
 	rules = "After equipped unit dies, this card goes to the bottom of draw deck"
 	icon_state = "l6saw"
 
@@ -73,7 +73,7 @@
 
 /datum/tcg_card/pack_nuclear/bulldog
 	name = "Bulldog Shotgun"
-	desc = "A semi-auto, mag-fed shotgun for combat in narrow corridors, nicknamed 'Bulldog' by boarding parties. Compatible only with specialized 8-round drum magazines."
+	desc = "Полуавтоматическое ружьё с магазинным питанием для боя в узких коридорах, прозванное абордажными отрядами «Бульдогом». Совместимо только со специальными барабанными магазинами на 8 патронов."
 	rules = "After attack, deal 1 damage to enemy units next to the attacked one."
 	icon_state = "bulldog"
 
@@ -87,7 +87,7 @@
 
 /datum/tcg_card/pack_nuclear/nuke_op_leader
 	name = "Nuclear Team Commander"
-	desc = "All commanders of elite nuclear teams are equipped with high-tier gear and weaponery. And, sometimes, gaming cards."
+	desc = "Все командиры элитных ядерных отрядов получают первоклассное снаряжение и вооружение. А иногда — игральные карты."
 	rules = "Squad Tactics. Give all Syndicate units on your side +1/0."
 	icon_state = "nuke_op_leader"
 
@@ -101,7 +101,7 @@
 
 /datum/tcg_card/pack_nuclear/nuke_op
 	name = "Nuclear Team Commander"
-	desc = "An unequipped nuclear operative, ready to buy some gear and go full ham!"
+	desc = "Неэкипированный ядерный оперативник, готовый купить кое-какое снаряжение и приступить к работе в полную силу!"
 	rules = "Squad Tactics. On summon: Search your deck for Syndicate equipment. Equip it on this unit. Shuffle it afterwards."
 	icon_state = "nuke_op"
 
@@ -115,7 +115,7 @@
 
 /datum/tcg_card/pack_nuclear/dark_gygax
 	name = "Dark Gygax"
-	desc = "A lightweight exosuit, painted in a dark scheme. This model appears to have some modifications."
+	desc = "Легкий экзокостюм, окрашенный в темную гамму. Эта модель, похоже, имеет некоторые модификации."
 	rules = "Squad Tactics."
 	icon_state = "dark_gygax"
 
@@ -129,7 +129,7 @@
 
 /datum/tcg_card/pack_nuclear/mauler
 	name = "Mauler"
-	desc = "Heavy-duty, combat exosuit, developed off of the existing Marauder model. A perfect killing machine equipped with best weaponery in the world."
+	desc = "Сверхмощный боевой экзокостюм, созданный на основе существующей модели Marauder. Идеальная машина для убийства, оснащенная лучшим в мире оружием."
 	rules = "Squad Tactics. Deadeye."
 	icon_state = "mauler"
 
@@ -143,7 +143,7 @@
 
 /datum/tcg_card/pack_nuclear/saboteur
 	name = "Syndicate Saboteur Cyborg"
-	desc = "A streamlined engineering cyborg, equipped with covert modules. Allows to sabotage all the systems you want without being suspicious."
+	desc = "Обтекаемый инженерный киборг, оснащенный скрытными модулями. Позволяет саботировать все системы, которые вы хотите, не вызывая подозрений."
 	rules = "Block the first spell your opponent plays against your hero."
 	icon_state = "saboteur"
 
@@ -157,7 +157,7 @@
 
 /datum/tcg_card/pack_nuclear/medic
 	name = "Syndicate Medical Cyborg"
-	desc = "A combat medical cyborg. Has limited offensive potential, but makes more than up for it with its support capabilities."
+	desc = "Боевой медицинский киборг. Имеет ограниченный наступательный потенциал, но с лихвой компенсирует его возможностями поддержки."
 	rules = "Each turn you can give one of your units 0/+1."
 	icon_state = "medic"
 
@@ -171,7 +171,7 @@
 
 /datum/tcg_card/pack_nuclear/combat
 	name = "Syndicate Assault Cyborg"
-	desc = "A cyborg designed and programmed for systematic extermination of non-Syndicate personnel."
+	desc = "Киборг, созданный и запрограммированный для систематического уничтожения сотрудников, не принадлежащих к Синдикату."
 	rules = "Squad Tactics. Fury."
 	icon_state = "combat"
 
@@ -185,7 +185,7 @@
 
 /datum/tcg_card/pack_nuclear/emag
 	name = "Cryptographic Sequencer"
-	desc = "It's a card with a magnetic strip attached to some circuitry."
+	desc = "Это карта с магнитной полосой, прикрепленной к какой-то схеме."
 	rules = "Convert an enemy silicon unit to your side."
 	icon_state = "emag"
 
@@ -197,7 +197,7 @@
 
 /datum/tcg_card/pack_nuclear/bomb
 	name = "Syndicate Bomb"
-	desc = "A large and menacing device, stolen from Syndicate. Can be bolted down with a wrench."
+	desc = "Большое и угрожающее устройство, украденное у Синдиката. Можно закрепить гаечным ключом."
 	rules = "Deal 6 damage to all units on the field after 2 turns."
 	icon_state = "bomb"
 
@@ -209,7 +209,7 @@
 
 /datum/tcg_card/pack_nuclear/honkbomb
 	name = "H.O.N.K. Bomb"
-	desc = "A bomb filled to the brim with bananium and dehydrated clowns!"
+	desc = "Бомба, доверху наполненная бананиумом и обезвоженными клоунами!"
 	rules = "Search your deck for up to 3 Clowns. Play them for free. Shuffle the deck afterwards."
 	icon_state = "honkbomb"
 
@@ -221,7 +221,7 @@
 
 /datum/tcg_card/pack_nuclear/assault_pod
 	name = "Assault Pod"
-	desc = "Raining Steel. Nothing personnel, just disky."
+	desc = "Стальной дождь. Ничего личного, просто диск."
 	rules = "Summon up to 3 units from your hand with 4 mana discount each."
 	icon_state = "assault_pod"
 
@@ -233,7 +233,7 @@
 
 /datum/tcg_card/pack_nuclear/c4
 	name = "C4"
-	desc = "A bunch of plastic explosives wired together."
+	desc = "Связка пластиковой взрывчатки."
 	rules = "Deal 2 damage to an enemy unit."
 	icon_state = "c4"
 
@@ -245,7 +245,7 @@
 
 /datum/tcg_card/pack_nuclear/emp
 	name = "EMP Grenade"
-	desc = "A modern-looking grenade which creates a powerful EMP upon activation. Do not eat."
+	desc = "Современная граната, создающая при активации мощный ЭМИ. Не ешьте."
 	rules = "Deal 2 damage to an enemy silicon unit."
 	icon_state = "emp"
 
@@ -257,7 +257,7 @@
 
 /datum/tcg_card/pack_nuclear/zombie
 	name = "Romerol Zombie"
-	desc = "A horrible abomination, resembling a dead human. Has green skin and red claws. Wait, is it blood dripping from them?"
+	desc = "Ужасная мерзость, похожая на мёртвого человека. Зелёная кожа и красные когти. Погодите, с них что, кровь капает?"
 	rules = "After killing an enemy unit, search your deck for a Zombie and summon it for free."
 	icon_state = "zombie"
 
@@ -271,7 +271,7 @@
 
 /datum/tcg_card/pack_nuclear/north_star
 	name = "North Star Armbands"
-	desc = "The armbands of a deadly martial artist. Makes you pretty keen to put an end to evil in an extremely violent manner."
+	desc = "Нарукавные повязки смертоносного мастера боевых искусств. Вызывают острое желание покончить со злом крайне жестоким способом."
 	rules = "Equipped unit can attack twice per turn."
 	icon_state = "north_star"
 
@@ -283,7 +283,7 @@
 
 /datum/tcg_card/pack_nuclear/fastdetonation
 	name = "Big-Ass Red Button"
-	desc = "A menacing red button. What could it do?"
+	desc = "Угрожающая красная кнопка. Что же она делает?"
 	rules = "Activate all spells that require several turns to occur."
 	icon_state = "fastdetonation"
 
@@ -295,7 +295,7 @@
 
 /datum/tcg_card/pack_nuclear/rpg
 	name = "PML-9 Rocket Launcher"
-	desc = "A reusable rocket propelled grenade launcher. The words \"NT this way\" and an arrow have been written near the barrel."
+	desc = "Многоразовый реактивный гранатомёт. Возле ствола нарисована стрелка и написано \"НТ в той стороне\"."
 	rules = "When equipped unit attacks enemy units, flip a coin. If heads, destroy the unit. If tails, deal 1/2 damage instead of the full blow."
 	icon_state = "rpg"
 
@@ -308,7 +308,7 @@
 
 /datum/tcg_card/pack_nuclear/darkhonk
 	name = "Dark H.O.N.K. Mech"
-	desc = "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. This one was painted black for maximum HONKing!"
+	desc = "Экзокостюм производства \"Tyranny of Honk, INC\" для тяжёлой поддержки клоунов. Этот выкрашен в чёрный для максимального ХОНКА!"
 	rules = "Taunt. Squad Tactics. Blocker."
 	icon_state = "darkhonk"
 
@@ -322,7 +322,7 @@
 
 /datum/tcg_card/pack_nuclear/shielded_hardsuit
 	name = "Shielded Blood-red Hardsuit"
-	desc = "An advanced version of Gorlex Maradeurs' hardsuit with built-in energy shielding."
+	desc = "Усовершенствованная версия скафандра Мародёров Горлекса со встроенным энергетическим щитом."
 	rules = "Give equipped unit First Strike."
 	icon_state = "shielded_hardsuit"
 
@@ -336,7 +336,7 @@
 
 /datum/tcg_card/pack_nuclear/nuclear_disk
 	name = "Nuclear Authentication Disk"
-	desc = "Better keep this safe."
+	desc = "Лучше сохраните это."
 	rules = "Give equipped unit Taunt. After the equipped unit dies, re-equip this card to the killer."
 	icon_state = "nuclear_disk"
 
@@ -350,7 +350,7 @@
 
 /datum/tcg_card/pack_nuclear/buzzkill
 	name = "Buzzkill grenade"
-	desc = "A whole swarm of angry bees filled with deadly toxins. Nasty!"
+	desc = "Целый рой разъярённых пчёл со смертельными токсинами. Гадость!"
 	rules = "Hivemind."
 	icon_state = "buzzkill"
 
@@ -364,7 +364,7 @@
 
 /datum/tcg_card/pack_nuclear/syndicate_minibomb
 	name = "Syndicate Minibomb"
-	desc = "A syndicate manufactured explosive used to sow destruction and chaos."
+	desc = "Взрывчатка производства Синдиката для сеяния разрушений и хаоса."
 	rules = "Deal 3 damage to an enemy unit and units adjacent to it."
 	icon_state = "syndicate_minibomb"
 
@@ -376,7 +376,7 @@
 
 /datum/tcg_card/pack_nuclear/viscerator
 	name = "Viscerator"
-	desc = "A small yet deadly machine, designed to rip it's targets apart."
+	desc = "Маленькая, но смертоносная машина, созданная для того, чтобы разрывать свои цели на части."
 	rules = "Gain +1/+1 for every other viscerator on field."
 	icon_state = "viscerator"
 
@@ -390,7 +390,7 @@
 
 /datum/tcg_card/pack_nuclear/cqc
 	name = "CQC Manual"
-	desc = "A manual that teaches a single user tactical Close-Quarters Combat before self-destructing."
+	desc = "Руководство, обучающее одного пользователя тактическому ближнему бою, после чего самоуничтожается."
 	rules = "Give equipped unit Deadeye and First Strike."
 	icon_state = "cqc"
 
@@ -404,7 +404,7 @@
 
 /datum/tcg_card/pack_nuclear/holoparasite
 	name = "Holoparasite"
-	desc = "A mysterious being that stands by its charge, ever vigilant."
+	desc = "Таинственное существо, неусыпно охраняющее своего подопечного."
 	rules = "On summon: \"Link\" this unit to another unit. Whenever this unit takes damage, instead, transfer all damage to the linked unit."
 	icon_state = "holoparasite"
 
@@ -418,7 +418,7 @@
 
 /datum/tcg_card/pack_nuclear/rapier
 	name = "Rapier"
-	desc = "An elegant plastitanium rapier with a diamond tip and coated in a specialized knockout poison."
+	desc = "Элегантная пластитановая рапира с алмазным наконечником, покрытая специальным нокаутирующим ядом."
 	rules = ""
 	icon_state = "rapier"
 
@@ -432,7 +432,7 @@
 
 /datum/tcg_card/pack_nuclear/sniper
 	name = "Sniper Rifle"
-	desc = "A long ranged weapon that does significant damage. No, you can't quickscope."
+	desc = "Дальнобойное оружие, наносящее значительный урон. Нет, стрелять навскидку через прицел не выйдет."
 	rules = "Give equipped unit Deadeye."
 	icon_state = "sniper"
 
@@ -446,7 +446,7 @@
 
 /datum/tcg_card/pack_nuclear/honksword
 	name = "Bananium Sword"
-	desc = "An elegant weapon, for a more \"civilized\" age."
+	desc = "Элегантное оружие для более \"цивилизованной\" эпохи."
 	rules = "Equipped unit does not deal damage. Instead, it taps the attacked card without activating it's effects."
 	icon_state = "honksword"
 
@@ -460,7 +460,7 @@
 
 /datum/tcg_card/pack_nuclear/mustache
 	name = "Mustache Grenade"
-	desc = "A handsomely-attired teargas grenade."
+	desc = "Красиво оформленная граната со слезоточивым газом."
 	rules = "Unequip all enemy units. Unequipped equipment cards must be discarded."
 	icon_state = "mustache"
 
@@ -472,7 +472,7 @@
 
 /datum/tcg_card/pack_nuclear/taeclowndo
 	name = "Tae-Clown-Do"
-	desc = "A pair of clown shoes, infused with bananium. Rumors say that these can teach their wearer the art of Tae-Clown-Do."
+	desc = "Пара клоунских туфель, пропитанных бананиумом. По слухам, они обучают владельца искусству таэ-клоун-до."
 	rules = "Flip a coin. If heads, your enemy skips a turn. If tails, you skip a turn instead."
 	icon_state = "taeclowndo"
 

@@ -45,7 +45,7 @@
 
 /obj/item/clothing/underwear/shirt/shoulderless_shirt
 	name = "shoulderless shirt"
-	desc = "Really shoulderless shirt."
+	desc = "Рубашка с действительно открытыми плечами."
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "shoulderless_shirt"
@@ -54,7 +54,7 @@
 /obj/item/clothing/underwear/shirt/garland_bra
 	slot_flags = ITEM_SLOT_TOP
 	name = "garland bra"
-	desc = "X-mas garland bra."
+	desc = "Бюстгальтер с рождественской гирляндой."
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mutantrace_variation = STYLE_NO_ANTHRO_ICON
@@ -70,7 +70,7 @@
 
 /obj/item/clothing/underwear/shirt/blouse_female
 	name = "feminie blouse"
-	desc = "A feminie blouse."
+	desc = "Женственная блузка."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "blouse_female"
@@ -81,7 +81,7 @@
 
 /obj/item/clothing/underwear/shirt/longsleeve_croptop
 	name = "longsleeve croptop"
-	desc = "A longsleeve croptop."
+	desc = "Укороченный топ с длинными рукавами."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "longsleeve_croptop"
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/underwear/shirt/longsleeve_croptop_female
 	name = "feminie longsleeve croptop"
-	desc = "A longsleeve croptop. This variation is made for females."
+	desc = "Укороченный топ с длинными рукавами. Этот вариант создан для женщин."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "longsleeve_croptop_female"
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/underwear/shirt/formalshirt
 	name = "formal shirt"
-	desc = "A formal shirt."
+	desc = "Строгая рубашка."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "formalshirt"
@@ -110,7 +110,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_shirt
 	name = "polychromic shirt"
-	desc = "A polychromic shirt with long sleeves."
+	desc = "Полихромная рубашка с длинными рукавами."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_shirt"
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_lightshirt
 	name = "polychromic light shirt"
-	desc = "A light polychromic shirt without long sleeves."
+	desc = "Легкая полихромная рубашка без длинных рукавов."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_lightshirt"
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/underwear/shirt/formalshirt_light
 	name = "light formal shirt"
-	desc = "A light formal shirt without sleeves."
+	desc = "Легкая строгая рубашка без рукавов."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "formalshirt_light"
@@ -147,7 +147,7 @@
 /obj/item/clothing/underwear/shirt/transparent_top
 	slot_flags = ITEM_SLOT_TOP
 	name = "transparent top"
-	desc = "A transparent top, made for concubines and belly dancers!"
+	desc = "Прозрачный топ для наложниц и исполнительниц танца живота!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "transparent_top"
@@ -156,7 +156,7 @@
 /obj/item/clothing/underwear/shirt/poly_corset
 	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic corset"
-	desc = "A polychromic corset. Nanotrasen is not resposible for any organ damage."
+	desc = "Полихромный корсет. НаноТрейзен не несет ответственности за повреждение органов."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_corset"
@@ -170,7 +170,7 @@
 
 /obj/item/clothing/underwear/shirt/revealing_shirt
 	name = "revealing shirt"
-	desc = "A sexy office uniform, that has a low cropped front to show off some chest, or bra."
+	desc = "Сексуальная офисная униформа с глубоким вырезом спереди, открывающим грудь или бюстгальтер."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "revealing_shirt"
@@ -180,7 +180,7 @@
 /obj/item/clothing/underwear/shirt/poly_shortertop
 	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic short top"
-	desc = "A short polychromic top."
+	desc = "Короткий полихромный топ."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_shortertop"
@@ -194,7 +194,7 @@
 
 /obj/item/clothing/underwear/shirt/formalshirt_thin
 	name = "thin formal shirt"
-	desc = "A formal shirt made out of thin material."
+	desc = "Деловая рубашка из тонкого материала."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "formalshirt_thin"
@@ -203,7 +203,7 @@
 /obj/item/clothing/underwear/shirt/poly_mesh
 	slot_flags = ITEM_SLOT_TOP
 	name = "polychromic mesh top"
-	desc = "A transparent polychromic top made for those, who love to reveal their chest with style. Great with pantyhose!"
+	desc = "Прозрачный полихромный топ для тех, кто любит стильно обнажать грудь. Отлично сочетается с колготками!"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_mesh"
@@ -217,7 +217,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_sweater
 	name = "polychromic sweater"
-	desc = "A polychromic sweater."
+	desc = "Полихромный свитер."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_sweater"
@@ -266,7 +266,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_sweater_shoulderless
 	name = "shoulderless polychromic sweater"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_sweater_shoulderless"
@@ -315,7 +315,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_sweater_shoulderlessalt
 	name = "shoulderless polychromic sweater alt"
-	desc = "A polychromic sweater made for the girls, who like to flash their shoulders."
+	desc = "Полихромный свитер для девушек, которые любят оголять плечи."
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_sweater_shoulderlessalt"
@@ -364,7 +364,7 @@
 
 /obj/item/clothing/underwear/shirt/poly_keyholesweater
 	name = "polychromic keyhole sweater"
-	desc = "What is the point of this, anyway?"
+	desc = "Какой вообще в этом смысл?"
 	icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	icon_state = "poly_keyholesweater"

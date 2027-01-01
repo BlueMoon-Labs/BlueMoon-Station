@@ -11,7 +11,7 @@
 
 /obj/item/implant/radio/antenna
 	name = "internal antenna organ"
-	desc = "The internal organ part of the antenna. Science has not yet given it a good name."
+	desc = "Внутренняя часть органа-антенны. Наука ещё не придумала ей подходящего названия."
 	icon = 'icons/obj/radio.dmi'//maybe make a unique sprite later. not important
 	icon_state = "walkietalkie"
 
@@ -54,7 +54,7 @@
 
 /obj/effect/proc_holder/spell/targeted/mindread
 	name = "Mindread"
-	desc = "Read the target's mind."
+	desc = "Прочитайте мысли цели."
 	charge_max = 300
 	range = 7
 	clothes_req = FALSE

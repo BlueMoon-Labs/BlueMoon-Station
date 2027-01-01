@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/widow
 	name = "Widow of Terror"
-	desc = "An ominous-looking spider, black as the darkest night. It has merciless eyes, and a blood-red hourglass pattern on its back."
+	desc = "Зловещий паук, черный, как самая темная ночь. У него безжалостные глаза и кроваво-красный узор в виде песочных часов на спине."
 	ai_target_method = TS_DAMAGE_POISON
 	icon_state = "terror_widow"
 	icon_living = "terror_widow"
@@ -57,7 +57,7 @@
 
 /obj/structure/spider/terrorweb/widow
 	name = "sinister web"
-	desc = "This web has beads of a dark fluid on its strands."
+	desc = "На нитях этой паутины есть капли темной жидкости."
 
 /obj/structure/spider/terrorweb/black/web_special_ability(mob/living/carbon/C)
 	if(istype(C))

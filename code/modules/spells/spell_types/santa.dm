@@ -1,7 +1,7 @@
 //Santa spells!
 /obj/effect/proc_holder/spell/aoe_turf/conjure/presents
 	name = "Conjure Presents!"
-	desc = "This spell lets you reach into S-space and retrieve presents! Yay!"
+	desc = "Это заклинание позволяет вам проникнуть в S-пространство и забрать подарки! Ура!"
 	school = "santa"
 	charge_max = 600
 	clothes_req = NONE

@@ -2,7 +2,7 @@
 	name = "display case"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "glassbox"
-	desc = "A display case for prized possessions."
+	desc = "Витрина для ценных вещей."
 	density = TRUE
 	anchored = TRUE
 	resistance_flags = ACID_PROOF
@@ -207,7 +207,7 @@
 	anchored = TRUE
 	density = FALSE
 	name = "display case chassis"
-	desc = "The wooden base of a display case."
+	desc = "Деревянное основание витрины."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "glassbox_chassis"
 	var/obj/item/electronics/airlock/electronics
@@ -257,19 +257,19 @@
 
 /obj/structure/displaycase/labcage
 	name = "lab cage"
-	desc = "A glass lab container for storing interesting creatures."
+	desc = "Стеклянный лабораторный контейнер для хранения интересных существ."
 	start_showpiece_type = /obj/item/clothing/mask/facehugger/lamarr
 	req_access = list(ACCESS_RD)
 
 /obj/structure/displaycase/clown
-	desc = "In the event of clown, honk glass."
+	desc = "В случае появления клоуна — прохонкайте стекло."
 	alert = TRUE
 	start_showpiece_type = /obj/item/bikehorn
 	req_access = list(ACCESS_CENT_GENERAL)
 
 /obj/structure/displaycase/trophy
 	name = "trophy display case"
-	desc = "Store your trophies of accomplishment in here, and they will stay forever."
+	desc = "Храните здесь свои трофеи достижений, и они останутся навсегда."
 	var/placer_key = ""
 	var/added_roundstart = TRUE
 	var/is_locked = TRUE
@@ -360,7 +360,7 @@
 
 /obj/item/key/displaycase
 	name = "display case key"
-	desc = "The key to the curator's display cases."
+	desc = "Ключ от кураторской витрины."
 
 /obj/item/showpiece_dummy
 	name = "Cheap Replica"
@@ -377,7 +377,7 @@
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "laserbox"
 	custom_glass_overlay = TRUE
-	desc = "A display case with an ID-card swiper. Use your ID to purchase the contents."
+	desc = "Витрина со считывателем ID-карт. Используйте свою ID-карту для покупки содержимого."
 	density = FALSE
 	max_integrity = 100
 	req_access = null
@@ -565,5 +565,5 @@
 		trigger_alarm() //In case it's given an alarm anyway.
 
 /obj/structure/displaycase/forsale/kitchen
-	desc = "A display case with an ID-card swiper. Use your ID to purchase the contents. Meant for the bartender and chef."
+	desc = "Витрина со считывателем ID-карт. Используйте свою ID-карту для покупки содержимого. Предназначена для бармена и шеф-повара."
 	req_one_access = list(ACCESS_KITCHEN, ACCESS_BAR)

@@ -13,7 +13,7 @@
 //Capacitors
 /datum/design/basic_capacitor
 	name = "Basic Capacitor"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "basic_capacitor"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/glass = 100)
@@ -24,7 +24,7 @@
 
 /datum/design/adv_capacitor
 	name = "Advanced Capacitor"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "adv_capacitor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 150, /datum/material/glass = 150)
@@ -35,7 +35,7 @@
 
 /datum/design/super_capacitor
 	name = "Super Capacitor"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "super_capacitor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 200, /datum/material/gold = 100)
@@ -46,7 +46,7 @@
 
 /datum/design/quadratic_capacitor
 	name = "Quadratic Capacitor"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "quadratic_capacitor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 200, /datum/material/gold = 100, /datum/material/diamond = 100)
@@ -58,7 +58,7 @@
 //Scanning modules
 /datum/design/basic_scanning
 	name = "Basic Scanning Module"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "basic_scanning"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/glass = 50)
@@ -69,7 +69,7 @@
 
 /datum/design/adv_scanning
 	name = "Advanced Scanning Module"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "adv_scanning"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 150, /datum/material/glass = 100)
@@ -80,7 +80,7 @@
 
 /datum/design/phasic_scanning
 	name = "Phasic Scanning Module"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "phasic_scanning"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 150, /datum/material/silver = 60)
@@ -91,7 +91,7 @@
 
 /datum/design/triphasic_scanning
 	name = "Triphasic Scanning Module"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "triphasic_scanning"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 200, /datum/material/diamond = 30, /datum/material/bluespace = 30)
@@ -103,7 +103,7 @@
 //Maipulators
 /datum/design/micro_mani
 	name = "Micro Manipulator"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "micro_mani"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 100)
@@ -114,7 +114,7 @@
 
 /datum/design/nano_mani
 	name = "Nano Manipulator"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "nano_mani"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 150)
@@ -125,7 +125,7 @@
 
 /datum/design/pico_mani
 	name = "Pico Manipulator"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "pico_mani"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200)
@@ -136,7 +136,7 @@
 
 /datum/design/femto_mani
 	name = "Femto Manipulator"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "femto_mani"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/diamond = 30, /datum/material/titanium = 30)
@@ -148,7 +148,7 @@
 //Micro-lasers
 /datum/design/basic_micro_laser
 	name = "Basic Micro-Laser"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "basic_micro_laser"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/glass = 50)
@@ -159,7 +159,7 @@
 
 /datum/design/high_micro_laser
 	name = "High-Power Micro-Laser"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "high_micro_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 150, /datum/material/glass = 100)
@@ -170,7 +170,7 @@
 
 /datum/design/ultra_micro_laser
 	name = "Ultra-High-Power Micro-Laser"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "ultra_micro_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 150, /datum/material/uranium = 60)
@@ -181,7 +181,7 @@
 
 /datum/design/quadultra_micro_laser
 	name = "Quad-Ultra Micro-Laser"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "quadultra_micro_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200, /datum/material/glass = 200, /datum/material/uranium = 100, /datum/material/diamond = 60)
@@ -193,7 +193,7 @@
 // Matter Bins
 /datum/design/basic_matter_bin
 	name = "Basic Matter Bin"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "basic_matter_bin"
 	build_type = PROTOLATHE | AUTOLATHE
 	materials = list(/datum/material/iron = 100)
@@ -204,7 +204,7 @@
 
 /datum/design/adv_matter_bin
 	name = "Advanced Matter Bin"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "adv_matter_bin"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 150)
@@ -215,7 +215,7 @@
 
 /datum/design/super_matter_bin
 	name = "Super Matter Bin"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "super_matter_bin"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 200)
@@ -226,7 +226,7 @@
 
 /datum/design/bluespace_matter_bin
 	name = "Bluespace Matter Bin"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "bluespace_matter_bin"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 250, /datum/material/diamond = 100, /datum/material/bluespace = 100)
@@ -238,7 +238,7 @@
 //T-Comms devices
 /datum/design/subspace_ansible
 	name = "Subspace Ansible"
-	desc = "A compact module capable of sensing extradimensional activity."
+	desc = "Компактный модуль, способный воспринимать внепространственную активность."
 	id = "s-ansible"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/silver = 100)
@@ -248,7 +248,7 @@
 
 /datum/design/hyperwave_filter
 	name = "Hyperwave Filter"
-	desc = "A tiny device capable of filtering and converting super-intense radiowaves."
+	desc = "Крошечное устройство, способное фильтровать и преобразовывать сверхинтенсивные радиоволны."
 	id = "s-filter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/silver = 100)
@@ -258,7 +258,7 @@
 
 /datum/design/subspace_amplifier
 	name = "Subspace Amplifier"
-	desc = "A compact micro-machine capable of amplifying weak subspace transmissions."
+	desc = "Компактная микромашина, способная усиливать слабые подпространственные передачи."
 	id = "s-amplifier"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/gold = 100, /datum/material/uranium = 100)
@@ -268,7 +268,7 @@
 
 /datum/design/subspace_treatment
 	name = "Subspace Treatment Disk"
-	desc = "A compact micro-machine capable of stretching out hyper-compressed radio waves."
+	desc = "Компактная микромашина, способная растягивать сверхсжатые радиоволны."
 	id = "s-treatment"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/silver = 200)
@@ -278,7 +278,7 @@
 
 /datum/design/subspace_analyzer
 	name = "Subspace Wavelength Analyzer"
-	desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	id = "s-analyzer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 100, /datum/material/gold = 100)
@@ -288,7 +288,7 @@
 
 /datum/design/subspace_crystal
 	name = "Ansible Crystal"
-	desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths."
+	desc = "Сложный анализатор, способный исследовать загадочные подпространственные волны."
 	id = "s-crystal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 800, /datum/material/silver = 100, /datum/material/gold = 100)
@@ -298,7 +298,7 @@
 
 /datum/design/subspace_transmitter
 	name = "Subspace Transmitter"
-	desc = "A large piece of equipment used to open a window into the subspace dimension."
+	desc = "Крупное устройство для открытия окна в подпространственное измерение."
 	id = "s-transmitter"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 100, /datum/material/silver = 100, /datum/material/uranium = 100)

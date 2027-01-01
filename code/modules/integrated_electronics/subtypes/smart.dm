@@ -3,7 +3,7 @@
 
 /obj/item/integrated_circuit/smart/basic_pathfinder
 	name = "basic pathfinder"
-	desc = "This complex circuit is able to determine what direction a given target is."
+	desc = "Эта сложная схема способна определить, в каком направлении находится данная цель."
 	extended_desc = "This circuit uses a miniturized integrated camera to determine where the target is. If the machine \
 	cannot see the target, it will not be able to calculate the correct direction."
 	icon_state = "numberpad"
@@ -38,7 +38,7 @@
 
 /obj/item/integrated_circuit/smart/coord_basic_pathfinder
 	name = "coordinate pathfinder"
-	desc = "This complex circuit is able to determine what direction a given target is."
+	desc = "Эта сложная схема способна определить, в каком направлении находится данная цель."
 	extended_desc = "This circuit uses absolute coordinates to determine where the target is. If the machine \
 	cannot see the target, it will not be able to calculate the correct direction. \
 	This circuit will only work while inside an assembly."
@@ -74,7 +74,7 @@
 
 /obj/item/integrated_circuit/smart/advanced_pathfinder
 	name = "advanced pathfinder"
-	desc = "This circuit uses a complex processor for long-range pathfinding."
+	desc = "Эта схема использует сложный процессор для поиска пути на большом расстоянии."
 	extended_desc = "This circuit uses absolute coordinates to find its target. A path will be generated to the target, taking obstacles into account, \
 	and pathing around any instances of said input. The passkey provided from a card reader is used to calculate a valid path through airlocks."
 	icon_state = "numberpad"
@@ -134,7 +134,7 @@
 // - MMI Tank - //
 /obj/item/integrated_circuit/input/mmi_tank
 	name = "man-machine interface tank"
-	desc = "This circuit is just a jar filled with an artificial liquid mimicking the cerebrospinal fluid."
+	desc = "Эта схема — всего лишь банка с искусственным аналогом спинномозговой жидкости."
 	extended_desc = "This jar can hold 1 man-machine interface and let it take control of some basic functions of the assembly."
 	complexity = 60
 	inputs = list("laws" = IC_PINTYPE_LIST)
@@ -265,7 +265,7 @@
 // - pAI connector circuit - //
 /obj/item/integrated_circuit/input/pAI_connector
 	name = "pAI connector circuit"
-	desc = "This circuit lets you fit in a personal artificial intelligence to give it some form of control over the bot."
+	desc = "Эта схема позволяет вам установить персональный искусственный интеллект, чтобы дать ему некоторую форму контроля над ботом."
 	extended_desc = "You can wire various functions to it."
 	complexity = 60
 	inputs = list("laws" = IC_PINTYPE_LIST)

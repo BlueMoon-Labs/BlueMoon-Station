@@ -1,6 +1,6 @@
 /obj/item/wirecutters/makeshift
 	name = "Makeshift Wirecutters"
-	desc = "It's two metal rods hammered flat with cables holding them together."
+	desc = "Два расплющенных молотком металлических стержня, скреплённых кабелями."
 	icon = 'modular_sand/icons/obj/tools.dmi'
 	icon_state = "cutters"
 	random_color = FALSE

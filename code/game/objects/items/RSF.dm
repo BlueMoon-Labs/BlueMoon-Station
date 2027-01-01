@@ -6,7 +6,7 @@ RSF
 /obj/item/rsf
 	armor_type = /datum/armor/none
 	name = "\improper Rapid-Service-Fabricator"
-	desc = "A device used to rapidly deploy service items."
+	desc = "Устройство для быстрого создания предметов для обслуживающего персонала."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "rsf"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -110,7 +110,7 @@ RSF
 
 /obj/item/cookiesynth
 	name = "Cookie Synthesizer"
-	desc = "A self-recharging device used to rapidly deploy cookies."
+	desc = "Самозаряжающееся устройство для быстрого создания печенья."
 	icon = 'icons/obj/tools.dmi'
 	icon_state = "rsf"
 	lefthand_file = 'icons/mob/inhands/equipment/tools_lefthand.dmi'

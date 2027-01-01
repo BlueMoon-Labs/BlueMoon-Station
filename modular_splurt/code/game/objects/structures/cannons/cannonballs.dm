@@ -1,6 +1,6 @@
 /obj/item/stack/cannonball
 	name = "cannonballs"
-	desc = "A stack of heavy plasteel cannonballs. Gunnery for the space age!"
+	desc = "Стопка тяжелых пластальных ядер. Артиллерийское дело космической эры!"
 	icon = 'modular_splurt/icons/obj/stack_objects.dmi'
 	icon_state = "cannonballs"
 	max_amount = 14
@@ -25,7 +25,7 @@
 /obj/item/stack/cannonball/shellball
 	name = "explosive shellballs"
 	singular_name = "explosive shellball"
-	desc = "An explosive anti-material and counter-battery projectile cannonball. Makes great work out of any wall, for easy entrances."
+	desc = "Разрывное пушечное ядро для поражения техники и контрбатарейной стрельбы. Отлично разносит стены, позволяя легко попасть внутрь."
 	color = "#FF0000"
 	merge_type = /obj/item/stack/cannonball/shellball
 	projectile_type = /obj/item/projectile/bullet/cannonball/explosive
@@ -40,7 +40,7 @@
 	name = "malfunction shots"
 	singular_name = "malfunction shot"
 	icon_state = "emp_cannonballs"
-	desc = "A shot filled with two chambers that combine on impact, creating a chemical EMP. What does any of that mean? Who knows. Modern piracy really lost its soul with these newfangled things."
+	desc = "Снаряд с двумя камерами, содержимое которых смешивается при ударе, создавая химический ЭМИ. Что всё это значит? Кто знает. С этими новомодными штуками современное пиратство совсем потеряло душу."
 	max_amount = 4
 	merge_type = /obj/item/stack/cannonball/emp
 	projectile_type = /obj/item/projectile/bullet/cannonball/emp
@@ -48,7 +48,7 @@
 /obj/item/stack/cannonball/the_big_one
 	name = "\"The Biggest Ones\""
 	singular_name = "\"The Biggest One\""
-	desc = "An insane amount of explosives jammed into a massive cannonball. The last cannonball you'll ever fire in a fight, mostly because there'll be nothing left to shoot at afterwards."
+	desc = "Безумное количество взрывчатки, запихнутое в массивное пушечное ядро. Последнее ядро, которым вы выстрелите в бою, главным образом потому, что после этого стрелять будет не во что."
 	max_amount = 5
 	icon_state = "biggest_cannonballs"
 	merge_type = /obj/item/stack/cannonball/the_big_one
@@ -60,7 +60,7 @@
 /obj/item/stack/cannonball/trashball
 	name = "trashballs"
 	singular_name = "trashball"
-	desc = "A clump of tightly packed garbage. It'll work as a cannonball, but it may be unhealthy to actually put this in a real cannon."
+	desc = "Кучка плотно упакованного мусора. Он будет работать как пушечное ядро, но помещать его в настоящую пушку может быть вредно для здоровья."
 	max_amount = 4
 	icon_state = "trashballs"
 	merge_type = /obj/item/stack/cannonball/trashball

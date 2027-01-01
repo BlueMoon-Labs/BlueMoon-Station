@@ -133,7 +133,7 @@
 
 /obj/item/clockwork/component/replicant_alloy/replication_plate
 	name = "replication plate"
-	desc = "A flat, heavy disc of metal with a triangular formation on its surface."
+	desc = "Плоский, тяжелый металлический диск с треугольным образованием на поверхности."
 	clockwork_desc = "The replication plate from a tinkerer's daemon."
 	icon_state = "replication_plate"
 	cultist_message = "The plate shudders in your hands, as though trying to get away."
@@ -143,7 +143,7 @@
 
 /obj/item/clockwork/component/hierophant_ansible
 	name = "hierophant ansible"
-	desc = "Some sort of transmitter? It seems as though it's trying to say something."
+	desc = "Какой-то передатчик? Кажется, будто он пытается что-то сказать."
 	icon_state = "hierophant_ansible"
 	component_id = HIEROPHANT_ANSIBLE
 	cultist_message = "\"Gur obff fnlf vg'f abg ntnvafg gur ehyrf gb-xvyy lbh.\""

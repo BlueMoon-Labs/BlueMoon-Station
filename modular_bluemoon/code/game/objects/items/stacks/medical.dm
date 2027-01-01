@@ -128,7 +128,7 @@
 
 /obj/item/stack/medical/fracture_kit/cms
 	name = "CMS kit"
-	desc = "Central Nervous System emergency kit. Compact and fast, but harsh on the nerves. Causes severe disorientation without painkillers."
+	desc = "Набор экстренной помощи центральной нервной системе. Компактный и быстродействующий, но сильно нагружает нервы. Без обезболивающих вызывает сильную дезориентацию."
 	icon_state = "cms"
 	w_class = WEIGHT_CLASS_SMALL
 	amount = 4
@@ -141,7 +141,7 @@
 
 /obj/item/stack/medical/fracture_kit/surv12
 	name = "Surv12 kit"
-	desc = "Survival-12 emergency fracture kit. Bulky and slow to apply, but gentler on the nervous system."
+	desc = "Набор экстренной помощи при переломах Survival-12. Громоздкий и требует времени для применения, зато более щадящий для нервной системы."
 	icon_state = "surv-12"
 	w_class = WEIGHT_CLASS_NORMAL
 	amount = 12

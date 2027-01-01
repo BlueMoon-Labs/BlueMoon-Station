@@ -872,7 +872,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/microwave{
 	broken = 1;
-	desc = "No longer cooks and boils stuff."
+	desc = "Больше не готовит и не кипятит всякое."
 	},
 /turf/open/floor/plasteel,
 /area/virtual_domain)

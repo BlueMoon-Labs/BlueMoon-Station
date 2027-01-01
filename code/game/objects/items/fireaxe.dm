@@ -6,7 +6,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/axes_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/axes_righthand.dmi'
 	name = "fire axe"
-	desc = "Truly, the weapon of a madman. Who would think to fight fire with an axe?"
+	desc = "Воистину, оружие безумца. Кому придет в голову тушить огонь топором?"
 	force = 5
 	throwforce = 15
 	armour_penetration = MELEE_AP_ANTAGONIST
@@ -69,7 +69,7 @@
 /obj/item/fireaxe/boneaxe  // Blatant imitation of the fireaxe, but made out of bone.
 	icon_state = "bone_axe0"
 	name = "bone axe"
-	desc = "A large, vicious axe crafted out of several sharpened bone plates and crudely tied together. Made of monsters, by killing monsters, for killing monsters."
+	desc = "Большой свирепый топор из нескольких заточенных костяных пластин, грубо связанных вместе. Сделан из монстров, путём убийства монстров, для убийства монстров."
 
 /obj/item/fireaxe/boneaxe/update_icon_state()
 	icon_state = "bone_axe0"
@@ -81,7 +81,7 @@
 /obj/item/fireaxe/boneaxe/ShisHar  //An artifact of the Ashwalker tribe, one of a kind.
 	icon_state = "bonemetal_axe0"
 	name = "ShisHar"
-	desc = "Forged from Lavalands depths, this axe slays only intelligent beings."
+	desc = "Этот топор, выкованный в глубинах Лаваленда, убивает только разумных существ."
 
 /obj/item/fireaxe/boneaxe/ShisHar/ComponentInitialize()
 	. = ..()
@@ -112,7 +112,7 @@
 	AddComponent(/datum/component/two_handed, force_unwielded=8, force_wielded=38, icon_wielded="metalh2_axe1")
 
 /obj/item/fireaxe/energized
-	desc = "Someone with a love for fire axes decided to turn this one into a high-powered energy weapon. Seems excessive."
+	desc = "Любитель пожарных топоров решил превратить этот экземпляр в мощное энергетическое оружие. Кажется перебором."
 	armour_penetration = MELEE_AP_EXCLUSIVE
 	icon_state = "fireaxe_old0"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
@@ -154,7 +154,7 @@
 // boarding axe - оружие варлорда пиратов
 /obj/item/fireaxe/boardingaxe
 	name = "boarding axe"
-	desc = "A hulking cleaver that feels like a burden just looking at it. Seems excellent at halving obstacles like windows, airlocks, barricades and people."
+	desc = "Огромный тесак, от одного взгляда на который ощущается его тяжесть. Кажется, отлично разрубает надвое такие препятствия, как окна, шлюзы, баррикады и люди."
 	icon_state = "boarding_axe0"
 	throwforce = 25
 	armour_penetration = MELEE_AP_EXCLUSIVE

@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/derringer
 	name = "\improper .38 Derringer"
-	desc = "A easily concealable derringer. Uses .38 ammo"
+	desc = "Легко скрываемый дерринджер. Использует патроны .38"
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "derringer"
 	flags_1 = CONDUCT_1
@@ -69,20 +69,20 @@
 
 /obj/item/gun/ballistic/derringer/traitor
 	name = "\improper .357 Syndicate Derringer"
-	desc = "An easily concealable derriger, if not for the bright red and black. Uses .357 ammo"
+	desc = "Дерринджер, который было бы легко скрыть, если бы не ярко-красная и чёрная расцветка. Использует патроны .357."
 	icon_state = "derringer_syndie"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/a357
 
 /obj/item/gun/ballistic/derringer/gold
 	name = "\improper Golden Derringer"
-	desc = "The golden sheen is somewhat counterintuitive as a stealth weapon, but it looks cool. Uses .357 ammo"
+	desc = "Золотой блеск не слишком уместен для скрытного оружия, зато выглядит круто. Использует патроны .357."
 	icon_state = "derringer_gold"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/a357
 	fire_sound = 'sound/weapons/resonator_blast.ogg'
 
 /obj/item/gun/ballistic/derringer/nukeop
 	name = "\improper Gunslinger's Derringer"
-	desc = "Sandalwood grip, wellkempt blue-grey steel barrels, and a crash like thunder itself. Uses the exceedingly rare 45-70 Govt. ammo"
+	desc = "Рукоятка из сандалового дерева, ухоженные серо-голубые стальные стволы и грохот, подобный грому. Использует чрезвычайно редкие патроны 45-70 Govt."
 	icon_state = "derringer"
 	mag_type = /obj/item/ammo_box/magazine/internal/derringer/g4570
 	fire_sound = 'sound/weapons/gunshotshotgunshot.ogg'

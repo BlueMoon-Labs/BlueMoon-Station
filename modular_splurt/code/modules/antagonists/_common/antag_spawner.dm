@@ -1,7 +1,7 @@
 //////SLAVER BORG
 /obj/item/antag_spawner/slaver_borg
 	name = "slaver cyborg teleporter"
-	desc = "A single-use teleporter designed to quickly reinforce operatives in the field."
+	desc = "Одноразовый телепорт, предназначенный для быстрого подкрепления оперативников на местах."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "locator"
 	var/borg_to_spawn

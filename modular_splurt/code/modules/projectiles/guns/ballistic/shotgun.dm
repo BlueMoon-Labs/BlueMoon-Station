@@ -4,7 +4,7 @@
 /obj/item/gun/ballistic/shotgun/shorty //for spawn in the armory
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	name = "super shorty shotgun"
-	desc = "A sturdy shotgun with a short magazine, design to be compact and portable at the cost of ammunition capacity."
+	desc = "Прочное ружьё с коротким магазином: компактность и удобство переноски достигнуты за счёт уменьшенной вместимости магазина."
 	icon_state = "shortshotgun"
 	fire_delay = 5
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/supershort
@@ -14,7 +14,7 @@
 
 /obj/item/gun/ballistic/revolver/doublebarrel/sawn //a dedicated sawn off shotgun for crates and what not
 	name = "sawn-off double-barreled shotgun"
-	desc = "Omar's coming!"
+	desc = "Омар идет!"
 	icon_state = "dshotgun-sawn"
 	item_state = "dshotgun-sawn"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -37,7 +37,7 @@
 
 /obj/item/gun/ballistic/shotgun/huntingrifle
 	name = "cheap hunting rifle (.308)"
-	desc = "A cheap hunting rifle chambered .308."
+	desc = "Дешевая охотничья винтовка под патрон .308."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "308"
 	item_state = "308"
@@ -65,7 +65,7 @@
 
 /obj/item/gun/ballistic/shotgun/varmintrifle
 	name = "cheap varmint rifle (.22)"
-	desc = "A cheap varmint rifle chambered in .22 Long rifle. It has a nonremovable magazine"
+	desc = "Дешёвая винтовка для охоты на мелких вредителей под патрон .22 Long Rifle. Имеет несъёмный магазин."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "varmint_rifle"
 	item_state = "varmintrifle"
@@ -96,8 +96,8 @@
 
 /obj/item/gun/ballistic/shotgun/brush2
 	name = "brush gun (.45 Long)"
-	desc = "While lever-actions have been horribly out of date for hundreds of years now, \
-	putting a nicely sized hole in a man-sized target with a .45 Long round has stayed relatively timeless."
+	desc = "Хотя ружья с рычажным затвором безнадёжно устарели ещё сотни лет назад, \
+	возможность проделать приличную дыру в мишени размером с человека пулей .45 Long остаётся актуальной во все времена."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "brushgun"
 	item_state = "leveraction"
@@ -120,7 +120,7 @@
 
 /obj/item/gun/ballistic/automatic/rrcshotgun
 	name = "RRC Shotgun"
-	desc = "The rapid response combat shotgun is the perfect answer for the old dilema 'how many people can you kill in a corridor using a single burst', ps. shells are cosmetic only."
+	desc = "Боевой дробовик быстрого реагирования — идеальный ответ на извечный вопрос: «Сколько человек можно убить в коридоре одной очередью?» P.S. Патроны на корпусе — лишь украшение."
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "eshotgunr"
 	item_state = "eshotgr"
@@ -136,7 +136,7 @@
 
 /obj/item/gun/ballistic/shotgun/eshotgun
 	name = "Energy Shotgun"
-	desc = "Look, the 'energy' part was just to boost sales, but it looks hella cool doesn't?."
+	desc = "Послушайте, «энергетическая» часть была просто для увеличения продаж, но выглядит это чертовски круто, не так ли?"
 	icon = 'modular_splurt/icons/obj/guns/vhariik.dmi'
 	icon_state = "eshotgun"
 	item_state = "eshotg"
@@ -150,7 +150,7 @@
 
 /obj/item/gun/ballistic/shotgun/hunting
 	name = "cheap hunting shotgun"
-	desc = "A cheap hunting shotgun."
+	desc = "Дешевое охотничье ружье."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "hunting"
 	item_state = "shotgun"
@@ -165,56 +165,56 @@
 
 /obj/item/gunpart/rifle308sotck
 	name = "hunting rifle stock"
-	desc = "a hunting rifle stock"
+	desc = "приклад охотничьей винтовки"
 	icon_state = "308stock"
 
 /obj/item/gunpart/rifle308barrel
 	name = "hunting rifle barrel assmebly"
-	desc = "a hunting rifle barrel and bolt"
+	desc = "ствол и затвор охотничьей винтовки"
 	icon_state = "308barrel"
 
 /obj/item/gunpart/riflevarmintsotck
 	name = "varmint rifle stock"
-	desc = "a varmit rifle stock"
+	desc = "приклад винтовки для охоты на мелких вредителей"
 	icon_state = "varmint_riflestock"
 
 /obj/item/gunpart/riflevarmintbarrel
 	name = "varmint rifle barrel assebmly"
-	desc = "a varmint rifle barrel and bolt"
+	desc = "ствол и затвор винтовки для охоты на мелких вредителей"
 	icon_state = "308barrel"
 
 /obj/item/gunpart/shotgunstock
 	name = "shotgun stock"
-	desc = "a shotgun stock for double barrel shotguns"
+	desc = "приклад для двуствольных ружей"
 
 /obj/item/gunpart/shotgunbarrel
 	name = "double barrel shotgun assembly"
-	desc = "a double barrel shotgun assembly"
+	desc = "сборка двуствольного ружья"
 	icon_state = "shotbarrel"
 
 /obj/item/gunpart/shotgunbarrelsawn
 	name = "sawn double barrel shotgun assembly"
-	desc = "a pre-sawn double barrel shotgun assembly"
+	desc = "заготовка обреза двуствольного ружья"
 	icon_state = "sawnshotbarrel"
 
 /obj/item/gunpart/riflebrush2stock
 	name = "brush gun furniture"
-	desc = "a brush gun stock and foregrip"
+	desc = "приклад и цевьё рычажного ружья"
 	icon_state = "brushgunstock"
 
 /obj/item/gunpart/riflebrush2barrel
 	name = "brush gun assembly"
-	desc = "a brush gun barrel and fire control assembly"
+	desc = "ствол и ударно-спусковой механизм рычажного ружья"
 	icon_state = "brushgunframe"
 
 /obj/item/gunpart/shotgunhutningstock
 	name = "hunting shotgun furniture"
-	desc = "a hunting shotgun stock and foregrip"
+	desc = "приклад и цевье охотничьего ружья"
 	icon_state = "huntingstock"
 
 /obj/item/gunpart/shotgunhutningbarrel
 	name = "hunting shotgun assembly"
-	desc = "a hunting shotgun barrel and fire control assembly"
+	desc = "ствол охотничьего ружья и ударно-спусковой механизм"
 	icon_state = "huntingframe"
 
 /datum/crafting_recipe/riflehuntingassemble

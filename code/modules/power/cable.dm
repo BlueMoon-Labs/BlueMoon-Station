@@ -37,7 +37,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 /obj/structure/cable
 	name = "power cable"
-	desc = "A flexible, superconducting insulated cable for heavy-duty power transfer."
+	desc = "Гибкий изолированный сверхпроводящий кабель для передачи больших мощностей."
 	icon = 'icons/obj/power_cond/cables.dmi'
 	icon_state = "0-1"
 	level = 1 //is underfloor
@@ -511,7 +511,7 @@ GLOBAL_LIST_EMPTY(cable_cut_ends)
 	amount = MAXCOIL
 	merge_type = /obj/item/stack/cable_coil // This is here to let its children merge between themselves
 	color = "red"
-	desc = "A coil of insulated power cable."
+	desc = "Моток изолированного силового кабеля."
 	throwforce = 0
 	w_class = WEIGHT_CLASS_SMALL
 	throw_speed = 3

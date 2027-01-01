@@ -5,7 +5,7 @@ Chilling extracts:
 */
 /obj/item/slimecross/chilling
 	name = "chilling extract"
-	desc = "It's cold to the touch, as if frozen solid."
+	desc = "На ощупь холодный, как будто замороженный."
 	effect = "chilling"
 	icon_state = "chilling"
 	var/list/allies

@@ -1436,7 +1436,7 @@
 /area/awaymission/BMPship/Aft)
 "ea" = (
 /obj/machinery/power/smes/magical{
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit.";
+	desc = "Сверхпроводящий магнитный накопитель энергии (СМЕС) большой емкости.";
 	name = "power storage unit"
 	},
 /obj/structure/cable{
@@ -1772,7 +1772,7 @@
 /area/awaymission/BMPship/Aft)
 "eQ" = (
 /obj/machinery/power/smes/magical{
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit.";
+	desc = "Сверхпроводящий магнитный накопитель энергии (СМЕС) большой емкости.";
 	name = "power storage unit"
 	},
 /obj/structure/cable,

@@ -1,7 +1,7 @@
 ///We take a constant input of reagents, and produce a pill once a set volume is reached
 /obj/machinery/plumbing/pill_press
 	name = "chemical press"
-	desc = "A press that makes pills, patches and bottles."
+	desc = "Пресс для изготовления таблеток, пластырей и флаконов."
 	icon_state = "pill_press"
 	///maximum size of a pill
 	var/max_pill_volume = 50
@@ -61,7 +61,7 @@
 			else
 				P.icon_state = "pill[pill_number]"
 			if(P.icon_state == "pill4") //mirrored from chem masters
-				P.desc = "A tablet or capsule, but not just any, a red one, one taken by the ones not scared of knowledge, freedom, uncertainty and the brutal truths of reality."
+				P.desc = "Таблетка или капсула, но не какая-нибудь, а красная, которую принимают те, кто не боится знаний, свободы, неопределенности и жестоких истин реальности."
 		else if (product == "patch")
 			var/obj/item/reagent_containers/pill/patch/P = new(src)
 			reagents.trans_to(P, current_volume)

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/pet/bumbles
 	name = "Bumbles"
-	desc = "Bumbles, the very humble bumblebee."
+	desc = "Бамблс, очень скромный шмель."
 	icon_state = "bumbles"
 	icon_living = "bumbles"
 	icon_dead = "bumbles_dead"

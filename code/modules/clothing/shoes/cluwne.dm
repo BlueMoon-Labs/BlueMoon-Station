@@ -1,5 +1,5 @@
 /obj/item/clothing/shoes/clown_shoes/cluwne
-	desc = "The prankster's standard-issue clowning shoes. Damn, they're huge!"
+	desc = "Стандартные клоунские туфли шутника. Блин, они огромные!"
 	name = "clown shoes"
 	icon_state = "cluwne"
 	item_state = "cluwne"

@@ -6,7 +6,7 @@
 
 /obj/item/book/codex_gigas
 	name = "\improper Codex Gigas"
-	desc = "A book documenting the nature of devils."
+	desc = "Книга, документирующая природу дьяволов."
 	icon_state ="demonomicon"
 	lefthand_file = 'icons/mob/inhands/misc/books_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/books_righthand.dmi'

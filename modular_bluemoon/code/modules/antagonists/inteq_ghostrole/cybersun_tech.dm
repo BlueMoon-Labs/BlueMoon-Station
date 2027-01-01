@@ -2,7 +2,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/cybersun
 	name = "Cybersun Hardsuit Helmet"
-	desc = "Prototype hardsuit helmet with experimental armor plates, protecting from laser-based weapons very well, while giving limited protection against anything else."
+	desc = "Прототип шлема-скафандра с экспериментальными броневыми пластинами, очень хорошо защищающий от лазерного оружия, но дающий ограниченную защиту от чего-либо еще."
 	icon = 'icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/head_muzzled.dmi'
@@ -18,7 +18,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/cybersun
 	name = "Cybersun Hardsuit"
-	desc = "Prototype hardsuit with experimental armor plates, protecting from laser-based weapons very well, while giving limited protection against anything else. Requires the user to activate the inner mechanism in order to unequip it, making it really difficult to take it off from somebody else."
+	desc = "Прототип скафандра с экспериментальными бронепластинами, отлично защищающий от лазерного оружия, но лишь ограниченно — от других угроз. Для снятия владелец должен активировать внутренний механизм, поэтому снять его с другого человека очень сложно."
 	icon = 'icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'icons/mob/clothing/suit_digi.dmi'

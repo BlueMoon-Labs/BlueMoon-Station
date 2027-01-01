@@ -66,7 +66,7 @@
 
 /obj/item/clothing/underwear/briefs/nano_suit
 	name = "Desert Nanosuit"
-	desc = "Comfortable underwear that hugs the entire body and protects from small particles. This is especially useful in deserts, where sand gets everywhere. Only for Catcrins!"
+	desc = "Комфортное нижнее белье, облегающее все тело и защищающее от мелких частиц. Это особенно полезно в пустынях, где песок попадает повсюду. Только для Каткринов!"
 	icon_state = "desert_nanosuit"
 	item_state = "desert_nanosuit"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/underwear.dmi'

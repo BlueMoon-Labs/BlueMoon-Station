@@ -1,6 +1,6 @@
 /obj/item/shuttle_smoothsail
 	name = "shuttle smooth sailing upgrade"
-	desc = "Used on a shuttle control console to make rides less jarring, which means you won't be getting thrown around the place.\n You won't even need to sit!"
+	desc = "Используется на консоли управления шаттлом, чтобы поездки были менее резкими, а это означает, что вас не будет швырять куда-то. \n Вам даже не придется сидеть!"
 	icon = 'icons/obj/module.dmi'
 	icon_state = "holodisk"
 	throw_speed = 1

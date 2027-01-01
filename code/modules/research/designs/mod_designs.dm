@@ -2,7 +2,7 @@
 
 /datum/design/mod_shell
 	name = "MOD Shell"
-	desc = "A 'Nakamura Engineering' designed shell for a Modular Suit."
+	desc = "Оболочка модульного костюма, разработанная компанией Nakamura Engineering."
 	id = "mod_shell"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 10000, /datum/material/plasma = 5000)
@@ -12,7 +12,7 @@
 
 /datum/design/mod_helmet
 	name = "MOD Helmet"
-	desc = "A 'Nakamura Engineering' designed helmet for a Modular Suit."
+	desc = "Шлем, разработанный компанией Nakamura Engineering для модульного костюма."
 	id = "mod_helmet"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)
@@ -22,7 +22,7 @@
 
 /datum/design/mod_chestplate
 	name = "MOD Chestplate"
-	desc = "A 'Nakamura Engineering' designed chestplate for a Modular Suit."
+	desc = "Нагрудник для модульного костюма, разработанный компанией Nakamura Engineering."
 	id = "mod_chestplate"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)
@@ -32,7 +32,7 @@
 
 /datum/design/mod_gauntlets
 	name = "MOD Gauntlets"
-	desc = "'Nakamura Engineering' designed gauntlets for a Modular Suit."
+	desc = "Рукавицы для модульного костюма, разработанные компанией Nakamura Engineering."
 	id = "mod_gauntlets"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)
@@ -42,7 +42,7 @@
 
 /datum/design/mod_boots
 	name = "MOD Boots"
-	desc = "'Nakamura Engineering' designed boots for a Modular Suit."
+	desc = "Ботинки для модульного костюма, разработанные компанией Nakamura Engineering."
 	id = "mod_boots"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 5000)
@@ -52,7 +52,7 @@
 
 /datum/design/mod_plating
 	name = "MOD External Plating"
-	desc = "External plating for a MODsuit."
+	desc = "Внешняя обшивка модкостюма."
 	id = "mod_plating_standard"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 3000, /datum/material/plasma = 1000)
@@ -67,7 +67,7 @@
 	. = ..()
 	var/obj/item/mod/construction/armor/armor_type = build_path
 	var/datum/mod_theme/theme = GLOB.mod_themes[initial(armor_type.theme)]
-	desc = "External plating for a MODsuit. [theme.desc]"
+	desc = "Внешняя обшивка модкостюма. [theme.desc]"
 
 /datum/design/mod_plating/engineering
 	name = "MOD Engineering Plating"
@@ -127,7 +127,7 @@
 
 /datum/design/mod_paint_kit
 	name = "MOD Paint Kit"
-	desc = "A paint kit for Modular Suits."
+	desc = "Набор покраски модульных костюмов."
 	id = "mod_paint_kit"
 	build_type = MECHFAB
 	materials = list(/datum/material/iron = 1000, /datum/material/plastic = 500)

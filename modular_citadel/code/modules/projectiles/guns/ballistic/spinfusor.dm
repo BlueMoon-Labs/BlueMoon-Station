@@ -13,7 +13,7 @@
 
 /obj/item/ammo_casing/caseless/spinfusor
 	name = "spinfusor disk"
-	desc = "A magnetic disk designed specifically for the Stormhammer magnetic cannon. Packs a punch."
+	desc = "Магнитный диск, разработанный специально для магнитной пушки «Грозовой Молот». Бьёт что надо."
 	projectile_type = /obj/item/projectile/bullet/spinfusor
 	caliber = "spinfusor"
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
@@ -31,7 +31,7 @@
 
 /obj/item/gun/ballistic/automatic/spinfusor
 	name = "Stormhammer Magnetic Cannon"
-	desc = "An innovative weapon utilizing mag-lev technology to spin up a magnetic fusor and launch it at extreme velocities."
+	desc = "Инновационное оружие, использующее технологию магнитной подвески для раскручивания магнитного фузора и запуска его на экстремальных скоростях."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "spinfusor"
 	item_state = "spinfusor"

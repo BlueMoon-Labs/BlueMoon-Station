@@ -27,7 +27,7 @@
 "p" = (
 /mob/living/simple_animal/mouse/brown{
 	name = "Rat King";
-	desc = "A rather well-fed rat lording it over a pizza."
+	desc = "Довольно упитанная крыса, господствующая над пиццей."
 	},
 /turf/open/floor/plating,
 /area/maintenance/aft/upper)

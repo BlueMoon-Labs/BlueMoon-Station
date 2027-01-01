@@ -1,6 +1,6 @@
 /obj/item/radio/headset/headset_cent/commander/alt/generic
 	name = "\improper bowman headset"
-	desc = "A headset for emergency response personnel. Protects ears from flashbangs."
+	desc = "Гарнитура для сотрудников служб экстренной помощи. Защищает уши от светошумовых гранат."
 	icon_state = "cent_headset_alt"
 	item_state = "cent_headset_alt"
 	bowman = TRUE
@@ -13,7 +13,7 @@
 
 /obj/item/clothing/suit/armor/vest/darkcarapace/debug
 	name = "Bluespace Tech"
-	desc = "A sleek piece of armour designed for Bluespace agents."
+	desc = "Изящный доспех для блюспейс-агентов."
 	icon = 'icons/obj/custom.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/custom_w.dmi'
 	icon_state = "darkcarapace"
@@ -24,20 +24,20 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/debug
 	name = "Bluespace Tech Helmet"
-	desc = "A specialised helmet for Bluespace agents."
+	desc = "Специализированный шлем для блюспейс агентов."
 	armor_type = /datum/armor/hardsuit_debug
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/debug
 	rig_superheavy_pull_slowdown = -1
 	name = "Bluespace Tech Hardsuit"
-	desc = "A specialised hardsuit for Bluespace agents."
+	desc = "Специализированный скафандр для блюспейс агентов."
 	armor_type = /datum/armor/hardsuit_debug
 	brc_mitigation_bonus = 30  // BLUEMOON ADD
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/debug
 
 /obj/item/storage/backpack/holding/duffel/debug
 	name = "Special Duffel Bag of Holding"
-	desc = "A special duffel bag that opens into a localized pocket of Blue Space."
+	desc = "Специальная спортивная сумка, открывающаяся в локальный блюспейс-карман."
 	icon_state = "holdingduffel"
 	item_state = "holdingduffel"
 

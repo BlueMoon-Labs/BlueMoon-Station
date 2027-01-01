@@ -1,6 +1,6 @@
 /atom/movable/screen/alert/status_effect/rainbow_protection
 	name = "Rainbow Protection"
-	desc = "You are defended from harm, but so are those you might seek to injure!"
+	desc = "Вы защищены от вреда, но защищены и те, кому вы пытаетесь причинить вред!"
 	icon_state = "slime_rainbowshield"
 
 /datum/status_effect/rainbow_protection
@@ -31,7 +31,7 @@
 
 /atom/movable/screen/alert/status_effect/slimeskin
 	name = "Adamantine Slimeskin"
-	desc = "You are covered in a thick, non-neutonian gel."
+	desc = "Вы покрыты толстым слоем неньютоновского геля."
 	icon_state = "slime_stoneskin"
 
 /datum/status_effect/slimeskin
@@ -106,7 +106,7 @@
 	return ..()
 
 /atom/movable/screen/alert/status_effect/freon/stasis
-	desc = "You're frozen inside of a protective ice cube! While inside, you can't do anything, but are immune to harm! Resist to get out."
+	desc = "Вы заморожены внутри защитного кубика льда! Находясь внутри, вы ничего не можете делать, но невосприимчивы к вреду! Сопротивляйтесь, чтобы выбраться."
 
 /datum/status_effect/frozenstasis
 	id = "slime_frozen"
@@ -182,7 +182,7 @@
 
 /atom/movable/screen/alert/status_effect/clone_decay
 	name = "Clone Decay"
-	desc = "You are simply a construct, and cannot maintain this form forever. You will be returned to your original body if you should fall."
+	desc = "Вы лишь конструкт и не можете поддерживать эту форму вечно. Если вы погибнете, то вернётесь в своё первоначальное тело."
 	icon_state = "slime_clonedecay"
 
 /datum/status_effect/slime_clone_decay
@@ -200,7 +200,7 @@
 
 /atom/movable/screen/alert/status_effect/bloodchill
 	name = "Bloodchilled"
-	desc = "You feel a shiver down your spine after getting hit with a glob of cold blood. You'll move slower and get frostbite for a while!"
+	desc = "После попадания сгустка холодной крови по вашей спине пробегает дрожь. Некоторое время вы будете двигаться медленнее и страдать от обморожения!"
 	icon_state = "bloodchill"
 
 /datum/status_effect/bloodchill
@@ -222,7 +222,7 @@
 
 /atom/movable/screen/alert/status_effect/bloodchill
 	name = "Bloodchilled"
-	desc = "You feel a shiver down your spine after getting hit with a glob of cold blood. You'll move slower and get frostbite for a while!"
+	desc = "После попадания сгустка холодной крови по вашей спине пробегает дрожь. Некоторое время вы будете двигаться медленнее и страдать от обморожения!"
 	icon_state = "bloodchill"
 
 /datum/status_effect/bonechill
@@ -246,7 +246,7 @@
 
 /atom/movable/screen/alert/status_effect/bonechill
 	name = "Bonechilled"
-	desc = "You feel a shiver down your spine after hearing the haunting noise of bone rattling. You'll move slower and get frostbite for a while!"
+	desc = "Услышав зловещий стук костей, вы чувствуете, как по спине пробегает дрожь. Некоторое время вы будете двигаться медленнее и страдать от обморожения!"
 	icon_state = "bloodchill"
 
 /datum/status_effect/rebreathing
@@ -608,7 +608,7 @@
 
 /obj/item/hothands
 	name = "burning fingertips"
-	desc = "You shouldn't see this."
+	desc = "Вы не должны этого видеть."
 	item_flags = ABSTRACT
 
 /obj/item/hothands/get_temperature()
@@ -696,7 +696,7 @@
 //Bluespace has an icon because it's kinda active.
 /atom/movable/screen/alert/status_effect/bluespaceslime
 	name = "Stabilized Bluespace Extract"
-	desc = "You shouldn't see this, since we set it to change automatically!"
+	desc = "Вы не должны этого видеть, поскольку мы установили автоматическое изменение!"
 	icon_state = "slime_bluespace_on"
 
 /datum/status_effect/bluespacestabilization
@@ -712,11 +712,11 @@
 
 /datum/status_effect/stabilized/bluespace/tick()
 	if(owner.has_status_effect(/datum/status_effect/bluespacestabilization))
-		linked_alert.desc = "The stabilized bluespace extract is still aligning you with the bluespace axis."
+		linked_alert.desc = "Стабилизированный экстракт блюспейса по-прежнему выравнивает вас по оси блюспейса."
 		linked_alert.icon_state = "slime_bluespace_off"
 		return ..()
 	else
-		linked_alert.desc = "The stabilized bluespace extract will try to redirect you from harm!"
+		linked_alert.desc = "Стабилизированный блюспейс-экстракт постарается переместить вас подальше от опасности!"
 		linked_alert.icon_state = "slime_bluespace_on"
 
 	if(healthcheck && (healthcheck - owner.health) > 5)

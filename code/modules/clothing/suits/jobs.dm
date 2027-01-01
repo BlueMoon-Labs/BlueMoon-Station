@@ -5,7 +5,7 @@
 //Botanist
 /obj/item/clothing/suit/apron
 	name = "apron"
-	desc = "A basic blue apron."
+	desc = "Базовый синий фартук."
 	icon_state = "apron"
 	item_state = "apron"
 	blood_overlay_type = "armor"
@@ -19,7 +19,7 @@
 //Captain
 /obj/item/clothing/suit/captunic
 	name = "captain's parade tunic"
-	desc = "Worn by a Captain to show their class."
+	desc = "Носится капитаном, чтобы показать свой класс."
 	icon_state = "captunic"
 	item_state = "bio_suit"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -29,7 +29,7 @@
 //Chaplain
 /obj/item/clothing/suit/chaplain
 	name = "chaplain suit"
-	desc = "A piece of clothing adorned by the gods of Coding. Should never exist in this mortal realm."
+	desc = "Предмет одежды, украшенный богами программирования. Никогда не должен существовать в этом мире смертных."
 	allowed = list(/obj/item/storage/book/bible, HOLY_WEAPONS, /obj/item/reagent_containers/food/drinks/bottle/holywater, /obj/item/storage/fancy/candle_box, /obj/item/candle, /obj/item/tank/internals/emergency_oxygen, /obj/item/tank/internals/plasmaman)
 
 //Unused and replaced by the uniform one. The only reason of this existing is splurtoid updates
@@ -46,14 +46,14 @@
 
 /obj/item/clothing/suit/chaplain/studentuni
 	name = "student robe"
-	desc = "The uniform of a bygone institute of learning."
+	desc = "Форма давно закрывшегося учебного заведения."
 	icon_state = "studentuni"
 	item_state = "studentuni"
 	body_parts_covered = ARMS|CHEST
 
 /obj/item/clothing/suit/chaplain/witchhunter
 	name = "witchunter garb"
-	desc = "This worn outfit saw much use back in the day."
+	desc = "Этот поношенный наряд в своё время повидал немало."
 	icon_state = "witchhunter"
 	item_state = "witchhunter"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -61,7 +61,7 @@
 
 /obj/item/clothing/suit/chaplain/pharaoh
 	name = "pharaoh tunic"
-	desc = "Lavish space tomb not included."
+	desc = "Роскошная космическая гробница в комплект не входит."
 	icon_state = "pharaoh"
 	icon_state = "pharaoh"
 	body_parts_covered = CHEST|GROIN
@@ -69,7 +69,7 @@
 
 /obj/item/clothing/suit/chaplain/holidaypriest
 	name = "holiday priest"
-	desc = "This is a nice holiday, my son."
+	desc = "Это хороший праздник, сын мой."
 	icon_state = "holidaypriest"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -80,7 +80,7 @@
 //Chef
 /obj/item/clothing/suit/toggle/chef
 	name = "chef's apron"
-	desc = "An apron-jacket used by a high class chef."
+	desc = "Фартук-пиджак, используемый поваром высокого класса."
 	icon_state = "chef"
 	item_state = "chef"
 	gas_transfer_coefficient = 0.9
@@ -93,7 +93,7 @@
 //Cook
 /obj/item/clothing/suit/apron/chef
 	name = "cook's apron"
-	desc = "A basic, dull, white chef's apron."
+	desc = "Простой, скучный белый фартук повара."
 	icon_state = "chef"
 	item_state = "apronchef"
 	blood_overlay_type = "armor"
@@ -103,7 +103,7 @@
 //Detective
 /obj/item/clothing/suit/det_suit
 	name = "trenchcoat"
-	desc = "An 18th-century multi-purpose trenchcoat. Someone who wears this means serious business."
+	desc = "Универсальный плащ XVIII века. Его владелец настроен серьёзно."
 	icon_state = "detective"
 	item_state = "det_suit"
 	blood_overlay_type = "coat"
@@ -119,7 +119,7 @@
 
 /obj/item/clothing/suit/det_suit/grey
 	name = "noir trenchcoat"
-	desc = "A hard-boiled private investigator's grey trenchcoat."
+	desc = "Серый плащ крутого частного сыщика."
 	icon_state = "greydet"
 	item_state = "greydet"
 
@@ -146,7 +146,7 @@
 //Engineering
 /obj/item/clothing/suit/hazardvest
 	name = "hazard vest"
-	desc = "A high-visibility vest used in work zones."
+	desc = "Жилет повышенной видимости, используемый в рабочих зонах."
 	icon_state = "hazard"
 	item_state = "hazard"
 	blood_overlay_type = "armor"
@@ -157,7 +157,7 @@
 //Lawyer
 /obj/item/clothing/suit/toggle/lawyer
 	name = "blue suit jacket"
-	desc = "A snappy dress jacket."
+	desc = "Щегольской парадный пиджак."
 	icon_state = "suitjacket_blue"
 	item_state = "suitjacket_blue"
 	blood_overlay_type = "coat"
@@ -167,24 +167,24 @@
 
 /obj/item/clothing/suit/toggle/lawyer/purple
 	name = "purple suit jacket"
-	desc = "A foppish dress jacket."
+	desc = "Щегольской пиджак."
 	icon_state = "suitjacket_purp"
 	item_state = "suitjacket_purp"
 
 /obj/item/clothing/suit/toggle/lawyer/black
 	name = "black suit jacket"
-	desc = "A professional suit jacket."
+	desc = "Деловой пиджак."
 	icon_state = "suitjacket_black"
 	item_state = "ro_suit"
 
 /obj/item/clothing/suit/toggle/lawyer/black/syndie
-	desc = "A snappy dress jacket. Suspiciously has no tags or branding."
+	desc = "Щегольской пиджак. Подозрительно без ярлыков и логотипов."
 	armor_type = /datum/armor/syndie
 
 //Mime
 /obj/item/clothing/suit/suspenders
 	name = "suspenders"
-	desc = "They suspend the illusion of the mime's play."
+	desc = "Они поддерживают иллюзию мимской игры."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "suspenders"
 	blood_overlay_type = "armor" //it's the less thing that I can put here
@@ -194,14 +194,14 @@
 //Surgeon
 /obj/item/clothing/suit/apron/surgical
 	name = "surgical apron"
-	desc = "A sterile blue surgical apron."
+	desc = "Стерильный синий хирургический фартук."
 	icon_state = "surgical"
 	allowed = list(/obj/item/scalpel, /obj/item/surgical_drapes, /obj/item/cautery, /obj/item/hemostat, /obj/item/retractor)
 
 //Curator
 /obj/item/clothing/suit/curator
 	name = "treasure hunter's coat"
-	desc = "Both fashionable and lightly armoured, this jacket is favoured by treasure hunters the galaxy over."
+	desc = "Эта модная легкобронированная куртка пользуется популярностью у охотников за сокровищами по всей галактике."
 	icon_state = "curator"
 	item_state = "curator"
 	blood_overlay_type = "coat"
@@ -217,7 +217,7 @@
 
 /obj/item/clothing/suit/hooded/techpriest
 	name = "techpriest robes"
-	desc = "For those who REALLY love their toasters."
+	desc = "Для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriest"
 	item_state = "techpriest"
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
@@ -226,7 +226,7 @@
 
 /obj/item/clothing/head/hooded/techpriest
 	name = "techpriest's hood"
-	desc = "A hood for those who REALLY love their toasters."
+	desc = "Капюшон для тех, кто ДЕЙСТВИТЕЛЬНО любит свои тостеры."
 	icon_state = "techpriesthood"
 	item_state = "techpriesthood"
 	body_parts_covered = HEAD
@@ -238,7 +238,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/paramedic
 	name = "paramedic vest"
-	desc = "A dark blue vest with reflective strips for emergency medical technicians."
+	desc = "Жилет темно-синего цвета со светоотражающими полосами для работников скорой медицинской помощи."
 	icon_state = "labcoat_paramedic"
 	item_state = "labcoat_paramedic"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/emt
 	name = "EMT vest"
-	desc = "A dark blue vest with reflective strips for emergency medical technicians."
+	desc = "Жилет темно-синего цвета со светоотражающими полосами для работников скорой медицинской помощи."
 	icon_state = "labcoat_emt"
 	item_state = "labcoat_emt"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -256,7 +256,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/emt/red
 	name = "red EMT vest"
-	desc = "A red vest with reflective strips for emergency medical technicians."
+	desc = "Жилет красный со светоотражающими полосами для работников скорой медицинской помощи."
 	icon_state = "labcoat_emtred"
 	item_state = "labcoat_emtred"
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/suits.dmi'
@@ -264,6 +264,6 @@
 
 /obj/item/clothing/suit/toggle/labcoat/emt/highvis
 	name = "high-visibility EMT vest"
-	desc = "a high-visibility vest for emergency medical technicians."
+	desc = "жилет повышенной видимости для специалистов скорой медицинской помощи."
 	icon_state = "labcoat_highvis"
 	item_state = "labcoat_highvis"

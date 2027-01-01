@@ -1,6 +1,6 @@
 /obj/structure/fireaxecabinet/sledgehammercabinet
 	name = "Sledgehammer cabinet"
-	desc = "White pattern cabinet made with titanium, for storing some of Chief Engineer's \"heavy\" arguments."
+	desc = "Белый титановый шкаф для хранения некоторых \"весомых\" аргументов главного инженера."
 	icon = 'modular_bluemoon/icons/obj/hammer_wallmounts.dmi'
 	icon_state = "dhammer"
 	max_integrity = 200

@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/bloodcrawl
 	name = "Blood Crawl"
-	desc = "Use pools of blood to phase out of existence."
+	desc = "Используйте лужи крови, чтобы покинуть материальный мир."
 	charge_max = 0
 	clothes_req = NONE
 	//If you couldn't cast this while phased, you'd have a problem

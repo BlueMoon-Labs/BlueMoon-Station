@@ -39,7 +39,7 @@ GLOBAL_LIST_INIT(egg_skins, list( \
 //Oviposition egg, logic is at the pregnancy component
 /obj/item/oviposition_egg
 	name = "egg"
-	desc = "An egg, this one looks suspiciously large though."
+	desc = "Яйцо, правда, выглядит подозрительно большим."
 	icon_state = "egg_chicken"
 	icon = 'modular_splurt/icons/obj/lewd_items/egg.dmi'
 	integrity_failure = 0.9

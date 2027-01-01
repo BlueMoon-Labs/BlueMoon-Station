@@ -1,6 +1,6 @@
 /obj/item/retractor
 	name = "retractor"
-	desc = "Retracts stuff."
+	desc = "Раздвигает ткани."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "retractor"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -20,7 +20,7 @@
 
 /obj/item/retractor/advanced
 	name = "advanced retractor"
-	desc = "An agglomerate of rods and gears."
+	desc = "Нагромождение стержней и шестерён."
 	icon_state = "adv_retractor"
 	toolspeed = 0.7
 
@@ -46,7 +46,7 @@
 
 /obj/item/retractor/augment
 	name = "titanium retractor"
-	desc = "Micro-mechanical manipulator for retracting stuff."
+	desc = "Микромеханический манипулятор для раздвигания тканей."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "retractor_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -59,14 +59,14 @@
 
 /obj/item/retractor/ashwalker
 	name = "bontractor"
-	desc = "Kinda looks like a chicken bone."
+	desc = "Чем-то похоже на куриную кость."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "retractor_bone"
 	toolspeed = 0.85
 
 /obj/item/hemostat
 	name = "hemostat"
-	desc = "You think you have seen this before."
+	desc = "Вы думаете, что видели это раньше."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "hemostat"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -87,7 +87,7 @@
 
 /obj/item/hemostat/augment
 	name = "silvered hemostat"
-	desc = "Tiny servos power a pair of pincers to stop bleeding."
+	desc = "Крошечные сервомоторы приводят в действие пару клещей, чтобы остановить кровотечение."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "hemostat_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -101,7 +101,7 @@
 
 /obj/item/hemostat/ashwalker
 	name = "femurstat"
-	desc = "Bones that are strapped together with sinews. Used to stop bleeding."
+	desc = "Кости, скрепленные сухожилиями. Используется для остановки кровотечения."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "hemostat_bone"
 	toolspeed = 0.85
@@ -109,7 +109,7 @@
 
 /obj/item/cautery
 	name = "cautery"
-	desc = "This stops bleeding."
+	desc = "Это останавливает кровотечение."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "cautery"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -131,7 +131,7 @@
 
 /obj/item/cautery/augment
 	name = "high heat cautery"
-	desc = "A heated element that cauterizes wounds."
+	desc = "Нагретый элемент, прижигающий раны."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "cautery_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -145,14 +145,14 @@
 
 /obj/item/cautery/ashwalker
 	name = "coretery"
-	desc = "A legion core strapped to a bone. It can close wounds."
+	desc = "Ядро легиона, привязанное к кости. Может закрывать раны."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "cautery_bone"
 	toolspeed = 0.85
 
 /obj/item/surgicaldrill
 	name = "surgical drill"
-	desc = "You can drill using this item. You dig?"
+	desc = "Этим предметом можно сверлить. Усёк?"
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "drill"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -175,7 +175,7 @@
 
 /obj/item/surgicaldrill/advanced
 	name = "surgical laser drill"
-	desc = "It projects a high power laser used for medical application."
+	desc = "Испускает мощный лазерный луч для медицинских целей."
 	icon_state = "surgical_laser_drill"
 	hitsound = 'sound/items/welder.ogg'
 	w_class = WEIGHT_CLASS_TINY
@@ -211,7 +211,7 @@
 
 /obj/item/surgicaldrill/augment
 	name = "surgical drill"
-	desc = "Effectively a small power drill contained within your arm, edges dulled to prevent tissue damage. May or may not pierce the heavens."
+	desc = "По сути, небольшая электродрель внутри вашей руки с затупленными краями, чтобы не повреждать ткани. Кто знает, может, и небеса пронзит."
 	hitsound = 'sound/weapons/circsawhit.ogg'
 	custom_materials = list(/datum/material/iron=10000, /datum/material/glass=6000)
 	flags_1 = CONDUCT_1
@@ -222,7 +222,7 @@
 
 /obj/item/scalpel
 	name = "scalpel"
-	desc = "Cut, cut, and once more cut."
+	desc = "Резать, резать и еще раз резать."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "scalpel"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -254,7 +254,7 @@
 
 /obj/item/scalpel/advanced
 	name = "laser scalpel"
-	desc = "An advanced scalpel which uses laser technology to cut."
+	desc = "Усовершенствованный скальпель, в котором для резки используется лазерная технология."
 	icon_state = "laser_scalpel"
 	hitsound = 'sound/weapons/blade1.ogg'
 	force = 16
@@ -293,7 +293,7 @@
 
 /obj/item/scalpel/augment
 	name = "vibration scalpel"
-	desc = "Ultra-sharp blade attached directly to your bone for extra-accuracy."
+	desc = "Сверхострое лезвие прикрепляется непосредственно к кости для максимальной точности."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "scalpel_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -317,7 +317,7 @@
 
 /obj/item/scalpel/ashwalker
 	name = "diamond scalpel"
-	desc = "Bones and a Diamond tied together to make a scalpel."
+	desc = "Кости и алмаз, связанные вместе, образуют скальпель."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "scalpel_bone"
 	force = 12
@@ -325,7 +325,7 @@
 
 /obj/item/circular_saw
 	name = "circular saw"
-	desc = "For heavy duty cutting."
+	desc = "Для распиливания особо прочных материалов."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "saw"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -361,7 +361,7 @@
 
 /obj/item/circular_saw/augment
 	name = "oscillating saw"
-	desc = "A small but very fast spinning saw. Edges dulled to prevent accidental cutting inside of the surgeon."
+	desc = "Маленькая, но очень быстро вращающаяся пила. Края затуплены, чтобы случайно не порезать хирурга изнутри."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "saw_t2"
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/equipment/tools_lefthand.dmi'
@@ -382,7 +382,7 @@
 
 /obj/item/circular_saw/ashwalker
 	name = "diamond bonesaw"
-	desc = "Bones designed like a skull, with diamond teeth to cut through bones."
+	desc = "Кости в форме черепа с алмазными зубцами, позволяющими прорезать кости."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "saw_bone"
 	force = 12
@@ -390,7 +390,7 @@
 
 /obj/item/surgical_drapes
 	name = "surgical drapes"
-	desc = "Nanotrasen brand surgical drapes provide optimal safety and infection control."
+	desc = "Хирургические простыни марки НаноТрейзен обеспечивают оптимальную безопасность и защиту от инфекций."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "surgical_drapes"
 	w_class = WEIGHT_CLASS_TINY
@@ -434,7 +434,7 @@
 
 /obj/item/surgical_drapes/advanced
 	name = "smart surgical drapes"
-	desc = "A smart set of drapes with wireless synchronization to the station's research networks, with an integrated display allowing users to execute advanced surgeries without the aid of an operating computer."
+	desc = "Умный набор хирургических покрывал с беспроводной синхронизацией с исследовательской сетью станции и встроенным дисплеем, позволяющим выполнять сложные операции без операционного компьютера."
 	var/datum/techweb/linked_techweb
 	// BLUEMOON ADDITION AHEAD custom states IN HANDS + ICON
 	icon_state = "surgical_drapes_adv"
@@ -462,13 +462,13 @@
 
 /obj/item/surgical_drapes/goliath
 	name = "goliath drapes"
-	desc = "Probably not the most hygienic but what the heck else are you gonna use?"
+	desc = "Наверное, не самое гигиеничное, но что еще вы собираетесь использовать?"
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "surgical_drapes_goli"
 
 /obj/item/organ_storage //allows medical cyborgs to manipulate organs without hands
 	name = "organ storage bag"
-	desc = "A container for holding body parts."
+	desc = "Контейнер для хранения частей тела."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "evidenceobj"
 	item_flags = SURGICAL_TOOL
@@ -496,7 +496,7 @@
 	I.pixel_y = yy
 	add_overlay(img)
 	add_overlay("evidence")
-	desc = "An organ storage container holding [I]."
+	desc = "Контейнер для хранения органов. Внутри: [I]."
 	I.forceMove(src)
 	w_class = I.w_class
 
@@ -507,14 +507,14 @@
 		cut_overlays()
 		I.forceMove(get_turf(src))
 		icon_state = "evidenceobj"
-		desc = "A container for holding body parts."
+		desc = "Контейнер для хранения частей тела."
 	else
 		to_chat(user, "[src] is empty.")
 	return
 
 /obj/item/surgical_processor //allows medical cyborgs to scan and initiate advanced surgeries
 	name = "\improper Surgical Processor"
-	desc = "A device for scanning and initiating surgeries from a disk or operating computer."
+	desc = "Устройство для считывания и запуска операций с диска или операционного компьютера."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "spectrometer"
 	item_flags = NOBLUDGEON
@@ -540,7 +540,7 @@
 
 /obj/item/bonesetter
 	name = "bonesetter"
-	desc = "For setting things right."
+	desc = "Чтобы всё вправить на место."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "bonesetter"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -561,14 +561,14 @@
 
 /obj/item/bonesetter/bone
 	name = "bone bonesetter"
-	desc = "A bonesetter made of bones... for setting bones with... bones?"
+	desc = "Костоправ из костей... для вправления костей с помощью... костей?"
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "bone setter_bone"
 	toolspeed = 0.85
 
 /obj/item/robotic_processor
 	name = "\improper Robotic Processor"
-	desc = "A device for scanning and initiating new synthetic parts to help fix problems even for unqualified personnel."
+	desc = "Устройство для сканирования и инициализации новых синтетических деталей, позволяющее устранять неполадки даже неквалифицированному персоналу."
 	icon = 'modular_bluemoon/icons/obj/device.dmi'
 	icon_state = "roboscan"
 	item_flags = NOBLUDGEON | SURGICAL_TOOL
@@ -595,7 +595,7 @@
 
 /obj/item/blood_filter
 	name = "blood filter"
-	desc = "For filtering the blood."
+	desc = "Для фильтрации крови."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "bloodfilter"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'

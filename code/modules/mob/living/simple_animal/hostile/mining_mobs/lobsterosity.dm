@@ -4,7 +4,7 @@
   */
 /mob/living/simple_animal/hostile/asteroid/lobstrosity
 	name = "arctic lobstrosity"
-	desc = "A marvel of evolution gone wrong, the frosty ice produces underground lakes where these ill tempered seafood gather. Beware its charge."
+	desc = "Чудо эволюции, свернувшей не туда. Под морозными льдами образуются озёра, в которых собираются эти злобные морепродукты. Остерегайтесь его рывка."
 	icon = 'icons/mob/icemoon/icemoon_monsters.dmi'
 	icon_state = "arctic_lobstrosity"
 	icon_living = "arctic_lobstrosity"
@@ -36,7 +36,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/lobstrosity/lava
 	name = "tropical lobstrosity"
-	desc = "A marvel of evolution gone wrong, the sulfur lakes of lavaland have given them a vibrant, red hued shell. Beware its charge."
+	desc = "Чудо эволюции, свернувшей не туда. Серные озёра Лаваленда придали его панцирю ярко-красный цвет. Остерегайтесь его рывка."
 	icon_state = "lobstrosity"
 	icon_living = "lobstrosity"
 	icon_dead = "lobstrosity_dead"

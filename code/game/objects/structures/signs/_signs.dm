@@ -15,7 +15,7 @@
 
 /obj/structure/sign/basic
 	name = "blank sign"
-	desc = "How can signs be real if our eyes aren't real?"
+	desc = "Как знаки могут быть реальными, если наши глаза нереальны?"
 	icon_state = "backing"
 	is_editable = TRUE
 	sign_change_name = "Blank Sign"
@@ -23,7 +23,7 @@
 /obj/item/sign
 	armor_type = /datum/armor/sign_and_structure_sign
 	name = "sign backing"
-	desc = "A plastic sign backing, use a pen to change the decal. It can be placed on a wall."
+	desc = "Пластиковая подложка для знака. Чтобы изменить наклейку, используйте ручку. Его можно разместить на стене."
 	icon = 'icons/obj/decals.dmi'
 	icon_state = "backing"
 	item_state = "backing"
@@ -68,7 +68,7 @@
 /obj/item/sign/proc/set_sign_type(obj/structure/sign/fake_type)
 	name = initial(fake_type.name)
 	if(fake_type != /obj/structure/sign/basic)
-		desc = "[initial(fake_type.desc)] It can be placed on a wall."
+		desc = "[initial(fake_type.desc)] Его можно разместить на стене."
 	else
 		desc = initial(desc)
 	icon_state = initial(fake_type.icon_state)
@@ -158,17 +158,17 @@
 
 /obj/structure/sign/nanotrasen
 	name = "\improper Nanotrasen Logo"
-	desc = "A sign with the Nanotrasen Logo on it. Glory to Nanotrasen!"
+	desc = "Табличка с логотипом НаноТрейзен. Слава НаноТрейзен!"
 	icon_state = "nanotrasen"
 
 /obj/structure/sign/logo
 	name = "nanotrasen logo"
-	desc = "The Nanotrasen corporate logo."
+	desc = "Фирменный логотип НаноТрейзен."
 	icon_state = "nanotrasen_sign1"
 
 /obj/structure/sign/xenobio_guide
 	name = "\improper Slime Genealogy Sign"
-	desc = "A sign depicting how the slime colors change with mutations, and the grey slime in the root."
+	desc = "Таблица изменения окраски слаймов при мутациях. В корне дерева — серый слайм."
 	icon_state = "xenobio-guide"
 
 // Направленные подтипы табличек для карт.

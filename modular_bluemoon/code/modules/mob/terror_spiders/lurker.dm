@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/lurker
 	name = "Lurker of Terror"
-	desc = "An ominous-looking gray spider. It seems to blend into webs, making it hard to see."
+	desc = "Зловещего вида серый паук. Кажется, что он сливается с паутиной, из-за чего его трудно увидеть."
 	ai_target_method = TS_DAMAGE_BRUTE
 	icon_state = "terror_gray"
 	icon_living = "terror_gray"
@@ -71,7 +71,7 @@
 /obj/structure/spider/terrorweb/gray
 	alpha = 80
 	name = "transparent web"
-	desc = "This web is partly transparent, making it harder to see, and easier to get caught by."
+	desc = "Эта паутина полупрозрачна, поэтому её труднее заметить и легче в неё попасть."
 
 /obj/structure/spider/terrorweb/gray/web_special_ability(mob/living/carbon/C) //super deadly web
 	if(istype(C))

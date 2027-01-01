@@ -1,6 +1,6 @@
 /datum/design/giga_capacitor
 	name = "Giga Capacitor"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "giga_capacitor"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/gold = 500, /datum/material/diamond = 100, /datum/material/bluespace = 300, /datum/material/plasma = 750)
@@ -12,7 +12,7 @@
 
 /datum/design/unilatera_triphasic_scanning
 	name = "Unilatera Triphasic Scanning Module"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "unilatera_triphasic_scanning"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/silver = 500, /datum/material/diamond = 100, /datum/material/bluespace = 300, /datum/material/plasma = 750)
@@ -24,7 +24,7 @@
 
 /datum/design/atto_mani
 	name = "Atto Manipulator"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "atto_mani"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/gold = 500, /datum/material/diamond = 100, /datum/material/bluespace = 300, /datum/material/plasma = 750)
@@ -36,7 +36,7 @@
 
 /datum/design/super_quadultra_micro_laser
 	name = "Super-Ultra Micro-Laser"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "super_quadultra_micro_laser"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/gold = 500, /datum/material/diamond = 100, /datum/material/bluespace = 300, /datum/material/plasma = 750)
@@ -48,7 +48,7 @@
 
 /datum/design/dark_matter_bin
 	name = "Dark-Matter Bin"
-	desc = "A stock part used in the construction of various devices."
+	desc = "Стандартная деталь, используемая в конструкции различных устройств."
 	id = "dark_matter_bin"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 600, /datum/material/glass = 600, /datum/material/gold = 500, /datum/material/diamond = 100, /datum/material/bluespace = 300, /datum/material/plasma = 750)

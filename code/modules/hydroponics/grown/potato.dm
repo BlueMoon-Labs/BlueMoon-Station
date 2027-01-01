@@ -1,7 +1,7 @@
 // Potato
 /obj/item/seeds/potato
 	name = "pack of potato seeds"
-	desc = "Boil 'em! Mash 'em! Stick 'em in a stew!"
+	desc = "Сварить! Размять! Да в рагу добавить!"
 	icon_state = "seed-potato"
 	species = "potato"
 	plantname = "Potato Plants"
@@ -21,7 +21,7 @@
 /obj/item/reagent_containers/food/snacks/grown/potato
 	seed = /obj/item/seeds/potato
 	name = "potato"
-	desc = "Boil 'em! Mash 'em! Stick 'em in a stew!"
+	desc = "Сварить! Размять! Да в рагу добавить!"
 	icon_state = "potato"
 	filling_color = "#E9967A"
 	bitesize = 100
@@ -31,7 +31,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/potato/wedges
 	name = "potato wedges"
-	desc = "Slices of neatly cut potato."
+	desc = "Кусочки аккуратно нарезанного картофеля."
 	icon_state = "potato_wedges"
 	filling_color = "#E9967A"
 	bitesize = 100
@@ -51,7 +51,7 @@
 // Sweet Potato
 /obj/item/seeds/potato/sweet
 	name = "pack of sweet potato seeds"
-	desc = "These seeds grow into sweet potato plants."
+	desc = "Из этих семян вырастают растения сладкого картофеля."
 	icon_state = "seed-sweetpotato"
 	species = "sweetpotato"
 	plantname = "Sweet Potato Plants"
@@ -62,6 +62,6 @@
 /obj/item/reagent_containers/food/snacks/grown/potato/sweet
 	seed = /obj/item/seeds/potato/sweet
 	name = "sweet potato"
-	desc = "It's sweet."
+	desc = "Он сладкий."
 	icon_state = "sweetpotato"
 	distill_reagent = /datum/reagent/consumable/ethanol/sbiten

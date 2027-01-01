@@ -1,6 +1,6 @@
 ///NRI Combat Mech
 /obj/vehicle/sealed/mecha/combat/durand/tu802
-	desc = "Deep Durand modification, licensed and utilized by the manufacturers of the New Russian Empire."
+	desc = "Глубокая модификация Дюранда, лицензированная и используемая производителями Новой Российской Империи."
 	name = "\improper TU-802 Solntsepyok"
 	icon_state = "shire"
 	armor_type = /datum/armor/durand_tu802_and_ares
@@ -61,7 +61,7 @@
 ///SolFed Combat Mech
 
 /obj/vehicle/sealed/mecha/combat/durand/zeus
-	desc = "The Standart Issue Solar Federation Exosuit, powered with Mark.1 tesla cannon. Designated to provide support to Solar Marines."
+	desc = "Стандартный экзокостюм Солнечной Федерации, оснащённый пушкой Теслы Mark.1. Предназначен для поддержки морской пехоты Солнечной Федерации."
 	name = "\improper ZEUS"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/mecha/solfed_mecha.dmi'
 	icon_state = "zeus"

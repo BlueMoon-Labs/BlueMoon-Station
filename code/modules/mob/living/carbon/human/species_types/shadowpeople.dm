@@ -89,7 +89,7 @@
 
 /obj/item/organ/brain/nightmare
 	name = "tumorous mass"
-	desc = "A fleshy growth that was dug out of the skull of a Nightmare."
+	desc = "Мясистый нарост, выкопанный из черепа Кошмара."
 	icon_state = "brain-x-d"
 	var/obj/effect/proc_holder/spell/targeted/shadowwalk/shadowwalk
 
@@ -109,7 +109,7 @@
 
 /obj/item/organ/heart/nightmare
 	name = "heart of darkness"
-	desc = "An alien organ that twists and writhes when exposed to light."
+	desc = "Инопланетный орган, который скручивается и корчится под воздействием света."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "demon_heart-on"
 	color = "#1C1C1C"

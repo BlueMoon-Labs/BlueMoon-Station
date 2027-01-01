@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/manipulation/activator
 	name = "activator"
-	desc = "Circuit which can activate things remotely!"
+	desc = "Схема, которая может активировать вещи удаленно!"
 	icon_state = "pull_claw"
 	extended_desc = "This circuit needs a reference to a thing to activate, it also needs to know who is activating said item."
 	w_class = WEIGHT_CLASS_SMALL
@@ -24,7 +24,7 @@
 
 /obj/item/integrated_circuit/manipulation/advactivator
 	name = "advactivator"
-	desc = "Circuit which can UI elements remotely! Works with most machines."
+	desc = "Схема, которая может удаленно управлять элементами пользовательского интерфейса! Работает с большинством машин."
 	icon_state = "pull_claw"
 	extended_desc = "This circuit needs a reference to activate, as well as action and sometimes params to pass: key - value."
 	w_class = WEIGHT_CLASS_SMALL
@@ -48,7 +48,7 @@
 	net = LoadComponent(/datum/component/ntnet_interface)
 	var/address = net.hardware_id
 	net.differentiate_broadcast = FALSE
-	desc += "<br>This circuit's NTNet hardware address is: [address]"
+	desc += "<br>Аппаратный адрес NTNet этой схемы: [address]"
 
 /obj/item/integrated_circuit/manipulation/advactivator/do_work(ord)
 	var/obj/acting_object = get_pin_data_as_type(IC_INPUT, 1, /obj/)

@@ -1,6 +1,6 @@
 /obj/item/seeds/rose
 	name = "pack of rose seeds"
-	desc = "These seeds grow into roses."
+	desc = "Из этих семян вырастают розы."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/seeds.dmi'
 	icon_state = "seed-redrose"
 	species = "rose"
@@ -21,7 +21,7 @@
 /obj/item/grown/rose
 	seed = /obj/item/seeds/rose
 	name = "rose"
-	desc = "The classic fleur d'amour - flower of love. Watch for its thorns!"
+	desc = "Классический fleur d’amour – цветок любви. Берегитесь его шипов!"
 	icon_state = "rose"
 	icon = 'modular_sand/icons/obj/hydroponics/harvest.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi' //BLUEMOON ADD
@@ -32,7 +32,7 @@
 // Carbon Rose
 /obj/item/seeds/carbon_rose
 	name = "pack of carbon rose seeds"
-	desc = "These seeds grow into carbon roses."
+	desc = "Из этих семян вырастают углеродные розы."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/seeds.dmi'
 	icon_state = "seed-whiterose"
 	species = "carbonrose"
@@ -52,7 +52,7 @@
 /obj/item/grown/carbon_rose
 	seed = /obj/item/seeds/carbon_rose
 	name = "carbon rose"
-	desc = "The all new fleur d'amour gris - the flower of love, modernized, with no harsh thorns."
+	desc = "Совершенно новый fleur d'amour gris – цветок любви, модернизированный, без острых шипов."
 	icon_state = "carbonrose"
 	icon = 'modular_sand/icons/obj/hydroponics/harvest.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi' //BLUEMOON ADD

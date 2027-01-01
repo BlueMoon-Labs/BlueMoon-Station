@@ -6,7 +6,7 @@ GLOBAL_LIST_INIT(clothesmate_socks, list())
 
 /obj/machinery/vending/clothing
 	name = "ClothesMate"
-	desc = "A vending machine for clothing."
+	desc = "Торговый автомат по продаже одежды."
 	icon_state = "clothes"
 	icon_deny = "clothes-deny"
 	//panel_type = "panel15"

@@ -1,7 +1,7 @@
 	//Baseline hardsuits
 /obj/item/clothing/head/helmet/space/hardsuit
 	name = "hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has radiation shielding."
+	desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет радиационную защиту."
 	icon_state = "hardsuit0-engineering"
 	item_state = "eng_helm"
 	max_integrity = 300
@@ -110,7 +110,7 @@
 
 /obj/item/clothing/suit/space/hardsuit
 	name = "hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has radiation shielding."
+	desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет радиационную защиту."
 	icon_state = "hardsuit-engineering"
 	item_state = "eng_hardsuit"
 	tail_state = "atmos"
@@ -242,7 +242,7 @@
 	//Engineering
 /obj/item/clothing/head/helmet/space/hardsuit/engine
 	name = "engineering hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has radiation shielding."
+	desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет радиационную защиту."
 	icon_state = "hardsuit0-engineering"
 	item_state = "eng_helm"
 	armor_type = /datum/armor/engine
@@ -251,7 +251,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/engine
 	name = "engineering hardsuit"
-	desc = "A lightweight suit that protects against hazardous, low pressure environments. Has radiation shielding and tool mounts."
+	desc = "Легкий костюм, защищающий от опасных сред низкого давления. Имеет радиационную защиту и крепления для инструментов."
 	icon_state = "hardsuit-engineering"
 	item_state = "eng_hardsuit"
 	tail_state = "engineer"
@@ -265,7 +265,7 @@
 	//Atmospherics
 /obj/item/clothing/head/helmet/space/hardsuit/engine/atmos
 	name = "atmospherics hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has thermal shielding."
+	desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет термозащиту."
 	icon_state = "hardsuit0-atmospherics"
 	item_state = "atmo_helm"
 	hardsuit_type = "atmospherics"
@@ -278,7 +278,7 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	rig_water_grip = TRUE
 	name = "atmospherics hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has thermal shielding, an acid-resistant shell and non-slip soles."
+	desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет термозащиту, кислотостойкую оболочку и нескользящую подошву."
 	icon_state = "hardsuit-atmospherics"
 	item_state = "atmo_hardsuit"
 	tail_state = "atmos"
@@ -293,7 +293,7 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	var/mob/living/carbon/human/meson_wearer
 	name = "advanced hardsuit helmet"
-	desc = "An advanced helmet designed for work in a hazardous, low pressure environment. Shines with a high polish. Features meson optics and a powerful lamp."
+	desc = "Усовершенствованный шлем, предназначенный для работы в опасной среде с низким давлением. Блестит полировкой. Имеет мезонную оптику и мощную лампу."
 	icon_state = "hardsuit0-white"
 	item_state = "ce_helm"
 	hardsuit_type = "white"
@@ -338,7 +338,7 @@
 	rig_superheavy_pull_slowdown = 1.5
 	icon_state = "hardsuit-white"
 	name = "advanced hardsuit"
-	desc = "An advanced suit that protects against hazardous, low pressure environments. Shines with a high polish. Its reinforced frame assists with heavy rescues."
+	desc = "Усовершенствованный костюм, защищающий в опасных условиях низкого давления. Отполирован до блеска. Усиленный каркас помогает эвакуировать тяжёлых пострадавших."
 	item_state = "ce_hardsuit"
 	tail_state = "ce"
 	slowdown = 0
@@ -351,7 +351,7 @@
 	//Mining hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/mining
 	name = "mining hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has reinforced plating for wildlife encounters and dual floodlights."
+	desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет усиленную обшивку для встреч с дикой природой и двойные прожекторы."
 	icon_state = "hardsuit0-mining"
 	item_state = "mining_helm"
 	hardsuit_type = "mining"
@@ -384,7 +384,7 @@
 /obj/item/clothing/suit/space/hardsuit/mining
 	icon_state = "hardsuit-mining"
 	name = "mining hardsuit"
-	desc = "A lightweight suit that protects against hazardous, low pressure environments. Has reinforced plating for wildlife encounters, further reinforced with goliath hides if needed."
+	desc = "Легкий костюм, защищающий от опасных сред низкого давления. Имеет усиленную обшивку для встреч с дикими животными, при необходимости дополнительно усиленную шкурами голиафов."
 	item_state = "mining_hardsuit"
 	hardsuit_type = "mining"
 	tail_state = "engineer"
@@ -422,7 +422,7 @@
 	//Syndicate hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/syndi
 	name = "blood-red hardsuit helmet"
-	desc = "A dual-mode advanced helmet designed for work in special operations. It is in EVA mode. Property of Gorlex Marauders."
+	desc = "Усовершенствованный двухрежимный шлем для спецопераций. Сейчас он в режиме выхода в открытый космос. Собственность Мародёров Горлекса."
 	alt_desc = "A dual-mode advanced helmet designed for work in special operations. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit1-syndi"
 	item_state = "syndie_helm"
@@ -517,7 +517,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/syndi
 	name = "blood-red hardsuit"
-	desc = "A dual-mode advanced hardsuit designed for work in special operations. It is in EVA mode. Property of Gorlex Marauders."
+	desc = "Усовершенствованный двухрежимный скафандр для спецопераций. Сейчас он в режиме выхода в открытый космос. Собственность Мародёров Горлекса."
 	alt_desc = "A dual-mode advanced hardsuit designed for work in special operations. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit1-syndi"
 	item_state = "syndie_hardsuit"
@@ -535,7 +535,7 @@
 //Elite Syndie suit
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite
 	name = "elite syndicate hardsuit helmet"
-	desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in EVA mode. Property of Gorlex Marauders."
+	desc = "Элитная версия шлема Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме выхода в открытый космос. Собственность Мародёров Горлекса."
 	alt_desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit0-syndielite"
 	hardsuit_type = "syndielite"
@@ -552,7 +552,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/syndi/elite
 	name = "Elite Syndicate Hardsuit"
-	desc = "An elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in travel mode."
+	desc = "Элитная версия скафандра Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме путешествия."
 	alt_desc = "An elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in combat mode."
 	icon_state = "hardsuit0-syndielite"
 	tail_state = "syndicate-elite"
@@ -571,7 +571,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/winter
 	name = "Winter Elite Syndicate Hardsuit Helmet"
-	desc = "An winter elite version of the syndicate helmet, with improved armour and fireproofing. It is in EVA mode. Property of Gorlex Marauders."
+	desc = "Зимняя элитная версия шлема Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме выхода в открытый космос. Собственность Мародёров Горлекса."
 	alt_desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit0-syndi-winter"
 	hardsuit_type = "syndi-winter"
@@ -579,7 +579,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/winter
 	name = "Winter Elite Syndicate Hardsuit"
-	desc = "An winter elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in travel mode."
+	desc = "Зимняя элитная версия скафандра Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме путешествия."
 	alt_desc = "An elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in combat mode."
 	icon_state = "hardsuit0-syndi-winter"
 	tail_state = "syndicate-winter"
@@ -588,14 +588,14 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/elite/wintertas
 	name = "Winter Elite Syndicate Hardsuit Helmet V2"
-	desc = "An winter elite version of the syndicate helmet, with improved armour and fireproofing. It is in EVA mode. Property of Gorlex Marauders."
+	desc = "Зимняя элитная версия шлема Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме выхода в открытый космос. Собственность Мародёров Горлекса."
 	alt_desc = "An elite version of the syndicate helmet, with improved armour and fireproofing. It is in combat mode. Property of Gorlex Marauders."
 	icon_state = "hardsuit0-syndi-wintertas"
 	hardsuit_type = "syndi-wintertas"
 
 /obj/item/clothing/suit/space/hardsuit/syndi/elite/wintertas
 	name = "Winter Elite Syndicate Hardsuit V2"
-	desc = "An winter elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in travel mode."
+	desc = "Зимняя элитная версия скафандра Синдиката с улучшенной бронёй и огнезащитой. Сейчас он в режиме путешествия."
 	alt_desc = "An elite version of the syndicate hardsuit, with improved armour and fireproofing. It is in combat mode."
 	icon_state = "hardsuit0-syndi-wintertas"
 	tail_state = "syndicate-winter"
@@ -605,7 +605,7 @@
 //The Owl Hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/syndi/owl
 	name = "owl hardsuit helmet"
-	desc = "A dual-mode advanced helmet designed for any crime-fighting situation. It is in travel mode."
+	desc = "Усовершенствованный двухрежимный шлем для любых ситуаций борьбы с преступностью. Сейчас он в режиме путешествия."
 	alt_desc = "A dual-mode advanced helmet designed for any crime-fighting situation. It is in combat mode."
 	icon_state = "hardsuit1-owl"
 	item_state = "s_helmet"
@@ -616,7 +616,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/syndi/owl
 	name = "owl hardsuit"
-	desc = "A dual-mode advanced hardsuit designed for any crime-fighting situation. It is in travel mode."
+	desc = "Усовершенствованный двухрежимный скафандр для любых ситуаций борьбы с преступностью. Сейчас он в режиме путешествия."
 	alt_desc = "A dual-mode advanced hardsuit designed for any crime-fighting situation. It is in combat mode."
 	icon_state = "hardsuit1-owl"
 	item_state = "s_suit"
@@ -628,7 +628,7 @@
 	//Wizard hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/wizard
 	name = "gem-encrusted hardsuit helmet"
-	desc = "A bizarre gem-encrusted helmet that radiates magical energies."
+	desc = "Причудливый инкрустированный драгоценными камнями шлем, излучающий магическую энергию."
 	icon_state = "hardsuit0-wiz"
 	item_state = "wiz_helm"
 	hardsuit_type = "wiz"
@@ -648,7 +648,7 @@
 /obj/item/clothing/suit/space/hardsuit/wizard
 	icon_state = "hardsuit-wiz"
 	name = "gem-encrusted hardsuit"
-	desc = "A bizarre gem-encrusted suit that radiates magical energies. Enchanted fastenings hold a spellbook or wand close at hand."
+	desc = "Причудливый костюм, инкрустированный драгоценными камнями и излучающий магическую энергию. Зачарованные крепления позволяют держать под рукой книгу заклинаний или палочку."
 	item_state = "wiz_hardsuit"
 	tail_state = "wizard"
 	slowdown = -0.5
@@ -673,7 +673,7 @@
 /obj/item/clothing/head/helmet/space/hardsuit/medical
 	equip_delay_other = 3 SECONDS
 	name = "medical hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Built with lightweight materials for extra comfort, but does not protect the eyes from intense light."
+	desc = "Специальный шлем для работы в опасной среде с низким давлением. Изготовлен из лёгких материалов для большего комфорта, но не защищает глаза от яркого света."
 	icon_state = "hardsuit0-medical"
 	item_state = "medical_helm"
 	hardsuit_type = "medical"
@@ -700,7 +700,7 @@
 	equip_delay_other = 3 SECONDS
 	icon_state = "hardsuit-medical"
 	name = "medical hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Built with lightweight materials, quick-fit fastenings and servos to move even the heaviest patients with ease."
+	desc = "Специальный костюм для опасных условий низкого давления. Изготовлен из лёгких материалов, оснащён быстросъёмными креплениями и сервоприводами, позволяющими легко перемещать даже самых тяжёлых пациентов."
 	item_state = "medical_hardsuit"
 	tail_state = "syndicate-winter"
 	slowdown = 0.25
@@ -712,7 +712,7 @@
 	//Research Director hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/rd
 	name = "prototype hardsuit helmet"
-	desc = "A prototype helmet designed for research in a hazardous, low pressure environment. Scientific data flashes across the visor."
+	desc = "Прототип шлема для исследований в опасной среде с низким давлением. На визоре мелькают научные данные."
 	icon_state = "hardsuit0-rd"
 	hardsuit_type = "rd"
 	resistance_flags = ACID_PROOF | FIRE_PROOF
@@ -745,7 +745,7 @@
 /obj/item/clothing/suit/space/hardsuit/rd
 	icon_state = "hardsuit-rd"
 	name = "prototype hardsuit"
-	desc = "A lightweight prototype suit that protects against hazardous, low pressure environments. Fitted with extensive plating for handling explosives and dangerous research materials."
+	desc = "Лёгкий прототип костюма для опасных условий низкого давления. Оснащён обширной бронёй для работы со взрывчатыми веществами и опасными исследовательскими материалами."
 	item_state = "hardsuit-rd"
 	tail_state = "rd"
 	slowdown = 0.25
@@ -759,7 +759,7 @@
 	//Blue Shield hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/blue_shield
 	name = "Blue Shield hardsuit helmet"
-	desc = "A special helmet designed for light combat suit."
+	desc = "Специальный шлем для лёгкого боевого костюма."
 	icon_state = "hardsuit0-blueshield"
 	item_state = "hardsuit0-blueshield"
 	hardsuit_type = "blueshield"
@@ -770,7 +770,7 @@
 	rig_bulwark = TRUE
 	rig_superheavy_pull_slowdown = 0.75
 	name = "Blue Shield hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Made from light materials with a layer of armor and a stabilizing frame for evacuations."
+	desc = "Специальный костюм для опасных условий низкого давления. Изготовлен из лёгких материалов, имеет слой брони и стабилизирующий каркас для эвакуации."
 	icon_state = "hardsuit-blueshield"
 	item_state = "hardsuit-blueshield"
 	hardsuit_type = "blueshield"
@@ -791,7 +791,7 @@
 	//Security hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/security
 	name = "security hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
+	desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет дополнительный слой брони."
 	icon_state = "hardsuit0-sec"
 	item_state = "sec_helm"
 	hardsuit_type = "sec"
@@ -815,7 +815,7 @@
 /obj/item/clothing/suit/space/hardsuit/security
 	icon_state = "hardsuit-sec"
 	name = "security hardsuit"
-	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor and a stabilizing frame for handling heavy detainees."
+	desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет дополнительный слой брони и стабилизирующую раму для перемещения тяжелых задержанных."
 	item_state = "sec_hardsuit"
 	tail_state = "sec"
 	armor_type = /datum/armor/hardsuit_security
@@ -854,14 +854,14 @@
 	//Head of Security hardsuit
 /obj/item/clothing/head/helmet/space/hardsuit/security/hos
 	name = "Head of Security's Hardsuit Helmet"
-	desc = "A special bulky helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
+	desc = "Специальный громоздкий шлем для работы в опасной среде с низким давлением. Имеет дополнительный слой брони."
 	icon_state = "hardsuit0-hos"
 	hardsuit_type = "hos"
 	armor_type = /datum/armor/hardsuit_ert_and_hos
 
 /obj/item/clothing/suit/space/hardsuit/security/hos
 	name = "Head of Security's Hardsuit"
-	desc = "A special bulky suit that protects against hazardous, low pressure environments. Has an additional layer of armor and a reinforced stabilizing frame for handling heavy detainees."
+	desc = "Специальный громоздкий костюм для опасных условий низкого давления. Имеет дополнительный слой брони и усиленный стабилизирующий каркас для перемещения тяжёлых задержанных."
 	icon_state = "hardsuit-hos"
 	tail_state = "hos"
 	armor_type = /datum/armor/hardsuit_ert_and_hos
@@ -895,7 +895,7 @@
 	name = "captain's hardsuit helmet"
 	icon_state = "capspace"
 	item_state = "capspacehelmet"
-	desc = "A tactical SWAT helmet MK.II boasting better protection and a horrible fashion sense."
+	desc = "Тактический шлем спецназа MK.II, обладающий лучшей защитой и ужасающим чувством стиля."
 	armor_type = /datum/armor/hardsuit_blueshield_and_captain
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEHAIR //we want to see the mask
@@ -908,7 +908,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/captain
 	name = "captain's SWAT suit"
-	desc = "A MK.II SWAT suit with streamlined joints and armor made out of superior materials, insulated against intense heat. The most advanced tactical armor available Usually reserved for heavy hitter corporate security, this one has a regal finish in Nanotrasen company colors. Better not let the assistants get a hold of it. Its articulated joints allow greater freedom of movement."
+	desc = "Костюм спецназа MK.II с обтекаемыми сочленениями и бронёй из превосходных материалов, защищающей от сильного жара. Самая совершенная тактическая броня, обычно предназначенная для тяжеловооружённой корпоративной охраны. Этот экземпляр украшен в цветах НаноТрейзен. Лучше не позволяйте помощникам до него добраться. Шарнирные сочленения обеспечивают большую свободу движений."
 	icon_state = "caparmor"
 	item_state = "capspacesuit"
 	tail_state = "captain"
@@ -926,7 +926,7 @@
 	//Clown
 /obj/item/clothing/head/helmet/space/hardsuit/clown
 	name = "cosmohonk hardsuit helmet"
-	desc = "A special helmet designed for work in a hazardous, low-humor environment. Has radiation shielding."
+	desc = "Специальный шлем для работы в опасной среде с низким уровнем юмора. Имеет радиационную защиту."
 	icon_state = "hardsuit0-clown"
 	item_state = "hardsuit0-clown"
 	armor_type = /datum/armor/clown
@@ -934,7 +934,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/clown
 	name = "cosmohonk hardsuit"
-	desc = "A special suit that protects against hazardous, low humor environments. Has radiation shielding. Only a true clown can wear it."
+	desc = "Специальный костюм для опасных условий с низким уровнем юмора. Имеет радиационную защиту. Носить его может только настоящий клоун."
 	icon_state = "hardsuit-clown"
 	item_state = "clown_hardsuit"
 	tail_state = "wizard"
@@ -954,7 +954,7 @@
 	//Old Prototype
 /obj/item/clothing/head/helmet/space/hardsuit/ancient
 	name = "prototype RIG hardsuit helmet"
-	desc = "Early prototype RIG hardsuit helmet, designed to quickly shift over a user's head. Design constraints of the helmet mean it has no inbuilt cameras, thus it restricts the users visability."
+	desc = "Ранний прототип шлема скафандра RIG, способный быстро надвигаться на голову владельца. Из-за конструктивных ограничений в нём нет встроенных камер, что сужает обзор."
 	icon_state = "hardsuit0-ancient"
 	item_state = "anc_helm"
 	armor_type = /datum/armor/ancient
@@ -964,7 +964,7 @@
 /obj/item/clothing/suit/space/hardsuit/ancient
 	rig_superheavy_pull_slowdown = 1.5
 	name = "prototype RIG hardsuit"
-	desc = "Prototype powered RIG hardsuit. Provides excellent protection from the elements of space while being comfortable to move around in, thanks to the powered locomotives, which also assist in moving heavy casualties. Remains very bulky however."
+	desc = "Прототип скафандра RIG с силовыми приводами. Превосходно защищает от опасностей космоса, а приводы облегчают передвижение и эвакуацию тяжёлых пострадавших. Однако он по-прежнему очень громоздкий."
 	icon_state = "hardsuit-ancient"
 	item_state = "anc_hardsuit"
 	tail_state = "atmos"
@@ -980,7 +980,7 @@
 	rig_superheavy_pull_slowdown = 0.75
 	rig_bulwark = TRUE
 	name = "M.A.S.O.N RIG"
-	desc = "The Multi-Augmented Severe Operations Networked Resource Integration Gear is an man-portable tank designed for extreme environmental situations. Its reinforced frame steadies the wearer and assists with heavy rescues. It is excessively bulky, but rated for all but the most atomic of hazards. The specialized armor is surprisingly weak to conventional weaponry. The exo slot can attach most storage bags on to the suit."
+	desc = "Многофункциональный сетевой комплекс интеграции ресурсов для тяжёлых операций — носимый танк для экстремальных условий окружающей среды. Усиленный каркас стабилизирует владельца и помогает эвакуировать тяжёлых пострадавших. Чрезвычайно громоздкий, но рассчитан почти на любые опасности, кроме самых мощных ядерных. Специализированная броня на удивление уязвима для обычного оружия. Внешнее крепление позволяет прикреплять к костюму большинство сумок."
 	icon_state = "hardsuit-ancient"
 	item_state = "anc_hardsuit"
 	tail_state = "atmos"
@@ -995,7 +995,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/ancient/mason
 	name = "M.A.S.O.N RIG helmet"
-	desc = "The M.A.S.O.N RIG helmet is complimentary to the rest of the armor. It features a very large, high powered flood lamp and robust flash protection."
+	desc = "Шлем M.A.S.O.N RIG дополняет остальную броню. Он оснащен очень большим мощным прожектором и надежной защитой от вспышки."
 	icon_state = "hardsuit0-ancient"
 	item_state = "anc_helm"
 	armor_type = /datum/armor/mason
@@ -1064,7 +1064,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/soviet
 	name = "soviet hardhelmet"
-	desc = "Crafted with the pride of the proletariat. The vengeful gaze of the visor roots out all fascists and capitalists."
+	desc = "Создано с гордостью пролетариата. Мстительный взгляд забрала искореняет всех фашистов и капиталистов."
 	item_state = "rig0-soviet"
 	hardsuit_type = "soviet"
 	icon_state = "rig0-soviet"
@@ -1073,7 +1073,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/soviet
 	name = "soviet hardsuit"
-	desc = "Crafted with the pride of the proletariat. The last thing the enemy sees is the bottom of this armor's boot."
+	desc = "Создано с гордостью пролетариата. Последнее, что видит враг, — это нижняя часть ботинка этой брони."
 	item_state = "rig-soviet"
 	icon_state = "rig-soviet"
 	tail_state = "syndicate-blood" // Этот костюм вообще не используется на самом деле в игре, ну да ладно
@@ -1091,7 +1091,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded
 	name = "shielded hardsuit"
-	desc = "A hardsuit with built in energy shielding. Will rapidly recharge when not under fire."
+	desc = "Скафандр со встроенным энергетическим щитом. Быстро перезаряжается, когда по нему не ведут огонь."
 	icon_state = "hardsuit-hos"
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/security/hos
 	allowed = null
@@ -1120,7 +1120,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/ctf
 	name = "white shielded hardsuit"
-	desc = "Standard issue hardsuit for playing capture the flag."
+	desc = "Стандартный скафандр для игры в захват флага."
 	icon_state = "ert_medical"
 	item_state = "ert_medical"
 	tail_state = "ert_medical"
@@ -1145,7 +1145,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/ctf/blue
 	name = "blue shielded hardsuit"
-	desc = "Standard issue hardsuit for playing capture the flag."
+	desc = "Стандартный скафандр для игры в захват флага."
 	icon_state = "ert_command"
 	item_state = "ert_command"
 	tail_state = "ert-alert"
@@ -1153,7 +1153,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/ctf
 	name = "shielded hardsuit helmet"
-	desc = "Standard issue hardsuit helmet for playing capture the flag."
+	desc = "Стандартный шлем скафандра для игры в захват флага."
 	icon_state = "hardsuit0-ert_medical"
 	item_state = "hardsuit0-ert_medical"
 	hardsuit_type = "ert_medical"
@@ -1165,7 +1165,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/ctf/blue
 	name = "shielded hardsuit helmet"
-	desc = "Standard issue hardsuit helmet for playing capture the flag."
+	desc = "Стандартный шлем скафандра для игры в захват флага."
 	icon_state = "hardsuit0-ert_commander"
 	item_state = "hardsuit0-ert_commander"
 	hardsuit_type = "ert_commander"
@@ -1174,7 +1174,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/syndi
 	name = "blood-red hardsuit"
-	desc = "An advanced hardsuit with built in energy shielding."
+	desc = "Усовершенствованный скафандр со встроенной энергетической защитой."
 	icon_state = "hardsuit1-syndi"
 	item_state = "syndie_hardsuit"
 	tail_state = "syndicate-blood"
@@ -1193,7 +1193,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/syndi
 	name = "blood-red hardsuit helmet"
-	desc = "An advanced hardsuit helmet with built in energy shielding."
+	desc = "Усовершенствованный шлем скафандра со встроенной энергетической защитой."
 	icon_state = "hardsuit1-syndi"
 	item_state = "syndie_helm"
 	hardsuit_type = "syndi"
@@ -1202,7 +1202,7 @@
 ///SWAT version
 /obj/item/clothing/suit/space/hardsuit/shielded/swat
 	name = "death commando spacesuit"
-	desc = "An advanced hardsuit favored by commandos for use in special operations."
+	desc = "Усовершенствованный скафандр, излюбленный коммандос для использования в специальных операциях."
 	icon_state = "deathsquad"
 	item_state = "swat_suit"
 	tail_state = "deathsquad"
@@ -1218,7 +1218,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/swat
 	name = "death commando helmet"
-	desc = "A tactical helmet with built in energy shielding."
+	desc = "Тактический шлем со встроенной энергетической защитой."
 	icon_state = "deathsquad"
 	item_state = "deathsquad"
 	hardsuit_type = "syndi"
@@ -1233,7 +1233,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/lavaknight
 	name = "cydonian helmet"
-	desc = "A helmet designed with both form and function in mind, it protects the user against physical trauma and hazardous conditions while also having polychromic light strips."
+	desc = "Шлем, разработанный с учетом как формы, так и функций, защищает пользователя от физических травм и опасных условий, а также имеет полихромные световые полосы."
 	icon_state = "hardsuit0-knight_cydonia"
 	item_state = "knight_yellow"
 	hardsuit_type = "knight_cydonia"
@@ -1280,7 +1280,7 @@
 /obj/item/clothing/suit/space/hardsuit/lavaknight
 	icon_state = "knight_cydonia"
 	name = "cydonian armor"
-	desc = "A suit designed with both form and function in mind, it protects the user against physical trauma and hazardous conditions while also having polychromic light strips."
+	desc = "Костюм, разработанный с учетом как формы, так и функций, защищает пользователя от физических травм и опасных условий, а также имеет полихромные световые полосы."
 	item_state = "swat_suit"
 	tail_state = "syndicate-winter"
 	slowdown = 0.25

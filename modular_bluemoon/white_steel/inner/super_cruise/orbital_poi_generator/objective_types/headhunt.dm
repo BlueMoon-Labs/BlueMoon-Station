@@ -60,7 +60,7 @@
 		return
 	extraction_pod = new()
 	extraction_pod.name = "Nanotrasen Orbital Delivery System"
-	extraction_pod.desc = "Place the target from [station_name] here. Please ignore the old syndicate markings on this pod; it is a trophy recovered during the Second Space War."
+	extraction_pod.desc = "Поместите сюда цель из [station_name]. Пожалуйста, не обращайте внимания на старую маркировку синдиката на этой капсуле; это трофей, найденный во время Второй космической войны."
 	new /obj/effect/pod_landingzone(T, extraction_pod)
 	extraction_pod.stay_after_drop = TRUE
 	extraction_pod.reversing = TRUE

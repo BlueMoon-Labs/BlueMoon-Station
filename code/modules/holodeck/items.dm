@@ -12,7 +12,7 @@
 
 /obj/item/holo/esword
 	name = "holographic energy sword"
-	desc = "May the force be with you. Sorta."
+	desc = "Да пребудет с вами сила. Типа."
 	icon_state = "sword0"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
@@ -69,14 +69,14 @@
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "basketball"
 	item_state = "basketball"
-	desc = "Here's your chance, do your dance at the Space Jam."
+	desc = "Вот твой шанс, станцуй на Space Jam."
 	w_class = WEIGHT_CLASS_BULKY //Stops people from hiding it in their bags/pockets
 
 /obj/item/toy/beach_ball/holoball/dodgeball
 	name = "dodgeball"
 	icon_state = "dodgeball"
 	item_state = "dodgeball"
-	desc = "Used for playing the most violent and degrading of childhood games."
+	desc = "Используется для самых жестоких и унизительных детских игр."
 
 /obj/item/toy/beach_ball/holoball/dodgeball/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	..()
@@ -94,7 +94,7 @@
 
 /obj/structure/holohoop
 	name = "basketball hoop"
-	desc = "Boom, shakalaka!"
+	desc = "Бум, шакалака!"
 	icon = 'icons/obj/basketball.dmi'
 	icon_state = "hoop"
 	anchored = TRUE
@@ -138,7 +138,7 @@
 
 /obj/machinery/readybutton
 	name = "ready declaration device"
-	desc = "This device is used to declare ready. If all devices in an area are ready, the event will begin!"
+	desc = "Это устройство используется для объявления готовности. Если все устройства в зоне готовы, событие начнется!"
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "auth_off"
 	var/ready = 0

@@ -796,7 +796,7 @@
 
 /obj/machinery/computer/shuttle/tarkon_driver
 	name = "Tarkov Driver Control"
-	desc = "Used to control the Tarkov Driver."
+	desc = "Используется для управления Драйвером Таркова."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -806,7 +806,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/tarkon_driver
 	name = "Tarkov Driver Navigation Computer"
-	desc = "The Navigation console for the Tarkov Driver. A broken \"Engage Drill\" button seems to dimly blink in a yellow colour"
+	desc = "Навигационная консоль для Tarkov Driver. Сломанная кнопка \"Engage Drill\", кажется, тускло мигает желтым цветом"
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "tarkoff_driver"
@@ -831,7 +831,7 @@
 
 /obj/machinery/computer/shuttle/lf_haron
 	name = "Haron Control"
-	desc = "Used to control the Haron."
+	desc = "Используется для управления Хароном."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -845,7 +845,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/lf_haron
 	name = "Haron Navigation Computer"
-	desc = "The Navigation console for the Haron."
+	desc = "Навигационная консоль для Харона."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "lf_haron"
@@ -863,7 +863,7 @@
 
 /obj/machinery/computer/shuttle/outpost_shuttle
 	name = "Outpost shuttle Control"
-	desc = "Used to control the outpost shuttle."
+	desc = "Используется для управления шаттлом аванпоста."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -872,7 +872,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/outpost_shuttle
 	name = "Outpost shuttle Navigation Computer"
-	desc = "The Navigation console for the Outpost shuttle."
+	desc = "Навигационная консоль шаттла «Аванпост»."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "outpostshuttle"

@@ -1,6 +1,6 @@
 /obj/item/taperecorder
 	name = "universal recorder"
-	desc = "A device that can record to cassette tapes, and play them. It automatically translates the content in playback."
+	desc = "Устройство для записи и воспроизведения кассет. Автоматически переводит содержимое при воспроизведении."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "taperecorder_empty"
 	item_state = "analyzer"
@@ -369,7 +369,7 @@
 
 /obj/item/tape
 	name = "tape"
-	desc = "A magnetic tape that can hold up to ten minutes of content on either side."
+	desc = "Магнитная лента, вмещающая до десяти минут записи на каждой стороне."
 	icon_state = "tape_white"
 	icon = 'icons/obj/device.dmi'
 	item_state = "analyzer"

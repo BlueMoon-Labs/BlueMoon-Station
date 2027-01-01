@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc
 	name = "HSC security unit helmet"
-	desc = "Looking nice helmet for the HSC team."
+	desc = "Красивый шлем для команды HSC."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/head.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/head.dmi'
 	icon_state = "hsc_helmet"
@@ -10,7 +10,7 @@
 /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc
 	rig_superheavy_pull_slowdown = -1
 	name = "HSC security suit"
-	desc = "Cool designed suit for the HSC team."
+	desc = "Классный костюм для команды HSC."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/suits.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/phenyamomota/icon/mob/clothing/suits_digi.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/suits.dmi'
@@ -22,30 +22,30 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc/medical
 	name = "HSC medical unit helmet"
-	desc = "Looking nice helmet for the HSC team."
+	desc = "Красивый шлем для команды HSC."
 	icon_state = "hsc_helmet_med"
 	item_state = "hsc_helmet_med"
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc/medical
 	name = "HSC medical suit"
-	desc = "Cool designed suit for the HSC team."
+	desc = "Классный костюм для команды HSC."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc/medical
 	allowed = list(/obj/item/gun, /obj/item/ammo_box, /obj/item/ammo_casing, /obj/item/melee/baton, /obj/item/restraints/handcuffs, /obj/item/tank/internals, /obj/item/gun/medbeam, /obj/item/healthanalyzer, /obj/item/stack/medical, /obj/item/storage/firstaid)
 
 /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc/assistant
 	name = "HSC assistant unit helmet"
-	desc = "Looking nice helmet for the HSC team."
+	desc = "Красивый шлем для команды HSC."
 	icon_state = "hsc_helmet_as"
 	item_state = "hsc_helmet_as"
 
 /obj/item/clothing/suit/space/hardsuit/ert/alert/hsc/assistant
 	name = "HSC assistant suit"
-	desc = "Cool designed suit for the HSC team."
+	desc = "Классный костюм для команды HSC."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/ert/alert/hsc/assistant
 
 /obj/item/clothing/mask/gas/sechailer/hsc
 	name = "HSC breath mask"
-	desc = "Protective breath mask."
+	desc = "Защитная маска для дыхания."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/mask.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/mask.dmi'
 	icon_state = "hsc_mask"
@@ -54,7 +54,7 @@
 
 /obj/item/clothing/glasses/hud/hsc
 	name = "HSC advanced HUD"
-	desc = "Really expensive and progressive next-generation hud-interface with combined analyzers."
+	desc = "Действительно дорогой и прогрессивный hud-интерфейс нового поколения с комбинированными анализаторами."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/glasses.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/glasses.dmi'
 	icon_state = "hsc_hud"
@@ -80,7 +80,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/hsc
 	name = "HSC nitrile gloves"
-	desc = "Expensive sterile gloves that are stronger than kevlar. Transfers advanced paramedical knowledge to the wearer via the use of nanochips."
+	desc = "Дорогие стерильные перчатки, прочнее кевлара. Передают владельцу углублённые знания парамедика с помощью наночипов."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/gloves.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/gloves.dmi'
 	icon_state = "hsc_gloves_med"
@@ -90,7 +90,7 @@
 
 /obj/item/storage/belt/military/hsc
 	name = "HSC belt"
-	desc = "A set of tactical webbing worn by Health Safety Control groups."
+	desc = "Тактическая разгрузка бойцов Health Safety Control."
 	mob_overlay_icon = 'modular_bluemoon/phenyamomota/icon/mob/clothing/belt.dmi'
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/clothing/belt.dmi'
 	icon_state = "hsc_belt"

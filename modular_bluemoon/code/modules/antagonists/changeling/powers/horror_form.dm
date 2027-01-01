@@ -5,8 +5,8 @@
 
 /datum/action/changeling/horror_form
 	name = "Horror Form"
-	desc = "We tear apart our disguise, revealing a monstrous shell."
-	helptext = "Massive melee strength and regeneration; limited ranged options. You may revert after several minutes. Costs heavy chemicals."
+	desc = "Разрываем свою маскировку, обнажая чудовищную оболочку."
+	helptext = "Огромная сила в ближнем бою и мощная регенерация; ограниченные возможности дальнего боя. Вернуться в прежний облик можно через несколько минут. Требует большого количества химикатов."
 	button_icon_state = "horror_form"
 	chemical_cost = 50
 	dna_cost = 4
@@ -44,7 +44,7 @@
 /mob/living/simple_animal/hostile/true_changeling
 	name = "true changeling"
 	real_name = "true changeling"
-	desc = "An avalanche of teeth, sinew, and wrong angles."
+	desc = "Лавина зубов, сухожилий и неестественных изгибов."
 	icon = 'icons/mob/alien.dmi'
 	icon_state = "horror"
 	icon_living = "horror"
@@ -117,7 +117,7 @@
 
 /datum/action/innate/true_changeling_revert
 	name = "Re-form Shell"
-	desc = "Compress ourselves back into our original human disguise."
+	desc = "Сжимаемся обратно до нашей исходной человеческой маскировки."
 	button_icon_state = "change_to_human"
 
 /datum/action/innate/true_changeling_revert/Trigger()
@@ -146,7 +146,7 @@
 
 /datum/action/innate/true_changeling_devour
 	name = "Devour"
-	desc = "Rip flesh from an adjacent human."
+	desc = "Вырываем плоть у стоящего рядом человека."
 	button_icon_state = "devour"
 
 /datum/action/innate/true_changeling_devour/Trigger()

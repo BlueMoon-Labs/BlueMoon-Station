@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/headcrab
 	name = "Headcrab"
-	desc = "A small parasitic creature that would like to connect with your brain stem."
+	desc = "Маленькое паразитическое существо, которое хочет соединиться со стволом вашего мозга."
 	icon = 'icons/mob/headcrab.dmi'
 	icon_state = "headcrab"
 	icon_living = "headcrab"
@@ -81,7 +81,7 @@
 	maxHealth += 200
 	health = maxHealth
 	name = "zombie"
-	desc = "A corpse animated by the alien being on its head."
+	desc = "Труп, оживленный инопланетянином, сидящим у него на голове."
 	melee_damage_lower += 15
 	melee_damage_upper += 20
 	AddComponent(/datum/component/lifesteal, 25) // зомби восстанавливает ОЗ за каждый укус
@@ -165,7 +165,7 @@
 
 /mob/living/simple_animal/hostile/headcrab/fast
 	name = "Fast Headcrab"
-	desc = "A fast parasitic creature that would like to connect with your brain stem."
+	desc = "Быстрое паразитическое существо, которое хочет соединиться со стволом вашего мозга."
 	icon = 'icons/mob/headcrab.dmi'
 	icon_state = "fast_headcrab"
 	icon_living = "fast_headcrab"
@@ -195,7 +195,7 @@
 
 /mob/living/simple_animal/hostile/headcrab/poison
 	name = "Poison Headcrab"
-	desc = "A poison parasitic creature that would like to connect with your brain stem."
+	desc = "Ядовитое паразитическое существо, которое хочет соединиться со стволом вашего мозга."
 	icon = 'icons/mob/headcrab.dmi'
 	icon_state = "poison_headcrab"
 	icon_living = "poison_headcrab"

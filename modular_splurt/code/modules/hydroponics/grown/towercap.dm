@@ -1,7 +1,7 @@
 /obj/item/grown/log/tree/shadow
 	seed = null
 	name = "shadow log"
-	desc = "A piece of dark log."
+	desc = "Кусок темного бревна."
 	icon = 'modular_splurt/icons/obj/hydroponics/harvest.dmi'
 	icon_state = "shadow_log"
 	plank_type = /obj/item/stack/sheet/mineral/wood/shadow
@@ -10,7 +10,7 @@
 /obj/item/grown/log/tree/mushroom
 	seed = null
 	name = "mushroom log"
-	desc = "Looks like candy! Do not eat it."
+	desc = "Выглядит как конфетка! Не ешьте это."
 	icon = 'modular_splurt/icons/obj/hydroponics/harvest.dmi'
 	icon_state = "mushroom_log"
 	plank_type = /obj/item/stack/sheet/mineral/wood/mushroom

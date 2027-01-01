@@ -34,7 +34,7 @@
 
 /obj/item/broom
 	name = "Broom"
-	desc = "This is my BROOMSTICK! Имеет телескопическую ручку для компактного хранения."
+	desc = "Это моя МЕТЛА! Имеет телескопическую ручку для компактного хранения."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "broom0"
 	lefthand_file = 'icons/mob/inhands/equipment/custodial_lefthand.dmi'

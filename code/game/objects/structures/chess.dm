@@ -4,7 +4,7 @@
 	icon = 'icons/obj/chess.dmi'
 	icon_state = "singularity_s1"
 	name = "Singularity"
-	desc = "You've just been pranked by the Syndicate Chess Grandmaster! Report this to CentCom."
+	desc = "Вас только что разыграл шахматный гроссмейстер Синдиката! Сообщите об этом в ЦентКом."
 	max_integrity = 100
 
 /obj/structure/chess/wrench_act(mob/user, obj/item/tool)
@@ -17,85 +17,85 @@
 
 /obj/structure/chess/whitepawn
 	name = "\improper White Pawn"
-	desc = "A white pawn chess piece. Get accused of cheating when executing a sick En Passant."
+	desc = "Белая пешка. Выполните эффектное взятие на проходе и выслушайте обвинения в жульничестве."
 	icon_state = "white_pawn"
 
 /obj/structure/chess/whiterook
 	name = "\improper White Rook"
-	desc = "A white rook chess piece. Also known as a castle. Can move any number of tiles in a straight line. It has a special move called castling."
+	desc = "Белая ладья, также известная как тура. Ходит на любое количество клеток по прямой. Участвует в особом ходе — рокировке."
 	icon_state = "white_rook"
 
 /obj/structure/chess/whiteknight
 	name = "\improper White Knight"
-	desc = "A white knight chess piece. Hah. It can hop over other pieces, moving in L shapes."
+	desc = "Белый конь. Ха. Может перепрыгивать через другие фигуры, двигаясь буквой Г."
 	icon_state = "white_knight"
 
 /obj/structure/chess/whitebishop
 	name = "\improper White Bishop"
-	desc = "A white bishop chess piece. It can move any number of tiles in a diagonal line."
+	desc = "Белый слон. Ходит на любое количество клеток по диагонали."
 	icon_state = "white_bishop"
 
 /obj/structure/chess/whitequeen
 	name = "\improper White Queen"
-	desc = "A white queen chess piece. It can move any number of tiles in diagonal and straight lines."
+	desc = "Белый ферзь. Ходит на любое количество клеток по прямой или диагонали."
 	icon_state = "white_queen"
 
 /obj/structure/chess/whiteking
 	name = "\improper White King"
-	desc = "A white king chess piece. It can move any tile in one direction."
+	desc = "Белый король. Ходит на одну клетку в любом направлении."
 	icon_state = "white_king"
 
 /obj/structure/chess/blackpawn
 	name = "\improper Black Pawn"
-	desc = "A black pawn chess piece. Get accused of cheating when executing a sick En Passant."
+	desc = "Чёрная пешка. Выполните эффектное взятие на проходе и выслушайте обвинения в жульничестве."
 	icon_state = "black_pawn"
 
 /obj/structure/chess/blackrook
 	name = "\improper Black Rook"
-	desc = "A black rook chess piece. Also known as a castle. Can move any number of tiles in a straight line. It has a special move called castling."
+	desc = "Чёрная ладья, также известная как тура. Ходит на любое количество клеток по прямой. Участвует в особом ходе — рокировке."
 	icon_state = "black_rook"
 
 /obj/structure/chess/blackknight
 	name = "\improper Black Knight"
-	desc = "A black knight chess piece. It can hop over other pieces, moving in L shapes."
+	desc = "Чёрный конь. Может перепрыгивать через другие фигуры, двигаясь буквой Г."
 	icon_state = "black_knight"
 
 /obj/structure/chess/blackbishop
 	name = "\improper Black Bishop"
-	desc = "A black bishop chess piece. It can move any number of tiles in a diagonal line."
+	desc = "Чёрный слон. Ходит на любое количество клеток по диагонали."
 	icon_state = "black_bishop"
 
 /obj/structure/chess/blackqueen
 	name = "\improper Black Queen"
-	desc = "A black queen chess piece. It can move any number of tiles in diagonal and straight lines."
+	desc = "Чёрный ферзь. Ходит на любое количество клеток по прямой или диагонали."
 	icon_state = "black_queen"
 
 /obj/structure/chess/blackking
 	name = "\improper Black King"
-	desc = "A black king chess piece. It can move one tile in any direction."
+	desc = "Чёрный король. Ходит на одну клетку в любом направлении."
 	icon_state = "black_king"
 
 /obj/structure/chess/checker
 	icon_state = "white_checker_man"
 	name = "\improper Probably a White Checker"
-	desc = "This is weird. Please inform administration on how you managed to get the parent checker piece. Thanks!"
+	desc = "Это странно. Пожалуйста, сообщите администрации, как Вам удалось получить родительскую шашку. Спасибо!"
 
 /obj/structure/chess/checker/whiteman
 	name = "\improper White Checker Man"
-	desc = "A white checker piece. Looks suspiciously like a flattened chess pawn."
+	desc = "Белая шашка. Выглядит подозрительно, как сплющенная шахматная пешка."
 	icon_state = "white_checker_man"
 
 /obj/structure/chess/checker/whiteking
 	name = "\improper White Checker King"
-	desc = "A white checker piece. It's stacked!"
+	desc = "Белая шашка. Сложена в стопку — дамка!"
 	icon_state = "white_checker_king"
 
 /obj/structure/chess/checker/blackman
 	name = "\improper Black Checker Man"
-	desc = "A black checker piece. Looks suspiciously like a flattened chess pawn."
+	desc = "Черная шашка. Выглядит подозрительно, как сплющенная шахматная пешка."
 	icon_state = "black_checker_man"
 
 /obj/structure/chess/checker/blackking
 	name = "\improper Black Checker King"
-	desc = "A black checker piece. It's stacked!"
+	desc = "Чёрная шашка. Сложена в стопку — дамка!"
 	icon_state = "black_checker_king"

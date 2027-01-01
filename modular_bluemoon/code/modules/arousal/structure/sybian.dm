@@ -1,6 +1,6 @@
 /obj/structure/chair/sybian
 	name = "sybian"
-	desc = "It provides vibration."
+	desc = "Он обеспечивает вибрацию."
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "sybian"
 	anchored = TRUE
@@ -97,7 +97,7 @@
 
 /obj/item/sybian_kit
 	name = "sybian construction kit"
-	desc = "Construction requires a screwdriver. Put it on the ground first!"
+	desc = "Для сборки потребуется отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/structures/lewd_devices.dmi'
 	icon_state = "kit"
 	throwforce = 0

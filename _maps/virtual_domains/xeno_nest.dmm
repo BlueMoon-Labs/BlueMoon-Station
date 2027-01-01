@@ -177,7 +177,7 @@
 "J" = (
 /obj/structure/alien/weeds,
 /mob/living/basic/alien/queen/large{
-	desc = "A gigantic alien who is in charge of the hive and all of its loyal servants.";
+	desc = "Гигантская инопланетная королева, правящая ульем и всеми его верными слугами.";
 	name = "alien queen";
 	pixel_x = -16;
 	can_plant_weeds = 0

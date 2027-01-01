@@ -1,5 +1,5 @@
 /obj/item/clothing/gloves/mittens
-	desc = "These gloves will keep your hands warm!"
+	desc = "Эти перчатки согреют ваши руки!"
 	name = "mittens"
 	icon_state = "mittens"
 	item_state = "wgloves"
@@ -26,7 +26,7 @@
 
 /obj/item/clothing/gloves/mittens/kitten
 	name = "Kitten mittens"
-	desc = "These gloves will keep your hands warm, and feature cute kittens"
+	desc = "Эти перчатки согреют ваши руки и украшены милыми котятами."
 	icon_state = "kittenmittens"
 	item_state = "blackgloves"
 	//item_color = "black"

@@ -525,7 +525,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 
 /obj/effect/dummy/floorcluwne_orbit
 	name = "floor cluwne"
-	desc = "If you have this, tell a coder or admin!"
+	desc = "Если у вас есть это, сообщите программисту или администратору!"
 
 /obj/effect/dummy/floorcluwne_orbit/Initialize(mapload)
 	. = ..()

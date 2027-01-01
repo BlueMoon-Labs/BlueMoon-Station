@@ -34,7 +34,7 @@
 
 //Cleanbot assembly
 /obj/item/bot_assembly/cleanbot
-	desc = "It's a bucket with a sensor attached."
+	desc = "Это ведро с прикрепленным датчиком."
 	name = "incomplete cleanbot assembly"
 	icon_state = "bucket_proxy"
 	throwforce = 5
@@ -56,7 +56,7 @@
 //Edbot Assembly
 /obj/item/bot_assembly/ed209
 	name = "incomplete ED-209 assembly"
-	desc = "Some sort of bizarre assembly."
+	desc = "Какая-то странная сборка."
 	icon_state = "ed209_frame"
 	item_state = "ed209_frame"
 	created_name = "ED-209 Security Robot" //To preserve the name if it's a unique securitron I guess
@@ -369,7 +369,7 @@
 //Honkbot Assembly
 /obj/item/bot_assembly/honkbot
 	name = "incomplete honkbot assembly"
-	desc = "The clown's up to no good once more"
+	desc = "Клоун снова задумал что-то нехорошее"
 	icon_state = "honkbot_arm"
 	created_name = "Honkbot"
 
@@ -403,7 +403,7 @@
 //Secbot Assembly
 /obj/item/bot_assembly/secbot
 	name = "incomplete securitron assembly"
-	desc = "Some sort of bizarre assembly made from a proximity sensor, helmet, and signaler."
+	desc = "Какая-то причудливая сборка из датчика приближения, шлема и передатчика сигналов."
 	icon_state = "helmet_signaler"
 	item_state = "helmet"
 	created_name = "Securitron" //To preserve the name if it's a unique securitron I guess
@@ -539,7 +539,7 @@
 //Firebot Assembly
 /obj/item/bot_assembly/firebot
 	name = "incomplete firebot assembly"
-	desc = "A fire extinguisher with an arm attached to it."
+	desc = "Огнетушитель с прикреплённой к нему рукой."
 	icon_state = "firebot_arm"
 	created_name = "Firebot"
 
@@ -552,7 +552,7 @@
 					return
 				to_chat(user,"<span class='notice'>You add the [I] to [src]!</span>")
 				icon_state = "firebot_helmet"
-				desc = "An incomplete firebot assembly with a fire helmet."
+				desc = "Неполная сборка пожарного робота с пожарным шлемом."
 				qdel(I)
 				build_step++
 

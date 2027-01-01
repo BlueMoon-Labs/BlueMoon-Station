@@ -567,7 +567,7 @@
 /area/security/prison)
 "acq" = (
 /obj/structure/closet/crate/secure/weapon{
-	desc = "A secure clothing crate.";
+	desc = "Защищённый ящик для одежды.";
 	name = "formal uniform crate";
 	req_access_txt = "3"
 	},
@@ -1695,7 +1695,7 @@
 "agr" = (
 /obj/structure/table/wood,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -6379,7 +6379,7 @@
 "atK" = (
 /obj/machinery/photocopier,
 /obj/structure/sign/poster/contraband/smoke{
-	desc = "This poster reminds us all that the Detective is a parasite. Year after year, they must get replacement lungs because of their addiction. ";
+	desc = "Этот плакат напоминает, что детектив — паразит. Из-за своей зависимости ему год за годом приходится получать новые лёгкие.";
 	pixel_x = 32
 	},
 /obj/effect/turf_decal/siding/dark{
@@ -7028,7 +7028,7 @@
 	dir = 1
 	},
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 1;
 	icon_state = "roomnum";
 	name = "Room Number 2";
@@ -7392,7 +7392,7 @@
 	dir = 1
 	},
 /obj/structure/sign/departments/custodian{
-	desc = "A sign labelling an area where the psychologist works.";
+	desc = "Табличка, обозначающая место, где работает психолог.";
 	icon_state = "psychology";
 	name = "\improper PSYCHOLOGY";
 	pixel_y = 32
@@ -9943,7 +9943,7 @@
 /area/hallway/primary/starboard)
 "aIr" = (
 /obj/machinery/button/door{
-	desc = "Bolts the doors to the Private Study.";
+	desc = "Запирает двери в частный кабинет.";
 	id = "PrivateStudy";
 	name = "Private Study Lock";
 	pixel_x = -5;
@@ -11828,7 +11828,7 @@
 "aPf" = (
 /obj/structure/closet/crate,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -12772,7 +12772,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/chair/comfy/shuttle{
-	desc = "A comfortable looking seat that's clearly an upgrade for a Captain.";
+	desc = "Удобное на вид сиденье, которое явно является улучшением для капитана.";
 	dir = 1;
 	name = "Captain's Chair"
 	},
@@ -14586,7 +14586,7 @@
 	dir = 1
 	},
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 4;
 	icon_state = "roomnum";
 	name = "Room Number 3";
@@ -17696,7 +17696,7 @@
 /area/command/heads_quarters/cmo)
 "bhm" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -19072,7 +19072,7 @@
 	dir = 1
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -23964,7 +23964,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = 32
 	},
@@ -24922,7 +24922,7 @@
 /area/science/server)
 "bBV" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM";
 	pixel_y = -32
 	},
@@ -27521,7 +27521,7 @@
 /area/science/mixing)
 "bIX" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -28330,7 +28330,7 @@
 /area/science/test_area)
 "bLq" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -28613,7 +28613,7 @@
 /obj/effect/turf_decal/stripes/yellow/line,
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/white/textured,
@@ -29986,7 +29986,7 @@
 /area/tcommsat/computer)
 "bQe" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -30060,7 +30060,7 @@
 "bQr" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /turf/open/floor/plasteel/white/textured,
@@ -33772,7 +33772,7 @@
 /area/tcommsat/computer)
 "cbn" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -38160,7 +38160,7 @@
 	},
 /obj/machinery/rnd/production/protolathe/department/engineering,
 /obj/structure/sign/poster/contraband/power{
-	desc = "Lord Singuloth must feed. Annoyingly, it's really easy for people to sabotage containment and let Lord Singuloth eat the entire  station.. For this reason, Nanotrasen prefers Supermatter reactors.";
+	desc = "Лорд Сингулот должен питаться. К сожалению, людям очень легко саботировать систему сдерживания и позволить ему съесть всю станцию... Поэтому НаноТрейзен предпочитает реакторы суперматерии.";
 	pixel_x = -32;
 	poster_item_desc = "This poster depicts Lord Singuloth. Nanotrasen doesn't approve. Nanotrasen wants Supermatter over Singularities, as they are usually much safer."
 	},
@@ -42197,7 +42197,7 @@
 /area/cargo/storage)
 "cNE" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -42528,14 +42528,14 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = -24;
 	req_access_txt = "11"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -45309,7 +45309,7 @@
 "ekM" = (
 /obj/effect/spawner/structure/window/shuttle,
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},
@@ -47304,7 +47304,7 @@
 	},
 /obj/effect/turf_decal/tile/green/half,
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 10;
 	icon_state = "roomnum";
 	name = "Room Number 6";
@@ -49165,7 +49165,7 @@
 	},
 /obj/effect/turf_decal/tile/green/half,
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 6;
 	icon_state = "roomnum";
 	name = "Room Number 5";
@@ -49642,7 +49642,7 @@
 "gyy" = (
 /obj/item/razor,
 /obj/item/toy/plush/borgplushie{
-	desc = "A horrible abomination to God in plushie form. Legends say this is used to torture prisoners by repeatedly beating them in the head with it.. ..It feels sorta heavy.";
+	desc = "Ужасная богохульная мерзость в виде плюшевой игрушки. Легенды гласят, что ею пытают заключённых, многократно ударяя по голове... Она кажется довольно тяжёлой.";
 	force = 1;
 	name = "dogborg plushie";
 	throwforce = 1
@@ -53112,7 +53112,7 @@
 /area/cargo/storage)
 "inw" = (
 /mob/living/simple_animal/hostile/retaliate/goose{
-	desc = "Some evil loose goose.";
+	desc = "Какой-то злой бродячий гусь.";
 	name = "Cere"
 	},
 /turf/open/floor/plating,
@@ -60077,20 +60077,20 @@
 	},
 /obj/structure/rack,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -61613,7 +61613,7 @@
 "myT" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/lighter,
@@ -63925,7 +63925,7 @@
 /area/hallway/primary/starboard)
 "nIN" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/pet/fox/fennec,
@@ -64034,7 +64034,7 @@
 	},
 /obj/effect/turf_decal/tile/green/half,
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 8;
 	icon_state = "roomnum";
 	name = "Room Number 4";
@@ -66816,7 +66816,7 @@
 /area/command/bridge)
 "pem" = (
 /obj/machinery/button/door{
-	desc = "Bolts the doors to the Private Study.";
+	desc = "Запирает двери в частный кабинет.";
 	id = "PrivateStudy";
 	name = "Private Study Lock";
 	pixel_x = 25;
@@ -68618,7 +68618,7 @@
 	},
 /obj/item/folder/blue,
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -68699,7 +68699,7 @@
 /area/security/prison/workout)
 "qfD" = (
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Private Study Privacy Shutters"
 	},
@@ -69252,7 +69252,7 @@
 	icon_state = "1-8"
 	},
 /mob/living/simple_animal/parrot/commonblackbird{
-	desc = "Blackbirds are said to deliver souls of the damned to Satan";
+	desc = "Говорят, чёрные дрозды доставляют души проклятых Сатане.";
 	name = "Omen";
 	speak_chance = 0
 	},
@@ -75809,7 +75809,7 @@
 	network = list("ss13","medbay")
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the genetics doors.";
+	desc = "Пульт дистанционного управления дверями отдела генетики.";
 	id = "GeneticsDoor";
 	name = "Genetics Exit Button";
 	normaldoorcontrol = 1;
@@ -78843,7 +78843,7 @@
 	},
 /obj/structure/table/reinforced/titaniumglass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/effect/turf_decal/stripes/yellow/line{
@@ -78866,7 +78866,7 @@
 /area/security/execution)
 "vqP" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/effect/spawner/lootdrop/maintenance,
@@ -79104,7 +79104,7 @@
 /area/maintenance/starboard/fore)
 "vyp" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -80181,7 +80181,7 @@
 "wbE" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup."
+	desc = "Личная кружка Кингстона."
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Foyer";
@@ -81193,7 +81193,7 @@
 /area/security/prison)
 "wAq" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/machinery/light_switch{
@@ -82894,7 +82894,7 @@
 	},
 /obj/effect/turf_decal/tile/green/half,
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	icon_state = "roomnum";
 	name = "Room Number 1";
 	pixel_y = -20

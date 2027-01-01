@@ -13,7 +13,7 @@
 /// Attempts to open the tgui menu
 /mob/living/carbon/verb/genital_menu()
 	set name = "Genitals Menu"
-	set desc = "Manage your genital, or someone else's."
+	set desc = "Управляйте своими половыми органами или чьими-либо еще."
 	set category = "IC"
 	set src in view(usr.client)
 

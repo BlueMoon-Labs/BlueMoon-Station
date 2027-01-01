@@ -1,6 +1,6 @@
 /obj/item/clothing/mask/balaclava
 	name = "Balaclava"
-	desc = "LOADSAMONEY"
+	desc = "КУЧАДЕНЕГ"
 	icon_state = "balaclava"
 	item_state = "balaclava"
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
@@ -20,7 +20,7 @@
 
 /obj/item/clothing/mask/balaclava/breath/goal
 	name = "Goal mask"
-	desc = "Mask that looks like a weird bear."
+	desc = "Маска, похожая на странного медведя."
 	icon = 'icons/obj/clothing/masks/animal.dmi'
 	icon_state = "goal"
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -51,7 +51,7 @@
 
 /obj/item/clothing/mask/infiltrator
 	name = "Insidious Balaclava"
-	desc = "An incredibly suspicious balaclava made with Syndicate nanofibers to absorb impacts slightly while obfuscating the voice and face using a garbled vocoder."
+	desc = "Невероятно подозрительная балаклава из нановолокон Синдиката, слегка смягчающих удары. Скрывает лицо и искажает голос встроенным вокодером."
 	icon_state = "syndicate_balaclava"
 	item_state = "syndicate_balaclava"
 	clothing_flags = ALLOWINTERNALS
@@ -66,7 +66,7 @@
 
 /obj/item/clothing/mask/luchador
 	name = "Luchador Mask"
-	desc = "Worn by robust fighters, flying high to defeat their foes!"
+	desc = "Его носят крепкие бойцы, летающие высоко, чтобы победить своих врагов!"
 	icon_state = "luchag"
 	item_state = "luchag"
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
@@ -100,19 +100,19 @@
 
 /obj/item/clothing/mask/luchador/tecnicos
 	name = "Tecnicos Mask"
-	desc = "Worn by robust fighters who uphold justice and fight honorably."
+	desc = "Носят крепкие бойцы, отстаивающие справедливость и сражающиеся честно."
 	icon_state = "luchador"
 	item_state = "luchador"
 
 /obj/item/clothing/mask/luchador/rudos
 	name = "Rudos Mask"
-	desc = "Worn by robust fighters who are willing to do anything to win."
+	desc = "Носят крепкие бойцы, готовые на все ради победы."
 	icon_state = "luchar"
 	item_state = "luchar"
 
 /obj/item/clothing/mask/russian_balaclava
 	name = "russian balaclava"
-	desc = "Protects your face from snow."
+	desc = "Защищает лицо от снега."
 	alternate_screams = RUSSIAN_SCREAMS
 	icon_state = "rus_balaclava"
 	item_state = "balaclava"

@@ -245,7 +245,7 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 
 /obj/item/stack/ore/slag
 	name = "slag"
-	desc = "Completely useless."
+	desc = "Совершенно бесполезно."
 	icon_state = "slag"
 	item_state = "slag"
 	singular_name = "slag chunk"
@@ -253,7 +253,7 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 
 /obj/item/gibtonite
 	name = "gibtonite ore"
-	desc = "Extremely explosive if struck with mining equipment, Gibtonite is often used by miners to speed up their work by using it as a mining charge. This material is illegal to possess by unauthorized personnel under space law."
+	desc = "Чрезвычайно взрывоопасный при ударе горнодобывающим оборудованием, гибтонит часто используется горняками для ускорения своей работы, используя его в качестве горнодобывающего заряда. Хранение этого материала неавторизованным персоналом запрещено в соответствии с космическим законодательством."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "Gibtonite ore"
 	item_state = "Gibtonite ore"
@@ -520,12 +520,12 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 	custom_materials = list(/datum/material/runite = 400)
 
 /obj/item/coin/twoheaded
-	desc = "Hey, this coin's the same on both sides!"
+	desc = "Эй, эта монета одинакова с обеих сторон!"
 	sideslist = list("heads")
 
 /obj/item/coin/antagtoken
 	name = "antag token"
-	desc = "A novelty coin that helps the heart know what hard evidence cannot prove."
+	desc = "Сувенирная монета, помогающая сердцу узнать то, чего не доказать даже самыми вескими уликами."
 	icon_state = "coin_valid"
 	custom_materials = list(/datum/material/plastic = 400)
 	sideslist = list("valid", "salad")
@@ -534,14 +534,14 @@ GLOBAL_LIST_INIT(sand_recipes, list(\
 /obj/item/coin/arcade_token
 	name = "arcade token"
 	custom_materials = list(/datum/material/bananium = 400)
-	desc = "A coin that allows you to redeem a prize from an arcade machine."
+	desc = "Монета, позволяющая выкупить приз из игрового автомата."
 	value = 0
 
 /obj/item/coin/iron
 
 /obj/item/coin/gold/debug
 	custom_materials = list(/datum/material/gold = 400)
-	desc = "If you got this somehow, be aware that it will dust you. Almost certainly."
+	desc = "Если вы каким-то образом это раздобыли, учтите: эта монета обратит вас в прах. Почти наверняка."
 
 /obj/item/coin/gold/debug/after_coin_flip_success(mob/user)
 	SSeconomy.fire()

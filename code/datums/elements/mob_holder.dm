@@ -85,7 +85,7 @@
 //The item itself,
 /obj/item/clothing/head/mob_holder
 	name = "bugged mob"
-	desc = "Yell at coderbrush."
+	desc = "Кричать на кодербраша."
 	icon = null
 	mob_overlay_icon = 'icons/mob/animals_held.dmi'
 	righthand_file = 'icons/mob/animals_held_rh.dmi'

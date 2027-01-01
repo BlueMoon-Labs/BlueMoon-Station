@@ -4,7 +4,7 @@
 
 /datum/design/mmi
 	name = "Man-Machine Interface"
-	desc = "The Warrior's bland acronym, MMI, obscures the true horror of this monstrosity."
+	desc = "Невзрачная аббревиатура Воина — MMI — скрывает истинный ужас этого чудовища."
 	id = "mmi"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 500)
@@ -15,7 +15,7 @@
 
 /datum/design/posibrain
 	name = "Positronic Brain"
-	desc = "The latest in Artificial Intelligences."
+	desc = "Последнее слово в области искусственного интеллекта."
 	id = "mmi_posi"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(/datum/material/iron = 1700, /datum/material/glass = 1350, /datum/material/gold = 500) //Gold, because SWAG.
@@ -26,7 +26,7 @@
 
 /datum/design/bluespacebeaker
 	name = "Bluespace Beaker"
-	desc = "A bluespace beaker, powered by experimental bluespace technology and Element Cuban combined with the Compound Pete. Can hold up to 300 units."
+	desc = "Блюспейс-мензурка, созданная на основе экспериментальной блюспейс-технологии и элемента Cuban в сочетании с соединением Pete. Вмещает до 300 единиц."
 	id = "bluespacebeaker"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 3000, /datum/material/plasma = 3000, /datum/material/diamond = 250, /datum/material/bluespace = 250)
@@ -36,7 +36,7 @@
 
 /datum/design/hypovialsmall_bluespace
 	name = "Small Bluespace Hypovial"
-	desc = "A bluespace hypovial, powered by experimental bluespace technology and Element Cuban combined with the Compound Pete. Can hold up to 120 units."
+	desc = "Блюспейс-ампула для гипоспрея, созданная на основе экспериментальной блюспейс-технологии и элемента Cuban в сочетании с соединением Pete. Вмещает до 120 единиц."
 	id = "hypovial_bs"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 1000, /datum/material/plasma = 1000, /datum/material/diamond = 85, /datum/material/bluespace = 85)
@@ -46,7 +46,7 @@
 
 /datum/design/hypoviallarge_bluespace
 	name = "Large Bluespace Hypovial"
-	desc = "A bluespace hypovial, powered by experimental bluespace technology and Element Cuban combined with the Compound Pete. Can hold up to 240 units."
+	desc = "Блюспейс-ампула для гипоспрея, созданная на основе экспериментальной блюспейс-технологии и элемента Cuban в сочетании с соединением Pete. Вмещает до 240 единиц."
 	id = "large_hypovial_bs"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/plasma = 2000, /datum/material/diamond = 170, /datum/material/bluespace = 170)
@@ -56,7 +56,7 @@
 
 /datum/design/ultimatebeaker
 	name = "Ultimate Beaker"
-	desc = "An ultimate beaker, made by extrapolating on bluespace technology with dark matter combined. Can hold up to 900 units."
+	desc = "Идеальная мензурка, созданная на основе дальнейшего развития блюспейс-технологий в сочетании с тёмной материей. Вмещает до 900 единиц."
 	id = "ultimatebeaker"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000,
@@ -72,7 +72,7 @@
 
 /datum/design/noreactbeaker
 	name = "Cryostasis Beaker"
-	desc = "A cryostasis beaker that allows for chemical storage without reactions. Can hold up to 50 units."
+	desc = "Криостазная мензурка, позволяющая хранить химические вещества без реакций. Вмещает до 50 единиц."
 	id = "splitbeaker"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000)
@@ -100,7 +100,7 @@
 
 /datum/design/bluespacesyringe
 	name = "Bluespace Syringe"
-	desc = "An advanced syringe that can hold 60 units of chemicals"
+	desc = "Усовершенствованный шприц, вмещающий 60 единиц химикатов."
 	id = "bluespacesyringe"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/plasma = 1000, /datum/material/diamond = 1000, /datum/material/bluespace = 500)
@@ -110,7 +110,7 @@
 
 /datum/design/noreactsyringe
 	name = "Cryo Syringe"
-	desc = "An advanced syringe that stops reagents inside from reacting. It can hold up to 20 units."
+	desc = "Усовершенствованный шприц, который предотвращает реакцию реагентов внутри. Он может вместить до 20 единиц."
 	id = "noreactsyringe"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/gold = 1000)
@@ -120,7 +120,7 @@
 
 /datum/design/piercesyringe_weak
 	name = "Piercing Syringe"
-	desc = "A reinforced syringe tip capable of piercing normal clothing when launched at high velocity, but not thick armor. It can hold up to 10 units."
+	desc = "Шприц с усиленным наконечником, который при запуске с высокой скоростью пробивает обычную одежду, но не толстую броню. Вмещает до 10 единиц."
 	id = "piercesyringe_weak"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/iron = 500)
@@ -130,7 +130,7 @@
 
 /datum/design/piercesyringe
 	name = "Diamond-Tipped Piercing Syringe"
-	desc = "A diamond-tipped syringe that pierces armor when launched at high velocity. It can hold up to 10 units."
+	desc = "Шприц с алмазным наконечником, который пробивает броню при запуске на высокой скорости. Он может вместить до 10 единиц."
 	id = "piercesyringe"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/diamond = 1000)
@@ -140,7 +140,7 @@
 
 /datum/design/medicinalsmartdart
 	name = "Medicinal Smartdart"
-	desc = "A non-harmful dart that can administer medication from a range. Once it hits a patient using its smart nanofilter technology, only medicines contained within the dart are administered to the patient. Additonally, due to capillary action, injection of chemicals past the overdose limit is prevented."
+	desc = "Безвредный дротик для введения лекарств на расстоянии. При попадании в пациента умный нанофильтр пропускает только лекарственные вещества из дротика. Кроме того, капиллярный эффект предотвращает введение химикатов сверх порога передозировки."
 	id = "medicinalsmartdart"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 100, /datum/material/plastic = 100, /datum/material/iron = 100)
@@ -150,7 +150,7 @@
 
 /datum/design/bluespacesmartdart
 	name = "bluespace smartdart"
-	desc = "A non-harmful dart that can administer medication from a range. Once it hits a patient using it's smart nanofilter technology only medicines contained within the dart are administered to the patient. Additonally, due to capillary action, injection of chemicals past the overdose limit is prevented. Has an extended volume capacity thanks to bluespace foam."
+	desc = "Безвредный дротик для введения лекарств на расстоянии. При попадании в пациента умный нанофильтр пропускает только лекарственные вещества из дротика. Кроме того, капиллярный эффект предотвращает введение химикатов сверх порога передозировки. Обладает увеличенной вместимостью благодаря блюспейс-пене."
 	id = "bluespacesmartdart"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 250, /datum/material/plastic = 250, /datum/material/iron = 250, /datum/material/bluespace = 250)
@@ -160,7 +160,7 @@
 
 /datum/design/smartdartgun
 	name = "dart gun"
-	desc = "A compressed air gun, designed to fit medicinal darts for application of medicine for those patients just out of reach."
+	desc = "Пневматический пистолет для медицинских дротиков, позволяющий вводить лекарства пациентам, до которых не дотянуться."
 	id = "smartdartgun"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 500, /datum/material/plastic = 1000, /datum/material/iron = 500)
@@ -170,7 +170,7 @@
 
 /datum/design/smartdartrepeater
 	name = "Smartdart Repeater"
-	desc = "An experimental smartdart rifle. It can make its own smart darts and is loaded with a hypovial."
+	desc = "Экспериментальная винтовка для умных дротиков. Сама производит дротики и заряжается ампулой для гипоспрея."
 	id = "smartdartrepeater"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 2000, /datum/material/plastic = 1000, /datum/material/iron = 2000,/datum/material/titanium = 1000 )
@@ -180,7 +180,7 @@
 
 /datum/design/plasmarefiller
 	name = "Plasma-Man Jumpsuit Refill"
-	desc = "A refill pack for the auto-extinguisher on Plasma-man suits."
+	desc = "Набор для заправки автоогнетушителя костюмов Плазмочеловека."
 	id = "plasmarefiller" //Why did this have no plasmatech
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/plasma = 1000)
@@ -190,7 +190,7 @@
 
 /datum/design/crewpinpointer
 	name = "Crew Pinpointer"
-	desc = "Allows tracking of someone's location if their suit sensors are turned to tracking beacon."
+	desc = "Позволяет отслеживать чье-либо местоположение, если датчики его костюма включены в режим маяка слежения."
 	id = "crewpinpointer"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1500, /datum/material/gold = 200)
@@ -200,7 +200,7 @@
 
 /datum/design/telescopiciv
 	name = "Telescopic IV Drip"
-	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate. This one is telescopic, and can be picked up and put down."
+	desc = "Внутривенная капельница с усовершенствованным инфузионным насосом, который может как откачивать кровь в прикреплённые ёмкости, так и вводить из них жидкости. С пакетами крови работает быстрее. Телескопическая конструкция позволяет брать капельницу в руки и снова устанавливать."
 	id = "telescopiciv"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 5000, /datum/material/glass = 3500, /datum/material/silver = 1000)
@@ -210,7 +210,7 @@
 
 /datum/design/healthanalyzer_advanced
 	name = "Advanced Health Analyzer"
-	desc = "A hand-held body scanner able to distinguish vital signs of the subject with high accuracy."
+	desc = "Портативный сканер тела, способный с высокой точностью определять жизненные показатели обследуемого."
 	id = "healthanalyzer_advanced"
 	build_path = /obj/item/healthanalyzer/advanced
 	build_type = PROTOLATHE
@@ -220,7 +220,7 @@
 
 /datum/design/genescanner
 	name = "Genetic Sequence Analyzer"
-	desc = "A handy hand-held analyzers for quickly determining mutations and collecting the full sequence."
+	desc = "Удобный портативный анализатор для быстрого определения мутаций и сбора полной генетической последовательности."
 	id = "genescanner"
 	build_path = /obj/item/sequence_scanner
 	build_type = PROTOLATHE
@@ -230,7 +230,7 @@
 
 /datum/design/sensor_device
 	name = "Handheld Crew Monitor"
-	desc = "A miniature machine that tracks suit sensors across the station."
+	desc = "Миниатюрное устройство, отслеживающее датчики костюмов по всей станции."
 	id = "sensor_device"
 	build_path = /obj/item/sensor_device
 	build_type = PROTOLATHE
@@ -240,7 +240,7 @@
 
 /datum/design/medspray
 	name = "Medical Spray"
-	desc = "A medical spray bottle, designed for precision application, with an unscrewable cap."
+	desc = "Медицинский распылитель, предназначенный для точного нанесения, с отвинчивающейся крышкой."
 	id = "medspray"
 	build_path = /obj/item/reagent_containers/medspray
 	build_type = PROTOLATHE
@@ -250,7 +250,7 @@
 
 /datum/design/medicalkit
 	name = "Empty Medkit"
-	desc = "A plastic medical kit for storging medical items."
+	desc = "Пластиковая аптечка для хранения предметов медицинского назначения."
 	id = "medicalkit"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 5000)
@@ -260,7 +260,7 @@
 
 /datum/design/syrgerytools
 	name = "Surgical tools case"
-	desc = "A large plastic case for holding surgical tools or most other medical supplies you could imagine."
+	desc = "Большой пластиковый ящик для хранения хирургических инструментов или большинства других медицинских принадлежностей, которые вы только можете себе представить."
 	id = "surgicalcase"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 15000)
@@ -270,7 +270,7 @@
 
 /datum/design/hypospraykit
 	name = "Empty Hypospray Kit"
-	desc = "A plastic medical kit for storing hyposprays and hypospray accessories."
+	desc = "Пластиковая аптечка для хранения гипоспреев и принадлежностей к ним."
 	id = "hypokit"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 5000)
@@ -298,7 +298,7 @@
 
 /datum/design/blood_bag
 	name = "Empty Blood Bag"
-	desc = "A small sterilized plastic bag for blood."
+	desc = "Небольшой стерилизованный пластиковый пакет для крови."
 	id = "blood_bag"
 	build_path = /obj/item/reagent_containers/blood
 	build_type = PROTOLATHE
@@ -308,7 +308,7 @@
 
 /datum/design/bsblood_bag
 	name = "Empty Bluespace Blood Bag"
-	desc = "A large sterilized plastic bag for blood."
+	desc = "Большой стерилизованный полиэтиленовый пакет для крови."
 	id = "bsblood_bag"
 	build_path = /obj/item/reagent_containers/blood/bluespace
 	build_type = PROTOLATHE
@@ -318,7 +318,7 @@
 
 /datum/design/chem_pack
 	name = "Intravenous Medicine Bag"
-	desc = "A plastic pressure bag for IV administration of drugs."
+	desc = "Пластиковый пакет для внутривенного введения лекарств под давлением."
 	id = "chem_pack"
 	build_type = PROTOLATHE
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
@@ -338,7 +338,7 @@
 
 /datum/design/organbox
 	name = "Empty Organ Box"
-	desc = "A large cool box that can hold large amouts of medical tools or organs."
+	desc = "Большой охлаждаемый контейнер, вмещающий множество медицинских инструментов или органов."
 	id = "organbox"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/glass = 1000, /datum/material/silver= 3500, /datum/material/gold = 3500, /datum/material/plastic = 5000)
@@ -348,7 +348,7 @@
 
 /datum/design/holobarrier_med
 	name = "PENLITE holobarrier projector"
-	desc = "PENLITE holobarriers, a device that halts individuals with malicious diseases."
+	desc = "Голобарьеры PENLITE — устройство, не пропускающее носителей опасных заболеваний."
 	build_type = PROTOLATHE
 	build_path = /obj/item/holosign_creator/medical
 	materials = list(/datum/material/iron = 500, /datum/material/glass = 500, /datum/material/silver = 100) //a hint of silver since it can troll 2 antags (bad viros and sentient disease)
@@ -362,7 +362,7 @@
 
 /datum/design/bodybag
 	name = "Body Bag"
-	desc = "A normal body bag used for storage of dead crew."
+	desc = "Обычный мешок для трупов, используемый для хранения погибших членов экипажа."
 	id = "bodybag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 4000)
@@ -372,7 +372,7 @@
 
 /datum/design/bluespacebodybag
 	name = "Bluespace Body Bag"
-	desc = "A bluespace body bag, powered by experimental bluespace technology. It can hold loads of bodies and the largest of creatures."
+	desc = "Мешок для трупов блюспейс, созданный на основе экспериментальной технологии блюспейс. Он может вместить множество тел и самых крупных существ."
 	id = "bluespacebodybag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 3000, /datum/material/plasma = 2000, /datum/material/diamond = 500, /datum/material/bluespace = 4000)
@@ -382,7 +382,7 @@
 
 /datum/design/containmentbodybag
 	name = "Containment Body Bag"
-	desc = "A containment body bag, heavy and radiation proof."
+	desc = "Тяжёлый изолирующий мешок для тел, не пропускающий радиацию."
 	id = "containmentbodybag"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000, /datum/material/plastic = 4000, /datum/material/titanium = 2000)
@@ -396,7 +396,7 @@
 
 /datum/design/defibrillator
 	name = "Defibrillator"
-	desc = "A portable defibrillator, used for resuscitating recently deceased crew."
+	desc = "Портативный дефибриллятор для реанимации недавно умерших членов экипажа."
 	id = "defibrillator"
 	build_type = PROTOLATHE
 	build_path = /obj/item/defibrillator
@@ -406,7 +406,7 @@
 
 /datum/design/defibrillator_mount
 	name = "Defibrillator Wall Mount"
-	desc = "An all-in-one mounted frame for holding defibrillators, complete with ID-locked clamps and recharging cables."
+	desc = "Универсальное настенное крепление для дефибрилляторов с зажимами, запираемыми по ID-карте, и кабелями для подзарядки."
 	id = "defibmount"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/glass = 1000)
@@ -416,7 +416,7 @@
 
 /datum/design/vitals_display
 	name = "Vitals Display Frame"
-	desc = "A wall-mounted screen that displays the vitals of a nearby patient. Connects to stasis beds, operating tables, sleepers and other holding machines using a multitool."
+	desc = "Настенный экран, отображающий жизненные показатели пациента рядом. Подключается с помощью мультитула к стазисным койкам, операционным столам, слиперам и другим устройствам, в которых размещают пациентов."
 	id = "vitals_display"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000, /datum/material/glass = 4000, /datum/material/gold = 500)
@@ -426,7 +426,7 @@
 
 /datum/design/vitals_display_advanced
 	name = "Advanced Vitals Display Frame"
-	desc = "A vitals display frame that performs a more detailed scan of the patient than the basic display."
+	desc = "Каркас монитора жизненных показателей, выполняющего более подробное сканирование пациента, чем базовая модель."
 	id = "vitals_display_advanced"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000, /datum/material/glass = 4000, /datum/material/gold = 1000, /datum/material/silver = 500)
@@ -436,7 +436,7 @@
 
 /datum/design/defib_heal
 	name = "Defibrillator Healing disk"
-	desc = "An upgrade which increases the healing power of the defibrillator."
+	desc = "Улучшение, повышающее лечебную эффективность дефибриллятора."
 	id = "defib_heal"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 16000, /datum/material/glass = 18000, /datum/material/gold = 6000, /datum/material/silver = 6000)
@@ -447,7 +447,7 @@
 
 /datum/design/defib_shock
 	name = "Defibrillator Anti-Shock Disk"
-	desc = "A safety upgrade that guarantees only the patient will get shocked."
+	desc = "Улучшение безопасности, гарантирующее, что разряд получит только пациент."
 	id = "defib_shock"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 16000, /datum/material/glass = 18000, /datum/material/gold = 6000, /datum/material/silver = 6000)
@@ -458,7 +458,7 @@
 
 /datum/design/defib_decay
 	name = "Defibrillator Body-Decay Extender Disk"
-	desc = "An upgrade allowing the defibrillator to work on more decayed bodies."
+	desc = "Обновление, позволяющее дефибриллятору работать с более разложившимися телами."
 	id = "defib_decay"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 16000, /datum/material/glass = 18000, /datum/material/gold = 16000, /datum/material/silver = 6000, /datum/material/titanium = 2000)
@@ -469,7 +469,7 @@
 
 /datum/design/defib_speed
 	name = "Defibrillator Fast Charge Disk"
-	desc = "An upgrade to the defibrillator's capacitors, which lets it charge faster."
+	desc = "Обновление конденсаторов дефибриллятора, позволяющее ему заряжаться быстрее."
 	id = "defib_speed"
 	build_type = PROTOLATHE
 	build_path = /obj/item/disk/medical/defib_speed
@@ -480,7 +480,7 @@
 
 /datum/design/defibrillator_compact
 	name = "Compact Defibrillator"
-	desc = "A compact defibrillator that can be worn on a belt."
+	desc = "Компактный дефибриллятор, который можно носить на поясе."
 	id = "defibrillator_compact"
 	build_type = PROTOLATHE
 	build_path = /obj/item/defibrillator/compact
@@ -490,7 +490,7 @@
 
 /datum/design/portable_chem_mixer
 	name = "Portable Chemical Mixer"
-	desc = "A portable device that dispenses and mixes chemicals. Reagents have to be supplied with beakers."
+	desc = "Портативное устройство для дозирования и смешивания химикатов. Реагенты необходимо загружать с помощью мензурок."
 	id = "portable_chem_mixer"
 	build_type = PROTOLATHE
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
@@ -504,7 +504,7 @@
 
 /datum/design/plumb_rcd
 	name = "Plumbed Autoconstruction Device"
-	desc = "A RCD for plumbing machines! Cannot make ducts."
+	desc = "РЦД для оборудования жидкостных систем! Не создаёт трубки."
 	id = "plumb_rcd"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 20000, /datum/material/glass = 10000, /datum/material/plastic = 20000, /datum/material/titanium = 2000, /datum/material/diamond = 800, /datum/material/gold = 2000, /datum/material/silver = 2000)
@@ -515,7 +515,7 @@
 
 /datum/design/rplunger
     name = "Reinforced Plunger"
-    desc = "A plunger designed for heavy duty clogs."
+    desc = "Вантуз для устранения сложных засоров."
     id = "rplunger"
     build_type = PROTOLATHE
     materials = list(/datum/material/plasma = 1000, /datum/material/iron = 1000, /datum/material/glass = 1000)
@@ -526,7 +526,7 @@
 
 /datum/design/duct_print
 	name = "Plumbing Ducts"
-	desc = "Ducts for plumbing! Now lathed for efficiency."
+	desc = "Трубки для жидкостных систем! Теперь их можно эффективно печатать на станке."
 	id = "duct_print"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/plastic = 400)

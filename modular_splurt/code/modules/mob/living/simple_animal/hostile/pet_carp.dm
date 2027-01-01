@@ -1,6 +1,6 @@
 //tamed version of the default giant spider, subtype of the hostile one to keep the emote flavor
 /mob/living/simple_animal/hostile/carp/pet_carp
-	desc = "A ferocious, fang-bearing creature that resembles a fish.This one seems tamed!"
+	desc = "Свирепое существо с клыками, напоминающее рыбу. Кажется, оно приручено!"
 	speak_emote = list("gnashes.", "gnashes cutely.")
 	speak_chance = 5
 	vision_range = 0

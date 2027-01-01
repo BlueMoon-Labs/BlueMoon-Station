@@ -1,6 +1,6 @@
 /obj/item/scythe
 	name = "scythe (tier 1)"
-	desc = "A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow."
+	desc = "Острое изогнутое лезвие на длинной волокнисто-металлической ручке позволяет с легкостью пожать то, что посеяли."
 	icon_state = "scythe_t1"
 	icon = 'modular_bluemoon/icons/obj/weapons/scythe.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/back/scythe.dmi'
@@ -38,7 +38,7 @@
 
 /obj/item/scythe/stick
 	name = "Stick For Angry Plants"
-	desc = "A stick with a sharp piece of metal attached to the end of it. It's not much, but it'll do."
+	desc = "Палка с прикрепленным к концу острым куском металла. Это немного, но сойдет."
 	icon_state = "bokken"
 	icon = 'icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -88,7 +88,7 @@
 
 /datum/design/scythe
 	name = "Scythe (Tier 1)"
-	desc = "A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow."
+	desc = "Острое изогнутое лезвие на длинной волокнисто-металлической ручке позволяет с легкостью пожать то, что посеяли."
 	id = "scythet1"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000, /datum/material/glass = 4000)
@@ -121,14 +121,14 @@
 
 /datum/supply_pack/service/tier3_scythe
 	name = "Tier 3 Scythe"
-	desc = "Have pesky vines and need a way to chop it down faster? Order this crate now!"
+	desc = "У вас есть надоедливые лозы, и вам нужен способ быстрее их срубить? Закажите этот ящик прямо сейчас!"
 	cost = 4000
 	contains = list(/obj/item/scythe/tier3)
 	crate_name = "tier 3 scythe supply crate"
 
 /datum/supply_pack/service/tier4_scythe
 	name = "Tier 4 Scythe"
-	desc = "Have pesky vines and need a way to chop it down faster? Order this crate now!"
+	desc = "У вас есть надоедливые лозы, и вам нужен способ быстрее их срубить? Закажите этот ящик прямо сейчас!"
 	cost = 8000
 	contains = list(/obj/item/scythe/tier4)
 	crate_name = "tier 4 scythe supply crate"

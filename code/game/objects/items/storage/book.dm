@@ -1,6 +1,6 @@
 /obj/item/storage/book
 	name = "hollowed book"
-	desc = "I guess someone didn't like it."
+	desc = "Думаю, кому-то это не понравилось."
 	icon = 'icons/obj/library.dmi'
 	icon_state ="book"
 	throw_speed = 2
@@ -29,7 +29,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "bible",  
 
 /obj/item/storage/book/bible
 	name = "bible"
-	desc = "Apply to head repeatedly."
+	desc = "Многократно прикладывать к голове."
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "bible"
 	item_state = "bible"
@@ -230,7 +230,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "bible",  
 			qdel(SS)
 
 /obj/item/storage/book/bible/booze
-	desc = "To be applied to the head repeatedly."
+	desc = "Для многократного прикладывания к голове."
 
 /obj/item/storage/book/bible/booze/PopulateContents()
 	//new /obj/item/reagent_containers/food/drinks/bottle/whiskey(src)
@@ -257,7 +257,7 @@ GLOBAL_LIST_INIT(bibleitemstates, list("bible", "koran", "scrapbook", "bible",  
 		H.apply_damage(5, BRUTE, pick(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM))
 		to_chat(H, "<span class='notice'>Your name appears on the inside cover, in blood.</span>")
 		var/ownername = H.real_name
-		desc += "<span class='warning'>The name [ownername] is written in blood inside the cover.</span>"
+		desc += "<span class='warning'>На внутренней стороне обложки кровью написано имя [ownername].</span>"
 
 /obj/item/storage/book/bible/syndicate/attack(mob/living/M, mob/living/user, attackchain_flags = NONE, damage_multiplier = 1, heal_mode = TRUE)
 	if(user.a_intent != INTENT_HELP)

@@ -1,7 +1,7 @@
 /obj/machinery/door/poddoor/shutters
 	gender = PLURAL
 	name = "shutters"
-	desc = "Mechanical metal shutters operated by a button with a magnetic seal, keeping them airtight."
+	desc = "Механические металлические ставни с кнопочным управлением и магнитным уплотнением, обеспечивающим герметичность."
 	icon = 'icons/obj/doors/shutters.dmi'
 	layer = SHUTTER_LAYER
 	closingLayer = SHUTTER_LAYER
@@ -22,7 +22,7 @@
 
 /obj/machinery/door/poddoor/shutters/old
 	name = "strong shutters"
-	desc = "These shutters have an armoured frame; it looks like plasteel. These shutters look robust enough to survive explosions."
+	desc = "Эти ставни имеют бронированный каркас; похоже на пласталь. Эти ставни выглядят достаточно прочными, чтобы выдержать взрывы."
 	icon = 'icons/obj/doors/shutters_old.dmi'
 	icon_state = "closed"
 	armor_type = /datum/armor/old
@@ -37,7 +37,7 @@
 
 /obj/machinery/door/poddoor/shutters/radiation
 	name = "radiation shutters"
-	desc = "Lead-lined shutters painted yellow with a radioactive hazard symbol on it. Blocks out most radiation"
+	desc = "Облицованные свинцом ставни, выкрашенные в жёлтый цвет, со знаком радиационной опасности. Блокируют большую часть радиации"
 	icon = 'icons/obj/doors/shutters_radiation.dmi'
 	icon_state = "closed"
 	rad_insulation = 0.2
@@ -60,7 +60,7 @@
 
 /obj/machinery/door/poddoor/shutters/window
 	name = "windowed shutters"
-	desc = "Mechanical shutters that have some form of plastic window in them, allowing you to see through the shutters at all times."
+	desc = "Механические ставни, в которых есть какое-то пластиковое окно, позволяющее вам всегда видеть сквозь ставни."
 	icon = 'icons/obj/doors/shutters_window.dmi'
 	icon_state = "closed"
 	opacity = 0

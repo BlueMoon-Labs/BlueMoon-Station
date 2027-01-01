@@ -17,7 +17,7 @@ GLOBAL_LIST_INIT(rod_recipes, list ( \
 
 /obj/item/stack/rods
 	name = "metal rod"
-	desc = "Some rods. Can be used for building or something."
+	desc = "Какие-то стержни. Можно использовать для строительства или чего-то ещё."
 	singular_name = "metal rod"
 	icon_state = "rods"
 	item_state = "rods"
@@ -106,7 +106,7 @@ GLOBAL_LIST_INIT(rod_recipes, list ( \
 
 /obj/item/stack/rods/lava
 	name = "heat resistant rod"
-	desc = "Treated, specialized metal rods. When exposed to the vaccum of space their coating breaks off, but they can hold up against the extreme heat of active lava."
+	desc = "Обработанные специализированные металлические стержни. Под воздействием космического вакуума их покрытие разрушается, но они могут выдержать сильный жар активной лавы."
 	singular_name = "heat resistant rod"
 	icon_state = "rods"
 	item_state = "rods"

@@ -1,9 +1,9 @@
 /datum/supply_pack/security/armory/ballistic
-    desc = "For when the enemy absolutely needs to be replaced with lead. Contains three Aussec-designed Combat Shotguns, with three Shotgun Bandoliers, as well as seven buckshot and 12g shotgun slugs. Requires Armory access to open."
+    desc = "Для тех случаев, когда противника непременно нужно нашпиговать свинцом. Содержит три боевых дробовика разработки Aussec, три патронташа, а также по семь картечных и пулевых патронов 12-го калибра. Для открытия требуется доступ к оружейной."
 
 /datum/supply_pack/security/armory/riotshotgun
 	name = "Riot Shotguns Crate"
-	desc = "Peace is broken, time to quell a riot. Contains 3 NT made Riot control shotguns and assoiated ammo. Also comes with three shotgun bandoliers . Requires Armory access to open."
+	desc = "Мир нарушен, пора подавить бунт. Содержит 3 дробовика Riot Control производства NT и соответствующие боеприпасы. В комплект также входят три патронташа для дробовика. Для открытия требуется доступ к Оружейной."
 	cost = 6000 //BLUEMOON REBALANCE 8000 --> 6000
 	contains = list(/obj/item/gun/ballistic/shotgun/riot,
 					/obj/item/gun/ballistic/shotgun/riot,
@@ -17,7 +17,7 @@
 
 /datum/supply_pack/security/armory/shortshotguns
 	name = "Super Short Shotguns Crate"
-	desc = "Contains 3 super short compact shotguns based on the riot shotgun and assoiated ammo. Also comes with three shotgun bandoliers . Requires Armory access to open."
+	desc = "Содержит 3 сверхкоротких компактных дробовика на основе дробовика Riot и соответствующие боеприпасы. В комплект также входят три патронташа для дробовика. Для открытия требуется доступ к Оружейной."
 	cost = 5000
 	contains = list(/obj/item/gun/ballistic/shotgun/shorty,
 					/obj/item/gun/ballistic/shotgun/shorty,
@@ -31,7 +31,7 @@
 
 /datum/supply_pack/security/armory/e45ammo
 	name = "Enforcer Non-lethal Ammo Crate"
-	desc = "Contains 10 8-round magazines for the Mk. 58 Enforcer. Requires Armory access to open."
+	desc = "Содержит 10 магазинов на 8 патронов для Mk. 58 Инфорсер. Для открытия требуется доступ к Оружейной."
 	cost = 1750
 	contains = list(/obj/item/ammo_box/magazine/e45,
 					/obj/item/ammo_box/magazine/e45/taser,
@@ -47,7 +47,7 @@
 
 /datum/supply_pack/security/armory/e45ammolethal
 	name = "Enforcer Lethal Ammo Crate"
-	desc = "Contains 10 8-round magazines for the Mk. 58 Enforcer. Requires Armory access to open."
+	desc = "Содержит 10 магазинов на 8 патронов для Mk. 58 Инфорсер. Для открытия требуется доступ к Оружейной."
 	cost = 2100
 	contains = list(/obj/item/ammo_box/magazine/e45/lethal,
 					/obj/item/ammo_box/magazine/e45/hydra,
@@ -63,7 +63,7 @@
 
 /datum/supply_pack/security/armory/riotgun
 	name = "Riot Gun Crate"
-	desc = "Contains 3 Riot Grenade launchers. Requires Armory access to open."
+	desc = "Содержит 3 гранатомета Riot. Для открытия требуется доступ к Оружейной."
 	cost = 1500
 	contains = list(/obj/item/gun/grenadelauncher,
 					/obj/item/gun/grenadelauncher,
@@ -72,7 +72,7 @@
 
 /datum/supply_pack/security/armory/enforcer
 	name = "Enforcer pistol crate"
-	desc = "Contains 3 Enforcer handguns. Requires Armory access to open."
+	desc = "Содержит 3 пистолета Enforcer. Для открытия требуется доступ к Оружейной."
 	cost = 3500
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/enforcer,
 					/obj/item/gun/ballistic/automatic/pistol/enforcer,
@@ -81,7 +81,7 @@
 
 /datum/supply_pack/security/armory/cap_e45 // I am mad I even have to do this. -Radar Fuckers keep exploting this, moved it to the armory section
 	name = "Captain's Enforcer .45"
-	desc = "A gold handgun meant for the Captain."
+	desc = "Золотой пистолет, предназначенный для капитана."
 	access = ACCESS_CAPTAIN
 	cost = 6000
 	contains = list(/obj/item/gun/ballistic/automatic/pistol/enforcergold,
@@ -97,7 +97,7 @@
 
 /datum/supply_pack/security/armory/blaster
 	name = "Pump-action Particle Blaster Crate"
-	desc = "Contains 3 Non-lethal Partical Blasters. Requires Armory access to open."
+	desc = "Содержит 3 нелетальных бластера частиц. Для открытия требуется доступ к оружейной."
 	cost = 2500
 	contains = list(/obj/item/gun/energy/pumpaction/blaster,
 					/obj/item/gun/energy/pumpaction/blaster,

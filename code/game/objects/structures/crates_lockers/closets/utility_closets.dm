@@ -14,7 +14,7 @@
  */
 /obj/structure/closet/emcloset
 	name = "emergency closet"
-	desc = "It's a storage unit for emergency breath masks and O2 tanks."
+	desc = "Это хранилище для аварийных дыхательных масок и баллонов с кислородом."
 	icon_state = "emergency"
 
 /obj/structure/closet/emcloset/anchored
@@ -64,7 +64,7 @@
  */
 /obj/structure/closet/firecloset
 	name = "fire-safety closet"
-	desc = "It's a storage unit for fire-fighting supplies."
+	desc = "Это склад противопожарных принадлежностей."
 	icon_state = "fire"
 
 /obj/structure/closet/firecloset/PopulateContents()
@@ -94,7 +94,7 @@
  */
 /obj/structure/closet/toolcloset
 	name = "tool closet"
-	desc = "It's a storage unit for tools."
+	desc = "Это хранилище для инструментов."
 	icon_state = "eng"
 	icon_door = "eng_tool"
 
@@ -139,7 +139,7 @@
  */
 /obj/structure/closet/radiation
 	name = "radiation suit closet"
-	desc = "It's a storage unit for rad-protective suits."
+	desc = "Это хранилище радиационно-защитных костюмов."
 	icon_state = "eng"
 	icon_door = "eng_rad"
 
@@ -156,7 +156,7 @@
  */
 /obj/structure/closet/bombcloset
 	name = "\improper EOD closet"
-	desc = "It's a storage unit for explosion-protective suits."
+	desc = "Это хранилище взрывозащитных костюмов."
 	icon_state = "bomb"
 
 /obj/structure/closet/bombcloset/PopulateContents()

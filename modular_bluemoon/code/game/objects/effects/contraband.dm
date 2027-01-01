@@ -5,7 +5,7 @@
 
 /obj/structure/sign/poster/official/dymai
 	name = "Dymaite"
-	desc = "Think and weigh every decision you make. You're a security officer, you have a responsibility."
+	desc = "Обдумывайте и взвешивайте каждое решение. Вы офицер службы безопасности, на вас лежит ответственность."
 	icon_state = "poster_dymai"
 
 /obj/item/poster/vlm
@@ -15,12 +15,12 @@
 
 /obj/structure/sign/poster/official/vlm
 	name = "VLM"
-	desc = "Stop the xenophobia! Love Voxes! They are valuable employees! (make sure they don't steal anything)"
+	desc = "Нет ксенофобии! Любите воксов! Они ценные сотрудники! (убедитесь, что они ничего не украдут)"
 	icon_state = "poster_vlm"
 
 /obj/structure/sign/poster/official/secfish
 	name = "SharkSEC"
-	desc = "Intruder, remember! You're not immune to big sharks lady."
+	desc = "Нарушитель, помни! Ты тоже не устоишь перед большой девушкой-акулой."
 	icon_state = "poster_secfish"
 
 /obj/structure/sign/poster/official/mac_vulpix
@@ -43,69 +43,69 @@
 
 /obj/structure/sign/poster/contraband/erthelp
 	name = "No one will help you"
-	desc = "Outdated poster of Gorlex Marouders. It's says :- ERT won't help you. Just give up."
+	desc = "Устаревший плакат Мародёров Горлекса. На нём написано: ОБР вам не поможет. Просто сдавайтесь."
 	icon_state = "poster_erthelp"
 
 /obj/structure/sign/poster/contraband/femsec
 	name = "Fem-sec"
-	desc = "What is it? Your masculinity is too fragile to wear these tactical socks?"
+	desc = "Что такое? Ваша мужественность слишком хрупка, чтобы носить эти тактические носки?"
 	icon_state = "poster_femsec"
 
 /obj/structure/sign/poster/contraband/lusty2
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty2"
 
 /obj/structure/sign/poster/contraband/lusty3
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty3"
 
 /obj/structure/sign/poster/contraband/lusty4
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty4"
 
 /obj/structure/sign/poster/contraband/lusty5
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty5"
 
 /obj/structure/sign/poster/contraband/lusty6
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty6"
 
 /obj/structure/sign/poster/contraband/lusty7
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty7"
 
 /obj/structure/sign/poster/contraband/lusty8
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty8"
 
 /obj/structure/sign/poster/contraband/lusty9
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty9"
 
 /obj/structure/sign/poster/contraband/lusty10
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty10"
 
 /obj/structure/sign/poster/contraband/lusty11
 	name = "Lusty Girl"
-	desc = "A heretical poster depicting the titular star of an equally heretical book."
+	desc = "Еретический плакат с заглавной героиней столь же еретической книги."
 	icon_state = "poster_lusty11"
 
 ///NRI//
 
 /obj/item/poster/nri
 	name = "random NRI poster"
-	desc = "An empire based poster, made with non-natural paper! It comes with adhesive backing, for easy pinning to any vertical surface."
+	desc = "Плакат Новой Российской Империи из синтетической бумаги! Клейкая основа позволяет легко прикрепить его к любой вертикальной поверхности."
 	poster_type = /obj/structure/sign/poster/nri/random
 	icon_state = "rolled_legit"
 
@@ -124,39 +124,39 @@
 
 /obj/structure/sign/poster/nri/texto
 	name = "NRI declaration of sovereignity"
-	desc = "This poster references the translated copy of Novaya Rossiyskaya Imperiya's declaration of sovereignity."
+	desc = "Этот плакат отсылает к переведенной копии декларации о суверенитете Новой Российской Империи."
 	icon_state = "nri_texto"
 
 /obj/structure/sign/poster/nri/rations
 	name = "NRI military rations advertisement"
-	desc = "This poster presumably is an advertisement for military rations produced by a certain private company as a part of the Defense Collegia's state order. This admiral's right hand man sure does look excited."
+	desc = "Предположительно, этот плакат рекламирует военные пайки, произведённые некоей частной компанией в рамках госзаказа Коллегии обороны. Помощник этого адмирала явно в восторге."
 	icon_state = "nri_rations"
 
 /obj/structure/sign/poster/nri/voskhod
 	name = "VOSKHOD combat armor advertisement"
-	desc = "A poster showcasing recently developed VOSKHOD combat armor dedicated for future use by NRI's troops and infantry across the border. The word 'DRIP' is written top to bottom on the left side, presumably boasting about the suit's superior design."
+	desc = "Плакат с недавно разработанной боевой бронёй «Восход», предназначенной для войск и пехоты НРИ за границей. Слева сверху вниз написано «DRIP» — видимо, намёк на непревзойдённый стиль костюма."
 	icon_state = "nri_voskhod"
 
 /obj/structure/sign/poster/nri/pistol
 	name = "Szabo-Ivanek service pistol technical poster"
-	desc = "This poster seems to be a technical documentation for Szabo-Ivanek service pistol in use by most of the NRI's state police and military institutions. Sadly, it's all written in Pan-Slavic."
+	desc = "Судя по всему, этот плакат представляет собой техническую документацию к служебному пистолету Сабо-Иванека, состоящему на вооружении большинства государственных полицейских и военных структур НРИ. К сожалению, всё написано на панславянском языке."
 	icon_state = "nri_pistol"
 
 /obj/structure/sign/poster/nri/eng
 	name = "Build, Now"
-	desc = "This poster shows you an imperial combat engineer staring somewhere to the left of the viewer. The words 'Build, Now' are written on top and bottom of the poster."
+	desc = "На этом плакате изображен имперский боевой инженер, смотрящий куда-то влево от зрителя. Слова «Строй, сейчас» написаны сверху и снизу плаката."
 	icon_state = "nri_engineer"
 
 /obj/structure/sign/poster/nri/radar
 	name = "Imperial navy enlistment poster"
-	desc = "Enlist with the imperial navy today! See the galaxy, shoot solarians, get PTSD!"
+	desc = "Вступайте в имперский флот уже сегодня! Повидайте галактику, стреляйте в соляриан, заработайте ПТСР!"
 	icon_state = "nri_radar"
 
 ///SOL///
 
 /obj/item/poster/sol
 	name = "random SolFed poster"
-	desc = "A solarian based poster, made with natural paper! It comes with adhesive backing, for easy pinning to any vertical surface."
+	desc = "Плакат Солнечной Федерации из натуральной бумаги! Клейкая основа позволяет легко прикрепить его к любой вертикальной поверхности."
 	poster_type = /obj/structure/sign/poster/solgov/random
 	icon_state = "rolled_legit"
 
@@ -175,42 +175,42 @@
 
 /obj/structure/sign/poster/solgov/solgov_logo
 	name = "SolFed"
-	desc = "The seal of The Most Serene Solar and Intersolar Confederation, or more boringly known as SolFed. \"The State is a sapling: Waters of change may drown it, and rays of fear may wither it, but well-tended it will one day bear fruit.\""
+	desc = "Печать Светлейшей Солнечной и Межсолнечной Конфедерации, известной под более скучным названием SolFed. \"Государство — саженец: воды перемен могут его утопить, а лучи страха — иссушить, но при должном уходе однажды он принесёт плоды.\""
 	icon_state = "poster-solgov"
 
 /obj/structure/sign/poster/solgov/terra
 	name = "Terra"
-	desc = "Terra, or Earth as it's called by inhabitants, the third planet in the Sol system. Home to the only life as humans knew it, until contact with the outside universe. This poster in particular is trying to attract tourists to Terra, listing attractions like the Grand Orrery and Neue Waldstätte."
+	desc = "Терра, или Земля, как её называют жители, — третья планета Солнечной системы. До контакта с внешней Вселенной люди не знали жизни за её пределами. Плакат привлекает туристов на Терру, перечисляя достопримечательности: Большой оррерий и Нойе-Вальдштетте."
 	icon_state = "poster-solgov-terra"
 
 /obj/structure/sign/poster/solgov/ares
 	name = "Ares"
-	desc = "Ares, fourth planet in the Sol system. While evidence suggests that Aphrodite and Ares may have once had life, Terra was the only one that kept it. This poster in particular is trying to attract tourists to Ares, listing attractions like skiing resorts and ancient robot exhibits."
+	desc = "Арес, четвёртая планета Солнечной системы. Данные указывают, что на Афродите и Аресе когда-то могла быть жизнь, но сохранилась она лишь на Терре. Плакат привлекает туристов на Арес, перечисляя достопримечательности: горнолыжные курорты и выставки древних роботов."
 	icon_state = "poster-solgov-ares"
 
 /obj/structure/sign/poster/solgov/luna
 	name = "Luna"
-	desc = "Luna, the only moon of Terra. Culturally significant to the Solarians historically as a symbol of time, harvest, and new frontiers. This poster in particular is trying to attract tourists to Luna, listing attractions like the massive spaceport and white flags scattered across the surface, a relic from ages past."
+	desc = "Луна, единственный спутник Терры. Исторически важна для культуры соляриан как символ времени, урожая и новых рубежей. Плакат привлекает туристов на Луну, перечисляя достопримечательности: огромный космопорт и разбросанные по поверхности белые флаги — наследие минувших веков."
 	icon_state = "poster-solgov-luna"
 
 /obj/structure/sign/poster/solgov/recyle
 	name = "Recycle"
-	desc = "A popular poster reminding the reader to recycle to keep the planet and ships clean!"
+	desc = "Популярный плакат, напоминающий читателю о необходимости переработки, чтобы сохранить планету и корабли чистыми!"
 	icon_state = "poster-solgov-recycle"
 
 /obj/structure/sign/poster/solgov/paperwork
 	name = "Paperwork"
-	desc = "A poster reminding civil servants that it is their duty to keep detailed records."
+	desc = "Плакат, напоминающий госслужащим о том, что они обязаны вести подробный учет."
 	icon_state = "poster-solgov-paperwork"
 
 /obj/structure/sign/poster/solgov/solgov_enlist //much better.
 	name = "Enlist"
-	desc = "Enlist to be a part of the SolGov Exploration Forces!"
+	desc = "Вступайте в состав Исследовательских сил SolGov!"
 	icon_state = "poster_solgov_enlist_legit"
 
 /obj/structure/sign/poster/solgov/solgov_nof
 	name = "Remember"
-	desc = "If humanity don't end wars, wars will end us."
+	desc = "Если человечество не положит конец войнам, войны покончат с нами."
 	icon_state = "poster-solgov-nof"
 
 ///INTEQ///

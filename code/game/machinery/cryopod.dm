@@ -20,7 +20,7 @@ GLOBAL_LIST_EMPTY(ghost_records)
 //Main cryopod console.
 /obj/machinery/computer/cryopod
 	name = "general oversight console"
-	desc = "An interface between crew and the cryogenic storage/teleporter storage oversight systems."
+	desc = "Интерфейс между экипажем и системами наблюдения за криогенным хранилищем/телепортационным хранилищем."
 	icon = 'icons/obj/Cryogenic2.dmi'
 	icon_state = "cellconsole_1"
 	icon_screen = null
@@ -158,7 +158,7 @@ GLOBAL_LIST_EMPTY(ghost_records)
 // Cryopods themselves.
 /obj/machinery/cryopod
 	name = "cryogenic freezer"
-	desc = "Suited for Cyborgs and Humanoids, the pod is a safe place for personnel affected by the Space Sleep Disorder to get some rest."
+	desc = "Эта капсула, подходящая для киборгов и гуманоидов, является безопасным местом для отдыха для персонала, страдающего расстройством космического сна."
 	icon = 'icons/obj/Cryogenic2.dmi'
 	icon_state = "cryopod-open"
 	density = TRUE
@@ -184,7 +184,7 @@ GLOBAL_LIST_EMPTY(ghost_records)
 
 /obj/machinery/cryopod/tele
 	name = "CentCom Teleporter"
-	desc = "Suited for everyone who wishes to leave the station and go back to CentCom.\n<span class='notice'>This is not for actually getting into CentCom, you will leave the round.</span>"
+	desc = "Подходит для всех, кто желает покинуть станцию и вернуться в ЦентКом.\n<span class='notice'>Это не для того, чтобы попасть в ЦентКом, вы покинете раунд.</span>"
 	icon = 'modular_sand/icons/obj/machines/cent-tele.dmi'
 	tele = TRUE
 

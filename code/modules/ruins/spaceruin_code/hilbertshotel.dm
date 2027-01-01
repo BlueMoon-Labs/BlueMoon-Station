@@ -4,7 +4,7 @@
 
 /obj/item/analyzer/hilbertsanalyzer
 	name = "custom rigged analyzer"
-	desc = "A hand-held environmental scanner which reports current gas levels. This one seems custom rigged to additionally be able to analyze some sort of bluespace device."
+	desc = "Портативный сканер окружающей среды, показывающий текущие концентрации газов. Похоже, его доработали для анализа какого-то блюспейс-устройства."
 	icon_state = "hilbertsanalyzer"
 
 /obj/item/analyzer/hilbertsanalyzer/afterattack(atom/target, mob/user, proximity)

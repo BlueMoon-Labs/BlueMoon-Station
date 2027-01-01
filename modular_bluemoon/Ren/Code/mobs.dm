@@ -4,7 +4,7 @@
 /mob/living/simple_animal/hostile/morph/sandman
 	name = "sandman"
 	unique_name = FALSE
-	desc = "Who the fuck is he?!"
+	desc = "Кто он, черт возьми?!"
 	icon = 'modular_bluemoon/Ren/Icons/Mob/sandman.dmi'
 	icon_state = "sandman"
 	icon_living = "sandman"

@@ -1,7 +1,7 @@
 //A speedy, annoying and scaredy demon
 /mob/living/simple_animal/hostile/asteroid/imp
 	name = "lava imp"
-	desc = "Lowest on the hierarchy of slaughter demons, this one is still nothing to sneer at."
+	desc = "Он занимает низшую ступень в иерархии демонов-убийц, но недооценивать его всё равно не стоит."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "imp"
 	icon_living = "imp"

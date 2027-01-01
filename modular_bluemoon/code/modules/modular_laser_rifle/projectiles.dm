@@ -198,7 +198,7 @@
 
 /obj/item/flashlight/flare/plasma_projectile
 	name = "plasma flare"
-	desc = "A burning glob of green plasma, makes an effective temporary lighting source."
+	desc = "Горящий шарик зеленой плазмы является эффективным временным источником освещения."
 	light_range = 4
 	anchored = TRUE
 	icon = 'modular_bluemoon/code/modules/modular_laser_rifle/icons/projectiles.dmi'

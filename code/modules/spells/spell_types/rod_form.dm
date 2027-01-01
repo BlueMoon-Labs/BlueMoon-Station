@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/rod_form
 	name = "Rod Form"
-	desc = "Take on the form of an immovable rod, destroying all in your path."
+	desc = "Примите форму неподвижного стержня, уничтожающего все на своем пути."
 	charge_max = 250
 	cooldown_min = 100
 	range = -1

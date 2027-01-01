@@ -9,7 +9,7 @@
 
 /datum/uplink_item/support/clown_reinforcement
 	name = "Clown Reinforcements"
-	desc = "Call in an additional clown to share the fun, equipped with full starting gear, but no credits."
+	desc = "Пригласите еще одного клоуна, чтобы разделить с ним веселье, с полным стартовым снаряжением, но без кредитов."
 	item = /obj/item/antag_spawner/nuke_ops/clown
 	cost = 20
 	purchasable_from = UPLINK_CLOWN_OPS

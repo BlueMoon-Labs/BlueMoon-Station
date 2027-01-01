@@ -1,7 +1,7 @@
 // Peach
 /obj/item/seeds/peach
 	name = "pack of peach seeds"
-	desc = "These seeds grow into peach trees."
+	desc = "Из этих семян вырастают персиковые деревья."
 	icon_state = "seed-peach"
 	species = "peach"
 	plantname = "Peach Tree"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/peach
 	seed = /obj/item/seeds/peach
 	name = "peach"
-	desc = "It's fuzzy!"
+	desc = "Он пушистый!"
 	icon_state = "peach"
 	filling_color = "#FF4500"
 	bitesize = 25

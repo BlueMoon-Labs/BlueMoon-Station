@@ -1,6 +1,6 @@
 /obj/item/organ/heart/protean
 	name = "orchestrator module"
-	desc = "A small computer, designed for highly parallel workloads."
+	desc = "Небольшой компьютер, предназначенный для высокопараллельных рабочих нагрузок."
 	icon = PROTEAN_ORGAN_SPRITE
 	icon_state = "orchestrator"
 	status = ORGAN_ROBOTIC
@@ -12,7 +12,7 @@
 	maxHealth = STANDARD_ORGAN_THRESHOLD
 	status = ORGAN_ROBOTIC
 	custom_materials = list(/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/glass = HALF_SHEET_MATERIAL_AMOUNT)
-	desc = "Nanites designed to collect visual data from the surrounding world."
+	desc = "Наниты предназначены для сбора визуальных данных из окружающего мира."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
 
 /obj/item/organ/liver/protean
@@ -21,7 +21,7 @@
 	status = ORGAN_ROBOTIC
 	filterToxins = FALSE
 	custom_materials = list(/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/glass = HALF_SHEET_MATERIAL_AMOUNT)
-	desc = "A nanite harvester that processes chemicals and distributes them to the nanite swarm."
+	desc = "Нанитовый сборщик, перерабатывающий химические вещества и распределяющий их по нанитовому рою."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE | ORGAN_UNREMOVABLE
 
 /obj/item/organ/liver/protean/Initialize(mapload)
@@ -33,7 +33,7 @@
 	icon_state = "ears-c"
 	status = ORGAN_ROBOTIC
 	damage_multiplier = 1.2
-	desc = "Nanites designed to collect audio feedback from the surrounding world."
+	desc = "Наниты предназначены для сбора звуковой обратной связи от окружающего мира."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
 
 /obj/item/organ/ears/protean/Initialize(mapload)
@@ -42,7 +42,7 @@
 
 /obj/item/organ/tongue/cybernetic/protean
 	name = "protean audio fabricator"
-	desc = "Millions of nanites vibrate in harmony to create the sound you hear."
+	desc = "Миллионы нанитов гармонично вибрируют, создавая звук, который вы слышите."
 	organ_flags = ORGAN_SYNTHETIC | ORGAN_NANOMACHINE
 	reports_ph = FALSE
 
@@ -52,7 +52,7 @@
 
 /obj/item/organ/stomach/protean
 	name = "refactory"
-	desc = "An extremely fragile factory used to recycle materials and create more nanite mass. Needed to repair a collapsed Protean; it can be installed through the suit's maintenance panel or as an organ."
+	desc = "Чрезвычайно хрупкая фабрика для переработки материалов и наращивания нанитовой массы. Необходима для восстановления коллапсировавшего протеана; её можно установить через панель обслуживания костюма или в качестве органа."
 	icon = PROTEAN_ORGAN_SPRITE
 	icon_state = "refactory"
 	status = ORGAN_ROBOTIC

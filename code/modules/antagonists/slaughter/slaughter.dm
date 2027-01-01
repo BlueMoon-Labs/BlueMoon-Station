@@ -3,7 +3,7 @@
 /mob/living/simple_animal/slaughter
 	name = "slaughter demon"
 	real_name = "slaughter demon"
-	desc = "A large, menacing creature covered in armored black scales."
+	desc = "Большое угрожающее существо, покрытое бронированной черной чешуей."
 	speak_emote = list("gurgles")
 	emote_hear = list("wails","screeches")
 	response_help_continuous = "thinks better of touching"
@@ -83,7 +83,7 @@
 
 /datum/action/cooldown/slam
 	name = "Slaughter Slam"
-	desc = "Launch enemies and break bones in one strike."
+	desc = "Отбрасывайте врагов и ломайте кости одним ударом."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	background_icon_state = "bg_demon"
 	button_icon_state = "slam"
@@ -125,7 +125,7 @@
 /obj/effect/decal/cleanable/blood/innards
 	icon = 'icons/obj/surgery.dmi'
 	name = "pile of viscera"
-	desc = "A repulsive pile of guts and gore."
+	desc = "Отвратительная куча кишок и крови."
 	gender = NEUTER
 	icon_state = "innards"
 	random_icon_states = null
@@ -174,7 +174,7 @@
 //The loot from killing a slaughter demon - can be consumed to allow the user to blood crawl
 /obj/item/organ/heart/demon
 	name = "demon heart"
-	desc = "Still it beats furiously, emanating an aura of utter hate."
+	desc = "Оно всё ещё яростно бьётся, излучая ауру абсолютной ненависти."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "demon_heart-on"
 	decay_factor = 0
@@ -216,7 +216,7 @@
 	// them so much, it wants to hug everyone at once!
 	name = "laughter demon"
 	real_name = "laughter demon"
-	desc = "A large, adorable creature covered in armor with pink bows."
+	desc = "Большое очаровательное существо, покрытое доспехами с розовыми бантиками."
 	speak_emote = list("giggles","titters","chuckles")
 	emote_hear = list("guffaws","laughs")
 	response_help_continuous = "hugs"

@@ -49,7 +49,7 @@
 /area/ruin/space/has_grav/powered)
 "cE" = (
 /obj/structure/closet{
-	desc = "It's a storage unit for mining.";
+	desc = "Это хранилище для шахтёрского снаряжения.";
 	icon_door = "eng_tool";
 	icon_state = "eng";
 	name = "mining closet"

@@ -1,6 +1,6 @@
 /obj/item/seeds/cotton
 	name = "pack of cotton seeds"
-	desc = "A pack of seeds that'll grow into a cotton plant. Assistants make good free labor if neccesary."
+	desc = "Пакет семян хлопчатника. При необходимости ассистенты станут отличной бесплатной рабочей силой."
 	icon_state = "seed-cotton"
 	species = "cotton"
 	plantname = "Cotton"
@@ -21,7 +21,7 @@
 /obj/item/grown/cotton
 	seed = /obj/item/seeds/cotton
 	name = "cotton bundle"
-	desc = "A fluffy bundle of cotton."
+	desc = "Пушистый пучок хлопка."
 	icon_state = "cotton"
 	force = 0
 	throwforce = 0
@@ -47,7 +47,7 @@
 //reinforced mutated variant
 /obj/item/seeds/cotton/durathread
 	name = "pack of durathread seeds"
-	desc = "A pack of seeds that'll grow into an extremely durable thread that could easily rival plasteel if woven properly."
+	desc = "Пачка семян, из которых вырастет чрезвычайно прочная нить, которая при правильном плетении может легко соперничать с пласталью."
 	icon_state = "seed-durathread"
 	species = "durathread"
 	plantname = "Durathread"
@@ -66,7 +66,7 @@
 /obj/item/grown/cotton/durathread
 	seed = /obj/item/seeds/cotton/durathread
 	name = "durathread bundle"
-	desc = "A tough bundle of durathread, good luck unraveling this."
+	desc = "Крепкий клубок дюрнитей, удачи в его распутывании."
 	icon_state = "durathread"
 	force = 5
 	throwforce = 5

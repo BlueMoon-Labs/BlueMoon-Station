@@ -5,7 +5,7 @@
 
 /obj/item/clothing/accessory/ring/return_ring
 	name = "piece of thread"
-	desc = "A tiny thread woven into a ring"
+	desc = "Тонкая нить, сплетенная в кольцо"
 	icon = 'modular_bluemoon/icons/obj/ring.dmi'
 	icon_state = "return_ring"
 	item_state = null

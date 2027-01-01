@@ -1,6 +1,6 @@
 /obj/item/clothing/under/sweater
 	name = "cream sweater"
-	desc = "Why trade style for comfort? Now you can go commando down south and still be cozy up north."
+	desc = "Зачем жертвовать стилем ради комфорта? Теперь можно ходить без белья «на юге» и оставаться в тепле «на севере»."
 	icon_state = "bb_turtle"
 	item_state = "w_suit"
 	body_parts_covered = CHEST|ARMS

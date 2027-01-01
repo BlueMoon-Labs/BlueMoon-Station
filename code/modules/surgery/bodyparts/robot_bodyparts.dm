@@ -12,7 +12,7 @@
 
 /obj/item/bodypart/l_arm/robot
 	name = "cyborg left arm"
-	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
+	desc = "Скелетная конечность, обернутая псевдомышцами, с корпусом с низкой проводимостью."
 	attack_verb = list("slapped", "punched")
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
@@ -35,7 +35,7 @@
 
 /obj/item/bodypart/r_arm/robot
 	name = "cyborg right arm"
-	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
+	desc = "Скелетная конечность, обернутая псевдомышцами, с корпусом с низкой проводимостью."
 	attack_verb = list("slapped", "punched")
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
@@ -58,7 +58,7 @@
 
 /obj/item/bodypart/l_leg/robot
 	name = "cyborg left leg"
-	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
+	desc = "Скелетная конечность, обернутая псевдомышцами, с корпусом с низкой проводимостью."
 	attack_verb = list("kicked", "stomped")
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
@@ -81,7 +81,7 @@
 
 /obj/item/bodypart/r_leg/robot
 	name = "cyborg right leg"
-	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
+	desc = "Скелетная конечность, обернутая псевдомышцами, с корпусом с низкой проводимостью."
 	attack_verb = list("kicked", "stomped")
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
@@ -104,7 +104,7 @@
 
 /obj/item/bodypart/chest/robot
 	name = "cyborg torso"
-	desc = "A heavily reinforced case containing cyborg logic boards, with space for a standard power cell."
+	desc = "Сильно укреплённый корпус с логическими платами киборга и местом для стандартного аккумулятора."
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
 	flags_1 = CONDUCT_1
@@ -178,7 +178,7 @@
 
 /obj/item/bodypart/head/robot
 	name = "cyborg head"
-	desc = "A standard reinforced braincase, with spine-plugged neural socket and sensor gimbals."
+	desc = "Стандартный усиленный мозговой корпус с подключенным к позвоночнику нейронным разъемом и сенсорными подвесами."
 	item_state = "buildpipe"
 	icon = 'icons/mob/augmentation/augments.dmi'
 	flags_1 = CONDUCT_1
@@ -266,7 +266,7 @@
 
 /obj/item/bodypart/chest/robot/ipc
 	name = "IPC torso chassis"
-	desc = "A reinforced synthetic torso frame prepared for IPC assembly."
+	desc = "Усиленный синтетический каркас туловища, подготовленный для сборки IPC."
 	icon = 'icons/mob/augmentation/augments.dmi'
 	icon_state = "borg_chest"
 	should_draw_gender = TRUE
@@ -277,7 +277,7 @@
 
 /obj/item/bodypart/head/robot/ipc
 	name = "IPC cranial chassis"
-	desc = "A reinforced synthetic head frame prepared for IPC assembly."
+	desc = "Усиленная синтетическая рама головы, подготовленная для сборки IPC."
 	icon = 'icons/mob/augmentation/augments.dmi'
 	icon_state = "borg_head"
 	should_draw_gender = TRUE
@@ -291,7 +291,7 @@
 // Surplus lims
 /obj/item/bodypart/l_arm/robot/surplus
 	name = "surplus prosthetic left arm"
-	desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -301,7 +301,7 @@
 
 /obj/item/bodypart/r_arm/robot/surplus
 	name = "surplus prosthetic right arm"
-	desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -311,7 +311,7 @@
 
 /obj/item/bodypart/l_leg/robot/surplus
 	name = "surplus prosthetic left leg"
-	desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -321,7 +321,7 @@
 
 /obj/item/bodypart/r_leg/robot/surplus
 	name = "surplus prosthetic right leg"
-	desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing."
+	desc = "Скелетная роботизированная конечность. Устаревшая и хрупкая, но всё же лучше, чем ничего."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 0
 	burn_reduction = 0
@@ -332,7 +332,7 @@
 // Upgraded Surplus lims - Better then robotic limbs
 /obj/item/bodypart/l_arm/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic left arm"
-	desc = "A skeletal, robotic limb. This one is reinforced to provide better protection, and is made of parts with more fallbacks against internal damage."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -342,7 +342,7 @@
 
 /obj/item/bodypart/r_arm/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic right arm"
-	desc = "A skeletal, robotic limb. This one is reinforced to provide better protection, and is made of parts with more fallbacks against internal damage."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -352,7 +352,7 @@
 
 /obj/item/bodypart/l_leg/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic left leg"
-	desc = "A skeletal, robotic limb. This one is reinforced to provide better protection, and is made of parts with more fallbacks against internal damage."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2
@@ -362,7 +362,7 @@
 
 /obj/item/bodypart/r_leg/robot/surplus_upgraded
 	name = "reinforced surplus prosthetic right leg"
-	desc = "A skeletal, robotic limb. This one is reinforced to provide better protection, and is made of parts with more fallbacks against internal damage."
+	desc = "Скелетная роботизированная конечность. Усилена для лучшей защиты; её детали имеют дополнительные резервы на случай внутренних повреждений."
 	icon = 'icons/mob/augmentation/surplus_augments.dmi'
 	brute_reduction = 3
 	burn_reduction = 2

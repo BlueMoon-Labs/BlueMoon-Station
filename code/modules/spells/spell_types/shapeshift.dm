@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/shapeshift
 	name = "Shapechange"
-	desc = "Take on the shape of another for a time to use their natural abilities. Once you've made your choice it cannot be changed."
+	desc = "Принимайте на время облик другого, чтобы использовать его природные способности. Если вы сделали свой выбор, его уже нельзя изменить."
 	clothes_req = NONE
 	charge_max = 200
 	cooldown_min = 50
@@ -79,7 +79,7 @@
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/dragon
 	name = "Dragon Form"
-	desc = "Take on the shape a lesser ash drake."
+	desc = "Примите облик малого пепельного дракона."
 	invocation = "RAAAAAAAAWR!"
 
 	shapeshift_type = /mob/living/simple_animal/hostile/megafauna/dragon/lesser

@@ -105,7 +105,7 @@
 
 /obj/structure/bloodsucker/vassalrack
 	name = "persuasion rack"
-	desc = "If this wasn't meant for torture, then someone has some fairly horrifying hobbies."
+	desc = "Если это не было предназначено для пыток, то у кого-то есть довольно ужасающие хобби."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	icon_state = "vassalrack"
 	anchored = FALSE
@@ -411,7 +411,7 @@
 
 /obj/structure/bloodsucker/candelabrum
 	name = "candelabrum"
-	desc = "It burns slowly, but doesn't radiate any heat."
+	desc = "Горит медленно, но не выделяет тепла."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj.dmi'
 	icon_state = "candelabrum"
 	light_color = "#66FFFF"//LIGHT_COLOR_BLUEGREEN // lighting.dm
@@ -463,7 +463,7 @@
 		set_light(2, 3, "#66FFFF")
 		START_PROCESSING(SSobj, src)
 	else
-		desc = "Despite not being lit, it makes your skin crawl."
+		desc = "Несмотря на то, что он не горит, от него мурашки по коже."
 		set_light(0)
 		STOP_PROCESSING(SSobj, src)
 	update_icon()
@@ -481,7 +481,7 @@
 /// Blood Throne - Allows Bloodsuckers to remotely speak with their Vassals. - Code (Mostly) stolen from comfy chairs (armrests) and chairs (layers)
 /obj/structure/bloodsucker/bloodthrone
 	name = "wicked throne"
-	desc = "Twisted metal shards jut from the arm rests. Very uncomfortable looking. It would take a masochistic sort to sit on this jagged piece of furniture."
+	desc = "Из подлокотников торчат искривленные металлические осколки. Очень неуютный вид. Сидеть на этом зазубренном предмете мебели было бы мазохизмом."
 	icon = 'modular_bluemoon/code/modules/antagonists/bloodsucker/bloodsucker_rework/icons/vamp_obj_64.dmi'
 	icon_state = "throne"
 	buckle_lying = 0

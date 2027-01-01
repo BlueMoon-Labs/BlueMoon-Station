@@ -5,7 +5,7 @@ It's like a regular ol' straight pipe, but you can turn it on and off.
 /obj/machinery/atmospherics/components/binary/valve
 	icon_state = "mvalve_map-3"
 	name = "manual valve"
-	desc = "A pipe with a valve that can be used to disable flow of gas through it."
+	desc = "Труба с клапаном, позволяющим перекрыть поток газа."
 
 	can_unwrench = TRUE
 	shift_underlay_only = FALSE
@@ -60,7 +60,7 @@ It's like a regular ol' straight pipe, but you can turn it on and off.
 /obj/machinery/atmospherics/components/binary/valve/digital // can be controlled by AI
 	icon_state = "dvalve_map-3"
 	name = "digital valve"
-	desc = "A digitally controlled valve."
+	desc = "Клапан с цифровым управлением."
 	valve_type = "d"
 	pipe_state = "dvalve"
 	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON | INTERACT_MACHINE_OFFLINE | INTERACT_MACHINE_OPEN | INTERACT_MACHINE_OPEN_SILICON

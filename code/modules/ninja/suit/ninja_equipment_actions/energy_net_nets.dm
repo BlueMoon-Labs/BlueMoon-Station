@@ -9,7 +9,7 @@
  */
 /obj/structure/energy_net
 	name = "energy net"
-	desc = "It's a net made of green energy."
+	desc = "Это сеть из зеленой энергии."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "energynet"
 

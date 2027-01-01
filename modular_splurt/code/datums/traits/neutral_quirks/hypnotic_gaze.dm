@@ -36,7 +36,7 @@
 
 /datum/action/cooldown/hypnotize
 	name = "Hypnotize"
-	desc = "Stare deeply into someone's eyes, drawing them into a hypnotic slumber."
+	desc = "Смотрите глубоко в глаза кому-нибудь, погружая его в гипнотический сон."
 	button_icon_state = "Hypno_eye"
 	icon_icon = 'modular_splurt/icons/mob/actions/lewd_actions/lewd_icons.dmi'
 	background_icon_state = "bg_alien"
@@ -114,7 +114,7 @@
 	if(mode_brainwash)
 		// Set ability text
 		name = "Brainwash"
-		desc = "Stare deeply into someone's eyes, and force them to become your loyal slave."
+		desc = "Посмотрите внимательно кому-нибудь в глаза и заставьте его стать вашим верным рабом."
 
 		// Set cooldown time
 		cooldown_time = HYPNOEYES_COOLDOWN_BRAINWASH
@@ -133,7 +133,7 @@
 	else
 		// Set ability text
 		name = "Hypnotize"
-		desc = "Stare deeply into someone's eyes, drawing them into a hypnotic slumber."
+		desc = "Смотрите глубоко в глаза кому-нибудь, погружая его в гипнотический сон."
 
 		// Set cooldown time
 		cooldown_time = HYPNOEYES_COOLDOWN_NORMAL

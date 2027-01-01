@@ -1,7 +1,7 @@
 // Перенос с оффов ТГ (Скайратов) Т2 инструментов для учёных от nopeingeneer и доделано мною.
 /obj/item/wrench/power/science
 	name = "research hand dril"
-	desc = "This one sports a nifty power/science paintjob, but is otherwise normal."
+	desc = "Щеголяет стильной расцветкой электроинструмента для науки, но в остальном ничем не примечателен."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/tools.dmi'
 	icon_state = "drill_sci_wrench"
 	item_state = "drill_sci"

@@ -11,7 +11,7 @@
   */
 /obj/item/energy_katana
 	name = "energy katana"
-	desc = "A katana infused with strong energy."
+	desc = "Катана, наполненная мощной энергией."
 	icon_state = "energy_katana"
 	item_state = "energy_katana"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
@@ -145,7 +145,7 @@
 
 /obj/item/energy_naginata
 	name = "energy naginata"
-	desc = "A weapon resembling naginata infused with strong energy."
+	desc = "Оружие, напоминающее нагинату и наполненное мощной энергией."
 	icon_state = "energy_naginata0"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_lefthand.dmi'

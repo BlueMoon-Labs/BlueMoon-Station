@@ -2515,7 +2515,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/food/condiment/peppermill{
-	desc = "Often used to flavor food or make people sneeze. Fashionably moved to the left side of the table.";
+	desc = "Часто используется для придания вкуса еде или для того, чтобы заставить людей чихать. Модно перенесено на левую часть стола.";
 	pixel_x = -8;
 	pixel_y = 2
 	},
@@ -5806,7 +5806,7 @@
 "cdj" = (
 /obj/machinery/vending/sustenance{
 	contraband = list(/obj/item/kitchen/knife=6,/obj/item/reagent_containers/food/drinks/coffee=12);
-	desc = "A vending machine which vends food."
+	desc = "Торговый автомат по продаже еды."
 	},
 /turf/open/floor/plating,
 /area/maintenance/fore)
@@ -6829,7 +6829,7 @@
 	},
 /obj/effect/landmark/start/medical_doctor,
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -7919,7 +7919,7 @@
 "cMd" = (
 /obj/structure/table,
 /obj/item/lighter/gold{
-	desc = "A shiny and relatively expensive zippo lighter, though this one appears to be a poor replica. There's a small etched in verse on the bottom that reads, 'MOTHER RUSSIA ARMS THE MOB'";
+	desc = "Блестящая и довольно дорогая зажигалка Zippo, хотя этот экземпляр похож на плохую копию. На дне выгравирована строка: «МАТУШКА-РОССИЯ ВООРУЖАЕТ МАФИЮ».";
 	name = "Comrade Lighter"
 	},
 /turf/open/floor/plating/rust,
@@ -8064,7 +8064,7 @@
 "cOP" = (
 /obj/machinery/vending/dinnerware{
 	contraband = list(/obj/item/reagent_containers/food/condiment/flour=4);
-	desc = "This vendor is full of condiments to put on food.";
+	desc = "Этот торговый автомат полон приправ для еды.";
 	name = "\improper Condiments Vendor";
 	products = list(/obj/item/storage/bag/tray=8,/obj/item/reagent_containers/food/drinks/drinkingglass=10,/obj/item/storage/box/cups=5,/obj/item/reagent_containers/food/condiment/pack/ketchup=20,/obj/item/reagent_containers/food/condiment/pack/mustard=20,/obj/item/reagent_containers/food/condiment/pack/hotsauce=20,/obj/item/reagent_containers/food/condiment/pack/astrotame=20,/obj/item/reagent_containers/food/condiment/saltshaker=20,/obj/item/reagent_containers/food/condiment/peppermill=20)
 	},
@@ -10246,7 +10246,7 @@
 /area/engineering/supermatter)
 "dAb" = (
 /obj/structure/statue/sandstone/venus{
-	desc = "Ugh, this is merely an ugly amateurish replica of the other statue! The letters RIPGOAT are scribbled onto the base.";
+	desc = "Фу, это всего лишь уродливая любительская копия другой статуи! На основании нацарапано RIPGOAT.";
 	dir = 8
 	},
 /turf/open/floor/plasteel/dark/textured,
@@ -12572,7 +12572,7 @@
 /area/commons/fitness/recreation)
 "eoK" = (
 /obj/machinery/computer/security/telescreen{
-	desc = "Used for watching the RD's goons from the safety of his office.";
+	desc = "Используется для наблюдения за головорезами директора исследований из его безопасного кабинета.";
 	dir = 8;
 	name = "Research Monitor";
 	network = list("rd");
@@ -13033,7 +13033,7 @@
 	},
 /obj/item/assembly/igniter,
 /obj/structure/sign/poster/contraband/grey_tide{
-	desc = "A poster promoting a regression to ape-like intelligence for Assistants, suggesting they break, loot and murder enough to make even a caveman blush.";
+	desc = "Плакат призывает ассистентов вернуться к обезьяноподобному интеллекту: ломать, грабить и убивать столько, чтобы покраснел даже пещерный человек.";
 	pixel_x = -32;
 	poster_item_desc = "Nanotrasen does not condone such messages. Please don't regress to ape-level intelligence as this poster suggests."
 	},
@@ -13098,7 +13098,7 @@
 	dir = 8
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "MedbayFoyer";
 	name = "Medbay Doors Control";
 	normaldoorcontrol = 1;
@@ -14203,7 +14203,7 @@
 	pixel_x = 28
 	},
 /obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
+	desc = "Предположительно прямая линия связи с Центральным командованием NanoTrasen. Даже не подключена.";
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -15405,7 +15405,7 @@
 	dir = 1
 	},
 /mob/living/simple_animal/pet/gondola{
-	desc = "Commandola is the silent walker. Having no hands he embodies the Taoist principle of wu-wei (non-action) while his smiling facial expression shows his utter and complete acceptance of the world as it is. Its hide is extremely deadly.";
+	desc = "Коммандола — бесшумный ходок. Не имея рук, он воплощает даосский принцип у-вэй (недеяние), а его улыбка показывает полное принятие мира таким, каков он есть. Его шкура чрезвычайно смертоносна.";
 	health = 1750;
 	maxHealth = 1750;
 	melee_damage_lower = 2;
@@ -16417,7 +16417,7 @@
 "fFB" = (
 /obj/structure/festivus{
 	anchored = 1;
-	desc = "A pole for dancing.";
+	desc = "Шест для танцев.";
 	name = "very suggestive pole";
 	pixel_y = -16
 	},
@@ -17997,7 +17997,7 @@
 	location = "Command"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too. ";
+	desc = "Это офицер Бипски! Работает на картошке и рюмке виски, да ещё и оснащён усиленным шасси.";
 	health = 45;
 	maxHealth = 45;
 	name = "Officer Beepsky";
@@ -24226,7 +24226,7 @@
 "iox" = (
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "A little medical robot?. It appears to be a regular medibot, but there are feathers stuck to it, and there seems to be a faint clucking coming from within.";
+	desc = "Маленький медицинский робот? Кажется, это обычный медибот, но к нему прилипли перья и, кажется, изнутри доносится слабое кудахтанье.";
 	name = "A small rooster in a box"
 	},
 /turf/open/floor/plasteel/white,
@@ -25517,7 +25517,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -26930,7 +26930,7 @@
 	pixel_x = -6
 	},
 /obj/item/reagent_containers/food/snacks/popcorn{
-	desc = "A proper, trustworthy snack.";
+	desc = "Правильный и надежный перекус.";
 	name = "cornflakes"
 	},
 /turf/open/floor/plasteel,
@@ -28182,7 +28182,7 @@
 /area/command/heads_quarters/hos)
 "jLA" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_y = 24;
@@ -28886,7 +28886,7 @@
 /obj/structure/filingcabinet,
 /obj/item/book/manual/nuclear,
 /obj/item/book{
-	desc = "An undeniably handy book.";
+	desc = "Бесспорно полезная книга.";
 	icon_state = "bookknock";
 	name = "A Simpleton's Guide to Safe-cracking with Stethoscopes"
 	},
@@ -29013,7 +29013,7 @@
 /area/engineering/atmos)
 "kdh" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "CBath1";
 	name = "Bathroom"
 	},
@@ -29535,7 +29535,7 @@
 /area/commons/fitness)
 "kpl" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -30356,7 +30356,7 @@
 /area/hallway/primary/port)
 "kBO" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "CBath2";
 	name = "Bathroom"
 	},
@@ -30637,7 +30637,7 @@
 /area/service/hydroponics/garden)
 "kGz" = (
 /mob/living/simple_animal/hostile/retaliate/bat{
-	desc = "A fierce companion for any person of power, this spider has been carefully trained by Nanotrasen specialists. Its beady, staring eyes send shivers down your spine.";
+	desc = "Яростный спутник любого человека власти, этот паук был тщательно обучен специалистами НаноТрейзен. Его пристальные глаза-бусинки вызывают дрожь по спине.";
 	emote_hear = list("chitters");
 	faction = list("spiders");
 	harm_intent_damage = 3;
@@ -32914,7 +32914,7 @@
 	pixel_y = -4
 	},
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup.";
+	desc = "Личная кружка Кингстона.";
 	pixel_x = -7;
 	pixel_y = 7
 	},
@@ -33265,7 +33265,7 @@
 "lzW" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/radio/intercom{
@@ -36299,7 +36299,7 @@
 /area/security/office)
 "mAK" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -36307,20 +36307,20 @@
 "mBt" = (
 /obj/structure/rack,
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	name = "security PDW";
 	pixel_x = -3;
 	pixel_y = 3;
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.1;
 	name = "security PDW";
 	spawnwithmagazine = 0
 	},
 /obj/item/gun/ballistic/automatic/wt550{
-	desc = "An outdated personal defence weapon. Uses 4.6x30mm rounds and is designated the WT-550 PDW.";
+	desc = "Устаревшее оружие индивидуальной защиты. Использует патроны 4,6х30 мм и имеет обозначение WT-550 PDW.";
 	layer = 3.2;
 	name = "security PDW";
 	pixel_x = 3;
@@ -37093,7 +37093,7 @@
 /area/commons/dorms)
 "mOD" = (
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/effect/spawner/lootdrop/syndicate_present,
@@ -37133,7 +37133,7 @@
 /obj/structure/table/plasmaglass,
 /obj/effect/spawner/lootdrop/minor/kittyears_or_rabbitears,
 /obj/item/clothing/glasses/night{
-	desc = "So positively aesthetic, everything looks lit by vaporwave.";
+	desc = "Настолько эстетично, будто всё освещено в стиле vaporwave.";
 	glass_colour_type = /datum/client_colour/glass_colour/gray;
 	icon_state = "bigsunglasses";
 	name = "Vaporvision 690"
@@ -38906,7 +38906,7 @@
 /mob/living/simple_animal/kiwi{
 	atmos_requirements = list("min_oxy"=0,"max_oxy"=0,"min_tox"=0,"max_tox"=0,"min_co2"=0,"max_co2"=0,"min_n2"=0,"max_n2"=0);
 	damage_coeff = list("brute"=0.25,"fire"=0.25,"tox"=1,"clone"=1,"stamina"=0,"oxy"=1);
-	desc = "Exposure to low gravity made them grow larger, this one looks particularly royal.";
+	desc = "Воздействие низкой гравитации заставило их вырасти больше, и этот выглядит особенно королевски.";
 	health = 250;
 	maxHealth = 250;
 	name = "Lorde"
@@ -40051,7 +40051,7 @@
 /area/maintenance/fore)
 "nNj" = (
 /obj/machinery/jukebox{
-	desc = "An aesthetic music player.";
+	desc = "Эстетичный музыкальный проигрыватель.";
 	name = "vaporwaver";
 	req_one_access = null
 	},
@@ -42455,7 +42455,7 @@
 	attack_verb_simple = "pummel";
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/slab/gorilla=4);
 	damage_coeff = list("brute"=1,"fire"=1.5,"tox"=1.5,"clone"=0,"stamina"=0,"oxy"=1.5);
-	desc = "This gorilla seems extremely familiar.";
+	desc = "Эта горилла кажется очень знакомой.";
 	dextrous = 1;
 	dir = 4;
 	emote_taunt = list("Oggachakkas");
@@ -43425,7 +43425,7 @@
 "pcT" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden,
 /obj/structure/sign/departments/custodian{
-	desc = "A sign labelling an area where the psychologist works.";
+	desc = "Табличка, обозначающая место, где работает психолог.";
 	icon_state = "psychology";
 	name = "\improper PSYCHOLOGY";
 	pixel_x = 32
@@ -46885,7 +46885,7 @@
 /area/cargo/office)
 "qkJ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/item/assembly/mousetrap/armed,
@@ -48511,7 +48511,7 @@
 /obj/machinery/light/small,
 /mob/living/simple_animal/sloth/paperwork,
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /obj/effect/turf_decal/tile/brown,
@@ -49162,7 +49162,7 @@
 "rbt" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
+	desc = "Предупреждающий знак с надписью «СЕРВЕРНАЯ КОМНАТА».";
 	name = "SERVER ROOM"
 	},
 /turf/open/floor/plating,
@@ -51360,7 +51360,7 @@
 	dir = 10
 	},
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "sink";
 	pixel_y = 28
 	},
@@ -53649,7 +53649,7 @@
 	req_access_txt = "24"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control-switch for the engineering security doors.";
+	desc = "Пульт дистанционного управления защитными дверями инженерного отдела.";
 	id = "Engineering";
 	name = "Engineering Lockdown";
 	pixel_x = -24;
@@ -56732,7 +56732,7 @@
 	dir = 8
 	},
 /obj/item/toy/plush/beeplushie{
-	desc = "Maybe hugging this will make you feel better about yourself.";
+	desc = "Возможно, обняв это, вы почувствуете себя лучше.";
 	name = "Therabee"
 	},
 /turf/open/floor/carpet,
@@ -57099,7 +57099,7 @@
 /area/hallway/primary/port)
 "tLr" = (
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "outerbrig";
 	name = "Brig Exterior Doors Control";
 	normaldoorcontrol = 1;
@@ -57108,7 +57108,7 @@
 	req_access_txt = "63"
 	},
 /obj/machinery/button/door{
-	desc = "A remote control switch for the medbay foyer.";
+	desc = "Пульт дистанционного управления холлом медотсека.";
 	id = "innerbrig";
 	name = "Brig Interior Doors Control";
 	normaldoorcontrol = 1;
@@ -57358,7 +57358,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/door/firedoor,
 /obj/structure/noticeboard{
-	desc = "Tickets for food orders will be placed here. The Chef should make the order and hand it to a waiter, waitress or just let the barkeep serve it.";
+	desc = "Здесь оставляют талоны с заказами на еду. Шеф-повар должен приготовить заказ и передать его официанту, официантке или бармену для подачи.";
 	name = "Food Orders";
 	pixel_y = 26
 	},
@@ -60935,7 +60935,7 @@
 /area/science/storage)
 "vat" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -61202,7 +61202,7 @@
 "vfq" = (
 /obj/structure/bed/dogbed,
 /mob/living/simple_animal/pet/dog/pug{
-	desc = "It's Pugley IV, the research department's lovable pug clone. Hopefully nothing happens to this one - fourth time lucky!";
+	desc = "Это Пагли IV, очаровательный клон мопса из научного отдела. Надеюсь, с этим ничего не случится — на четвёртый раз уж повезёт!";
 	name = "Pugley IV";
 	real_name = "Pugley IV"
 	},
@@ -64284,7 +64284,7 @@
 "wec" = (
 /obj/structure/table,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/lighter,
@@ -71078,7 +71078,7 @@
 "ygi" = (
 /obj/machinery/vending/sustenance{
 	contraband = list(/obj/item/kitchen/knife=6,/obj/item/reagent_containers/food/drinks/coffee=12);
-	desc = "A vending machine which vends food."
+	desc = "Торговый автомат по продаже еды."
 	},
 /turf/open/floor/plating,
 /area/maintenance/starboard/fore)

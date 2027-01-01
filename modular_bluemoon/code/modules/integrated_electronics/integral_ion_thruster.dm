@@ -1,7 +1,7 @@
 /obj/item/integrated_circuit/manipulation/ion_thruster
 
 	name = "ion propulsion module"
-	desc = "Module designed for moving assemblies in zero gravity conditions"
+	desc = "Модуль предназначен для перемещения сборок в условиях невесомости."
 	icon_state = "locomotion"
 	extended_desc = "Простейший ионный двигатель. Позволяет перемещать интегральную схему исключительно в условиях нулевой гравитации. \
 		Пульсация пина 'thrust towards dir' заставит конструкцию переместиться на 1 шаг в заданном в 'dir' направлении, если на неё не воздействуют гравитационные силы. \

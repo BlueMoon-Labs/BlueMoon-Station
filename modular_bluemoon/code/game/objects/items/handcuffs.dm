@@ -1,6 +1,6 @@
 /obj/item/restraints/handcuffs/cable/silk_ribbon
 	name = "silk ribbon"
-	desc = "A soft colorful silk ribbon."
+	desc = "Мягкая красочная шелковая лента."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "silk_ribbon"
 	custom_materials = null
@@ -45,7 +45,7 @@
 
 /obj/item/restraints/handcuffs/cable/rope
 	name = "rope"
-	desc = "A classy rope."
+	desc = "Классная веревка."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "cuff_rope"
 	custom_materials = null
@@ -57,7 +57,7 @@
 
 /obj/item/restraints/handcuffs/cable/belts
 	name = "suspending belts"
-	desc = "A suspending belts."
+	desc = "Подвесные ремни."
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
 	icon_state = "cuff_belts"
 	custom_materials = null

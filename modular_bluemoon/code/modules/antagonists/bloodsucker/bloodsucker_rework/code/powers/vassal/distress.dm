@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/distress
 	name = "Distress"
-	desc = "Injure yourself, allowing you to make a desperate call for help to your Master."
+	desc = "Нанесите себе рану, чтобы послать отчаянный зов о помощи своему господину."
 	button_icon_state = "power_distress"
 	power_explanation = "Distress:\n\
 		Use this Power from anywhere and your Master Bloodsucker will instantly be alerted of your location."

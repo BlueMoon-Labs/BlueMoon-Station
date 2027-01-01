@@ -4,7 +4,7 @@
 	lefthand_file = 'modular_sand/icons/mob/inhands/weapons/hammerspc_lefthand.dmi'
 	righthand_file = 'modular_sand/icons/mob/inhands/weapons/hammerspc_righthand.dmi'
 	name = "Kinetic Destroyer"
-	desc = "Revised and refined by veteran miners, this crusher design has been improved in nearly everyway. Featuring a lightweight composite body and a hardened plastitanium head, this weapon is exceptional at removing life from most things."
+	desc = "Переработанная и доведённая до ума опытными шахтёрами конструкция дробилки улучшена практически во всех отношениях. Благодаря лёгкому композитному корпусу и бойку из закалённого пластитана это оружие превосходно вышибает жизнь из большинства существ."
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	armour_penetration = MELEE_AP_CIVILIAN
 	detonation_damage = 60
@@ -13,7 +13,7 @@
 //legion (the big one!)
 /obj/item/crusher_trophy/golden_skull
 	name = "golden legion skull"
-	desc = "Nope, it's not the crystal one, but still valuable. Suitable as a trophy for a kinetic crusher."
+	desc = "Нет, он не хрустальный, но все равно ценный. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "goldenskull"
 	denied_type = /obj/item/crusher_trophy/golden_skull
@@ -61,7 +61,7 @@
 //rogue process
 /obj/item/crusher_trophy/brokentech
 	name = "broken AI"
-	desc = "It used to control a mecha, now it's just trash. Suitable as a trophy for a kinetic crusher."
+	desc = "Раньше он управлял мехом, теперь это просто мусор. Подходит в качестве трофея для кинетической дробилки."
 	denied_type = /obj/item/crusher_trophy/brokentech
 	icon = 'icons/obj/aicards.dmi'
 	icon_state = "pai"
@@ -101,7 +101,7 @@
 //shambling miner
 /obj/item/crusher_trophy/blaster_tubes/mask
 	name = "mask of a shambling miner"
-	desc = "It really doesn't seem like it could be worn. Suitable as a crusher trophy."
+	desc = "Похоже, её и правда нельзя надеть. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "miner_mask"
 	bonus_value = 5 //SPLURT edit, Original: 10
@@ -150,7 +150,7 @@
 //lava imp
 /obj/item/crusher_trophy/blaster_tubes/impskull
 	name = "imp skull"
-	desc = "Somebody got glory killed. Suitable as a trophy."
+	desc = "Кому-то устроили зверское добивание. Подходит в качестве трофея."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "impskull"
 	bonus_value = 5
@@ -188,8 +188,8 @@
 	..()
 
 /obj/item/kinetic_crusher/harm
-	desc = "An early design of the proto-kinetic accelerator, it is little more than an combination of various mining tools cobbled together, forming a high-tech club. \
-	While it is an effective mining tool, it did little to aid any but the most skilled and/or suicidal miners against local fauna. Something's very odd about this one, however..."
+	desc = "Ранний прототип протокинетического ускорителя: не более чем кое-как собранные воедино горнодобывающие инструменты, образующие высокотехнологичную дубину. \
+	Хотя это эффективный инструмент для добычи полезных ископаемых, против местной фауны он был полезен лишь самым опытным и/или склонным к самоубийству шахтерам. Однако с этим экземпляром что-то очень странное..."
 
 /obj/item/kinetic_crusher/harm/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
 	if(istype(target, /obj/item/crusher_trophy))
@@ -246,7 +246,7 @@
 //king goat
 /obj/item/crusher_trophy/king_goat
 	name = "king goat hoof"
-	desc = "A hoof from the king of all goats, it still glows with a fraction of its original power... Suitable as a trophy for a kinetic crusher."
+	desc = "Копыто короля всех козлов, оно все еще светится частью своей первоначальной силы... Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "goat_hoof" //needs a better sprite but I cant sprite .
 	denied_type = /obj/item/crusher_trophy/king_goat
@@ -293,7 +293,7 @@
 //gladiator
 /obj/item/crusher_trophy/gladiator
 	name = "gladiator's horn"
-	desc = "The remaining horn of the Gladiator. Suitable as a crusher trophy."
+	desc = "Оставшийся рог гладиатора. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/artefacts.dmi'
 	icon_state = "horn"
 	bonus_value = 15
@@ -321,7 +321,7 @@
 	lefthand_file = 'modular_sand/icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'modular_sand/icons/mob/inhands/weapons/swords_righthand.dmi'
 	name = "Zweihander"
-	desc = "A surprisingly tough sword, made out of drake hide and bone. Somehow, despite it's large size, it's easy to carry one handed."
+	desc = "Удивительно прочный меч, сделанный из шкуры и кости дракона. Почему-то, несмотря на большие размеры, его легко носить одной рукой."
 	force = 15
 	w_class = WEIGHT_CLASS_BULKY
 	throwforce = 15
@@ -442,7 +442,7 @@
 //great brown wolf sif
 /obj/item/crusher_trophy/dark_energy
 	name = "dark energy"
-	desc = "A black ball of energy that was formed when Sif miraculously imploded. Suitable as a trophy for a kinetic crusher."
+	desc = "Черный энергетический шар, образовавшийся, когда Сиф чудесным образом схлопнулась. Подходит в качестве трофея для кинетической дробилки."
 	icon = 'modular_sand/icons/obj/lavaland/sif.dmi'
 	icon_state = "sif_energy"
 	denied_type = /obj/item/crusher_trophy/dark_energy

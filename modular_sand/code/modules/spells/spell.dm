@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/self/return_back // Admin only spell, teleports and deletes the body, ghosting the user. 
 	name = "Return"
-	desc = "Activates your return beacon."
+	desc = "Активирует ваш обратный маяк."
 	mobs_whitelist = list(/mob/living/carbon/human)
 	clothes_req = NONE
 	charge_max = 1

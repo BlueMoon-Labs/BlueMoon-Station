@@ -149,7 +149,7 @@
 
 /obj/item/gun/energy/dueling
 	name = "dueling pistol"
-	desc = "High-tech dueling pistol. Launches chaff and projectile according to preset settings."
+	desc = "Высокотехнологичный дуэльный пистолет. Создаёт защитные помехи и выпускает снаряд в соответствии с заданными настройками."
 	icon_state = "dueling_pistol"
 	item_state = "gun"
 	ammo_x_offset = 2
@@ -343,7 +343,7 @@
 //Storage case.
 /obj/item/storage/lockbox/dueling
 	name = "dueling pistol case"
-	desc = "Let's solve this like gentlespacemen."
+	desc = "Давайте решим эту проблему, как джентльмены-космонавты."
 	icon_state = "medalbox+l"
 	item_state = "syringe_kit"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'

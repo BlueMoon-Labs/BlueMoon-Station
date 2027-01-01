@@ -979,7 +979,7 @@
 // У benrey свой снаряд "deadly mesa sweet voice" с knockdown - не тронут.
 /obj/item/projectile/bullet/shotgun_meteorslug/nihilanth_blast
 	name = "nihilanth blast"
-	desc = "A slug of condensed xen energy."
+	desc = "Сгусток концентрированной энергии Зена."
 	knockdown = 0
 	// Залп проходит сквозь барьер арены и кристаллы-питатели - они
 	// плотные, но помечены PASSNIHILANTH именно для снарядов босса.
@@ -989,7 +989,7 @@
 // tesla_zap прыгает на несколько целей вокруг точки удара.
 /obj/item/projectile/energy/tesla/xen_shock
 	name = "xen shock"
-	desc = "A bolt of raw xen energy that arcs between targets."
+	desc = "Заряд чистой энергии Зена, перескакивающий между целями."
 	power = 30000
 	pass_flags = PASSTABLE | PASSNIHILANTH
 	zap_range = 6

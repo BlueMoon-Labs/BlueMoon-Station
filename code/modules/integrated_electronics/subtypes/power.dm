@@ -3,7 +3,7 @@
 
 /obj/item/integrated_circuit/power/transmitter
 	name = "power transmission circuit"
-	desc = "This can wirelessly transmit electricity from an assembly's battery towards a nearby machine."
+	desc = "Это может передавать электроэнергию от аккумулятора сборки по беспроводной сети на ближайшую машину."
 	icon_state = "power_transmitter"
 	extended_desc = "This circuit transmits 5 kJ of electricity every time the activator pin is pulsed. The input pin must be \
 	a reference to a machine to send electricity to. This can be a battery, or anything containing a battery. The machine can exist \
@@ -24,7 +24,7 @@
 
 /obj/item/integrated_circuit/power/transmitter/large
 	name = "large power transmission circuit"
-	desc = "This can wirelessly transmit a lot of electricity from an assembly's battery towards a nearby machine. <b>Warning:</b> Do not operate in flammable environments."
+	desc = "Это может беспроводным способом передавать большое количество электроэнергии от батареи сборки к ближайшей машине. <b>Предупреждение: </b> Не работайте в легковоспламеняющихся средах."
 	extended_desc = "This circuit transmits 20 kJ of electricity every time the activator pin is pulsed. The input pin must be \
 	a reference to a machine to send electricity to. This can be a battery, or anything containing a battery. The machine can exist \
 	inside the assembly, or adjacent to it. The power is sourced from the assembly's power cell. If the target is outside of the assembly, \

@@ -1,6 +1,6 @@
 /mob/living/simple_animal/opossum
 	name = "opossum"
-	desc = "It's an opossum, a small scavenging marsupial."
+	desc = "Это опоссум, маленькое сумчатое животное-падальщик."
 	icon_state = "possum"
 	icon_living = "possum"
 	icon_dead = "possum_dead"
@@ -33,7 +33,7 @@
 
 /mob/living/simple_animal/opossum/poppy
 	name = "Poppy the Safety Possum"
-	desc = "Safety first!"
+	desc = "Безопасность прежде всего!"
 	icon_state = "poppypossum"
 	icon_living = "poppypossum"
 	icon_dead = "poppypossum_dead"

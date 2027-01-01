@@ -18,7 +18,7 @@
  */
 /obj/item/bodycam_upgrade
 	name = "\improper Body camera"
-	desc = "An armor vest upgrade, there's an instructions tag if you look a little closer..."
+	desc = "Улучшение бронежилета, если присмотреться, есть бирка с инструкциями..."
 	icon = 'modular_splurt/icons/obj/clothing/bodycam.dmi'
 	icon_state = "bodycamera"
 	///The camera itself.

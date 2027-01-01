@@ -3,7 +3,7 @@
 // consoles and laptops use "procssor" item that is held inside machinery piece
 /obj/item/modular_computer
 	name = "modular microcomputer"
-	desc = "A small portable microcomputer."
+	desc = "Небольшой портативный микрокомпьютер."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "laptop-open"
 	light_system = OVERLAY_LIGHT // фонарик ПДА/планшета: носимый источник, оверлейный свет

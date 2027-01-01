@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet/space/chronos
 	name = "Chronosuit Helmet"
-	desc = "A white helmet with an opaque blue visor."
+	desc = "Белый шлем с непрозрачным синим визором."
 	icon_state = "chronohelmet"
 	item_state = "chronohelmet"
 	slowdown = 1
@@ -15,7 +15,7 @@
 
 /obj/item/clothing/suit/space/chronos
 	name = "Chronosuit"
-	desc = "An advanced spacesuit equipped with time-bluespace teleportation and anti-compression technology."
+	desc = "Усовершенствованный скафандр, оснащенный технологией время-блюспейс-телепортации и антисжатия."
 	icon_state = "chronosuit"
 	item_state = "chronosuit"
 	tail_state = "inq"

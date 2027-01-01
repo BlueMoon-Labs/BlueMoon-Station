@@ -2,7 +2,7 @@
 /obj/item/clothing/head/bio_hood
 	name = "Bio Hood"
 	icon_state = "bio"
-	desc = "A hood that protects the head and face from biological contaminants."
+	desc = "Капюшон, защищающий голову и лицо от биологических загрязнений."
 	dynamic_hair_suffix = ""
 	permeability_coefficient = 0.01
 	clothing_flags = THICKMATERIAL | BLOCK_GAS_SMOKE_EFFECT
@@ -14,7 +14,7 @@
 
 /obj/item/clothing/suit/bio_suit
 	name = "Bio Suit"
-	desc = "A suit that protects against biological contamination."
+	desc = "Костюм, защищающий от биологического заражения."
 	icon_state = "bio_general"
 	item_state = "bio_suit"
 	tail_state = "syndicate-winter"
@@ -85,7 +85,7 @@
 //Plague Dr mask can be found in clothing/masks/gasmask.dm
 /obj/item/clothing/suit/bio_suit/plaguedoctorsuit
 	name = "plague doctor suit"
-	desc = "It protected doctors from the Black Death, back then. You bet your arse it's gonna help you against viruses."
+	desc = "Тогда это защищало врачей от Черной смерти. Держу пари, что это поможет тебе против вирусов."
 	icon_state = "plaguedoctor"
 	item_state = "bio_suit"
 	tail_state = "ert-alert"

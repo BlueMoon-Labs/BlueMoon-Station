@@ -1,6 +1,6 @@
 /obj/machinery/atmospherics/components/binary/relief_valve
 	name = "binary pressure relief valve"
-	desc = "Like a manual valve, but opens at a certain pressure rather than being toggleable."
+	desc = "Похож на ручной клапан, но открывается при заданном давлении, а не вручную."
 	icon = 'icons/obj/atmospherics/components/relief_valve.dmi'
 	icon_state = "relief_valve-t-map"
 	can_unwrench = TRUE

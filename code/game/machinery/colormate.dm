@@ -15,7 +15,7 @@
 
 /obj/machinery/gear_painter
 	name = "\improper Color Mate"
-	desc = "A machine to give your apparel a fresh new color!"
+	desc = "Машина, которая придаст вашей одежде новый свежий цвет!"
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "colormate"
 	// light_mask = "colormate-light-mask"

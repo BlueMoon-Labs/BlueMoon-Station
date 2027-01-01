@@ -27,7 +27,7 @@
 
 /obj/item/circuit_component/bot_circuit
 	display_name = "Drone"
-	desc = "Used to send movement output signals to the drone shell."
+	desc = "Используется для отправки выходных сигналов движения на корпус дрона."
 
 	/// The inputs to allow for the drone to move
 	var/datum/port/input/north

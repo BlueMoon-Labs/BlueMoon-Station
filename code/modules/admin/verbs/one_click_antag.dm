@@ -1,6 +1,6 @@
 /client/proc/one_click_antag()
 	set name = "Create Antagonist"
-	set desc = "Auto-create an antagonist of your choice"
+	set desc = "Автоматически создайте антагониста по вашему выбору"
 	set category = "Admin.Events"
 
 	if(holder)
@@ -439,16 +439,16 @@
 	var/list/settings = list(
 		"preview_callback" = CALLBACK(src, PROC_REF(makeERTPreviewIcon)),
 		"mainsettings" = list(
-		"template" = list("desc" = "Template", "callback" = CALLBACK(src, PROC_REF(makeERTTemplateModified)), "type" = "datum", "path" = "/datum/ert", "subtypesonly" = TRUE, "value" = ertemplate.type),
+		"template" = list("desc" = "Шаблон", "callback" = CALLBACK(src, PROC_REF(makeERTTemplateModified)), "type" = "datum", "path" = "/datum/ert", "subtypesonly" = TRUE, "value" = ertemplate.type),
 		"teamsize" = list("desc" = "Мин. кол-во бойцов", "type" = "number", "value" = ertemplate.teamsize),
 		"maxteamsize" = list("desc" = "Макс. кол-во бойцов", "type" = "number", "value" = ertemplate.maxteamsize),
-		"mission" = list("desc" = "Mission", "type" = "string", "value" = ertemplate.mission),
-		"polldesc" = list("desc" = "Ghost poll description", "type" = "string", "value" = ertemplate.polldesc),
-		"ertphrase" = list("desc" = "ERT Sending Sound", "type" = "string", "value" = ertemplate.ertphrase),
-		"enforce_human" = list("desc" = "Enforce human authority", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
-		"open_armory" = list("desc" = "Open armory doors", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
-		"notify_players" = list("desc" = "Notify players that you have sent an ERT", "type" = "boolean", "value" = "[(ertemplate.notify_players ? "Yes" : "No")]"),
-		"spawn_admin" = list("desc" = "Spawn yourself as briefing officer", "type" = "boolean", "value" = "[(ertemplate.spawn_admin ? "Yes" : "No")]"),
+		"mission" = list("desc" = "Миссия", "type" = "string", "value" = ertemplate.mission),
+		"polldesc" = list("desc" = "Описание опроса призраков", "type" = "string", "value" = ertemplate.polldesc),
+		"ertphrase" = list("desc" = "Звук объявления об отправке ОБР", "type" = "string", "value" = ertemplate.ertphrase),
+		"enforce_human" = list("desc" = "Разрешить в составе отряда только людей", "type" = "boolean", "value" = "[(CONFIG_GET(flag/enforce_human_authority) ? "Yes" : "No")]"),
+		"open_armory" = list("desc" = "Открыть двери оружейной", "type" = "boolean", "value" = "[(ertemplate.opendoors ? "Yes" : "No")]"),
+		"notify_players" = list("desc" = "Сообщить игрокам об отправке ОБР", "type" = "boolean", "value" = "[(ertemplate.notify_players ? "Yes" : "No")]"),
+		"spawn_admin" = list("desc" = "Создать себя в роли офицера инструктажа", "type" = "boolean", "value" = "[(ertemplate.spawn_admin ? "Yes" : "No")]"),
 		)
 	)
 

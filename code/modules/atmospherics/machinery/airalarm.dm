@@ -403,7 +403,7 @@ GLOBAL_LIST_INIT(air_alarm_modes, init_air_alarm_modes())
 
 /obj/machinery/airalarm/all_access
 	name = "all-access air alarm"
-	desc = "This particular atmos control unit appears to have no access restrictions."
+	desc = "Похоже, у этого блока управления атмосферой нет ограничений доступа."
 	locked = FALSE
 	req_access = null
 	req_one_access = null

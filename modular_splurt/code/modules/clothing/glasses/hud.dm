@@ -2,7 +2,7 @@
 
 /obj/item/clothing/glasses/hud/blueshield
 	name = "blueshield HUD glasses"
-	desc = "A HUD with multiple functions."
+	desc = "HUD с множеством функций."
 	actions_types = list(/datum/action/item_action/switch_hud)
 	icon_state = "sunhudmed"
 	icon = 'icons/obj/clothing/glasses.dmi'
@@ -45,7 +45,7 @@
 
 /obj/item/clothing/glasses/hud/blueshield/aviators
 	name = "blueshield HUD Aviators"
-	desc = "A HUD with multiple functions. More stylish."
+	desc = "HUD с множеством функций. Более стильный."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_med"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
@@ -54,17 +54,17 @@
 
 /obj/item/clothing/glasses/hud/blueshield/aviators/prescription
 	name = "prescription blueshield HUD Aviators"
-	desc = "A HUD with multiple functions. More stylish. Equipped with prescription lenses."
+	desc = "HUD с множеством функций. Более стильный. Оснащен линзами по рецепту."
 	vision_correction = 1
 
 /obj/item/clothing/glasses/hud/blueshield/prescription
 	name = "prescription blueshield HUD"
-	desc = "A HUD with multiple functions. Equipped with prescription lenses."
+	desc = "HUD с множеством функций. Оснащен линзами по рецепту."
 	vision_correction = 1
 
 /obj/item/clothing/glasses/hud/blueshield/holo
 	name = "holo blueshield HUD glasses"
-	desc = "A HUD with multiple functions. Nearly invisible when worn. Still protects from flashes."
+	desc = "HUD с множеством функций. Практически незаметен при ношении. Еще защищает от вспышек."
 	actions_types = list(/datum/action/item_action/switch_hud)
 	icon_state = "holohudmed"
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
@@ -76,40 +76,40 @@
 
 /obj/item/clothing/glasses/hud/blueshield/holo/prescription
 	name = "prescription holo blueshield HUD glasses"
-	desc = "A HUD with multiple functions. Nearly invisible when worn. Equipped with prescription lenses."
+	desc = "HUD с множеством функций. Практически незаметен при ношении. Оснащен линзами по рецепту."
 	vision_correction = 1
 
 // Med HUDs
 
 /obj/item/clothing/glasses/hud/health/sunglasses/aviators
 	name = "medical HUDS aviators"
-	desc = "Aviators with a medical HUD."
+	desc = "Очки-авиаторы с медицинским HUD."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_med"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
 
 /obj/item/clothing/glasses/hud/health/sunglasses/aviators/prescription
 	name = "prescription medical HUDS aviators"
-	desc = "Aviators with a medical HUD. Equipped with prescription lenses"
+	desc = "Очки-авиаторы с медицинским ИЛС. Оснащены корректирующими линзами."
 	vision_correction = 1
 
 // Sec HUDs
 
 /obj/item/clothing/glasses/hud/security/sunglasses/aviators
 	name = "security HUD aviators"
-	desc = "aviators with a security HUD."
+	desc = "Очки-авиаторы с ИЛС службы безопасности."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_sec"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
 
 /obj/item/clothing/glasses/hud/security/sunglasses/aviators/prescription
 	name = "prescription security HUD aviators"
-	desc = "aviators with a security HUD with prescription lenses."
+	desc = "Очки-авиаторы с ИЛС службы безопасности и корректирующими линзами."
 	vision_correction = 1
 
 /obj/item/clothing/glasses/hud/security/sunglasses/holo
 	name = "holo security HUD glasses"
-	desc = "Sunglasses with a security HUD. Nearly invisible when worn."
+	desc = "Солнцезащитные очки с ИЛС службы безопасности. Практически незаметны при ношении."
 	icon_state = "holohudsec"
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	item_state = "holo"
@@ -117,19 +117,19 @@
 
 /obj/item/clothing/glasses/hud/security/sunglasses/holo/prescription
 	name = "prescription holo security HUD glasses"
-	desc = "Sunglasses with a security HUD. Nearly invisible when worn. Equipped with prescription lenses."
+	desc = "Солнцезащитные очки с ИЛС службы безопасности. Практически незаметны при ношении. Оснащены корректирующими линзами."
 	vision_correction = 1
 
 // Diag HUDs
 
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses/aviators
 	name = "diagnostic HUD aviators"
-	desc = "aviators with a diagnostic HUD."
+	desc = "очки-авиаторы с диагностическим HUD."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator_diag"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
 
 /obj/item/clothing/glasses/hud/diagnostic/sunglasses/aviators/prescription
 	name = "prescription diagnostic HUD aviators"
-	desc = "aviators with a diagnostic HUD with prescription lenses."
+	desc = "очки-авиаторы с диагностическим HUD и линзами по рецепту."
 	vision_correction = 1

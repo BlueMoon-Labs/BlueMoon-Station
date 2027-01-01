@@ -2,7 +2,7 @@
 
 /obj/item/love_offer
 	name = "Sex Time Ticket"
-	desc = "It's a sex offer, yes, on paper."
+	desc = "Да, это предложение секса на бумаге."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "erp_ticket"
 	throwforce = 0

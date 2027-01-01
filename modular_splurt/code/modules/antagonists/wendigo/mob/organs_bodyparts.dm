@@ -1,6 +1,6 @@
 /obj/item/organ/liver/wendigo
 	name = "rotten liver"
-	desc = "A liver from a wendigo. It looks like a spoiled tomato."
+	desc = "Печень вендиго. Похоже на испорченный помидор."
 	decay_factor = 0
 
 /obj/item/organ/liver/wendigo/on_life()

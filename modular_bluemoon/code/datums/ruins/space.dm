@@ -32,11 +32,11 @@
 
 /obj/item/lighter/qm_engraved/banished
 	name = "Tarnished zippo lighter"
-	desc = "Somewhat tarnished zippo lighter. For some unknown reasons, you feel reassured that evil was cleansed from these lands, at least for now."
+	desc = "Слегка потускневшая зажигалка Zippo. По непонятной причине вы уверены, что эти земли очищены от зла. По крайней мере, пока."
 
 /mob/living/simple_animal/hostile/mannequin/bloodlust //Evil version of mannequin. Hunts people.
 	name = "mannequin?"
-	desc = "A strange, wooden mannequin. Why it has blood on its hands?!"
+	desc = "Странный деревянный манекен. Почему у него руки в крови?!"
 	gold_core_spawnable = NO_SPAWN
 	turns_per_move = 6
 	maxHealth = 600
@@ -54,7 +54,7 @@
 
 /mob/living/simple_animal/hostile/mannequin/damaged //Somewhat destroyed evil. Hunts people.
 	name = "mannequin?"
-	desc = "A strange, wooden mannequin. This one looks...damaged."
+	desc = "Странный деревянный манекен. Этот выглядит... поврежденным."
 	gold_core_spawnable = NO_SPAWN
 	turns_per_move = 2
 	maxHealth = 400
@@ -70,7 +70,7 @@
 
 /mob/living/simple_animal/hostile/mannequin/abomination //You are fucked. Run.
 	name = "mannequin?"
-	desc = "A strange, wooden mannequin. Why- WHY IT HAS A SKIN ON ITSELF?!"
+	desc = "Странный деревянный манекен. Почему... ПОЧЕМУ ОН ПОКРЫТ КОЖЕЙ?!"
 	gold_core_spawnable = NO_SPAWN
 	turns_per_move = 8
 	maxHealth = 1000

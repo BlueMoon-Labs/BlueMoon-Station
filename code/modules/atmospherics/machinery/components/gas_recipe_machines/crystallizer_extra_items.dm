@@ -2,7 +2,7 @@
 
 // === Gas crystal grenades ===
 /obj/item/grenade/gas_crystal
-	desc = "A crystal from the crystallizer."
+	desc = "Кристалл, полученный в кристаллизаторе."
 	name = "Gas Crystal"
 	icon = 'icons/obj/crystallizer_crystals.dmi'
 	icon_state = "healium_crystal"
@@ -24,7 +24,7 @@
 
 /obj/item/grenade/gas_crystal/healium_crystal
 	name = "Healium crystal"
-	desc = "A crystal made from Healium gas, cold to the touch."
+	desc = "Кристалл из хилия, холодный на ощупь."
 	icon_state = "healium_crystal"
 	var/fix_range = 7
 	/// Healium moles released per turf (scaled by distance)
@@ -47,7 +47,7 @@
 
 /obj/item/grenade/gas_crystal/proto_nitrate_crystal
 	name = "Proto Nitrate crystal"
-	desc = "A crystal made from Proto Nitrate gas."
+	desc = "Кристалл из прото-нитрата."
 	icon_state = "proto_nitrate_crystal"
 	var/refill_range = 5
 	var/n2_gas_amount = 80
@@ -67,7 +67,7 @@
 
 /obj/item/grenade/gas_crystal/nitrous_oxide_crystal
 	name = "N2O crystal"
-	desc = "A crystal made from N2O gas."
+	desc = "Кристалл из закиси азота."
 	icon_state = "n2o_crystal"
 	var/fill_range = 3
 	var/n2o_gas_amount = 50
@@ -82,7 +82,7 @@
 
 /obj/item/grenade/gas_crystal/crystal_foam
 	name = "crystal foam"
-	desc = "A crystal with a foggy inside."
+	desc = "Кристалл с туманом внутри."
 	icon = 'icons/obj/crystallizer_grenades.dmi'
 	icon_state = "crystal_foam"
 	var/breach_range = 7
@@ -214,7 +214,7 @@
 // === Metallic hydrogen crafts ===
 /obj/item/metallic_hydrogen_rod
 	name = "metallic hydrogen rod"
-	desc = "A rod reinforced with metallic hydrogen. Extremely dense; useful as a tool or improvised weapon."
+	desc = "Стержень, усиленный металлическим водородом. Чрезвычайно плотный; годится как инструмент или импровизированное оружие."
 	icon = 'icons/obj/crystallizer_sheets.dmi'
 	icon_state = "sheet-metalhydrogen"
 	item_state = "rods"
@@ -225,7 +225,7 @@
 
 /obj/item/metallic_hydrogen_cooling_pack
 	name = "metallic hydrogen cooling pack"
-	desc = "Stabilized metallic hydrogen wrapped in cloth. Stays very cold; use to cool down."
+	desc = "Стабилизированный металлический водород, обёрнутый тканью. Остаётся очень холодным; используйте, чтобы охладиться."
 	icon = 'icons/obj/crystallizer_sheets.dmi'
 	icon_state = "sheet-metalhydrogen"
 	w_class = WEIGHT_CLASS_SMALL
@@ -272,7 +272,7 @@
 // === Hot ice cooling pack (craftable from crystallizer hot ice) ===
 /obj/item/hot_ice_pack
 	name = "hot ice cooling pack"
-	desc = "A pack of stabilized hot ice wrapped in cloth. Stays cold for a long time; use to cool down."
+	desc = "Пакет стабилизированного горячего льда, обёрнутый тканью. Долго остаётся холодным; используйте, чтобы охладиться."
 	icon = 'icons/obj/crystallizer_sheets.dmi'
 	icon_state = "hot-ice"
 	w_class = WEIGHT_CLASS_SMALL
@@ -289,7 +289,7 @@
 // === Ammonia pack (craftable from ammonia crystals) ===
 /obj/item/ammonia_pack
 	name = "ammonia pack"
-	desc = "Crystals of ammonia wrapped in cloth. Can be broken to release a small cloud of ammonia."
+	desc = "Кристаллы аммиака, обёрнутые тканью. Их можно разбить, чтобы выпустить небольшое облако аммиака."
 	icon = 'icons/obj/crystallizer_crystals.dmi'
 	icon_state = "ammonia_crystal"
 	w_class = WEIGHT_CLASS_SMALL
@@ -398,7 +398,7 @@
 
 /obj/item/shard/zaukerite
 	name = "zaukerite shard"
-	desc = "A jagged shard of crystallized zaukerite. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованного заукерита. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "zaukerite_sharp"
 	item_state = "shard-glass"
@@ -449,7 +449,7 @@
 
 /obj/item/zaukerite_shard
 	name = "zaukerite shard"
-	desc = "A zaukerite crystal shard wrapped in cloth. One strike leaks toxic zauker into the victim before the shard crumbles."
+	desc = "Осколок кристалла заукерита, обёрнутый тканью. При ударе вводит в жертву токсичный заукер, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "zaukerite_shard"
 	item_state = "shard-glass"
@@ -512,7 +512,7 @@
 
 /obj/item/shard/n2o
 	name = "N2O shard"
-	desc = "A jagged shard of crystallized nitrous oxide. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованной закиси азота. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "N2O_sharp"
 	item_state = "shard-glass"
@@ -563,7 +563,7 @@
 
 /obj/item/n2o_shard
 	name = "N2O shard"
-	desc = "A nitrous oxide crystal shard wrapped in cloth. One strike floods the victim with N2O before the shard crumbles."
+	desc = "Осколок кристалла закиси азота, обёрнутый тканью. При ударе насыщает организм жертвы N2O, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "N2O_shard"
 	item_state = "shard-glass"
@@ -626,7 +626,7 @@
 
 /obj/item/shard/healium
 	name = "Healium shard"
-	desc = "A jagged shard of crystallized healium. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованного хилия. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "Healium_sharp"
 	item_state = "shard-glass"
@@ -677,7 +677,7 @@
 
 /obj/item/healium_shard
 	name = "Healium shard"
-	desc = "A healium crystal shard wrapped in cloth. One strike floods the victim with healium before the shard crumbles."
+	desc = "Осколок кристалла хилия, обёрнутый тканью. При ударе насыщает организм жертвы хилием, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_exploration.dmi'
 	icon_state = "Healium_shard"
 	item_state = "shard-glass"
@@ -740,7 +740,7 @@
 
 /obj/item/shard/hypernoblium
 	name = "hypernoblium shard"
-	desc = "A jagged shard of crystallized hypernoblium. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованного гиперноблиума. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "hypernoblium_sharp"
 	item_state = "shard-glass"
@@ -791,7 +791,7 @@
 
 /obj/item/hypernoblium_shard
 	name = "hypernoblium shard"
-	desc = "A hypernoblium crystal shard wrapped in cloth. One strike floods the victim with hypernoblium before the shard crumbles."
+	desc = "Осколок кристалла гиперноблиума, обёрнутый тканью. При ударе насыщает организм жертвы гиперноблиумом, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "hypernoblium_shard"
 	item_state = "shard-glass"
@@ -854,7 +854,7 @@
 
 /obj/item/shard/nitrium
 	name = "nitrium shard"
-	desc = "A jagged shard of crystallized nitrium. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованного нитрия. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "nitrium_sharp"
 	item_state = "shard-glass"
@@ -905,7 +905,7 @@
 
 /obj/item/nitrium_shard
 	name = "nitrium shard"
-	desc = "A nitrium crystal shard wrapped in cloth. One strike floods the victim with nitrium before the shard crumbles."
+	desc = "Осколок кристалла нитрия, обёрнутый тканью. При ударе насыщает организм жертвы нитрием, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "nitrium_shard"
 	item_state = "shard-glass"
@@ -968,7 +968,7 @@
 
 /obj/item/shard/proto_nitrate
 	name = "proto nitrate shard"
-	desc = "A jagged shard of crystallized proto nitrate. Extremely sharp and unstable."
+	desc = "Зазубренный осколок кристаллизованного прото-нитрата. Чрезвычайно острый и нестабильный."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "proto_nitrate_sharp"
 	item_state = "shard-glass"
@@ -1019,7 +1019,7 @@
 
 /obj/item/proto_nitrate_shard
 	name = "proto nitrate shard"
-	desc = "A proto nitrate crystal shard wrapped in cloth. One strike floods the victim with radioactive proto nitrate before the shard crumbles."
+	desc = "Осколок кристалла прото-нитрата, обёрнутый тканью. При ударе насыщает организм жертвы радиоактивным прото-нитратом, после чего рассыпается."
 	icon = 'icons/obj/crystallizer_crystal_shards.dmi'
 	icon_state = "proto_nitrate_shard"
 	item_state = "shard-glass"

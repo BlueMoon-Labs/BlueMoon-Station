@@ -2,7 +2,7 @@
 	name = "whetstone"
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "sharpener"
-	desc = "A block that makes things sharp."
+	desc = "Брусок, который делает вещи острыми."
 	force = 5
 	var/used = 0
 	var/increment = 4
@@ -43,13 +43,13 @@
 	I.throwforce = clamp(I.throwforce + increment, 0, max)
 	I.name = "[prefix] [I.name]"
 	name = "worn out [name]"
-	desc = "[desc] At least, it used to."
+	desc = "[desc] По крайней мере, так было раньше."
 	used = 1
 	update_icon()
 
 /obj/item/sharpener/super
 	name = "super whetstone"
-	desc = "A block that will make your weapon sharper than Einstein on adderall."
+	desc = "Брусок, который сделает ваше оружие острее ума Эйнштейна на аддералле."
 	increment = 200
 	max = 200
 	prefix = "super-sharpened"

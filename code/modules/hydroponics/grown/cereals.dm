@@ -1,7 +1,7 @@
 // Wheat
 /obj/item/seeds/wheat
 	name = "pack of wheat seeds"
-	desc = "These may, or may not, grow into wheat."
+	desc = "Они могут вырасти в пшеницу, а могут и не вырасти."
 	icon_state = "seed-wheat"
 	species = "wheat"
 	plantname = "Wheat Stalks"
@@ -17,7 +17,7 @@
 /obj/item/reagent_containers/food/snacks/grown/wheat
 	seed = /obj/item/seeds/wheat
 	name = "wheat"
-	desc = "Sigh... wheat... a-grain?"
+	desc = "Эх... пшеница... опять то же зерно?"
 	gender = PLURAL
 	icon_state = "wheat"
 	filling_color = "#F0E68C"
@@ -30,7 +30,7 @@
 // Oat
 /obj/item/seeds/wheat/oat
 	name = "pack of oat seeds"
-	desc = "These may, or may not, grow into oat."
+	desc = "Они могут превратиться в овес, а могут и не вырасти."
 	icon_state = "seed-oat"
 	species = "oat"
 	plantname = "Oat Stalks"
@@ -41,7 +41,7 @@
 /obj/item/reagent_containers/food/snacks/grown/oat
 	seed = /obj/item/seeds/wheat/oat
 	name = "oat"
-	desc = "Eat oats, do squats."
+	desc = "Ешьте овсянку, делайте приседания."
 	gender = PLURAL
 	icon_state = "oat"
 	filling_color = "#556B2F"
@@ -54,7 +54,7 @@
 // Rice
 /obj/item/seeds/wheat/rice
 	name = "pack of rice seeds"
-	desc = "These may, or may not, grow into rice."
+	desc = "Они могут превратиться в рис, а могут и не вырасти."
 	icon_state = "seed-rice"
 	species = "rice"
 	plantname = "Rice Stalks"
@@ -65,7 +65,7 @@
 /obj/item/reagent_containers/food/snacks/grown/rice
 	seed = /obj/item/seeds/wheat/rice
 	name = "rice"
-	desc = "Rice to meet you."
+	desc = "Рис вас видеть."
 	gender = PLURAL
 	icon_state = "rice"
 	filling_color = "#FAFAD2"
@@ -78,7 +78,7 @@
 //Meatwheat - grows into synthetic meat
 /obj/item/seeds/wheat/meat
 	name = "pack of meatwheat seeds"
-	desc = "If you ever wanted to drive a vegetarian to insanity, here's how."
+	desc = "Если вы когда-нибудь хотели довести вегетарианца до безумия, вот как."
 	icon_state = "seed-meatwheat"
 	species = "meatwheat"
 	plantname = "Meatwheat"
@@ -88,7 +88,7 @@
 
 /obj/item/reagent_containers/food/snacks/grown/meatwheat
 	name = "meatwheat"
-	desc = "Some blood-drenched wheat stalks. You can crush them into what passes for meat if you squint hard enough."
+	desc = "Несколько окровавленных стеблей пшеницы. Вы можете раздавить их до состояния, похожего на мясо, если достаточно сильно прищуриться."
 	icon_state = "meatwheat"
 	gender = PLURAL
 	filling_color = rgb(150, 0, 0)

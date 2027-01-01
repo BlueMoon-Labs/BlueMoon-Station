@@ -10,11 +10,11 @@
 /obj/item/key/chastity_key
 	name = "cage key"
 	icon_state = "key"
-	desc = "You better not lose this."
+	desc = "Лучше не теряй это."
 
 /obj/item/genital_equipment/chastity_cage
 	name = "chastity cage"
-	desc = "Feeling submissive yet?"
+	desc = "Уже чувствуете себя покорным?"
 	icon = 'modular_splurt/icons/obj/lewd_items/chastity.dmi'
 	icon_state = "standard_cage"
 	mob_overlay_icon = 'modular_splurt/icons/obj/lewd_items/chastity.dmi'

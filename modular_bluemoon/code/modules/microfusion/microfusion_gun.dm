@@ -1,7 +1,7 @@
 // MCR-01 and its assets are ported from NovaSector before PR #561.
 /obj/item/gun/microfusion
 	name = "microfusion rifle"
-	desc = "A modular energy rifle from Micron Control Systems. A replaceable phase emitter and microfusion cell power its laser bolts."
+	desc = "Модульная энергетическая винтовка от Micron Control Systems. Сменный фазовый излучатель и микрофузионная энергоячейка обеспечивают стрельбу лазерными импульсами."
 	icon = 'modular_bluemoon/code/modules/microfusion/icons/microfusion_gun40x32.dmi'
 	icon_state = "mcr01"
 	item_state = "mcr01"
@@ -27,7 +27,7 @@
 
 /obj/item/gun/microfusion/mcr01
 	name = "MCR-01"
-	desc = "An advanced, modular energy weapon produced by Micron Control Systems. It fires individual bolts rather than a continuous beam and can be customised with interchangeable parts."
+	desc = "Передовое модульное энергетическое оружие производства Micron Control Systems. Стреляет отдельными импульсами, а не непрерывным лучом, и настраивается с помощью сменных деталей."
 
 /obj/item/gun/microfusion/mcr01/nanotrasen
 	name = "MCR-01 (Nanotrasen)"
@@ -39,7 +39,7 @@
 
 /obj/item/gun/microfusion/mcr01/disabler
 	name = "MCR-01 Disabler"
-	desc = "A brig physician's service rifle with a fitted disabler module. Its phase controller only authorizes non-lethal configurations."
+	desc = "Табельная винтовка врача брига с установленным дизейблерным модулем. Её фазовый контроллер допускает только нелетальные конфигурации."
 	starting_attachments = list(/obj/item/microfusion_gun_attachment/barrel/disabler)
 
 /obj/item/gun/microfusion/mcr01/disabler/can_shoot()
@@ -58,7 +58,7 @@
 
 /obj/item/gun/microfusion/mcr01/advanced/vanguard_sniper
 	name = "Vanguard MCR-01 Lance"
-	desc = "A marksman configuration of the MCR-01 for Vanguard expeditions. Its Lance carriage and telescopic sight suit long-range engagements at the cost of higher power draw and a slower rate of fire."
+	desc = "Марксманский вариант MCR-01 для экспедиций «Авангард». Модуль Lance и оптический прицел подходят для дальнего боя ценой повышенного энергопотребления и пониженной скорострельности."
 	pin = /obj/item/firing_pin/explorer
 	starting_attachments = list(
 		/obj/item/microfusion_gun_attachment/barrel/lance,

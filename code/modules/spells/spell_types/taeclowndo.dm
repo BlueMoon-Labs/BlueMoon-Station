@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_pie
 	name = "Summon Creampie"
-	desc = "A clown's weapon of choice.  Use this to summon a fresh pie, just waiting to acquaintain itself with someone's face."
+	desc = "Любимое оружие клоуна.  Используйте это, чтобы вызвать свежий пирог, который только и ждет, чтобы познакомиться с чьим-то лицом."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -49,7 +49,7 @@
 
 /obj/effect/proc_holder/spell/aimed/banana_peel
 	name = "Conjure Banana Peel"
-	desc = "Make a banana peel appear out of thin air right under someone's feet!"
+	desc = "Заставьте банановую кожуру появиться из воздуха прямо под чьими-то ногами!"
 	charge_type = "recharge"
 	charge_max	= 100
 	cooldown_min = 100
@@ -93,7 +93,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/megahonk
 	name = "Mega HoNk"
-	desc = "This spell channels your inner clown powers, concentrating them into one massive HONK."
+	desc = "Это заклинание направляет ваши внутренние силы клоуна, концентрируя их в один мощный ГУДОК."
 	hand_path = /obj/item/melee/touch_attack/megahonk
 
 	charge_max = 100
@@ -108,7 +108,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/bspie
 	name = "Bluespace Banana Pie"
-	desc = "An entire body would fit in there!"
+	desc = "Туда поместится целое тело!"
 	hand_path = /obj/item/melee/touch_attack/bspie
 
 	charge_max = 450

@@ -1,6 +1,6 @@
 /turf/closed/wall/mineral/lead
 	name = "lead lined metal wall"
-	desc = "A hefty wall with lead inserts."
+	desc = "Здоровенная стена со свинцовыми вставками."
 	icon = 'icons/turf/walls/riveted.dmi'
 	icon_state = "riveted"
 	sheet_type = /obj/item/stack/rods

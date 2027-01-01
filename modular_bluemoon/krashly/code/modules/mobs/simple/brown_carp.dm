@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/carp/brown
 	name = "brown space carp"
-	desc = "A ferocious, fang-bearing creature that resembles a fish."
+	desc = "Свирепое существо с клыками, напоминающее рыбу."
 	icon = 'modular_bluemoon/krashly/icons/mob/simple_mob/brown_carp.dmi'
 	faction = list("carp", "InteQ")
 	playable_by_ghost = TRUE

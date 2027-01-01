@@ -20,7 +20,7 @@ GLOBAL_PROTECT(atmos_benchmark_run)
 
 /datum/admins/proc/atmos_benchmark()
 	set category = "Debug.3) Fixing"
-	set desc = "Records SSair performance metrics to a JSONL file for offline analysis."
+	set desc = "Записывает показатели производительности SSair в файл JSONL для автономного анализа."
 	set name = "Atmos Benchmark"
 
 	var/datum/atmos_benchmark/current = GLOB.atmos_benchmark_run

@@ -12,7 +12,7 @@
 	name = "turret frame"
 	icon = 'icons/obj/turrets.dmi'
 	icon_state = "turret_frame"
-	desc = "An unfinished covered turret frame."
+	desc = "Незавершённый каркас турели с защитным кожухом."
 	anchored = FALSE
 	density = TRUE
 	var/build_step = PTURRET_UNSECURED //the current step in the building process

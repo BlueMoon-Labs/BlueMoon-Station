@@ -9,7 +9,7 @@
   */
 /obj/item/clothing/shoes/space_ninja
 	name = "ninja shoes"
-	desc = "A pair of running shoes. Excellent for running and even better for smashing skulls."
+	desc = "Пара кроссовок. Отлично подходит для бега и еще лучше для разбивания черепов."
 	icon_state = "s-ninja"
 	item_state = "s-ninja"
 	permeability_coefficient = 0.01

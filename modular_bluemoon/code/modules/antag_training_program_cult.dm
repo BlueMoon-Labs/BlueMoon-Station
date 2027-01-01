@@ -230,7 +230,7 @@ GLOBAL_LIST_EMPTY(antag_training_teleport_runes)
 		spell.charges = max(spell.charges, full)
 		if(spell.hand_magic)
 			spell.hand_magic.uses = spell.charges
-		spell.desc = "[spell.base_desc]<br><b><u>Has [spell.charges] use\s remaining</u></b>."
+		spell.desc = "[spell.base_desc]<br><b><u>Осталось применений: [spell.charges]\s</u></b>."
 		spell.UpdateButtons()
 		refilled++
 	if(istype(body))

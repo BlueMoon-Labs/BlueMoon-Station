@@ -18,7 +18,7 @@
 
 /obj/item/organ/eyes/night_vision/chimera
 	name = "chimeric eyes"
-	desc = "These eyes seem to have incredible sensitivity to bright light, offset by basic night vision. It seems that they are actively used by their owner. Almost a perfection for combatants, but won't save them from being harmed without proper protection."
+	desc = "Эти глаза, кажется, обладают невероятной чувствительностью к яркому свету, что компенсируется базовым ночным зрением. Похоже, ими активно пользуется их владелец. Почти совершенство для бойцов, но не спасет их от вреда без надлежащей защиты."
 	see_in_dark = 8
 	flash_protect = -2
 	low_light_cutoff = list(5, 15, 10)
@@ -96,7 +96,7 @@
 
 /mob/living/carbon/human/proc/tie_hair()
 	set name = "Tie Hair"
-	set desc = "Style your hair."
+	set desc = "Уложите волосы."
 	set category = "IC"
 
 	if(incapacitated())
@@ -287,7 +287,7 @@
 
 /atom/movable/screen/alert/xenochimera/reconstitution
 	name = "Reconstructing Form"
-	desc = "You're still rebuilding your body! Click the alert to find out how long you have left."
+	desc = "Вы все еще восстанавливаете свое тело! Нажмите на оповещение, чтобы узнать, сколько времени вам осталось."
 	icon_state = "regenerating"
 
  // Commenting this out for now, will revisit later once I can figure out how to override Click() appropriately.
@@ -303,7 +303,7 @@
 
 /atom/movable/screen/alert/xenochimera/readytohatch
 	name = "Ready to Hatch"
-	desc = "You're done reconstructing your cells! Click me to Hatch!"
+	desc = "Вы закончили реконструкцию своих клеток! Нажмите меня, чтобы вылупиться!"
 	icon_state = "hatch_ready"
 
 	// Commenting this out for now, will revisit later once I can figure out how to override Click() appropriately.

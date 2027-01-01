@@ -3,7 +3,7 @@
 //Some silly tarot cards for predicting when the Clown will die. Ported from TG. https://github.com/tgstation/tgstation/pull/51318/
 /obj/item/toy/cards/deck/tarot
 	name = "Tarot Card Deck"
-	desc = "A full 78 card deck of Tarot Cards, no refunds on false predicitons."
+	desc = "Полная колода карт Таро из 78 карт, возврат средств за ложные предсказания невозможен."
 	icon = 'modular_splurt/icons/obj/toy.dmi'
 	icon_state = "deck_tarot_full"
 	deckstyle = "tarot"
@@ -44,7 +44,7 @@
 
 /obj/item/toy/cards/deck/tarot/haunted
 	name = "haunted tarot game deck"
-	desc = "A spooky looking tarot deck. You can sense a supernatural presence linked to the cards..."
+	desc = "Жуткая колода Таро. Вы можете почувствовать сверхъестественное присутствие, связанное с картами..."
 	/// ghost notification cooldown
 	COOLDOWN_DECLARE(ghost_alert_cooldown)
 

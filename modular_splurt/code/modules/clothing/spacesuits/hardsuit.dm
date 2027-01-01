@@ -14,7 +14,7 @@
 //Own stuff
 /obj/item/clothing/head/helmet/space/hardsuit/rd/hev
 	name = "HEV Suit helmet"
-	desc = "A Hazardous Environment Helmet. It fits snug over the suit and has a heads-up display for researchers. The flashlight seems broken, fitting considering this was made before the start of the millennium."
+	desc = "Шлем для работы в опасной среде. Плотно прилегает к костюму и оснащён проекционным дисплеем для исследователей. Фонарик, похоже, сломан, что неудивительно: шлем изготовлен ещё до начала тысячелетия."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -30,7 +30,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/rd/hev
 	name = "HEV Suit"
-	desc = "The hazard suit. It was designed to protect scientists from the blunt trauma, radiation, energy discharge that hazardous materials might produce or entail. Fits you like a glove. The automatic medical system seems broken... They're waiting for you, Gordon. In the test chamber."
+	desc = "Защитный костюм для опасной среды. Разработан для защиты учёных от тупых травм, радиации и энергетических разрядов, связанных с опасными материалами. Сидит как влитой. Автоматическая медицинская система, кажется, сломана... Тебя ждут, Гордон. В испытательной камере."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/goldenpa
 	name = "Nanotrasen Power Armor"
-	desc = "An advanced armor with built in energy shielding, developed by Nanotrasen via unknown means. It belongs by only few exclusive members of the corporation."
+	desc = "Усовершенствованная броня со встроенным энергетическим щитом, разработанная НаноТрейзен неизвестным способом. Принадлежит лишь немногим избранным сотрудникам корпорации."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -120,7 +120,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/goldenpa
 	name = "Nanotrasen Power Helmet"
-	desc = "An advanced armor helmet with built in energy shielding, developed by Nanotrasen via unknown means. It belongs by only few exclusive members of the corporation."
+	desc = "Усовершенствованный бронешлем со встроенной энергетической защитой, разработанный НаноТрейзен неизвестными способами. Он принадлежит лишь нескольким избранным сотрудникам корпорации."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -133,7 +133,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/teslapa
 	name = "Tesla Power Armor"
-	desc = "An advanced power armor, with built-in tesla technology. You're sure this will fry whoever dares attack in close quarters."
+	desc = "Усовершенствованная силовая броня со встроенной технологией Tesla. Вы уверены, что это поджарит любого, кто осмелится атаковать с близкого расстояния."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -197,7 +197,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/teslapahelmet
 	name = "Tesla Power Armor Helmet"
-	desc = "An advanced power armor, with built-in tesla technology. You're sure this will fry whoever dares attack in close quarters."
+	desc = "Усовершенствованная силовая броня со встроенной технологией Tesla. Вы уверены, что это поджарит любого, кто осмелится атаковать с близкого расстояния."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -212,7 +212,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/advancedpa
 	name = "Advanced Power Armor"
-	desc = "An advanced power armor. You're sure this is near to impossible to penetrate in close quarters."
+	desc = "Усовершенствованная силовая броня. Вы уверены, что её практически невозможно пробить в ближнем бою."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/suit_digi.dmi'
@@ -236,7 +236,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/advancedpahelmet
 	name = "Advanced Power Armor Helmet"
-	desc = "An advanced power armor. You're sure this is almost impenetrable in close quarters."
+	desc = "Усовершенствованная силовая броня. Вы уверены, что её практически невозможно пробить в ближнем бою."
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_splurt/icons/mob/clothing/head_muzzled.dmi'
@@ -251,7 +251,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/corpus
 	name = "Corpus Ranger Helmet"
-	desc = "The helmet component of a Corpus Ranger hardsuit, has a flashlight!."
+	desc = "Шлем скафандра рейнджера Корпуса. Есть фонарик!"
 	icon = 'modular_splurt/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/head.dmi'
 	icon_state = "hardsuit0-corpus"
@@ -264,7 +264,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/corpus
 	name = "Corpus Ranger Hardsuit"
-	desc = "A specially designed Corpus hardsuit that protects against space. Has energy shielding, though the device has faltered slightly with age."
+	desc = "Специально разработанный скафандр Корпуса для защиты в космосе. Оснащён энергетическим щитом, хотя с годами устройство стало работать немного хуже."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi'
 	icon_state = "hardsuit-corpus"

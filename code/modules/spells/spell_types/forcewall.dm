@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/forcewall
 	name = "Forcewall"
-	desc = "Create a magical barrier that only you can pass through. Does not require wizard garb."
+	desc = "Создайте магический барьер, сквозь который сможете пройти только вы. Не требует одежды волшебника."
 	school = "transmutation"
 	charge_max = 80
 	clothes_req = NONE

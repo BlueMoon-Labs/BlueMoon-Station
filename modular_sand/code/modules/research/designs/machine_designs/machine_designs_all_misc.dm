@@ -1,6 +1,6 @@
 /datum/design/board/tetris
 	name = "Computer Design (T.E.T.R.I.S.)"
-	desc = "Allows for the construction of circuit boards used to build a TETRIS research system."
+	desc = "Позволяет создавать печатные платы, используемые для создания исследовательской системы TETRIS."
 	id = "tetris"
 	build_path = /obj/item/circuitboard/computer/arcade/tetris
 	category = list("Research Machinery")

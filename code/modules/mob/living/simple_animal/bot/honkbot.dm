@@ -1,6 +1,6 @@
 /mob/living/simple_animal/bot/honkbot
 	name = "\improper honkbot"
-	desc = "A little robot. It looks happy with its bike horn."
+	desc = "Маленький робот. Он выглядит довольным своим велосипедным сигналом."
 	icon = 'icons/mob/aibots.dmi'
 	icon_state = "honkbot"
 	density = FALSE

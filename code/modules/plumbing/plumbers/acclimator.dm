@@ -6,7 +6,7 @@
 ///this the plumbing version of a heater/freezer.
 /obj/machinery/plumbing/acclimator
 	name = "chemical acclimator"
-	desc = "An efficient cooler and heater for the perfect showering temperature or illicit chemical factory."
+	desc = "Эффективный охладитель и нагреватель: обеспечит идеальную температуру воды в душе или пригодится на подпольном химическом производстве."
 
 	icon_state = "acclimator"
 	buffer = 200

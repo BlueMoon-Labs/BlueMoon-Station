@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/spaghetti/rawnoodles
 	name = "fresh noodles"
-	desc = "Rice noodles, made fresh. Remember, there is no secret ingredient."
+	desc = "Рисовая лапша, свежеприготовленная. Помните, нет никакого секретного ингредиента."
 	icon = 'modular_bluemoon/icons/obj/food/food_ingredients.dmi'
 	icon_state = "raw_noodles"
 	list_reagents = list(
@@ -11,7 +11,7 @@
 
 /obj/item/reagent_containers/food/snacks/curd
 	name = "curd"
-	desc = "A piece of curd."
+	desc = "Кусок творога."
 	icon = 'modular_bluemoon/icons/obj/food/food_ingredients.dmi'
 	icon_state = "curd"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
@@ -21,7 +21,7 @@
 // Rice Dough
 /obj/item/reagent_containers/food/snacks/rice_dough
 	name = "rice dough"
-	desc = "A piece of dough made with equal parts rice flour and wheat flour, for a unique flavour."
+	desc = "Кусок теста, приготовленный из равных частей рисовой и пшеничной муки, для уникального вкуса."
 	icon = 'modular_bluemoon/icons/obj/food/food_ingredients.dmi'
 	icon_state = "rice_dough"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 6)
@@ -32,7 +32,7 @@
 
 /obj/item/reagent_containers/food/snacks/tonkatsuwurst
 	name = "tonkatsuwurst"
-	desc = "A cultural fusion between German and Japanese cooking, tonkatsuwurst blends the currywurst and tonkatsu sauce into something familiar, yet new."
+	desc = "Тонкацувурст, представляющий собой культурное слияние немецкой и японской кухни, сочетает в себе карривурст и соус тонкацу, создавая что-то знакомое, но в то же время новое."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "tonkatsuwurst"
 	bonus_reagents = list(
@@ -51,7 +51,7 @@
 
 /obj/item/reagent_containers/food/snacks/shrimpwrap
 	name = "shrimp wrap"
-	desc = "A soft tortilla wrapped around fried shrimps, cheese, and shredded cabbage."
+	desc = "Мягкая тортилья, в которую завёрнуты жареные креветки, сыр и нашинкованная капуста."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_wrap"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 3, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -64,7 +64,7 @@
 // Shrimp pizza
 /obj/item/reagent_containers/food/snacks/pizza/shrimp
 	name = "shrimp pizza"
-	desc = "Greasy pizza topped with fried shrimp, cheese and tomato."
+	desc = "Жирная пицца с жареными креветками, сыром и помидорами."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimppizza"
 	slice_path = /obj/item/reagent_containers/food/snacks/pizzaslice/shrimp
@@ -75,7 +75,7 @@
 
 /obj/item/reagent_containers/food/snacks/pizzaslice/shrimp
 	name = "shrimp pizza slice"
-	desc = "A savory slice of shrimp pizza."
+	desc = "Пикантный кусочек пиццы с креветками."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimppizzaslice"
 	filling_color = "#F0D8A0"
@@ -85,7 +85,7 @@
 // Ebi Hosomaki
 /obj/item/reagent_containers/food/snacks/shrimp_sushi
 	name = "Ebi Hosomaki"
-	desc = "A small cylinder of rice and seaweed, rolled around fried shrimp."
+	desc = "Небольшой ролл из риса и водорослей с жареной креветкой внутри."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_sushi"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -98,7 +98,7 @@
 // Shrimp Onigiri
 /obj/item/reagent_containers/food/snacks/shrimp_onigiri
 	name = "Shrimp Onigiri"
-	desc = "Shrimp in a rice ball with a seaweed garnish."
+	desc = "Креветка в рисовом шарике, украшенном водорослями."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimp_onigiri"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -109,7 +109,7 @@
 // Shrimp skewer
 /obj/item/reagent_containers/food/snacks/kebab/shrimp
 	name = "shrimp skewer"
-	desc = "Fried shrimps on a metal skewer."
+	desc = "Жареные креветки на металлическом шампуре."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimpskewer"
 	tastes = list("shrimp" = 3, "metal" = 1)

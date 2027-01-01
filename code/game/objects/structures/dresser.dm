@@ -1,6 +1,6 @@
 /obj/structure/dresser
 	name = "dresser"
-	desc = "A nicely-crafted wooden dresser. It's filled with lots of undies."
+	desc = "Красивый деревянный комод. Там полно нижнего белья."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "dresser"
 	density = TRUE

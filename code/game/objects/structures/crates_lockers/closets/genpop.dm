@@ -1,5 +1,5 @@
 /obj/structure/closet/secure_closet/genpop
-	desc = "It's a secure locker for inmates's personal belongings."
+	desc = "Это надежный шкафчик для личных вещей заключенных."
 	var/default_desc = "It's a secure locker for the storage inmates's personal belongings during their time in prison."
 	name = "prisoner closet"
 	var/default_name = "prisoner closet"
@@ -72,9 +72,9 @@
 	set_security_status(SEC_RECORD_STATUS_INCARCERATED)
 
 	name = "[default_name] ([prisoner_name])"
-	desc = "[default_desc] It contains the personal effects of [prisoner_name]."
-	desc += "<br>[registered_id.sentence ? "Imprisoned until: [STATION_TIME_TIMESTAMP("hh:mm:ss", registered_id.sentence)]." : "Imprisoned permanently."]"
-	desc += "<br>Imprisoned under the following crimes: [crimes]."
+	desc = "[default_desc] Содержит личные вещи [prisoner_name]."
+	desc += "<br>[registered_id.sentence ? "Срок заключения до: [STATION_TIME_TIMESTAMP("hh:mm:ss", registered_id.sentence)]." : "Пожизненное заключение."]"
+	desc += "<br>Заключен в тюрьму за следующие преступления: [crimes]."
 	return TRUE
 
 /obj/structure/closet/secure_closet/genpop/togglelock(mob/living/user)

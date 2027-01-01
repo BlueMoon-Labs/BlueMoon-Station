@@ -3,7 +3,7 @@
 
 /obj/item/toy/plush/lizardplushie/saliith
 	name = "Saliith plushie"
-	desc = "He looks like he needs a friend."
+	desc = "Похоже, ему нужен друг."
 	icon = 'modular_sand/icons/obj/plushes.dmi'
 	icon_state = "saliith"
 	lefthand_file = 'modular_sand/icons/mob/inhands/misc/plushes_lefthand.dmi'
@@ -237,7 +237,7 @@
 // Pinpointer for plushie toy
 /obj/item/pinpointer/plushie_saliith
 	name = "Saliith plushie pinpointer"
-	desc = "A handheld tracking device that locates Saliith's plushie."
+	desc = "Портативное устройство слежения, которое находит плюшевую игрушку Салита."
 	icon = 'modular_sand/icons/obj/device.dmi'
 	icon_state = "pinpointer_saliith"
 

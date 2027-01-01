@@ -335,7 +335,7 @@
 				empty_pod.style = STYLE_BLUESPACE
 				empty_pod.bluespace = TRUE
 				empty_pod.explosionSize = list(0,0,0,0)
-				empty_pod.desc = "A sleek, and slightly worn bluespace pod - its probably seen many deliveries..."
+				empty_pod.desc = "Изящная, слегка потёртая блюспейс-капсула — наверняка повидала немало доставок..."
 
 				human_target.forceMove(empty_pod)
 

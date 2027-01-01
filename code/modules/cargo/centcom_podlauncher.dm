@@ -18,7 +18,7 @@
 
 /client/proc/centcom_podlauncher() //Creates a verb for admins to open up the ui
 	set name = "Config/Launch Supplypod"
-	set desc = "Configure and launch a CentCom supplypod full of whatever your heart desires!"
+	set desc = "Настройте и запустите модуль снабжения ЦентКом, полный всего, что душе угодно!"
 	set category = "Admin.Events"
 	new /datum/centcom_podlauncher(usr)//create the datum
 

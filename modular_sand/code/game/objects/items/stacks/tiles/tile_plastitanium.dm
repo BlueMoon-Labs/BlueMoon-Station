@@ -8,7 +8,7 @@
 /obj/item/stack/tile/mineral/plastitanium/red
 	name = "red plastitanium tile"
 	singular_name = "red plastitanium floor tile"
-	desc = "A tile made of plastitanium, used for very evil shuttles, this one is red though, stylish."
+	desc = "Плитка из пластитана, используемая для очень злых шаттлов, правда, красная, стильная."
 	icon = 'modular_sand/icons/obj/tiles.dmi'
 	icon_state = "tile_darkshuttle_red"
 	turf_type = /turf/open/floor/mineral/plastitanium/red
@@ -16,7 +16,7 @@
 /obj/item/stack/tile/mineral/plastitanium/yellow
 	name = "yellow plastitanium tile"
 	singular_name = "yellow plastitanium floor tile"
-	desc = "A tile made of plastitanium, used for very evil shuttles, this one is yellow though, stylish."
+	desc = "Плитка из пластитана, используемая для очень злых шаттлов, правда, желтая, стильная."
 	icon = 'modular_sand/icons/obj/tiles.dmi'
 	icon_state = "tile_darkshuttle_yellow"
 	turf_type = /turf/open/floor/mineral/plastitanium/yellow

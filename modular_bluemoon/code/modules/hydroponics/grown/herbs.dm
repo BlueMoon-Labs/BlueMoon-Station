@@ -1,6 +1,6 @@
 /obj/item/seeds/herbs
 	name = "herb seed pack"
-	desc = "These seeds grow to produce an assortment of herbs and seasonings."
+	desc = "Из этих семян получают разнообразные травы и приправы."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/seeds.dmi'
 	icon_state = "seed-herbs"
 	species = "herbs"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/herbs
 	seed = /obj/item/seeds/herbs
 	name = "bundle of herbs"
-	desc = "A bundle of various herbs. Somehow, you're always able to pick what you need out."
+	desc = "Пучок различных трав. Так или иначе, вы всегда можете выбрать то, что вам нужно."
 	icon_state = "herbs"
 	foodtype = VEGETABLES
 	grind_results = list(/datum/reagent/consumable/nutriment = 0)

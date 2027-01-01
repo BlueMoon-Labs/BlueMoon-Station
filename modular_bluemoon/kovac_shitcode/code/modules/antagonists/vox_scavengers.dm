@@ -79,7 +79,7 @@
 
 /obj/effect/mob_spawn/human/vox_scavenger
 	name = "Vox Sleeper"
-	desc = "A cryo-sleep cell made with unknown materials."
+	desc = "Криокамера для сна, сделанная из неизвестных материалов."
 	job_description = "Vox Scavenger"
 	random = TRUE
 	icon = 'icons/obj/machines/sleeper.dmi'
@@ -154,7 +154,7 @@
 
 /obj/machinery/computer/shuttle/vox_raiders
 	name = "Skipjack Control"
-	desc = "Used to control the Skipjack."
+	desc = "Используется для управления Скипджеком."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	light_color = LIGHT_COLOR_RED
@@ -168,7 +168,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/vox_raiders
 	name = "Skipjack Navigation Computer"
-	desc = "The Navigation console for the Skipjack."
+	desc = "Навигационная консоль для Skipjack."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "vox_raiders"

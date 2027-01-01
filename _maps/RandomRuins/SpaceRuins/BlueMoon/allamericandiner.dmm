@@ -384,7 +384,7 @@
 /area/ruin/space/has_grav/Space_cafe)
 "wC" = (
 /obj/structure/closet{
-	desc = "Why leave the chairs in a locker?";
+	desc = "Зачем оставлять стулья в шкафчике?";
 	name = "CHAIRS"
 	},
 /obj/item/chair/plastic,

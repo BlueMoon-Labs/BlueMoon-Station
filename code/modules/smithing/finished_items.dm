@@ -127,7 +127,7 @@
 ///////////////////////////
 /obj/item/mining_scanner/prospector
 	name = "prospector's pickaxe"
-	desc = "A pickaxe that can sound rocks to find mineral deposits and stop gibtonite detonations."
+	desc = "Кирка, позволяющая простукивать породу для поиска залежей полезных ископаемых и предотвращать детонацию гибтонита."
 	material_flags = MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "minipick" //todo:sprite
@@ -136,7 +136,7 @@
 /obj/item/mining_scanner/prospector/Initialize(mapload)
 	. = ..()
 	var/mutable_appearance/overlay
-	desc = "A handmade [name]."
+	desc = "[name] ручной работы."
 	overlay = mutable_appearance(icon, "minihandle")
 	overlay.appearance_flags = RESET_COLOR
 	add_overlay(overlay)
@@ -145,7 +145,7 @@
 
 /obj/item/pickaxe/smithed
 	name = "pickaxe"
-	desc = "A pickaxe."
+	desc = "Кирка."
 	material_flags = MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "pickaxe"
@@ -153,7 +153,7 @@
 
 /obj/item/pickaxe/smithed/Initialize(mapload)
 	. = ..()
-	desc = "A handmade [name]."
+	desc = "[name] ручной работы."
 	var/mutable_appearance/overlay
 	overlay = mutable_appearance(icon, "stick")
 	overlay.appearance_flags = RESET_COLOR
@@ -166,7 +166,7 @@
 
 /obj/item/shovel/smithed
 	name = "shovel"
-	desc = "A shovel."
+	desc = "Лопата."
 	icon = 'icons/obj/smith.dmi'
 	material_flags = MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS
 	icon_state = "shovel"
@@ -174,7 +174,7 @@
 
 /obj/item/shovel/smithed/Initialize(mapload)
 	. = ..()
-	desc = "A handmade [name]."
+	desc = "[name] ручной работы."
 	var/mutable_appearance/overlay
 	overlay = mutable_appearance(icon, "shovelhandle")
 	overlay.appearance_flags = RESET_COLOR
@@ -392,7 +392,7 @@
 //unique hammers
 /obj/item/melee/smith/hammer/toolbox
 	name = "toolbox hammer"
-	desc = "A metal filled toolbox on a stick. Useable as a really shitty hammer."
+	desc = "Ящик для инструментов, набитый металлом и насаженный на палку. Можно использовать как очень дерьмовый молоток."
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_SUITSTORE
 	icon = 'icons/obj/smith.dmi'
@@ -405,7 +405,7 @@
 /obj/item/melee/smith/hammer/narsie
 	name = "runemetal hammer"
 	custom_materials = list(/datum/material/runedmetal = 12000)
-	desc = "A metal hammer inscribed with geometeric runes."
+	desc = "Металлический молот, украшенный геометрическими рунами."
 	qualitymod = 1
 
 /obj/item/melee/smith/hammer/narsie/attack(mob/living/target, mob/living/carbon/human/user)
@@ -425,7 +425,7 @@
 /obj/item/melee/smith/hammer/ratvar
 	name = "brass hammer"
 	custom_materials = list(/datum/material/bronze = 12000)
-	desc = "A brass hammer inscribed with... writing? You can't read it."
+	desc = "Латунный молот с... письменами? Вы не можете их прочитать."
 	qualitymod = 1
 
 /obj/item/melee/smith/hammer/ratvar/attack(mob/living/target, mob/living/carbon/human/user)
@@ -443,5 +443,5 @@
 
 /obj/item/melee/smith/hammer/debug
 	name = "debugging hammer"
-	desc = "A DEBUGGING HAMMER!! EPIC!!."
+	desc = "ОТЛАДОЧНЫЙ МОЛОТОК!! ЭПИК!!."
 	qualitymod = 10

@@ -70,7 +70,7 @@
 /area/shuttle/escape)
 "dT" = (
 /obj/structure/statue/gold/hos{
-	desc = "A golden statue honoring a fallen officer, said to have saved the crew in a heroic last stand.";
+	desc = "Золотая статуя в честь павшего офицера, который, как говорят, спас экипаж в героическом последнем бою.";
 	name = "statue of the steadfast officer"
 	},
 /turf/open/floor/plating,
@@ -490,7 +490,7 @@
 /area/shuttle/escape)
 "By" = (
 /obj/structure/ai_core{
-	desc = "The framework for an artificial intelligence core. This one has seen much damage, and its AI has been removed.";
+	desc = "Каркас ядра искусственного интеллекта. Он сильно повреждён, а его ИИ извлечён.";
 	name = "Decommissioned AI Core"
 	},
 /turf/open/floor/plasteel/dark,

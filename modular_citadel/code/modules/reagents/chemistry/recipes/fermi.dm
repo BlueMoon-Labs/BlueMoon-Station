@@ -575,7 +575,7 @@
 	my_atom.visible_message("<span class='warning'>The reaction suddenly gives out a meow, condensing into a chemcat!</b></span>")//meow!
 	playsound(get_turf(my_atom), 'modular_citadel/sound/voice/merowr.ogg', 50, 1, -1)
 	catto.name = "Chemcat"
-	catto.desc = "A cute chem cat, created by a lot of compicated and confusing chemistry!"
+	catto.desc = "Милый кот-химик, созданный с помощью сложной и запутанной химии!"
 	catto.color = "#770000"
 	my_atom.reagents.remove_all(5)
 

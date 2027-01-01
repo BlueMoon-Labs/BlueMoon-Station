@@ -1,6 +1,6 @@
 /obj/machinery/computer/shuttle/slaver
 	name = "slaver shuttle terminal"
-	desc = "The terminal used to control the slaver transport shuttle."
+	desc = "Терминал, используемый для управления транспортным шаттлом работорговцев."
 	circuit = /obj/item/circuitboard/computer/slaver_shuttle
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
@@ -18,7 +18,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/slaver
 	name = "Slaver Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for the slaver shuttle."
+	desc = "Используется для указания точного места прибытия шаттла работорговцев."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "slaver"

@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/spaghetti/boilednoodles
 	name = "cooked noodles"
-	desc = "Cooked fresh to order."
+	desc = "Приготовлено только что, специально по заказу."
 	icon = 'modular_bluemoon/icons/obj/food/food_ingredients.dmi'
 	icon_state = "cooked_noodles"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -12,7 +12,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti/pho
 	name = "pho"
-	desc = "A Vietnamese dish made of noodles, vegetables, herbs, and meat. Makes for a very popular street food."
+	desc = "Вьетнамское блюдо из лапши, овощей, зелени и мяса. Это очень популярная уличная еда."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "pho"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -26,7 +26,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti/pad_thai
 	name = "pad thai"
-	desc = "A stir-fried noodle dish popular in Thailand made of peanuts, tofu, lime, and onions."
+	desc = "Популярное в Таиланде блюдо из жареной лапши, приготовленное из арахиса, тофу, лайма и лука."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "pad_thai"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -40,7 +40,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti/nikujaga
 	name = "nikujaga"
-	desc = "A delightful Japanese stew of noodles, onions, potatoes, and meat with mixed vegetables."
+	desc = "Восхитительное японское рагу из лапши, лука, картофеля и мяса с овощной смесью."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "nikujaga"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -54,7 +54,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti/kitsune_udon
 	name = "kitsune udon"
-	desc = "A vegetarian udon made of fried tofu and onions, made sweet and savory with sugar and soy sauce. The name comes from an old folktale about a fox enjoying fried tofu."
+	desc = "Вегетарианский удон из жареного тофу и лука, сладкий и пикантный с сахаром и соевым соусом. Название происходит от старой народной сказки о лисе, лакомящейся жареным тофу."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "kitsune_udon"
 	trash = /obj/item/reagent_containers/glass/bowl
@@ -68,7 +68,7 @@
 
 /obj/item/reagent_containers/food/snacks/spaghetti/kitakata_ramen
 	name = "kitakata ramen"
-	desc = "A hearty ramen composed of meat, mushrooms, onion, and garlic. Often given to the sick to comfort them"
+	desc = "Сытный рамен из мяса, грибов, лука и чеснока. Часто дают больным, чтобы утешить их."
 	icon = 'modular_bluemoon/icons/obj/food/soupsalad.dmi'
 	icon_state = "kitakata_ramen"
 	trash = /obj/item/reagent_containers/glass/bowl

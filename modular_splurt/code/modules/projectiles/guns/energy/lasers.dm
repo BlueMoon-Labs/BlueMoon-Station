@@ -1,6 +1,6 @@
 /obj/item/gun/energy/civilian
 	name = "civilian energy pistol"
-	desc = "A cheap energy pistol produced by Wattz and Hertz. Has no external ammo indicator. It looks easily modifiable"
+	desc = "Дешевый энергетический пистолет производства компании Wattz and Hertz. Не имеет внешнего индикатора боезапаса. Выглядит легко модифицируемым"
 	icon = 'modular_splurt/icons/obj/guns/energy.dmi'
 	icon_state = "wattz1000"
 	item_state = "caplaser"
@@ -13,18 +13,18 @@
 
 /obj/item/gun/energy/civilian/lethal
 	name = "moddfied civilian energy pistol"
-	desc = "A cheap energy pistol produced by Wattz and Hertz. Has no external ammo indicator. It has been modded to shoot lethal lasers, somehow."
+	desc = "Дешевый энергетический пистолет производства компании Wattz and Hertz. Не имеет внешнего индикатора боезапаса. Каким-то образом его модифицировали для стрельбы смертоносными лазерами."
 	icon_state = "magnetowattz"
 	ammo_type = list(/obj/item/ammo_casing/energy/laser)
 
 /obj/item/gunpart/civilianlaserframe
 	name = "civilian energy pistol frame"
-	desc = "a civilian energy pistol frame"
+	desc = "корпус гражданского энергетического пистолета"
 	icon_state = "wattz1000frame"
 
 /obj/item/gunpart/civilianlaserbarrel
 	name = "civilian energy pistol barrel"
-	desc = "a civilian energy pistol barrel"
+	desc = "ствол гражданского энергетического пистолета"
 	icon_state = "wattz1000barrel"
 
 /datum/crafting_recipe/civilianlaserassemble
@@ -51,7 +51,7 @@
 
 /obj/item/gun/energy/e_gun/corpus
 	name = "Dera"
-	desc = "An exotic laser rifle of Corpus make, someone's scrawled the word 'GROFIT' on the stock."
+	desc = "Экзотическая лазерная винтовка производства Корпуса, на прикладе кто-то нацарапал слово «ГРОФИТ»."
 	icon = 'modular_splurt/icons/obj/guns/energy.dmi'
 	icon_state = "dera"
 	item_state = "dera"
@@ -68,7 +68,7 @@
 
 /obj/item/gun/energy/aegisaltlaser
 	name = "Aegis DMR"
-	desc = "An exotic laser rifle manufactured by Paradeus."
+	desc = "Экзотическая лазерная винтовка производства Paradeus."
 	icon = 'modular_splurt/icons/obj/guns/vhariik4032.dmi'
 	icon_state = "aegisalt"
 	item_state = "aegis"

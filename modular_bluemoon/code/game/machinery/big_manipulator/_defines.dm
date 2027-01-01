@@ -1,7 +1,7 @@
 // Manipulator task disk
 /obj/item/disk/manipulator
 	name = "manipulator task disk"
-	desc = "A floppy disk containing manipulator tasks."
+	desc = "Дискета с задачами манипулятора."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "datadisk0"
 	w_class = WEIGHT_CLASS_TINY

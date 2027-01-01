@@ -2,7 +2,7 @@
 	name = "Portal?"
 	icon = 'modular_bluemoon/icons/effects/effects.dmi'
 	icon_state = "portal"
-	desc = "A strange portal"
+	desc = "Странный портал"
 
 /obj/effect/custom_portal/Station
 	name = "Portal to Station"

@@ -52,7 +52,7 @@
 ////////////
 /obj/item/circuitboard/machine/bfl_emitter
 	name = "BFL Emitter (Machine Board)"
-	desc = "Be cautious, when emitter will be done it move up by one step"
+	desc = "Будьте осторожны, когда эмиттер закончит работу, он поднимется на одну ступень вверх."
 	build_path = /obj/machinery/power/bfl_emitter
 	// origin_tech = "engineering=4;combat=4;bluespace=4"
 	req_components = list(
@@ -64,7 +64,7 @@
 
 /obj/item/circuitboard/machine/bfl_receiver
 	name = "BFL Receiver (Machine Board)"
-	desc = "Must be built in the middle of the deposit"
+	desc = "Должен быть построен в середине месторождения"
 	build_path = /obj/machinery/bfl_receiver
 	// origin_tech = "engineering=4;combat=4;bluespace=4"
 	req_components = list(
@@ -573,7 +573,7 @@
 
 /obj/item/gps/internal/bfl_crack
 	gpstag = "Deep plasma signal"
-	desc = "Deep rich plasma deposit has been pinpointed by surveillance drone."
+	desc = "Разведывательный дрон обнаружил богатое месторождение плазмы глубоко под землёй."
 
 /obj/singularity/bfl_red
 	name = "BFL"

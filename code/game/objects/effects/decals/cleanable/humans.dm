@@ -1,6 +1,6 @@
 /obj/effect/decal/cleanable/blood
 	name = "blood"
-	desc = "It's gooey. Perhaps it's the chef's cooking?"
+	desc = "Что-то липкое. Может, стряпня шеф-повара?"
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "floor1"
 	blend_mode = BLEND_MULTIPLY
@@ -52,13 +52,13 @@
 	if(data["blendmode"])
 		blend_mode = data["blendmode"]
 	name = "dried blood"
-	desc = "Looks like it's been here a while. Eew"
+	desc = "Похоже, оно здесь уже давно. Фуу"
 	bloodiness = 0
 	dried = TRUE
 
 /obj/effect/decal/cleanable/blood/old
 	name = "dried blood"
-	desc = "Looks like it's been here a while. Eew."
+	desc = "Похоже, оно здесь уже давно. Фу."
 	bloodiness = 0
 	dried = TRUE
 
@@ -76,7 +76,7 @@
 
 /obj/effect/decal/cleanable/blood/tracks
 	icon_state = "tracks"
-	desc = "They look like tracks left by wheels."
+	desc = "Они похожи на следы, оставленные колесами."
 	random_icon_states = null
 	beauty = -50
 
@@ -92,7 +92,7 @@
 /obj/effect/decal/cleanable/trail_holder //not a child of blood on purpose
 	name = "blood"
 	icon = 'icons/effects/blood.dmi'
-	desc = "Your instincts say you shouldn't be following these."
+	desc = "Ваши инстинкты говорят, что вам не следует им следовать."
 	blend_mode = BLEND_MULTIPLY
 	random_icon_states = null
 	beauty = -50
@@ -143,7 +143,7 @@
 	name = "footprints"
 	icon = 'icons/effects/footprints.dmi'
 	icon_state = "nothingwhatsoever"
-	desc = "WHOSE FOOTPRINTS ARE THESE?"
+	desc = "ЧЬИ ЭТО СЛЕДЫ?"
 	random_icon_states = null
 	var/entered_dirs = 0
 	var/exited_dirs = 0

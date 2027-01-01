@@ -4,8 +4,8 @@
 	name = "station charter"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "scroll2"
-	desc = "An official document entrusting the governance of the station \
-		and surrounding space to the Captain."
+	desc = "Официальный документ, поручающий капитану управление станцией \
+		и окружающим пространством."
 	var/used = FALSE
 	var/name_type = "station"
 
@@ -119,8 +119,8 @@
 	log_game("[ukey] has renamed the station as [station_name()].")
 
 	name = "station charter for [station_name()]"
-	desc = "An official document entrusting the governance of \
-		[station_name()] and surrounding space to Captain [uname]."
+	desc = "Официальный документ, поручающий управление \
+		[station_name()] и окружающим пространством капитану [uname]."
 	SSblackbox.record_feedback("text", "station_renames", 1, "[station_name()]")
 	if(!unlimited_uses)
 		used = TRUE
@@ -138,7 +138,7 @@
 	item_state = "banner"
 	lefthand_file = 'icons/mob/inhands/equipment/banners_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/banners_righthand.dmi'
-	desc = "A cunning device used to claim ownership of planets."
+	desc = "Хитрое устройство, используемое для того, чтобы претендовать на владение планетами."
 	w_class = 5
 	force = 15
 
@@ -147,7 +147,7 @@
 	minor_announce("[ureal_name] переименовал планету: [station_name()]", "Captain's Banner", 0)
 	log_game("[ukey] has renamed the planet as [station_name()].")
 	name = "banner of [station_name()]"
-	desc = "The banner bears the official coat of arms of Nanotrasen, signifying that [station_name()] has been claimed by Captain [uname] in the name of the company."
+	desc = "На знамени изображён официальный герб НаноТрейзен, подтверждающий права на [station_name()], заявленные капитаном [uname] от имени компании."
 	SSblackbox.record_feedback("text", "station_renames", 1, "[station_name()]")
 	if(!unlimited_uses)
 		used = TRUE

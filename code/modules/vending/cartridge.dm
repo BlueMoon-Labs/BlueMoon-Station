@@ -1,7 +1,7 @@
 //This one's from bay12
 /obj/machinery/vending/cart
 	name = "\improper PTech"
-	desc = "Cartridges for PDAs."
+	desc = "Картриджи для КПК."
 	product_slogans = "Картриджи!!!"
 	icon_state = "cart"
 	icon_deny = "cart-deny"

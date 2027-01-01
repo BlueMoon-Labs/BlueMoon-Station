@@ -1,6 +1,6 @@
 /obj/item/reverse_bear_trap
 	name = "reverse bear trap"
-	desc = "A horrifying set of shut metal jaws, rigged to a kitchen timer and secured by padlock to a head-mounted clamp. To apply, hit someone with it."
+	desc = "Ужасающая пара сомкнутых металлических челюстей, соединённых с кухонным таймером и закреплённых навесным замком на головном зажиме. Чтобы надеть её на кого-нибудь, ударьте его ею."
 	icon = 'icons/obj/device.dmi'
 	mob_overlay_icon = 'icons/mob/clothing/head.dmi'
 	icon_state = "reverse_bear_trap"

@@ -196,7 +196,7 @@
 
 /obj/structure/puzzle_element
 	name = "mysterious pillar"
-	desc = "puzzling..."
+	desc = "загадочно..."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "puzzle_pillar"
 	anchored = FALSE
@@ -302,7 +302,7 @@
 
 /obj/item/prisoncube
 	name = "Prison Cube"
-	desc = "Dusty cube with humanoid imprint on it."
+	desc = "Пыльный куб с отпечатком гуманоида."
 	icon = 'icons/obj/lavaland/artefacts.dmi'
 	icon_state = "prison_cube"
 

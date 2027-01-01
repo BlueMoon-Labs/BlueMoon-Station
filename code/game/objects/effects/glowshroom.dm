@@ -2,7 +2,7 @@
 
 /obj/structure/glowshroom
 	name = "glowshroom"
-	desc = "Mycena Bregprox, a species of mushroom that glows in the dark."
+	desc = "Mycena Bregprox — вид грибов, светящийся в темноте."
 	anchored = TRUE
 	opacity = 0
 	density = FALSE
@@ -32,13 +32,13 @@
 
 /obj/structure/glowshroom/glowcap
 	name = "glowcap"
-	desc = "Mycena Ruthenia, a species of mushroom that, while it does glow in the dark, is not actually bioluminescent."
+	desc = "Mycena Ruthenia — вид грибов, который хотя и светится в темноте, но на самом деле не является биолюминесцентным."
 	icon_state = "glowcap"
 	myseed = /obj/item/seeds/glowshroom/glowcap
 
 /obj/structure/glowshroom/shadowshroom
 	name = "shadowshroom"
-	desc = "Mycena Umbra, a species of mushroom that emits shadow instead of light."
+	desc = "Mycena Umbra — вид грибов, излучающий тень вместо света."
 	icon_state = "shadowshroom"
 	myseed = /obj/item/seeds/glowshroom/shadowshroom
 
@@ -252,7 +252,7 @@
 	. = 1
 	visible_message("<span class='danger'>[src] melts away!</span>")
 	var/obj/effect/decal/cleanable/molten_object/I = new (get_turf(src))
-	I.desc = "Looks like this was \an [src] some time ago."
+	I.desc = "Похоже, это был \an [src] некоторое время назад."
 	qdel(src)
 
 /obj/structure/glowshroom/attackby(obj/item/I, mob/living/user, params)

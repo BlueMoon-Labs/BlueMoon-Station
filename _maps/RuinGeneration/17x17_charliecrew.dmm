@@ -160,7 +160,7 @@
 "uh" = (
 /obj/structure/table/reinforced,
 /obj/item/healthanalyzer{
-	desc = "A prototype hand-held body scanner able to distinguish vital signs of the subject.";
+	desc = "Прототип ручного сканера тела, способного определять жизненные показатели субъекта.";
 	name = "prototype health analyzer"
 	},
 /turf/open/floor/plasteel/dark,

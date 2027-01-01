@@ -233,7 +233,7 @@
 
 /mob/living/carbon/human/proc/rising_bass_help()
 	set name = "Recall Teachings"
-	set desc = "Remember the martial techniques of the Rising Bass clan."
+	set desc = "Вспомните боевые приемы клана Rising Bass."
 	set category = "Rising Bass"
 
 	to_chat(usr, "<b><i>You retreat inward and recall the teachings of the Rising Bass...</i></b>")

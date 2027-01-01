@@ -1,6 +1,6 @@
 /obj/item/grenade/confetti
 	name = "party grenade"
-	desc = "Party time!"
+	desc = "Время вечеринки!"
 	icon_state = "confetti"
 	var/spawner_type = /obj/effect/decal/cleanable/confetti
 

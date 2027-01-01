@@ -21,7 +21,7 @@
 	name = "iron sand"
 	icon_state = "ironsand1"
 	base_icon_state = "ironsand1"
-	desc = "Like sand, but even more <i>metal</i>."
+	desc = "Как песок, только ещё больше <i>металла</i>."
 	baseturfs = /turf/open/indestructible/ironsand
 	footstep = FOOTSTEP_SAND
 	barefootstep = FOOTSTEP_SAND

@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/random
 	display_name = "Random"
-	desc = "A component that returns random values."
+	desc = "Компонент, возвращающий случайные значения."
 
 	/// The minimum value that the random number can be
 	var/datum/port/input/minimum

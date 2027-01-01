@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/phantomthief
 	name = "suspicious paper mask"
-	desc = "A cheap, Syndicate-branded paper face mask. They'll never see it coming."
+	desc = "Дешёвая бумажная маска для лица марки «Синдикат». Они и не поймут, откуда прилетело."
 	mob_overlay_icon = 'icons/mob/clothing/mask.dmi'
 	icon = 'icons/obj/clothing/masks.dmi'
 	icon_state = "ninjaOLD"
@@ -12,7 +12,7 @@
 
 /obj/item/clothing/glasses/phantomthief/syndicate
 	name = "suspicious plastic mask"
-	desc = "A cheap, bulky, Syndicate-branded plastic face mask. You have to break in to break out."
+	desc = "Дешевая, громоздкая пластиковая маска для лица марки Syndicate. Вам нужно ворваться, чтобы вырваться."
 	var/nextadrenalinepop
 
 /obj/item/clothing/glasses/phantomthief/syndicate/examine(mob/user)

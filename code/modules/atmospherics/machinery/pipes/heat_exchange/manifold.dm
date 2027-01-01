@@ -4,7 +4,7 @@
 	icon_state = "manifold-3"
 
 	name = "pipe manifold"
-	desc = "A manifold composed of regular pipes."
+	desc = "Коллектор из обычных труб."
 
 	dir = SOUTH
 	initialize_directions = EAST|NORTH|WEST

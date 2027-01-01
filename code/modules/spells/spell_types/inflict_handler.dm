@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/inflict_handler
 	name = "Inflict Handler"
-	desc = "This spell blinds and/or destroys/damages/heals and/or knockdowns/stuns the target."
+	desc = "Это заклинание ослепляет и/или уничтожает/повреждает/лечит и/или сбивает с ног/оглушает цель."
 
 	var/amt_knockdown = 0
 	var/amt_hardstun

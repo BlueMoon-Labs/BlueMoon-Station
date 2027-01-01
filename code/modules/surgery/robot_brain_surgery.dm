@@ -1,6 +1,6 @@
 /datum/surgery/robot_brain_surgery
 	name = "Reset posibrain logic (Brain surgery)"
-	desc = "A surgical procedure that restores the default behavior logic and personality matrix of an IPC posibrain."
+	desc = "Хирургическая процедура, которая восстанавливает стандартную логику поведения и личностную матрицу позимозга IPC."
 	steps = list(
 	/datum/surgery_step/mechanic_open,
 	/datum/surgery_step/mechanic_unwrench,

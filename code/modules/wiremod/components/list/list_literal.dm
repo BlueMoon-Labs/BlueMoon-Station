@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/list_literal
 	display_name = "List Literal"
-	desc = "A component that returns the value of a list at a given index. Attack in hand to increase list size, right click to decrease list size."
+	desc = "Компонент, возвращающий значение списка по заданному индексу. Активируйте в руке, чтобы увеличить размер списка, или щёлкните правой кнопкой мыши, чтобы уменьшить его."
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 
 	/// The inputs used to create the list

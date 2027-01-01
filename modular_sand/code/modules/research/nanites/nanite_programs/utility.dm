@@ -35,7 +35,7 @@
 
 /datum/nanite_program/signaler
 	name = "Signaler"
-	desc = "The nanites receive and send radio signals. Trigger to send a radio signal; when a radio signal is received, sends a signal to the nanites."
+	desc = "Наниты принимают и отправляют радиосигналы. Активируйте программу для отправки радиосигнала; при получении радиосигнала она посылает сигнал нанитам."
 	can_trigger = TRUE
 	trigger_cost = 2
 	trigger_cooldown = 3 SECONDS

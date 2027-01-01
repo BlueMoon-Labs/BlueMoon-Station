@@ -1700,7 +1700,7 @@ GLOBAL_LIST_EMPTY(vending_products)
 	add_overlay("[initial(icon_state)]-panel")
 	//and references the deity
 	name = "[GLOB.deity]'s Consecrated Vendor"
-	desc = "A vending machine created by [GLOB.deity]."
+	desc = "Торговый автомат, созданный [GLOB.deity]."
 	slogan_list = list("[GLOB.deity] says: It's your divine right to buy!")
 	schedule_slogan() // parent Initialize ran with an empty slogan_list and armed nothing
 	add_filter("vending_outline", 9, list("type" = "outline", "color" = COLOR_VERY_SOFT_YELLOW))

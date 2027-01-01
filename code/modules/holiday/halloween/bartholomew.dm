@@ -156,7 +156,7 @@
 
 /obj/item/pinpointer/jacq
 	name = "The Jacq-Tracq"
-	desc = "A handheld tracking device that locks onto witchy signals."
+	desc = "Портативное устройство слежения, которое фиксирует колдовские сигналы."
 
 /obj/item/pinpointer/jacq/attack_self(mob/living/user)
 	for(var/mob/living/simple_animal/jacq/J in GLOB.simple_animals[1])

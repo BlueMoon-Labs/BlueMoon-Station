@@ -53,7 +53,7 @@
 
 /atom/movable/screen/alert/status_effect/in_love
 	name = "In Love"
-	desc = "You feel so wonderfully in love!"
+	desc = "Как же прекрасно быть влюблённым!"
 	icon_state = "in_love"
 
 /datum/status_effect/in_love
@@ -78,12 +78,12 @@
 		if(isliving(date_mind.current))
 			partner = date_mind.current
 	if(linked_alert)
-		var/date_name = "someone"
+		var/date_name = "кого-то"
 		if(partner)
 			date_name = partner.real_name || partner.name
 		else if(date)
 			date_name = "[date]"
-		linked_alert.desc = "You're in love with [date_name]! How lovely."
+		linked_alert.desc = "Вы влюблены в [date_name]! Как мило."
 	setup_love_hearts(partner)
 	return TRUE
 

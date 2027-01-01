@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/summon_wealth
 	name = "Summon wealth"
-	desc = "The reward for selling your soul."
+	desc = "Награда за продажу своей души."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -28,7 +28,7 @@
 
 /obj/effect/proc_holder/spell/targeted/view_range
 	name = "Distant vision"
-	desc = "The reward for selling your soul."
+	desc = "Награда за продажу своей души."
 	invocation_type = "none"
 	include_user = 1
 	range = -1
@@ -50,7 +50,7 @@
 
 /obj/effect/proc_holder/spell/targeted/summon_friend
 	name = "Summon Friend"
-	desc = "The reward for selling your soul."
+	desc = "Награда за продажу своей души."
 	invocation_type = "none"
 	include_user = 1
 	range = -1

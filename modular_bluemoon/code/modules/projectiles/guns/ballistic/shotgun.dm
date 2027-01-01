@@ -72,7 +72,7 @@
 
 /obj/item/gun/ballistic/shotgun/KS23
 	name = "KS-23 shotgun"
-	desc = "War crimes are fun!"
+	desc = "Военные преступления – это весело!"
 	icon = 'modular_bluemoon/icons/obj/guns/projectile.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/weapons/guns_righthand.dmi'
@@ -92,6 +92,6 @@
 
 /obj/item/gun/ballistic/shotgun/KS23/Inquisitor
 	name = "Righteous Wrath of the Faithful"
-	desc = "Don't be afraid, John!"
+	desc = "Не бойся, Джон!"
 	icon_state = "KS-23TheInquisitor"
 	item_state = "KS-23TheInquisitor"

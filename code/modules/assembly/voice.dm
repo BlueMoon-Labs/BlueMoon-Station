@@ -5,7 +5,7 @@
 
 /obj/item/assembly/voice
 	name = "voice analyzer"
-	desc = "A small electronic device able to record a voice sample, and send a signal when that sample is repeated."
+	desc = "Небольшое электронное устройство, способное записывать образец голоса и отправлять сигнал при повторении этого образца."
 	icon_state = "voice"
 	custom_materials = list(/datum/material/iron=500, /datum/material/glass=50)
 	flags_1 = HEAR_1

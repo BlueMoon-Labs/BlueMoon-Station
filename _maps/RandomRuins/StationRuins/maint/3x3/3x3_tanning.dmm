@@ -44,7 +44,7 @@
 /area/template_noop)
 "U" = (
 /obj/structure/bed/abductor{
-	desc = "A bed to get a tan on.";
+	desc = "Кровать, на которой можно загореть.";
 	name = "tanning bed"
 	},
 /obj/item/clothing/glasses/sunglasses,

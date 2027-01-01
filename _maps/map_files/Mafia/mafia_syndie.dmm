@@ -4,7 +4,7 @@
 /area/mafia)
 "b" = (
 /obj/structure/closet/syndicate{
-	desc = "A storage closet for syndicate conflict resolution operatives.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -56,7 +56,7 @@
 /area/mafia)
 "l" = (
 /obj/structure/closet/syndicate{
-	desc = "A storage closet for syndicate conflict resolution operatives.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -75,7 +75,7 @@
 /area/mafia)
 "m" = (
 /obj/structure/closet/syndicate{
-	desc = "A storage closet for syndicate conflict resolution operatives.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -111,7 +111,7 @@
 /area/mafia)
 "p" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"
@@ -251,7 +251,7 @@
 	dir = 1
 	},
 /obj/structure/closet/syndicate{
-	desc = "A storage closet for syndicate conflict resolution operatives.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool,
@@ -271,7 +271,7 @@
 	},
 /obj/item/clothing/under/syndicate/tacticool,
 /obj/structure/closet/syndicate{
-	desc = "A storage closet for syndicate conflict resolution operatives.";
+	desc = "Шкаф для снаряжения оперативников Синдиката по урегулированию конфликтов.";
 	name = "red closet"
 	},
 /obj/item/clothing/under/syndicate/tacticool/skirt,

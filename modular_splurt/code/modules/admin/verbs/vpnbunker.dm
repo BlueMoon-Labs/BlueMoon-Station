@@ -13,7 +13,7 @@
 /client/proc/addvpnbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Add VPN Bypass"
-	set desc = "Allows a given ckey to connect through the VPN Blocker."
+	set desc = "Позволяет указанному ckey обходить блокировку VPN."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder
@@ -33,7 +33,7 @@
 /client/proc/revokevpnbypass(ckeytobypass = null)
 	set category = "Special Verbs"
 	set name = "Revoke VPN Bypass"
-	set desc = "Removes a ckey from the VPN Blocker bypass list."
+	set desc = "Удаляет ckey из списка обхода блокировки VPN."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder

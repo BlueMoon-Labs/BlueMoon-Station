@@ -4,7 +4,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber
 	icon_state = "scrub_map-3"
 	name = "air scrubber"
-	desc = "Has a valve and pump attached to it."
+	desc = "Оснащён клапаном и насосом."
 	use_power = IDLE_POWER_USE
 	idle_power_usage = 10
 	active_power_usage = 60

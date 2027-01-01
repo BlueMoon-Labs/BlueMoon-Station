@@ -12,7 +12,7 @@
 
 /obj/machinery/computer/arcade/tetris
 	name = "T.E.T.R.I.S."
-	desc = "The pinnacle of human technology."
+	desc = "Вершина человеческих технологий."
 	circuit = /obj/item/circuitboard/computer/arcade/tetris
 	COOLDOWN_DECLARE(TETRIS_COOLDOWN_MAIN)
 	/// Кто сейчас играет (для остановки музыки при закрытии UI)

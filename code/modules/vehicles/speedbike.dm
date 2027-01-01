@@ -52,7 +52,7 @@
 
 /obj/vehicle/ridden/space/speedwagon
 	name = "BM Speedwagon"
-	desc = "Push it to the limit, walk along the razor's edge."
+	desc = "Доведите его до предела, пройдите по лезвию бритвы."
 	icon = 'icons/obj/car.dmi'
 	icon_state = "speedwagon"
 	layer = LYING_MOB_LAYER

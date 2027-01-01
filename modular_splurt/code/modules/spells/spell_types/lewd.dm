@@ -4,7 +4,7 @@
 
 /obj/effect/proc_holder/spell/targeted/lewd_chems
 	name = "Cast Lewd Chems"
-	desc = "Cast spells that will cause the target to feel the power of lewd chemistry."
+	desc = "Используйте заклинания, которые заставят цель почувствовать силу непристойной химии."
 	include_user = TRUE
 	clothes_req = NONE
 	invocation_type = "whisper"

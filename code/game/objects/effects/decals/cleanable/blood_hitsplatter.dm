@@ -13,7 +13,7 @@
 
 /obj/effect/decal/cleanable/blood/hitsplatter
 	name = "blood splatter"
-	desc = "A spray of blood."
+	desc = "Брызги крови."
 	pass_flags = PASSTABLE | PASSGRILLE
 	icon_state = "hitsplatter1"
 	random_icon_states = list("hitsplatter1", "hitsplatter2", "hitsplatter3")

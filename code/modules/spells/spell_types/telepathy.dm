@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/telepathy
 	name = "Telepathy"
-	desc = "Telepathically transmits a message to the target."
+	desc = "Телепатически передает сообщение цели."
 	charge_max = 0
 	clothes_req = NONE
 	range = 7

@@ -5,7 +5,7 @@
 
 /datum/action/cooldown/bloodsucker/targeted/haste
 	name = "Immortal Haste"
-	desc = "Dash somewhere with supernatural speed. Those nearby may be knocked away, stunned, or left empty-handed."
+	desc = "Мчитесь куда-нибудь со сверхъестественной скоростью. Те, кто находится поблизости, могут быть отброшены, оглушены или оставлены с пустыми руками."
 	button_icon_state = "power_speed"
 	power_explanation = "Immortal Haste:\n\
 		Click anywhere to immediately dash towards that location.\n\

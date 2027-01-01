@@ -1,6 +1,6 @@
 /obj/item/decoration
 	name = "decoration"
-	desc = "Winter is coming!"
+	desc = "Зима приближается!"
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
 	icon_state = "santa"
 	layer = 4.1
@@ -20,7 +20,7 @@
 // Garland
 /obj/item/decoration/garland
 	name = "garland"
-	desc = "Beautiful lights! Shinee!"
+	desc = "Красивые огоньки! Блестят!"
 	icon_state = "garland_on"
 	var/icon_state_off = "garland"
 	var/light_colors = list("#ff0000", "#6111ff", "#ffa500", "#44faff")
@@ -56,13 +56,13 @@
 	update_garland()
 
 /obj/item/decoration/halloween
-	desc = "Everybody scream!"
+	desc = "Кричите все!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "1"
 
 /obj/item/weapon/carved_pumpkin
 	name = "carved pumpkin"
-	desc = "Everybody hail to the pumkin song!"
+	desc = "Славьте все тыквенную песнь!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "pumpkin"
 	var/icon_state_off = "pumpkin"
@@ -112,7 +112,7 @@
 
 // Garland
 /obj/item/decoration/garland/halloween
-	desc = "Beautiful lights! Shinee!"
+	desc = "Красивые огоньки! Блестят!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/decorations.dmi'
 	icon_state = "garland"
 	light_colors = list("#f8731e", "#ffd401", "#ef0001")
@@ -142,7 +142,7 @@
 // Tinsels
 /obj/item/decoration/tinsel
 	name = "tinsel"
-	desc = "Soft tinsel, pleasant to the touch. Ahhh..."
+	desc = "Мягкая мишура, приятная на ощупь. Ааа..."
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/tinsel.dmi'
 	icon_state = "1"
 	var/variations = 4
@@ -171,7 +171,7 @@
 
 // Tinsels - hw
 /obj/item/decoration/tinsel/halloween
-	desc = "Everybody scream! Everybody scream! In our town of Halloween!"
+	desc = "Кричите все! Кричите все! В нашем городе Хэллоуин!"
 	icon = 'modular_bluemoon/icons/obj/holidays/halloween/tinsel.dmi'
 	icon_state = "1"
 	variations = 20
@@ -205,7 +205,7 @@
 	. = ..()
 
 /obj/item/decoration/tinsel/new_year
-	desc = "What's this? What's this? There's color everywhere!"
+	desc = "Что это? Что это? Вокруг всё пестрит красками!"
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/tinsel.dmi'
 	variations = 20
 
@@ -219,7 +219,7 @@
 
 /obj/item/decoration/snowflake
 	name = "snowflake"
-	desc = "Snowflakes from very soft and pleasant to touch material."
+	desc = "Снежинки из очень мягкого и приятного на ощупь материала."
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
 	icon_state = "snowflakes_1"
 
@@ -229,13 +229,13 @@
 
 /obj/item/decoration/snowman
 	name = "snowman head"
-	desc = "Snowman head, which looks right into your soul."
+	desc = "Голова снеговика, которая смотрит прямо в душу."
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
 	icon_state = "snowman"
 
 /obj/item/decoration/wreath
 	name = "christmas wreath"
-	desc = "Merry Christmas!"
+	desc = "Счастливого Рождества!"
 	icon = 'modular_bluemoon/icons/obj/holidays/new_year/decorations.dmi'
 	icon_state = "wreath"
 

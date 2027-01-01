@@ -4,7 +4,7 @@ Difficulty: Hard
 
 /mob/living/simple_animal/hostile/megafauna/wendigo
 	name = "wendigo"
-	desc = "A mythological man-eating legendary creature, you probably aren't going to survive this."
+	desc = "Мифологическое легендарное существо-людоед, вы, вероятно, этого не переживете."
 	health = 3000
 	maxHealth = 3000
 	icon_state = "wendigo"
@@ -186,7 +186,7 @@ Difficulty: Hard
 
 /obj/item/wendigo_blood
 	name = "bottle of wendigo blood"
-	desc = "You're not actually going to drink this, are you?"
+	desc = "Ты ведь не собираешься это пить, не так ли?"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 
@@ -204,7 +204,7 @@ Difficulty: Hard
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/polar_bear
 	name = "Polar Bear Form"
-	desc = "Take on the shape of a polar bear."
+	desc = "Примите форму белого медведя."
 	invocation = "RAAAAAAAAWR!"
 	convert_damage = FALSE
 

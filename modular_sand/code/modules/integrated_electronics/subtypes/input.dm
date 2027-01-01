@@ -11,8 +11,8 @@
 //spans: a list of spans, there's not much info about this but stuff like robots will have "robot" span
 /obj/item/integrated_circuit/input/tcomm_interceptor
 	name = "telecommunication interceptor"
-	desc = "This circuit allows for telecomms signals \
-	to be fetched prior to being broadcasted."
+	desc = "Эта схема позволяет получать телекоммуникационные сигналы \
+	до их трансляции."
 	extended_desc = "Circuit capable of connecting to station's radio frequencies, \
 	and intercept radio signals without having to wait for telecomms to process them. \
 	Requires encryption keys to work with departmental radio channels."
@@ -137,7 +137,7 @@
 
 /obj/item/integrated_circuit/input/quick_button
 	name = "quick button"
-	desc = "A button that can be used to quickly activate a pin."
+	desc = "Кнопка, с помощью которой можно быстро активировать контакт схемы."
 	extended_desc = "This circuit adds a button to the assembly that can be easily accessed while the machine is being held. \
 		<br>\"grant access to\" can be used to grant access to this button to internal pAIs or MMIs."
 	can_be_asked_input = FALSE // Does not summon an input box.

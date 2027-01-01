@@ -296,7 +296,7 @@
 "ef" = (
 /obj/structure/kitchenspike{
 	icon_state = "spikebloodymonkey";
-	desc = "Well, if that isn't the worst thing."
+	desc = "Ну и мерзость."
 	},
 /obj/effect/decal/cleanable/blood/gibs/old,
 /turf/open/floor/plasteel/freezer,
@@ -333,7 +333,7 @@
 /obj/structure/lattice,
 /obj/structure/alien/resin/membrane{
 	max_integrity = 1600;
-	desc = "Resin just thin enough to let light pass through, but it's congealing in the same way as the thicker stuff.";
+	desc = "Смола достаточно тонкая, чтобы пропускать свет, но застывает так же, как и более толстый материал.";
 	name = "viscous resin membrane"
 	},
 /obj/item/ammo_casing/spent,
@@ -343,7 +343,7 @@
 /obj/structure/door_assembly/door_assembly_hatch{
 	anchored = 1;
 	name = "crew quarters";
-	desc = "People lived in this place.";
+	desc = "В этом месте жили люди.";
 	layer = 2.8
 	},
 /turf/template_noop,
@@ -369,7 +369,7 @@
 /obj/item/paper/crumpled/muddy/fluff/elephant_graveyard/rnd_notes{
 	default_raw_text = "<b>STERILIZATION ORDERS</b> <BR><BR><i>Detailed findings:</i><BR><BR>A biological research lab within the HD-10180 system has suffered from a complete containment failure. The SYN-C Brutus is to deliver a nuclear payload via strike team. Everything inside and outside the facility is to be killed on sight, including any research staff. Nuclear authentication codes have been sent via red phone, as have other detailed orders.<BR><BR><b>The rest of the documents are maps and mundane information regarding the crew's destination.</b>";
 	name = "STERILIZATION ORDERS";
-	desc = "These are particularly boring for what they entail."
+	desc = "На удивление скучные бумаги, учитывая, о чём в них говорится."
 	},
 /obj/effect/spawner/lootdrop/trader/hardsuit{
 	lootcount = 1
@@ -535,7 +535,7 @@
 "hX" = (
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/icecream_vat{
-	desc = "Waffle co. actually ordered these guys to steal one of these just to be sure."
+	desc = "Waffle Co. действительно приказала этим ребятам украсть один — просто на всякий случай."
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -543,7 +543,7 @@
 /obj/structure/showcase/machinery{
 	icon_state = "autolathe";
 	name = "broken syndicate autolathe";
-	desc = "The station could have had fun with the ammunition!"
+	desc = "Станция могла бы поразвлечься с боеприпасами!"
 	},
 /obj/effect/turf_decal{
 	icon_state = "warningline_red";
@@ -610,7 +610,7 @@
 	},
 /obj/structure/showcase/machinery/tv{
 	icon_state = "computer_broken";
-	desc = "It would have been locked anyway.";
+	desc = "В любом случае оно было бы заперто.";
 	name = "syndicate navigation console"
 	},
 /obj/effect/decal/cleanable/glass{
@@ -667,12 +667,12 @@
 	},
 /obj/effect/turf_decal/tile/bar,
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Your instincts say you shouldn't be following these.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_2"
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Your instincts say you shouldn't be following these.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1";
 	dir = 6
 	},
@@ -777,7 +777,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "The resin is thick and it keeps collapsing on itself."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -873,7 +873,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "The resin is thick and it keeps collapsing on itself."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -2046,7 +2046,7 @@
 /mob/living/simple_animal/bot/firebot{
 	faction = list("syndicate","xenomorph");
 	name = "Mr. Squirtsky";
-	desc = "He seems much happier with the new management!"
+	desc = "Кажется, он намного счастливее с новым руководством!"
 	},
 /obj/effect/turf_decal{
 	icon_state = "warningline_red";
@@ -2252,7 +2252,7 @@
 	anchored = 1;
 	icon_state = "1";
 	name = "Syndicate bridge console";
-	desc = "At least it used to be."
+	desc = "По крайней мере, так было раньше."
 	},
 /obj/effect/turf_decal{
 	icon_state = "warningline_white"
@@ -2365,7 +2365,7 @@
 /obj/structure/alien/resin{
 	max_integrity = 2000;
 	name = "viscous resin";
-	desc = "The resin is thick and it keeps collapsing on itself."
+	desc = "Смола густая и постоянно оседает под собственным весом."
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/powered/infestedship)
@@ -2675,7 +2675,7 @@
 "Pb" = (
 /obj/structure/alien/resin/membrane{
 	max_integrity = 1600;
-	desc = "Resin just thin enough to let light pass through, but it's congealing in the same way as the thicker stuff.";
+	desc = "Смола достаточно тонкая, чтобы пропускать свет, но застывает так же, как и более толстый материал.";
 	name = "viscous resin membrane"
 	},
 /obj/structure/alien/weeds/node,
@@ -2694,7 +2694,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Your instincts say you shouldn't be following these.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	dir = 8;
 	icon_state = "ltrails_1"
 	},
@@ -2727,7 +2727,7 @@
 "Qm" = (
 /obj/structure/alien/resin/membrane{
 	max_integrity = 1600;
-	desc = "Resin just thin enough to let light pass through, but it's congealing in the same way as the thicker stuff.";
+	desc = "Смола достаточно тонкая, чтобы пропускать свет, но застывает так же, как и более толстый материал.";
 	name = "viscous resin membrane"
 	},
 /turf/open/floor/mineral/plastitanium,
@@ -2928,7 +2928,7 @@
 /mob/living/simple_animal/hostile/alien/queen/large{
 	del_on_death = 1;
 	loot = list(/obj/effect/gibspawner/xeno);
-	desc = "What you saw in your dreams last night.";
+	desc = "То, что вы видели во сне прошлой ночью.";
 	faction = list("syndicate","xenomorph")
 	},
 /obj/structure/alien/egg/burst,
@@ -3003,7 +3003,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/showcase/machinery/microwave{
 	icon_state = "mwbloodyo";
-	desc = "A product so good your enemies still own one. The dim bloody light compliments the TV's.";
+	desc = "Продукт настолько хорош, что даже у ваших врагов он до сих пор есть. Тусклый кроваво-красный свет дополняет свечение телевизора.";
 	name = "Nanotrasen brand microwave";
 	pixel_y = 7
 	},
@@ -3106,7 +3106,7 @@
 /area/ruin/space/has_grav/powered/infestedship)
 "Vt" = (
 /obj/effect/decal/cleanable/blood/tracks{
-	desc = "Your instincts say you shouldn't be following these.";
+	desc = "Инстинкты подсказывают, что за ними не стоит следовать.";
 	icon_state = "ltrails_1";
 	dir = 10
 	},
@@ -3426,7 +3426,7 @@
 /obj/structure/girder/reinforced,
 /obj/structure/alien/resin/membrane{
 	max_integrity = 1600;
-	desc = "Resin just thin enough to let light pass through, but it's congealing in the same way as the thicker stuff.";
+	desc = "Смола достаточно тонкая, чтобы пропускать свет, но застывает так же, как и более толстый материал.";
 	name = "viscous resin membrane"
 	},
 /obj/effect/decal/cleanable/glass{

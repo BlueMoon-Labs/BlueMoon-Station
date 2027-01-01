@@ -3,8 +3,8 @@
 
 /obj/machinery/research_table
 	name = "Sex Research Rack"
-	desc = "The rack with silicone padding and plenty of straps for subject restraining.\
-	\nA lot of sensors are connected to this device that record the state of the body during orgasm. Well, you know... For scientific purposes..."
+	desc = "Стойка с силиконовой обивкой и множеством ремней для фиксации испытуемого.\
+	\nК этому устройству подключено множество датчиков, которые фиксируют состояние тела во время оргазма. Ну, вы знаете... В научных целях..."
 	icon = 'modular_splurt/icons/obj/research_rack.dmi'
 	icon_state = "rack"
 	can_buckle = TRUE

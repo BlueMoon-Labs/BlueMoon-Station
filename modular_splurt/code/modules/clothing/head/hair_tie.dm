@@ -1,6 +1,6 @@
 /obj/item/clothing/head/hair_tie
 	name = "hair tie"
-	desc = "An elastic hair tie, made to hold your hair up!"
+	desc = "Эластичная резинка для волос, которая удержит ваши волосы!"
 	icon = 'modular_splurt/icons/obj/clothing/hair_tie.dmi'
 	icon_state = "hairtie"
 	item_state = "hair_tie_worn_no_icon"
@@ -18,18 +18,18 @@
 
 /obj/item/clothing/head/hair_tie/scrunchie
 	name = "scrunchie"
-	desc = "An elastic hair tie, its fabric is velvet soft."
+	desc = "Эластичная резинка для волос, ткань мягкая, бархатистая."
 	icon_state = "hairtie_scrunchie"
 
 /obj/item/clothing/head/hair_tie/plastic_beads
 	name = "colorful hair tie"
-	desc = "An elastic hair tie, adornished with colorful plastic beads."
+	desc = "Эластичная резинка для волос, украшенная разноцветными пластиковыми бусинами."
 	icon_state = "hairtie_beads"
 	custom_materials = list(/datum/material/plastic = HALF_SHEET_MATERIAL_AMOUNT)
 
 /obj/item/clothing/head/hair_tie/syndicate
 	name = "\improper Syndicate hair tie"
-	desc = "An elastic hair tie with a metal clip, brandishing the logo of the Syndicate."
+	desc = "Эластичная резинка для волос с металлическим зажимом, украшенным логотипом Синдиката."
 	icon_state = "hairtie_syndie"
 	fire_speed = 1.5 SECONDS
 	projectile_to_fire = /obj/item/projectile/bullet/hair_tie/syndicate

@@ -2,5 +2,5 @@
 
 /obj/item/implantcase/radio
 	name = "implant case - 'Radio'"
-	desc = "A glass case containing a radio implant."
+	desc = "Стеклянный ящик с радиоимплантатом."
 	imp_type = /obj/item/implant/radio

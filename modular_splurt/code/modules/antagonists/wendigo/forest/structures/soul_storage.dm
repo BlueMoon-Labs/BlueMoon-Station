@@ -1,6 +1,6 @@
 /obj/structure/soul_storage
 	name = "soul storage"
-	desc = "Stores souls!"
+	desc = "Хранит души!"
 	var/list/souls = list()
 
 //This is a big WIP. I don't even want it having the name "soul storage" but it'll do for now

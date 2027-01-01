@@ -1,6 +1,6 @@
 /obj/item/toy/eightball
 	name = "magic eightball"
-	desc = "A black ball with a stenciled number eight in white on the side. It seems full of dark liquid.\nThe instructions state that you should ask your question aloud, and then shake."
+	desc = "Черный шар с нанесенной по трафарету белой цифрой восемь на боковой стороне. Кажется, он наполнен темной жидкостью. \nВ инструкции указано, что вам следует задать вопрос вслух, а затем встряхнуть."
 
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "eightball"
@@ -84,7 +84,7 @@
 
 /obj/item/toy/eightball/science
 	name = "reality sensor"
-	desc = "A high-tech device designed to monitor and analyze the parameters of the surrounding space for its compliance with the expected physical and metaphysical laws. It is used in scientific experiments, converting data into voice reports after activation by physical impact (shaking), which provides intuitive interaction without interfaces."
+	desc = "Высокотехнологичное устройство, предназначенное для контроля и анализа параметров окружающего пространства на предмет его соответствия ожидаемым физическим и метафизическим законам. Используется в научных экспериментах, преобразуя данные в голосовые отчеты после активации физическим воздействием (встряхиванием), что обеспечивает интуитивное взаимодействие без интерфейсов."
 
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "science_toy"
@@ -93,7 +93,7 @@
 
 /obj/item/toy/eightball/broken
 	name = "broken magic eightball"
-	desc = "A black ball with a stenciled number eight in white on the side. It is cracked and seems empty."
+	desc = "Черный шар с нанесенной по трафарету белой цифрой восемь на боковой стороне. Он треснут и кажется пустым."
 	var/fixed_answer
 
 /obj/item/toy/eightball/broken/Initialize(mapload)

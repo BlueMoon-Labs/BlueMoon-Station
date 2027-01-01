@@ -3,7 +3,7 @@
 //**************		**  **
 /obj/item/keycard
 	name = "security keycard"
-	desc = "This feels like it belongs to a door."
+	desc = "Такое ощущение, что оно принадлежит двери."
 	icon = 'icons/obj/puzzle_small.dmi'
 	icon_state = "keycard"
 	force = 0
@@ -17,13 +17,13 @@
 //Two test keys for use alongside the two test doors.
 /obj/item/keycard/cheese
 	name = "cheese keycard"
-	desc = "Look, I still don't understand the reference. What the heck is a keyzza?"
+	desc = "Слушай, я все еще не понимаю отсылку. Что, черт возьми, такое кейзза?"
 	color = "#f0da12"
 	puzzle_id = "cheese"
 
 /obj/item/keycard/swordfish
 	name = "titanic keycard"
-	desc = "Smells like it was at the bottom of a harbor."
+	desc = "Пахнет так, будто это было на дне гавани."
 	color = "#3bbbdb"
 	puzzle_id = "swordfish"
 
@@ -33,7 +33,7 @@
 
 /obj/machinery/door/keycard
 	name = "locked door"
-	desc = "This door only opens when a keycard is swiped. It looks virtually indestructable."
+	desc = "Эта дверь открывается только при считывании карты-ключа. Выглядит практически неразрушимой."
 	icon = 'icons/obj/doors/puzzledoor/default.dmi'
 	icon_state = "door_closed"
 	explosion_block = 3
@@ -81,12 +81,12 @@
 //Test doors. Gives admins a few doors to use quickly should they so choose.
 /obj/machinery/door/keycard/cheese
 	name = "blue airlock"
-	desc = "Smells like... pizza?"
+	desc = "Пахнет... пиццей?"
 	puzzle_id = "cheese"
 
 /obj/machinery/door/keycard/swordfish
 	name = "blue airlock"
-	desc = "If nautical nonsense be something you wish."
+	desc = "Если вам нужна морская чепуха."
 	puzzle_id = "swordfish"
 
 //*************************
@@ -95,7 +95,7 @@
 //We're working off a subtype of pressureplates, which should work just a BIT better now.
 /obj/structure/holobox
 	name = "holobox"
-	desc = "A hard-light box, containing a secure decryption key."
+	desc = "Ящик из твёрдого света, содержащий защищённый ключ расшифровки."
 	icon = 'icons/obj/puzzle_small.dmi'
 	icon_state = "laserbox"
 	density = TRUE
@@ -104,7 +104,7 @@
 //Uses the pressure_plate settings for a pretty basic custom pattern that waits for a specific item to trigger. Easy enough to retool for mapping purposes or subtypes.
 /obj/item/pressure_plate/hologrid
 	name = "hologrid"
-	desc = "A high power, electronic input port for a holobox, which can unlock the hologrid's storage compartment. Safe to stand on."
+	desc = "Мощный электронный приёмный порт для голобокса, позволяющий открыть отсек хранения голорешётки. На нём безопасно стоять."
 	icon = 'icons/obj/puzzle_small.dmi'
 	icon_state = "lasergrid"
 	anchored = TRUE

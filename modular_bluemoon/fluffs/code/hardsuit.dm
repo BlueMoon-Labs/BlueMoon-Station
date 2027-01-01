@@ -53,7 +53,7 @@
 
 /obj/item/modkit/t51armor_kit
 	name = "Old Power Armor Kit"
-	desc = "A modkit for making a security hardsuit into a T-51 Power Armor."
+	desc = "Модкит для превращения скафандра охраны в Силовую броню Т-51."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "modkit"
 	product = /obj/item/clothing/suit/space/hardsuit/security/t51power
@@ -63,10 +63,10 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/engine/fluff_praxil_seven
 	name = "Praxil-7 Mark II helm"
-	desc = "A robust, cutting-edge space suit designed for arirals, that are working in hazardous environments. \
-			It features reinforced armor plating, modular tools for maintenance and construction, and a power-assisted \
-			frame that enhances the wearer's strength and endurance. Ideal for high-risk operations in space or industrial zones, \
-			the suit offers protection against extreme temperatures, radiation, and debris."
+	desc = "Прочный современный скафандр для ариралов, работающих в опасных условиях. \
+			Он оснащен усиленной броней, модульными инструментами для обслуживания и строительства, а также рамой \
+			с усилителем, которая повышает силу и выносливость владельца. Костюм \
+			идеально подходит для операций повышенного риска в космосе или промышленных зонах и обеспечивает защиту от экстремальных температур, радиации и мусора."
 	icon_state = "hardsuit0-praxil_seven"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
@@ -75,9 +75,9 @@
 
 /obj/item/clothing/suit/space/hardsuit/engine/fluff_praxil_seven
 	name = "Praxil-7 Mark II  suit"
-	desc = "The ariral helmet is a sleek, high-tech design with an integrated visor that offers 360-degree vision and advanced HUD display. \
-			Equipped with a filtration system for breathable air in toxic atmospheres, it also has reinforced shielding against impacts and radiation. \
-			The helmet is compatible with a communication system for secure, real-time team coordination."
+	desc = "Изящный высокотехнологичный шлем ариралов со встроенным визором, обеспечивающим обзор на 360 градусов, и передовым проекционным дисплеем. \
+			Оснащен системой фильтрации пригодного для дыхания воздуха в токсичной атмосфере, а также усиленной защитой от ударов и радиации. \
+			Шлем совместим с системой связи для безопасной координации команды в режиме реального времени."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	tail_suit_worn_overlay = 'modular_bluemoon/fluffs/icons/mob/clothing/tails_digi.dmi'
@@ -88,18 +88,18 @@
 
 /obj/item/modkit/fluff_praxil_seven_kit
 	name = "Praxil-7 Mark II engi hardsuit Kit"
-	desc = "A modkit for making a engineering hardsuit into a Praxil-7 Mark II."
+	desc = "Модкит для превращения инженерного скафандра в Praxil-7 Mark II."
 	product = /obj/item/clothing/suit/space/hardsuit/engine/fluff_praxil_seven
 	fromitem = list(/obj/item/clothing/suit/space/hardsuit/engine)
 
 /obj/item/clothing/head/helmet/space/eva/paramedic/fluff_m_9922
 	name = "M-9922 helmet"
-	desc = "A medical-grade helmet designed to suit the unique physiology of the Ariral, this piece combines sleek aesthetics with advanced functionality. \
-			Its smooth dome is finished in a radiant white with subtle accents of cool blue—a color associated with purity and care in Ariral culture.<br>\
-			A semi-transparent visor, softly lit from within by a pale blue glow, adapts to varying light conditions and displays biometric readouts directly \
-			onto its surface. Internally, integrated interfaces monitor vital signs and project critical data into the medic’s field of vision.<br>\
-			Elegant blue lines trace the helmet’s sides—these are cooling channels and dispersal pathways for medical aerosols. \
-			A sealed module at the rear houses communication systems, transmitting real-time data to the central medical hub aboard a ship or station."
+	desc = "Шлем медицинского класса, разработанный с учетом уникальной физиологии арирала, сочетает в себе элегантный внешний вид и расширенную функциональность. \
+			Его гладкий купол выполнен в сияющем белом цвете с тонкими акцентами холодного синего — цвета, который в культуре Арирал ассоциируется с чистотой и заботой. <br>\
+			Полупрозрачный визор с мягкой бледно-голубой подсветкой изнутри подстраивается под освещение и отображает биометрические показатели \
+			прямо на своей поверхности. Встроенные интерфейсы отслеживают жизненно важные показатели и проецируют критически важные данные в поле зрения медика. <br>\
+			Изящные синие линии по бокам шлема — это каналы охлаждения и распыления медицинских аэрозолей. \
+			В герметичном модуле сзади размещены системы связи, передающие данные в реальном времени в центральный медицинский узел корабля или станции."
 	icon_state = "m_9922_medical"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/head.dmi'
@@ -107,15 +107,15 @@
 
 /obj/item/modkit/fluff_m_9922_helmet_kit
 	name = "M-9922 paramedic helmet Kit"
-	desc = "A modkit for making a paramedic helmet into a M-9922."
+	desc = "Модкомплект для превращения фельдшерского шлема в М-9922."
 	product = /obj/item/clothing/head/helmet/space/eva/paramedic/fluff_m_9922
 	fromitem = list(/obj/item/clothing/head/helmet/space/eva/paramedic)
 
 /obj/item/clothing/suit/space/eva/paramedic/fluff_m_9922
 	name = "M-9922 space suit"
-	desc = "Crafted for the medics of the Ariral, this suit is a seamless fusion of protection, mobility, and advanced support systems. \
-			Its sleek silhouette follows the elegant contours of the wearer, accentuating the grace and biomechanics of the Ariral physique. \
-			The primary hue is a sterile white, accented with iridescent blue panels tracing the joints, ribs, and spine."
+	desc = "Этот костюм, созданный для медиков Арирал, представляет собой идеальное сочетание защиты, мобильности и передовых систем поддержки. \
+			Изящный силуэт повторяет элегантные контуры владельца, подчеркивая грацию и биомеханику телосложения Арирал. \
+			Основной оттенок — стерильный белый с акцентом на переливающиеся синие вставки, прорисовывающие суставы, ребра и позвоночник."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/suit.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
@@ -128,7 +128,7 @@
 
 /obj/item/modkit/fluff_m_9922_suit_kit
 	name = "M-9922 paramedic space suit Kit"
-	desc = "A modkit for making a paramedic space suit into a M-9922."
+	desc = "Модкомплект для превращения скафандра фельдшера в М-9922."
 	product = /obj/item/clothing/suit/space/eva/paramedic/fluff_m_9922
 	fromitem = list(/obj/item/clothing/suit/space/eva/paramedic)
 

@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/shark
 	name = "Space Shark"
-	desc = "The best terror of the seas, next to the kraken."
+	desc = "Главная гроза морей, не считая кракена."
 	icon_state = "shark"
 	icon_living = "shark"
 	icon = 'icons/mob/sharks.dmi'
@@ -49,7 +49,7 @@
 
 /mob/living/simple_animal/hostile/shark/laser
 	name = "Laser-Shark"
-	desc = "NOW we've jumped the shark."
+	desc = "Вот ТЕПЕРЬ мы точно перегнули палку с акулами."
 	icon_state = "lasershark"
 	icon_living = "lasershark"
 	icon_dead = "lasershark_dead"
@@ -64,7 +64,7 @@
 
 /mob/living/simple_animal/hostile/shark/kawaii
 	name = "Kawaii Shark"
-	desc = "Senpai~ Notice me.."
+	desc = "Сенпай~ Заметьте меня.."
 	icon_state = "kawaiishark"
 	icon_living = "kawaiishark"
 	icon_dead = "kawaiishark_dead"

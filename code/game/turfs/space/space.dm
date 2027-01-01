@@ -481,7 +481,7 @@
 
 /turf/open/space/transparent/openspace
 	name = "open space"
-	desc = "Watch your step!"
+	desc = "Смотрите под ноги!"
 	icon_state = "transparent"
 	baseturfs = /turf/open/space/transparent/openspace
 	CanAtmosPassVertical = ATMOS_PASS_YES

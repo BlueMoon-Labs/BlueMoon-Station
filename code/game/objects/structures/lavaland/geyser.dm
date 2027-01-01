@@ -52,7 +52,7 @@
 
 /obj/item/plunger
 	name = "plunger"
-	desc = "It's a plunger for plunging."
+	desc = "Вантуз для прочистки."
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "plunger"
 
@@ -77,7 +77,7 @@
 
 /obj/item/plunger/reinforced
 	name = "reinforced plunger"
-	desc = "It's an M. 7 Reinforced Plunger� for heavy duty plunging."
+	desc = "Усиленный вантуз М. 7 для особо тяжёлых засоров."
 	icon_state = "reinforced_plunger"
 
 	reinforced = TRUE

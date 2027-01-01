@@ -10,7 +10,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen
 	name = "Queen of Terror spider"
-	desc = "An enormous, terrifying spider. Its egg sac is almost as big as its body, and teeming with spider eggs!"
+	desc = "Огромный устрашающий паук. Его яйцевой мешок почти размером с тело и набит паучьими яйцами!"
 	ai_target_method = TS_DAMAGE_SIMPLE
 	icon_state = "terror_queen"
 	icon_living = "terror_queen"
@@ -385,7 +385,7 @@
 
 /obj/structure/spider/terrorweb/queen
 	name = "airtight web"
-	desc = "This multi-layered web seems to be able to resist air pressure."
+	desc = "Эта многослойная паутина, кажется, способна противостоять давлению воздуха."
 	max_integrity = 30
 
 

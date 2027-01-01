@@ -1,7 +1,7 @@
 // Тут содержатся все вещи Ординаторов Трибунала
 /obj/item/clothing/under/syndicate/ordinator
 	name = "tribunal enlisted uniform"
-	desc = "Standard uniform for Nanotrasen Ordinator Tribunal."
+	desc = "Стандартная униформа ординаторов Трибунала НаноТрейзен."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|USE_TAUR_CLIP_MASK|STYLE_NO_ANTHRO_ICON
@@ -12,7 +12,7 @@
 
 /obj/item/clothing/under/syndicate/ordinator/leader
 	name = "tribunal officer uniform"
-	desc = "Standard uniform for Nanotrasen Ordinator Tribunal. This one is all covered in gold stripes."
+	desc = "Стандартная униформа ординаторов Трибунала НаноТрейзен. Эта вся покрыта золотыми полосками."
 	icon = 'modular_bluemoon/icons/obj/clothing/uniforms.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/uniforms.dmi'
 	icon_state = "ordinatorLT"
@@ -21,7 +21,7 @@
 
 /obj/item/clothing/suit/armor/hos/ordinator
 	name = "flak jacket"
-	desc = "A jacket that excels in protecting the wearer against high-velocity solid projectiles."
+	desc = "Куртка, превосходно защищающая владельца от высокоскоростных твердых снарядов."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "flakjacket"
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/suit/armor/hos/ordinator/leader
 	name = "coat flak jacket"
-	desc = "A greatcoat that excels in protecting the wearer against high-velocity solid projectiles."
+	desc = "Шинель, превосходно защищающая владельца от высокоскоростных твердых снарядов."
 	icon = 'modular_bluemoon/icons/obj/clothing/suit.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/suit.dmi'
 	icon_state = "coatjacket"
@@ -46,7 +46,7 @@
 
 /obj/item/clothing/mask/gas/atmos/lfwb
 	name = "gas mask"
-	desc = "A face-covering mask that can be connected to an air supply. filters harmful gases from the air."
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Отфильтровывает вредные газы из воздуха."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON
@@ -55,7 +55,7 @@
 
 /obj/item/clothing/glasses/hud/security/lfwb
 	name = "security tribunal HUD"
-	desc = "A head-up display that scans people in the field of view and provides accurate data about their identification status and security records."
+	desc = "Проекционный дисплей, который сканирует людей в поле зрения и предоставляет точные данные об их идентификационном статусе и записях безопасности."
 	icon = 'modular_bluemoon/icons/obj/clothing/glasses.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/eyes.dmi'
 	mutantrace_variation = STYLE_DIGITIGRADE|STYLE_NO_ANTHRO_ICON
@@ -63,7 +63,7 @@
 
 /obj/item/clothing/head/helmet/knight/ordinator
 	name = "tribunal ordinator helmet"
-	desc = "Standard issue helmet worn by Tribunal Ordinators. Theft of Tribunal equipment is punishable by death."
+	desc = "Стандартный шлем ординаторов Трибунала. Кража снаряжения Трибунала карается смертью."
 	icon = 'modular_bluemoon/icons/obj/clothing/hats.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hats.dmi'
 	mutantrace_variation = STYLE_MUZZLE|STYLE_NO_ANTHRO_ICON

@@ -398,7 +398,7 @@
 /obj/machinery/turretid{
 	ailock = 1;
 	control_area = null;
-	desc = "A specially designed set of turret controls. Looks to be covered in protective casing to prevent AI interfacing.";
+	desc = "Специально разработанный набор органов управления турелью. Похоже, что он покрыт защитным кожухом для предотвращения взаимодействия с ИИ.";
 	icon_state = "control_kill";
 	lethal = 1;
 	name = "Shuttle turret control";

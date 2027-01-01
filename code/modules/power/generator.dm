@@ -1,6 +1,6 @@
 /obj/machinery/power/generator
 	name = "thermoelectric generator"
-	desc = "It's a high efficiency thermoelectric generator."
+	desc = "Высокоэффективный термоэлектрический генератор."
 	icon_state = "teg"
 	density = TRUE
 	use_power = NO_POWER_USE

@@ -1,7 +1,7 @@
 /// Component printer, creates components for integrated circuits.
 /obj/machinery/component_printer
 	name = "component printer"
-	desc = "Produces components for the creation of integrated circuits."
+	desc = "Производит компоненты для создания интегральных схем."
 	icon = 'icons/obj/wiremod_fab.dmi'
 	icon_state = "fab-idle"
 	circuit = /obj/item/circuitboard/machine/component_printer
@@ -148,7 +148,7 @@
 
 /obj/machinery/debug_component_printer
 	name = "debug component printer"
-	desc = "Produces components for the creation of integrated circuits."
+	desc = "Производит компоненты для создания интегральных схем."
 	icon = 'icons/obj/wiremod_fab.dmi'
 	icon_state = "fab-idle"
 
@@ -227,7 +227,7 @@
 /// Module duplicator, allows you to save and recreate module components.
 /obj/machinery/module_duplicator
 	name = "module duplicator"
-	desc = "Allows you to duplicate module components so that you don't have to recreate them. Scan a module component over this machine to add it as an entry."
+	desc = "Позволяет копировать компоненты-модули, чтобы не создавать их заново. Отсканируйте компонент-модуль этим устройством, чтобы добавить его в список."
 	icon = 'icons/obj/wiremod_fab.dmi'
 	icon_state = "module-fab-idle"
 	circuit = /obj/item/circuitboard/machine/module_duplicator

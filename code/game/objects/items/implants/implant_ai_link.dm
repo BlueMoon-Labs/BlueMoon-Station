@@ -3,7 +3,7 @@
 
 /obj/item/organ/cyberimp/brain/ai_link
 	name = "neural AI link implant"
-	desc = "A cybernetic brain implant that directly connects the user's nervous system to an Artificial Intelligence core."
+	desc = "Кибернетический мозговой имплантат, который напрямую соединяет нервную систему пользователя с ядром искусственного интеллекта."
 	icon_state = "brain_implant"
 	implant_overlay = "brain_implant_overlay"
 	implant_color = "#00D1FF"

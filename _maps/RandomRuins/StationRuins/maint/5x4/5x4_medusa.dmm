@@ -52,7 +52,7 @@
 "x" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/statuebust{
-	desc = "This bust is of a woman, with snakes for hair. It's incredibly lifelike."
+	desc = "Бюст женщины со змеями вместо волос. Невероятно реалистичный."
 	},
 /turf/open/floor/plating,
 /area/template_noop)
@@ -82,7 +82,7 @@
 /obj/item/melee/sabre{
 	armour_penetration = 0;
 	color = "#808080";
-	desc = "A sword of ancient design. Strangely, the blade is made of stone....";
+	desc = "Меч древней конструкции. Как ни странно, клинок сделан из камня....";
 	force = 6;
 	name = "ancient sabre";
 	pixel_x = 8;

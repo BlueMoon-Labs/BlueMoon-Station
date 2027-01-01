@@ -1,6 +1,6 @@
 /obj/structure/punching_bag
 	name = "punching bag"
-	desc = "A punching bag. Can you get to speed level 4???"
+	desc = "Боксерская груша. Сможете ли вы добраться до уровня скорости 4???"
 	icon = 'icons/obj/fitness.dmi'
 	icon_state = "punchingbag"
 	anchored = TRUE
@@ -20,7 +20,7 @@
 		L.apply_status_effect(STATUS_EFFECT_EXERCISED)
 
 /obj/structure/weightmachine
-	desc = "Just looking at this thing makes you feel tired."
+	desc = "Просто глядя на эту вещь, чувствуешь усталость."
 	icon = 'icons/obj/fitness.dmi'
 	density = TRUE
 	anchored = TRUE

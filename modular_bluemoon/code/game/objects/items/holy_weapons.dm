@@ -234,7 +234,7 @@
 
 /obj/item/nullrod/holydildo
 	name = "Holy dildo"
-	desc = "Golden dildo with holy features."
+	desc = "Золотой фаллоимитатор со святыми свойствами."
 	icon_state = "holy_dildo"
 	item_state = "holy_dildo"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
@@ -305,7 +305,7 @@
 
 /obj/item/reagent_containers/censer
 	name = "Orthodox Censer"
-	desc = "The golden holy smoking ball."
+	desc = "Золотой священный дымящийся шар."
 	icon = 'modular_bluemoon/icons/obj/chemical.dmi'
 	lefthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_lefthand.dmi'
 	righthand_file = 'modular_bluemoon/icons/mob/inhands/items/items_righthand.dmi'
@@ -379,7 +379,7 @@
 
 /obj/item/nullrod/crucifix
 	name = "Crucifix"
-	desc = "Exorcizo te, creatura salis. Adjuro te, maledicte diabole. Adjuro te, serpens, discedas ab hoc virgo. Exorcizo te per Deum vivum, phantasma. En nomine Jesu Christi, qui venturus est judicare vivos et mortuos. Et nomine Patri et Fili et Spiritu Sancti."
+	desc = "Изгоняю тебя, создание соли. Заклинаю тебя, проклятый дьявол. Заклинаю тебя, змей, отступить от этой девы. Изгоняю тебя, призрак, именем Бога живого. Во имя Иисуса Христа, который придёт судить живых и мёртвых. Во имя Отца, и Сына, и Святого Духа."
 	icon_state = "crucifix"
 	item_state = "crucifix"
 	icon = 'modular_bluemoon/icons/obj/items_and_weapons.dmi'
@@ -406,13 +406,13 @@
 
 /obj/item/nullrod/crucifix/aquila
 	name = "Aquila"
-	desc = "The Emperor protects!"
+	desc = "Император защищает!"
 	icon_state = "aquila"
 	item_state = "aquila"
 
 /obj/item/nullrod/crucifix/orthodox
 	name = "Orthodox Crucifix"
-	desc = "In the name of the Father, and of the Son, and of the Holy Spirit!"
+	desc = "Во имя Отца, и Сына, и Святого Духа!"
 	icon_state = "orthodox"
 	item_state = "orthodox"
 

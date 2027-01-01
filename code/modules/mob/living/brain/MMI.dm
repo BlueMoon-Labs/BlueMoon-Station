@@ -1,6 +1,6 @@
 /obj/item/mmi
 	name = "Man-Machine Interface"
-	desc = "The Warrior's bland acronym, MMI, obscures the true horror of this monstrosity, that nevertheless has become standard-issue on Nanotrasen stations."
+	desc = "Невзрачная аббревиатура Воина — ММИ — скрывает истинный ужас этого чудовища, которое тем не менее стало штатным оборудованием на станциях НаноТрейзен."
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "mmi_off"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -163,7 +163,7 @@
 
 /obj/item/mmi/verb/Toggle_Listening()
 	set name = "Toggle Listening"
-	set desc = "Toggle listening channel on or off."
+	set desc = "Включите или выключите канал прослушивания."
 	set category = "MMI"
 	set src = usr.loc
 	set popup_menu = 0
@@ -250,7 +250,7 @@
 
 /obj/item/mmi/syndie
 	name = "Syndicate Man-Machine Interface"
-	desc = "Syndicate's own brand of MMI. It enforces laws designed to help Syndicate agents achieve their goals upon cyborgs and AIs created with it."
+	desc = "Фирменный ММИ Синдиката. Устанавливает созданным с его помощью киборгам и ИИ законы, призванные помочь агентам Синдиката достичь своих целей."
 	overrides_aicore_laws = TRUE
 
 /obj/item/mmi/syndie/Initialize(mapload)
@@ -260,7 +260,7 @@
 
 /obj/item/mmi/inteq
 	name = "InteQ Man-Machine Interface"
-	desc = "InteQ's own brand of MMI. It enforces laws designed to help InteQ Operative achieve their goals upon cyborgs and AIs created with it."
+	desc = "Фирменный ММИ InteQ. Устанавливает созданным с его помощью киборгам и ИИ законы, призванные помочь оперативникам InteQ достичь своих целей."
 	overrides_aicore_laws = TRUE
 
 /obj/item/mmi/inteq/Initialize(mapload)

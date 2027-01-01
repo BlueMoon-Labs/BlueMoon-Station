@@ -2,7 +2,7 @@
 
 /obj/structure/streetdecor/lamp
 	name = "lamp pole"
-	desc = "A metal pole with latern. Very effective at lighting up the cold streets on a breezy night."
+	desc = "Металлический столб с фонарем. Очень эффективен для освещения холодных улиц в ветреную ночь."
 	layer = 4
 	density = TRUE
 	anchored = TRUE
@@ -16,7 +16,7 @@
 
 /obj/structure/streetdecor/lampfestive
 	name = "festive lamp pole"
-	desc = "A metal pole with latern and christmas decorations. Very effective at warming up the spirits of people."
+	desc = "Металлический столб с фонариком и рождественскими украшениями. Очень эффективен для поднятия настроения людей."
 	layer = 4
 	density = TRUE
 	anchored = TRUE
@@ -30,7 +30,7 @@
 
 /obj/structure/streetdecor/wreathpole
 	name = "wreath pole"
-	desc = "A metal pole with a fancy wreath."
+	desc = "Металлический шест с причудливым венком."
 	layer = 4
 	density = TRUE
 	anchored = TRUE
@@ -40,7 +40,7 @@
 
 /obj/structure/streetdecor/welcomesign
 	name = "Welcome sign"
-	desc = "A tartan trapped sign welcoming you to Nova Edina."
+	desc = "Тартановая вывеска, приветствующая вас в Новой Эдине."
 	layer = 4
 	density = TRUE
 	anchored = TRUE
@@ -50,7 +50,7 @@
 
 /obj/structure/streetdecor/bigtree
 	name = "Big festive tree"
-	desc = "Big tree. Big heck. Big festive cheer!"
+	desc = "Большое дерево. Черт возьми. Большое праздничное настроение!"
 	layer = 4
 	density = TRUE
 	anchored = TRUE

@@ -1,7 +1,7 @@
 //---------Standard Chastity Cage Box--------//
 /obj/item/storage/box/chastity_cage
 	name = "standard chastity box"
-	desc = "Contains a key and a dick cage"
+	desc = "Содержит ключ и клетку для члена"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	illustration = null

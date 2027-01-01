@@ -341,7 +341,7 @@
 /obj/structure/bed/dogbed,
 /obj/item/drone_shell{
 	name = "Minnow";
-	desc = "A shell of a maintenance drone, an expendable robot built to perform station repairs. There's a tag tied to it labelled 'Minnow'."
+	desc = "Корпус обслуживающего дрона — одноразового робота для ремонта станции. К нему привязана бирка с надписью «Minnow»."
 	},
 /turf/open/floor/wood,
 /area/shuttle/escape)
@@ -1298,11 +1298,11 @@
 /area/shuttle/escape)
 "RP" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen{
@@ -1339,7 +1339,7 @@
 "Su" = (
 /obj/structure/beebox{
 	name = "mailbox";
-	desc = "A 'mailbox'. It's empty."
+	desc = "«Почтовый ящик». Там пусто."
 	},
 /turf/open/floor/grass/grass0,
 /area/shuttle/escape)

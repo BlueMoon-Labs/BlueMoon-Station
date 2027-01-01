@@ -96,7 +96,7 @@ GLOBAL_LIST_INIT(arcade_prize_pool, list(
 
 /obj/machinery/computer/arcade
 	name = "random arcade"
-	desc = "random arcade machine"
+	desc = "случайный аркадный автомат"
 	icon_state = "arcade"
 	icon_keyboard = null
 	icon_screen = "invaders"

@@ -1,6 +1,6 @@
 /obj/item/qareen_chalk
 	name = "qareen enchanted chalk"
-	desc = "A weird chalk covered in ectoplasm."
+	desc = "Странный мел, покрытый эктоплазмой."
 	icon = 'modular_bluemoon/icons/obj/lewd_items/qareen_chalk.dmi'
 	icon_state = "chalk"
 	throw_speed = 3
@@ -19,7 +19,7 @@
 
 /obj/effect/qareen_rune
 	name = "Qareen rune"
-	desc = "It is believed this rune is capable of summoning horny ghosts!"
+	desc = "Считается, что эта руна способна вызывать похотливых призраков!"
 	icon = 'modular_bluemoon/icons/obj/lewd_items/qareen_chalk.dmi'
 	icon_state = "rune"
 

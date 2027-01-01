@@ -16,7 +16,7 @@
 
 /obj/item/clothing/neck/scarf/cow
 	name = "Holly's scarf"
-	desc = "A stylish scarf."
+	desc = "Стильный шарф."
 	icon = 'modular_bluemoon/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon =  'modular_bluemoon/icons/mob/clothing/neck.dmi'
 	icon_state = "m_hollyN"

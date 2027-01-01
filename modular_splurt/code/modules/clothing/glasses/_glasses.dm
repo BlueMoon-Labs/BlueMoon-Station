@@ -1,6 +1,6 @@
 /obj/item/clothing/glasses/aviators
 	name = "aviators"
-	desc = "Strangely fashionable ancient technology used to help provide rudimentary eye cover. Enhanced shielding blocks flashes."
+	desc = "Странно модная древняя технология, используемая для обеспечения элементарного прикрытия глаз. Усиленная защита блокирует вспышки."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "aviator"
 	mob_overlay_icon = 'modular_splurt/icons/mobs/eyes.dmi'
@@ -11,7 +11,7 @@
 
 /obj/item/clothing/glasses/contact
 	name = "contact lenses"
-	desc = "Prescription contact lenses, a miracle of science."
+	desc = "Контактные линзы, отпускаемые по рецепту, чудо науки."
 	icon = 'modular_splurt/icons/obj/clothing/glasses.dmi'
 	icon_state = "contact_lenses"
 	item_state = "contact_lenses"

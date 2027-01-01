@@ -149,7 +149,7 @@ GLOBAL_LIST_EMPTY(bodycontainers) //Let them act as spawnpoints for revenants an
  */
 /obj/structure/bodycontainer/morgue
 	name = "morgue"
-	desc = "Used to keep bodies in until someone fetches them. Now includes a high-tech alert system."
+	desc = "Хранит тела, пока кто-нибудь их не заберёт. Теперь с высокотехнологичной системой оповещения."
 	icon_state = "morgue1"
 	dir = EAST
 	starting_tray = /obj/structure/tray/m_tray
@@ -225,7 +225,7 @@ GLOBAL_LIST_EMPTY(bodycontainers) //Let them act as spawnpoints for revenants an
 GLOBAL_LIST_EMPTY(crematoriums)
 /obj/structure/bodycontainer/crematorium
 	name = "crematorium"
-	desc = "A human incinerator. Works well on barbecue nights."
+	desc = "Печь для сжигания людей. Отлично подходит для вечеров с барбекю."
 	icon_state = "crema1"
 	dir = SOUTH
 	starting_tray = /obj/structure/tray/c_tray
@@ -324,7 +324,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
 
 /obj/structure/bodycontainer/crematorium/creamatorium
 	name = "creamatorium"
-	desc = "A human incinerator. Works well during ice cream socials."
+	desc = "Печь для сжигания людей. Отлично подходит для вечеринок с мороженым."
 
 /obj/structure/bodycontainer/crematorium/creamatorium/cremate(mob/user)
 	var/list/icecreams = new()
@@ -410,7 +410,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
  */
 /obj/structure/tray/c_tray
 	name = "crematorium tray"
-	desc = "Apply body before burning."
+	desc = "Перед сжиганием положите сюда тело."
 	icon_state = "cremat"
 
 /*
@@ -418,7 +418,7 @@ GLOBAL_LIST_EMPTY(crematoriums)
  */
 /obj/structure/tray/m_tray
 	name = "morgue tray"
-	desc = "Apply corpse before closing."
+	desc = "Перед закрытием положите сюда труп."
 	icon_state = "morguet"
 	pass_flags_self = PASSTABLE
 

@@ -9,7 +9,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler
 	name = "Defiler of Terror"
-	desc = "An ominous-looking white spider, its ghostly eyes and vicious-looking fangs are the stuff of nightmares."
+	desc = "Зловещий на вид белый паук. Его призрачные глаза и жуткие клыки словно сошли из ночных кошмаров."
 	ai_target_method = TS_DAMAGE_POISON
 	icon_state = "terror_white"
 	icon_living = "terror_white"
@@ -74,7 +74,7 @@
 
 /obj/structure/spider/terrorweb/white
 	name = "infested web"
-	desc = "This web is covered in hundreds of tiny, biting spiders - and their eggs."
+	desc = "Эта паутина покрыта сотнями крошечных кусачих пауков и их яйцами."
 
 /obj/structure/spider/terrorweb/white/web_special_ability(mob/living/carbon/C)
 	if(istype(C))

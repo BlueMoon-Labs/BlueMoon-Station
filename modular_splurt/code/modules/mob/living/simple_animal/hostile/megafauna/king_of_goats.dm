@@ -5,5 +5,5 @@
 /obj/item/gps/internal/king
 	icon_state = null
 	gpstag = "Regal Signal"
-	desc = "Must lead to a true king."
+	desc = "Должен привести к истинному королю."
 	invisibility = 100

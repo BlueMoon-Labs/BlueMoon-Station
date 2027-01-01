@@ -8,7 +8,7 @@
 	icon_state = "core_off"
 
 	name = "thermomachine"
-	desc = "Heats or cools gas in connected pipes."
+	desc = "Нагревает или охлаждает газ в подключённых трубах."
 	anchored = TRUE
 	density = TRUE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
@@ -86,7 +86,7 @@
 
 /obj/machinery/atmospherics/components/unary/hypertorus/fuel_input
 	name = "HFR fuel input port"
-	desc = "Input port for the Hypertorus Fusion Reactor, designed to take in fuels with the optimal fuel mix being a 50/50 split."
+	desc = "Топливный вход термоядерного реактора «Гипертор». Оптимальная пропорция компонентов топлива — 50 на 50."
 	icon_state = "fuel_input_off"
 	icon_state_open = "fuel_input_open"
 	icon_state_off = "fuel_input_off"
@@ -95,7 +95,7 @@
 
 /obj/machinery/atmospherics/components/unary/hypertorus/waste_output
 	name = "HFR waste output port"
-	desc = "Waste port for the Hypertorus Fusion Reactor, designed to output the hot waste gases coming from the core of the machine."
+	desc = "Выход отходов термоядерного реактора «Гипертор» для отвода горячих отработанных газов из ядра."
 	icon_state = "waste_output_off"
 	icon_state_open = "waste_output_open"
 	icon_state_off = "waste_output_off"
@@ -104,7 +104,7 @@
 
 /obj/machinery/atmospherics/components/unary/hypertorus/moderator_input
 	name = "HFR moderator input port"
-	desc = "Moderator port for the Hypertorus Fusion Reactor, designed to move gases inside the machine to cool and control the flow of the reaction."
+	desc = "Вход замедлителя термоядерного реактора «Гипертор» для подачи газов, охлаждающих реактор и регулирующих ход реакции."
 	icon_state = "moderator_input_off"
 	icon_state_open = "moderator_input_open"
 	icon_state_off = "moderator_input_off"
@@ -130,7 +130,7 @@
 
 /obj/machinery/hypertorus
 	name = "hypertorus_core"
-	desc = "hypertorus_core"
+	desc = "Ядро термоядерного реактора «Гипертор»."
 	icon = 'icons/obj/machines/atmospherics/hypertorus.dmi'
 	icon_state = "core_off"
 	move_resist = INFINITY
@@ -174,7 +174,7 @@
 
 /obj/machinery/hypertorus/interface
 	name = "HFR interface"
-	desc = "Interface for the HFR to control the flow of the reaction."
+	desc = "Интерфейс управления ходом реакции в термоядерном реакторе «Гипертор»."
 	icon_state = "interface_off"
 	circuit = /obj/item/circuitboard/machine/HFR_interface
 	icon_state_off = "interface_off"
@@ -471,7 +471,7 @@
 
 /obj/machinery/hypertorus/corner
 	name = "HFR corner"
-	desc = "Structural piece of the machine."
+	desc = "Элемент конструкции реактора."
 	icon_state = "corner_off"
 	circuit = /obj/item/circuitboard/machine/HFR_corner
 	icon_state_off = "corner_off"
@@ -505,7 +505,7 @@
 
 /obj/item/hfr_box
 	name = "HFR box"
-	desc = "If you see this, call the police."
+	desc = "Если вы это видите, вызывайте полицию."
 	icon = 'icons/obj/machines/atmospherics/hypertorus.dmi'
 	icon_state = "error"
 	///What kind of box are we handling?
@@ -515,14 +515,14 @@
 
 /obj/item/hfr_box/corner
 	name = "HFR box corner"
-	desc = "Place this as the corner of your 3x3 multiblock fusion reactor"
+	desc = "Установите в углу составного термоядерного реактора размером 3 на 3."
 	icon_state = "box_corner"
 	box_type = "corner"
 	part_path = /obj/machinery/hypertorus/corner
 
 /obj/item/hfr_box/body
 	name = "HFR box body"
-	desc = "Place this on the sides of the core box of your 3x3 multiblock fusion reactor"
+	desc = "Установите сбоку от ящика с ядром составного термоядерного реактора размером 3 на 3."
 	box_type = "body"
 	icon_state = "box_body"
 
@@ -547,7 +547,7 @@
 
 /obj/item/hfr_box/core
 	name = "HFR box core"
-	desc = "Activate this with a multitool to deploy the full machine after setting up the other boxes"
+	desc = "После расстановки остальных ящиков активируйте мультитулом, чтобы развернуть реактор целиком."
 	icon_state = "box_core"
 	box_type = "core"
 	part_path = /obj/machinery/atmospherics/components/unary/hypertorus/core
@@ -613,7 +613,7 @@
 
 /obj/structure/closet/crate/engineering/hfr
 	name = "HFR crate"
-	desc = "A crate with all components required to assemble a Hypertorus Fusion Reactor."
+	desc = "Ящик со всеми компонентами для сборки термоядерного реактора «Гипертор»."
 
 /obj/structure/closet/crate/engineering/hfr/PopulateContents()
 	. = ..()

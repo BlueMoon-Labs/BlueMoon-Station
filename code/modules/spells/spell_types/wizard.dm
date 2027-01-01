@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/projectile/magic_missile
 	name = "Magic Missile"
-	desc = "This spell fires several, slow moving, magic projectiles at nearby targets."
+	desc = "Это заклинание выпускает несколько медленно движущихся магических снарядов по ближайшим целям."
 
 	school = "evocation"
 	charge_max = 200
@@ -33,7 +33,7 @@
 
 /obj/effect/proc_holder/spell/targeted/genetic/mutate
 	name = "Mutate"
-	desc = "This spell causes you to turn into a hulk and gain laser vision for a short while."
+	desc = "Это заклинание заставляет вас превратиться в Халка и на короткое время обрести лазерное зрение."
 
 	school = "transmutation"
 	charge_max = 400
@@ -52,7 +52,7 @@
 
 /obj/effect/proc_holder/spell/targeted/smoke
 	name = "Smoke"
-	desc = "This spell spawns a cloud of choking smoke at your location and does not require wizard garb."
+	desc = "Это заклинание создаёт облако удушающего дыма там, где вы стоите, и не требует облачения волшебника."
 
 	school = "conjuration"
 	charge_max = 120
@@ -71,7 +71,7 @@
 
 /obj/effect/proc_holder/spell/targeted/smoke/lesser //Chaplain smoke book
 	name = "Smoke"
-	desc = "This spell spawns a small cloud of choking smoke at your location."
+	desc = "Это заклинание создаёт небольшое облако удушающего дыма там, где вы стоите."
 
 	school = "conjuration"
 	charge_max = 360
@@ -88,7 +88,7 @@
 
 /obj/effect/proc_holder/spell/targeted/emplosion/disable_tech
 	name = "Disable Tech"
-	desc = "This spell disables all weapons, cameras and most other technology in range."
+	desc = "Это заклинание отключает всё оружие, камеры и большинство прочей техники в радиусе действия."
 	charge_max = 400
 	invocation = "NEC CANTIO"
 	invocation_type = "shout"
@@ -101,7 +101,7 @@
 
 /obj/effect/proc_holder/spell/targeted/turf_teleport/blink
 	name = "Blink"
-	desc = "This spell randomly teleports you a short distance."
+	desc = "Это заклинание случайным образом телепортирует вас на небольшое расстояние."
 
 	school = "abjuration"
 	charge_max = 20
@@ -130,7 +130,7 @@
 
 /obj/effect/proc_holder/spell/targeted/area_teleport/teleport
 	name = "Teleport"
-	desc = "This spell teleports you to a type of area of your selection."
+	desc = "Это заклинание телепортирует вас в выбранную вами область."
 
 	school = "abjuration"
 	charge_max = 600
@@ -147,7 +147,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/timestop
 	name = "Stop Time"
-	desc = "This spell stops time for everyone except for you, allowing you to move freely while your enemies and even projectiles are frozen."
+	desc = "Это заклинание останавливает время для всех, кроме вас, позволяя вам свободно передвигаться, пока ваши враги и даже снаряды заморожены."
 	charge_max = 500
 	invocation = "TOKI YO TOMARE"
 	invocation_type = "shout"
@@ -162,7 +162,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/carp
 	name = "Summon Carp"
-	desc = "This spell conjures a simple carp."
+	desc = "Это заклинание вызывает простого карпа."
 
 	school = "conjuration"
 	charge_max = 1200
@@ -176,7 +176,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/construct
 	name = "Artificer"
-	desc = "This spell conjures a construct which may be controlled by Shades."
+	desc = "Это заклинание создаёт конструкт, которым могут управлять тени."
 
 	school = "conjuration"
 	charge_max = 600
@@ -193,7 +193,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/creature
 	name = "Summon Creature Swarm"
-	desc = "This spell tears the fabric of reality, allowing horrific daemons to spill forth."
+	desc = "Это заклинание разрывает ткань реальности, позволяя ужасающим демонам вырваться наружу."
 
 	school = "conjuration"
 	charge_max = 1200
@@ -214,7 +214,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/repulse
 	name = "Repulse"
-	desc = "This spell throws everything around the user away."
+	desc = "Это заклинание отбрасывает все вокруг пользователя."
 	charge_max = 400
 	invocation = "GITTAH WEIGH"
 	invocation_type = "shout"
@@ -273,7 +273,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/repulse/xeno //i fixed conflicts only to find out that this is in the WIZARD file instead of the xeno file?!
 	name = "Tail Sweep"
-	desc = "Throw back attackers with a sweep of your tail."
+	desc = "Отбрасывайте нападающих взмахом хвоста."
 	sound = 'sound/magic/tail_swing.ogg'
 	charge_max = 150
 	clothes_req = NONE
@@ -296,7 +296,7 @@
 
 /obj/effect/proc_holder/spell/targeted/sacred_flame
 	name = "Sacred Flame"
-	desc = "Makes everyone around you more flammable, and lights yourself on fire."
+	desc = "Делает всех вокруг вас более воспламеняемыми и поджигает вас."
 	charge_max = 60
 	clothes_req = NONE
 	invocation = "FI'RAN DADISKO"
@@ -320,7 +320,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/spellpacket
 	name = "Thrown Lightning"
-	desc = "Forged from eldrich energies, a packet of pure power, known as a spell packet will appear in your hand, that when thrown will stun the target."
+	desc = "В вашей руке появляется сотканный из потусторонней энергии сгусток чистой силы — пакет заклинания. При броске в цель он оглушает её."
 	clothes_req = SPELL_WIZARD_GARB
 	item_type = /obj/item/spellpacket/lightningbolt
 	charge_max = 10
@@ -332,7 +332,7 @@
 
 /obj/item/spellpacket/lightningbolt
 	name = "\improper Lightning bolt Spell Packet"
-	desc = "Some birdseed wrapped in cloth that somehow crackles with electricity."
+	desc = "Какой-то птичий корм, завернутый в ткань, которая каким-то образом потрескивает от электричества."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "snappop"
 	w_class = WEIGHT_CLASS_TINY

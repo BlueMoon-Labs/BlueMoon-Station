@@ -2,7 +2,7 @@
 // MARK: Bodycamera system
 /obj/item/clothing/accessory/bodycamera
 	name = "body camera"
-	desc = "Camera to be placed on your jumpsuit. It starts working immediately and stops when removed."
+	desc = "Камера для крепления на комбинезон. Начинает работать сразу после прикрепления и отключается при снятии с комбинезона."
 	icon = 'modular_splurt/icons/obj/clothing/bodycam.dmi'
 	icon_state = "bodycamera"
 	var/obj/machinery/camera/builtInCamera = null

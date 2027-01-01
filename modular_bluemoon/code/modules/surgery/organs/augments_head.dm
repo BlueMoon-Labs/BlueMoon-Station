@@ -1,7 +1,7 @@
 //General idea: set of chips that go into brain and give jobtraits. For a time being sprites will be of head implants, but recoloured.
 /obj/item/organ/cyberimp/brainchip //replica of cyberimp/brain since you can add more. I will also give it some good sprite later on.
 	name = "cybernetic brain chip"
-	desc = "Additional memory banks for humanoid creatures to enforce additional learning capabilities."
+	desc = "Дополнительные банки памяти, расширяющие способности гуманоидных существ к обучению."
 	icon_state = "brain_implant"
 	implant_overlay = "brain_implant_overlay"
 	slot = ORGAN_SLOT_BRAIN_ROBOT_RADSHIELDING //The reason for this is simple: They can provide really good benefits, so only one at a time.
@@ -46,20 +46,20 @@
 //Medical chip. Provides SURGERY_T2/QUICK_CARRY/REAGENT_EXPERT
 /obj/item/organ/cyberimp/brainchip/medical
 	name = "Advanced medical data chip"
-	desc = "Special implant that was designed to help field operators with medical care for their fallen brethren. Allows advanced surgical procedures outside of the sterile conditions."
+	desc = "Специальный имплантат, который был разработан, чтобы помочь полевым операторам оказывать медицинскую помощь своим павшим собратьям. Позволяет проводить сложные хирургические процедуры вне стерильных условий."
 	implant_color = "#05dbeb" //Should be light-blue, since medical and stuff.
 	traits_list = list(TRAIT_KNOW_MED_SURGERY_T2, TRAIT_QUICK_CARRY, TRAIT_REAGENT_EXPERT)
 
 //Engin-ie chip. Provides TRAIT_KNOW_ENGI_WIRES.
 /obj/item/organ/cyberimp/brainchip/engi
 	name = "Advanced electrical data chip"
-	desc = "Special implant that was designed to provide a quick learning for field engineers and inadept electricians."
+	desc = "Специальный имплантат, разработанный для быстрого обучения полевых инженеров и неопытных электриков."
 	implant_color = "#eb9e05" //Should be orange-yellow, just like supermatter, or radioactive piss.
 	traits_list = list(TRAIT_KNOW_ENGI_WIRES)
 
 //Robotic chip. Provides TRAIT_KNOW_CYBORG_WIRES.
 /obj/item/organ/cyberimp/brainchip/robotic
 	name = "Advanced robotical data chip"
-	desc = "Special implant that was designed to provide a quick learning for inadept roboticians and on-field crew."
+	desc = "Специальный имплантат, разработанный для быстрого обучения неопытных робототехников и полевых бригад."
 	implant_color = "#463d82" //Should be purple-ish, just like RnD.
 	traits_list = list(TRAIT_KNOW_CYBORG_WIRES)

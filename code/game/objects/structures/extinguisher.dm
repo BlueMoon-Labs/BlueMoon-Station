@@ -1,6 +1,6 @@
 /obj/structure/extinguisher_cabinet
 	name = "Extinguisher Cabinet"
-	desc = "A small wall mounted cabinet designed to hold a fire extinguisher."
+	desc = "Небольшой настенный шкаф, предназначенный для хранения огнетушителя."
 	icon = 'icons/obj/wallmounts.dmi'
 	icon_state = "extinguisher_closed"
 	plane = ABOVE_WALL_PLANE
@@ -176,6 +176,6 @@
 
 /obj/item/wallframe/extinguisher_cabinet
 	name = "extinguisher cabinet frame"
-	desc = "Used for building wall-mounted extinguisher cabinets."
+	desc = "Используется для изготовления настенных шкафов огнетушителей."
 	icon_state = "extinguisher"
 	result_path = /obj/structure/extinguisher_cabinet

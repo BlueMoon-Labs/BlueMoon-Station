@@ -1,6 +1,6 @@
 /obj/machinery/posialert
 	name = "automated positronic alert console"
-	desc = "A console that will ping when a positronic personality is available for download."
+	desc = "Консоль, которая будет сигнализировать, когда позитронная личность станет доступна для загрузки."
 	icon = 'icons/obj/machines/terminals.dmi'
 	icon_state = "posialert"
 	var/inuse = FALSE
@@ -38,7 +38,7 @@
 
 /obj/item/wallframe/posialert
 	name = "automated positronic alert console frame"
-	desc = "Used to build positronic alert consoles, just secure to the wall."
+	desc = "Используется для создания позитронных пультов оповещения, просто крепится к стене."
 	icon_state = "newscaster"
 	custom_materials = list(/datum/material/iron=14000, /datum/material/glass=8000)
 	result_path = /obj/machinery/posialert

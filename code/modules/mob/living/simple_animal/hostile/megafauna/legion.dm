@@ -27,7 +27,7 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 	icon_state = "mega_legion"
 	icon_living = "mega_legion"
 	health_doll_icon = "mega_legion"
-	desc = "One of many."
+	desc = "Один из многих."
 	icon = 'icons/mob/lavaland/96x96megafauna.dmi'
 	attack_verb_continuous = "chomps"
 	attack_verb_simple = "chomp"
@@ -220,13 +220,13 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 /obj/item/gps/internal/legion
 	icon_state = null
 	gpstag = "Echoing Signal"
-	desc = "The message repeats."
+	desc = "Сообщение повторяется."
 	invisibility = 100
 
 /obj/item/gps/internal/legion
 	icon_state = null
 	gpstag = "Echoing Signal"
-	desc = "The message repeats."
+	desc = "Сообщение повторяется."
 	invisibility = 100
 
 
@@ -234,7 +234,7 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 
 /obj/item/staff/storm
 	name = "staff of storms"
-	desc = "An ancient staff retrieved from the remains of Legion. The wind stirs as you move it."
+	desc = "Древний посох, извлеченный из останков Легиона. Ветер шевелится, когда вы его двигаете."
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	icon_state = "staffofstorms"
 	item_state = "staffofstorms"
@@ -296,7 +296,7 @@ SHITCODE AHEAD. BE ADVISED. Also comment extravaganza
 /obj/structure/legionturret
 	armor_type = /datum/armor/legionturret
 	name = "\improper Legion sentinel"
-	desc = "The eye pierces your soul."
+	desc = "Глаз пронзает твою душу."
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi'
 	icon_state = "legion_turret"
 	light_power = 0.5

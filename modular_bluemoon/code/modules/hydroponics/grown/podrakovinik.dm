@@ -1,6 +1,6 @@
 /obj/item/seeds/schizoshroom
 	name = "pack of podrakovinik mycelium"
-	desc = "This mycelium grows into podrakovinik mushrooms."
+	desc = "Из этого мицелия вырастают грибы подраковиники."
 	icon = 'modular_bluemoon/icons/obj/hydroponics/podrakovinik.dmi'
 	icon_state = "mycelium-podrakovinik"
 	species = "podrakovinik"

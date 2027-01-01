@@ -1,6 +1,6 @@
 /turf/closed/wall/r_wall
 	name = "reinforced wall"
-	desc = "A huge chunk of reinforced metal used to separate rooms."
+	desc = "Огромный кусок армированного металла, используемый для разделения комнат."
 	icon = 'icons/turf/walls/reinforced_wall.dmi'
 	icon_state = "r_wall"
 	opacity = 1
@@ -276,7 +276,7 @@
 
 /turf/closed/wall/r_wall/r_plastitanium
 	name = "reinforced plastitanium wall"
-	desc = "A huge chunk of reinforced metal and plastitanium used to separate rooms."
+	desc = "Огромный кусок армированного металла и пластитана, разделяющий помещения."
 	icon = 'icons/turf/walls/reinforced_plastitanium_wall.dmi'
 	icon_state = "map-shuttle"
 	explosion_block = 4
@@ -300,7 +300,7 @@
 
 /turf/closed/wall/r_wall/syndicate
 	name = "hull"
-	desc = "The armored hull of an ominous looking ship."
+	desc = "Бронированный корпус зловещего вида корабля."
 	icon = 'icons/turf/walls/reinforced_plastitanium_wall.dmi'
 	icon_state = "map-shuttle"
 	explosion_block = 20
@@ -327,7 +327,7 @@
 /////////////////////Pirate Ship walls/////////////////////
 
 /turf/closed/wall/r_wall/syndicate/pirate
-	desc = "Yarr just try to blow this to smithereens!"
+	desc = "Ярр, только попробуй разнести это вдребезги!"
 	explosion_block = 30
 	canSmoothWith = list(/turf/closed/wall/r_wall/syndicate/pirate, /obj/machinery/door/airlock/shuttle, /obj/machinery/door/airlock, /obj/structure/window/plastitanium/pirate, /obj/structure/shuttle/engine, /obj/structure/falsewall/plastitanium)
 

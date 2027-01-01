@@ -3,7 +3,7 @@
 
 /obj/item/gun/ballistic/automatic/toy/pistol/stealth
 	name = "foam force stealth pistol"
-	desc = "A small, easily concealable toy bullpup handgun. Ages 8 and up."
+	desc = "Небольшой, легко скрываемый игрушечный пистолет булл-пап. Возраст от 8 лет и старше."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "foamsp"
 	w_class = WEIGHT_CLASS_SMALL
@@ -41,6 +41,6 @@
 	name = "toy ray gun"
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "raygun"
-	desc = "A toy laser with a classic, retro feel and look. Compatible with existing laser tag systems."
+	desc = "Игрушечный лазер в классическом стиле ретро. Совместим с существующими лазертаг-системами."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/raytag)
 	selfcharge = EGUN_SELFCHARGE

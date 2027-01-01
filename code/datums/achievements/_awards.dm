@@ -1,7 +1,7 @@
 /datum/award
 	///Name of the achievement, If null it won't show up in the achievement browser. (Handy for inheritance trees)
 	var/name
-	var/desc = "You did it."
+	var/desc = "Вы сделали это."
 	///Found in ui_icons/achievements
 	var/icon = "default"
 	var/category = "Normal"
@@ -67,7 +67,7 @@
 
 ///Achievements are one-off awards for usually doing cool things.
 /datum/award/achievement
-	desc = "Achievement for epic people"
+	desc = "Достижение для эпических людей"
 
 /datum/award/achievement/get_metadata_row()
 	. = ..()
@@ -82,7 +82,7 @@
 
 ///Scores are for leaderboarded things, such as killcount of a specific boss
 /datum/award/score
-	desc = "you did it sooo many times."
+	desc = "ты делал это ооочень много раз."
 	category = "Scores"
 	default_value = 0
 

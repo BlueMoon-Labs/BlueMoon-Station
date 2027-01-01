@@ -12,7 +12,7 @@
 	if(!real_bans_only && key)
 		var/pending_deadline = key_cache[key]
 		if(!isnull(pending_deadline) && pending_deadline >= world.time)
-			return list("reason"="concurrent connection attempts", "desc"="You are attempting to connect too fast. Try again.")
+			return list("reason"="concurrent connection attempts", "desc"="Вы пытаетесь подключиться слишком быстро. Попробуйте еще раз.")
 		attempt_deadline = world.time + 1 SECONDS // allow a genuine retry if the previous attempt stalled
 		key_cache[key] = attempt_deadline
 
@@ -21,12 +21,12 @@
 			return FALSE
 		log_access("Failed Login (invalid data): [key] [address]-[computer_id]")
 		finish_login_ban_check(key_cache, key, attempt_deadline)
-		return list("reason"="invalid login data", "desc"="Error: Could not check ban status, Please try again. Error message: Your computer provided invalid or blank information to the server on connection (byond username, IP, and Computer ID.) Provided information for reference: Username:'[key]' IP:'[address]' Computer ID:'[computer_id]'. (If you continue to get this error, please restart byond or contact byond support.)")
+		return list("reason"="invalid login data", "desc"="Ошибка: не удалось проверить статус бана. Повторите попытку. Ваш компьютер передал серверу неверные или пустые данные при подключении (имя пользователя BYOND, IP-адрес или идентификатор компьютера). Переданные данные для справки: Имя пользователя: «[key]» IP: «[address]» Идентификатор компьютера: «[computer_id]». (Если ошибка повторяется, перезапустите BYOND или обратитесь в службу поддержки BYOND.)")
 
 	if (text2num(computer_id) == 2147483647) //this cid causes stickybans to go haywire
 		log_access("Failed Login (invalid cid): [key] [address]-[computer_id]")
 		finish_login_ban_check(key_cache, key, attempt_deadline)
-		return list("reason"="invalid login data", "desc"="Error: Could not check ban status, Please try again. Error message: Your computer provided an invalid Computer ID.)")
+		return list("reason"="invalid login data", "desc"="Ошибка: не удалось проверить статус бана. Повторите попытку. Сообщение об ошибке: Ваш компьютер предоставил неверный идентификатор компьютера.)")
 
 	if (type == "world")
 		finish_login_ban_check(key_cache, key, attempt_deadline)
@@ -52,18 +52,18 @@
 			else
 				log_access("Failed Login: [key] - Not on whitelist")
 				finish_login_ban_check(key_cache, key, attempt_deadline)
-				return list("reason"="whitelist", "desc" = "\nReason: You are not on the white list for this server")
+				return list("reason"="whitelist", "desc" = "\nПричина: Вас нет в белом списке для этого сервера.")
 
 	//	Guest Checking
 	if(!real_bans_only && IsGuestKey(key))
 		if (CONFIG_GET(flag/guest_ban))
 			log_access("Failed Login: [key] - Guests not allowed")
 			finish_login_ban_check(key_cache, key, attempt_deadline)
-			return list("reason"="guest", "desc"="\nReason: Guests not allowed. Please sign in with a byond account.")
+			return list("reason"="guest", "desc"="\nПричина: гости не допускаются. Пожалуйста, войдите в систему, используя учетную запись byond.")
 		if (CONFIG_GET(flag/panic_bunker) && SSdbcore.Connect())
 			log_access("Failed Login: [key] - Guests not allowed during panic bunker")
 			finish_login_ban_check(key_cache, key, attempt_deadline)
-			return list("reason"="guest", "desc"="\nReason: Sorry but the server is currently not accepting connections from never before seen players or guests. If you have played on this server with a byond account before, please log in to the byond account you have played from.")
+			return list("reason"="guest", "desc"="\nПричина: Извините, но сейчас сервер не принимает новых игроков и гостей. Если вы уже играли на этом сервере с учётной записью BYOND, войдите в ту же учётную запись BYOND.")
 
 
 	//Population Cap Checking
@@ -71,7 +71,7 @@
 	if(!real_bans_only && extreme_popcap && living_player_count() >= extreme_popcap && !admin)
 		log_access("Failed Login: [key] - Population cap reached")
 		finish_login_ban_check(key_cache, key, attempt_deadline)
-		return list("reason"="popcap", "desc"= "\nReason: [CONFIG_GET(string/extreme_popcap_message)]")
+		return list("reason"="popcap", "desc"= "\nПричина: [CONFIG_GET(string/extreme_popcap_message)]")
 
 	if(CONFIG_GET(flag/ban_legacy_system))
 
@@ -130,7 +130,7 @@
 			else
 				expires = " The is a permanent ban."
 
-			var/desc = "\nReason: You, or another user of this computer or connection ([pkey]) is banned from playing here. The ban reason is:\n[reason]\nThis ban (BanID #[banid]) was applied by [akey] on [bantime] during round ID [ban_round_id], [expires]"
+			var/desc = "\nПричина: Вам или другому пользователю этого компьютера или соединения ([pkey]) запрещено играть здесь. Причина бана:\n[reason]\nЭтот бан (ID бана #[banid]) выдал [akey], дата: [bantime], раунд: [ban_round_id], [expires]"
 
 			. = list("reason"="[bantype]", "desc"="[desc]")
 
@@ -214,7 +214,7 @@
 		if (C) //user is already connected!.
 			to_chat(C, "You are about to get disconnected for matching a sticky ban after you connected. If this turns out to be the ban evasion detection system going haywire, we will automatically detect this and revert the matches. if you feel that this is the case, please wait EXACTLY 6 seconds then reconnect using file -> reconnect to see if the match was reversed.")
 
-		var/desc = "\nReason:(StickyBan) You, or another user of this computer or connection ([bannedckey]) is banned from playing here. The ban reason is:\n[ban["message"]]\nThis ban was applied by [ban["admin"]]\nThis is a BanEvasion Detection System ban, if you think this ban is a mistake, please wait EXACTLY 6 seconds, then try again before filing an appeal.\n"
+		var/desc = "\nПричина:(StickyBan) Вам или другому пользователю этого компьютера или соединения ([bannedckey]) запрещено играть здесь. Причина бана: \n[ban["message"]]\nЭтот бан был применен [ban["admin"]]\nЭто бан системы обнаружения уклонения от бана. Если вы считаете, что этот бан является ошибкой, подождите РОВНО 6 секунд, а затем повторите попытку, прежде чем подавать апелляцию.\n"
 		. = list("reason" = "Stickyban", "desc" = desc)
 		log_access("Failed Login: [key] [computer_id] [address] - StickyBanned [ban["message"]] Target Username: [bannedckey] Placed by [ban["admin"]]")
 

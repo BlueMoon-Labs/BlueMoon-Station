@@ -1,6 +1,6 @@
 /obj/structure/chair/pew
 	name = "wooden pew"
-	desc = "Kneel here and pray."
+	desc = "Преклоните здесь колени и помолитесь."
 	icon = 'icons/obj/sofa.dmi'
 	icon_state = "pewmiddle"
 	resistance_flags = FLAMMABLE

@@ -2,7 +2,7 @@
 
 /datum/surgery/emergency_reboot
 	name = "Emergency Reboot"
-	desc = "A surgery forcing the posibrain of a robot to begin it's reboot procedure, if their body can sustain its operation."
+	desc = "Операция, заставляющая позитронный мозг робота начать процедуру перезагрузки, если его тело способно поддерживать работу мозга."
 	possible_locs = list(BODY_ZONE_HEAD)
 	requires_bodypart_type = 0 // Hacked synthetics may have an organic head; dead IPC reboot validates this below.
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/mechanic_unwrench, /datum/surgery_step/force_reboot, /datum/surgery_step/mechanic_wrench, /datum/surgery_step/mechanic_close)

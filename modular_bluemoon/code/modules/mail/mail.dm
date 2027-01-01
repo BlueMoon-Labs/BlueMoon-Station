@@ -277,7 +277,7 @@
  */
 /obj/structure/closet/crate/mail
 	name = "mail crate"
-	desc = "A certified post crate from CentCom."
+	desc = "Сертифицированный почтовый ящик от ЦентКом."
 	icon_state = "mail"
 	base_icon_state = "mail"
 	storage_capacity = 50
@@ -328,7 +328,7 @@
  */
 /obj/item/storage/bag/mail
 	name = "mail bag"
-	desc = "A bag for letters, envelopes, and other postage."
+	desc = "Сумка для писем, конвертов и других почтовых отправлений."
 	icon = 'icons/obj/library.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	icon_state = "bookbag"
@@ -417,7 +417,7 @@
 /obj/machinery/mailmat
 	armor_type = /datum/armor/mailmat_and_vending
 	name = "Mail Dispenser"
-	desc = "<i>Postman Pat, Postman Pat, Postman Pat and his black and white cat, All the birds are singing, And the day is just beginning, Pat feels he's a really happy man, Pat feels he's a really happy man, Pat feels he's a really happy man!</i>"
+	desc = "<i>Почтальон Пэт, Почтальон Пэт, Почтальон Пэт и его черно-белый кот, Все птицы поют, И день только начинается, Пэт чувствует себя по-настоящему счастливым человеком, Пэт чувствует себя по-настоящему счастливым человеком, Пэт чувствует себя по-настоящему счастливым человеком!</i>"
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "mail"
 	layer = BELOW_OBJ_LAYER

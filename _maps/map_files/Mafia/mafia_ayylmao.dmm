@@ -4,7 +4,7 @@
 /area/mafia)
 "b" = (
 /turf/closed/indestructible{
-	desc = "A wall with alien alloy plating.";
+	desc = "Стена с покрытием из инопланетного сплава.";
 	icon = 'icons/turf/walls/abductor_wall.dmi';
 	icon_state = "abductor";
 	name = "alien wall";
@@ -53,7 +53,7 @@
 /area/mafia)
 "p" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"
@@ -82,7 +82,7 @@
 /area/mafia)
 "x" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"

@@ -2,7 +2,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/contractor
 	name = "Contractor Hardsuit Helmet"
-	desc = "A top-tier syndicate helmet, a favorite of Syndicate field Contractors. Property of the Gorlex Marauders, with assistance from Cybersun Industries."
+	desc = "Первоклассный шлем Синдиката, любимый полевыми подрядчиками. Собственность Мародёров Горлекса, создан при поддержке Cybersun Industries."
 	icon_state = "hardsuit0-contractor"
 	item_state = "contractor_helm"
 	hardsuit_type = "contractor"
@@ -11,7 +11,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/contractor
 	name = "Contractor Hardsuit"
-	desc = "A top-tier syndicate hardsuit, a favorite of Syndicate field Contractors. Property of the Gorlex Marauders, with assistance from Cybersun Industries."
+	desc = "Первоклассный скафандр Синдиката, любимый полевыми подрядчиками. Собственность Мародёров Горлекса, создан при поддержке Cybersun Industries."
 	icon_state = "hardsuit-contractor"
 	item_state = "contractor_hardsuit"
 	armor_type = /datum/armor/hardsuit_syndi
@@ -57,7 +57,7 @@
 */
 /datum/action/item_action/advanced/hook_upgrade
 	name = "Hardsuit SCORPION hook module"
-	desc = "A module installed in the wrist of your hardsuit, this highly illegal module uses a hardlight hook to forcefully pull a target towards you at high speed, knocking them down and partially exhausting them."
+	desc = "Этот строго запрещённый модуль на запястье скафандра использует крюк из твёрдого света, чтобы на высокой скорости притягивать цель к владельцу, сбивая её с ног и частично изматывая."
 	charge_type = ADV_ACTION_TYPE_TOGGLE_RECHARGE
 	charge_max = 6 SECONDS
 	icon_icon = 'icons/mob/actions/actions.dmi'
@@ -96,7 +96,7 @@
 
 /obj/item/gun/magic/contractor_hook
 	name = "SCORPION hook"
-	desc = "A hardlight hook used to non-lethally pull targets much closer to the user. You can pull even the heaviest prey when it is active." // BLUEMOON ADD - добавлено про возможность тащить тяжёлую добычу
+	desc = "Крюк из твёрдого света для нелетального притягивания целей вплотную к владельцу. Пока крюк активен, вы можете тащить даже самую тяжёлую добычу." // BLUEMOON ADD - добавлено про возможность тащить тяжёлую добычу
 	ammo_type = /obj/item/ammo_casing/magic/contractor_hook
 	icon = 'icons/obj/guns/energy.dmi'
 	icon_state = "hook_weapon"
@@ -139,7 +139,7 @@
 
 /obj/item/ammo_casing/magic/contractor_hook
 	name = "Hardlight hook"
-	desc = "a hardlight hook."
+	desc = "Крюк из твёрдого света."
 	projectile_type = /obj/item/projectile/contractor_hook
 	caliber = "hardlight_hook"
 	icon_state = "hard_hook"
@@ -200,7 +200,7 @@
 
 /datum/action/item_action/advanced/chameleon_upgrade
 	name = "Advanced hardsuit chameleon module"
-	desc = "An advanced version of chameleon tech, allowing you to disguise your hardsuit, giving you the opportunity to walk in full view of security and personnel without any difficulties."
+	desc = "Продвинутая версия технологии хамелеон, позволяющая замаскировать ваш скафандр, дающая возможность без каких-либо затруднений ходить на виду у охраны и персонала."
 	charge_type = ADV_ACTION_TYPE_TOGGLE
 	icon_icon = 'icons/mob/actions/actions.dmi'
 	button_icon_state = "chameleon"
@@ -224,45 +224,45 @@
 		if("EVA")
 			src.name = "EVA Suit"
 			src.icon_state = "space"
-			src.desc = "A lightweight space suit with the basic ability to protect the wearer from the vacuum of space during emergencies."
+			src.desc = "Легкий скафандр с базовой способностью защищать владельца от космического вакуума во время чрезвычайных ситуаций."
 			src.tail_state = "syndicate-winter"
 			helmet.name = "EVA helmet"
-			helmet.desc = "A lightweight space helmet with the basic ability to protect the wearer from the vacuum of space during emergencies."
+			helmet.desc = "Легкий космический шлем с базовой способностью защищать владельца от космического вакуума во время чрезвычайных ситуаций."
 			helmet.icon_state = "space"
 		if("Mining Hardsuit")
 			src.name = "Mining Hardsuit"
 			src.icon_state = "hardsuit-mining"
-			src.desc = "A special suit that protects against hazardous, low pressure environments. Has reinforced plating."
+			src.desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет усиленное покрытие."
 			src.tail_state = "engineer"
 			helmet.name = "mining hardsuit helmet"
-			helmet.desc = "A special helmet designed for work in a hazardous, low pressure environment. Has reinforced plating."
+			helmet.desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет усиленное покрытие."
 			helmet.icon_state = "hardsuit0-mining"
 			helmet.hardsuit_type = "mining"
 		if("Medical Hardsuit")
 			src.name = "Medical Hardsuit"
 			src.icon_state = "hardsuit-medical"
-			src.desc = "A special suit designed for work in a hazardous, low pressure environment. Built with lightweight materials for extra comfort."
+			src.desc = "Специальный костюм, предназначенный для работы в опасной среде с низким давлением. Изготовлен из легких материалов для дополнительного комфорта."
 			src.tail_state = "syndicate-winter"
 			helmet.name = "medical hardsuit helmet"
-			helmet.desc = "A special helmet designed for work in a hazardous, low pressure environment. Built with lightweight materials for extra comfort, but does not protect the eyes from intense light."
+			helmet.desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Изготовлен из легких материалов для дополнительного комфорта, но не защищает глаза от яркого света."
 			helmet.icon_state = "hardsuit0-medical"
 			helmet.hardsuit_type = "medical"
 		if("Security Hardsuit")
 			src.name = "Security Hardsuit"
 			src.icon_state = "hardsuit-sec"
-			src.desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
+			src.desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет дополнительный слой брони."
 			src.tail_state = "sec"
 			helmet.name = "security hardsuit helmet"
-			helmet.desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
+			helmet.desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет дополнительный слой брони."
 			helmet.icon_state = "hardsuit0-sec"
 			helmet.hardsuit_type = "sec"
 		if("Engineering Hardsuit")
 			src.name = "Engineering Hardsuit"
 			src.icon_state = "hardsuit-engineering"
-			src.desc = "A special suit that protects against hazardous, low pressure environments. Has radiation shielding."
+			src.desc = "Специальный костюм, защищающий от опасных сред низкого давления. Имеет радиационную защиту."
 			src.tail_state = "engineer"
 			helmet.name = "engineering hardsuit helmet"
-			helmet.desc = "A special helmet designed for work in a hazardous, low-pressure environment. Has radiation shielding."
+			helmet.desc = "Специальный шлем, предназначенный для работы в опасной среде с низким давлением. Имеет радиационную защиту."
 			helmet.icon_state = "hardsuit0-engineering"
 			helmet.hardsuit_type = "engineering"
 		else

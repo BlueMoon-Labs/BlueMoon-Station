@@ -1,6 +1,6 @@
 /obj/item/paper_bin
 	name = "paper bin"
-	desc = "Contains all the paper you'll never need."
+	desc = "Содержит всю бумагу, которая вам никогда не понадобится."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper_bin1"
 	item_state = "sheet-metal"
@@ -141,13 +141,13 @@
 
 /obj/item/paper_bin/construction
 	name = "construction paper bin"
-	desc = "Contains all the paper you'll never need, IN COLOR!"
+	desc = "Содержит всю бумагу, которая вам никогда не понадобится, В ЦВЕТЕ!"
 	icon_state = "paper_binc"
 	papertype = /obj/item/paper/construction
 
 /obj/item/paper_bin/bundlenatural
 	name = "natural paper bundle"
-	desc = "A bundle of paper created using traditional methods."
+	desc = "Пачка бумаги, созданная традиционными методами."
 	icon_state = "paper_bundle"
 	papertype = /obj/item/paper/natural
 	resistance_flags = FLAMMABLE
@@ -180,6 +180,6 @@
 
 /obj/item/paper_bin/carbon
 	name = "carbon paper bin"
-	desc = "Contains all the paper you'll ever need, in duplicate!"
+	desc = "Содержит всю бумагу, которая вам когда-либо понадобится, в двух экземплярах!"
 	icon_state = "paper_bin_carbon"
 	papertype = /obj/item/paper/carbon

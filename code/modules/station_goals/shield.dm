@@ -73,7 +73,7 @@ GLOBAL_VAR_INIT(shield_coverage_cache_expiry, 0)
 
 /obj/machinery/computer/sat_control
 	name = "satellite control"
-	desc = "Used to control the satellite network."
+	desc = "Используется для управления спутниковой сетью."
 	circuit = /obj/item/circuitboard/computer/sat_control
 	var/notice
 
@@ -261,7 +261,7 @@ GLOBAL_VAR_INIT(shield_coverage_cache_expiry, 0)
 
 /obj/machinery/satellite/meteor_shield
 	name = "\improper Point-Defence Satellite"
-	desc = "A meteor point-defense satellite. Best to place in range of 10-20 meters from the hull to have more coverage."
+	desc = "Спутник противометеоритной точечной обороны. Для большего покрытия лучше размещать в 10-20 метрах от корпуса."
 	mode = "M-SHIELD"
 	speed_process = TRUE
 	var/kill_range = 20 // BLUEMOON CHANGES (было 14)
@@ -297,12 +297,12 @@ GLOBAL_VAR_INIT(shield_coverage_cache_expiry, 0)
 
 /obj/machinery/satellite/meteor_shield/sci
 	name = "\improper Meteor Shield Satellite"
-	desc = "A station made meteor point-defense satellite."
+	desc = "Спутник противометеоритной точечной обороны, изготовленный на станции."
 	mode = "M-SHIELD"
 
 /obj/item/disk/meteor
 	name = "Meteor Shield Upgrade Disk"
-	desc = "A floppy disk that allows meteor shields to fire at longer ranges and lowers meteor drawing from gravitational fields.."
+	desc = "Дискета, позволяющая метеоритным щитам стрелять на большие расстояния и уменьшающая притяжение метеоров гравитационными полями."
 
 /obj/machinery/satellite/meteor_shield/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/disk/meteor))

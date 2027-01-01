@@ -1,6 +1,6 @@
 /obj/item/computer_hardware/card_slot
 	name = "primary RFID card module" // \improper breaks the find_hardware_by_name proc
-	desc = "A module allowing this computer to read or write data on ID cards. Necessary for some programs to run properly."
+	desc = "Модуль, позволяющий этому компьютеру считывать или записывать данные на удостоверениях личности. Это необходимо для корректной работы некоторых программ."
 	power_usage = 10 //W
 	icon_state = "card_mini"
 	w_class = WEIGHT_CLASS_TINY

@@ -1,6 +1,6 @@
 /obj/item/toy/plush/chaotic_toaster
 	name = "Chaotic toaster"
-	desc = "You arent sure if this plushie want a hug, or harvest your organs, or both"
+	desc = "Вы не уверены, хочет ли эта плюшевая игрушка обнять вас, извлечь ваши органы или и то и другое."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "chaotic_toaster"
 	item_state = "chaotic_toaster"
@@ -9,21 +9,21 @@
 
 /obj/item/toy/plush/Synth
 	name = "Synth plushie"
-	desc = "An adorable stuffed toy that resembles a very happy synth."
+	desc = "Очаровательная мягкая игрушка, напоминающая очень счастливого синтетика."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "plushie_synth"
 	item_state = "plushie_synth"
 
 /obj/item/toy/plush/mal0
 	name = "Mal0 plushie"
-	desc = "An adorable stuffed toy that resembles something you download on your pda."
+	desc = "Очаровательная мягкая игрушка, напоминающая что-то, что можно скачать на свой КПК."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "plushie_mal0"
 	item_state = "plushie_mal0"
 
 /obj/item/toy/plush/nobl
 	name = "Nobl plushie"
-	desc = "It seems to be a small canine, not necessarily latex like you would suspect for some reason, but extremely squishy."
+	desc = "Кажется, это маленькая собачка, не обязательно латексная, как вы по каким-то причинам подозреваете, но чрезвычайно мягкая."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "nobl_plush"
 	item_state = "nobl_plush"
@@ -31,7 +31,7 @@
 
 /obj/item/toy/plush/foth
 	name = "Foth Plushie"
-	desc = "A plushie mixed between a fox and a moth, seemingly representing a magical being with a funny tophat."
+	desc = "Плюшевая игрушка, смесь лисы и мотылька, по-видимому, изображающая волшебное существо с забавной шляпой."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "foth_plush"
 	item_state = "foth_plush"
@@ -39,14 +39,14 @@
 
 /obj/item/toy/plush/braixen
 	name = "Braixen Plushie"
-	desc = "A plushie resembling a whimsical short yellow creature"
+	desc = "Плюшевая игрушка, напоминающая причудливое низенькое жёлтое существо."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "braixen"
 	item_state = "braixen"
 
 /obj/item/toy/plush/ethanol_shark
 	name = "Ethanol shark plushie"
-	desc = "Like a fine drink, when the good times are there, he was there to make them better."
+	desc = "Как хороший напиток, когда наступают хорошие времена, он был рядом, чтобы сделать их лучше."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "leo_oxto"
 	item_state = "leo_oxto"
@@ -54,7 +54,7 @@
 
 /obj/item/toy/plush/thomas_plush
 	name = "Thomas The Tank Engine Plushie"
-	desc = "A plushie resembling Thomas, an anthropomorphised steam Locomotive."
+	desc = "Плюшевая игрушка в виде Томаса — очеловеченного паровоза."
 	icon = 'modular_splurt/icons/obj/plushes.dmi'
 	icon_state = "thomas_plush"
 	item_state	= "thomas_plush"

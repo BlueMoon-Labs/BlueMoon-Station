@@ -1,13 +1,13 @@
 
 /obj/item/clothing/under/rank/cargo/qm
 	name = "quartermaster's jumpsuit"
-	desc = "It's a jumpsuit worn by the quartermaster. It's specially designed to prevent back injuries caused by pushing paper."
+	desc = "Комбинезон квартирмейстера. Специально разработан для предотвращения травм спины при перекладывании бумажек."
 	icon_state = "qm"
 	item_state = "lb_suit"
 
 /obj/item/clothing/under/rank/cargo/qm/skirt
 	name = "quartermaster's jumpskirt"
-	desc = "It's a jumpskirt worn by the quartermaster. It's specially designed to prevent back injuries caused by pushing paper."
+	desc = "Юбка-комбинезон квартирмейстера. Специально разработана для предотвращения травм спины при перекладывании бумажек."
 	icon_state = "qm_skirt"
 	item_state = "lb_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -18,13 +18,13 @@
 
 /obj/item/clothing/under/rank/cargo/bitrunner
 	name = "bitrunner's jumpsuit"
-	desc = "It's a leathery jumpsuit worn by a bitrunner. Tacky, but comfortable to wear if sitting for prolonged periods of time."
+	desc = "Кожаный комбинезон битраннера. Безвкусный, зато в нём удобно подолгу сидеть."
 	icon_state = "bitrunner"
 	item_state = "w_suit"
 
 /obj/item/clothing/under/rank/cargo/tech
 	name = "cargo technician's jumpsuit"
-	desc = "Shooooorts! They're comfy and easy to wear!"
+	desc = "Шоооорты! Удобные и легко носятся!"
 	icon_state = "cargo"
 	item_state = "lb_suit"
 	alt_covers_chest = TRUE
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/under/rank/cargo/util
 	name = "cargo utility uniform"
-	desc = "a utility uniform for cargo personnel"
+	desc = "рабочая униформа для грузового персонала"
 	icon_state = "utilsupply"
 	item_state = "utilsupply"
 	can_adjust = FALSE
@@ -42,7 +42,7 @@
 
 /obj/item/clothing/under/rank/cargo/tech/skirt
 	name = "cargo technician's jumpskirt"
-	desc = "Skiiiiirts! They're comfy and easy to wear"
+	desc = "Ююююбки! Удобные и легко носятся!"
 	icon_state = "cargo_skirt"
 	item_state = "lb_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -53,20 +53,20 @@
 
 /obj/item/clothing/under/rank/cargo/tech/long
 	name = "cargo technician's jumpsuit (trousers)"
-	desc = "A variant of the cargo technician's uniform with proper trousers, suited for colder climates and modest workers."
+	desc = "Вариант униформы грузчика с полноценными брюками для холодного климата и скромных работников."
 	icon_state = "cargo_long"
 	item_state = "lb_suit"
 	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/rank/cargo/miner
 	name = "shaft miner's jumpsuit"
-	desc = "It's a snappy jumpsuit with a sturdy set of overalls. It is very dirty."
+	desc = "Щегольской комбинезон с прочной рабочей спецовкой. Очень грязный."
 	armor_type = /datum/armor/miner
 	icon_state = "miner"
 	item_state = "miner"
 
 /obj/item/clothing/under/rank/cargo/miner/lavaland
-	desc = "A green uniform for operating in hazardous environments."
+	desc = "Зеленая униформа для работы в опасных условиях."
 	name = "shaft miner's jumpsuit"
 	icon_state = "explorer"
 	item_state = "explorer"

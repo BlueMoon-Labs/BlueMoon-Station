@@ -1,7 +1,7 @@
 
 /turf/open/floor/engine
 	name = "reinforced floor"
-	desc = "Extremely sturdy."
+	desc = "Чрезвычайно прочный."
 	icon_state = "engine"
 	turf_flags = (TURF_FLAGS_FLOOR | TURF_HOLODECK_COMPATIBLE) & ~TURF_TILED_DIRT
 	thermal_conductivity = 0.025
@@ -134,7 +134,7 @@
 
 /turf/open/floor/engine/hull
 	name = "Exterior Hull Plating"
-	desc = "Sturdy exterior hull plating that separates you from the uncaring vacuum of space."
+	desc = "Прочная внешняя обшивка корпуса отделяет вас от равнодушного вакуума космоса."
 	icon_state = "regular_hull"
 	initial_gas_mix = AIRLESS_ATMOS
 
@@ -148,13 +148,13 @@
 
 /turf/open/floor/engine/hull/reinforced
 	name = "Exterior Reinforced Hull Plating"
-	desc = "Extremely sturdy exterior hull plating that separates you from the uncaring vacuum of space."
+	desc = "Чрезвычайно прочная внешняя обшивка корпуса, которая отделяет вас от равнодушного вакуума космоса."
 	icon_state = "reinforced_hull"
 	heat_capacity = INFINITY
 
 /turf/open/floor/engine/cult
 	name = "engraved floor"
-	desc = "The air smells strangely over this sinister flooring."
+	desc = "Воздух над этим зловещим полом странно пахнет."
 	icon_state = "plating"
 	floor_tile = null
 	var/obj/effect/clockwork/overlay/floor/bloodcult/realappearance

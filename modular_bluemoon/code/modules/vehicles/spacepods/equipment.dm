@@ -68,7 +68,7 @@
 
 /obj/item/spacepod_equipment/cargo // this one holds large crates and shit
 	name = "pod cargo"
-	desc = "You shouldn't be seeing this"
+	desc = "Вы не должны это видеть"
 	icon_state = "cargo_blank"
 	slot = SPACEPOD_SLOT_CARGO
 
@@ -300,7 +300,7 @@
 
 /obj/item/spacepod_equipment/lock
 	name = "pod lock"
-	desc = "You shouldn't be seeing this"
+	desc = "Вы не должны это видеть"
 	icon_state = "blank"
 	slot = SPACEPOD_SLOT_LOCK
 

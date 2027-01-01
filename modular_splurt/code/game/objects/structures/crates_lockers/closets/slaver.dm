@@ -1,6 +1,6 @@
 /obj/structure/closet/slaver
 	name = "slaver closet"
-	desc = "Filled with the cheapest gear credits can buy."
+	desc = "Наполнен самым дешевым снаряжением, которое можно купить за кредиты."
 	icon_state = "syndicate"
 
 /obj/structure/closet/slaver/Initialize(mapload)

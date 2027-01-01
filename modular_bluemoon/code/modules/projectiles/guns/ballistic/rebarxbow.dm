@@ -1,8 +1,8 @@
 /obj/item/gun/ballistic/rebarxbow
 	name = "heated rebar crossbow"
-	desc = "A handcrafted crossbow. \
-		Aside from conventional sharpened iron rods, it can also fire specialty ammo made from the atmos crystallizer — zaukerite, metallic hydrogen, healium, N2O, hypernoblium, nitrium, and proto nitrate bolts all work. \
-		Very slow to reload - you can craft the crossbow with a crowbar to loosen the crossbar, but risk a misfire, or worse..."
+	desc = "Арбалет ручной работы. \
+		Помимо обычных заострённых железных стержней, стреляет специальными болтами из материалов атмосферного кристаллизатора: заукерита, металлического водорода, хилиума, N2O, гиперноблиума, нитриума и протонитрата. \
+		Перезаряжается очень медленно. С помощью лома можно ослабить дугу арбалета, но тогда вы рискуете столкнуться с осечкой или чем похуже..."
 	icon = 'modular_bluemoon/icons/obj/guns/ballistic.dmi'
 	icon_state = "rebarxbow"
 	item_state = "rebarxbow"
@@ -122,7 +122,7 @@
 
 /obj/item/gun/ballistic/rebarxbow/forced
 	name = "stressed rebar crossbow"
-	desc = "Some idiot decided that they would risk shooting themselves in the face if it meant they could draw this crossbow a bit faster. Hopefully, it was worth it."
+	desc = "Какой-то идиот решил рискнуть выстрелить себе в лицо ради того, чтобы чуть быстрее взводить этот арбалет. Будем надеяться, оно того стоило."
 	mag_type = /obj/item/ammo_box/magazine/internal/boltaction/rebarxbow/force
 	draw_time = 1.5 SECONDS
 	var/can_misfire = TRUE
@@ -141,8 +141,8 @@
 
 /obj/item/gun/ballistic/rebarxbow/syndie
 	name = "syndicate rebar crossbow"
-	desc = "The syndicate liked the bootleg rebar crossbow NT engineers made, so they showed what it could be if properly developed. \
-		Holds six shots without a chance of exploding, and features a high-quality built-in scope. Compatible with all known crossbow ammunition."
+	desc = "Синдикату понравился самодельный арматурный арбалет инженеров NT, и там решили показать, чего можно добиться при грамотной разработке. \
+		Вмещает шесть зарядов без риска взорваться и оснащён высококачественным встроенным оптическим прицелом. Совместим со всеми известными арбалетными боеприпасами."
 	icon_state = "rebarxbowsyndie"
 	item_state = "rebarxbowsyndie"
 	w_class = WEIGHT_CLASS_NORMAL

@@ -1,6 +1,6 @@
 /obj/item/seeds/gelthi
 	name = "pack of gelthi seeds"
-	desc = "These seeds grow into gelthi plants."
+	desc = "Из этих семян вырастают растения гелти."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "gelthi"
 	species = "gelthi"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/gelthi
 	seed = /obj/item/seeds/gelthi
 	name = "gelthi"
-	desc = "It's a little piece of gelthi."
+	desc = "Это маленький кусочек гелти."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "gelthi"
 	filling_color = "#FF4500"

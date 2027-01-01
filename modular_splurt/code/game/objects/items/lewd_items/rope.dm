@@ -29,7 +29,7 @@ GLOBAL_LIST_INIT(bondage_rope_slowdowns, list(
 
 /obj/item/restraints/bondage_rope
 	name = "bondage rope"
-	desc = "A rope designed to not cut into one's skin, the perfect thing for tying someone up."
+	desc = "Веревка, предназначенная для того, чтобы не врезаться в кожу, идеальная вещь для того, чтобы кого-то связать."
 	icon = 'modular_splurt/icons/obj/rope.dmi'
 	icon_state = "rope"
 	item_state = "rope"

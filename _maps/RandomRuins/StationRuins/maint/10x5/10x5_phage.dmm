@@ -116,7 +116,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/clothing/gloves/color/yellow,
 /mob/living/simple_animal/pet/dog/corgi/puppy{
-	desc = "It's a corgi puppy! It's covered in blood...";
+	desc = "Это щенок корги! Он весь в крови...";
 	name = "suspicious puppy"
 	},
 /obj/effect/decal/cleanable/blood/gibs/up,

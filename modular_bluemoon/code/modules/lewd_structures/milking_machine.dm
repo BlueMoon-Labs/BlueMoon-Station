@@ -11,7 +11,7 @@
 
 /obj/structure/chair/milking_machine
 	name = "milking machine"
-	desc = "A stationary device for milking... things."
+	desc = "Стационарное устройство для доения... вещей."
 	icon = 'modular_bluemoon/icons/obj/structures/milking_machine.dmi'
 	icon_state = "milking_pink_off"
 	max_buckled_mobs = 1
@@ -230,7 +230,7 @@
 
 /obj/item/restraints/handcuffs/milker
 	name = "chair cuffs"
-	desc = "A thick metal cuff for restraining hands."
+	desc = "Массивный металлический наруч для фиксации рук."
 	lefthand_file = null
 	righthand_file = null
 	breakouttime = 45 SECONDS

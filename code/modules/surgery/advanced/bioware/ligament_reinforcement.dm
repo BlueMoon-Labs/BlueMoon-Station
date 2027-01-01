@@ -32,7 +32,7 @@
 
 /datum/bioware/reinforced_ligaments
 	name = "Reinforced Ligaments"
-	desc = "The ligaments and nerve endings that connect the torso to the limbs are protected by a mix of bone and tissues, and are much harder to separate from the body, but are also easier to disable."
+	desc = "Связки и нервные окончания между туловищем и конечностями защищены костями и тканями. Конечности гораздо труднее отсечь, но легче вывести из строя."
 	mod_type = BIOWARE_LIGAMENTS
 
 /datum/bioware/reinforced_ligaments/on_gain()

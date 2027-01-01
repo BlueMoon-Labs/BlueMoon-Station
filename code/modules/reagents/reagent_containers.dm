@@ -259,12 +259,12 @@
 			return
 		if(0 to 35)
 			icon_state = "[cached_icon]_m3"
-			desc = "[initial(desc)] It is severely deformed."
+			desc = "[initial(desc)] Сильно деформирован."
 		if(35 to 70)
 			icon_state = "[cached_icon]_m2"
-			desc = "[initial(desc)] It is deformed."
+			desc = "[initial(desc)] Он деформирован."
 		if(70 to 85)
-			desc = "[initial(desc)] It is mildly deformed."
+			desc = "[initial(desc)] Слегка деформирован."
 			icon_state = "[cached_icon]_m1"
 
 	update_icon()

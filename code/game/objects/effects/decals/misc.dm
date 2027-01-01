@@ -117,14 +117,14 @@
 
 /obj/effect/decal/fakelattice
 	name = "lattice"
-	desc = "A lightweight support lattice."
+	desc = "Легкая опорная решетка."
 	icon = 'icons/obj/smooth_structures/lattice.dmi'
 	icon_state = "lattice"
 	density = TRUE
 
 /obj/structure/ship_hold
 	name = "the ship's hold"
-	desc = "An indestructible storage that opens a local pocket of bluepace. It can hold as much as a bluepace bag."
+	desc = "Неразрушимое хранилище, открывающее локальный блюспейс-карман. Вмещает столько же, сколько блюспейс-сумка."
 	icon = 'icons/obj/hellgate/ship_hold.dmi'
 	icon_state = "ship_hold"
 	density = FALSE

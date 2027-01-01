@@ -37,7 +37,7 @@
 
 /obj/item/melee/baton/prova
 	name = "prova"
-	desc = "An enhanced taser stick, a favorite of the legendary John Prodman."
+	desc = "Усовершенствованный электрошокер, любимец легендарного Джона Продмана."
 	icon = 'modular_splurt/icons/obj/items_and_weapons.dmi'
 	icon_state = "prova"
 	lefthand_file = 'modular_splurt/icons/mob/inhands/weapons/melee_lefthand.dmi'

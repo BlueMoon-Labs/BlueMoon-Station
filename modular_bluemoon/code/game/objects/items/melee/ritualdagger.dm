@@ -5,7 +5,7 @@
 	item_state = "switchblade_ext"
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
-	desc = "A fancy short knife used to make blood arts."
+	desc = "Причудливый короткий нож, используемый для кровавых искусств."
 	force = 10
 	w_class = WEIGHT_CLASS_SMALL
 	throwforce = 5

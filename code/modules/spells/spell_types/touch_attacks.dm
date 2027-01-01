@@ -76,7 +76,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/disintegrate
 	name = "Disintegrate"
-	desc = "This spell charges your hand with vile energy that can be used to violently explode victims."
+	desc = "Это заклинание заряжает вашу руку зловещей энергией, позволяющей взрывать жертв с чудовищной силой."
 	hand_path = /obj/item/melee/touch_attack/disintegrate
 
 	school = "evocation"
@@ -87,8 +87,8 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/alive_bones
 	name = "Alive bones"
-	desc = "This spell charges your hand with necromancy energy, which rips the skeleton out of the victim's body and revives it. \
-			The victim is left without limbs and bones. Spell stops the decomposition of corpses."
+	desc = "Это заклинание заряжает вашу руку некромантской энергией, которая вырывает скелет из тела жертвы и оживляет его. \
+			Жертва остаётся без конечностей и костей. Заклинание останавливает разложение трупов."
 	hand_path = /obj/item/melee/touch_attack/alive_bones
 
 	school = "necromancy"
@@ -99,7 +99,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/flesh_to_stone
 	name = "Flesh to Stone"
-	desc = "This spell charges your hand with the power to turn victims into inert statues for a long period of time."
+	desc = "Это заклинание наделяет вашу руку силой надолго превращать жертв в неподвижные статуи."
 	hand_path = /obj/item/melee/touch_attack/fleshtostone
 
 	school = "transmutation"
@@ -111,7 +111,7 @@
 
 /obj/effect/proc_holder/spell/targeted/touch/nuclear_fist
 	name = "Nuclear Fist"
-	desc = "This spell channels raw manliness, allowing you punch your enemies across the galaxy, causing them to detonate violently if hitting any other living being midflight. Does not work while laying down."
+	desc = "Это заклинание воплощает первозданную мужественность, позволяя ударом отправить врага через всю галактику. При столкновении в полёте с другим живым существом он взрывается. Не работает в положении лёжа."
 	hand_path = /obj/item/melee/touch_attack/nuclearfist
 
 	school = "evocation"

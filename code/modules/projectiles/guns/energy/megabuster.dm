@@ -1,6 +1,6 @@
 /obj/item/gun/energy/megabuster
 	name = "Mega-buster"
-	desc = "An arm-mounted buster toy!"
+	desc = "Игрушка-бастер, крепящаяся на руку!"
 	icon_state = "megabuster"
 	item_state = "megabuster"
 	w_class = WEIGHT_CLASS_SMALL
@@ -18,7 +18,7 @@
 
 /obj/item/gun/energy/mmlbuster
 	name = "Buster Cannon"
-	desc = "An antique arm-mounted buster cannon."
+	desc = "Старинная пушка-бастер, крепящаяся на руку."
 	icon = 'modular_citadel/icons/obj/guns/VGguns.dmi'
 	icon_state = "mmlbuster"
 	item_state = "mmlbuster"

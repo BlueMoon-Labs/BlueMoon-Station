@@ -68,7 +68,7 @@
 /// machine's pipenet-facing mixture, so reconnecting cannot put it back.
 /obj/machinery/portable_atmospherics/scrubber/pipe
 	name = "portable pipe scrubber"
-	desc = "A portable scrubber for filtering a connected pipenet into an inserted gas tank. It stops before the tank reaches leak pressure."
+	desc = "Переносной скруббер для фильтрации газа из подключённого трубопровода в установленный баллон. Останавливается до достижения давления утечки в баллоне."
 	// Amber housing: this and the ordinary portable scrubber ship in the same
 	// cargo crate and would otherwise be the same sprite standing side by side.
 	icon_state = "pipescrubber:0"

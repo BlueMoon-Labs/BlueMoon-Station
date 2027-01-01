@@ -18,7 +18,7 @@
 
 /mob/living/proc/alterlimbs()
 	set name = "Alter Limbs"
-	set desc = "Remove or attach a limb!"
+	set desc = "Удалите или прикрепите конечность!"
 	set category = "IC"
 	set src in view(usr.client)
 

@@ -2,7 +2,7 @@
 
 /obj/item/reagent_containers/food/drinks/drinkingglass
 	name = "drinking glass"
-	desc = "Your standard drinking glass."
+	desc = "Ваш стандартный стакан для питья."
 	icon_state = "glass_empty"
 	amount_per_transfer_from_this = 10
 	volume = 50
@@ -35,7 +35,7 @@
 		icon_state = "glass_empty"
 		renamedByPlayer = FALSE //so new drinks can rename the glass
 		name = "drinking glass"
-		desc = "Your standard drinking glass."
+		desc = "Ваш стандартный стакан для питья."
 
 //Shot glasses!//
 //  This lets us add shots in here instead of lumping them in with drinks because >logic  //
@@ -46,7 +46,7 @@
 
 /obj/item/reagent_containers/food/drinks/drinkingglass/shotglass
 	name = "shot glass"
-	desc = "A shot glass - the universal symbol for bad decisions."
+	desc = "Рюмка – универсальный символ плохих решений."
 	icon_state = "shotglass"
 	gulp_size = 15
 	amount_per_transfer_from_this = 15
@@ -63,7 +63,7 @@
 	if (reagents.reagent_list.len > 0)
 		var/datum/reagent/largest_reagent = reagents.get_master_reagent()
 		name = "filled shot glass"
-		desc = "The challenge is not taking as many as you can, but guessing what it is before you pass out."
+		desc = "Задача не в том, чтобы выпить как можно больше, а в том, чтобы угадать, что это такое, прежде чем потерять сознание."
 
 		largest_reagent.shot_glass_icon ? (icon = largest_reagent.shot_glass_icon) : (icon = initial(icon))
 		if(largest_reagent.shot_glass_icon_state)
@@ -79,7 +79,7 @@
 		icon = initial(icon)
 		icon_state = "shotglass"
 		name = "shot glass"
-		desc = "A shot glass - the universal symbol for bad decisions."
+		desc = "Рюмка – универсальный символ плохих решений."
 		return
 
 /obj/item/reagent_containers/food/drinks/drinkingglass/filled/Initialize(mapload)

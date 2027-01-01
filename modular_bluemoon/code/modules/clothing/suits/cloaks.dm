@@ -122,7 +122,7 @@
 
 /obj/item/clothing/neck/cloak/chronos
 	name = "new mecca cape"
-	desc = "A cloak that smells of the blood of cromags, soldiers from New Mecca, as well as whores from the limousine."
+	desc = "Плащ, пахнущий кровью кромагов, солдат из Новой Мекки, а также шлюх из лимузина."
 	icon = 'modular_bluemoon/icons/obj/clothing/cloaks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/neck.dmi'
 	icon_state = "torch_cape"
@@ -132,7 +132,7 @@
 
 /obj/item/clothing/neck/cloak/oversize
 	name = "Oversized checkered shirt"
-	desc = " A simple, sturdy oversized shirt from an unknown brand with a patch on the chest pocket that reads: Letting my heart speak"
+	desc = " Простая, прочная рубашка оверсайз неизвестного бренда с нашивкой на нагрудном кармане с надписью: «Позволь моему сердцу говорить»."
 	icon = 'modular_bluemoon/icons/obj/clothing/cloaks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/neck.dmi'
 	icon_state = "oversize"

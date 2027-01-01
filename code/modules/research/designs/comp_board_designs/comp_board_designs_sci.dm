@@ -4,7 +4,7 @@
 
 /datum/design/board/rdcamera
 	name = "Computer Design (Research Monitor)"
-	desc = "Allows for the construction of circuit boards used to build research camera computers."
+	desc = "Позволяет изготавливать платы для сборки компьютеров управления исследовательскими камерами."
 	id = "rdcamera"
 	build_path = /obj/item/circuitboard/computer/research
 	category = list("Computer Boards")
@@ -12,7 +12,7 @@
 
 /datum/design/board/xenobiocamera
 	name = "Computer Design (Xenobiology Console)"
-	desc = "Allows for the construction of circuit boards used to build xenobiology camera computers."
+	desc = "Позволяет изготавливать платы для сборки компьютеров управления ксенобиологическими камерами."
 	id = "xenobioconsole"
 	build_path = /obj/item/circuitboard/computer/xenobiology
 	category = list("Computer Boards")
@@ -58,7 +58,7 @@
 
 /datum/design/board/mechapower
 	name = "Computer Design (Mech Bay Power Control Console)"
-	desc = "Allows for the construction of circuit boards used to build a mech bay power control console."
+	desc = "Позволяет изготавливать платы для сборки консоли управления питанием отсека мехов."
 	id = "mechapower"
 	build_path = /obj/item/circuitboard/computer/mech_bay_power_console
 	category = list("Computer Boards")
@@ -66,7 +66,7 @@
 
 /datum/design/board/rdconsole
 	name = "Computer Design (R&D Console)"
-	desc = "Allows for the construction of circuit boards used to build a new R&D console."
+	desc = "Позволяет изготавливать платы для сборки новой консоли исследований и разработок."
 	id = "rdconsole"
 	build_path = /obj/item/circuitboard/computer/rdconsole
 	category = list("Computer Boards")
@@ -90,7 +90,7 @@
 
 /datum/design/board/aifixer
 	name = "Computer Design (AI Integrity Restorer)"
-	desc = "Allows for the construction of circuit boards used to build an AI Integrity Restorer."
+	desc = "Позволяет изготавливать платы для сборки устройства восстановления целостности ИИ."
 	id = "aifixer"
 	build_path = /obj/item/circuitboard/computer/aifixer
 	category = list("Computer Boards")

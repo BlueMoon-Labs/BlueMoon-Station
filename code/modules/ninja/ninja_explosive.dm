@@ -8,7 +8,7 @@
  */
 /obj/item/grenade/plastic/c4/ninja
 	name = "spider charge"
-	desc = "A modified C-4 charge supplied to you by the Spider Clan.  Its explosive power has been juiced up, but only works in one specific area."
+	desc = "Модифицированный заряд С-4, предоставленный вам кланом Паука.  Его мощность увеличена, но срабатывает он только в одной определённой зоне."
 	icon_state = "plasticspider0"
 	item_state = "plasticspider"
 	boom_sizes = list(2, 4, 6)

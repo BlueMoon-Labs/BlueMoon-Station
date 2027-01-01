@@ -1,7 +1,7 @@
 //This one's from bay12
 /obj/machinery/vending/robotics
 	name = "\improper Robotech Deluxe"
-	desc = "All the tools you need to create your own robot army."
+	desc = "Все инструменты, необходимые для создания собственной армии роботов."
 	icon_state = "robotics"
 	icon_deny = "robotics-deny"
 	//panel_type = "panel14"

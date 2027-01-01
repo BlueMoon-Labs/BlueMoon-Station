@@ -256,7 +256,7 @@
 
 /obj/effect/temp_visual/steam
 	name = "steam"
-	desc = "Steam! It's hot. It also serves as a game distribution platform."
+	desc = "Пар! Жарко. Он также служит платформой для распространения игр."
 	icon_state = "smoke"
 	duration = 15
 
@@ -291,7 +291,7 @@
 //Foreshadows a servant warping in.
 /obj/effect/temp_visual/ratvar/warp_marker
 	name = "illuminant marker"
-	desc = "A silhouette of dim light. It's getting brighter!"
+	desc = "Силуэт тусклого света. Становится ярче!"
 	resistance_flags = INDESTRUCTIBLE
 	icon = 'icons/effects/genetics.dmi'
 	icon_state = "servitude"
@@ -310,7 +310,7 @@
 //Used by the Eminence to coordinate the cult
 /obj/effect/temp_visual/ratvar/command_point
 	name = "command marker"
-	desc = "An area of importance marked by the Eminence."
+	desc = "Важная область, отмеченная Высокопреосвященством."
 	icon = 'icons/mob/actions/actions_clockcult.dmi'
 	icon_state = "eminence"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

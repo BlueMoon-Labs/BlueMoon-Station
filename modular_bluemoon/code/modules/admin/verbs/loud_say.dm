@@ -1,7 +1,7 @@
 /client/proc/cmd_loud_admin_say(msg)
 	set category = "Admin"
 	set name = "Loud Asay"
-	set desc = "Send a message to other admins (with sound and window flash)."
+	set desc = "Отправьте сообщение другим администраторам (со звуком и миганием окна)."
 	if(!check_rights(0))
 		return
 	var/datum/admins/action_holder = holder

@@ -3,7 +3,7 @@
 // FUNCTION MOVED TO living.dm AS PROC
 /mob/living/silicon/robot/toggle_gender()
 	set name = "Set Gender"
-	set desc = "Allows you to set your gender."
+	set desc = "Позволяет вам установить свой пол."
 	set category = "Robot Commands"
 	change_gender()
 

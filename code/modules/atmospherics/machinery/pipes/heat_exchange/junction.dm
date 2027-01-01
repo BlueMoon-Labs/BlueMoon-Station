@@ -3,7 +3,7 @@
 	icon_state = "pipe11-3"
 
 	name = "junction"
-	desc = "A one meter junction that connects regular and heat-exchanging pipe."
+	desc = "Метровый переходник между обычной и теплообменной трубой."
 
 	minimum_temperature_difference = 300
 	thermal_conductivity = WALL_HEAT_TRANSFER_COEFFICIENT

@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/voice_of_god
 	name = "Voice of God"
-	desc = "Speak with an incredibly compelling voice, forcing listeners to obey your commands."
+	desc = "Говорите невероятно убедительным голосом, заставляя слушателей подчиняться вашим командам."
 	charge_max = 1200 //variable
 	cooldown_min = 0
 	level_max = 1
@@ -39,7 +39,7 @@
 
 /obj/effect/proc_holder/spell/voice_of_god/clown
 	name = "Voice of Clown"
-	desc = "Speak with an incredibly funny voice, startling people into obeying you for a brief moment."
+	desc = "Говорите невероятно забавным голосом, заставляя людей на короткое время подчиняться вам."
 	power_mod = 0.1
 	cooldown_mod = 0.5
 	spans = list("clown")

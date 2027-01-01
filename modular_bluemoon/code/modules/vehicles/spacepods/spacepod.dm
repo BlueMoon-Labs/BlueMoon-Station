@@ -6,7 +6,7 @@
 
 /obj/spacepod
 	name = "space pod"
-	desc = "A frame for a spacepod."
+	desc = "Каркас космической капсулы."
 	icon = 'modular_bluemoon/icons/obj/vehicles/spacepods/goon/construction_2x2.dmi'
 	icon_state = "pod_1"
 	var/icon/overlay_file = 'modular_bluemoon/icons/obj/vehicles/spacepods/2x2.dmi'

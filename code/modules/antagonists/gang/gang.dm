@@ -221,7 +221,7 @@
 
 /datum/action/cooldown/spawn_induction_package
 	name = "Induct via Secret Handshake"
-	desc = "Teach new recruits the Secret Handshake to join."
+	desc = "Обучайте новичков секретному рукопожатию, чтобы они могли вступить в банду."
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "recruit"
 	icon_icon = 'icons/obj/gang/actions.dmi'

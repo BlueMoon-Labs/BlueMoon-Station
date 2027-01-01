@@ -61,7 +61,7 @@
 
 /obj/item/integrated_circuit/input/virtual_joystick
 	name = "virtual joystick"
-	desc = "Small touchscreen panel that siimulates oldworld-style joysticks"
+	desc = "Небольшая сенсорная панель, имитирующая джойстики в старинном стиле."
 	extended_desc = "Сенсорный джойстик, полезен для управления ДУ схемами. \
 	Положение джойстика выводится на выходные пины X и Y (числа от -1 до 1), \
 	а также в виде текста на пин combined. Координаты обновляются автоматически \

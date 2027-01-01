@@ -1,6 +1,6 @@
 /client/verb/bunker_auto_authorize()
 	set name = "Auto Authorize Panic Bunker"
-	set desc = "Authorizes your account in the panic bunker of any servers connected to this function."
+	set desc = "Авторизует вашу учетную запись в бункере паники на всех серверах, подключенных к этой функции."
 	set category = "OOC"
 	
 	if(prefs.db_flags & DB_FLAG_AGE_CONFIRMATION_INCOMPLETE)

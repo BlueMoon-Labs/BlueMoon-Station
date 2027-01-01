@@ -1,6 +1,6 @@
 /turf/closed/wall/mineral/cult
 	name = "runed metal wall"
-	desc = "A cold metal wall engraved with indecipherable symbols. Studying them causes your head to pound."
+	desc = "Холодная металлическая стена с выгравированными непонятными символами. От их изучения раскалывается голова."
 	icon = 'icons/turf/walls/cult_wall.dmi'
 	icon_state = "cult"
 	canSmoothWith = null
@@ -37,7 +37,7 @@
 
 /turf/closed/wall/mineral/cult/artificer
 	name = "runed stone wall"
-	desc = "A cold stone wall engraved with indecipherable symbols. Studying them causes your head to pound."
+	desc = "Холодная каменная стена с выгравированными непонятными символами. От их изучения раскалывается голова."
 
 /turf/closed/wall/mineral/cult/artificer/break_wall()
 	new /obj/effect/temp_visual/cult/turf(get_turf(src))
@@ -49,7 +49,7 @@
 //Clockwork wall: Causes nearby tinkerer's caches to generate components.
 /turf/closed/wall/clockwork
 	name = "clockwork wall"
-	desc = "A huge chunk of warm metal. The clanging of machinery emanates from within."
+	desc = "Огромный кусок теплого металла. Звон механизмов исходит изнутри."
 	explosion_block = 5
 	hardness = 10
 	slicing_duration = 80
@@ -178,7 +178,7 @@
 /turf/closed/wall/ice
 	icon = 'icons/turf/walls/icedmetal_wall.dmi'
 	icon_state = "iced"
-	desc = "A wall covered in a thick sheet of ice."
+	desc = "Стена, покрытая толстым слоем льда."
 	canSmoothWith = null
 	hardness = 35
 	slicing_duration = 150 //welding through the ice+metal
@@ -186,7 +186,7 @@
 
 /turf/closed/wall/rust
 	name = "rusted wall"
-	desc = "A rusted metal wall."
+	desc = "Ржавая металлическая стена."
 	icon = 'icons/turf/walls/rusty_wall.dmi'
 	hardness = 45
 
@@ -195,7 +195,7 @@
 
 /turf/closed/wall/r_wall/rust
 	name = "rusted reinforced wall"
-	desc = "A huge chunk of rusted reinforced metal."
+	desc = "Огромный кусок ржавого армированного металла."
 	icon = 'icons/turf/walls/rusty_reinforced_wall.dmi'
 	hardness = 15
 
@@ -206,7 +206,7 @@
 
 /turf/closed/wall/mineral/bronze
 	name = "clockwork wall"
-	desc = "A huge chunk of bronze, decorated like gears and cogs."
+	desc = "Огромный кусок бронзы с узором из шестерёнок и зубчатых колёс."
 	icon = 'icons/turf/walls/clockwork_wall.dmi'
 	icon_state = "clockwork_wall"
 	sheet_type = /obj/item/stack/sheet/bronze
@@ -215,7 +215,7 @@
 
 /turf/closed/wall/rock
 	name = "reinforced rock"
-	desc = "It has metal struts that need to be welded away before it can be mined."
+	desc = "Прежде чем добывать эту породу, нужно срезать сваркой металлические распорки."
 	icon = 'modular_citadel/code/modules/festive/red_brick_wall.dmi'
 	icon_state = "red_brick"
 	base_icon_state = "red_brick"
@@ -225,7 +225,7 @@
 
 /turf/closed/wall/rock/porous
 	name = "reinforced porous rock"
-	desc = "This rock is filled with pockets of breathable air. It has metal struts to protect it from mining."
+	desc = "В этой породе есть полости с пригодным для дыхания воздухом. Металлические распорки защищают её от добычи."
 
 //yoo RED ROCK RED ROCK
 
@@ -246,7 +246,7 @@
 
 /turf/closed/mineral/random/stationside/asteroid/porus
 	name = "porous iron rock"
-	desc = "This rock is filled with pockets of breathable air."
+	desc = "Эта скала наполнена карманами пригодного для дыхания воздуха."
 	baseturfs = /turf/open/floor/plating/asteroid
 
 #define POROUS_STRUTS_MESSAGE_COOLDOWN (2 SECONDS)

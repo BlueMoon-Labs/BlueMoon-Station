@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/glazed_curd
 	name = "glazed curd"
-	desc = "A delicious and glazed curd."
+	desc = "Вкусный и глазированный сырок."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "glazed_curd"
 	var/ground_state = "glazed_curd"
@@ -22,7 +22,7 @@
 
 /obj/item/reagent_containers/food/snacks/glazed_curd/strawberry
 	name = "glazed curd"
-	desc = "A delicious and glazed curd."
+	desc = "Вкусный и глазированный сырок."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "glazed_curd_strawberry"
 	ground_state = "glazed_curd_strawberry"
@@ -33,7 +33,7 @@
 
 /obj/item/reagent_containers/food/snacks/shrimpbun
 	name = "shrimp bun"
-	desc = "A soft bun baked around a whole fried shrimp, its tail peeking out the end."
+	desc = "Мягкая булочка, запеченная вокруг целой жареной креветки, с торчащим из конца хвостом."
 	icon = 'modular_bluemoon/icons/obj/food/food.dmi'
 	icon_state = "shrimpbun"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/protein = 2, /datum/reagent/consumable/nutriment/vitamin = 2)

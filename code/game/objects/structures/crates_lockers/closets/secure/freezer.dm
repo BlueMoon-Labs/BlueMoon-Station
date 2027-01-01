@@ -43,7 +43,7 @@
 
 /obj/structure/closet/secure_closet/freezer/kitchen/maintenance
 	name = "maintenance refrigerator"
-	desc = "This refrigerator looks quite dusty, is there anything edible still inside?"
+	desc = "Этот холодильник выглядит довольно пыльным, есть ли внутри еще что-нибудь съедобное?"
 	req_access = list()
 
 /obj/structure/closet/secure_closet/freezer/kitchen/maintenance/PopulateContents()
@@ -96,7 +96,7 @@
 
 /obj/structure/closet/secure_closet/freezer/money
 	name = "freezer"
-	desc = "This contains cold hard cash."
+	desc = "Здесь содержатся холодные наличные."
 	req_access = list(ACCESS_VAULT)
 
 /obj/structure/closet/secure_closet/freezer/money/PopulateContents()
@@ -110,7 +110,7 @@
 
 /obj/structure/closet/secure_closet/freezer/cream_pie
 	name = "cream pie closet"
-	desc = "Contains pies filled with cream and/or custard, you sickos."
+	desc = "Содержит пироги со взбитыми сливками и/или заварным кремом, извращенцы."
 	req_access = list(ACCESS_THEATRE)
 
 /obj/structure/closet/secure_closet/freezer/cream_pie/PopulateContents()

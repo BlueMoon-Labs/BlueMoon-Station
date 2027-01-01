@@ -5,7 +5,7 @@
 
 /obj/machinery/computer/secure_data
 	name = "security records console"
-	desc = "Used to view and edit personnel's security records."
+	desc = "Используется для просмотра и редактирования досье сотрудников в базе службы безопасности."
 	icon_screen = "security"
 	icon_keyboard = "security_key"
 	req_one_access = list(ACCESS_SECURITY, ACCESS_FORENSICS_LOCKERS)
@@ -29,7 +29,7 @@
 
 /obj/machinery/computer/secure_data/laptop
 	name = "security laptop"
-	desc = "A cheap Nanotrasen security laptop, it functions as a security records console. It's bolted to the table."
+	desc = "Дешёвый ноутбук службы безопасности НаноТрейзен, работающий как консоль досье сотрудников. Прикручен к столу."
 	icon_state = "laptop"
 	icon_screen = "seclaptop"
 	icon_keyboard = "laptop_key"
@@ -816,7 +816,7 @@
 	printing = TRUE
 	sleep(20)
 	var/obj/item/photo/P = new/obj/item/photo(drop_location())
-	var/datum/picture/toEmbed = new(name = person_name, desc = "The photo on file for [person_name].", image = temp)
+	var/datum/picture/toEmbed = new(name = person_name, desc = "Фотография из личного дела [person_name].", image = temp)
 	P.set_picture(toEmbed, TRUE, TRUE)
 	P.pixel_x = rand(-10, 10)
 	P.pixel_y = rand(-10, 10)

@@ -1,6 +1,6 @@
 /obj/item/crowbar/makeshift
 	name = "Makeshift Crowbar"
-	desc = "It's just a slightly bent metal rod."
+	desc = "Это просто слегка изогнутый металлический стержень."
 	icon = 'modular_sand/icons/obj/tools.dmi'
 	icon_state = "crowbar"
 	toolspeed = 2.5

@@ -1,6 +1,6 @@
 /obj/item/flashlight
 	name = "flashlight"
-	desc = "A hand-held emergency light."
+	desc = "Ручной аварийный фонарь."
 	custom_price = PRICE_REALLY_CHEAP
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "flashlight"
@@ -209,7 +209,7 @@
 
 /obj/item/flashlight/pen
 	name = "penlight"
-	desc = "A pen-sized light, used by medical staff. It can also be used to create a hologram to alert people of incoming medical assistance."
+	desc = "Фонарик размером с ручку, используемый медицинским персоналом. Также позволяет создать голограмму, оповещающую людей о приближении медиков."
 	icon_state = "penlight"
 	item_state = ""
 	brightness_on = 2
@@ -237,7 +237,7 @@
 // see: [/datum/wound/burn/proc/uv()]
 /obj/item/flashlight/pen/paramedic
 	name = "paramedic penlight"
-	desc = "A high-powered UV penlight intended to help stave off infection in the field on serious burned patients. Probably really bad to look into."
+	desc = "Мощный УФ-фонарик размером с ручку для предотвращения инфекции у пациентов с тяжёлыми ожогами в полевых условиях. Смотреть прямо в него, вероятно, очень вредно."
 	icon_state = "penlight_surgical"
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_EARS
 	/// Our current UV cooldown
@@ -249,7 +249,7 @@
 
 /obj/effect/temp_visual/medical_holosign
 	name = "medical holosign"
-	desc = "A small holographic glow that indicates a medic is coming to treat a patient."
+	desc = "Небольшое голографическое свечение, указывающее, что к пациенту идёт медик."
 	icon_state = "medi_holo"
 	duration = 30
 
@@ -262,7 +262,7 @@
 
 /obj/item/flashlight/seclite
 	name = "seclite"
-	desc = "A robust flashlight used by security."
+	desc = "Прочный фонарик, используемый службой безопасности."
 	icon_state = "seclite"
 	item_state = "seclite"
 	lefthand_file = 'icons/mob/inhands/equipment/security_lefthand.dmi'
@@ -280,7 +280,7 @@
 // the desk lamps are a bit special
 /obj/item/flashlight/lamp
 	name = "desk lamp"
-	desc = "A desk lamp with an adjustable mount."
+	desc = "Настольная лампа с регулируемым креплением."
 	icon_state = "lamp"
 	item_state = "lamp"
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
@@ -298,7 +298,7 @@
 
 // green-shaded desk lamp
 /obj/item/flashlight/lamp/green
-	desc = "A classic green-shaded desk lamp."
+	desc = "Классическая настольная лампа с зелёным абажуром."
 	icon_state = "lampgreen"
 	item_state = "lampgreen"
 
@@ -313,7 +313,7 @@
 //Bananalamp
 /obj/item/flashlight/lamp/bananalamp
 	name = "banana lamp"
-	desc = "Only a clown would think to make a ghetto banana-shaped lamp. Even has a goofy pullstring."
+	desc = "Только клоуну придёт в голову сделать самодельную лампу в форме банана. Есть даже дурацкий шнурок выключателя."
 	icon_state = "bananalamp"
 	item_state = "bananalamp"
 
@@ -321,7 +321,7 @@
 
 /obj/item/flashlight/flare
 	name = "flare"
-	desc = "A red Nanotrasen issued flare. There are instructions on the side, it reads 'pull cord, make light'."
+	desc = "Красный фальшфейер производства НаноТрейзен. Сбоку есть инструкция: «Потяни за шнур — получи свет»."
 	w_class = WEIGHT_CLASS_SMALL
 	brightness_on = 7 // Pretty bright.
 	total_mass = 0.8
@@ -403,7 +403,7 @@
 
 /obj/item/flashlight/flare/torch
 	name = "torch"
-	desc = "A torch fashioned from some leaves and a log."
+	desc = "Факел, сделанный из листьев и бревна."
 	w_class = WEIGHT_CLASS_BULKY
 	brightness_on = 6 //When on were like a lantern
 	light_range = 6
@@ -423,7 +423,7 @@
 	item_state = "lantern"
 	lefthand_file = 'icons/mob/inhands/equipment/mining_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/mining_righthand.dmi'
-	desc = "A mining lantern."
+	desc = "Шахтерский фонарь."
 	brightness_on = 6	// luminosity when on
 	light_color = "#FFAA44"
 	flashlight_power = 0.8
@@ -435,19 +435,19 @@
 
 /obj/item/flashlight/lantern/heirloom_moth
 	name = "old lantern"
-	desc = "An old lantern that has seen plenty of use."
+	desc = "Старый фонарь, много раз использовавшийся."
 	light_range = 4
 
 /obj/item/flashlight/lantern/jade
 	name = "jade lantern"
-	desc = "An ornate, green lantern."
+	desc = "Богато украшенный зеленый фонарь."
 	color = LIGHT_COLOR_GREEN
 	light_color = LIGHT_COLOR_GREEN
 
 /obj/item/flashlight/slime
 	gender = PLURAL
 	name = "glowing slime extract"
-	desc = "Extract from a yellow slime. It emits a strong light when squeezed."
+	desc = "Экстракт жёлтого слайма. При сжатии он излучает яркий свет."
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "slime"
 	item_state = "slime"
@@ -520,7 +520,7 @@
 // but not similar enough to make it worth a refactor
 /obj/item/flashlight/glowstick
 	name = "glowstick"
-	desc = "A military-grade glowstick."
+	desc = "Светящаяся палочка военного образца."
 	custom_price = PRICE_CHEAP_AS_FREE
 	w_class = WEIGHT_CLASS_SMALL
 	brightness_on = 4
@@ -625,7 +625,7 @@
 
 /obj/item/flashlight/spotlight //invisible lighting source
 	name = "disco light"
-	desc = "Groovy..."
+	desc = "Круто..."
 	icon_state = null
 	light_system = COMPLEX_LIGHT // невидимый статический излучатель дискотеки, светом рулит джукбокс
 	light_color = null
@@ -645,7 +645,7 @@
 
 /obj/item/flashlight/flashdark
 	name = "flashdark"
-	desc = "A strange device manufactured with mysterious elements that somehow emits darkness. Or maybe it just sucks in light? Nobody knows for sure."
+	desc = "Странное устройство, изготовленное из загадочных элементов и каким-то образом излучающее тьму. А может быть, оно просто поглощает свет? Никто не знает наверняка."
 	icon_state = "flashdark"
 	item_state = "flashdark"
 	light_system = COMPLEX_LIGHT // негативный свет остаётся на корнер-системе (честное затемнение)
@@ -661,7 +661,7 @@
 
 /obj/item/flashlight/eyelight
 	name = "eyelight"
-	desc = "This shouldn't exist outside of someone's head, how are you seeing this?"
+	desc = "Это не должно существовать вне чьей-то головы, как вы это видите?"
 	light_system = COMPLEX_LIGHT // свет глаз: вторая волна конвертации, пока корнер-система
 	brightness_on = 10
 	item_flags = DROPDEL

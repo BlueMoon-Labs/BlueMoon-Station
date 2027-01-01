@@ -7,7 +7,7 @@
 
 /atom/movable/screen/alert/status_effect/shadow_mend
 	name = "Shadow Mend"
-	desc = "Shadowy energies wrap around your wounds, sealing them at a price. After healing, you will slowly lose health every three seconds for thirty seconds."
+	desc = "Теневые энергии окутывают ваши раны, запечатывая их дорогой ценой. После исцеления вы будете медленно терять здоровье каждые три секунды в течение тридцати секунд."
 	icon_state = "shadow_mend"
 
 /datum/status_effect/shadow_mend/on_apply()
@@ -33,7 +33,7 @@
 
 /atom/movable/screen/alert/status_effect/void_price
 	name = "Void Price"
-	desc = "Black tendrils cinch tightly against you, digging wicked barbs into your flesh."
+	desc = "Чёрные щупальца туго обвивают вас, вонзая в плоть жестокие шипы."
 	icon_state = "shadow_mend"
 
 /datum/status_effect/void_price/tick()
@@ -52,7 +52,7 @@
 
 /atom/movable/screen/alert/status_effect/vanguard
 	name = "Vanguard"
-	desc = "You're absorbing stuns aswell as quickly regenerating stamina, but be careful: 50% of stamina restored and 25% of stuns absorbed will affect you after this effect ends."
+	desc = "Вы поглощаете оглушения и быстро восстанавливаете выносливость, но будьте осторожны: после окончания эффекта вы потеряете 50% восстановленной выносливости и испытаете 25% поглощённого оглушения."
 	icon_state = "vanguard"
 	alerttooltipstyle = "clockcult"
 
@@ -62,10 +62,10 @@
 	if(istype(L)) //this is probably more safety than actually needed
 		var/vanguard = L.stun_absorption["vanguard"]
 		desc = initial(desc)
-		desc += "<br><b>[FLOOR(vanguard["stuns_absorbed"] * 0.1, 1)]</b> seconds of stuns held back.\
-		<br><b>[E.stamhealed]</b> stamina regenerated.\
-		[GLOB.ratvar_awakens ? "":"<br><b>[FLOOR(min(vanguard["stuns_absorbed"] * 0.025, 20), 1)]</b> seconds of stun will affect you.\
-		<br>You will incur <b>[E.stamhealed * 0.5]</b> staminaloss."]"
+		desc += "<br>Отложено оглушение на <b>[FLOOR(vanguard["stuns_absorbed"] * 0.1, 1)]</b> с.\
+		<br>Восстановлено выносливости: <b>[E.stamhealed]</b>.\
+		[GLOB.ratvar_awakens ? "":"<br>Вас оглушит на <b>[FLOOR(min(vanguard["stuns_absorbed"] * 0.025, 20), 1)]</b> с.\
+		<br>Вы потеряете <b>[E.stamhealed * 0.5]</b> выносливости."]"
 	..()
 
 /datum/status_effect/vanguard_shield/Destroy()
@@ -122,7 +122,7 @@
 
 /atom/movable/screen/alert/status_effect/inathneqs_endowment
 	name = "Inath-neq's Endowment"
-	desc = "Adrenaline courses through you as the Resonant Cogwheel's energy shields you from all harm!"
+	desc = "Адреналин пронзит вас, а энергия Резонансного Зубчатого Колеса защитит вас от любого вреда!"
 	icon_state = "inathneqs_endowment"
 	alerttooltipstyle = "clockcult"
 
@@ -159,7 +159,7 @@
 
 /atom/movable/screen/alert/status_effect/power_regen
 	name = "Power Regeneration"
-	desc = "You are quickly regenerating power!"
+	desc = "Ваш заряд быстро восстанавливается!"
 	icon_state = "power_regen"
 
 /datum/status_effect/cyborg_power_regen/tick()
@@ -179,16 +179,16 @@
 
 /atom/movable/screen/alert/status_effect/his_grace
 	name = "His Grace"
-	desc = "His Grace hungers, and you must feed Him."
+	desc = "Его Милость голодает, и вы должны накормить Его."
 	icon_state = "his_grace"
 	alerttooltipstyle = "hisgrace"
 
 /atom/movable/screen/alert/status_effect/his_grace/MouseEntered(location,control,params)
 	desc = initial(desc)
 	var/datum/status_effect/his_grace/HG = attached_effect
-	desc += "<br><font size=3><b>Current Bloodthirst: [HG.bloodlust]</b></font>\
-	<br>Becomes undroppable at <b>[HIS_GRACE_FAMISHED]</b>\
-	<br>Will consume you at <b>[HIS_GRACE_CONSUME_OWNER]</b>"
+	desc += "<br><font size=3><b>Текущая кровожадность: [HG.bloodlust]</b></font>\
+	<br>Нельзя выпустить из рук при кровожадности <b>[HIS_GRACE_FAMISHED]</b>\
+	<br>Поглотит вас при кровожадности <b>[HIS_GRACE_CONSUME_OWNER]</b>"
 	..()
 
 /datum/status_effect/his_grace/on_apply()
@@ -238,7 +238,7 @@
 
 /atom/movable/screen/alert/status_effect/wish_granters_gift
 	name = "Wish Granter's Immortality"
-	desc = "You are being resurrected!"
+	desc = "Вы воскрешаетесь!"
 	icon_state = "wish_granter"
 
 /datum/status_effect/cult_master
@@ -285,7 +285,7 @@
 
 /atom/movable/screen/alert/status_effect/blooddrunk
 	name = "Blood-Drunk"
-	desc = "You are drunk on blood! Your pulse thunders in your ears! Nothing can harm you!" //not true, and the item description mentions its actual effect
+	desc = "Вы пьяны от крови! Пульс гремит в ушах! Ничто не может причинить вам вреда!" //not true, and the item description mentions its actual effect
 	icon_state = "blooddrunk"
 
 /datum/status_effect/blooddrunk/on_apply()
@@ -456,7 +456,7 @@
 
 /atom/movable/screen/alert/status_effect/fleshmend
 	name = "Fleshmend"
-	desc = "Our wounds are rapidly healing. <i>This effect is prevented if we are on fire.</i>"
+	desc = "Наши раны быстро заживают. <i>Этот эффект предотвращается, если мы горим.</i>"
 	icon_state = "fleshmend"
 
 /datum/status_effect/exercised
@@ -525,7 +525,7 @@
 			healSnake.poison_type = pick(chems)
 			healSnake.name = "Asclepius's Snake"
 			healSnake.real_name = "Asclepius's Snake"
-			healSnake.desc = "A mystical snake previously trapped upon the Rod of Asclepius, now freed of its burden. Unlike the average snake, its bites contain chemicals with minor healing properties."
+			healSnake.desc = "Мистическая змея, ранее пойманная на Жезле Асклепия, теперь освободилась от своего бремени. В отличие от обычной змеи, ее укусы содержат химические вещества с незначительными целебными свойствами."
 			new /obj/effect/decal/cleanable/ash(owner.loc)
 			new /obj/item/rod_of_asclepius(owner.loc)
 			qdel(owner)
@@ -564,7 +564,7 @@
 
 /atom/movable/screen/alert/status_effect/regenerative_core
 	name = "Reinforcing Tendrils"
-	desc = "You can move faster than your broken body could normally handle!"
+	desc = "Вы можете двигаться быстрее, чем обычно может выдержать ваше сломанное тело!"
 	icon_state = "regenerative_core"
 	name = "Regenerative Core Tendrils"
 
@@ -605,7 +605,7 @@
 
 /atom/movable/screen/alert/status_effect/panacea
 	name = "Panacea"
-	desc = "We purge the impurities from our body."
+	desc = "Мы очищаем свое тело от шлаков."
 	icon_state = "panacea"
 
 // Changeling's anatomic panacea now in buff form. Directly fixes issues instead of injecting chems
@@ -855,17 +855,17 @@
 
 /atom/movable/screen/alert/status_effect/crucible_soul
 	name = "Blessing of Crucible Soul"
-	desc = "You phased through the reality, you are halfway to your final destination..."
+	desc = "Вы прошли через реальность, вы на полпути к конечному пункту назначения..."
 	icon_state = "crucible"
 
 /atom/movable/screen/alert/status_effect/duskndawn
 	name = "Blessing of Dusk and Dawn"
-	desc = "Many things hide beyond the horizon, with Owl's help i managed to slip past sun's guard and moon's watch."
+	desc = "Многое скрывается за горизонтом, с помощью Совы мне удалось проскользнуть мимо солнечной стражи и лунной стражи."
 	icon_state = "duskndawn"
 
 /atom/movable/screen/alert/status_effect/marshal
 	name = "Blessing of Wounded Soldier"
-	desc = "Some people seek power through redemption, one thing many people don't know is that battle is the ultimate redemption and wounds let you bask in eternal glory."
+	desc = "Некоторые люди ищут силы через искупление, но многие люди не знают одного: битва — это окончательное искупление, а раны позволяют насладиться вечной славой."
 	icon_state = "wounded_soldier"
 
 /datum/status_effect/terror/regeneration

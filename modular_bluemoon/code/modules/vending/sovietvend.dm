@@ -1,6 +1,6 @@
 /obj/machinery/vending/sovietvend
 	name = "KomradeVendtink"
-	desc = "Rodina-mat' zovyot!"
+	desc = "Родина-мать зовет!"
 	icon_state = "soviet"
 	vend_reply = "The fascist and capitalist svin'ya shall fall, komrade!"
 	product_slogans = "Качество, за которым стоит стоять в очереди!;Получи серп и молот!;Советский Союз превыше всего!;Буржуй, акстись!;Не балуй!!;Народы Мира не хотят повторения бедствий войны!;Вперёд на Запад!!"

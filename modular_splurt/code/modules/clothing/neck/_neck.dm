@@ -6,7 +6,7 @@
 
 /obj/item/clothing/neck/petcollar/locked/security
 	name = "security collar"
-	desc = "For when you need to show everyone who your pet belongs to."
+	desc = "Для тех случаев, когда вам нужно показать всем, кому принадлежит ваш питомец."
 	icon = 'modular_splurt/icons/obj/clothing/neck.dmi'
 	icon_state = "seccollar"
 	poly_states = 0
@@ -14,7 +14,7 @@
 
 /obj/item/clothing/neck/petcollar/spike
 	name = "Spiked Pet Collar"
-	desc = "A collar with spikes that look as sharp as your teeth. Doesn't seem very good for neck cuddles."
+	desc = "Ошейник с шипами, которые выглядят такими же острыми, как ваши зубы. Кажется, это не очень хорошо для обнимания шеи."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "collar_spik"
@@ -23,7 +23,7 @@
 
 /obj/item/clothing/neck/petcollar/locked/spike
 	name = "Spiked Pet Collar"
-	desc = "A collar with spikes that look as sharp as your teeth. Doesn't seem very good for neck cuddles."
+	desc = "Ошейник с шипами, которые выглядят такими же острыми, как ваши зубы. Кажется, это не очень хорошо для обнимания шеи."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "collar_spik"
@@ -31,7 +31,7 @@
 
 /obj/item/clothing/neck/petcollar/holo
 	name = "Holo-collar"
-	desc = "An expensive holo-collar for the modern day pet."
+	desc = "Дорогой голо-ошейник для современного питомца."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "collar_holo"
@@ -39,7 +39,7 @@
 
 /obj/item/clothing/neck/petcollar/locked/holo
 	name = "Holo-collar"
-	desc = "An expensive holo-collar for the modern day pet."
+	desc = "Дорогой голо-ошейник для современного питомца."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "collar_holo"
@@ -48,7 +48,7 @@
 
 /obj/item/clothing/neck/petcollar/casino
 	name = "Casino Collar"
-	desc = "A fancy collar whose neon hue neatly changes with time. Once probably used to mark living prizes, but it only seems to be a cool item now."
+	desc = "Необычный ошейник, неоновый оттенок которого плавно меняется со временем. Когда-то, вероятно, использовался для обозначения живых призов, но теперь, похоже, это просто крутой аксессуар."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "casinoslave"
@@ -56,7 +56,7 @@
 
 /obj/item/clothing/neck/petcollar/locked/casino
 	name = "Casino Collar"
-	desc = "A fancy collar whose neon hue neatly changes with time. Once probably used to mark living prizes."
+	desc = "Необычный ошейник, неоновый оттенок которого плавно меняется со временем. Когда-то, вероятно, использовался для обозначения живых призов."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "casinoslave_available"
@@ -72,7 +72,7 @@
 
 /obj/item/clothing/neck/petcollar/handmade
 	name = "handmade collar"
-	desc = "A collar made out of pliable material."
+	desc = "Ошейник из податливого материала."
 	icon = 'modular_splurt/icons/obj/clothing/neck/collars.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/neck.dmi'
 	icon_state = "collar_handmade"

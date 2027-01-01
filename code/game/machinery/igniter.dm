@@ -1,6 +1,6 @@
 /obj/machinery/igniter
 	name = "igniter"
-	desc = "It's useful for igniting plasma."
+	desc = "Это полезно для зажигания плазмы."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "igniter0"
 	plane = FLOOR_PLANE
@@ -57,7 +57,7 @@
 
 /obj/machinery/sparker
 	name = "mounted igniter"
-	desc = "A wall-mounted ignition device."
+	desc = "Настенное устройство зажигания."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "migniter"
 	resistance_flags = FIRE_PROOF

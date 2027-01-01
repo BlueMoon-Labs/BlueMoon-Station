@@ -1,6 +1,6 @@
 /obj/item/seeds/telriis
 	name = "pack of telriis seeds"
-	desc = "These seeds grow into telriis plants."
+	desc = "Из этих семян вырастают растения телрииса."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "telriis"
 	species = "telriis"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/telriis
 	seed = /obj/item/seeds/telriis
 	name = "telriis"
-	desc = "It's a little piece of telriis."
+	desc = "Это маленький кусочек телрииса."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "telriis"
 	filling_color = "#FF4500"

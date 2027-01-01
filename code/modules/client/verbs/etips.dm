@@ -1,6 +1,6 @@
 /client/verb/toggle_tips()
 	set name = "Toggle examine tooltips"
-	set desc = "Toggles examine hover-over tooltips"
+	set desc = "Включает или отключает подсказки с описанием при наведении курсора"
 	set category = "Preferences.Game"
 
 	prefs.enable_tips = !prefs.enable_tips
@@ -9,7 +9,7 @@
 
 /client/verb/change_tip_delay()
 	set name = "Set examine tooltip delay"
-	set desc = "Sets the delay in milliseconds before examine tooltips appear"
+	set desc = "Задаёт задержку в миллисекундах перед появлением подсказок с описанием."
 	set category = "Preferences.Game"
 
 	var/indelay = stripped_input(usr, "Enter the tooltip delay in milliseconds (default: 500)", "Enter tooltip delay", "", 10)
@@ -21,7 +21,7 @@
 
 /client/verb/toggle_hover_outline()
 	set name = "Toggle hover outline"
-	set desc = "Toggles hover-over item outline"
+	set desc = "Переключает контур элемента при наведении"
 	set category = "Preferences.Game"
 
 	prefs.outline_enabled = !prefs.outline_enabled

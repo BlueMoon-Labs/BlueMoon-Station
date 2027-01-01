@@ -40,7 +40,7 @@
 //Station blueprints!!!
 /obj/item/areaeditor/blueprints
 	name = "station blueprints"
-	desc = "Blueprints of the station. There is a \"Classified\" stamp and several coffee stains on it."
+	desc = "Чертежи станции. На них штамп \"Секретно\" и несколько кофейных пятен."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
 	fluffnotice = "Собственность Nanotrasen. Только для руководителей отделов. Хранить в защищённом месте."
@@ -218,7 +218,7 @@
 
 /obj/item/areaeditor/blueprints/cyborg
 	name = "station schematics"
-	desc = "A digital copy of the station blueprints stored in your memory."
+	desc = "Цифровая копия чертежей станции, хранящаяся в вашей памяти."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "blueprints"
 	fluffnotice = "Интеллектуальная собственность Nanotrasen. Только для инженерных киборгов. Удалить из памяти при покидании станции."

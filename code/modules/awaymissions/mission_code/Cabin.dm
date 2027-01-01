@@ -37,7 +37,7 @@
 
 /obj/structure/firepit
 	name = "firepit"
-	desc = "Warm and toasty."
+	desc = "Тепло и уютно."
 	icon = 'icons/obj/fireplace.dmi'
 	icon_state = "firepit-active"
 	density = FALSE
@@ -89,7 +89,7 @@
 
 /obj/machinery/recycler/lumbermill
 	name = "lumbermill saw"
-	desc = "Faster then the cartoons!"
+	desc = "Быстрее мультфильмов!"
 	obj_flags = CAN_BE_HIT | EMAGGED
 	item_recycle_sound = 'sound/weapons/chainsawhit.ogg'
 

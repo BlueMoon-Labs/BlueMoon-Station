@@ -42,7 +42,7 @@
 /area/mafia)
 "j" = (
 /turf/closed/wall/mineral/wood{
-	desc = "A door that goes nowhere. How kafkaesque.";
+	desc = "Дверь, ведущая в никуда. Как по-кафкиански.";
 	icon = 'icons/obj/doors/mineral_doors.dmi';
 	icon_state = "paperframe";
 	name = "Door"
@@ -69,7 +69,7 @@
 /area/mafia)
 "p" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"
@@ -102,7 +102,7 @@
 "B" = (
 /obj/structure/showcase{
 	density = 0;
-	desc = "Welp, only one way to recover your honour.";
+	desc = "Ну что ж, есть только один способ восстановить свою честь.";
 	icon = 'icons/obj/items_and_weapons.dmi';
 	icon_state = "katana";
 	name = "seppuku katana"

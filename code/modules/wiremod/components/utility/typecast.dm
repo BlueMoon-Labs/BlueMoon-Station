@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/typecast
 	display_name = "Typecast"
-	desc = "A component that casts a value to a type if it matches or outputs null."
+	desc = "Компонент, приводящий значение к выбранному типу, если оно ему соответствует; иначе выдаёт null."
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 
 	var/datum/port/input/option/typecast_options

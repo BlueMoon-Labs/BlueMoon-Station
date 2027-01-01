@@ -1,6 +1,6 @@
 /obj/item/storage/belt/slut
 	name = "slutcurity belt"
-	desc = "Holds a variety of gear for \"alternative\" peacekeeping."
+	desc = "Вмещает различное снаряжение для \"альтернативных\" миротворческих операций."
 	icon = 'modular_splurt/icons/obj/clothing/belts.dmi'
 	icon_state = "slutbelt"
 	item_state = "security"
@@ -34,7 +34,7 @@
 
 /obj/item/storage/belt/cummerbund
 	name = "cummerbund" //I swear to god if you people aren't mature enough to handle this I'm just gonna call it a sash.
-	desc = "A pleated sash that pairs well with a suit jacket."
+	desc = "Плиссированный пояс хорошо сочетается с пиджаком."
 	icon = 'modular_splurt/icons/obj/clothing/belts.dmi'
 	icon_state = "cummerbund"
 	item_state = "cummerbund"

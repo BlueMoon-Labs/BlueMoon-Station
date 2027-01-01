@@ -668,7 +668,7 @@
 							for(var/mob/M in seen)
 								to_chat(M, "<span class='notice'>[iconhtml] \The [my_atom]'s power is consumed in the reaction.</span>")
 								ME2.name = "used slime extract"
-								ME2.desc = "This extract has been used up."
+								ME2.desc = "Этот экстракт был израсходован."
 
 				selected_reaction.on_reaction(src, multiplier, special_react_result)
 				reaction_occurred = 1

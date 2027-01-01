@@ -2,7 +2,7 @@
 /client/verb/verify_in_discord()
 	set category = "OOC"
 	set name = "Link Discord Account"
-	set desc = "Verify your discord account with your BYOND account"
+	set desc = "Подтвердите свою учетную запись Discord с помощью учетной записи BYOND."
 
 	// Safety checks
 	if(!CONFIG_GET(flag/sql_enabled))

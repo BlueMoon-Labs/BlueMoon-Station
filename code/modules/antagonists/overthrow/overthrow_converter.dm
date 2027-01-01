@@ -1,6 +1,6 @@
 /obj/item/overthrow_converter // nearly equal to an implanter, as an object
 	name = "agent activation implant"
-	desc = "Wakes up syndicate sleeping agents."
+	desc = "Пробуждает спящих агентов синдиката."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "implanter1"
 	item_state = "syringe_0"

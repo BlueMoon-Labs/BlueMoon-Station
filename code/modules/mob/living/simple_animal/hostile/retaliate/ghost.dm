@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/ghost
 	name = "ghost"
-	desc = "A soul of the dead, spooky."
+	desc = "Душа мертвого, жуткая."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "ghost"
 	icon_living = "ghost"
@@ -72,7 +72,7 @@
 /// Weaker variant of ghosts. Meant to be summoned in swarms via the ectoplasmic anomaly and associated ghost portal.
 /mob/living/simple_animal/hostile/ghost/swarm
 	name = "vengeful spirit"
-	desc = "Back from the grave, and not happy about it."
+	desc = "Вернулся из могилы и не рад этому."
 	maxHealth = 30
 	health = 30
 	attack_verb_continuous = "smashes"

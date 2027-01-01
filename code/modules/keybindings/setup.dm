@@ -20,7 +20,7 @@
 
 /client/verb/fix_macros()
 	set name = "Fix Keybindings"
-	set desc = "Re-assert all your macros/keybindings."
+	set desc = "Заново применить все макросы и привязки клавиш."
 	set category = "OOC"
 	if(last_macro_fix > (world.time - 10 SECONDS))
 		to_chat(src, "<span class='warning'>It's been too long since the last reset. Wait a while.</span>")

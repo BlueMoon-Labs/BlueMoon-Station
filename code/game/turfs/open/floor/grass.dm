@@ -1,6 +1,6 @@
 /turf/open/misc/grass
 	name = "grass"
-	desc = "A patch of grass."
+	desc = "Клочок травы."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "grass0"
 	base_icon_state = "grass"

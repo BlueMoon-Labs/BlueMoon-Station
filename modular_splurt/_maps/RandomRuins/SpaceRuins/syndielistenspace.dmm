@@ -836,7 +836,7 @@
 	anchored = 1
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'DANGER: SELF DESTRUCT DEVICE'.";
+	desc = "Предупреждающий знак с надписью «ОПАСНОСТЬ: УСТРОЙСТВО САМОУНИЧТОЖЕНИЯ».";
 	name = "DANGER: SELF DESTRUCT DEVICE";
 	pixel_x = 32
 	},

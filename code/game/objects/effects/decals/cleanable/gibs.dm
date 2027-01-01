@@ -1,6 +1,6 @@
 /obj/effect/decal/cleanable/blood/gibs
 	name = "gibs"
-	desc = "They look bloody and gruesome."
+	desc = "Они выглядят кровавыми и ужасными."
 	icon_state = "gibbl5"
 	layer = LOW_OBJ_LAYER
 	blend_mode = BLEND_DEFAULT
@@ -92,7 +92,7 @@
 
 /obj/effect/decal/cleanable/blood/gibs/old
 	name = "old rotting gibs"
-	desc = "Space Jesus, why didn't anyone clean this up?  It smells terrible."
+	desc = "Господи, почему никто это не убрал?  Пахнет ужасно."
 	bloodiness = 0
 	dried = TRUE
 
@@ -104,7 +104,7 @@
 
 /obj/effect/decal/cleanable/blood/drip
 	name = "drips of blood"
-	desc = "It's gooey."
+	desc = "Это липко."
 	icon_state = "1"
 	random_icon_states = list("drip1","drip2","drip3","drip4","drip5")
 	bloodiness = 0
@@ -166,7 +166,7 @@
 
 // Slime Gibs
 /obj/effect/decal/cleanable/blood/gibs/slime
-	desc = "They look gooey and gruesome."
+	desc = "Они выглядят липкими и ужасными."
 	gibs_reagent_id = /datum/reagent/liquidgibs/slime
 	gibs_bloodtype = "GEL"
 
@@ -209,7 +209,7 @@
 	random_icon_states = list("gibmid1", "gibmid2", "gibmid3")
 
 /obj/effect/decal/cleanable/blood/gibs/synth
-	desc = "They look sludgy and disgusting."
+	desc = "Они выглядят грязно и отвратительно."
 	gibs_reagent_id = /datum/reagent/liquidgibs/synth
 	gibs_bloodtype = "SY"
 
@@ -223,7 +223,7 @@
 
 //IPCs
 /obj/effect/decal/cleanable/blood/gibs/ipc
-	desc = "They look sharp yet oozing."
+	desc = "Они выглядят острыми, но сочащимися."
 	body_colors = "00ff00"
 	gibs_reagent_id = /datum/reagent/liquidgibs/oil
 	gibs_bloodtype = "HF"

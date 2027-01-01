@@ -53,7 +53,7 @@
 
 /obj/machinery/bsa/back
 	name = "Bluespace Artillery Generator"
-	desc = "Generates cannon pulse. Needs to be linked with a fusor."
+	desc = "Генерирует пушечный импульс. Необходимо соединить с фьюзором."
 	icon_state = "power_box"
 
 /obj/machinery/bsa/back/multitool_act(mob/living/user, obj/item/I)
@@ -66,7 +66,7 @@
 
 /obj/machinery/bsa/front
 	name = "Bluespace Artillery Bore"
-	desc = "Do not stand in front of cannon during operation. Needs to be linked with a fusor."
+	desc = "Не стойте перед пушкой во время работы. Необходимо соединить с фьюзором."
 	icon_state = "emitter_center"
 
 /obj/machinery/bsa/front/multitool_act(mob/living/user, obj/item/I)
@@ -143,7 +143,7 @@
 
 /obj/machinery/bsa/full
 	name = "Bluespace Artillery"
-	desc = "Long range bluespace artillery. Modular: blast power scales with energy fed into the capacitors."
+	desc = "Дальнобойная блюспейс-артиллерия. Модульность: мощность взрыва зависит от энергии, подаваемой в конденсаторы."
 	icon = 'icons/obj/lavaland/cannon.dmi'
 	icon_state = "orbital_cannon1"
 	use_power = NO_POWER_USE

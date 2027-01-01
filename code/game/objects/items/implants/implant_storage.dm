@@ -1,6 +1,6 @@
 /obj/item/implant/storage
 	name = "storage implant"
-	desc = "Stores up to two big items in a bluespace pocket."
+	desc = "Вмещает до двух крупных вещей в блюспейс-карман."
 	icon_state = "storage"
 	implant_color = "r"
 	var/max_slot_stacking = 4
@@ -38,7 +38,7 @@
 	name = "internal bluespace pocket"
 	icon_state = "pillbox"
 	w_class = WEIGHT_CLASS_TINY
-	desc = "A tiny yet spacious pocket, usually found implanted inside sneaky syndicate agents and nowhere else."
+	desc = "Крошечный, но вместительный карман, который обычно можно обнаружить лишь внутри скрытных агентов Синдиката."
 	component_type = /datum/component/storage/concrete/implant
 	resistance_flags = INDESTRUCTIBLE //A bomb!
 

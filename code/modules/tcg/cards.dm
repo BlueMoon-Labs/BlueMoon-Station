@@ -5,7 +5,7 @@
 
 /datum/tcg_card
 	var/name = "Stupid Coder"
-	var/desc = "A coder that fucked up this card. Report if you see this."
+	var/desc = "Программист накосячил с этой картой. Сообщите, если увидите это."
 	var/rules = "Tap this card. It will ahelp itself"
 	var/icon_state = "cardback"
 	var/pack = 'icons/obj/tcg/pack_1.dmi'
@@ -63,7 +63,7 @@
 
 /obj/item/tcg_card
 	name = "TCG card"
-	desc = "A flipped TCG-branded card."
+	desc = "Перевернутая карта с логотипом TCG."
 	icon_state = "cardback"
 	icon = 'icons/obj/tcg/pack_1.dmi'
 
@@ -151,7 +151,7 @@
 			if(flipped)
 				icon_state = "cardback"
 				name = "TCG card"
-				desc = "A flipped TCG-branded card."
+				desc = "Перевернутая карта с логотипом TCG."
 			else
 				name = card_datum.name
 				desc = card_datum.desc
@@ -234,7 +234,7 @@
 
 /obj/item/cardpack
 	name = "Trading Card Pack: Coder"
-	desc = "Contains six complete fuckups by the coders. Report this on github please!"
+	desc = "Содержит шесть полных косяков программистов. Пожалуйста, сообщите об этом на GitHub!"
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "cardpack"
 	w_class = WEIGHT_CLASS_TINY
@@ -265,14 +265,14 @@
 
 /obj/item/cardpack/series_one
 	name = "Trading Card Pack: 2560 Core Set"
-	desc = "Contains six cards of varying rarity from the 2560 Core Set. Collect them all!"
+	desc = "Содержит шесть карт различной редкости из Базового набора 2560. Соберите их все!"
 	icon_state = "cardpack"
 	series = list(/datum/tcg_card/pack_1, /datum/tcg_card/exodia)
 	contains_coin = 10
 
 /obj/item/cardpack/syndicate //More cards. Perfect stuff for gaming gang
 	name = "Trading Card Pack: Nuclear Danger"
-	desc = "Contains twelve cards of varying rarity from 2560 Core Set and 2560 Nuclear Danger. This pack was stamped by Waffle Co."
+	desc = "Содержит двенадцать карт разной редкости из 2560 Core Set и 2560 Nuclear Danger. Эта пачка была проштампована Waffle Co."
 	icon_state = "cardpack_syndicate"
 	series = list(/datum/tcg_card/pack_1, /datum/tcg_card/pack_nuclear)
 	contains_coin = 100
@@ -349,7 +349,7 @@
 
 /obj/item/coin/thunderdome
 	name = "Thunderdome Flipper"
-	desc = "A Thunderdome TCG flipper, for deciding who gets to go first. Also conveniently acts as a counter, for various purposes."
+	desc = "Жетон Thunderdome TCG для определения первого хода подбрасыванием. Также служит удобным счётчиком для разных целей."
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "coin_nanotrasen"
 	custom_materials = list(/datum/material/plastic = 400)
@@ -370,7 +370,7 @@
 
 /obj/item/tcgcard_deck
 	name = "Trading Card Pile"
-	desc = "A stack of TCG cards."
+	desc = "Стопка карт TCG."
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "deck_up"
 
@@ -498,7 +498,7 @@
 
 /obj/item/tcgcard_hand
 	name = "Trading Card Hand"
-	desc = "A hand full of TCG cards."
+	desc = "Карты TCG на руке."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "nothing"
 	w_class = WEIGHT_CLASS_TINY
@@ -552,7 +552,7 @@
 
 /obj/item/tcgcard_binder
 	name = "Trading Card Binder"
-	desc = "A TCG-branded card binder, specifically for your infinite collection of TCG cards!"
+	desc = "Папка для карточек с логотипом TCG, специально для вашей бесконечной коллекции карточек TCG!"
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "binder"
 	w_class = WEIGHT_CLASS_SMALL
@@ -680,7 +680,7 @@
 
 /obj/item/paper/tcg_rules
 	name = "TCG Rulebook"
-	desc = "A small rulebook containing a starter guide for TCG."
+	desc = "Небольшая книга правил, содержащая руководство для начинающих по ККИ."
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "deck_low"
 	w_class = WEIGHT_CLASS_TINY
@@ -770,7 +770,7 @@
 
 /obj/item/cardboard_card
 	name = "cardboard card cutout"
-	desc = "A small piece of cardboard shaped as a TCG card."
+	desc = "Небольшой кусок картона в форме карты TCG."
 	icon = 'icons/obj/tcg/misc.dmi'
 	icon_state = "template"
 

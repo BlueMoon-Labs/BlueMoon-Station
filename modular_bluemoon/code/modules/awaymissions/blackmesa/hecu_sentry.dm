@@ -1,6 +1,6 @@
 /obj/item/hecusentry
 	name = "HECU Sentry Gun (Folded)"
-	desc = "A compact, folded HECU sentry gun. Use a wrench to deploy it."
+	desc = "Компактная сложенная турель HECU. Используйте гаечный ключ, чтобы развернуть её."
 	icon = 'modular_bluemoon/icons/obj/urbanism/hecusentry.dmi'
 	icon_state = "sentry_notd"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -25,12 +25,12 @@
 
 /obj/item/hecusentry/infected
 	name = "HECU Infected Sentry Gun (Folded)"
-	desc = "A compact, folded HECU sentry configured to target infected only. Use a wrench to deploy it."
+	desc = "Компактная сложенная турель HECU, настроенная стрелять только по заражённым. Используйте гаечный ключ, чтобы развернуть её."
 	deployed_turret_type = /obj/machinery/porta_turret/hecu/infected
 
 /obj/machinery/porta_turret/hecu
 	name = "HECU Sentry Gun"
-	desc = "An automated sentry gun used by the HECU. It has a high fire rate and low damage."
+	desc = "Автоматическая турель, используемая HECU. Имеет высокую скорострельность и низкий урон."
 	icon = 'modular_bluemoon/icons/obj/urbanism/hecusentry.dmi'
 	icon_state = "sentry_on"
 	base_icon_state = "sentry"
@@ -138,7 +138,7 @@
 
 /obj/machinery/porta_turret/hecu/infected
 	name = "HECU Infected Sentry Gun"
-	desc = "A HECU automated sentry configured to target infected and their subtypes, leaving ordinary players alone."
+	desc = "Автоматическая турель HECU, настроенная стрелять по заражённым и их подтипам, не трогая обычных игроков."
 	lethal_projectile = /obj/item/projectile/bullet/c10mm/hecu/infected
 	turret_flags = 0
 	folded_item_type = /obj/item/hecusentry/infected
@@ -229,7 +229,7 @@
 
 /obj/item/hecusentry_remote
 	name = "HECU Sentry Remote"
-	desc = "A remote control for HECU sentry guns. Use on a sentry to link it."
+	desc = "Пульт дистанционного управления турелями HECU. Используйте его на турели для привязки."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "gangtool-syndie"
 	var/list/obj/machinery/porta_turret/hecu/linked_sentries = list()
@@ -284,7 +284,7 @@
 
 /obj/item/hecusentry_remote/infected
 	name = "HECU Infected Sentry Remote"
-	desc = "A dedicated remote for linking and toggling HECU sentries configured to target infected."
+	desc = "Специальный пульт для привязки, включения и выключения турелей HECU, настроенных стрелять по заражённым."
 
 /obj/item/hecusentry_remote/proc/on_sentry_qdeleting(datum/source, forced)
 	SIGNAL_HANDLER

@@ -10,13 +10,13 @@
 
 /obj/item/modkit/pomogator_kit
 	name = "Pomogator Modification Kit"
-	desc = "A modkit for making a default backpack into a Pomogator."
+	desc = "Модкит для превращения стандартного рюкзака в Помогатора."
 	product = /obj/item/storage/backpack/pomogator
 	fromitem = list(/obj/item/storage/backpack)
 
 /obj/item/storage/backpack/pomogator
 	name = "Pomogator"
-	desc = "It's a satchel that holds fixie tools and other things."
+	desc = "Сумка для инструментов фиксиков и прочих вещей."
 	icon_state = "pomogator"
 	item_state = "pomogator"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
@@ -26,7 +26,7 @@
 
 /obj/item/modkit/sponge_kit
 	name = "Sponge Vloes Modification Kit"
-	desc = "A modkit for making a default boxing gloves into a yellow gloves."
+	desc = "Набор модификации для превращения обычных боксёрских перчаток в жёлтые."
 	product = /obj/item/clothing/gloves/boxing/sponge
 	fromitem = list(/obj/item/clothing/gloves/boxing, /obj/item/clothing/gloves/boxing/blue, /obj/item/clothing/gloves/boxing/green)
 
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/glasses/shiro
 	name = "Shiro's Sunglasses"
-	desc = "These silver aviators belong to Shiro Silverhand."
+	desc = "Эти серебряные авиаторы принадлежат Широ Сильверхэнду."
 	icon_state = "shiro"
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
@@ -159,7 +159,7 @@
 
 /obj/item/clothing/accessory/dogtag
 	name = "Dog tag"
-	desc = "The first tag indicates personal number - AG-003288 and affiliation with the AC mercenaries.  The second tag contains the first and last name - Althea Gantia, along with the blood type."
+	desc = "На первом жетоне указаны личный номер — AG-003288 — и принадлежность к наёмникам AC. На втором — имя и фамилия, Алтея Гантия, а также группа крови."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	slot_flags = ITEM_SLOT_NECK
@@ -170,7 +170,7 @@
 
 /obj/item/clothing/neck/tie/pendantcape
 	name = "Corvus Pendant"
-	desc = "Ravens in black with eyes so keen, steal pendants bright with silver sheen."
+	desc = "Вороны в черном с такими проницательными глазами крадут подвески, сверкающие серебряным блеском."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/neck.dmi'
 	icon_state = "cp" //Сделано специально, человек попросил защиту от хамелионки.
@@ -190,7 +190,7 @@
 
 /obj/item/clothing/neck/tie/f_haori
 	name = "Flaming Haori"
-	desc = "A white haori with a flaming pattern on the end. It seems to radiate heat and energy."
+	desc = "Белое хаори с узором пламени по краю. Кажется, оно излучает тепло и энергию."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "f_haori"
@@ -200,7 +200,7 @@
 
 /obj/item/clothing/neck/tie/oftok
 	name = "Holographical Token"
-	desc = "A strange holographic token made of strong material to mark something."
+	desc = "Странный голографический жетон, сделанный из прочного материала и обозначающий что-то."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "oftok"
@@ -223,7 +223,7 @@
 
 /obj/item/clothing/gloves/fingerless/monolith_gloves
 	name = "Monolith gloves"
-	desc = "The gloves of the jumpsuit Granite M1 from the Monolith group, the manufacturer is unknown."
+	desc = "Перчатки от комбинезона «Гранит М1» группировки «Монолит». Производитель неизвестен."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	icon_state = "monolithgloves"
@@ -231,7 +231,7 @@
 
 /obj/item/clothing/gloves/SATT_gloves
 	name = "SATT gloves"
-	desc = "High-quality clothes made of a mixture of fleece and cotton. The logo in the form of an eagle and the caption of the Strategic Assault Tactical Team are visible on the tag. If you inhale the smell, you can smell the slices of a war crime."
+	desc = "Качественная одежда из смеси флиса и хлопка. На бирке — эмблема орла и надпись «Стратегическая штурмовая тактическая группа». Если принюхаться, можно уловить нотки военных преступлений."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	icon_state = "SATTgloves"
@@ -239,7 +239,7 @@
 
 /obj/item/clothing/gloves/fingerless/SATT_gloves_finger
 	name = "Fingerless SATT gloves"
-	desc = "High-quality clothes made of a mixture of fleece and cotton. The logo in the form of an eagle and the caption of the Strategic Assault Tactical Team are visible on the tag. If you inhale the smell, you can smell the slices of a war crime."
+	desc = "Качественная одежда из смеси флиса и хлопка. На бирке — эмблема орла и надпись «Стратегическая штурмовая тактическая группа». Если принюхаться, можно уловить нотки военных преступлений."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	icon_state = "SATTgloves_fingerless"
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/shoes/jackboots/SATT_jackboots
 	name = "SATT jackboots"
-	desc = "High-quality clothes made of a mixture of fleece and cotton. The logo in the form of an eagle and the caption of the Strategic Assault Tactical Team are visible on the tag. If you inhale the smell, you can smell the slices of a war crime."
+	desc = "Качественная одежда из смеси флиса и хлопка. На бирке — эмблема орла и надпись «Стратегическая штурмовая тактическая группа». Если принюхаться, можно уловить нотки военных преступлений."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/shoes.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/shoes.dmi'
 	icon_state = "SATTjackboots"
@@ -267,7 +267,7 @@
 
 /obj/item/storage/belt/scabbard
 	name = "Scabbard for a officer's cleaver"
-	desc = "The special scabbard is well suited for the officer's cleaver issued to high-ranking Adler officers and their officials. You could call it superfluous, it is made of the skin of some rare creature and perhaps even intelligent, the scabbard itself is attached to the belt in the belt area at the back for the convenience of sharply removing the blade and striking, which is taught to officers when they learn how to use this specialized cleaver. For ordinary people, they are inconvenient and difficult to use."
+	desc = "Специальные ножны для офицерского тесака, выдаваемого высокопоставленным офицерам и чиновникам Адлера. Их можно назвать излишеством: они сделаны из кожи редкого, а возможно, даже разумного существа. Ножны крепятся к поясу сзади, позволяя стремительно извлечь клинок и нанести удар — этому приёму офицеров обучают при освоении специализированного тесака. Для обычных людей они неудобны и сложны в использовании."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/belts.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/belt.dmi'
 	icon_state = "scabbard"
@@ -295,7 +295,7 @@
 
 /obj/item/clothing/neck/tie/shoulder_coat
 	name = "Officer's shoulder coat"
-	desc = "The officer's raincoat is also usually worn by Adler's officers as an additional identification mark, it is made of nanofibers of light fabric, it is usually given to officers who have passed advanced training and have at least the second rank in the hierarchy of officers. For officials and senior officers, it is usually not used since their rank is much higher. But for tactical designation in the officer corps, it is necessary to wear. Even a second-rank officer can already give full orders to a first-rank officer, despite the small gap in ranks. White stripes can also be applied to the cloak as a rank identifier, but this practice is usually used only in regular forces."
+	desc = "Офицеры Адлера обычно носят этот плащ как дополнительный опознавательный знак. Он изготовлен из лёгкой нановолоконной ткани и выдаётся после повышения квалификации офицерам не ниже второго ранга. Чиновники и старшие офицеры обычно его не носят, поскольку их ранг значительно выше. Однако для тактического обозначения принадлежности к офицерскому корпусу носить плащ необходимо. Даже офицер второго ранга вправе отдавать полноценные приказы офицеру первого ранга, несмотря на небольшую разницу в званиях. На плащ также могут наносить белые полосы для обозначения звания, но обычно это практикуют лишь в регулярных войсках."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "shoulder_coat"
@@ -303,7 +303,7 @@
 
 /obj/item/clothing/underwear/socks/savannah_piercing
 	name = "piercings and bracers"
-	desc = "A gold piercings and bracers."
+	desc = "Золотой пирсинг и наручи."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "pier"
@@ -334,7 +334,7 @@
 
 /obj/item/clothing/neck/tie/hahun_cape
 	name = "Praxil Mk.6"
-	desc = "A cape that awarded to trusted agents of Syndicate, pleasant to the touch and look very stylish, doesn't even restrict movement"
+	desc = "Накидка, которой награждают доверенных агентов Синдиката. Приятна на ощупь, выглядит очень стильно и даже не стесняет движений."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/accessories_left.dmi'
@@ -354,7 +354,7 @@
 
 /obj/item/clothing/gloves/color/latex/nitrile/hahun_eidolon
 	name = "Eidolon's gloves"
-	desc = "Medical gloves with Eidolon Corporation markings, have a built-in computer with information, that tied with medical scan and huds. Have distinctive red-green coloring."
+	desc = "Медицинские перчатки с маркировкой корпорации Eidolon и встроенным компьютером, связанным с медицинским сканером и проекционными интерфейсами. Имеют характерную красно-зелёную окраску."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
@@ -411,14 +411,14 @@
 
 /obj/item/modkit/hahun_eidolon_nitrile
 	name = "Eidolon medical gloves Kit"
-	desc = "A modkit for making a nitrile gloves into a Eidolon's gloves."
+	desc = "Модкомплект для превращения нитриловых перчаток в перчатки Эйдолона."
 	product = /obj/item/clothing/gloves/color/latex/nitrile/hahun_eidolon
 	fromitem = list(/obj/item/clothing/gloves/color/latex/nitrile)
 
 /obj/item/clothing/gloves/color/yellow/hahun_eidolon
 	name = "Eidolon engineering gloves"
-	desc = "Engineering gloves with Eidolon Corporation markings, have a built-in computer with information, \
-			that tied with wire scan and meson huds. Have distinctive red-black coloring"
+	desc = "Инженерные перчатки с маркировкой корпорации «Эйдолон» и встроенным компьютером, \
+			связанным со сканером проводки и мезонным интерфейсом. Имеют характерную красно-чёрную окраску."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/gloves.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/gloves.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/icons/mob/inhands/clothing_left.dmi'
@@ -428,7 +428,7 @@
 
 /obj/item/modkit/hahun_eidolon_isulated
 	name = "Eidolon engineering gloves Kit"
-	desc = "A modkit for making a Insulated Gloves into a Eidolon engineering gloves."
+	desc = "Модкомплект для превращения изоляционных перчаток в инженерные перчатки Эйдолона."
 	product = /obj/item/clothing/gloves/color/yellow/hahun_eidolon
 	fromitem = list(/obj/item/clothing/gloves/color/yellow)
 
@@ -440,7 +440,7 @@
 
 /obj/item/storage/belt/military/srt_chesrig
 	name = "SRT Bluerock chest-rig"
-	desc = "A custom-made chest rig for wearing on top of body armor in CQC operations. Sturdy and versatile, it features both MOLLE and ALICE attachment systems. Seems like it already has old-fashioned holster attached to it."
+	desc = "Изготовленный на заказ нагрудный разгрузочный жилет для ношения поверх брони в операциях ближнего боя. Прочный и универсальный, оснащён системами крепления MOLLE и ALICE. Похоже, к нему уже прикреплена старомодная кобура."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "srt_chestrig"
@@ -452,21 +452,21 @@
 	name = "Banner of the Irellia"
 	icon = 'modular_bluemoon/fluffs/icons/obj/accessories.dmi'
 	icon_state = "banner-irellia"
-	desc = "Banner of the Irellia"
+	desc = "Знамя Иреллии"
 	inspiration_available = FALSE
 
 /obj/item/banner/rohai
 	name = "Banner of the Rohai empire"
 	icon = 'modular_bluemoon/fluffs/icons/obj/accessories.dmi'
 	icon_state = "banner-rohai"
-	desc = "Banner of the Rohai empire"
+	desc = "Знамя империи Рохай"
 	inspiration_available = FALSE
 
 /obj/item/banner/norn
 	name = "Banner of kingdom Norn"
 	icon = 'modular_bluemoon/fluffs/icons/obj/accessories.dmi'
 	icon_state = "banner-norn"
-	desc = "Banner of kingdom Norn"
+	desc = "Знамя королевства Норн"
 	inspiration_available = FALSE
 
 //////////////////////// БАНЕРЫ
@@ -474,7 +474,7 @@
 
 /obj/item/storage/box/fall_out_kit
 	name = "Ranger kit"
-	desc = "Military box that contains a full kit of Ranger uniform."
+	desc = "Военная коробка, содержащая полный комплект униформы рейнджера."
 	icon_state = "ammobox"
 
 /obj/item/storage/box/fall_out_kit/PopulateContents()
@@ -499,7 +499,7 @@
 
 /obj/item/clothing/glasses/cover/infovisor
 	name = "infovisor"
-	desc = "A standard old-generation visor that allows you to quickly survey the area."
+	desc = "Стандартный визор старого поколения, позволяющий быстро обследовать местность."
 	can_switch_eye = FALSE
 	icon_state = "visor"
 	item_state = "visor"
@@ -525,7 +525,7 @@
 
 /obj/item/storage/box/wypmcbox
 	name = "Arctic PMC kit"
-	desc = "Military box that contains a full kit of Arctic PMC."
+	desc = "Военный ящик с полным комплектом снаряжения ЧВК Arctic."
 	icon_state = "ammobox"
 
 /obj/item/storage/box/wypmcbox/PopulateContents()
@@ -537,7 +537,7 @@
 
 /obj/item/clothing/neck/tie/sawwr_coat
 	name = "Dark Amber"
-	desc = "A practical cloak, crafted in deep black tones with amber-gold accents, appearing austere yet somehow clumsy. The unusual combination of details creates the impression of a garment assembled for convenience rather than beauty."
+	desc = "Практичный плащ, выполненный в глубоких черных тонах с янтарно-золотыми акцентами, выглядит строгим, но несколько неуклюжим. Необычное сочетание деталей создает впечатление предмета одежды, собранного для удобства, а не для красоты."
 	icon = 'modular_bluemoon/fluffs/icons/obj/clothing/accessories.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/icons/mob/clothing/accessories.dmi'
 	icon_state = "sawwr_coat"

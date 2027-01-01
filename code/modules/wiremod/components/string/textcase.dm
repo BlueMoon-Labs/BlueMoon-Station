@@ -8,7 +8,7 @@
  */
 /obj/item/circuit_component/textcase
 	display_name = "Text Case"
-	desc = "A component that makes its input uppercase or lowercase."
+	desc = "Компонент, который преобразует вводимые данные в верхний или нижний регистр."
 
 	var/datum/port/input/option/textcase_options
 

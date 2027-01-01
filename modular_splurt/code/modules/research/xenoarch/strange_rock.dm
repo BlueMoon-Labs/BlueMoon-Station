@@ -1,7 +1,7 @@
 /obj/item/strangerock
 	icon = 'modular_splurt/code/modules/research/xenoarch/fossil_and_artifact.dmi'
 	name = "strange rock"
-	desc = "This is a strange rock, it appears to have a relic encased."
+	desc = "Странный камень. Похоже, внутри заключена реликвия."
 	icon_state = "strange"
 	item_state = "strange"
 

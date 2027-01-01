@@ -1,6 +1,6 @@
 /obj/item/melee/touch_attack
 	name = "\improper outstretched hand"
-	desc = "High Five?"
+	desc = "Дай пять?"
 	var/catchphrase = "High Five!"
 	var/on_use_sound = null
 	var/obj/effect/proc_holder/spell/targeted/touch/attached_spell
@@ -66,7 +66,7 @@
 
 /obj/item/melee/touch_attack/disintegrate
 	name = "\improper disintegrating touch"
-	desc = "This hand of mine glows with an awesome power!"
+	desc = "Эта моя рука светится удивительной силой!"
 	catchphrase = "EI NATH!!"
 	on_use_sound = 'sound/magic/disintegrate.ogg'
 	icon_state = "disintegrate"
@@ -95,7 +95,7 @@
 
 /obj/item/melee/touch_attack/alive_bones
 	name = "\improper alive bones touch"
-	desc = "This hand of mine glows with an awesome power!"
+	desc = "Эта моя рука светится удивительной силой!"
 	catchphrase = "EI NECR!!"
 	on_use_sound = 'sound/magic/Mutate.ogg'
 	icon_state = "necrohand"
@@ -174,7 +174,7 @@
 
 /obj/item/melee/touch_attack/fleshtostone
 	name = "\improper petrifying touch"
-	desc = "That's the bottom line, because flesh to stone said so!"
+	desc = "И на этом точка, потому что так велит «Плоть в камень»!"
 	catchphrase = "STAUN EI!!"
 	on_use_sound = 'sound/magic/fleshtostone.ogg'
 	icon_state = "fleshtostone"
@@ -194,7 +194,7 @@
 
 /obj/item/melee/touch_attack/nuclearfist
 	name = "\improper PURE MANLINESS"
-	desc = "SHOW THEM RAW POWER"
+	desc = "ПОКАЖИТЕ ИМ НЕОБУЗДАННУЮ МОЩЬ"
 	catchphrase = "I CAST FIST!"
 	on_use_sound = 'sound/weapons/nuclear_fist.ogg'
 	icon_state = "disintegrate"
@@ -226,7 +226,7 @@
 
 /obj/item/melee/touch_attack/megahonk
 	name = "\improper honkmother's blessing"
-	desc = "You've got a feeling they won't be laughing after this one. Honk honk."
+	desc = "Чувствуете, что после этого им будет не до смеха. Хонк-хонк."
 	catchphrase = "HONKDOOOOUKEN!"
 	on_use_sound = 'sound/items/airhorn.ogg'
 	icon = 'icons/mecha/mecha_equipment.dmi'
@@ -263,7 +263,7 @@
 
 /obj/item/melee/touch_attack/bspie
 	name = "\improper bluespace pie"
-	desc = "A thing you can barely comprehend as you hold it in your hand. You're fairly sure you could fit an entire body inside."
+	desc = "Вещь, которую вы едва можете понять, держа ее в руке. Вы вполне уверены, что сможете поместить внутрь целое тело."
 	on_use_sound = 'sound/magic/demon_consume.ogg'
 	icon = 'icons/obj/food/piecake.dmi'
 	icon_state = "frostypie"

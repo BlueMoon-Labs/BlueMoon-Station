@@ -9,7 +9,7 @@
 
 /obj/structure/femur_breaker
 	name = "femur breaker"
-	desc = "A large structure used to break the femurs of traitors and treasonists."
+	desc = "Большое устройство для переламывания бедренных костей изменникам и предателям."
 	icon = 'icons/obj/femur_breaker.dmi'
 	icon_state = "breaker"
 	can_buckle = TRUE

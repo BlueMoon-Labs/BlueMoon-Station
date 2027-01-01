@@ -1,6 +1,6 @@
 /obj/item/ammo_casing/caseless/magspear
 	name = "magnetic spear"
-	desc = "A reusable spear that is typically loaded into kinetic spearguns."
+	desc = "Копье многоразового использования, которое обычно заряжается в кинетические ружья."
 	projectile_type = /obj/item/projectile/bullet/reusable/magspear
 	caliber = "speargun"
 	icon_state = "magspear"
@@ -9,7 +9,7 @@
 
 /obj/item/ammo_casing/caseless/laser
 	name = "laser casing"
-	desc = "You shouldn't be seeing this."
+	desc = "Вы не должны этого видеть."
 	caliber = LASER
 	icon_state = "s-casing-live"
 	projectile_type = /obj/item/projectile/beam

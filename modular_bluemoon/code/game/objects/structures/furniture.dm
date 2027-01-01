@@ -4,51 +4,51 @@
 
 /obj/structure/decorative/shelf
 	name = "shelf"
-	desc = "A sturdy wooden shelf to store a variety of items on."
+	desc = "Прочная деревянная полка для хранения различных предметов."
 	icon = 'modular_bluemoon/icons/obj/furniture.dmi'
 	icon_state = "empty_shelf_1"
 	density = 0
 
 /obj/structure/decorative/shelf/crates
-	desc = "A sturdy wooden shelf with a bunch of crates on it."
+	desc = "Крепкая деревянная полка с кучей ящиков на ней."
 	icon_state = "shelf_1"
 
 /obj/structure/decorative/shelf/milkjugs
-	desc = "A sturdy wooden shelf with a jugs and cartons of skimmed, semi-skimmed and full fat milk."
+	desc = "Прочная деревянная полка с кувшинами и пакетами обезжиренного, полуобезжиренного и жирного молока."
 	icon_state = "shelf_2"
 
 /obj/structure/decorative/shelf/alcohol
-	desc = "A sturdy wooden shelf with a bunch of probably alcoholic drinks on it."
+	desc = "Прочная деревянная полка с кучей, вероятно, алкогольных напитков."
 	icon_state = "shelf_3"
 
 /obj/structure/decorative/shelf/soda
-	desc = "A sturdy wooden shelf with a bunch of soft drinks on it. This planet's version of coca cola?"
+	desc = "Прочная деревянная полка с кучей безалкогольных напитков. Местный аналог кока-колы?"
 	icon_state = "shelf_4"
 
 /obj/structure/decorative/shelf/soda_multipacks
-	desc = "A sturdy wooden shelf with a bunch of multipack soft drinks."
+	desc = "Прочная деревянная полка с кучей безалкогольных напитков в мультиупаковке."
 	icon_state = "shelf_5"
 
 /obj/structure/decorative/shelf/crates1
-	desc = "A sturdy wooden shelf with a bunch of crates on it. How... generic?"
+	desc = "Крепкая деревянная полка с кучей ящиков на ней. Как... обыденно?"
 	icon_state = "shelf_6"
 
 /obj/structure/decorative/shelf/soda_milk
-	desc = "A sturdy wooden shelf with an assortment of boxes. Multipack soft drinks and some milk."
+	desc = "Прочная деревянная полка с набором коробок. Мультипак безалкогольных напитков и немного молока."
 	icon_state = "shelf_7"
 
 /obj/structure/decorative/shelf/milk
-	desc = "A sturdy wooden shelf with a variety of small milk cartons. Great for those who live alone!"
+	desc = "Прочная деревянная полка с множеством маленьких пакетов молока. Отличный вариант для тех, кто живёт один!"
 	icon_state = "shelf_8"
 
 /obj/structure/decorative/shelf/milk_big
-	desc = "A sturdy wooden shelf with lots of larger milk cartons."
+	desc = "Прочная деревянная полка со множеством больших пакетов молока."
 	icon_state = "shelf_9"
 
 /obj/structure/decorative/shelf/alcohol_small
-	desc = "A sturdy wooden shelf with lots of alcohol."
+	desc = "Крепкая деревянная полка с большим количеством алкоголя."
 	icon_state = "shelf_10"
 
 /obj/structure/decorative/shelf/alcohol_assortment
-	desc = "A sturdy wooden shelf with a variety of branded alcoholic drinks."
+	desc = "Прочная деревянная полка с разнообразными фирменными алкогольными напитками."
 	icon_state = "shelf_11"

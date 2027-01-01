@@ -10,7 +10,7 @@
 
 /obj/item/toy/fluff
 	name = "Fluff Item"
-	desc = "You shouldn't be seeing this."
+	desc = "Вы не должны этого видеть."
 	icon = 'icons/obj/barkbox_fluff.dmi'
 	icon_state = "poly_tennis"
 	item_state = "poly_tennis"
@@ -38,7 +38,7 @@
 
 /obj/item/toy/fluff/tennis_poly
 	name = "polychromic tennis ball"
-	desc = "A polychromic tennis ball. There's a half torn tag read: WARNIN-, surely it means nothing. Right?"
+	desc = "Полихромный теннисный мяч. На полуоторванной бирке написано: ОСТОРОЖ-... Наверняка ничего важного. Правда?"
 	throw_range = 14
 	w_class = WEIGHT_CLASS_SMALL
 	poly_states = 2
@@ -84,7 +84,7 @@
 
 /obj/item/toy/fluff/tennis_poly/tri
 	name = "tricolor-polychromic tennis ball"
-	desc = "A tricolor-polychromic tennis ball. Triple the shocking!"
+	desc = "Трехцветный полихромный теннисный мяч. Втройне шокирующий!"
 	icon_state = "tripoly_tennis"
 	item_state = "tripoly_tennis"
 	poly_states = 3
@@ -92,17 +92,17 @@
 
 /obj/item/toy/fluff/tennis_poly/tri/squeak
 	name = "tricolor-polychromic tennis sphere"
-	desc = "A tricolor-polychromic tennis ball. This one seems to emit a squeak when squeezed."
+	desc = "Трехцветный полихромный теннисный мяч. Кажется, что этот издает писк при нажатии."
 	actions_types = list(/datum/action/item_action/squeeze)
 
 /obj/item/toy/fluff/tennis_poly/tri/squeak/izzy 	//izzyinbox's donator item
 	name = "Katlin's Ball"
-	desc = "A tennis ball that's seen a good bit of love, being covered in a few black and white hairs and slobber."
+	desc = "Теннисный мяч, повидавший немало любви, покрытый черно-белыми волосками и слюнями."
 	poly_colors = list("#8FED56", "#51cfde", "#FFFFFF")
 
 /obj/item/toy/fluff/tennis_poly/tri/squeak/rainbow
 	name = "Pseudo-Euclidean Interdimensional Tennis Sphere"
-	desc = "A tennis ball from another plane of existance. Really groovy."
+	desc = "Теннисный мяч из другого плана бытия. По-настоящему клёвый."
 	icon_state = "tennis_rainbow"
 	item_state = "tennis_rainbow"
 	poly_states = 0
@@ -140,7 +140,7 @@
 
 /obj/item/toy/fluff/bone_poly
 	name = "polychromic bone"
-	desc = "A polychromic chew bone. Nothing like a good bone to chew on."
+	desc = "Полихромная жевательная кость. Нет ничего лучше хорошей кости, которую можно жевать."
 	icon_state = "poly_bone"
 	item_state = "poly_bone"
 	throw_range = 7
@@ -168,7 +168,7 @@
 
 /obj/item/toy/fluff/bone_poly/squeak
 	name = "polychromic bone"
-	desc = "A polychromic chew bone. Makes a small squeak when squeezed."
+	desc = "Полихромная жевательная кость. Тихонько пищит при сжатии."
 
 /obj/item/toy/fluff/bone_poly/squeak/Initialize(mapload)
 	. = ..()
@@ -179,7 +179,7 @@
 
 /obj/item/toy/fluff/frisbee_poly
 	name = "polychromic frisbee"
-	desc = "A polychromic frisbee. Warning: May induce shock."
+	desc = "Полихромное фрисби. Предупреждение: Может вызвать шок."
 	icon_state = "poly_frisbee"
 	item_state = "poly_frisbee"
 	throw_range = 14

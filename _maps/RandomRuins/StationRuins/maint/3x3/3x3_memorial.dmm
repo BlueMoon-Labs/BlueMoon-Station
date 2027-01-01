@@ -8,11 +8,11 @@
 /area/template_noop)
 "p" = (
 /obj/structure/sign/plaques/kiddie/badger{
-	desc = "This plaque seems to memorialize those who fell while constructing the station. The names have been redacted, and they cover the entire plaque.";
+	desc = "Эта табличка увековечивает память погибших при строительстве станции. Имена вымараны и покрывают всю табличку.";
 	pixel_y = 32
 	},
 /obj/item/kirbyplants/dead{
-	desc = "Some flowers have been placed lovingly here in a pot. They have not been watered quite as lovingly...";
+	desc = "Здесь в горшке с любовью помещено несколько цветов. Их не поливали с такой любовью...";
 	name = "Dead Flowers";
 	pixel_y = 19
 	},

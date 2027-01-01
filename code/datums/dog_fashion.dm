@@ -99,48 +99,48 @@ GLOBAL_LIST_EMPTY(dog_fashion_icon_states)
 
 /datum/dog_fashion/head/helmet
 	name = "Sergeant REAL_NAME"
-	desc = "The ever-loyal, the ever-vigilant."
+	desc = "Вечно преданный, всегда бдительный."
 
 /datum/dog_fashion/head/chef
 	name = "Sous chef REAL_NAME"
-	desc = "Your food will be taste-tested.  All of it."
+	desc = "Вся ваша еда пройдёт дегустацию. Без исключений."
 
 /datum/dog_fashion/head/captain
 	name = "Captain REAL_NAME"
-	desc = "Probably better than the last captain."
+	desc = "Наверное, лучше, чем предыдущий капитан."
 
 /datum/dog_fashion/head/kitty
 	name = "Runtime"
 	emote_see = list("coughs up a furball", "stretches")
 	emote_hear = list("purrs")
 	speak = list("Purrr", "Meow!", "MAOOOOOW!", "HISSSSS", "MEEEEEEW")
-	desc = "It's a cute little kitty-cat! ... wait ... what the hell?"
+	desc = "Это милый котёнок! ... подожди... какого черта?"
 
 /datum/dog_fashion/head/rabbit
 	name = "Hoppy"
 	emote_see = list("twitches its nose", "hops around a bit")
-	desc = "This is Hoppy. It's a corgi-...urmm... bunny rabbit."
+	desc = "Это Хоппи. Это корги... хмм... кролик."
 
 /datum/dog_fashion/head/beret
 	name = "Yann"
-	desc = "Mon dieu! C'est un chien!"
+	desc = "Боже мой! Это собака!"
 	speak = list("le woof!", "le bark!", "JAPPE!!")
 	emote_see = list("cowers in fear.", "surrenders.", "plays dead.","looks as though there is a wall in front of him.")
 
 
 /datum/dog_fashion/head/detective
 	name = "Detective REAL_NAME"
-	desc = "NAME sees through your lies..."
+	desc = "NAME видит вашу ложь..."
 	emote_see = list("investigates the area.","sniffs around for clues.","searches for scooby snacks.","takes a candycorn from the hat.")
 
 
 /datum/dog_fashion/head/nurse
 	name = "Nurse REAL_NAME"
-	desc = "NAME needs 100cc of beef jerky... STAT!"
+	desc = "NAME требуется 100 кубиков вяленой говядины... Срочно!"
 
 /datum/dog_fashion/head/pirate
 	name = "Pirate-title Pirate-name"
-	desc = "Yaarghh!! Thar' be a scurvy dog!"
+	desc = "Йар-р-р! Вот так морской пёс!"
 	emote_see = list("hunts for treasure.","stares coldly...","gnashes his tiny corgi teeth!")
 	emote_hear = list("growls ferociously!", "snarls.")
 	speak = list("Arrrrgh!!","Grrrrrr!")
@@ -151,7 +151,7 @@ GLOBAL_LIST_EMPTY(dog_fashion_icon_states)
 
 /datum/dog_fashion/head/ushanka
 	name = "Communist-title Realname"
-	desc = "A follower of Karl Barx."
+	desc = "Последователь Карла Баркса."
 	emote_see = list("contemplates the failings of the capitalist economic model.", "ponders the pros and cons of vanguardism.")
 
 /datum/dog_fashion/head/ushanka/New(mob/M)
@@ -161,7 +161,7 @@ GLOBAL_LIST_EMPTY(dog_fashion_icon_states)
 /datum/dog_fashion/head/warden
 	name = "Officer REAL_NAME"
 	emote_see = list("drools.","looks for donuts.")
-	desc = "Stop right there criminal scum!"
+	desc = "Остановитесь, криминальная мразь!"
 
 /datum/dog_fashion/head/blue_wizard
 	name = "Grandwizard REAL_NAME"
@@ -175,58 +175,58 @@ GLOBAL_LIST_EMPTY(dog_fashion_icon_states)
 	name = "Borgi"
 	speak = list("Ping!","Beep!","Woof!")
 	emote_see = list("goes rogue.", "sniffs out non-humans.")
-	desc = "Result of robotics budget cuts."
+	desc = "Результат сокращения бюджета на робототехнику."
 
 /datum/dog_fashion/head/ghost
 	name = "\improper Ghost"
 	speak = list("WoooOOOooo~","AUUUUUUUUUUUUUUUUUU")
 	emote_see = list("stumbles around.", "shivers.")
 	emote_hear = list("howls!","groans.")
-	desc = "Spooky!"
+	desc = "Жутко!"
 	obj_icon_state = "sheet"
 
 /datum/dog_fashion/head/santa
 	name = "Santa's Corgi Helper"
 	emote_hear = list("barks Christmas songs.", "yaps merrily!")
 	emote_see = list("looks for presents.", "checks his list.")
-	desc = "He's very fond of milk and cookies."
+	desc = "Он очень любит молоко и печенье."
 
 /datum/dog_fashion/head/cargo_tech
 	name = "Corgi Tech REAL_NAME"
-	desc = "The reason your yellow gloves have chew-marks."
+	desc = "Причина, по которой на твоих желтых перчатках есть следы жевания."
 
 /datum/dog_fashion/head/reindeer
 	name = "REAL_NAME the red-nosed Corgi"
 	emote_hear = list("lights the way!", "illuminates.", "yaps!")
-	desc = "He has a very shiny nose."
+	desc = "У него очень блестящий нос."
 
 /datum/dog_fashion/head/sombrero
 	name = "Segnor REAL_NAME"
-	desc = "You must respect Elder Dogname"
+	desc = "Вы должны уважать старейшину Dogname."
 
 /datum/dog_fashion/head/sombrero/New(mob/M)
 	..()
-	desc = "You must respect Elder [M.real_name]."
+	desc = "Вы должны уважать старейшину [M.real_name]."
 
 /datum/dog_fashion/head/hop
 	name = "Lieutenant REAL_NAME"
-	desc = "Can actually be trusted to not run off on his own."
+	desc = "На самом деле можно быть уверенным, что он не сбежит сам."
 
 /datum/dog_fashion/head/deathsquad
 	name = "Trooper REAL_NAME"
-	desc = "That's not red paint. That's real corgi blood."
+	desc = "Это не красная краска. Это настоящая кровь корги."
 
 /datum/dog_fashion/head/clown
 	name = "REAL_NAME the Clown"
-	desc = "Honkman's best friend."
+	desc = "Лучший друг Хонкмана."
 	speak = list("HONK!", "Honk!")
 	emote_see = list("plays tricks.", "slips.")
 
 /datum/dog_fashion/back/deathsquad
 	name = "Trooper REAL_NAME"
-	desc = "That's not red paint. That's real corgi blood."
+	desc = "Это не красная краска. Это настоящая кровь корги."
 
 /datum/dog_fashion/head/telegram
 	name = "Messenger REAL_NAME"
-	desc = "Dont shoot the messenger..."
+	desc = "Не стреляйте в посланника..."
 	emote_see = list("licks an envelope.","looks ready to set off to send a letter...","works on barking!")

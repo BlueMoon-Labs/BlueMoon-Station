@@ -2,7 +2,7 @@
 
 /obj/machinery/computer/shuttle/syndicate
 	name = "InteQ shuttle terminal"
-	desc = "The terminal used to control the InteQ transport shuttle."
+	desc = "Терминал, используемый для управления транспортным шаттлом InteQ."
 	circuit = /obj/item/circuitboard/computer/syndicate_shuttle
 	icon_screen = "inteqshuttle"
 	icon_keyboard = "inteq_key"
@@ -49,12 +49,12 @@
 
 /obj/machinery/computer/shuttle/syndicate/recall
 	name = "InteQ shuttle recall terminal"
-	desc = "Use this if your friends left you behind."
+	desc = "Используйте это, если ваши друзья оставили вас позади."
 	possible_destinations = "inteq_away"
 
 /obj/machinery/computer/shuttle/syndicate/drop_pod
 	name = "InteQ assault pod control"
-	desc = "Controls the drop pod's launch system."
+	desc = "Управляет системой запуска десантной капсулы."
 	icon = 'icons/obj/terminals.dmi'
 	icon_state = "dorm_available"
 	icon_keyboard = null
@@ -66,7 +66,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate
 	name = "InteQ Shuttle Navigation Computer"
-	desc = "Used to designate a precise transit location for the syndicate shuttle."
+	desc = "Используется для задания точной точки прибытия шаттла Синдиката."
 	icon_screen = "syndishuttle"
 	icon_keyboard = "syndie_key"
 	shuttleId = "syndicate"

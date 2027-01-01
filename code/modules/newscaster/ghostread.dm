@@ -6,7 +6,7 @@
 
 /mob/dead/observer/verb/read_news()
 	set name = "Read Newscaster"
-	set desc = "Open a list of available news channels"
+	set desc = "Открыть список доступных новостных каналов"
 	set category = "Ghost"
 
 	if(QDELETED(news_browser))

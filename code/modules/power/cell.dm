@@ -1,6 +1,6 @@
 /obj/item/stock_parts/cell
 	name = "power cell"
-	desc = "A rechargeable electrochemical power cell."
+	desc = "Перезаряжаемый электрохимический аккумулятор."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "cell"
 	item_state = "cell"
@@ -46,7 +46,7 @@
 	if(start_charged)
 		charge = maxcharge
 	if(ratingdesc)
-		desc += " This one has a rating of [DisplayEnergy(maxcharge)], and you should not swallow it."
+		desc += " Ёмкость — [DisplayEnergy(maxcharge)]. Не глотать."
 	update_icon()
 
 /obj/item/stock_parts/cell/Destroy()
@@ -217,7 +217,7 @@
 
 /obj/item/stock_parts/cell/crap
 	name = "\improper Nanotrasen brand rechargeable AA battery"
-	desc = "You can't top the plasma top." //TOTALLY TRADEMARK INFRINGEMENT
+	desc = "Плазменную мощь не превзойти." // Явное нарушение прав на торговую марку.
 	maxcharge = 500
 	custom_materials = list(/datum/material/glass=40)
 
@@ -226,14 +226,14 @@
 
 /obj/item/stock_parts/cell/upgraded
 	name = "upgraded power cell"
-	desc = "A power cell with a slightly higher capacity than normal!"
+	desc = "Аккумулятор с ёмкостью чуть выше обычной!"
 	maxcharge = 2500
 	custom_materials = list(/datum/material/glass=50)
 	chargerate = 1000
 
 /obj/item/stock_parts/cell/upgraded/plus
 	name = "upgraded power cell+"
-	desc = "A power cell with an even higher capacity than the base model!"
+	desc = "Аккумулятор с ещё большей ёмкостью по сравнению с базовой моделью!"
 	maxcharge = 5000
 
 /obj/item/stock_parts/cell/secborg
@@ -270,7 +270,7 @@
 
 /obj/item/stock_parts/cell/crystal_cell
 	name = "crystal power cell"
-	desc = "A very high power cell made from crystallized plasma."
+	desc = "Аккумулятор очень высокой ёмкости из кристаллизованной плазмы."
 	icon_state = "crystal_cell"
 	maxcharge = 50000
 	chargerate = 0
@@ -280,7 +280,7 @@
 
 /obj/item/stock_parts/cell/crystal_ultra_cell
 	name = "crystal ultra power cell"
-	desc = "An ultra-high capacity transdimensional cell grown in a crystallizer from exotic gases."
+	desc = "Межпространственный аккумулятор сверхвысокой ёмкости, выращенный в кристаллизаторе из экзотических газов."
 	icon_state = "crystalUltraCell"
 	maxcharge = 100000 // 100 MJ
 	chargerate = 1600 // 2x vortex self-recharge / recharger rate
@@ -300,7 +300,7 @@
 
 /obj/item/stock_parts/cell/high/plus
 	name = "high-capacity power cell+"
-	desc = "Where did these come from?"
+	desc = "Откуда они вообще взялись?"
 	icon_state = "h+cell"
 	charging_icon = "hpcell_in"
 	maxcharge = 15000
@@ -344,7 +344,7 @@
 
 /obj/item/stock_parts/cell/bluespace
 	name = "bluespace power cell"
-	desc = "A rechargeable transdimensional power cell."
+	desc = "Перезаряжаемый межпространственный аккумулятор."
 	icon_state = "bscell"
 	charging_icon = "bscell_in"
 	maxcharge = 40000
@@ -370,7 +370,7 @@
 
 /obj/item/stock_parts/cell/infinite/abductor
 	name = "void core"
-	desc = "An alien power cell that produces energy seemingly out of nowhere."
+	desc = "Инопланетный аккумулятор, который, похоже, вырабатывает энергию из ниоткуда."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "cell"
 	maxcharge = 50000
@@ -383,7 +383,7 @@
 
 /obj/item/stock_parts/cell/potato
 	name = "potato battery"
-	desc = "A rechargeable starch based power cell."
+	desc = "Перезаряжаемый аккумулятор на основе крахмала."
 	icon = 'icons/obj/hydroponics/harvest.dmi'
 	icon_state = "potato"
 	charging_icon = "potato_in"
@@ -394,7 +394,7 @@
 
 /obj/item/stock_parts/cell/high/slime
 	name = "charged slime core"
-	desc = "A yellow slime core infused with plasma, it crackles with power."
+	desc = "Ядро жёлтого слайма, насыщенное плазмой. Потрескивает от переполняющей его энергии."
 	icon = 'icons/mob/slimes.dmi'
 	icon_state = "yellow slime extract"
 	charging_icon = "slime_in"
@@ -405,14 +405,14 @@
 
 /obj/item/stock_parts/cell/high/slime/hypercharged
 	name = "hypercharged slime core"
-	desc = "A charged yellow slime extract, infused with even more plasma. It almost hurts to touch."
+	desc = "Заряженный экстракт жёлтого слайма, насыщенный ещё большим количеством плазмы. Прикасаться к нему почти больно."
 	rating = 7
 	maxcharge = 50000
 	chargerate = 250
 
 /obj/item/stock_parts/cell/emproof
 	name = "\improper EMP-proof cell"
-	desc = "An EMP-proof cell."
+	desc = "Аккумулятор, защищённый от электромагнитных импульсов."
 	charging_icon = "hpcell_in"
 	maxcharge = 500
 	rating = 3
@@ -429,7 +429,7 @@
 
 /obj/item/stock_parts/cell/beam_rifle
 	name = "beam rifle capacitor"
-	desc = "A high powered capacitor that can provide huge amounts of energy in an instant."
+	desc = "Мощный конденсатор, способный мгновенно выдать огромное количество энергии."
 	maxcharge = 50000
 	chargerate = 5000	//Extremely energy intensive
 
@@ -444,7 +444,7 @@
 
 /obj/item/stock_parts/cell/emergency_light
 	name = "miniature power cell"
-	desc = "A tiny power cell with a very low power capacity. Used in light fixtures to power them in the event of an outage."
+	desc = "Крошечный аккумулятор очень малой ёмкости. Обеспечивает аварийное питание светильников при отключении электричества."
 	maxcharge = 120 //Emergency lights drain 5 W per process tick, meaning ~30 seconds of emergency power from a cell
 	custom_materials = list(/datum/material/glass = 20)
 	w_class = WEIGHT_CLASS_TINY
@@ -474,7 +474,7 @@
 
 /obj/item/stock_parts/cell/family
 	name = "broken power cell"
-	desc = "An old faulty power cell. You can see your family name faintly etched onto it."
+	desc = "Старый неисправный аккумулятор. На нём едва различима ваша выгравированная фамилия."
 	maxcharge = 100
 	self_recharge = -5 //it loses power over time instead of gaining
 	rating = 1
@@ -492,7 +492,7 @@
 
 /obj/item/stock_parts/cell/vortex
 	name = "vortex power cell"
-	desc = "A rechargeable transdimensional power cell."
+	desc = "Перезаряжаемый межпространственный аккумулятор."
 	icon = 'modular_sand/icons/obj/power.dmi'
 	icon_state = "vortexcell"
 	maxcharge = 60000
@@ -506,7 +506,7 @@
 
 /obj/item/stock_parts/cell/bluespacereactor
 	name = "bluespace reactor power cell"
-	desc = "A self charging transdimensional power cell, houses a miniature reactor within its bluespace power pocket. Suffers in terms of capacity as a result and radiates while working."
+	desc = "Самозаряжающийся межпространственный аккумулятор с миниатюрным реактором в блюспейс-кармане. Из-за этого имеет меньшую ёмкость и излучает радиацию во время работы."
 	icon_state = "bsreactorcell"
 	maxcharge = 20000
 	custom_materials = list(/datum/material/glass=600)

@@ -1,6 +1,6 @@
 /obj/machinery/vending/cigarette
 	name = "\improper ShadyCigs Deluxe"
-	desc = "If you want to get cancer, might as well do it in style."
+	desc = "Если вы хотите заболеть раком, сделайте это стильно."
 	product_slogans = "Сигареты Космос имеют приятный вкус, как и положено сигарете.;Я лучше найду инструмент, чем брошу.;Курите!;Не верьте отчетам - курите сегодня!;Возможно, это не вредно для вас!;Не верьте ученым!;Это полезно для вас!;Не бросайте, покупайте больше!;Курите!;Никотиновый рай.;Лучшие сигареты с 2150 года.;Сигареты, удостоенные наград."
 	icon_state = "cigs"
 	//panel_type = "panel5"
@@ -58,7 +58,7 @@
 
 /obj/machinery/vending/cigarette/beach //Used in the lavaland_biodome_beach.dmm ruin
 	name = "\improper ShadyCigs Ultra"
-	desc = "Now with extra premium products!"
+	desc = "Теперь с дополнительными продуктами премиум-класса!"
 	product_slogans = "Возможно, это не вредно для тебя!;Наркотики помогут тебе пережить времена без денег лучше, чем деньги помогут тебе пережить времена без наркотиков!;Это полезно для тебя!;Включись, настройся, брось!;Лучше жить с помощью химии!;Курить!;Не забывай держать улыбку на губах и песню в сердце!"
 	products = list(
 		/obj/item/storage/fancy/cigarettes = 5,

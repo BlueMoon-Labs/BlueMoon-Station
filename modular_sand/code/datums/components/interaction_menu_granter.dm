@@ -1,7 +1,7 @@
 /// Attempts to open the tgui menu
 /mob/verb/interact_with()
 	set name = "Interact With"
-	set desc = "Perform an interaction with someone."
+	set desc = "Выполните взаимодействие с кем-либо."
 	set category = "IC"
 	set src in view(usr.client)
 

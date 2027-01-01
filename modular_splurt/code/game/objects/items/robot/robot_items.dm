@@ -3,7 +3,7 @@
 
 /obj/item/clipboard/cyborg
 	name = "\improper integrated clipboard"
-	desc = "A clipboard with built-in paper synthesizer"
+	desc = "Планшет для бумаг со встроенным синтезатором бумаги."
 	integrated_pen = TRUE
 	/// When was the last time the printer was used?
 	COOLDOWN_DECLARE(printer_cooldown)
@@ -83,7 +83,7 @@
 
 /obj/item/gripper/service
 	name = "service gripper"
-	desc = "A simple grasping tool for interacting with food and condiments."
+	desc = "Простой инструмент для захвата продуктов питания и приправ."
 	can_hold = list(
 		/obj/item/reagent_containers/glass,
 		/obj/item/reagent_containers/food,

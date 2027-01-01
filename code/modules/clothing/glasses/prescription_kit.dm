@@ -2,8 +2,8 @@
 
 /obj/item/prescription_kit
 	name = "prescription lens kit"
-	desc = "A disposable kit containing all the needed tools and parts to develop and apply a self-modifying prescription lens overlay device to any eyewear. \
-	Insert eyewear, receive vision-correcting lenses."
+	desc = "Одноразовый набор со всеми инструментами и деталями для изготовления и установки самонастраивающейся корректирующей накладки на любые очки. \
+	Вставьте очки — и получите линзы для коррекции зрения."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "modkit"
 

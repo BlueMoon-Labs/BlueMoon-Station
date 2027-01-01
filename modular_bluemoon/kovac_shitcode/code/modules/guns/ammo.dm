@@ -6,7 +6,7 @@
 
 /obj/item/ammo_casing/a9x39
 	name = "9x39 bullet casing"
-	desc = "A 9x39 bullet casing."
+	desc = "Гильза от пули 9х39."
 	icon_state = "s-casing"
 	caliber = "9x39"
 	projectile_type = /obj/item/projectile/bullet/a9x39

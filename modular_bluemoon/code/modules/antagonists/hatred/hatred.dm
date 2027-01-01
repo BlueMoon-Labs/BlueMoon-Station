@@ -248,7 +248,7 @@
 /datum/antagonist/hatred/proc/on_hatred_death()
 	SIGNAL_HANDLER
 	var/obj/item/clothing/suit/jacket/leather/overcoat/hatred/h = new(get_turf(owner.current))
-	h.desc = "The blood stained shabby leather overcoat with decent armor paddings and special lightweight kevlar."
+	h.desc = "Запятнанная кровью потертая кожаная шинель с приличными броневыми подкладками и специальным легким кевларом."
 	addtimer(CALLBACK(h, TYPE_PROC_REF(/obj/item/clothing, repair)), 3 SECONDS, TIMER_STOPPABLE|TIMER_DELETE_ME)
 	switch(chosen_gun)
 		if("Pistols")
@@ -497,7 +497,7 @@
 
 /obj/item/gun/ballistic/automatic/ak47/hatred
 	name = "\improper AK-47 rifle of Hatred"
-	desc = "The scratches on this rifle say: \"The Genocide Machine\"."
+	desc = "На этой винтовке нацарапано: \"Машина геноцида\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	max_integrity = 400 // will be damaged during antag's death implant detonation
 	weapon_weight = WEAPON_HEAVY
@@ -549,7 +549,7 @@
 // 	max_ammo = 7 // 7+1 = 2 clips
 /obj/item/gun/ballistic/automatic/shotgun/aa12/hatred //заменил человеку без имени комбатку на АА-12
 	name = "\improper Automatic shotgun of Hatred"
-	desc = "The scratches on this shotgun say: \"The Bringer of Doom\"."
+	desc = "На этом дробовике нацарапано: \"Несущий погибель\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	max_integrity = 400 // will be damaged during antag's death implant detonation
 	fire_delay = 4
@@ -583,7 +583,7 @@
 // Частичный копипаст из обоих объектов.
 /obj/item/gun/ballistic/automatic/shotgun/doublebarrel_hatred
 	name = "\proper The \"Plan B\""
-	desc = "The scratches on this sawn-off double-barreled shotgun say: \"Plan B\"."
+	desc = "На этом обрезе двустволки нацарапано: \"План Б\"."
 	icon = 'modular_splurt/icons/obj/guns/projectile.dmi'
 	icon_state = "shotgun"
 	item_state = "shotgun"
@@ -645,7 +645,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m1911/hatred // enforcer?
 	name = "\proper M1911 of Hatred"
-	desc = "The scratches on this pistol say: \"The Executioner\"."
+	desc = "На этом пистолете нацарапано: \"Палач\"."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	// AP = 0
 	// DMG 100% = 25
@@ -845,7 +845,7 @@
 
 /obj/item/clothing/suit/jacket/leather/overcoat/hatred
 	name = "leather overcoat of Hatred"
-	desc = "The shabby leather overcoat with decent armor paddings. Once it has been splashed with blood you can't take it off anymore."
+	desc = "Потертое кожаное пальто с приличными броневыми подкладками. Если оно забрызгано кровью, его уже нельзя будет снять."
 	resistance_flags = FIRE_PROOF
 	// clueless armor stats.
 	armor_type = /datum/armor/hatred_gear
@@ -856,7 +856,7 @@
 
 /obj/item/clothing/head/invisihat/hatred
 	name = "Veil of Hatred"
-	desc = "Once you felt <b><i>that</i></b> urge to commit relentless genocide of civilians, you clearly understood you were cursed... blessed... and... protected by invisible Veil of Hatred."
+	desc = "Почувствовав <b><i>тот самый</i></b> позыв к беспощадному истреблению мирных жителей, вы ясно осознали, что прокляты... благословлены... и... защищены невидимой Завесой Ненависти."
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	// clueless armor stats.
 	armor_type = /datum/armor/hatred_gear

@@ -14,7 +14,7 @@
 	name = "Level 1: Auspex"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/auspex/two
 	level_current = 1
-	desc = "Hide yourself within a Cloak of Darkness, click on an area to teleport up to 2 tiles away."
+	desc = "Спрячьтесь под Плащом Тьмы, нажмите на область, чтобы телепортироваться на расстояние до 2 клеток."
 	button_icon_state = "power_auspex"
 	power_explanation = "Level 1: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
@@ -30,7 +30,7 @@
 	name = "Level 2: Auspex"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/auspex/three
 	level_current = 2
-	desc = "Hide yourself within a Cloak of Darkness, click on an area to teleport up to 3 tiles away."
+	desc = "Спрячьтесь под Плащом Тьмы, нажмите на область, чтобы телепортироваться на расстояние до 3 клеток."
 	power_explanation = "Level 2: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
 		Click any area up to 3 tile away to teleport there, ending the Power."
@@ -42,7 +42,7 @@
 	name = "Level 3: Auspex"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/auspex/advanced
 	level_current = 3
-	desc = "Hide yourself within a Cloak of Darkness, click on an area to teleport."
+	desc = "Спрячьтесь под покровом тьмы и нажмите на область, чтобы телепортироваться."
 	power_explanation = "Level 3: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
 		Click any area up to teleport there, ending the Power."
@@ -54,7 +54,7 @@
 	name = "Level 4: Auspex"
 	upgraded_power = /datum/action/cooldown/bloodsucker/targeted/tremere/auspex/advanced/two
 	level_current = 4
-	desc = "Hide yourself within a Cloak of Darkness, click on an area to teleport, leaving nearby people bleeding."
+	desc = "Спрячьтесь под покровом тьмы, нажмите на область, чтобы телепортироваться, оставляя ближайших людей истекать кровью."
 	power_explanation = "Level 4: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
 		Click any area up to teleport there, ending the Power and causing people at your end location to start bleeding."
@@ -69,7 +69,7 @@
 	name = "Level 5: Auspex"
 	upgraded_power = null
 	level_current = 5
-	desc = "Hide yourself within a Cloak of Darkness, click on an area to teleport, leaving nearby people bleeding and asleep."
+	desc = "Укройтесь покровом тьмы и нажмите на область, чтобы телепортироваться, вызвав у находящихся рядом людей кровотечение и сон."
 	power_explanation = "Level 5: Auspex:\n\
 		When Activated, you will be hidden in a Cloak of Darkness.\n\
 		Click any area up to teleport there, ending the Power and causing people at your end location to fall over in pain."

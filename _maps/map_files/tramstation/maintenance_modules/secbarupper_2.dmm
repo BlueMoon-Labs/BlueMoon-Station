@@ -73,7 +73,7 @@
 	dir = 4
 	},
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'MULE CROSSING - LOOK BOTH WAYS";
+	desc = "Предупреждающий знак с надписью «ПЕРЕХОД МУЛОВ — СМОТРИТЕ В ОБЕ СТОРОНЫ».";
 	name = "MULE CROSSING - LOOK BOTH WAYS";
 	pixel_y = 32
 	},

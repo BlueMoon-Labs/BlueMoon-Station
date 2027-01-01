@@ -5,7 +5,7 @@ Reproductive extracts:
 */
 /obj/item/slimecross/reproductive
 	name = "reproductive extract"
-	desc = "It pulses with a strange hunger."
+	desc = "Он пульсирует, словно испытывая странный голод."
 	icon_state = "reproductive"
 	layer = LOW_ITEM_LAYER
 	effect = "reproductive"

@@ -16,7 +16,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/elite/candy
 	name = "Candy"
-	desc = "In what passes as a hierarchy for slaughter demons, this one is prince."
+	desc = "В иерархии демонов-убийц этот — принц."
 	icon = 'modular_sand/icons/mob/lavaland/lavaland_elites.dmi'
 	icon_state = "candy"
 	icon_living = "candy"
@@ -307,7 +307,7 @@
 
 /obj/item/bloodcrawlbottle
 	name = "bloodlust in a bottle"
-	desc = "Drinking this will give you unimaginable powers... and mildly disgust you because of it's metallic taste."
+	desc = "Выпив это, вы обретете невообразимые силы... и испытаете лёгкое отвращение из-за металлического привкуса."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
 

@@ -1,6 +1,6 @@
 /obj/structure/scanner_gate_shell
 	name = "circuit scanner gate"
-	desc = "A gate able to perform mid-depth scans on any organisms who pass under it."
+	desc = "Ворота, способные выполнять сканирование на средней глубине любых организмов, проходящих под ними."
 	icon = 'icons/obj/machines/scangate.dmi'
 	icon_state = "scangate_black"
 	var/scanline_timer
@@ -37,7 +37,7 @@
 
 /obj/item/circuit_component/scanner_gate
 	display_name = "Scanner Gate"
-	desc = "A gate able to perform mid-depth scans on any object that pass through it."
+	desc = "Ворота, способные выполнять сканирование средней глубины любого объекта, проходящего через них."
 
 	circuit_flags = CIRCUIT_FLAG_OUTPUT_SIGNAL
 

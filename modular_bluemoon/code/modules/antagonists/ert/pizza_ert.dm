@@ -39,16 +39,16 @@
 
 /obj/item/clothing/suit/toggle/jacket/hoodie/pizza
 	name = "Dogginos Hoodie"
-	desc = "A hoodie often worn by the delivery boys of this intergalactically known brand of pizza."
+	desc = "Толстовка с капюшоном, которую часто носят курьеры этой известной по всей галактике марки пиццы."
 
 /obj/item/clothing/under/pizza
 	name = "Dogginos Employee Uniform"
-	desc = "The standard issue for the famous dog-founded pizza brand, Dogginos."
+	desc = "Стандартная униформа знаменитой сети пиццерий Dogginos, основанной собаками."
 	icon_state = "dominos"
 
 /obj/item/clothing/head/pizza
 	name = "Dogginos Manager Hat"
-	desc = "Looks like something a Sol general would wear."
+	desc = "Похоже на то, что носил бы генерал Солнечной Федерации."
 	icon_state = "dominosleader"
 
 /datum/outfit/ert/pizza_ert //da pizza for you and me

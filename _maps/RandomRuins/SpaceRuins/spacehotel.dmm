@@ -1228,7 +1228,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/bar)
 "uT" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 6;
 	icon_state = "roomnum";
 	name = "Room Number 5";
@@ -3242,7 +3242,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/workroom)
 "KW" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 1;
 	icon_state = "roomnum";
 	name = "Room Number 2";
@@ -3567,7 +3567,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/pool)
 "NA" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 4;
 	icon_state = "roomnum";
 	name = "Room Number 3";
@@ -3760,7 +3760,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/pool)
 "Pn" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 8;
 	icon_state = "roomnum";
 	name = "Room Number 4";
@@ -4162,7 +4162,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel)
 "Se" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	icon_state = "roomnum";
 	name = "Room Number 1";
 	pixel_y = -24
@@ -4256,7 +4256,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/sign/warning/fire{
-	desc = "A poster designed to remind the reader to wear appropriate insulation and head protection when working with material.";
+	desc = "Плакат напоминает надевать подходящую изолирующую одежду и защитный головной убор при работе с материалом.";
 	icon_state = "safety";
 	name = "Safety Poster";
 	pixel_y = 32
@@ -4585,7 +4585,7 @@
 /area/ruin/space/has_grav/bluemoon/hotel/guestroom/room_5)
 "Vo" = (
 /obj/structure/sign/warning/fire{
-	desc = "A sign that states the labeled room's number.";
+	desc = "Табличка с номером указанной комнаты.";
 	dir = 10;
 	icon_state = "roomnum";
 	name = "Room Number 6";

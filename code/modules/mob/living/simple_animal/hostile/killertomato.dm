@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/killertomato
 	name = "Killer Tomato"
-	desc = "It's a horrifyingly enormous beef tomato, and it's packing extra beef!"
+	desc = "Это ужасающе огромный говяжий помидор, и в нем еще больше мяса!"
 	icon_state = "tomato"
 	icon_living = "tomato"
 	icon_dead = "tomato_dead"

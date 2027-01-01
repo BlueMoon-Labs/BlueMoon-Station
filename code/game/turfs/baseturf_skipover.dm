@@ -1,7 +1,7 @@
 // This is a typepath to just sit in baseturfs and act as a marker for other things.
 /turf/baseturf_skipover
 	name = "Baseturf skipover placeholder"
-	desc = "This shouldn't exist"
+	desc = "Это не должно существовать"
 
 /turf/baseturf_skipover/Initialize(mapload)
 	. = ..()
@@ -10,9 +10,9 @@
 
 /turf/baseturf_skipover/shuttle
 	name = "Shuttle baseturf skipover"
-	desc = "Acts as the bottom of the shuttle, if this isn't here the shuttle floor is broken through."
+	desc = "Действует как нижняя часть шаттла, если ее нет, то пол шаттла пробит."
 
 /turf/baseturf_bottom
 	name = "Z-level baseturf placeholder"
-	desc = "Marker for z-level baseturf, usually resolves to space."
+	desc = "Маркер базовой поверхности z-уровня, обычно заменяемый космосом."
 	baseturfs = /turf/baseturf_bottom

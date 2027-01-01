@@ -1,6 +1,6 @@
 /obj/item/stack/sheet/animalhide/goliath_hide/vest
 	name = "green armor vest"
-	desc = "100% armor pickup. Can be used to improve some types of armor."
+	desc = "Бонус брони на 100%. Можно использовать для улучшения некоторых видов брони."
 	icon = 'icons/obj/clothing/suits.dmi'
 	icon_state = "armoralt"
 	item_state = "armoralt"
@@ -11,7 +11,7 @@
 
 /obj/item/stack/sheet/animalhide/goliath_hide/vest/blue
 	name = "mega armor vest"
-	desc = "200% armor pickup. Can be used to improve some types of armor."
+	desc = "Бонус брони на 200%. Можно использовать для улучшения некоторых видов брони."
 	icon = 'icons/obj/clothing/suits.dmi'
 	icon_state = "armoralt"
 	item_state = "armoralt"
@@ -22,7 +22,7 @@
 
 /obj/item/reagent_containers/glass/beaker/synthflesh/healthvial
 	name = "health potion"
-	desc = "+1% health. Can be splashed to heal brute and burn damage."
+	desc = "+1% здоровья. Можно вылить на тело для лечения физических повреждений и ожогов."
 	color = "#0000FF"
 	light_power = 1
 	light_range = 2
@@ -53,22 +53,22 @@
 
 /turf/open/floor/carpet/blue/doomed
 	name = "marine base carpet"
-	desc = "Carpet, so barefoot demons can have some comfort."
+	desc = "Ковёр для удобства босоногих демонов."
 	floor_tile = null
 	initial_gas_mix = LAVALAND_DEFAULT_ATMOS
 
 /turf/closed/wall/mineral/plastitanium/doomed
 	name = "marine base wall"
-	desc = "A very doomed wall."
+	desc = "Очень обреченная стена."
 	explosion_block = 50
 
 /obj/machinery/door/airlock/titanium/doomed
 	name = "marine base airlock"
-	desc = "Knee deep in the dead."
+	desc = "По колено в мертвецах."
 
 /obj/machinery/door/airlock/titanium/doomed/locked
 	name = "jammed airlock"
-	desc = "It seems to be functional... there has to be a way to open it."
+	desc = "Кажется, оно работает... должен быть способ его открыть."
 	explosion_block = 50
 	var/list/candylist = list()
 	var/shouldunlock = FALSE
@@ -94,14 +94,14 @@
 
 /obj/item/gun/ballistic/shotgun/doomed
 	name = "classic pump-action shotgun"
-	desc = "Shotguns can deliver a heavy punch at close range and a generous pelting from a distance. Not nearly as powerful as it's super variant."
+	desc = "Дробовики наносят мощный урон вблизи и щедро осыпают дробью издалека. Этот далеко не так мощен, как его суперверсия."
 	icon = 'modular_sand/icons/obj/doom.dmi'
 	icon_state = "pumpshotgun"
 	w_class = WEIGHT_CLASS_NORMAL
 
 /obj/structure/fermenting_barrel/doom
 	name = "toxic waste barrel"
-	desc = "Filled with bad stuff. Probably explodes."
+	desc = "Наполнен плохими вещами. Наверное, взрывается."
 	icon = 'modular_sand/icons/obj/doom.dmi'
 	icon_state = "barrel"
 

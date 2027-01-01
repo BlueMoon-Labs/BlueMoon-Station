@@ -16,7 +16,7 @@
 
 /obj/item/clothing/under/rank/security/officer
 	name = "security jumpsuit"
-	desc = "A tactical security jumpsuit for officers complete with Nanotrasen belt buckle."
+	desc = "Тактический охранный комбинезон для офицеров в комплекте с пряжкой ремня НаноТрейзен."
 	icon_state = "rsecurity"
 	item_state = "r_suit"
 	armor_type = /datum/armor/light_duty
@@ -29,7 +29,7 @@
 
 /obj/item/clothing/under/rank/security/officer/util
 	name = "security utility uniform"
-	desc = "a grey security uniform"
+	desc = "серая униформа охранника"
 	icon_state = "utilsec"
 	item_state = "utilsec"
 	can_adjust = FALSE
@@ -40,14 +40,14 @@
 
 /obj/item/clothing/under/rank/security/officer/grey
 	name = "grey security jumpsuit"
-	desc = "A tactical relic of years past before Nanotrasen decided it was cheaper to dye the suits red instead of washing out the blood."
+	desc = "Тактический пережиток времён, когда НаноТрейзен ещё не решила, что дешевле красить костюмы в красный, чем отстирывать кровь."
 	icon_state = "security"
 	item_state = "gy_suit"
 	alt_covers_chest = FALSE
 
 /obj/item/clothing/under/rank/security/officer/skirt
 	name = "security jumpskirt"
-	desc = "A \"tactical\" security jumpsuit with the legs replaced by a skirt."
+	desc = "\"Тактический\" комбинезон службы безопасности с юбкой вместо штанин."
 	icon_state = "sectac_red" ///bluemoon change
 	item_state = "sectac_red" ///bluemoon change
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -77,21 +77,21 @@
 
 /obj/item/clothing/under/rank/security/officer/formal
 	name = "security officer's formal uniform"
-	desc = "The latest in fashionable security outfits."
+	desc = "Новинки модной охранной экипировки."
 	icon_state = "officerblueclothes"
 	item_state = "officerblueclothes"
 	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/rank/security/officer/blueshirt
 	name = "blue shirt and tie"
-	desc = "I'm a little busy right now, Calhoun."
+	desc = "Я сейчас немного занят, Кэлхун."
 	icon_state = "blueshift"
 	item_state = "blueshift"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp
 	name = "corporate security uniform"
-	desc = "How positively stuffy."
+	desc = "Какая же чопорность."
 	icon_state = "seccorp"
 	item_state = "seccorp"
 	can_adjust = FALSE
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/deputysheriff
 	name = "deputy sheriff's uniform"
-	desc = "A pair of black slacks and a dark-beige button-down shirt with a black tie; a standard uniform for sheriff deputies and their superiors, specific to more urbanized colonies, resembling a uniform worn by more traditional policing forces on Earth."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли."
 	icon_state = "deputysheriff"
 	item_state = "deputysheriff"
 	can_adjust = TRUE
@@ -116,7 +116,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/undersheriff
 	name = "undersheriff's uniform"
-	desc = "A pair of black slacks and a dark-beige button-down shirt with a black tie; a standard uniform for sheriff deputies and their superiors, specific to more urbanized colonies, resembling a uniform worn by more traditional policing forces on Earth. This one has a single golden star on each side of the collar, indicating the wearer as the sheriff's second-in-command."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли. По одной золотой звезде с каждой стороны воротника указывают, что владелец — заместитель шерифа."
 	icon_state = "undersheriff"
 	item_state = "undersheriff"
 	can_adjust = TRUE
@@ -124,7 +124,7 @@
 
 /obj/item/clothing/under/rank/security/officer/blueshirt/seccorp/sheriff
 	name = "sheriff's uniform"
-	desc = "A pair of black slacks and a dark-beige button-down shirt with a black tie; a standard uniform for sheriff deputies and their superiors, specific to more urbanized colonies, resembling a uniform worn by more traditional policing forces on Earth. This one has two golden stars on each side of the collar, indicating the wearer as the true and only sheriff on the station."
+	desc = "Чёрные брюки и тёмно-бежевая рубашка на пуговицах с чёрным галстуком. Стандартная форма помощников шерифа и их начальства в более урбанизированных колониях, напоминающая традиционную полицейскую форму Земли. По две золотые звезды с каждой стороны воротника указывают, что владелец — настоящий и единственный шериф на станции."
 	icon_state = "sheriff"
 	item_state = "sheriff"
 	can_adjust = TRUE
@@ -137,7 +137,7 @@
 
 /obj/item/clothing/under/rank/security/officer/spacepol
 	name = "police uniform"
-	desc = "Space not controlled by megacorporations, planets, or pirates is under the jurisdiction of Spacepol."
+	desc = "Космос, не контролируемый мегакорпорациями, планетами или пиратами, находится под юрисдикцией Spacepol."
 	icon_state = "spacepol"
 	item_state = "spacepol"
 	can_adjust = FALSE
@@ -148,7 +148,7 @@
 
 /obj/item/clothing/under/rank/security/warden
 	name = "security suit"
-	desc = "A formal security suit for officers complete with Nanotrasen belt buckle."
+	desc = "Парадный костюм офицера службы безопасности с пряжкой ремня НаноТрейзен."
 	icon_state = "rwarden"
 	item_state = "r_suit"
 	armor_type = /datum/armor/light_duty
@@ -156,14 +156,14 @@
 
 /obj/item/clothing/under/rank/security/warden/grey
 	name = "grey security suit"
-	desc = "A formal relic of years past before Nanotrasen decided it was cheaper to dye the suits red instead of washing out the blood."
+	desc = "Парадный пережиток времён, когда НаноТрейзен ещё не решила, что дешевле красить костюмы в красный, чем отстирывать кровь."
 	icon_state = "warden"
 	item_state = "gy_suit"
 	alt_covers_chest = FALSE
 
 /obj/item/clothing/under/rank/security/warden/skirt
 	name = "warden's suitskirt"
-	desc = "A formal security suitskirt for officers complete with Nanotrasen belt buckle."
+	desc = "Парадный костюм с юбкой для офицера службы безопасности, с пряжкой ремня НаноТрейзен."
 	icon_state = "rwarden_skirt"
 	item_state = "r_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -174,7 +174,7 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/security/warden/formal
-	desc = "The insignia on this uniform tells you that this uniform belongs to the Warden."
+	desc = "Знак отличия на этой униформе говорит о том, что эта униформа принадлежит Смотрителю."
 	name = "warden's formal uniform"
 	icon_state = "wardenblueclothes"
 	item_state = "wardenblueclothes"
@@ -186,7 +186,7 @@
 
 /obj/item/clothing/under/rank/security/detective
 	name = "hard-worn suit"
-	desc = "Someone who wears this means business."
+	desc = "Владелец этого наряда настроен серьёзно."
 	icon_state = "detective"
 	item_state = "det"
 	armor_type = /datum/armor/light_duty
@@ -203,7 +203,7 @@
 
 /obj/item/clothing/under/rank/security/detective/skirt
 	name = "detective's suitskirt"
-	desc = "Someone who wears this means business."
+	desc = "Владелец этого наряда настроен серьёзно."
 	icon_state = "detective_skirt"
 	item_state = "det"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -214,13 +214,13 @@
 
 /obj/item/clothing/under/rank/security/detective/grey
 	name = "noir suit"
-	desc = "A hard-boiled private investigator's grey suit, complete with tie clip."
+	desc = "Серый костюм крутого частного детектива с зажимом для галстука."
 	icon_state = "greydet"
 	item_state = "greydet"
 
 /obj/item/clothing/under/rank/security/detective/grey/skirt
 	name = "noir suitskirt"
-	desc = "A hard-boiled private investigator's grey suitskirt, complete with tie clip."
+	desc = "Серый юбочный костюм крутого частного детектива с зажимом для галстука."
 	icon_state = "greydet_skirt"
 	item_state = "greydet"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -238,7 +238,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security
 	name = "head of security's jumpsuit"
-	desc = "A security jumpsuit decorated for those few with the dedication to achieve the position of Head of Security."
+	desc = "Комбинезон службы безопасности со знаками различия для тех немногих, чьего упорства хватило, чтобы стать главой службы безопасности."
 	icon_state = "rhos"
 	item_state = "r_suit"
 	armor_type = /datum/armor/hos_and_orville_security
@@ -247,7 +247,7 @@
 
 /obj/item/clothing/under/rank/security/head_of_security/skirt
 	name = "head of security's jumpskirt"
-	desc = "A security jumpskirt decorated for those few with the dedication to achieve the position of Head of Security."
+	desc = "Юбка-комбинезон службы безопасности со знаками различия для тех немногих, чьего упорства хватило, чтобы стать главой службы безопасности."
 	icon_state = "rhos_skirt"
 	item_state = "r_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -259,20 +259,20 @@
 
 /obj/item/clothing/under/rank/security/head_of_security/grey
 	name = "head of security's grey jumpsuit"
-	desc = "There are old men, and there are bold men, but there are very few old, bold men."
+	desc = "Есть старики, есть смелые люди, но стариков смелых очень мало."
 	icon_state = "hos"
 	item_state = "gy_suit"
 	alt_covers_chest = FALSE
 
 /obj/item/clothing/under/rank/security/head_of_security/alt
 	name = "head of security's turtleneck"
-	desc = "A stylish alternative to the normal head of security jumpsuit, complete with tactical pants."
+	desc = "Стильная альтернатива обычному комбинезону руководителя охраны в комплекте с тактическими штанами."
 	icon_state = "hosalt"
 	item_state = "bl_suit"
 
 /obj/item/clothing/under/rank/security/head_of_security/alt/skirt
 	name = "head of security's turtleneck skirt"
-	desc = "A stylish alternative to the normal head of security jumpsuit, complete with a tactical skirt."
+	desc = "Стильная альтернатива обычному комбинезону главы службы безопасности, в комплекте с тактической юбкой."
 	icon_state = "hosalt_skirt"
 	item_state = "bl_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
@@ -282,21 +282,21 @@
 	alternate_worn_layer = DRESS_LAYER
 
 /obj/item/clothing/under/rank/security/head_of_security/formal
-	desc = "The insignia on this uniform tells you that this uniform belongs to the Head of Security."
+	desc = "Знак отличия на этой форме говорит о том, что эта форма принадлежит начальнику службы безопасности."
 	name = "head of security's formal uniform"
 	icon_state = "hosblueclothes"
 	item_state = "hosblueclothes"
 
 /obj/item/clothing/under/rank/security/head_of_security/parade
 	name = "head of security's parade uniform"
-	desc = "A male head of security's luxury-wear, for special occasions."
+	desc = "Роскошная одежда мужчины-начальника службы безопасности для особых случаев."
 	icon_state = "hos_parade_male"
 	item_state = "r_suit"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/security/head_of_security/parade/female
 	name = "head of security's parade uniform"
-	desc = "A female head of security's luxury-wear, for special occasions."
+	desc = "Роскошная одежда женщины-начальницы службы безопасности для особых случаев."
 	icon_state = "hos_parade_fem"
 	item_state = "r_suit"
 	fitted = FEMALE_UNIFORM_TOP
@@ -309,14 +309,14 @@
 
 /obj/item/clothing/under/rank/security/spacepol
 	name = "police uniform"
-	desc = "Space not controlled by megacorporations, planets, or pirates is under the jurisdiction of Spacepol."
+	desc = "Космос, не контролируемый мегакорпорациями, планетами или пиратами, находится под юрисдикцией Spacepol."
 	icon_state = "spacepol"
 	item_state = "spacepol"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/rank/security/officer/beatcop
 	name = "space police uniform"
-	desc = "A police uniform often found in the lines at donut shops."
+	desc = "Полицейскую форму часто можно встретить в очередях в магазинах, торгующих пончиками."
 	icon_state = "spacepolice_families"
 	item_state = "spacepolice_families"
 	can_adjust = FALSE
@@ -326,7 +326,7 @@
 
 /obj/item/clothing/suit/armor/navyblue
 	name = "security officer's jacket"
-	desc = "This jacket is for those special occasions when a security officer isn't required to wear their armor."
+	desc = "Эта куртка предназначена для тех особых случаев, когда сотруднику службы безопасности не обязательно носить броню."
 	icon_state = "officerbluejacket"
 	item_state = "officerbluejacket"
 	body_parts_covered = CHEST|ARMS

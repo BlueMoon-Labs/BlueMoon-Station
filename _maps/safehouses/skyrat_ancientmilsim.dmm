@@ -173,7 +173,7 @@
 	dir = 2;
 	name = "hovercraft console";
 	icon_screen = "shuttle";
-	desc = "An armored hovercraft control computer. Doesn't work anymore... who would've thought."
+	desc = "Компьютер управления бронированным судном на воздушной подушке. Больше не работает... кто бы мог подумать."
 	},
 /turf/open/floor/plasteel,
 /area/virtual_domain/safehouse)

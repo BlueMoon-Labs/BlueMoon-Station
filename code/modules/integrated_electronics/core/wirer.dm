@@ -5,9 +5,9 @@
 
 /obj/item/integrated_electronics/wirer
 	name = "circuit wirer"
-	desc = "It's a small wiring tool, with a wire roll, electric soldering iron, wire cutter, and more in one package. \
-	The wires used are generally useful for small electronics, such as circuitboards and breadboards, as opposed to larger wires \
-	used for power or data transmission."
+	desc = "Это небольшой электромонтажный инструмент, включающий в себя рулон проволоки, электрический паяльник, кусачки и многое другое в одной упаковке. \
+	Используемые провода подходят для небольшой электроники, например печатных и макетных плат, в отличие от более толстых проводов, \
+	используемых для питания или передачи данных."
 	icon = 'icons/obj/assemblies/electronic_tools.dmi'
 	icon_state = "wirer-wire"
 	flags_1 = CONDUCT_1

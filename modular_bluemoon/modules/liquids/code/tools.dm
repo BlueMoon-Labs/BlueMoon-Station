@@ -1,6 +1,6 @@
 /client/proc/spawn_liquid()
 	set name = "Spawn Liquid"
-	set desc = "Spawns an amount of chosen liquid at your current location."
+	set desc = "Создает определенное количество выбранной жидкости в вашем текущем местоположении."
 	set category = "Admin.Game"
 
 	if(!check_rights(R_ADMIN))
@@ -33,7 +33,7 @@
 
 /client/proc/remove_liquid()
 	set name = "Remove liquids"
-	set desc = "Removes all liquids in specified radius."
+	set desc = "Удаляет все жидкости в указанном радиусе."
 	set category = "Admin.Game"
 
 	if(!check_rights(R_ADMIN))

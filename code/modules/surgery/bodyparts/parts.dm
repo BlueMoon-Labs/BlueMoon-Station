@@ -4,7 +4,7 @@
 	ru_name_v = "туловище"
 	ru_name_y = "туловище"
 	ru_name_capital = "Туловище"
-	desc = "It's impolite to stare at a person's chest."
+	desc = "Невежливо смотреть на грудь человека."
 	icon_state = "default_human_chest"
 	max_damage = 200
 	body_zone = BODY_ZONE_CHEST
@@ -62,10 +62,10 @@
 	ru_name_v = "левой руке"
 	ru_name_y = "левую руку"
 	ru_name_capital = "Левая рука"
-	desc = "Did you know that the word 'sinister' stems originally from the \
-		Latin 'sinestra' (left hand), because the left hand was supposed to \
-		be possessed by the devil? This arm appears to be possessed by no \
-		one though."
+	desc = "Знаете ли вы, что английское слово «sinister» (зловещий) происходит от \
+		латинского «sinestra» (левая рука), поскольку считалось, что левая рука \
+		одержима дьяволом? Впрочем, эта рука, похоже, вообще никем \
+		не одержима."
 	icon_state = "default_human_l_arm"
 	attack_verb = list("slapped", "punched")
 	max_damage = 50
@@ -133,8 +133,8 @@
 	ru_name_v = "правой руке"
 	ru_name_y = "правую руку"
 	ru_name_capital = "Правая рука"
-	desc = "Over 87% of humans are right handed. That figure is much lower \
-		among humans missing their right arm."
+	desc = "Более 87% людей — правши. Эта цифра намного ниже \
+		среди людей, у которых нет правой руки."
 	icon_state = "default_human_r_arm"
 	attack_verb = list("slapped", "punched")
 	max_damage = 50
@@ -202,8 +202,8 @@
 	ru_name_v = "левой ноге"
 	ru_name_y = "левую ногу"
 	ru_name_capital = "Левая нога"
-	desc = "Some athletes prefer to tie their left shoelaces first for good \
-		luck. In this instance, it probably would not have helped."
+	desc = "Некоторые спортсмены на удачу \
+		сначала завязывают шнурки на левой ноге. В данном случае это вряд ли помогло бы."
 	icon_state = "default_human_l_leg"
 	attack_verb = list("kicked", "stomped")
 	max_damage = 50
@@ -266,9 +266,9 @@
 	ru_name_v = "правой ноге"
 	ru_name_y = "правую ногу"
 	ru_name_capital = "Правая нога"
-	desc = "You put your right leg in, your right leg out. In, out, in, out, \
-		shake it all about. And apparently then it detaches.\n\
-		The hokey pokey has certainly changed a lot since space colonisation."
+	desc = "Правую ногу вперёд, правую ногу назад. Вперёд, назад, вперёд, назад, \
+		потрясите ею как следует. И, видимо, после этого она отрывается.\n\
+		Танец хоки-поки определённо сильно изменился со времён космической колонизации."
 	// alternative spellings of 'pokey' are availible
 	icon_state = "default_human_r_leg"
 	attack_verb = list("kicked", "stomped")

@@ -224,7 +224,7 @@
 //Overload Light: Breaks a light that's online and sends out lightning bolts to all nearby people.
 /obj/effect/proc_holder/spell/aoe_turf/qareen/overload
 	name = "Overload Lights"
-	desc = "Directs a large amount of essence into nearby electrical lights, causing lights to shock those nearby."
+	desc = "Направляет большое количество сущности в ближайшие электрические фонари, в результате чего они поражают находящихся рядом людей током."
 	charge_max = 200
 	range = 5
 	stun = 30

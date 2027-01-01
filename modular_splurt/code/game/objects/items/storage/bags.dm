@@ -1,6 +1,6 @@
 /obj/item/storage/bag/security
 	name = "security pouch"
-	desc = "A pouch for small security items that manages to hang where you would normally put things in your pocket."
+	desc = "Подсумок для мелкого снаряжения службы безопасности, который висит там, где обычно находится карман."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "ammopouch"
 	slot_flags = ITEM_SLOT_POCKETS

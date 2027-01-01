@@ -5,7 +5,7 @@
 
 /obj/machinery/atmospherics/components/binary/circulator
 	name = "circulator/heat exchanger"
-	desc = "A gas circulator pump and heat exchanger."
+	desc = "Газовый циркуляционный насос с теплообменником."
 	icon_state = "circ-off-0"
 	plane = GAME_PLANE
 

@@ -2,7 +2,7 @@
 
 /obj/item/seeds/kudzu
 	name = "Pack of Kudzu Seeds"
-	desc = "These seeds grow into a weed that grows incredibly fast."
+	desc = "Эти семена превращаются в сорняк, который растет невероятно быстро."
 	icon_state = "seed-kudzu"
 	species = "kudzu"
 	plantname = "Kudzu"
@@ -99,7 +99,7 @@
 /obj/item/reagent_containers/food/snacks/grown/kudzupod
 	seed = /obj/item/seeds/kudzu
 	name = "kudzu pod"
-	desc = "<I>Pueraria Virallis</I>: An invasive species with vines that rapidly creep and wrap around whatever they contact."
+	desc = "<I>Pueraria Virallis</I>: инвазивный вид с лозами, которые быстро ползут и обвивают все, с чем соприкасаются."
 	icon_state = "kudzupod"
 	filling_color = "#6B8E23"
 	bitesize_mod = 2

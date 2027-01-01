@@ -28,7 +28,7 @@
 
 /obj/structure/beebox
 	name = "apiary"
-	desc = "Dr. Miles Manners is just your average wasp-themed super hero by day, but by night he becomes DR. BEES!"
+	desc = "Доктор Майлз Мэннерс днем — обычный супергерой с осиной тематикой, но ночью он становится ДР. ПЧЕЛЫ!"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "beebox"
 	anchored = TRUE

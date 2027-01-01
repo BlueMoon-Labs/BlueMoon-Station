@@ -1,6 +1,6 @@
 /obj/machinery/ai_slipper
 	name = "foam dispenser"
-	desc = "A remotely-activatable dispenser for crowd-controlling foam."
+	desc = "Дистанционно активируемый дозатор пены для сдерживания толпы."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "ai-slipper0"
 	layer = PROJECTILE_HIT_THRESHHOLD_LAYER

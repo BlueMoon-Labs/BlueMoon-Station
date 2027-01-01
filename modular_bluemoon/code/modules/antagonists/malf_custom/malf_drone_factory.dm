@@ -178,7 +178,7 @@
 
 /mob/living/simple_animal/hostile/malf_drone/factory
 	name = "Combat Drone"
-	desc = "A ranged combat drone manufactured by a malfunctioning AI."
+	desc = "Боевой дрон дальнего боя, изготовленный неисправным ИИ."
 	initial_language_holder = /datum/language_holder/drone
 	speech_span = SPAN_ROBOT
 	gold_core_spawnable = NO_SPAWN
@@ -205,7 +205,7 @@
 
 /mob/living/simple_animal/hostile/viscerator/malf_scout
 	name = "Viscerator"
-	desc = "A fast robotic scout with access to ordinary doors. It cannot attack."
+	desc = "Быстрый робот-разведчик с доступом к обычным дверям. Он не может атаковать."
 	initial_language_holder = /datum/language_holder/drone
 	speech_span = SPAN_ROBOT
 	gold_core_spawnable = NO_SPAWN
@@ -247,7 +247,7 @@
 
 /obj/effect/mob_spawn/malf_drone
 	name = "Malfunctioning Drone"
-	desc = "An unoccupied drone available for control."
+	desc = "Незанятый дрон доступен для управления."
 	invisibility = INVISIBILITY_ABSTRACT
 	density = FALSE
 	anchored = FALSE

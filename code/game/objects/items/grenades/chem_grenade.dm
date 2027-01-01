@@ -491,7 +491,7 @@
 
 /obj/item/grenade/chem_grenade/glitter
 	name = "generic glitter grenade"
-	desc = "You shouldn't see this description."
+	desc = "Вы не должны видеть это описание."
 	stage = READY
 	var/glitter_type = /datum/reagent/glitter
 

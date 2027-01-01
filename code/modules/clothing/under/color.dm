@@ -1,5 +1,5 @@
 /obj/item/clothing/under/color
-	desc = "A standard issue colored jumpsuit. Variety is the spice of life!"
+	desc = "Стандартный цветной комбинезон. Разнообразие придаёт жизни вкус!"
 	dying_key = DYE_REGISTRY_UNDER
 
 /obj/item/clothing/under/color/jumpskirt
@@ -44,7 +44,7 @@
 	resistance_flags = NONE
 
 /obj/item/clothing/under/color/black/trackless
-	desc = "A black jumpsuit that has its sensors removed."
+	desc = "Черный комбинезон, у которого удалены датчики."
 	has_sensor = NO_SENSORS
 
 /obj/item/clothing/under/color/jumpskirt/black
@@ -64,19 +64,19 @@
 	ADD_TRAIT(src, TRAIT_NODROP, DROPDEL)
 /obj/item/clothing/under/color/grey
 	name = "grey jumpsuit"
-	desc = "A tasteful grey jumpsuit that reminds you of the good old days."
+	desc = "Изысканный серый комбинезон, напоминающий о старых добрых временах."
 	icon_state = "grey"
 	item_state = "gy_suit"
 
 /obj/item/clothing/under/color/jumpskirt/grey
 	name = "grey jumpskirt"
-	desc = "A tasteful grey jumpskirt that reminds you of the good old days."
+	desc = "Изящная серая юбка-комбинезон, напоминающая старые добрые времена."
 	icon_state = "grey_skirt"
 	item_state = "gy_suit"
 
 /obj/item/clothing/under/color/grey/glorf
 	name = "ancient jumpsuit"
-	desc = "A terribly ragged and frayed grey jumpsuit. It looks like it hasn't been washed in over a decade."
+	desc = "Ужасно рваный и потёртый серый комбинезон. Похоже, его не стирали больше десяти лет."
 	armor_type = /datum/armor/tactical
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 
@@ -108,7 +108,7 @@
 
 /obj/item/clothing/under/color/orange
 	name = "orange jumpsuit"
-	desc = "Don't wear this near paranoid security officers."
+	desc = "Не носите это рядом с параноидальными офицерами безопасности."
 	icon_state = "orange"
 	item_state = "o_suit"
 
@@ -120,7 +120,7 @@
 /obj/item/clothing/under/color/pink
 	name = "pink jumpsuit"
 	icon_state = "pink"
-	desc = "Just looking at this makes you feel <i>fabulous</i>."
+	desc = "Просто глядя на это, вы чувствуете себя <i>потрясающе</i>."
 	item_state = "p_suit"
 
 /obj/item/clothing/under/color/jumpskirt/pink
@@ -184,7 +184,7 @@
 	item_state = "p_suit"
 
 /obj/item/clothing/under/color/lightpurple/trackless
-	desc = "A magically colored jumpsuit. No sensors are attached!"
+	desc = "Комбинезон волшебного цвета. Датчики отсутствуют!"
 	has_sensor = NO_SENSORS
 
 /obj/item/clothing/under/color/jumpskirt/lightpurple
@@ -234,14 +234,14 @@
 
 /obj/item/clothing/under/color/rainbow
 	name = "rainbow jumpsuit"
-	desc = "A multi-colored jumpsuit!"
+	desc = "Разноцветный комбинезон!"
 	icon_state = "rainbow"
 	item_state = "rainbow"
 	can_adjust = FALSE
 
 /obj/item/clothing/under/color/jumpskirt/rainbow
 	name = "rainbow jumpskirt"
-	desc = "A multi-colored jumpskirt!"
+	desc = "Разноцветная юбка-комбинезон!"
 	icon_state = "rainbow_skirt"
 	item_state = "rainbow"
 	can_adjust = FALSE

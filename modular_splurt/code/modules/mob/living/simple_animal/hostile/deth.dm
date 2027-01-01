@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/deth
 	name = "Deth"
-	desc = "A normal humanoid-looking person, he has a nametag that reads 'Deth' around their neck and a sickening look on his eyes."
+	desc = "Обычный гуманоидный человек, у него на шее бейдж с надписью «Дет», а в глазах отвратительный взгляд."
 	icon = 'modular_splurt/icons/mobs/vharmob.dmi'
 	icon_state = "deth"
 	icon_living = "deth"

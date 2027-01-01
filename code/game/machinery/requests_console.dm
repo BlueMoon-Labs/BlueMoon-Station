@@ -13,7 +13,7 @@ GLOBAL_LIST_EMPTY(allConsoles)
 
 /obj/machinery/requests_console
 	name = "requests console"
-	desc = "A console intended to send requests to different departments on the station."
+	desc = "Пульт, предназначенный для отправки запросов в разные отделы станции."
 	icon = 'icons/obj/terminals.dmi'
 	icon_state = "req_comp0"
 	plane = ABOVE_WALL_PLANE

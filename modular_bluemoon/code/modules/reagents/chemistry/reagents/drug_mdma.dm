@@ -36,7 +36,7 @@
 
 /obj/item/reagent_containers/glass/bottle/mdp2p
 	name = "MDP2P bottle"
-	desc = "A small bottle of MDP2P."
+	desc = "Маленькая бутылочка MDP2P."
 	icon = 'icons/obj/chemical.dmi'
 	list_reagents = list(/datum/reagent/drug/mdp2p = 30)
 

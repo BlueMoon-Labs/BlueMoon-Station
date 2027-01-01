@@ -4,7 +4,7 @@
 
 /obj/structure/crate_shelf
 	name = "crate shelf"
-	desc = "It's a shelf! For storing crates!"
+	desc = "Это полка! Для хранения ящиков!"
 	icon = 'modular_bluemoon/icons/obj/structures.dmi'
 	icon_state = "shelf_base"
 	density = TRUE
@@ -141,7 +141,7 @@
 
 /obj/item/rack_parts/shelf
 	name = "crate shelf parts"
-	desc = "Parts of a shelf."
+	desc = "Части полки."
 	construction_type = /obj/structure/crate_shelf
 	custom_materials = list(/datum/material/iron=MINERAL_MATERIAL_AMOUNT*10)
 	buildstackamount = 10

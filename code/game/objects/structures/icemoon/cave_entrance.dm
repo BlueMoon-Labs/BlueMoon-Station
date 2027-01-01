@@ -9,7 +9,7 @@ GLOBAL_LIST_INIT(ore_probability, list(/obj/item/stack/ore/uranium = 50,
 
 /obj/structure/spawner/ice_moon
 	name = "cave entrance"
-	desc = "A hole in the ground, filled with monsters ready to defend it."
+	desc = "Дыра в земле, заполненная монстрами, готовыми ее защищать."
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "hole"
 	faction = list("mining")
@@ -72,7 +72,7 @@ GLOBAL_LIST_INIT(ore_probability, list(/obj/item/stack/ore/uranium = 50,
 
 /obj/structure/spawner/ice_moon/demonic_portal
 	name = "demonic portal"
-	desc = "A portal that goes to another world, normal creatures couldn't survive there."
+	desc = "Портал, ведущий в другой мир, обычные существа там не смогут выжить."
 	icon_state = "nether"
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/ice_demon)
 	light_range = 1
@@ -100,7 +100,7 @@ GLOBAL_LIST_INIT(ore_probability, list(/obj/item/stack/ore/uranium = 50,
 
 /obj/effect/collapsing_demonic_portal
 	name = "collapsing demonic portal"
-	desc = "It's slowly fading!"
+	desc = "Оно медленно угасает!"
 	layer = TABLE_LAYER
 	icon = 'icons/mob/nest.dmi'
 	icon_state = "nether"

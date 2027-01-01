@@ -1,7 +1,7 @@
 //wip wip wup
 /obj/structure/mirror
 	name = "mirror"
-	desc = "Mirror mirror on the wall, who's the most robust of them all?"
+	desc = "Зеркало, зеркало на стене, кто из них самый крепкий?"
 	icon = 'icons/obj/watercloset.dmi'
 	icon_state = "mirror"
 	plane = ABOVE_WALL_PLANE
@@ -75,7 +75,7 @@
 	if(!mapload)
 		playsound(src, "shatter", 70, TRUE)
 	if(desc == initial(desc))
-		desc = "Oh no, seven years of bad luck!"
+		desc = "О нет, семь лет невезения!"
 	broken = TRUE
 
 /obj/structure/mirror/deconstruct(disassembled = TRUE)
@@ -113,7 +113,7 @@
 
 /obj/structure/mirror/magic
 	name = "magic mirror"
-	desc = "Turn and face the strange... face."
+	desc = "Повернитесь и посмотрите на странное... лицо."
 	icon_state = "magic_mirror"
 	var/list/races_blacklist = list("skeleton", "agent", "military_synth", "memezombies", "clockwork golem servant", "android", "synth", "mush", "zombie", "memezombie", SPECIES_HK, SPECIES_HK47, SPECIES_HK50, SPECIES_HK51)
 	var/list/choosable_races = list()

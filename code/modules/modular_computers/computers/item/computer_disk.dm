@@ -1,6 +1,6 @@
 /obj/item/computer_disk
 	name = "data disk"
-	desc = "Removable disk used to store data."
+	desc = "Съемный диск, используемый для хранения данных."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "datadisk6"
 	w_class = WEIGHT_CLASS_TINY

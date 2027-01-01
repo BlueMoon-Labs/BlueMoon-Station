@@ -2,7 +2,7 @@
 
 /obj/item/organ/cyberimp
 	name = "cybernetic implant"
-	desc = "A state-of-the-art implant that improves a baseline's functionality."
+	desc = "Современный имплантат, улучшающий функциональность базовой модели."
 	status = ORGAN_ROBOTIC
 	organ_flags = ORGAN_SYNTHETIC
 	var/implant_color = "#FFFFFF"
@@ -107,7 +107,7 @@
 
 /obj/item/organ/cyberimp/brain
 	name = "cybernetic brain implant"
-	desc = "Injectors of extra sub-routines for the brain."
+	desc = "Инжекторы дополнительных подпрограмм для мозга."
 	icon_state = "brain_implant"
 	implant_overlay = "brain_implant_overlay"
 	zone = BODY_ZONE_HEAD
@@ -123,7 +123,7 @@
 
 /obj/item/organ/cyberimp/brain/anti_drop
 	name = "Anti-Drop implant"
-	desc = "This cybernetic brain implant will allow you to force your hand muscles to contract, preventing item dropping. Twitch ear to toggle."
+	desc = "Этот кибернетический мозговой имплантат позволяет принудительно сокращать мышцы рук, не давая ронять предметы. Подёргайте ухом, чтобы переключить режим."
 	var/active = 0
 	var/list/stored_items = list()
 	implant_color = "#DE7E00"
@@ -181,7 +181,7 @@
 
 /obj/item/organ/cyberimp/brain/anti_stun
 	name = "CNS Rebooter implant"
-	desc = "This implant will automatically give you back control over your central nervous system, reducing downtime when stunned."
+	desc = "Этот имплант автоматически возвращает контроль над центральной нервной системой, сокращая длительность оглушения."
 	implant_color = "#FFFF00"
 	slot = ORGAN_SLOT_BRAIN_ANTISTUN
 
@@ -211,7 +211,7 @@
 
 /obj/item/organ/cyberimp/brain/robot_radshielding
 	name = "ECC System Guard implant"
-	desc = "This implant can counteract the effects of harmful radiation in robots, effectively increasing their radiation tolerance significantly."
+	desc = "Этот имплант может противодействовать воздействию вредного излучения на роботов, значительно повышая их устойчивость к радиации."
 	implant_color = "#0066ff"
 	slot = ORGAN_SLOT_BRAIN_ROBOT_RADSHIELDING
 	var/active = FALSE
@@ -250,7 +250,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan
 	name = "Sandevistan"
-	desc = "A neural cybernetic implant that temporarily overclocks the user's nervous system, granting a massive burst of speed and reaction time."
+	desc = "Нейрокибернетический имплант, временно разгоняющий нервную систему пользователя, значительно повышая скорость движения и реакции."
 	icon_state = "qian-ti_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	zone = BODY_ZONE_HEAD
@@ -486,7 +486,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan/military
 	name = "Cybersun Sandevistan"
-	desc = "A military-grade neural overclocking implant. Far more potent than civilian models, with a longer duration at the cost of increased strain."
+	desc = "Военный имплантат нейронного разгона. Намного мощнее гражданских моделей; действует дольше ценой повышенной нагрузки."
 	icon_state = "militech_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	implant_color = "#FF3333"
@@ -506,7 +506,7 @@
 
 /obj/item/organ/cyberimp/brain/sandevistan/sec_level
 	name = "Corporate Sandevistan"
-	desc = "A corporate-issued neural overclocking implant, tuned for security use. Offers a balanced burst of speed with a reasonable cooldown."
+	desc = "Корпоративный имплантат нейронного разгона для службы безопасности. Обеспечивает сбалансированный прирост скорости с разумным временем восстановления."
 	icon_state = "qian-ti_sandevistan"
 	implant_overlay = "brain_implant_overlay"
 	implant_color = "#ab6509"
@@ -521,7 +521,7 @@
 
 /obj/item/organ/cyberimp/mouth/breathing_tube
 	name = "breathing tube implant"
-	desc = "This simple implant adds an internals connector to your back, allowing you to use internals without a mask and protecting you from being choked."
+	desc = "Этот простой имплант добавляет к спине разъём для дыхательного баллона, позволяя пользоваться им без маски и защищая от удушения."
 	icon_state = "implant_mask"
 	aug_overlay = "breathing_tube"
 	slot = ORGAN_SLOT_BREATHING_TUBE

@@ -63,7 +63,7 @@
 /area/mafia)
 "p" = (
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"
@@ -102,7 +102,7 @@
 	opacity = 0
 	},
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"
@@ -123,7 +123,7 @@
 	max_integrity = 9999
 	},
 /obj/machinery/door/poddoor/preopen{
-	desc = "When it's time to sleep, the lights will go out. Remember - no one in space can hear you scream.";
+	desc = "Когда придет время спать, свет погаснет. Помните: никто в космосе не услышит ваш крик.";
 	id = "mafia";
 	max_integrity = 99999;
 	name = "Station Night Shutters"

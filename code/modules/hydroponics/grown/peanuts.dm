@@ -2,7 +2,7 @@
 
 /obj/item/seeds/peanutseed
 	name = "pack of peanut seeds"
-	desc = "These seeds grow to produce fruits botanically classified as legumes, but mundanely referred as nuts."
+	desc = "Из этих семян вырастают плоды, которые ботанически классифицируются как бобовые, но в обиходе называются орехами."
 	icon_state = "seed-peanut"
 	species = "peanut"
 	plantname = "Peanut Vines"

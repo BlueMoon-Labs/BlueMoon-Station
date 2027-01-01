@@ -11,7 +11,7 @@
  */
 /obj/item/card
 	name = "card"
-	desc = "Does card things."
+	desc = "Занимается карточными делами."
 	icon = 'icons/obj/card.dmi'
 	w_class = WEIGHT_CLASS_TINY
 
@@ -23,7 +23,7 @@
 
 /obj/item/card/data
 	name = "data card"
-	desc = "A plastic magstripe card for simple and speedy data storage and transfer. This one has a stripe running down the middle."
+	desc = "Пластиковая карта с магнитной полосой для простого и быстрого хранения и передачи данных. Посередине проходит полоса."
 	icon_state = "data_1"
 	obj_flags = UNIQUE_RENAME
 	var/function = "storage"
@@ -59,7 +59,7 @@
 	return src
 
 /obj/item/card/data/full_color
-	desc = "A plastic magstripe card for simple and speedy data storage and transfer. This one has the entire card colored."
+	desc = "Пластиковая карта с магнитной полосой для простого и быстрого хранения и передачи данных. Эта карта окрашена целиком."
 	icon_state = "data_2"
 
 /obj/item/card/data/disk
@@ -878,7 +878,7 @@
 
 /obj/item/card/id/callsign
 	name = "callsign id card"
-	desc = "A card used to provide ID and determine access across various facilities. This one belongs to NanoTrasen and has a small graved in label, marking it as \"Callsing Changing ID\"."
+	desc = "Карта для удостоверения личности и определения доступа к различным объектам. Принадлежит НаноТрейзен. На небольшой выгравированной табличке написано: \"Удостоверение для смены позывного\"."
 	icon_state = "card_black"
 	assignment = "All-Callsigns-Check-In"
 	var/forged = FALSE //have we set a custom name and job assignment, or will we use what we're given when we chameleon change?
@@ -1080,7 +1080,7 @@
 
 /obj/item/card/id/ert/hsc
 	name = "\improper HSC Security ID"
-	desc = "Health Safety Control ID card."
+	desc = "Удостоверение службы санитарного контроля."
 	icon = 'modular_bluemoon/phenyamomota/icon/obj/card.dmi'
 	icon_state = "hsc"
 	registered_name = "Health Safety Control Security"
@@ -1099,7 +1099,7 @@
 
 /obj/item/card/id/ert/hsc/medic
 	name = "\improper HSC Medical ID"
-	desc = "Health Safety Control ID card."
+	desc = "Удостоверение службы санитарного контроля."
 	icon_state = "hsc"
 	registered_name = "Health Safety Control Medic"
 	assignment = "Health Safety Control Medic"
@@ -1107,7 +1107,7 @@
 
 /obj/item/card/id/ert/hsc/assistant
 	name = "\improper HSC Assistant ID"
-	desc = "Health Safety Control ID card."
+	desc = "Удостоверение службы санитарного контроля."
 	icon_state = "hsc"
 	registered_name = "Health Safety Control Assistant"
 	assignment = "Health Safety Control Assistant"
@@ -1356,7 +1356,7 @@
 /obj/item/card/id/knight
 	name = "knight badge"
 	icon_state = "knight"
-	desc = "A badge denoting the owner as a knight! It has a strip for swiping like an ID."
+	desc = "Значок, подтверждающий, что его владелец — рыцарь! На нём есть магнитная полоса, как у ID-карты."
 	var/id_color = "#00FF00" //defaults to green
 	var/mutable_appearance/id_overlay
 
@@ -1407,7 +1407,7 @@
 
 /obj/item/card/id/debug
 	name = "\improper Debug ID"
-	desc = "A debug ID card. Has ALL the all access, you really shouldn't have this."
+	desc = "Отладочная ID-карта. Даёт абсолютно ВЕСЬ доступ. Её точно не должно быть у вас."
 	icon_state = "ert_janitor"
 	assignment = "Jannie"
 

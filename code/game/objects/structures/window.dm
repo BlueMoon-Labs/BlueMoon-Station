@@ -14,7 +14,7 @@
 
 /obj/structure/window
 	name = "window"
-	desc = "A window."
+	desc = "Окно."
 	icon_state = "window"
 	density = TRUE
 	layer = ABOVE_OBJ_LAYER //Just above doors
@@ -663,7 +663,7 @@
 
 /obj/structure/window/reinforced
 	name = "reinforced window"
-	desc = "A window that is reinforced with metal rods."
+	desc = "Окно, армированное металлическими стержнями."
 	icon_state = "rwindow"
 	reinf = TRUE
 	heat_resistance = 1600
@@ -691,7 +691,7 @@
 
 /obj/structure/window/plasma
 	name = "plasma window"
-	desc = "A window made out of a plasma-silicate alloy. It looks insanely tough to break and burn through."
+	desc = "Окно из плазмосиликатного сплава. Кажется, его безумно сложно сломать и прожечь."
 	icon_state = "plasmawindow"
 	reinf = FALSE
 	heat_resistance = 25000
@@ -735,7 +735,7 @@
 
 /obj/structure/window/plasma/reinforced
 	name = "reinforced plasma window"
-	desc = "A window made out of a plasma-silicate alloy and a rod matrix. It looks hopelessly tough to break and is most likely nigh fireproof."
+	desc = "Окно из плазмосиликатного сплава и стержневой матрицы. Похоже, его почти невозможно разбить, и оно, скорее всего, практически огнеупорно."
 	icon_state = "plasmarwindow"
 	reinf = TRUE
 	extra_reinforced = TRUE
@@ -1006,7 +1006,7 @@
 
 /obj/structure/window/shuttle
 	name = "shuttle window"
-	desc = "A reinforced, air-locked pod window."
+	desc = "Усиленное окно капсулы с воздушным замком."
 	icon = 'icons/obj/smooth_structures/shuttle_window.dmi'
 	icon_state = "shuttle_window"
 	dir = FULLTILE_WINDOW_DIR
@@ -1043,7 +1043,7 @@
 
 /obj/structure/window/plastitanium
 	name = "plastitanium window"
-	desc = "An evil looking window of plasma and titanium."
+	desc = "Зловещее окно из плазмы и титана."
 	icon = 'icons/obj/smooth_structures/plastitanium_window.dmi'
 	icon_state = "plastitanium_window"
 	dir = FULLTILE_WINDOW_DIR
@@ -1072,7 +1072,7 @@
 
 //pirate ship windows
 /obj/structure/window/plastitanium/pirate
-	desc = "Yarr this window be explosion proof!"
+	desc = "Йарр, этому окну взрывы нипочём!"
 	explosion_block = 30
 
 /obj/structure/window/plastitanium/pirate/unanchored
@@ -1080,7 +1080,7 @@
 
 /obj/structure/window/reinforced/clockwork
 	name = "brass window"
-	desc = "A paper-thin pane of translucent yet reinforced brass."
+	desc = "Панель толщиной с бумагу из полупрозрачной, но усиленной латуни."
 	icon = 'icons/obj/smooth_structures/clockwork_window.dmi'
 	icon_state = "clockwork_window_single"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
@@ -1156,7 +1156,7 @@
 /obj/structure/window/paperframe
 	armor_type = /datum/armor/none
 	name = "paper frame"
-	desc = "A fragile separator made of thin wood and paper."
+	desc = "Хрупкий разделитель из тонкого дерева и бумаги."
 	icon = 'icons/obj/smooth_structures/paperframes.dmi'
 	icon_state = "frame"
 	dir = FULLTILE_WINDOW_DIR
@@ -1230,7 +1230,7 @@
 
 /obj/structure/window/bronze
 	name = "brass window"
-	desc = "A paper-thin pane of translucent yet reinforced brass. Nevermind, this is just weak bronze!"
+	desc = "Панель толщиной с бумагу из полупрозрачной, но усиленной латуни. А нет, это всего лишь непрочная бронза!"
 	icon = 'icons/obj/smooth_structures/clockwork_window.dmi'
 	icon_state = "clockwork_window_single"
 	glass_type = /obj/item/stack/tile/bronze

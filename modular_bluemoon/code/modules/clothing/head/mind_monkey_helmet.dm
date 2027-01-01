@@ -1,6 +1,6 @@
 /obj/item/clothing/head/helmet/monkey_sentience
 	name = "monkey mind magnification helmet"
-	desc = "A fragile, circuitry-embedded helmet for boosting the intelligence of a monkey. Several warning labels are plastered on the side..."
+	desc = "Хрупкий шлем со встроенными схемами для повышения интеллекта обезьяны. Сбоку наклеено несколько предупредительных надписей..."
 	icon = 'modular_bluemoon/icons/obj/clothing/head/monkeymind.dmi'
 	icon_state = "monkeymind"
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/head/monkeymind.dmi'

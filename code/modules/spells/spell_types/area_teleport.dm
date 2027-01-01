@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/area_teleport
 	name = "Area teleport"
-	desc = "This spell teleports you to a type of area of your selection."
+	desc = "Это заклинание телепортирует вас в выбранную вами область."
 	mobs_blacklist = list(/mob/living/brain, /mob/living/silicon/pai)
 
 	var/randomise_selection = 0 //if it lets the usr choose the teleport loc or picks it from the list

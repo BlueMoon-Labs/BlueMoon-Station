@@ -17,13 +17,13 @@
 /obj/structure/closet/secure_closet/cargo
 	name = "cargo locker"
 	icon_state = "cargo"
-	desc = "A sturdier card-locked storage unit used for bulky shipments."
+	desc = "Более прочное хранилище с карточным замком, используемое для крупногабаритных грузов."
 	max_integrity = 500 // Same as crates.
 	melee_min_damage = 25 // Idem.
 
 /obj/structure/closet/secure_closet/cargo/owned
 	name = "private cargo locker"
-	desc = "A locker designed to only open for who purchased its contents."
+	desc = "Шкафчик предназначен для открытия только тем, кто приобрел его содержимое."
 	///Account of the person buying the crate if private purchasing.
 	var/datum/bank_account/buyer_account
 	///Department of the person buying the crate if buying via the NIRN app.

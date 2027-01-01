@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/socks/thigh/thigh_cow
 	name = "cow thigh high socks"
-	desc = "Moo?"
+	desc = "Му?"
 	icon_state = "socks_cow"
 	icon = 'modular_splurt/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/underwear.dmi'
@@ -8,7 +8,7 @@
 
 /obj/item/clothing/underwear/socks/thigh/fishnet
 	name = "Fishnet tights"
-	desc = "The thickest of thighs will make this net break rather easily"
+	desc = "Из-за самых толстых бедер эта сетка довольно легко порвется."
 	icon_state = "fishnet"
 	icon = 'modular_splurt/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/underwear.dmi'

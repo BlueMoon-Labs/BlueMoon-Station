@@ -31,14 +31,14 @@
 
 /obj/effect/proc_holder/alien/evolve
 	name = "Evolve to Praetorian"
-	desc = "Praetorian"
+	desc = "Преторианец"
 	plasma_cost = 450
 
 	action_icon_state = "alien_evolve_drone"
 
 /obj/effect/proc_holder/alien/evolve/maid
 	name = "Evolve to Maid Queen"
-	desc = "Become the Maid Queen of the hive. Only one queen can exist at a time. Maid Queens cannot lay eggs. Costs 450 Plasma."
+	desc = "Станьте королевой-горничной улья. Одновременно может существовать только одна королева. Королевы-горничные не могут откладывать яйца. Стоит 450 плазмы."
 	action_icon_state = "alien_evolve_drone"
 
 /obj/effect/proc_holder/alien/evolve/fire(mob/living/carbon/alien/humanoid/user)

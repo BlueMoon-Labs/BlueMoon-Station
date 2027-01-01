@@ -2,7 +2,7 @@
 
 /mob/living/simple_animal/hostile/carp/eyeball
 	name = "eyeball"
-	desc = "An odd looking creature, it won't stop staring..."
+	desc = "Странное на вид существо, оно не перестает пялиться..."
 	icon_state = "eyeball"
 	icon_living = "eyeball"
 	icon_gib = ""

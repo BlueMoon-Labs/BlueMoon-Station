@@ -63,7 +63,7 @@ The reactor CHEWS through moderator. It does not do this slowly. Be very careful
 
 /obj/machinery/atmospherics/components/trinary/nuclear_reactor
 	name = "Advanced Gas-Cooled Nuclear Reactor"
-	desc = "A tried and tested design which can output stable power at an acceptably low risk. The moderator can be changed to provide different effects."
+	desc = "Проверенная временем конструкция, обеспечивающая стабильную выработку энергии при приемлемо низком риске. Изменение состава замедлителя позволяет получать различные эффекты."
 	icon = 'icons/obj/machines/rbmk.dmi'
 	icon_state = "reactor_map"
 	pixel_x = -32
@@ -379,22 +379,22 @@ BLUEMOON REMOVAL END */
 			switch(power)
 				if(20 to 39)
 					grilled_item.name = "grilled [initial(grilled_item.name)]"
-					grilled_item.desc = "[initial(I.desc)] It's been grilled over a nuclear reactor."
+					grilled_item.desc = "[initial(I.desc)] Поджарено на ядерном реакторе."
 					if(!(grilled_item.foodtype & FRIED))
 						grilled_item.foodtype |= FRIED
 				if(40 to 70)
 					grilled_item.name = "heavily grilled [initial(grilled_item.name)]"
-					grilled_item.desc = "[initial(I.desc)] It's been heavily grilled through the magic of nuclear fission."
+					grilled_item.desc = "[initial(I.desc)] Основательно прожарено благодаря магии ядерного деления."
 					if(!(grilled_item.foodtype & FRIED))
 						grilled_item.foodtype |= FRIED
 				if(70 to 95)
 					grilled_item.name = "Three-Mile Nuclear-Grilled [initial(grilled_item.name)]"
-					grilled_item.desc = "A [initial(grilled_item.name)]. It's been put on top of a nuclear reactor running at extreme power by some badass engineer."
+					grilled_item.desc = "[initial(grilled_item.name)]. Какой-то бесстрашный инженер приготовил это на ядерном реакторе, работающем на предельной мощности."
 					if(!(grilled_item.foodtype & FRIED))
 						grilled_item.foodtype |= FRIED
 				if(95 to INFINITY)
 					grilled_item.name = "Ultimate Meltdown Grilled [initial(grilled_item.name)]"
-					grilled_item.desc = "A [initial(grilled_item.name)]. A grill this perfect is a rare technique only known by a few engineers who know how to perform a 'controlled' meltdown whilst also having the time to throw food on a reactor. I'll bet it tastes amazing."
+					grilled_item.desc = "[initial(grilled_item.name)]. Столь идеальная прожарка — редкое искусство, доступное лишь немногим инженерам, способным устроить «контролируемое» расплавление активной зоны и при этом успеть закинуть еду на реактор. Наверняка вкус потрясающий."
 					if(!(grilled_item.foodtype & FRIED))
 						grilled_item.foodtype |= FRIED
 
@@ -589,7 +589,7 @@ BLUEMOON REMOVAL END */
 
 /obj/machinery/computer/reactor
 	name = "Reactor control console"
-	desc = "Scream"
+	desc = "Крик"
 	light_color = "#55BA55"
 	light_power = 1
 	light_range = 3
@@ -628,7 +628,7 @@ BLUEMOON REMOVAL END */
 
 /obj/machinery/computer/reactor/control_rods
 	name = "Control rod management computer"
-	desc = "A computer which can remotely raise / lower the control rods of a reactor."
+	desc = "Компьютер для дистанционного подъёма и опускания регулирующих стержней реактора."
 	icon_screen = "rbmk_rods"
 
 /obj/machinery/computer/reactor/control_rods/attack_hand(mob/living/user)
@@ -666,7 +666,7 @@ BLUEMOON REMOVAL END */
 /obj/machinery/computer/reactor/stats
 	name = "Reactor Statistics Console"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "A console for monitoring the statistics of a nuclear reactor."
+	desc = "Консоль для наблюдения за параметрами ядерного реактора."
 	icon_screen = "rbmk_stats"
 	var/next_stat_interval = 0
 	var/list/psiData = list()
@@ -715,7 +715,7 @@ BLUEMOON REMOVAL END */
 
 /obj/machinery/computer/reactor/fuel_rods
 	name = "Reactor Fuel Management Console"
-	desc = "A console which can remotely raise fuel rods out of nuclear reactors."
+	desc = "Консоль для дистанционного извлечения топливных стержней из ядерных реакторов."
 	icon_screen = "rbmk_fuel"
 
 /obj/machinery/computer/reactor/fuel_rods/attack_hand(mob/living/user)
@@ -751,7 +751,7 @@ BLUEMOON REMOVAL END */
 
 /obj/machinery/computer/reactor/pump
 	name = "Reactor inlet valve computer"
-	desc = "A computer which controls valve settings on an advanced gas cooled reactor. Alt click it to remotely set pump pressure."
+	desc = "Компьютер для управления клапанами усовершенствованного газоохлаждаемого реактора. Нажмите на него с зажатым Alt, чтобы дистанционно задать давление насоса."
 	icon_screen = "rbmk_input"
 	id = "rbmk_input"
 	var/datum/radio_frequency/radio_connection
@@ -934,7 +934,7 @@ BLUEMOON REMOVAL END */
 
 /obj/effect/decal/nuclear_waste
 	name = "Plutonium sludge"
-	desc = "A writhing pool of heavily irradiated, spent reactor fuel. You probably shouldn't step through this..."
+	desc = "Бурлящая лужа сильно облучённого отработанного реакторного топлива. Пожалуй, не стоит в неё наступать..."
 	icon = 'icons/obj/machines/reactor_parts.dmi'
 	icon_state = "nuclearwaste"
 	alpha = 150
@@ -1002,7 +1002,7 @@ BLUEMOON REMOVAL END */
 
 /datum/weather/nuclear_fallout
 	name = "nuclear fallout"
-	desc = "Irradiated dust falls down everywhere."
+	desc = "Повсюду оседает радиоактивная пыль."
 	telegraph_duration = 50
 	telegraph_message = "<span class='boldwarning'>The air suddenly becomes dusty..</span>"
 	weather_message = "<span class='userdanger'><i>You feel a wave of hot ash fall down on you.</i></span>"
@@ -1050,7 +1050,7 @@ BLUEMOON REMOVAL END */
 
 /obj/item/sealant
 	name = "Flexi seal"
-	desc = "A neat spray can that can repair torn inflatable segments, and more!"
+	desc = "Удобный баллончик для ремонта порванных надувных секций и не только!"
 	icon = 'icons/obj/inflatable.dmi'
 	icon_state = "sealant"
 	w_class = WEIGHT_CLASS_TINY

@@ -2,7 +2,7 @@
 //It can fire fleshy snares that legcuff anyone that it hits, making them look especially tasty to the arachnid.
 /mob/living/simple_animal/hostile/jungle/mega_arachnid
 	name = "mega arachnid"
-	desc = "Though physically imposing, it prefers to ambush its prey, and it will only engage with an already crippled opponent."
+	desc = "Несмотря на свою внушительную физическую форму, он предпочитает устраивать засаду на свою добычу и вступает в бой только с уже искалеченным противником."
 	icon = 'icons/mob/jungle/arachnid.dmi'
 	icon_state = "arachnid"
 	icon_living = "arachnid"
@@ -97,7 +97,7 @@
 
 /obj/item/restraints/legcuffs/beartrap/mega_arachnid
 	name = "fleshy restraints"
-	desc = "Used by mega arachnids to immobilize their prey."
+	desc = "Используется мегапаукообразными для обездвиживания добычи."
 	item_flags = DROPDEL
 	flags_1 = NONE
 	icon_state = "tentacle_end"

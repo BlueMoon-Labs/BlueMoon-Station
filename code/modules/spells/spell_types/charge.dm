@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/charge
 	name = "Charge"
-	desc = "This spell can be used to recharge a variety of things in your hands, from magical artifacts to electrical components. A creative wizard can even use it to grant magical power to a fellow magic user."
+	desc = "Это заклинание можно использовать для перезарядки самых разных вещей в ваших руках: от магических артефактов до электрических компонентов. Творческий волшебник может даже использовать его, чтобы наделить магической силой другого пользователя магии."
 
 	school = "transmutation"
 	charge_max = 600

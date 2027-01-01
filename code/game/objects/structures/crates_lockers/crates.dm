@@ -1,6 +1,6 @@
 /obj/structure/closet/crate
 	name = "crate"
-	desc = "A rectangular steel crate."
+	desc = "Прямоугольный стальной ящик."
 	icon = 'icons/obj/crates.dmi'
 	icon_state = "crate"
 	shadow_weight = 0.35
@@ -124,7 +124,7 @@
 
 /obj/structure/closet/crate/coffin
 	name = "coffin"
-	desc = "It's a burial receptacle for the dearly departed."
+	desc = "Это погребальный сосуд для усопших."
 	icon_state = "coffin"
 	resistance_flags = FLAMMABLE
 	can_weld_shut = FALSE
@@ -157,12 +157,12 @@
 	update_icon()
 
 /obj/structure/closet/crate/internals
-	desc = "An internals crate."
+	desc = "Ящик с дыхательным оборудованием."
 	name = "internals crate"
 	icon_state = "o2crate"
 
 /obj/structure/closet/crate/trashcart
-	desc = "A heavy, metal trashcart with wheels."
+	desc = "Тяжелая металлическая мусорная тележка на колесах."
 	name = "trash cart"
 	icon_state = "trashcart"
 
@@ -173,16 +173,16 @@
 
 /obj/structure/closet/crate/trashcart/laundry
 	name = "laundry cart"
-	desc = "A large cart for hauling around large amounts of laundry."
+	desc = "Большая тележка для перевозки большого количества белья."
 	icon_state = "laundry"
 
 /obj/structure/closet/crate/medical
-	desc = "A medical crate."
+	desc = "Медицинский ящик."
 	name = "medical crate"
 	icon_state = "medicalcrate"
 
 /obj/structure/closet/crate/freezer
-	desc = "A freezer."
+	desc = "Морозильник."
 	name = "freezer"
 	icon = 'icons/obj/storage/freezer.dmi'
 	icon_state = "freezer"
@@ -211,7 +211,7 @@
 
 /obj/structure/closet/crate/freezer/blood
 	name = "blood freezer"
-	desc = "A freezer containing packs of blood."
+	desc = "Морозильник с пакетами крови."
 	icon = 'icons/obj/crates.dmi'
 	icon_state = "surgery"
 
@@ -240,7 +240,7 @@
 
 /obj/structure/closet/crate/freezer/surplus_limbs
 	name = "surplus prosthetic limbs"
-	desc = "A crate containing an assortment of cheap prosthetic limbs."
+	desc = "Ящик с набором дешевых протезов конечностей."
 
 /obj/structure/closet/crate/freezer/surplus_limbs/fake
 	should_populate_contents = FALSE
@@ -257,14 +257,14 @@
 	new /obj/item/bodypart/r_leg/robot/surplus(src)
 
 /obj/structure/closet/crate/radiation
-	desc = "A crate with a radiation sign on it."
+	desc = "Ящик со знаком радиации."
 	name = "radiation crate"
 	icon_state = "radiation"
 	rad_flags = RAD_PROTECT_CONTENTS | RAD_NO_CONTAMINATE
 
 /obj/structure/closet/crate/hydroponics
 	name = "hydroponics crate"
-	desc = "All you need to destroy those pesky weeds and pests."
+	desc = "Все, что вам нужно, чтобы уничтожить эти надоедливые сорняки и вредителей."
 	icon_state = "hydrocrate"
 
 /obj/structure/closet/crate/engineering
@@ -275,7 +275,7 @@
 	icon_state = "engi_e_crate"
 
 /obj/structure/closet/crate/rcd
-	desc = "A crate for the storage of an RCD."
+	desc = "Ящик для хранения РСУ."
 	name = "\improper RCD crate"
 	icon_state = "engi_crate"
 
@@ -290,7 +290,7 @@
 
 /obj/structure/closet/crate/science
 	name = "science crate"
-	desc = "A science crate."
+	desc = "Научный ящик."
 	icon_state = "scicrate"
 
 /obj/structure/closet/crate/solarpanel_small

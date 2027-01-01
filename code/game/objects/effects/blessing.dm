@@ -1,6 +1,6 @@
 /obj/effect/blessing
 	name = "holy blessing"
-	desc = "Holy energies interfere with ethereal travel at this location."
+	desc = "Святые энергии мешают эфирному путешествию в этом месте."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = null
 	anchored = TRUE

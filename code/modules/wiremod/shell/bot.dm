@@ -23,7 +23,7 @@
 
 /obj/item/circuit_component/bot
 	display_name = "Bot"
-	desc = "Triggers when someone interacts with the bot."
+	desc = "Срабатывает, когда кто-то взаимодействует с ботом."
 
 	/// Called when attack_hand is called on the shell.
 	var/datum/port/output/signal

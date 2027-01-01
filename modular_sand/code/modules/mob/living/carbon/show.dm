@@ -5,7 +5,7 @@
 /mob/living/carbon/verb/show_item()
 	set name = "Show Held Item"
 	set category = "Object"
-	set desc = "Show the thing you're holding."
+	set desc = "Покажите вещь, которую вы держите."
 
 	showoff(usr)
 

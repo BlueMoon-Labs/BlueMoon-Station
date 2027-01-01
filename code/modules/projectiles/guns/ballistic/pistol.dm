@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/automatic/pistol
 	name = "\improper Makarov pistol"
-	desc = "A small, easily concealable 10mm handgun. Has a threaded barrel for suppressors."
+	desc = "Небольшой, легко скрываемый пистолет калибра 10 мм. Имеет ствол с резьбой для глушителей."
 	icon_state = "pistol"
 	w_class = WEIGHT_CLASS_SMALL
 	mag_type = /obj/item/ammo_box/magazine/m10mm
@@ -30,7 +30,7 @@
 //(reskinnable Makarov)
 /obj/item/gun/ballistic/automatic/pistol/modular
 	name = "Modular Pistol"
-	desc = "A small, easily concealable 10mm handgun. Has a threaded barrel for suppressors."
+	desc = "Небольшой, легко скрываемый пистолет калибра 10 мм. Имеет ствол с резьбой для глушителей."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "cde"
 	can_unsuppress = TRUE
@@ -61,7 +61,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m1911
 	name = "\improper M1911"
-	desc = "A classic .45 handgun with a small magazine capacity. Has a threaded barrel for suppressors."
+	desc = "Классический пистолет калибра .45 с небольшим магазином. Имеет ствол с резьбой для глушителей."
 	icon_state = "m1911"
 	w_class = WEIGHT_CLASS_NORMAL
 	mag_type = /obj/item/ammo_box/magazine/m45
@@ -71,14 +71,14 @@
 
 /obj/item/gun/ballistic/automatic/pistol/m1911/kitchengun
 	name = "\improper Kitchen Gun (TM)"
-	desc = "Say goodbye to dirt with Kitchen Gun (TM)! Laser sight and night vision accessories sold separately."
+	desc = "Попрощайтесь с грязью с Kitchen Gun (TM)! Лазерный прицел и аксессуары ночного видения продаются отдельно."
 	icon_state = "kitchengun"
 	can_suppress = FALSE
 	mag_type = /obj/item/ammo_box/magazine/m45/kitchengun
 
 /obj/item/gun/ballistic/automatic/pistol/deagle
 	name = "\improper Desert Eagle"
-	desc = "A robust .50 AE handgun."
+	desc = "Прочный пистолет калибра .50 AE."
 	icon_state = "deagle"
 	force = 14
 	mag_type = /obj/item/ammo_box/magazine/m50
@@ -102,18 +102,18 @@
 	icon_state = "[initial(icon_state)][chambered ? "" : "-e"]"
 
 /obj/item/gun/ballistic/automatic/pistol/deagle/gold
-	desc = "A gold plated Desert Eagle folded over a million times by superior martian gunsmiths. Uses .50 AE ammo."
+	desc = "Позолоченный Desert Eagle, сталь которого непревзойдённые марсианские оружейники сложили при ковке более миллиона раз. Использует патроны .50 AE."
 	icon_state = "deagleg"
 	item_state = "deagleg"
 
 /obj/item/gun/ballistic/automatic/pistol/deagle/camo
-	desc = "A Deagle brand Deagle for operators operating operationally. Uses .50 AE ammo."
+	desc = "Deagle марки Deagle для оперативников, оперативно проводящих операции. Использует патроны .50 AE."
 	icon_state = "deaglecamo"
 	item_state = "deagleg"
 
 /obj/item/gun/ballistic/automatic/pistol/APS
 	name = "Stechkin APS Pistol"
-	desc = "The original Russian version of a widely used Syndicate sidearm. Uses 9mm ammo. Has a threaded barrel for suppressors."
+	desc = "Оригинальная русская версия широко распространенного пистолета Синдиката. Использует патроны калибра 9 мм. Имеет ствол с резьбой для глушителей."
 	icon_state = "aps"
 	w_class = WEIGHT_CLASS_SMALL
 	mag_type = /obj/item/ammo_box/magazine/pistolm9mm
@@ -123,7 +123,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/stickman
 	name = "flat gun"
-	desc = "A 2 dimensional gun.. what?"
+	desc = "Двумерный пистолет... что?"
 	can_suppress = FALSE
 	icon_state = "flatgun"
 
@@ -142,7 +142,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/antitank
 	name = "Anti Tank Pistol"
-	desc = "A massively impractical and silly monstrosity of a pistol that fires .50 calliber rounds. The recoil is likely to dislocate your wrist."
+	desc = "Совершенно непрактичное и нелепое чудовище в виде пистолета, стреляющего патронами калибра .50. Отдача может вывихнуть запястье."
 	icon = 'modular_citadel/icons/obj/guns/cit_guns.dmi'
 	icon_state = "atp"
 	item_state = "pistol"
@@ -167,5 +167,5 @@
 
 /obj/item/gun/ballistic/automatic/pistol/antitank/syndicate
 	name = "Syndicate Anti Tank Pistol"
-	desc = "A massively impractical and silly monstrosity of a pistol that fires .50 calliber rounds. The recoil is likely to dislocate a variety of joints without proper bracing."
+	desc = "Совершенно непрактичное и нелепое чудовище в виде пистолета, стреляющего патронами калибра .50. Без надлежащего упора отдача может вывихнуть сразу несколько суставов."
 	pin = /obj/item/firing_pin/implant/pindicate

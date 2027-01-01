@@ -2,7 +2,7 @@
 
 /obj/item/gun/ballistic/automatic/vss
 	name = "\improper Vintovka Snayperskya Spetszyalnya"
-	desc = "Russian Empire Spetznaz weapon, intended for use with 9x39 ammo caliber. SolGov capitalists and politicians are enormously afraid of this thingy."
+	desc = "Оружие спецназа Российской Империи, предназначенное для использования с патронами калибра 9х39. Капиталисты и политики SolGov очень боятся этой штуки."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
 	icon_state = "vintorez_scope"
 	item_state = "vintorez_scope"
@@ -27,7 +27,7 @@
 
 /obj/item/ammo_box/magazine/vss_mag
 	name = "\improper VSS magazine"
-	desc = "A VSS magazine able to hold 20 rounds of 9x39 ammo."
+	desc = "Магазин ВСС на 20 патронов 9х39."
 	icon_state = "75-8"
 	ammo_type = /obj/item/ammo_casing/a9x39
 	caliber = "9x39"
@@ -36,7 +36,7 @@
 //Pecheneg
 /obj/item/gun/ballistic/automatic/l6_saw/pkmp
 	name = "\improper PKMP Machinegun"
-	desc = "Modified 7.12x82mm russian machinegun, also known as L6 SAW counterpart."
+	desc = "Модифицированный российский пулемет 7,12x82 мм, также известный как аналог L6 SAW."
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
 	icon_state = "pkmp"
 	item_state = "pkmp"
@@ -60,7 +60,7 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/rsh12
 	name = "RSH-12"
-	desc = "A moden Russian-made semi-automatic revolver, intended to used with 12 gauge."
+	desc = "Современный полуавтоматический револьвер российского производства, предназначенный для использования с 12-м калибром."
 	icon_state = "rsh12"
 	item_state = "rsh12"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
@@ -108,7 +108,7 @@
 //HoS G22 pistol
 /obj/item/gun/ballistic/automatic/pistol/g22
 	name = "\improper G22 Mark. 1"
-	desc = "Solar Federation Marine Corps pistol, downgraded in order to be used by the NT Security. Can be loaded with enlarged 10mm magazines."
+	desc = "Упрощённая версия пистолета Корпуса морской пехоты Солнечной Федерации для службы безопасности NT. Поддерживает магазины увеличенной ёмкости с патронами калибра 10 мм."
 	icon_state = "g22"
 	item_state = "g22"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
@@ -134,7 +134,7 @@
 ///
 /obj/item/ammo_box/magazine/m10mm_large
 	name = "enlarged pistol magazine (10mm)"
-	desc = "An extra ammo gun magazine."
+	desc = "Дополнительный магазин для боеприпасов."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "c20r45-16"
 	ammo_type = /obj/item/ammo_casing/c10mm
@@ -143,13 +143,13 @@
 
 /obj/item/ammo_box/magazine/m10mm_large/soporific
 	name = "enlarged pistol magazine (10mm soporific)"
-	desc = "An extra ammo gun magazine. Loaded with rounds which inject the target with a variety of substances to induce sleep in the target."
+	desc = "Дополнительный магазин для боеприпасов. Заряжен патронами, которые вводят в цель различные вещества, вызывающие у нее сон."
 	icon_state = "c20r46-16"
 	ammo_type = /obj/item/ammo_casing/c10mm/soporific
 
 /obj/item/ammo_box/magazine/m10mm_large/rubber
 	name = "enlarged pistol magazine (10mm rubber)"
-	desc = "An extra ammo gun magazine. Loaded with rounds which inject the target with a variety of substances to induce sleep in the target."
+	desc = "Дополнительный магазин для боеприпасов. Заряжен патронами, которые вводят в цель различные вещества, вызывающие у нее сон."
 	icon_state = "c20r47-16"
 	ammo_type = /obj/item/ammo_casing/c10mm/rubber
 
@@ -169,7 +169,7 @@
 
 /datum/design/m10mm_large
 	name = "enlarged pistol magazine (10mm)"
-	desc = "An extra ammo gun magazine."
+	desc = "Дополнительный магазин для боеприпасов."
 	id = "10mm_large"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000)
@@ -180,7 +180,7 @@
 
 /datum/design/m10mm_large/soporific
 	name = "enlarged pistol magazine (10mm soporific)"
-	desc = "An extra ammo gun magazine. Loaded with rounds which inject the target with a variety of substances to induce sleep."
+	desc = "Дополнительный магазин для боеприпасов. Заряжен патронами, которые вводят в цель различные вещества, вызывающие сон."
 	id = "10mm_large_soporific"
 	materials = list(/datum/material/iron = 10000, /datum/material/glass=3000)
 	build_path = /obj/item/ammo_box/magazine/m10mm_large/soporific
@@ -191,7 +191,7 @@
 
 /obj/item/storage/secure/briefcase/rsh12_box
 	name = "\improper RSH-12 revolver box"
-	desc = "A storage case for a heavy revolver."
+	desc = "Кейс для хранения тяжелого револьвера."
 
 /obj/item/storage/secure/briefcase/rsh12_box/PopulateContents()
 	new /obj/item/gun/ballistic/shotgun/automatic/rsh12(src)
@@ -201,7 +201,7 @@
 
 /obj/item/storage/secure/briefcase/g22_box
 	name = "\improper G-22 pistol box"
-	desc = "A storage case for a HoS pistol."
+	desc = "Кейс для хранения пистолета главы службы безопасности."
 
 /obj/item/storage/secure/briefcase/g22_box/PopulateContents()
 	new /obj/item/gun/ballistic/automatic/pistol/g22(src)
@@ -214,7 +214,7 @@
 
 /obj/item/choice_beacon/hos_new_weapon
 	name = "personal weapon beacon"
-	desc = "Use this to summon your personal Head of Security issued firearm!"
+	desc = "Используйте его, чтобы получить личное огнестрельное оружие, положенное главе службы безопасности!"
 
 /obj/item/choice_beacon/hos_new_weapon/generate_display_names()
 	var/static/list/hos_new_weapon = list("RSH-12 Revolver" = /obj/item/storage/secure/briefcase/rsh12_box,
@@ -232,7 +232,7 @@
 /// Sledgehammer
 /obj/item/inteq_sledgehammer
 	name = "sledgehammer"
-	desc = "Just a normal engineering tool, ain't it?"
+	desc = "Просто обычный инженерный инструмент, не так ли?"
 	icon_state = "sledgehammer"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/weapons/weapons.dmi'
 	lefthand_file = 'modular_bluemoon/kovac_shitcode/icons/mob/weapons/weapons_l.dmi'
@@ -353,7 +353,7 @@
 
 /obj/item/inteq_sledgehammer/toy
 	name = "toy sledgehammer"
-	desc = "A cheap plastic replica of an InteQ sledgehammer. BONK!"
+	desc = "Дешевая пластиковая копия кувалды InteQ. БОНК!"
 	force = 0
 	throwforce = 0
 	w_class = WEIGHT_CLASS_TINY
@@ -422,7 +422,7 @@
 // Traitor Chainsaw
 /obj/item/chainsaw/doomslayer/inteq_chainsaw
 	name = "Chainsaw"
-	desc = "<span class='warning'>VRRRRRRR!!!</span>"
+	desc = "<span class='warning'>ВЖЖЖЖЖЖ!!!</span>"
 	force_on = 55
 	laser_defl = 0
 	block_parry_data = /datum/block_parry_data/inteq_sledgehammer
@@ -431,15 +431,15 @@
 
 /datum/uplink_item/inteq/inteq_sledgehammer
 	name = "Sledgehammer"
-	desc = "A murderous weapon, perfect for dealing fracture wounds and breaching structures. Posses some blocking and armor piecing capabilities.\
-	Bought massively from NRI mercenaries, it has become one of the most beloved InteQ weapons."
+	desc = "Смертоносное оружие, идеально подходящее для нанесения переломов и разрушения построек. Позволяет блокировать удары и частично пробивать броню. \
+	Купленное в массовом порядке у наемников NRI, оно стало одним из самых любимых видов оружия InteQ."
 	item = /obj/item/inteq_sledgehammer
 	cost = 10
 	purchasable_from = (UPLINK_TRAITORS | UPLINK_NUKE_OPS)
 
 /datum/uplink_item/dangerous/inteq_chainsaw
 	name = "High Powered Chainsaw"
-	desc = "A high powered chainsaw for cutting up ...you know...."
+	desc = "Мощная бензопила для резки...ну вы знаете...."
 	item = /obj/item/chainsaw/doomslayer/inteq_chainsaw
 	cost = 16
 	purchasable_from = ~(UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW)
@@ -447,16 +447,16 @@
 /// Clown Ops Uplink additions
 /datum/uplink_item/suits/hardsuit/elite_clown
 	name = "Elite HONK Hardsuit"
-	desc = "Getting  bored? Are you still being abused by the security officers? STOP! \
-			take this shit and show them who is the boss here. HONK"
+	desc = "Скучно? Сотрудники службы безопасности всё ещё издеваются над вами? ХВАТИТ ЭТО ТЕРПЕТЬ! \
+			Возьмите это дерьмо и покажите им, кто здесь хозяин. ХОНК"
 	item = /obj/item/clothing/suit/space/hardsuit/syndi/elite/clown
 	cost = 8
 	purchasable_from = UPLINK_CLOWN_OPS
 
 /datum/uplink_item/suits/hardsuit/shielded_clown
 	name = "Shielded HONK Hardsuit"
-	desc = "Seems like you a big fan of hit-and-run tactics. Or trying to look awesome. \
-			No matter what. You should try the newest HONK-MOTHER invention. DOUBLE PROTECTION. DOUBLE HONK."
+	desc = "Похоже, вы большой поклонник тактики «нападай и беги». Или пытаетесь выглядеть круто. \
+			Неважно. Вам стоит попробовать новейшее изобретение ХОНКОМАТЕРИ. ДВОЙНАЯ ЗАЩИТА. ДВОЙНОЙ ХОНК."
 	item = /obj/item/clothing/suit/space/hardsuit/shielded/syndi/clown
 	cost = 30
 	purchasable_from = UPLINK_CLOWN_OPS
@@ -466,26 +466,26 @@
 
 /datum/uplink_item/suits/space_suit_red
 	name = "Syndicate Space Suit"
-	desc = "This red and black Syndicate space suit is less encumbering than Nanotrasen variants, \
-			fits inside bags, and has a weapon slot."
+	desc = "Этот красно-черный скафандр Синдиката менее громоздкий, чем варианты НаноТрейзен, \
+			помещается в сумки и имеет слот для оружия."
 	item = /obj/item/storage/box/syndie_kit/space
 	cost = 4
 	purchasable_from = UPLINK_SYNDICATE
 
 /datum/uplink_item/suits/hardsuit/syndi
 	name = "Syndicate Blood-Red Hardsuit"
-	desc = "The feared suit of a Syndicate agent. Features slightly better armoring and a built in jetpack \
-			that runs off standard atmospheric tanks. Toggling the suit in and out of \
-			combat mode will allow you all the mobility of a loose fitting uniform without sacrificing armoring. \
-			Additionally the suit is collapsible, making it small enough to fit within a backpack."
+	desc = "Внушающий страх скафандр агента Синдиката. Имеет немного улучшенное бронирование и встроенный реактивный ранец, \
+			работающий от стандартных газовых баллонов. Переключение скафандра в боевой режим \
+			и выход из него обеспечит вам всю мобильность свободной униформы, не жертвуя при этом броней. \
+			Кроме того, костюм складной, что делает его достаточно маленьким, чтобы поместиться в рюкзак."
 	item = /obj/item/clothing/suit/space/hardsuit/syndi
 	cost = 8
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW
 
 /datum/uplink_item/suits/hardsuit/syndi_elite
 	name = "Syndicate Elite Hardsuit"
-	desc = "An upgraded, elite version of the Syndicate hardsuit. It features fireproofing, and also \
-			provides the user with superior armor and mobility compared to the standard Syndicate hardsuit."
+	desc = "Улучшенная элитная версия скафандра Синдиката. Он обладает огнестойкостью, а также \
+			обеспечивает пользователю превосходную броню и мобильность по сравнению со стандартным скафандром Синдиката."
 	item = /obj/item/clothing/suit/space/hardsuit/syndi/elite
 	cost = 12
 	purchasable_from = UPLINK_SYNDICATE | UPLINK_SYNDICATE_PACT_CREW
@@ -496,8 +496,8 @@
 
 /datum/uplink_item/suits/hardsuit/syndi_shield
 	name = "Syndicate Shielded Hardsuit"
-	desc = "An upgraded version of the standard Syndicate hardsuit. It features a built-in energy shielding system. \
-			The shields can handle up to three impacts within a short duration and will rapidly recharge while not under fire."
+	desc = "Улучшенная версия стандартного скафандра Синдиката. Он оснащён встроенной системой энергетической защиты. \
+			Щиты выдерживают до трех ударов за короткое время и быстро перезаряжаются, пока не находятся под огнем."
 	item = /obj/item/clothing/suit/space/hardsuit/shielded/syndi
 	cost = 30
 	purchasable_from = UPLINK_SYNDICATE
@@ -505,16 +505,16 @@
 
 /datum/uplink_item/support/dark_gygax
 	name = "Dark Gygax Exosuit"
-	desc = "A Syndicate lightweight exosuit, painted in a dark scheme. Its speed and equipment selection make it excellent \
-			for hit-and-run style attacks. Features an incendiary carbine, flash bang launcher, teleporter, ion thrusters and a Tesla energy array."
+	desc = "Лёгкий экзокостюм Синдиката в тёмной расцветке. Скорость и набор оборудования делают его \
+			отличным средством для атак в стиле «нападай и беги». Оснащён зажигательным карабином, гранатомётом для светошумовых гранат, телепортом, ионными двигателями и энергетической установкой Теслы."
 	item = /obj/vehicle/sealed/mecha/combat/gygax/dark/loaded
 	cost = 40
 	purchasable_from = UPLINK_SYNDICATE
 
 /datum/uplink_item/support/mauler
 	name = "Mauler Exosuit"
-	desc = "A massive and incredibly deadly military-grade exosuit. Features long-range targeting, thrust vectoring \
-			and deployable smoke. Comes equipped with an LMG, Scattershot rifle, missile rack, an antiprojectile armor booster and a Tesla energy array."
+	desc = "Массивный и невероятно смертоносный боевой экзокостюм. Имеет систему дальнего наведения, управление вектором тяги \
+			и дымовую завесу. Оснащён ручным пулемётом, дробовиком, ракетной установкой, усилителем противопульной брони и энергетической установкой Теслы."
 	item = /obj/vehicle/sealed/mecha/combat/marauder/mauler/loaded
 	cost = 100
 	purchasable_from = UPLINK_SYNDICATE

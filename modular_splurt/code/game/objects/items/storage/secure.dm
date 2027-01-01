@@ -1,6 +1,6 @@
 /obj/item/storage/secure/briefcase/hos/hos_e45_pack
 	name = "\improper \'Enforcer\' gun kit"
-	desc = "A storage case for a Enforcer Handgun. Bullets for everyone! !"
+	desc = "Кейс для хранения пистолета Enforcer. Пули для всех! !"
 
 
 /obj/item/storage/secure/briefcase/hos/hos_e45_pack/PopulateContents()
@@ -18,14 +18,14 @@
 
 /obj/item/storage/secure/briefcase/cop/advtaser_box
 	name = "\improper Hybrid taser gun box"
-	desc = "A storage case for a high-tech energy firearm."
+	desc = "Кейс для хранения высокотехнологичного энергетического оружия."
 
 /obj/item/storage/secure/briefcase/cop/advtaser_box/PopulateContents()
 	new /obj/item/gun/energy/e_gun/advtaser(src)
 
 /obj/item/storage/secure/briefcase/cop/e45_box
 	name = "\improper Enforcer handgun box"
-	desc = "A storage case for a Mk. 58 Enforcer. Peace through power!"
+	desc = "Кейс для хранения Mk. 58 Инфорсер. Мир через силу!"
 
 /obj/item/storage/secure/briefcase/cop/e45_box/PopulateContents()
 	new /obj/item/gun/ballistic/automatic/pistol/enforcer/nomag(src)
@@ -35,7 +35,7 @@
 
 /obj/item/storage/secure/briefcase/cop/r41_box
 	name = "\improper Revolver handgun box"
-	desc = "A storage case for a .41 revolver. Peace maker!"
+	desc = "Кейс для хранения револьвера .41. Миротворец!"
 
 /obj/item/storage/secure/briefcase/cop/r41_box/PopulateContents()
 	new /obj/item/gun/ballistic/revolver/Apostle(src)
@@ -48,7 +48,7 @@
 
 /obj/item/storage/secure/briefcase/bsbaton/stunbaton
 	name = "\improper Stun Baton box"
-	desc = "A storage case for a high-tech Stun baton. Pick up that can."
+	desc = "Кейс для хранения высокотехнологичной электрошоковой дубинки. Возьмите эту банку."
 
 /obj/item/storage/secure/briefcase/bsbaton/stunbaton/PopulateContents()
 	new  /obj/item/melee/baton(src)
@@ -56,7 +56,7 @@
 
 /obj/item/storage/secure/briefcase/bsbaton/stunsword
 	name = "\improper Stun Sword box"
-	desc = "A storage case for a high-tech Stun sword. The ninjas will fear you."
+	desc = "Кейс для хранения высокотехнологичного оглушающего меча. Ниндзя будут бояться вас."
 
 /obj/item/storage/secure/briefcase/bsbaton/stunsword/PopulateContents()
 	new /obj/item/storage/belt/sabre/secbelt(src)
@@ -64,7 +64,7 @@
 
 /obj/item/storage/secure/briefcase/bsbaton/tele
 	name = "\improper APS Baton Box"
-	desc = "A storage case for a Telescopic Baton. Poke them with a stick!"
+	desc = "Кейс для хранения телескопической дубинки. Ткни их палкой!"
 
 /obj/item/storage/secure/briefcase/bsbaton/tele/PopulateContents()
 	new /obj/item/melee/classic_baton/telescopic(src)
@@ -72,7 +72,7 @@
 
 /obj/item/storage/secure/briefcase/permits
 	name = "\improper \'Weapon\' permits case"
-	desc = "A storage case for weapon permits. Keep this secure!"
+	desc = "Чемодан для хранения разрешений на оружие. Держите это в безопасности!"
 
 
 /obj/item/storage/secure/briefcase/permits/PopulateContents()
@@ -99,7 +99,7 @@
 
 /obj/item/storage/secure/briefcase/hop_permits
 	name = "\improper \'Misc\' permits case"
-	desc = "A storage case for some permits."
+	desc = "Чемодан для хранения некоторых разрешений."
 
 /obj/item/storage/secure/briefcase/hop_permits/PopulateContents()
 	new /obj/item/storage/box/service_permits(src)

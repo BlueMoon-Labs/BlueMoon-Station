@@ -101,7 +101,7 @@ GLOBAL_LIST_EMPTY(personal_music_boxes_uploading)
 
 /obj/item/personal_music_box
 	name = "personal music box"
-	desc = "A portable music box. You can load your own .ogg tracks from your computer and play them nearby."
+	desc = "Портативная музыкальная шкатулка. Вы можете загрузить свои собственные треки в формате .ogg со своего компьютера и воспроизводить их поблизости."
 	icon = 'modular_citadel/icons/obj/personal_music_box.dmi'
 	righthand_file = 'modular_citadel/icons/obj/boombox_righthand.dmi'
 	lefthand_file = 'modular_citadel/icons/obj/boombox_lefthand.dmi'

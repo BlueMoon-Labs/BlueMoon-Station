@@ -1,6 +1,6 @@
 /datum/action/item_action/ninja_stealth
 	name = "Toggle Stealth"
-	desc = "Toggles stealth mode on and off."
+	desc = "Включает и выключает режим скрытности."
 	button_icon_state = "ninja_cloak"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"
@@ -52,7 +52,7 @@
 
 /datum/action/item_action/ninja_stealth_wisdom
 	name = "Toggle Upgraded Stealth"
-	desc = "Toggles Upgraded stealth mode on and off."
+	desc = "Включает и выключает улучшенный режим скрытности."
 	button_icon_state = "ninja_spirit_form_blue"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"
@@ -76,7 +76,7 @@
 /////////////////////////////////////////////////////
 /datum/action/item_action/ninja_resonance
 	name = "Resonance (35E)"
-	desc = "Emit a stunning robitic shriek, disabling all neaby carbon and silicon forms."
+	desc = "Издайте оглушающий роботизированный визг, выводящий из строя всех ближайших углеродных и кремниевых существ."
 	button_icon_state = "resonance"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"

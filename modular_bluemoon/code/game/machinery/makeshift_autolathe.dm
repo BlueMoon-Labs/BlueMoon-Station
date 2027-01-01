@@ -1,7 +1,7 @@
 /obj/machinery/autolathe/makeshift
 	icon = 'modular_bluemoon/icons/obj/makeshift_autolathe.dmi'
 	name = "makeshift autolathe"
-	desc = "It produces items using metal and glass."
+	desc = "Производит изделия из металла и стекла."
 	icon_state = "autolathe"
 	density = TRUE
 	use_power = NO_POWER_USE

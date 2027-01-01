@@ -1,6 +1,6 @@
 /obj/item/clothing/head/wizard
 	name = "Wizard Hat"
-	desc = "Strange-looking hat-wear that most certainly belongs to a real magic user."
+	desc = "Странного вида шляпа, наверняка принадлежащая настоящему магу."
 	icon_state = "wizard"
 	gas_transfer_coefficient = 0.01 // IT'S MAGICAL OKAY JEEZ +1 TO NOT DIE
 	permeability_coefficient = 0.01
@@ -19,25 +19,25 @@
 
 /obj/item/clothing/head/wizard/red
 	name = "red wizard hat"
-	desc = "Strange-looking red hat-wear that most certainly belongs to a real magic user."
+	desc = "Странно выглядящая красная шляпа, наверняка принадлежащая настоящему магу."
 	icon_state = "redwizard"
 	dog_fashion = /datum/dog_fashion/head/red_wizard
 
 /obj/item/clothing/head/wizard/yellow
 	name = "yellow wizard hat"
-	desc = "Strange-looking yellow hat-wear that most certainly belongs to a powerful magic user."
+	desc = "Странно выглядящая желтая шляпа, наверняка принадлежащая могущественному магу."
 	icon_state = "yellowwizard"
 	dog_fashion = null
 
 /obj/item/clothing/head/wizard/black
 	name = "black wizard hat"
-	desc = "Strange-looking black hat-wear that most certainly belongs to a real skeleton. Spooky."
+	desc = "Странная на вид чёрная шляпа, наверняка принадлежащая настоящему скелету. Жуть."
 	icon_state = "blackwizard"
 	dog_fashion = null
 
 /obj/item/clothing/head/wizard/fake
 	name = "wizard hat"
-	desc = "It has WIZZARD written across it in sequins. Comes with a cool beard."
+	desc = "На ней блёстками написано WIZZARD. В комплекте крутая борода."
 	icon_state = "wizard-fake"
 	gas_transfer_coefficient = 1
 	permeability_coefficient = 1
@@ -47,13 +47,13 @@
 
 /obj/item/clothing/head/wizard/marisa
 	name = "witch hat"
-	desc = "Strange-looking hat-wear. Makes you want to cast fireballs."
+	desc = "Шляпа странного вида. Вызывает желание метать огненные шары."
 	icon_state = "marisa"
 	dog_fashion = null
 
 /obj/item/clothing/head/wizard/magus
 	name = "\improper Magus helm"
-	desc = "A mysterious helmet that hums with an unearthly power."
+	desc = "Таинственный шлем, гудящий неземной силой."
 	icon_state = "magus"
 	item_state = "magus"
 	flags_cover = HEADCOVERSEYES
@@ -63,14 +63,14 @@
 
 /obj/item/clothing/head/wizard/santa
 	name = "Santa's hat"
-	desc = "Ho ho ho. Merrry X-mas!"
+	desc = "Хо-хо-хо. Счастливого Рождества!"
 	icon_state = "santahat"
 	flags_inv = HIDEHAIR|HIDEFACIALHAIR
 	dog_fashion = null
 
 /obj/item/clothing/suit/wizrobe
 	name = "wizard robe"
-	desc = "A magnificent, gem-lined robe that seems to radiate power."
+	desc = "Великолепное одеяние, украшенное драгоценными камнями, которое, кажется, излучает силу."
 	icon_state = "bluewizard"
 	item_state = "bluewizrobe"
 	gas_transfer_coefficient = 0.01
@@ -92,51 +92,51 @@
 
 /obj/item/clothing/suit/wizrobe/red
 	name = "red wizard robe"
-	desc = "A magnificent red gem-lined robe that seems to radiate power."
+	desc = "Великолепное красное одеяние, украшенное драгоценными камнями, которое, кажется, излучает силу."
 	icon_state = "redwizard"
 	item_state = "redwizrobe"
 
 /obj/item/clothing/suit/wizrobe/yellow
 	name = "yellow wizard robe"
-	desc = "A magnificent yellow gem-lined robe that seems to radiate power."
+	desc = "Великолепное желтое одеяние, украшенное драгоценными камнями, которое, кажется, излучает силу."
 	icon_state = "yellowwizard"
 	item_state = "yellowwizrobe"
 
 /obj/item/clothing/suit/wizrobe/black
 	name = "black wizard robe"
-	desc = "An unnerving black gem-lined robe that reeks of death and decay."
+	desc = "Пугающая черная мантия, украшенная драгоценными камнями, от которой пахнет смертью и разложением."
 	icon_state = "blackwizard"
 	item_state = "blackwizrobe"
 
 /obj/item/clothing/suit/wizrobe/marisa
 	name = "witch robe"
-	desc = "Magic is all about the spell power, ZE!"
+	desc = "Магия – это сила заклинаний, ZE!"
 	icon_state = "marisa"
 	item_state = "marisarobe"
 
 /obj/item/clothing/suit/wizrobe/magusblue
 	name = "\improper Magus robe"
-	desc = "A set of armored robes that seem to radiate a dark power."
+	desc = "Набор бронированных одежд, которые, кажется, излучают темную силу."
 	icon_state = "magusblue"
 	item_state = "magusblue"
 	mutantrace_variation = STYLE_DIGITIGRADE
 
 /obj/item/clothing/suit/wizrobe/magusred
 	name = "\improper Magus robe"
-	desc = "A set of armored robes that seem to radiate a dark power."
+	desc = "Набор бронированных одежд, которые, кажется, излучают темную силу."
 	icon_state = "magusred"
 	item_state = "magusred"
 	mutantrace_variation = STYLE_DIGITIGRADE
 
 /obj/item/clothing/suit/wizrobe/santa
 	name = "Santa's suit"
-	desc = "Festive!"
+	desc = "Празднично!"
 	icon_state = "santa"
 	item_state = "santa"
 	mutantrace_variation = STYLE_DIGITIGRADE
 
 /obj/item/clothing/suit/wizrobe/fake
-	desc = "A rather dull blue robe meant to mimick real wizard robes."
+	desc = "Довольно скучная синяя мантия, имитирующая настоящую мантию волшебника."
 	icon_state = "wizard-fake"
 	gas_transfer_coefficient = 1
 	permeability_coefficient = 1
@@ -160,7 +160,7 @@
 
 /obj/item/clothing/suit/wizrobe/paper
 	name = "papier-mache robe" // no non-latin characters!
-	desc = "A robe held together by various bits of clear-tape and paste."
+	desc = "Мантия, скреплённая кусочками прозрачного скотча и клеем."
 	icon_state = "wizard-paper"
 	item_state = "wizard-paper"
 	var/robe_charge = TRUE
@@ -174,7 +174,7 @@
 //Stickmemes. VV-friendly.
 /datum/action/item_action/stickmen
 	name = "Summon Stick Minions"
-	desc = "Allows you to summon faithful stickmen allies to aide you in battle."
+	desc = "Позволяет вам призывать верных союзников-человечков, которые помогут вам в бою."
 	icon_icon = 'icons/mob/actions/actions_minor_antag.dmi'
 	button_icon_state = "art_summon"
 	var/ready = TRUE
@@ -299,7 +299,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/shielded/wizard
 	name = "battlemage armour"
-	desc = "Not all wizards are afraid of getting up close and personal. Enchanted fastenings hold a spellbook or wand close at hand."
+	desc = "Не все волшебники боятся ближнего боя. Зачарованные застёжки позволяют держать под рукой книгу заклинаний или палочку."
 	icon_state = "battlemage"
 	item_state = "battlemage"
 	tail_state = "wizard_battle"
@@ -325,7 +325,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/shielded/wizard
 	name = "battlemage helmet"
-	desc = "A suitably impressive helmet.."
+	desc = "Достаточно впечатляющий шлем.."
 	icon_state = "battlemage"
 	item_state = "battlemage"
 	min_cold_protection_temperature = ARMOR_MIN_TEMP_PROTECT

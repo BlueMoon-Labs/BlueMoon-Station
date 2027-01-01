@@ -78,7 +78,7 @@
 
 /obj/effect/mob_spawn/human/raider
 	name = "InteQ Raider Sleeper"
-	desc = "A cryo sleeper. Look slightly modified. <i>Seems like it can be destroyed with the right tools...</i>"
+	desc = "Криокапсула. Выглядит немного модифицированной. <i>Похоже, её можно уничтожить подходящими инструментами...</i>"
 	job_description = "InteQ Raider"
 	random = TRUE
 	icon = 'icons/obj/machines/sleeper.dmi'
@@ -197,7 +197,7 @@
 
 /obj/machinery/computer/shuttle/inteq_collosus
 	name = "Collosus Control"
-	desc = "Used to control the Collosus."
+	desc = "Используется для управления Коллосом."
 	icon_screen = "inteqshuttle"
 	icon_keyboard = "inteq_key"
 	light_color = LIGHT_COLOR_ORANGE
@@ -211,7 +211,7 @@
 
 /obj/machinery/computer/camera_advanced/shuttle_docker/inteq_collosus
 	name = "Collosus Navigation Computer"
-	desc = "The Navigation console for the Collosus."
+	desc = "Навигационная консоль для Collosus."
 	icon_screen = "inteqshuttle"
 	icon_keyboard = "inteq_key"
 	shuttleId = "inteq_collosus"

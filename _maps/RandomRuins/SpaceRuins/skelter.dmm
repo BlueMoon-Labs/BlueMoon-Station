@@ -813,7 +813,7 @@
 /area/ruin/space/has_grav/skelter)
 "bZ" = (
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -1583,7 +1583,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/disposalpipe/segment,
 /obj/machinery/button{
-	desc = "It appears to read 'EMERGENCY MEETING'.";
+	desc = "Кажется, там написано «ЭКСТРЕННОЕ СОБРАНИЕ».";
 	pixel_y = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden,
@@ -1898,7 +1898,7 @@
 "eB" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/clothing/suit/space/syndicate/blue{
-	desc = "Wait, don't these normally come with a helmet?"
+	desc = "Подожди, разве они обычно не идут в комплекте со шлемом?"
 	},
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -2485,7 +2485,7 @@
 "fQ" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/clothing/suit/space/syndicate{
-	desc = "Wait, don't these normally come with a helmet?"
+	desc = "Подожди, разве они обычно не идут в комплекте со шлемом?"
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -2590,7 +2590,7 @@
 "gf" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/clothing/suit/space/syndicate/orange{
-	desc = "Wait, don't these normally come with a helmet?"
+	desc = "Подожди, разве они обычно не идут в комплекте со шлемом?"
 	},
 /obj/item/clothing/head/helmet/space/syndicate/orange,
 /turf/open/floor/plating,
@@ -2839,7 +2839,7 @@
 "gH" = (
 /obj/structure/rack,
 /obj/item/dnainjector/tonguespike{
-	desc = "It's a little suspicious.";
+	desc = "Это немного подозрительно.";
 	name = "suspicious serum"
 	},
 /obj/item/dnainjector/glow{
@@ -3521,7 +3521,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt{
-	desc = "A thin layer of dust coating the floor.";
+	desc = "Тонкий слой пыли покрыл пол.";
 	name = "dust"
 	},
 /obj/machinery/light/broken{
@@ -3940,7 +3940,7 @@
 	},
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/clothing/suit/space/syndicate/black{
-	desc = "Wait, don't these normally come with a helmet?"
+	desc = "Подожди, разве они обычно не идут в комплекте со шлемом?"
 	},
 /obj/item/clothing/head/helmet/space/syndicate/black,
 /turf/open/floor/plasteel/showroomfloor,
@@ -4235,7 +4235,7 @@
 /area/ruin/space/has_grav/skelter/shields)
 "zz" = (
 /obj/item/clothing/suit/space/syndicate/green{
-	desc = "Wait, don't these normally come with a helmet?"
+	desc = "Подожди, разве они обычно не идут в комплекте со шлемом?"
 	},
 /turf/open/floor/carpet,
 /area/ruin/space/has_grav/skelter/admin)

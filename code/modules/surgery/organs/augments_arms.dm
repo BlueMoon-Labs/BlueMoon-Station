@@ -1,6 +1,6 @@
 /obj/item/organ/cyberimp/arm
 	name = "arm-mounted implant"
-	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
+	desc = "Вы не должны этого видеть! Обратитесь к администратору и сообщите об ошибке на GitHub!"
 	zone = BODY_ZONE_R_ARM
 	organ_flags = ORGAN_SYNTHETIC
 	icon_state = "implant-toolkit"
@@ -355,7 +355,7 @@
 
 /obj/item/organ/cyberimp/arm/medibeam
 	name = "integrated medical beamgun"
-	desc = "A cybernetic implant that allows the user to project a healing beam from their hand."
+	desc = "Кибернетический имплантат, позволяющий пользователю излучать исцеляющий луч из руки."
 	aug_overlay = "toolkit_med"
 	contents = newlist(/obj/item/gun/medbeam)
 
@@ -365,7 +365,7 @@
 
 /obj/item/organ/cyberimp/arm/toolset
 	name = "integrated toolset implant"
-	desc = "A stripped-down version of the engineering cyborg toolset, designed to be installed on subject's arm. Contains all necessary tools."
+	desc = "Урезанная версия набора инструментов инженерного киборга, предназначенная для установки на руку субъекта. Содержит все необходимые инструменты."
 	aug_overlay = "toolkit_engi"
 	contents = newlist(/obj/item/screwdriver/cyborg,
 						/obj/item/crowbar/cyborg,
@@ -392,7 +392,7 @@
 
 /obj/item/organ/cyberimp/arm/surgery
 	name = "surgical toolset implant"
-	desc = "A set of surgical tools hidden behind a concealed panel on the user's arm."
+	desc = "Набор хирургических инструментов, спрятанный за скрытой панелью на руке пользователя."
 	aug_overlay = "toolkit_med"
 	contents = newlist(/obj/item/surgical_drapes,
 						/obj/item/scalpel/augment,
@@ -415,7 +415,7 @@
 
 /obj/item/organ/cyberimp/arm/janitor
 	name = "janitorial tools implant"
-	desc = "A set of janitorial tools on the user's arm."
+	desc = "Набор инструментов для уборки на руке пользователя."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/lightreplacer, /obj/item/holosign_creator, /obj/item/soap/nanotrasen, /obj/item/reagent_containers/spray/cyborg_drying, /obj/item/mop/advanced, /obj/item/paint/paint_remover, /obj/item/reagent_containers/glass/beaker/large, /obj/item/reagent_containers/spray/cleaner) //Beaker if for refilling sprays
 
@@ -432,7 +432,7 @@
 
 /obj/item/organ/cyberimp/arm/service
 	name = "service toolset implant"
-	desc = "A set of miscellaneous gadgets hidden behind a concealed panel on the user's arm."
+	desc = "Набор разных гаджетов, спрятанных за скрытой панелью на руке пользователя."
 	aug_overlay = "toolkit_engi"
 	contents = newlist(/obj/item/extinguisher/mini, /obj/item/kitchen/knife/combat/bone/plastic, /obj/item/hand_labeler, /obj/item/pen, /obj/item/reagent_containers/dropper, /obj/item/kitchen/rollingpin, /obj/item/reagent_containers/glass/beaker/large, /obj/item/reagent_containers/syringe,/obj/item/reagent_containers/food/drinks/shaker, /obj/item/radio/off, /obj/item/camera, /obj/item/modular_computer/tablet/preset/cargo)
 
@@ -452,21 +452,21 @@
 
 /obj/item/organ/cyberimp/arm/gun/laser
 	name = "arm-mounted laser implant"
-	desc = "A variant of the arm cannon implant that fires lethal laser beams. The cannon emerges from the subject's arm and remains inside when not in use."
+	desc = "Вариант имплантата ручной пушки, стреляющий смертоносными лазерными лучами. Пушка выходит из руки субъекта и остается внутри, когда не используется."
 	icon_state = "arm_laser"
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/gun/energy/laser/mounted)
 
 /obj/item/organ/cyberimp/arm/gun/taser
 	name = "arm-mounted taser implant"
-	desc = "A variant of the arm cannon implant that fires electrodes and disabler shots. The cannon emerges from the subject's arm and remains inside when not in use."
+	desc = "Вариант имплантата ручной пушки, стреляющий электродами и дизейблерными выстрелами. Пушка выходит из руки субъекта и остается внутри, когда не используется."
 	icon_state = "arm_taser"
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/gun/energy/e_gun/advtaser/mounted)
 
 /obj/item/organ/cyberimp/arm/flash
 	name = "integrated high-intensity photon projector" //Why not
-	desc = "An integrated projector mounted onto a user's arm that is able to be used as a powerful flash."
+	desc = "Встроенный проектор, закрепленный на руке пользователя, можно использовать в качестве мощной вспышки."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/assembly/flash/armimplant)
 
@@ -478,13 +478,13 @@
 
 /obj/item/organ/cyberimp/arm/baton
 	name = "arm electrification implant"
-	desc = "An illegal combat implant that allows the user to administer disabling shocks from their arm."
+	desc = "Незаконный боевой имплантат, позволяющий пользователю наносить отключающий электрошок из руки."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/borg/stun)
 
 /obj/item/organ/cyberimp/arm/combat
 	name = "combat cybernetics implant"
-	desc = "A powerful cybernetic implant that contains combat modules built into the user's arm."
+	desc = "Мощный кибернетический имплантат, содержащий боевые модули, встроенные в руку пользователя."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/melee/transforming/energy/blade/hardlight, /obj/item/gun/medbeam, /obj/item/borg/stun, /obj/item/assembly/flash/armimplant)
 
@@ -496,13 +496,13 @@
 
 /obj/item/organ/cyberimp/arm/esword
 	name = "arm-mounted energy blade"
-	desc = "An illegal and highly dangerous cybernetic implant that can project a deadly blade of concentrated energy."
+	desc = "Незаконный и очень опасный кибернетический имплантат, способный выпускать смертоносный клинок концентрированной энергии."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/melee/transforming/energy/blade/hardlight)
 
 /obj/item/organ/cyberimp/arm/shield
 	name = "arm-mounted riot shield"
-	desc = "A deployable riot shield to help deal with civil unrest."
+	desc = "Развертываемый щит, помогающий справиться с гражданскими беспорядками."
 	aug_overlay = "toolkit"
 	contents = newlist(/obj/item/shield/riot/implant)
 

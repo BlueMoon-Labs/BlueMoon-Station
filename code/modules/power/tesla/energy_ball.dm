@@ -20,7 +20,7 @@
 
 /obj/singularity/energy_ball
 	name = "energy ball"
-	desc = "An energy ball."
+	desc = "Энергетический шар."
 	icon = 'icons/obj/tesla_engine/energy_ball.dmi'
 	icon_state = "energy_ball"
 	pixel_x = -32

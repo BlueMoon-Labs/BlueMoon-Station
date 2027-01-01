@@ -14,7 +14,7 @@
 /obj/machinery/computer/emergency_shuttle
 	name = "emergency shuttle console"
 	idle_sleeps = FALSE // own periodic work in process(); must not doze off via the parent typing-indicator path
-	desc = "For shuttle control."
+	desc = "Для управления шаттлом."
 	icon_screen = "shuttle"
 	icon_keyboard = "tech_key"
 	resistance_flags = INDESTRUCTIBLE
@@ -708,11 +708,11 @@
 
 /obj/item/pickaxe/emergency
 	name = "emergency disembarkation tool"
-	desc = "For extracting yourself from rough landings."
+	desc = "Чтобы выбраться после жёсткой посадки."
 
 /obj/item/storage/pod
 	name = "emergency space suits"
-	desc = "A wall mounted safe containing space suits. Will only open in emergencies."
+	desc = "Настенный сейф со скафандрами. Открывается только в экстренных случаях."
 	anchored = TRUE
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "safe"
@@ -735,7 +735,7 @@
 
 /obj/item/storage/pod_luxury
 	name = "luxury space suits"
-	desc = "A wall mounted safe containing space suits. Will only open in emergencies."
+	desc = "Настенный сейф со скафандрами. Открывается только в экстренных случаях."
 	anchored = TRUE
 	icon = 'icons/obj/storage.dmi'
 	icon_state = "safe"

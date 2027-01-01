@@ -1,5 +1,5 @@
 /obj/structure/closet/crate/secure
-	desc = "A secure crate."
+	desc = "Запираемый ящик."
 	name = "secure crate"
 	icon_state = "securecrate"
 	secure = TRUE
@@ -42,48 +42,48 @@
 	qdel(src)
 
 /obj/structure/closet/crate/secure/weapon
-	desc = "A secure weapons crate."
+	desc = "Запираемый ящик для оружия."
 	name = "weapons crate"
 	icon_state = "weaponcrate"
 
 /obj/structure/closet/crate/secure/plasma
-	desc = "A secure plasma crate."
+	desc = "Запираемый ящик для плазмы."
 	name = "plasma crate"
 	icon_state = "plasmacrate"
 
 /obj/structure/closet/crate/secure/gear
-	desc = "A secure gear crate."
+	desc = "Запираемый ящик для снаряжения."
 	name = "gear crate"
 	icon_state = "secgearcrate"
 
 /obj/structure/closet/crate/secure/soviet
-	desc = "A crate, purportedly from Space Russia."
+	desc = "Ящик, предположительно из Космической России."
 	name = "soviet crate"
 	icon_state = "sovietcrate"
 
 /obj/structure/closet/crate/secure/hydroponics
-	desc = "A crate with a lock on it, painted in the scheme of the station's botanists."
+	desc = "Запираемый ящик, окрашенный в цвета ботаников станции."
 	name = "secure hydroponics crate"
 	icon_state = "hydrosecurecrate"
 
 /obj/structure/closet/crate/secure/engineering
-	desc = "A crate with a lock on it, painted in the scheme of the station's engineers."
+	desc = "Запираемый ящик, окрашенный в цвета инженеров станции."
 	name = "secure engineering crate"
 	icon_state = "engi_secure_crate"
 
 /obj/structure/closet/crate/secure/science
 	name = "secure science crate"
-	desc = "A crate with a lock on it, painted in the scheme of the station's scientists."
+	desc = "Запираемый ящик, окрашенный в цвета учёных станции."
 	icon_state = "scisecurecrate"
 
 /obj/structure/closet/crate/secure/medical
-	desc = "A secure medical crate."
+	desc = "Запираемый медицинский ящик."
 	name = "medical crate"
 	icon_state = "medical_secure_crate"
 
 /obj/structure/closet/crate/secure/owned
 	name = "private crate"
-	desc = "A crate cover designed to only open for who purchased its contents."
+	desc = "Крышка ящика, предназначенная для открытия только тем, кто купил его содержимое."
 	icon_state = "privatecrate"
 	///Account of the person buying the crate if private purchasing.
 	var/datum/bank_account/buyer_account

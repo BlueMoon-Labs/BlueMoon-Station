@@ -11,7 +11,7 @@
 	. = ..()
 	var/quality = quality_number[rand(1, 6)]
 	name = "[quality_list[quality]][item] rubber stamp"
-	desc = "A rubber stamp for stamping important documents. [quality_desc[quality]]"
+	desc = "Резиновый штамп для заверения важных документов. [quality_desc[quality]]"
 	on_paper_icon_state = quality_stamps[quality]
 
 /obj/item/stamp/replica/qm

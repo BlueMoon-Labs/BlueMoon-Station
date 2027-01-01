@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/aoe_turf/knock
 	name = "Knock"
-	desc = "This spell opens nearby doors and does not require wizard garb."
+	desc = "Это заклинание открывает ближайшие двери и не требует облачения волшебника."
 
 	school = "transmutation"
 	charge_max = 100

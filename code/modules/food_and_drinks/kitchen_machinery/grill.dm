@@ -1,6 +1,6 @@
 /obj/machinery/grill
 	name = "grill"
-	desc = "Just like the old days."
+	desc = "Как в старые добрые времена."
 	icon = 'icons/obj/machines/kitchen.dmi'
 	icon_state = "grill_open"
 	base_icon_state = "grill"
@@ -130,18 +130,18 @@
 	switch(grill_time) //no 0-9 to prevent spam
 		if(10 to 15)
 			grilled_item.name = "lightly-grilled [grilled_item.name]"
-			grilled_item.desc = "[grilled_item.desc] It's been lightly grilled."
+			grilled_item.desc = "[grilled_item.desc] Его слегка поджарили на гриле."
 		if(16 to 39)
 			grilled_item.name = "grilled [grilled_item.name]"
-			grilled_item.desc = "[grilled_item.desc] It's been grilled."
+			grilled_item.desc = "[grilled_item.desc] Его приготовили на гриле."
 			grilled_item.foodtype |= FRIED
 		if(40 to 50)
 			grilled_item.name = "heavily grilled [grilled_item.name]"
-			grilled_item.desc = "[grilled_item.desc] It's been heavily grilled."
+			grilled_item.desc = "[grilled_item.desc] Его сильно поджарили."
 			grilled_item.foodtype |= FRIED
 		if(51 to INFINITY) //grill marks reach max alpha
 			grilled_item.name = "Powerfully Grilled [grilled_item.name]"
-			grilled_item.desc = "A [grilled_item.name]. Reminds you of your deepfryer skills, wait, no, it's better!"
+			grilled_item.desc = "[grilled_item.name]. Напоминает вам о ваших навыках работы во фритюрнице, подождите, нет, так лучше!"
 			grilled_item.foodtype |= FRIED
 	grill_time = 0
 	grill_loop.stop()

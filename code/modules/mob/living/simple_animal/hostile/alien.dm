@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/alien
 	name = "alien hunter"
-	desc = "Hiss!"
+	desc = "Шипение!"
 	icon = 'icons/Xeno/castes/hunter.dmi'
 	icon_state = "Hunter Walking"
 	icon_living = "Hunter Walking"

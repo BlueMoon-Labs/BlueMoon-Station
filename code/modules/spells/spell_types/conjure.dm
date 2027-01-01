@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/aoe_turf/conjure
 	name = "Conjure"
-	desc = "This spell conjures objs of the specified types in range."
+	desc = "Это заклинание вызывает объекты указанных типов в радиусе действия."
 
 	var/list/summon_type = list() //determines what exactly will be summoned
 	//should be text, like list("/mob/living/simple_animal/bot/ed209")
@@ -49,7 +49,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/summonEdSwarm //test purposes - Also a lot of fun
 	name = "Dispense Wizard Justice"
-	desc = "This spell dispenses wizard justice."
+	desc = "Это заклинание вершит правосудие волшебника."
 
 	summon_type = list(/mob/living/simple_animal/bot/ed209)
 	summon_amt = 10
@@ -58,7 +58,7 @@
 
 /obj/effect/proc_holder/spell/aoe_turf/conjure/linkWorlds
 	name = "Link Worlds"
-	desc = "A whole new dimension for you to play with! They won't be happy about it, though."
+	desc = "Совершенно новое измерение для вашей игры! Хотя они этому не обрадуются."
 	invocation = "WTF"
 	clothes_req = NONE
 	charge_max = 600
@@ -70,7 +70,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item
 	name = "Summon weapon"
-	desc = "A generic spell that should not exist.  This summons an instance of a specific type of item, or if one already exists, un-summons it.  Summons into hand if possible."
+	desc = "Базовое заклинание, которого не должно существовать. Призывает предмет определённого типа или убирает его, если он уже призван. По возможности призывает прямо в руку."
 	invocation_type = "none"
 	include_user = 1
 	range = -1

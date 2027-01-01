@@ -39,7 +39,7 @@
 /client/proc/set_server_fps()
 	set category = "Debug.9) Debug Verbs"
 	set name = "Set Server FPS"
-	set desc = "Sets game speed in frames-per-second. Can potentially break the game"
+	set desc = "Устанавливает скорость игры в кадрах в секунду. Потенциально может сломать игру"
 
 	if(!check_rights(R_DEBUG))
 		return

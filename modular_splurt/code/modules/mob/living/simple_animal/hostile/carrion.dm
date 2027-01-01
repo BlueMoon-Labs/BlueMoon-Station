@@ -3,7 +3,7 @@
 
 /mob/living/simple_animal/hostile/carrion
 	name = "mass of red tentacles"
-	desc = "A creature composed of tentacles and teeth, you aren't sure where it starts and where it ends."
+	desc = "Существо, состоящее из щупалец и зубов, вы не знаете, где оно начинается и где заканчивается."
 	icon = 'modular_splurt/icons/mobs/carrion.dmi'
 	icon_state = "c_idle"
 	icon_living = "c_idle"

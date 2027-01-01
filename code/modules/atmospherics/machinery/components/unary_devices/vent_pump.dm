@@ -8,7 +8,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump
 	icon_state = "vent_map-3"
 	name = "air vent"
-	desc = "Has a valve and pump attached to it."
+	desc = "Оснащена клапаном и насосом."
 	use_power = IDLE_POWER_USE
 	can_unwrench = TRUE
 	welded = FALSE

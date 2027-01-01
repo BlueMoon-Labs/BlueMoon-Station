@@ -3,7 +3,7 @@ GLOBAL_LIST_INIT(anchor_implant_allowed_z_levels, list())
 
 /obj/item/implant/anchor
 	name = "anchor implant"
-	desc = "A neural anchor fused into the cerebral cortex. Prevents the host from leaving their assigned sector."
+	desc = "Нейронный якорь, сросшийся с корой головного мозга. Не позволяет носителю покинуть назначенный ему сектор."
 	removable = FALSE
 	activated = FALSE
 	var/contributed_sector = FALSE
@@ -25,7 +25,7 @@ GLOBAL_LIST_INIT(anchor_implant_allowed_z_levels, list())
 
 /obj/item/implantcase/anchor
 	name = "implant case - 'anchor'"
-	desc = "A glass case containing an anchor implant."
+	desc = "Стеклянный футляр с якорным имплантатом."
 	imp_type = /obj/item/implant/anchor
 
 /obj/item/implant/anchor/proc/anchor_relaxed_round()

@@ -36,7 +36,7 @@
 
 /obj/effect/tear/honk
 	name = "Honkmensional Tear"
-	desc = "A tear in the dimensional fabric of sanity."
+	desc = "Разрыв в пространственной ткани здравомыслия."
 
 /obj/effect/tear/honk/spew_critters()
 	for(var/i in 1 to 6)

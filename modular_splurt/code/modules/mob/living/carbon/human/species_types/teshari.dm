@@ -145,7 +145,7 @@
 
 /mob/living/carbon/human/proc/hide()
 	set name = "Hide"
-	set desc = "Allows to hide beneath tables or certain items. Toggled on or off."
+	set desc = "Позволяет прятаться под столами или некоторыми предметами. Повторное нажатие отключает скрытность."
 	set category = "Abilities"
 
 	if(stat == DEAD || restrained() || buckled|| has_buckled_mobs())
@@ -165,7 +165,7 @@
 
 /mob/living/carbon/human/proc/sonar_ping()
 	set name = "Listen In"
-	set desc = "Allows you to listen in to movement and noises around you."
+	set desc = "Позволяет прислушиваться к движению и шумам вокруг вас."
 	set category = "Abilities"
 
 	if(incapacitated())

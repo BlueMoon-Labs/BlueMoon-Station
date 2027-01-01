@@ -4,7 +4,7 @@
 
 /datum/mutation/human
 	name = "mutation"
-	var/desc = "A mutation."
+	var/desc = "Мутация."
 	var/locked
 	var/random_mutation = TRUE
 	var/quality

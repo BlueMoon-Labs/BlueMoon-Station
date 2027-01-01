@@ -11,43 +11,43 @@
 /obj/item/mecha_parts/part/savannah_ivanov_torso
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov torso"
-	desc="A Savannah-Ivanov torso part. It's missing a huge chunk of space..."
+	desc="Часть туловища Саванны-Иванова. Не хватает огромного куска пространства..."
 	icon_state = "savannah_ivanov_harness"
 
 /obj/item/mecha_parts/part/savannah_ivanov_head
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov head"
-	desc="A Savannah-Ivanov head. It's sensors have been adjusted to support graceful landings."
+	desc="Голова Саванны-Иванова. Его датчики были настроены для обеспечения плавного приземления."
 	icon_state = "savannah_ivanov_head"
 
 /obj/item/mecha_parts/part/savannah_ivanov_left_arm
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov left arm"
-	desc="A Savannah-Ivanov left arm. Hidden rocket fabrication included in the wrists."
+	desc="Левая рука Саванны-Иванова. В запястье скрыт фабрикатор ракет."
 	icon_state = "savannah_ivanov_l_arm"
 
 /obj/item/mecha_parts/part/savannah_ivanov_right_arm
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov right arm"
-	desc="A Savannah-Ivanov left arm. Hidden rocket fabrication included in the wrists."
+	desc="Правая рука Саванны-Иванова. В запястье скрыт фабрикатор ракет."
 	icon_state = "savannah_ivanov_r_arm"
 
 /obj/item/mecha_parts/part/savannah_ivanov_left_leg
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov left leg"
-	desc="A Savannah-Ivanov left leg. In production they were designed to carry more than two passengers, so the leaping functionality was added as to not waste potential."
+	desc="Левая нога Саванны-Иванова. Изначально эти ноги рассчитывались на перевозку более двух пассажиров, поэтому их запас мощности решили использовать для прыжков."
 	icon_state = "savannah_ivanov_l_leg"
 
 /obj/item/mecha_parts/part/savannah_ivanov_right_leg
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="\improper Savannah-Ivanov right leg"
-	desc="A Savannah-Ivanov left leg. In production they were designed to carry more than two passengers, so the leaping functionality was added as to not waste potential."
+	desc="Правая нога Саванны-Иванова. Изначально эти ноги рассчитывались на перевозку более двух пассажиров, поэтому их запас мощности решили использовать для прыжков."
 	icon_state = "savannah_ivanov_r_leg"
 
 /obj/item/mecha_parts/part/savannah_ivanov_armor
 	icon = 'modular_splurt/icons/mecha/mech_construct.dmi'
 	name="Savannah-Ivanov armor"
-	desc="Savannah-Ivanov armor plates. They are uniquely shaped and reinforced to deal with the stresses of two pilots, grandiose leaps, and missiles."
+	desc="Бронеплиты Саванны-Иванова. Они имеют уникальную форму и усилены, чтобы выдерживать нагрузки двух пилотов, грандиозных прыжков и ракет."
 	icon_state = "savannah_ivanov_armor"
 
 ///////// Circuitboards

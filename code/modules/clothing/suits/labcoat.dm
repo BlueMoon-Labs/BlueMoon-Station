@@ -35,7 +35,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/doctor_tailcoat
 	name = "medical tailcoat"
-	desc = "A sterile white and blue coat worn by bunny themed doctors. Great for keeping the blood off."
+	desc = "Стерильный бело-синий халат для врачей в кроличьем стиле. Отлично защищает от крови."
 	icon_state = "doctor"
 	item_state = "doctor"
 
@@ -47,7 +47,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/cmo/doctor_tailcoat
 	name = "chief medical officer's tailcoat"
-	desc = "A sterile blue tailcoat worn by chief medical officers."
+	desc = "Стерильный синий фрак, который носят главные врачи."
 	icon_state = "cmo_tailcoat"
 	item_state = "cmo_tailcoat"
 
@@ -69,7 +69,7 @@
 
 /obj/item/clothing/suit/toggle/labcoat/chemist/doctor_tailcoat
 	name = "chemist's tailcoat"
-	desc = "A sterile white and orange coat worn by bunny themed chemists. The open chest isn't the greatest when working with dangerous substances."
+	desc = "Стерильный бело-оранжевый халат для химиков в кроличьем стиле. Открытая грудь — не лучший вариант при работе с опасными веществами."
 	icon_state = "chem"
 	item_state = "chem"
 

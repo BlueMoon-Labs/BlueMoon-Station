@@ -54,7 +54,7 @@
 	gold_core_spawnable = FRIENDLY_SPAWN // YES.
 	deathclaw_mode = "rape"
 	name = "Breasted Funclaw"
-	desc = "She's large and in charge... and has her eyes on you."
+	desc = "Она большая, здесь главная... и уже положила на вас глаз."
 	maxHealth = 400
 	health = 400
 	armour_penetration = 45
@@ -63,7 +63,7 @@
 /mob/living/simple_animal/hostile/deathclaw/funclaw/femclaw/mommyclaw
 	icon_state = "mommyclaw"
 	icon_living = "mommyclaw"
-	desc = "A machine that turns her victim's pelvis into pelvwas."
+	desc = "Машина, которая оставляет от таза жертвы лишь воспоминания."
 	name = "Mommy Funclaw"
 	maxHealth = 1200
 	health = 1200

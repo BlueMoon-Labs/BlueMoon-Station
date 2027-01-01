@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/targeted/turf_teleport
 	name = "Turf Teleport"
-	desc = "This spell teleports the target to the turf in range."
+	desc = "Это заклинание телепортирует цель на клетку в радиусе действия."
 	mobs_blacklist = list(/mob/living/brain, /mob/living/silicon/pai)
 
 	var/inner_tele_radius = 1

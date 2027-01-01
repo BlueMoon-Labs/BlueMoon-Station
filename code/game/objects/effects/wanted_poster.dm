@@ -71,7 +71,7 @@
 /obj/structure/sign/poster/wanted/roll_and_drop(turf/location)
 	var/obj/item/poster/P = ..(location)
 	P.name = "wanted poster ([wanted_name])"
-	P.desc = "A wanted poster for [wanted_name]."
+	P.desc = "Плакат о розыске [wanted_name]."
 	if(istype(P, /obj/item/poster/wanted))
 		var/obj/item/poster/wanted/W = P
 		W.poster_id = poster_id

@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/veil
 	name = "Veil of Many Faces"
-	desc = "Disguise yourself in the illusion of another identity."
+	desc = "Замаскируйте себя иллюзией другой личности."
 	button_icon_state = "power_veil"
 	power_explanation = "Veil of Many Faces: \n\
 		Activating Veil of Many Faces will shroud you in smoke and forge you a new identity.\n\

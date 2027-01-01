@@ -18,7 +18,7 @@
 
 /datum/disease/advance
 	name = "Unknown" // We will always let our Virologist name our disease.
-	desc = "An engineered disease which can contain a multitude of symptoms."
+	desc = "Искусственное заболевание, которое может содержать множество симптомов."
 	form = "Advance Disease" // Will let med-scanners know that this disease was engineered.
 	agent = "advance microbes"
 	max_stages = 5

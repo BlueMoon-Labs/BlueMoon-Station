@@ -4,7 +4,7 @@
 
 /datum/design/board/quantum_console
 	name = "Computer Design (Quantum Console)"
-	desc = "The circuit board for a quantum console."
+	desc = "Печатная плата квантовой консоли."
 	id = "quantum_console"
 	build_path = /obj/item/circuitboard/computer/quantum_console
 	category = list("Computer Boards")
@@ -12,7 +12,7 @@
 
 /datum/design/board/cargo
 	name = "Computer Design (Supply Console)"
-	desc = "Allows for the construction of circuit boards used to build a Supply Console."
+	desc = "Позволяет изготавливать платы для сборки консоли снабжения."
 	id = "cargo"
 	build_path = /obj/item/circuitboard/computer/cargo
 	category = list("Computer Boards")
@@ -20,7 +20,7 @@
 
 /datum/design/board/cargorequest
 	name = "Computer Design (Supply Request Console)"
-	desc = "Allows for the construction of circuit boards used to build a Supply Request Console."
+	desc = "Позволяет изготавливать платы для сборки консоли запросов на снабжение."
 	id = "cargorequest"
 	build_path = /obj/item/circuitboard/computer/cargo/request
 	category = list("Computer Boards")
@@ -36,7 +36,7 @@
 
 /datum/design/board/mining
 	name = "Computer Design (Outpost Status Display)"
-	desc = "Allows for the construction of circuit boards used to build an outpost status display console."
+	desc = "Позволяет изготавливать платы для сборки консоли состояния аванпоста."
 	id = "mining"
 	build_path = /obj/item/circuitboard/computer/mining
 	category = list("Computer Boards")
@@ -44,7 +44,7 @@
 
 /datum/design/board/miningshuttle
 	name = "Computer Design (Mining Shuttle Console)"
-	desc = "Allows for the construction of circuit boards used to build a Mining Shuttle Console."
+	desc = "Позволяет создавать печатные платы, используемые для сборки консоли шахтного шаттла."
 	id = "miningshuttle"
 	build_path = /obj/item/circuitboard/computer/mining_shuttle
 	category = list("Computer Boards")

@@ -1,6 +1,6 @@
 /obj/item/projectile/bullet/reusable/magspear
 	name = "magnetic spear"
-	desc = "WHITE WHALE, HOLY GRAIL"
+	desc = "БЕЛЫЙ КИТ, СВЯТОЙ ГРААЛЬ"
 	damage = 60
 	armour_penetration = 30
 	icon_state = "magspear"

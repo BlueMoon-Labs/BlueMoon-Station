@@ -1,6 +1,6 @@
 /mob/living/simple_animal/astral
 	name = "Astral projection"
-	desc = "A soul of someone projecting their mind."
+	desc = "Душа человека, проецирующего свой разум."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "ghost"
 	icon_living = "ghost"

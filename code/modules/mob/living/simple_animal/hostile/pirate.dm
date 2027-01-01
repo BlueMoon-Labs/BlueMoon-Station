@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/pirate
 	name = "Pirate"
-	desc = "Does what he wants cause a pirate is free."
+	desc = "Делает то, что хочет, потому что пират свободен."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "piratemelee"
 	icon_living = "piratemelee"
@@ -99,7 +99,7 @@
 
 /mob/living/simple_animal/hostile/pirate/contrabandist
 	name = "Contrabandist."
-	desc = "A man who builds his life on black loot. And maybe you'll be his guest."
+	desc = "Человек, который строит свою жизнь на черной добыче. И, возможно, ты будешь его гостем."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "contrabandist_v1"
 	icon_living = "contrabandist_v1"
@@ -197,7 +197,7 @@
 
 /mob/living/simple_animal/hostile/pirate/contrabandist/leader
 	name = "Contrabandist leader"
-	desc = "A man who builds his life on black loot. And maybe you'll be his guest."
+	desc = "Человек, который строит свою жизнь на черной добыче. И, возможно, ты будешь его гостем."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "contrabandist_lider_pulik"
 	icon_living = "contrabandist_lider_pulik"

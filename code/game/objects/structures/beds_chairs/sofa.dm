@@ -66,7 +66,7 @@ COLORED_SOFA(/obj/structure/chair/sofa, maroon, SOFA_MAROON)
 // Original icon ported from Eris(?) and updated to work here.
 /obj/structure/chair/sofa/corp
 	name = "sofa"
-	desc = "Soft and cushy."
+	desc = "Мягкий и приятный."
 	icon_state = "corp_sofamiddle"
 
 /obj/structure/chair/sofa/corp/right

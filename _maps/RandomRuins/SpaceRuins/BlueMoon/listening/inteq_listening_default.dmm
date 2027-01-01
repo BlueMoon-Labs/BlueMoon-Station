@@ -842,7 +842,7 @@
 	pixel_y = 6
 	},
 /obj/item/radio{
-	desc = "An old handheld radio. You could use it, if you really wanted to.";
+	desc = "Старое портативное радио. Вы могли бы использовать его, если бы действительно захотели.";
 	icon_state = "radio";
 	name = "old radio";
 	pixel_y = 5;
@@ -1012,7 +1012,7 @@
 /area/ruin/space/has_grav/bluemoon/listeningstation)
 "mc" = (
 /obj/machinery/vending/medical/syndicate_access/cybersun{
-	desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal. It's said to have been salvaged from an old decomissioned Cybersun Cruiser.";
+	desc = "Продвинутый торговый автомат, выдающий медицинские препараты — как рекреационные, так и лечебные. Говорят, его сняли со старого списанного крейсера Cybersun.";
 	name = "\improper SyndiMed ++"
 	},
 /obj/effect/turf_decal/bot,
@@ -1953,7 +1953,7 @@
 "xe" = (
 /mob/living/simple_animal/pet/penguin/emperor{
 	name = "Rico";
-	desc = "Kaboom";
+	desc = "Кабум";
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium,

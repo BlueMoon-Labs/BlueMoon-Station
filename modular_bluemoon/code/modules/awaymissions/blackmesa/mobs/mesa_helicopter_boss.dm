@@ -109,7 +109,7 @@
 
 /mob/living/simple_animal/hostile/megafauna/osprey
 	name = "Osprey"
-	desc = "An armored transport helicopter on a troop-insertion run. Small arms cannot scratch it."
+	desc = "Бронированный транспортный вертолет на высадке десанта. Стрелковое оружие не может его поцарапать."
 	icon = 'modular_bluemoon/icons/mob/ospreylive.dmi'
 	icon_state = "osprey"
 	pixel_x = -272
@@ -149,7 +149,7 @@
 
 /mob/living/simple_animal/hostile/megafauna/helicopter
 	name = "Apache"
-	desc = "An aviation unit circling the sector. Its autocannon and rocket pods do not forgive mistakes."
+	desc = "Боевая машина, кружащая над сектором. Её автоматическая пушка и блоки ракет не прощают ошибок."
 	icon = 'modular_bluemoon/icons/mob/helicopter.dmi'
 	icon_state = "apache"
 	pixel_x = -69
@@ -1252,14 +1252,14 @@
 
 /obj/effect/portal/mesa_rift
 	name = "Black Mesa rift"
-	desc = "A crackling tear in reality left behind by the destroyed gunship."
+	desc = "Потрескивающий разрыв реальности, оставшийся после уничтожения штурмовика."
 	force_teleport = TRUE
 	mech_sized = TRUE
 	anchored = TRUE
 
 /obj/machinery/negotiations_radio/helicopter
 	name = "distress radio"
-	desc = "A crackling field radio. Someone is begging for help on the other end."
+	desc = "Потрескивающая полевая рация. На другом конце кто-то умоляет о помощи."
 	icon_state = "radiohecu"
 	detection_range = 12
 

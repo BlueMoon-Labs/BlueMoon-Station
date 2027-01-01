@@ -1,7 +1,7 @@
 // Plant analyzer
 /obj/item/plant_analyzer
 	name = "plant analyzer"
-	desc = "A scanner used to evaluate a plant's various areas of growth, and genetic traits."
+	desc = "Сканер для оценки различных показателей роста и генетических особенностей растения."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "hydro"
 	item_state = "analyzer"
@@ -35,7 +35,7 @@
 // *************************************
 
 /obj/item/reagent_containers/spray/weedspray // -- Skie
-	desc = "It's a toxic mixture, in spray form, to kill small weeds."
+	desc = "Это токсичная смесь в форме спрея для уничтожения мелких сорняков."
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	name = "weed spray"
 	icon_state = "weedspray"
@@ -50,7 +50,7 @@
 	return (TOXLOSS)
 
 /obj/item/reagent_containers/spray/pestspray // -- Skie
-	desc = "It's some pest eliminator spray! <I>Do not inhale!</I>"
+	desc = "Это какой-то спрей от вредителей! <I>Не вдыхать!</I>"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	name = "pest spray"
 	icon_state = "pestspray"
@@ -66,7 +66,7 @@
 
 /obj/item/cultivator
 	name = "cultivator"
-	desc = "It's used for removing weeds or scratching your back."
+	desc = "Его используют для удаления сорняков или почесывания спины."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "cultivator"
 	item_state = "cultivator"
@@ -86,13 +86,13 @@
 
 /obj/item/cultivator/bone
 	name = "bone cultivator"
-	desc = "A handle and a few bones tied together to resemble a hoe. Should work for removing weeds."
+	desc = "Рукоятка и несколько костей, связанных вместе, напоминают мотыгу. Должно работать для удаления сорняков."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "cultivator_bone"
 
 /obj/item/hatchet
 	name = "hatchet"
-	desc = "A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood."
+	desc = "Очень острое лезвие топора на короткой рукоятке из волокнистого металла. Он имеет долгую историю рубки вещей, но теперь его используют для колки дров."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "hatchet"
 	item_state = "hatchet"
@@ -120,7 +120,7 @@
 
 /obj/item/hatchet/bone
 	name = "bone hatchet"
-	desc = "A primitive hatchet made out of mostly bone, with some sinew to keep it together. It just might do for cutting logs into planks."
+	desc = "Примитивный топор, сделанный в основном из кости с добавлением сухожилий, удерживающих его вместе. Это вполне может подойти для распиловки бревен на доски."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "hatchet_bone"
 
@@ -143,17 +143,17 @@
 
 /obj/item/reagent_containers/glass/bottle/nutrient/ez
 	name = "bottle of E-Z-Nutrient"
-	desc = "Contains a fertilizer that causes mild mutations with each harvest."
+	desc = "Содержит удобрение, вызывающее легкие мутации при каждом урожае."
 	list_reagents = list(/datum/reagent/plantnutriment/eznutriment = 50)
 
 /obj/item/reagent_containers/glass/bottle/nutrient/l4z
 	name = "bottle of Left 4 Zed"
-	desc = "Contains a fertilizer that limits plant yields to no more than one and causes significant mutations in plants."
+	desc = "Содержит удобрение, которое ограничивает урожайность одним плодом и вызывает значительные мутации у растений."
 	list_reagents = list(/datum/reagent/plantnutriment/left4zednutriment = 50)
 
 /obj/item/reagent_containers/glass/bottle/nutrient/rh
 	name = "bottle of Robust Harvest"
-	desc = "Contains a fertilizer that increases the yield of a plant by 30% while causing no mutations."
+	desc = "Содержит удобрение, которое увеличивает урожайность растения на 30%, не вызывая при этом мутаций."
 	list_reagents = list(/datum/reagent/plantnutriment/robustharvestnutriment = 50)
 
 /obj/item/reagent_containers/glass/bottle/nutrient/empty
@@ -166,10 +166,10 @@
 
 /obj/item/reagent_containers/glass/bottle/killer/weedkiller
 	name = "bottle of weed killer"
-	desc = "Contains a herbicide."
+	desc = "Содержит гербицид."
 	list_reagents = list(/datum/reagent/toxin/plantbgone/weedkiller = 50)
 
 /obj/item/reagent_containers/glass/bottle/killer/pestkiller
 	name = "bottle of pest spray"
-	desc = "Contains a pesticide."
+	desc = "Содержит пестицид."
 	list_reagents = list(/datum/reagent/toxin/pestkiller = 50)

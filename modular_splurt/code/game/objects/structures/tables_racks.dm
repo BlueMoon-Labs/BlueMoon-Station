@@ -34,7 +34,7 @@
 
 /obj/structure/table/wood/mushroom
 	name = "mushroom table"
-	desc = "A pinkish table. And is fireproof!"
+	desc = "Розовый стол. И огнеупорный!"
 	icon = 'modular_splurt/icons/obj/smooth_structures/table_mushwood.dmi'
 	icon_state = "table_mushwood"
 	frame = /obj/structure/table_frame/mushwood

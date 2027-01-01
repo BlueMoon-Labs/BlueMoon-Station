@@ -11,7 +11,7 @@
 
 /obj/effect/proc_holder/spell/targeted/conjure_item/summon_pie/summon_tentacle
 	name = "Summon Tentacle"
-	desc = "Summon Tentacle."
+	desc = "Призвать щупальце."
 	item_type = /obj/item/gun/magic/tentacle
 	action_icon = 'icons/obj/items_and_weapons.dmi'
 	action_icon_state = "tentacle"

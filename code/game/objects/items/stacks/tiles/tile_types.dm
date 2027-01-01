@@ -1,7 +1,7 @@
 /obj/item/stack/tile
 	name = "broken tile"
 	singular_name = "broken tile"
-	desc = "A broken tile. This should not exist."
+	desc = "Сломанная плитка. Этого не должно быть."
 	icon = 'icons/obj/tiles.dmi'
 	w_class = WEIGHT_CLASS_NORMAL
 	force = 1
@@ -128,7 +128,7 @@
 /obj/item/stack/tile/grass
 	name = "Grass Tile"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	icon_state = "tile_grass"
 	turf_type = /turf/open/floor/grass
 	resistance_flags = FLAMMABLE
@@ -143,35 +143,35 @@
 /obj/item/stack/tile/grass
 	name = "Grass Tile 1"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	turf_type = /turf/open/floor/grass
 	icon_state = "tile_grass"
 
 /obj/item/stack/tile/grass/grass0
 	name = "Grass Tile 2"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	turf_type = /turf/open/floor/grass/grass0
 	icon_state = "tile_grass"
 
 /obj/item/stack/tile/grass/grass1
 	name = "Grass Tile 3"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	turf_type = /turf/open/floor/grass/grass1
 	icon_state = "tile_grass"
 
 /obj/item/stack/tile/grass/grass2
 	name = "Grass Tile 4"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	turf_type = /turf/open/floor/grass/grass2
 	icon_state = "tile_grass"
 
 /obj/item/stack/tile/grass/grass3
 	name = "Grass Tile 5"
 	singular_name = "grass floor tile"
-	desc = "A patch of grass like they use on space golf courses."
+	desc = "Клочок травы, какой используют на космических полях для гольфа."
 	turf_type = /turf/open/floor/grass/grass3
 	icon_state = "tile_grass_gross"
 
@@ -191,7 +191,7 @@
 /obj/item/stack/tile/fairygrass
 	name = "fairygrass tile"
 	singular_name = "fairygrass floor tile"
-	desc = "A patch of odd, glowing blue grass."
+	desc = "Клочок странной светящейся синей травы."
 	icon_state = "tile_fairygrass"
 	item_state = "tile-fairygrass"
 	turf_type = /turf/open/floor/grass/fairy
@@ -201,48 +201,48 @@
 /obj/item/stack/tile/fairygrass/white
 	name = "white fairygrass tile"
 	singular_name = "white fairygrass floor tile"
-	desc = "A patch of odd, glowing white grass."
+	desc = "Клочок странной светящейся белой травы."
 	turf_type = /turf/open/floor/grass/fairy/white
 	color = "#FFFFFF"
 
 /obj/item/stack/tile/fairygrass/red
 	name = "red fairygrass tile"
 	singular_name = "red fairygrass floor tile"
-	desc = "A patch of odd, glowing red grass."
+	desc = "Клочок странной, светящейся красной травы."
 	turf_type = /turf/open/floor/grass/fairy/red
 	color = "#FF3333"
 
 /obj/item/stack/tile/fairygrass/yellow
 	name = "yellow fairygrass tile"
 	singular_name = "yellow fairygrass floor tile"
-	desc = "A patch of odd, glowing yellow grass."
+	desc = "Клочок странной светящейся желтой травы."
 	turf_type = /turf/open/floor/grass/fairy/yellow
 	color = "#FFFF66"
 
 /obj/item/stack/tile/fairygrass/green
 	name = "green fairygrass tile"
 	singular_name = "green fairygrass floor tile"
-	desc = "A patch of odd, glowing green grass."
+	desc = "Клочок странной светящейся зеленой травы."
 	turf_type = /turf/open/floor/grass/fairy/green
 	color = "#99FF99"
 
 /obj/item/stack/tile/fairygrass/blue
 	name = "blue fairygrass tile"
 	singular_name = "blue fairygrass floor tile"
-	desc = "A patch of odd, glowing blue grass."
+	desc = "Клочок странной светящейся синей травы."
 	turf_type = /turf/open/floor/grass/fairy/blue
 
 /obj/item/stack/tile/fairygrass/purple
 	name = "purple fairygrass tile"
 	singular_name = "purple fairygrass floor tile"
-	desc = "A patch of odd, glowing purple grass."
+	desc = "Клочок странной светящейся фиолетовой травы."
 	turf_type = /turf/open/floor/grass/fairy/purple
 	color = "#D966FF"
 
 /obj/item/stack/tile/fairygrass/pink
 	name = "pink fairygrass tile"
 	singular_name = "pink fairygrass floor tile"
-	desc = "A patch of odd, glowing pink grass."
+	desc = "Клочок странной светящейся розовой травы."
 	turf_type = /turf/open/floor/grass/fairy/pink
 	color = "#FFB3DA"
 
@@ -250,7 +250,7 @@
 /obj/item/stack/tile/wood
 	name = "wooden plank floor tile"
 	singular_name = "wood floor tile"
-	desc = "An easy to fit wood floor tile."
+	desc = "Легко укладываемая деревянная напольная плитка."
 	icon_state = "tile-wood"
 	turf_type = /turf/open/floor/wood
 	resistance_flags = FLAMMABLE
@@ -283,7 +283,7 @@
 
 /obj/item/stack/tile/padded
 	name = "padded floor tile"
-	desc = "These are soft and cushy, they'd make good pillows. They look very comfortable, although what they're used for is discomforting."
+	desc = "Они мягкие и удобные, из них получатся хорошие подушки. Они выглядят очень удобными, хотя то, для чего они используются, вызывает дискомфорт."
 	icon_state = "tile_padded"
 	turf_type = /turf/open/floor/padded
 
@@ -291,7 +291,7 @@
 /obj/item/stack/tile/basalt
 	name = "basalt tile"
 	singular_name = "basalt floor tile"
-	desc = "Artificially made ashy soil themed on a hostile environment."
+	desc = "Искусственная пепельная почва, имитирующая враждебную среду."
 	icon_state = "tile_basalt"
 	turf_type = /turf/open/floor/grass/fakebasalt
 
@@ -299,7 +299,7 @@
 /obj/item/stack/tile/carpet
 	name = "carpet"
 	singular_name = "carpet"
-	desc = "A piece of carpet. It is the same size as a floor tile."
+	desc = "Кусок ковра. Он такого же размера, как напольная плитка."
 	icon_state = "tile-carpet"
 	turf_type = /turf/open/floor/carpet
 	resistance_flags = FLAMMABLE
@@ -388,7 +388,7 @@
 /obj/item/stack/tile/eighties
 	name = "retro tile"
 	singular_name = "retro floor tile"
-	desc = "A stack of floor tiles that remind you of simpler times.."
+	desc = "Стопка напольной плитки, которая напоминает о более простых временах.."
 	icon_state = "tile_eighties"
 	merge_type = /obj/item/stack/tile/eighties
 	turf_type = /turf/open/floor/eighties
@@ -543,7 +543,7 @@
 /obj/item/stack/tile/fakespace
 	name = "astral carpet"
 	singular_name = "astral carpet"
-	desc = "A piece of carpet with a convincing star pattern."
+	desc = "Кусок ковра с убедительным звездным узором."
 	icon_state = "tile_space"
 	turf_type = /turf/open/floor/fakespace
 	resistance_flags = FLAMMABLE
@@ -555,7 +555,7 @@
 /obj/item/stack/tile/fakepit
 	name = "fake pits"
 	singular_name = "fake pit"
-	desc = "A piece of carpet with a forced perspective illusion of a pit. No way this could fool anyone!"
+	desc = "Кусок ковра с рисунком ямы, создающим иллюзию глубины за счёт перспективы. Уж это-то точно никого не обманет!"
 	icon_state = "tile_pit"
 	turf_type = /turf/open/floor/fakepit
 	resistance_flags = FLAMMABLE
@@ -565,13 +565,13 @@
 	amount = 30
 
 /turf/open/floor/fakeice
-	desc = "Is it marble, polished to a mirror finish? Or just really, really grippy ice?"
+	desc = "Это мрамор, отполированный до зеркального блеска? Или просто очень, очень нескользкий лёд?"
 	icon = 'icons/turf/floors/ice_turf.dmi'
 	icon_state = "ice_turf-0"
 	base_icon_state = "ice_turf-0"
 
 /turf/open/floor/fakeice/slippery
-	desc = "Somehow, it is not melting under these conditions. Must be some very thick ice. Just as slippery too."
+	desc = "Почему-то он не тает в таких условиях. Должно быть, это очень толстый лед. Такой же скользкий."
 
 /turf/open/floor/fakeice/slippery/Initialize(mapload)
 	. = ..()
@@ -581,7 +581,7 @@
 /obj/item/stack/tile/noslip
 	name = "high-traction floor tile"
 	singular_name = "high-traction floor tile"
-	desc = "A high-traction floor tile. It feels rubbery in your hand."
+	desc = "Напольная плитка с высоким сцеплением. На ощупь напоминает резину."
 	icon_state = "tile_noslip"
 	turf_type = /turf/open/floor/noslip
 	merge_type = /obj/item/stack/tile/noslip
@@ -593,14 +593,14 @@
 /obj/item/stack/tile/circuit
 	name = "blue circuit tile"
 	singular_name = "blue circuit tile"
-	desc = "A blue circuit tile."
+	desc = "Синяя плитка с электронной схемой."
 	icon_state = "tile_bcircuit"
 	turf_type = /turf/open/floor/circuit
 
 /obj/item/stack/tile/circuit/green
 	name = "green circuit tile"
 	singular_name = "green circuit tile"
-	desc = "A green circuit tile."
+	desc = "Зелёная плитка с электронной схемой."
 	icon_state = "tile_gcircuit"
 	turf_type = /turf/open/floor/circuit/green
 
@@ -610,7 +610,7 @@
 /obj/item/stack/tile/circuit/red
 	name = "red circuit tile"
 	singular_name = "red circuit tile"
-	desc = "A red circuit tile."
+	desc = "Красная плитка с электронной схемой."
 	icon_state = "tile_rcircuit"
 	turf_type = /turf/open/floor/circuit/red
 
@@ -621,21 +621,21 @@
 /obj/item/stack/tile/pod
 	name = "pod floor tile"
 	singular_name = "pod floor tile"
-	desc = "A grooved floor tile."
+	desc = "Рифленая напольная плитка."
 	icon_state = "tile_pod"
 	turf_type = /turf/open/floor/pod
 
 /obj/item/stack/tile/pod/light
 	name = "light pod floor tile"
 	singular_name = "light pod floor tile"
-	desc = "A lightly colored grooved floor tile."
+	desc = "Напольная плитка светлого цвета с рифленой поверхностью."
 	icon_state = "tile_podlight"
 	turf_type = /turf/open/floor/pod/light
 
 /obj/item/stack/tile/pod/dark
 	name = "dark pod floor tile"
 	singular_name = "dark pod floor tile"
-	desc = "A darkly colored grooved floor tile."
+	desc = "Напольная плитка темного цвета с рифлением."
 	icon_state = "tile_poddark"
 	turf_type = /turf/open/floor/pod/dark
 
@@ -643,7 +643,7 @@
 /obj/item/stack/tile/plasteel
 	name = "floor tile"
 	singular_name = "floor tile"
-	desc = "The ground you walk on."
+	desc = "Земля, по которой ты ходишь."
 	icon_state = "tile"
 	force = 6
 	custom_materials = list(/datum/material/iron=500)
@@ -664,7 +664,7 @@
 /obj/item/stack/tile/material
 	name = "floor tile"
 	singular_name = "floor tile"
-	desc = "The ground you walk on."
+	desc = "Земля, по которой ты ходишь."
 	throwforce = 10
 	icon_state = "material_tile"
 	turf_type = /turf/open/floor/material
@@ -673,7 +673,7 @@
 /obj/item/stack/tile/bronze
 	name = "bronze tile"
 	singular_name = "bronze floor tile"
-	desc = "A tile made out of bronze. Looks like clockwork."
+	desc = "Плитка из бронзы. Выглядит как часовой механизм."
 	icon_state = "material_tile"
 	color = "#92661A"
 	turf_type = /turf/open/floor/bronze
@@ -682,7 +682,7 @@
 /obj/item/stack/tile/catwalk_tile //This is our base type, sprited to look maintenance-styled
 	name = "catwalk plating"
 	singular_name = "catwalk plating tile"
-	desc = "Flooring that shows its contents underneath. Engineers love it!"
+	desc = "Напольное покрытие, сквозь которое видно всё под ним. Инженеры его обожают!"
 	icon_state = "maint_catwalk"
 	mats_per_unit = list(/datum/material/iron=SMALL_MATERIAL_AMOUNT)
 	turf_type = /turf/open/floor/catwalk_floor

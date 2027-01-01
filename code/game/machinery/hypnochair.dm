@@ -1,6 +1,6 @@
 /obj/machinery/hypnochair
 	name = "enhanced interrogation chamber"
-	desc = "A device used to perform \"enhanced interrogation\" through invasive mental conditioning."
+	desc = "Устройство для проведения \"допроса с пристрастием\" путём насильственного воздействия на психику."
 	icon = 'icons/obj/machines/implantchair.dmi'
 	icon_state = "hypnochair"
 	circuit = /obj/item/circuitboard/machine/hypnochair

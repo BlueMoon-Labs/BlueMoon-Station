@@ -1,6 +1,6 @@
 /obj/item/dnainjector
 	name = "\improper DNA injector"
-	desc = "This injects the person with DNA."
+	desc = "Вводит человеку ДНК."
 	icon = 'icons/obj/syringe.dmi'
 	icon_state = "dnainjector"
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
@@ -98,7 +98,7 @@
 
 	used = TRUE
 	icon_state = "dnainjector0"
-	desc += " This one is used up."
+	desc += " Этот израсходован."
 
 /obj/item/dnainjector/attack_self(mob/user)
 	attack(user, user)
@@ -115,147 +115,147 @@
 
 /obj/item/dnainjector/antihulk
 	name = "\improper DNA injector (Anti-Hulk)"
-	desc = "Cures green skin."
+	desc = "Лечит зеленую кожу."
 	remove_mutations = list(HULK)
 
 /obj/item/dnainjector/hulkmut
 	name = "\improper DNA injector (Hulk)"
-	desc = "This will make you big and strong, but give you a bad skin condition."
+	desc = "Это сделает вас большим и сильным, но ухудшит состояние кожи."
 	add_mutations = list(HULK)
 
 /obj/item/dnainjector/xraymut
 	name = "\improper DNA injector (X-ray)"
-	desc = "Finally you can see what the Captain does."
+	desc = "Наконец-то вы можете увидеть, что делает капитан."
 	add_mutations = list(XRAY)
 
 /obj/item/dnainjector/antixray
 	name = "\improper DNA injector (Anti-X-ray)"
-	desc = "It will make you see harder."
+	desc = "С ним видеть станет труднее."
 	remove_mutations = list(XRAY)
 
 /////////////////////////////////////
 /obj/item/dnainjector/antiglasses
 	name = "\improper DNA injector (Anti-Glasses)"
-	desc = "Toss away those glasses!"
+	desc = "Выбросьте эти очки!"
 	remove_mutations = list(BADSIGHT)
 
 /obj/item/dnainjector/glassesmut
 	name = "\improper DNA injector (Glasses)"
-	desc = "Will make you need dorkish glasses."
+	desc = "После этого вам понадобятся дурацкие очки."
 	add_mutations = list(BADSIGHT)
 
 /obj/item/dnainjector/epimut
 	name = "\improper DNA injector (Epi.)"
-	desc = "Shake shake shake the room!"
+	desc = "Тряси, тряси, тряси всю комнату!"
 	add_mutations = list(EPILEPSY)
 
 /obj/item/dnainjector/antiepi
 	name = "\improper DNA injector (Anti-Epi.)"
-	desc = "Will fix you up from shaking the room."
+	desc = "Избавит вас от сотрясания комнаты."
 	remove_mutations = list(EPILEPSY)
 ////////////////////////////////////
 /obj/item/dnainjector/anticough
 	name = "\improper DNA injector (Anti-Cough)"
-	desc = "Will stop that awful noise."
+	desc = "Остановит этот ужасный шум."
 	remove_mutations = list(COUGH)
 
 /obj/item/dnainjector/coughmut
 	name = "\improper DNA injector (Cough)"
-	desc = "Will bring forth a sound of horror from your throat."
+	desc = "Вызовет звук ужаса из твоего горла."
 	add_mutations = list(COUGH)
 
 /obj/item/dnainjector/antidwarf
 	name = "\improper DNA injector (Anti-Dwarfism)"
-	desc = "Helps you grow big and strong."
+	desc = "Поможет вырасти большим и сильным."
 	remove_mutations = list(DWARFISM)
 
 /obj/item/dnainjector/dwarf
 	name = "\improper DNA injector (Dwarfism)"
-	desc = "It's a small world after all."
+	desc = "А мир-то тесен."
 	add_mutations = list(DWARFISM)
 
 /obj/item/dnainjector/clumsymut
 	name = "\improper DNA injector (Clumsy)"
-	desc = "Makes clown minions."
+	desc = "Делает клоунов-миньонов."
 	add_mutations = list(CLOWNMUT)
 
 /obj/item/dnainjector/anticlumsy
 	name = "\improper DNA injector (Anti-Clumsy)"
-	desc = "Apply this for Security Clown."
+	desc = "Примените, чтобы получить клоуна-охранника."
 	remove_mutations = list(CLOWNMUT)
 
 /obj/item/dnainjector/antitour
 	name = "\improper DNA injector (Anti-Tour.)"
-	desc = "Will cure Tourette's."
+	desc = "Вылечит синдром Туретта."
 	remove_mutations = list(TOURETTES)
 
 /obj/item/dnainjector/tourmut
 	name = "\improper DNA injector (Tour.)"
-	desc = "Gives you a nasty case of Tourette's."
+	desc = "Наградит вас тяжёлым синдромом Туретта."
 	add_mutations = list(TOURETTES)
 
 /obj/item/dnainjector/stuttmut
 	name = "\improper DNA injector (Stutt.)"
-	desc = "Makes you s-s-stuttterrr."
+	desc = "Заставляет вас з-з-заика-а-аться."
 	add_mutations = list(NERVOUS)
 
 /obj/item/dnainjector/antistutt
 	name = "\improper DNA injector (Anti-Stutt.)"
-	desc = "Fixes that speaking impairment."
+	desc = "Исправляет нарушение речи."
 	remove_mutations = list(NERVOUS)
 
 /obj/item/dnainjector/antifire
 	name = "\improper DNA injector (Anti-Fire)"
-	desc = "Cures fire."
+	desc = "Лечит огонь."
 	remove_mutations = list(SPACEMUT)
 
 /obj/item/dnainjector/firemut
 	name = "\improper DNA injector (Fire)"
-	desc = "Gives you fire."
+	desc = "Дает вам огонь."
 	add_mutations = list(SPACEMUT)
 
 /obj/item/dnainjector/blindmut
 	name = "\improper DNA injector (Blind)"
-	desc = "Makes you not see anything."
+	desc = "Заставляет ничего не видеть."
 	add_mutations = list(BLINDMUT)
 
 /obj/item/dnainjector/antiblind
 	name = "\improper DNA injector (Anti-Blind)"
-	desc = "IT'S A MIRACLE!!!"
+	desc = "ЭТО ЧУДО!!!"
 	remove_mutations = list(BLINDMUT)
 
 /obj/item/dnainjector/antitele
 	name = "\improper DNA injector (Anti-Tele.)"
-	desc = "Will make you not able to control your mind."
+	desc = "Лишит вас возможности контролировать свой разум."
 	remove_mutations = list(TK)
 
 /obj/item/dnainjector/telemut
 	name = "\improper DNA injector (Tele.)"
-	desc = "Super brain man!"
+	desc = "Супермозг!"
 	add_mutations = list(TK)
 
 /obj/item/dnainjector/telemut/darkbundle
 	name = "\improper DNA injector"
-	desc = "Good. Let the hate flow through you."
+	desc = "Хорошо. Позвольте ненависти течь сквозь вас."
 
 /obj/item/dnainjector/deafmut
 	name = "\improper DNA injector (Deaf)"
-	desc = "Sorry, what did you say?"
+	desc = "Извините, что вы сказали?"
 	add_mutations = list(DEAFMUT)
 
 /obj/item/dnainjector/antideaf
 	name = "\improper DNA injector (Anti-Deaf)"
-	desc = "Will make you hear once more."
+	desc = "Вернёт вам слух."
 	remove_mutations = list(DEAFMUT)
 
 /obj/item/dnainjector/h2m
 	name = "\improper DNA injector (Human > Monkey)"
-	desc = "Will make you a flea bag."
+	desc = "Превратит вас в блохастую зверушку."
 	add_mutations = list(RACEMUT)
 
 /obj/item/dnainjector/m2h
 	name = "\improper DNA injector (Monkey > Human)"
-	desc = "Will make you...less hairy."
+	desc = "Сделает тебя... менее волосатым."
 	remove_mutations = list(RACEMUT)
 
 /obj/item/dnainjector/antichameleon
@@ -552,17 +552,17 @@
 
 /obj/item/dnainjector/timed/hulk
 	name = "\improper DNA injector (Hulk)"
-	desc = "This will make you big and strong, but give you a bad skin condition."
+	desc = "Это сделает вас большим и сильным, но ухудшит состояние кожи."
 	add_mutations = list(HULK)
 
 /obj/item/dnainjector/timed/h2m
 	name = "\improper DNA injector (Human > Monkey)"
-	desc = "Will make you a flea bag."
+	desc = "Превратит вас в блохастую зверушку."
 	add_mutations = list(RACEMUT)
 
 /obj/item/dnainjector/activator
 	name = "\improper DNA activator"
-	desc = "Activates the current mutation on injection, if the subject has it."
+	desc = "Активирует текущую мутацию при инъекции, если она есть у субъекта."
 	var/doitanyway = FALSE
 	var/research = FALSE //Set to true to get expended and filled injectors for chromosomes
 	var/filled = FALSE

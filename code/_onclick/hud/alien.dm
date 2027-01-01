@@ -21,7 +21,7 @@
 	icon = 'icons/mob/screen_alien.dmi'
 	icon_state = "queen_finder"
 	name = "queen sense"
-	desc = "Allows you to sense the general direction of your Queen."
+	desc = "Позволяет почувствовать, в какой стороне находится ваша королева."
 	screen_loc = ui_alien_queen_finder
 
 /datum/hud/alien

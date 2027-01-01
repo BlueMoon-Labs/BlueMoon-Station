@@ -6,7 +6,7 @@
 /obj/structure/table,
 /obj/machinery/computer/security/wooden_tv{
 	name = "ye old tv box";
-	desc = "An old TV hooked into the station's camera network. This seems illegal."
+	desc = "Старый телевизор, подключенный к сети камер станции. Это кажется незаконным."
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plasteel,

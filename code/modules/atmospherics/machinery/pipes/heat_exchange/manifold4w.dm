@@ -5,7 +5,7 @@
 	icon_state = "manifold4w-3"
 
 	name = "4-way pipe manifold"
-	desc = "A manifold composed of heat-exchanging pipes."
+	desc = "Коллектор из теплообменных труб."
 
 	initialize_directions = NORTH|SOUTH|EAST|WEST
 

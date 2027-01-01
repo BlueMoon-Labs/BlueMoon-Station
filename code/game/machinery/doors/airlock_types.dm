@@ -232,7 +232,7 @@
 
 /obj/machinery/door/airlock/plasma
 	name = "plasma airlock"
-	desc = "No way this can end badly."
+	desc = "Это уж точно не может плохо кончиться."
 	icon = 'icons/obj/doors/airlocks/station/plasma.dmi'
 	assemblytype = /obj/structure/door_assembly/door_assembly_plasma
 
@@ -285,7 +285,7 @@
 
 /obj/machinery/door/airlock/bananium
 	name = "bananium airlock"
-	desc = "Honkhonkhonk"
+	desc = "Хонкхонкхонк"
 	icon = 'icons/obj/doors/airlocks/station/bananium.dmi'
 	assemblytype = /obj/structure/door_assembly/door_assembly_bananium
 	doorOpen = 'sound/items/bikehorn.ogg'
@@ -472,7 +472,7 @@
 
 /obj/machinery/door/airlock/abductor
 	name = "alien airlock"
-	desc = "With humanity's current technological level, it could take years to hack this advanced airlock... or maybe we should give a screwdriver a try?"
+	desc = "При нынешнем технологическом уровне человечества на взлом этого продвинутого шлюза могут уйти годы... или, может быть, нам стоит попробовать отвертку?"
 	icon = 'icons/obj/doors/airlocks/abductor/abductor_airlock.dmi'
 	overlays_file = 'icons/obj/doors/airlocks/abductor/overlays.dmi'
 	assemblytype = /obj/structure/door_assembly/door_assembly_abductor
@@ -545,7 +545,7 @@
 	icon = 'icons/obj/doors/airlocks/station/maintenance.dmi'
 	overlays_file = 'icons/obj/doors/airlocks/station/overlays.dmi'
 	name = "airlock"
-	desc = "It opens and closes."
+	desc = "Открывается и закрывается."
 	stealthy = TRUE
 	update_icon()
 
@@ -591,7 +591,7 @@
 
 /obj/machinery/door/airlock/cult/weak
 	name = "brittle cult airlock"
-	desc = "An airlock hastily corrupted by blood magic, it is unusually brittle in this state."
+	desc = "Шлюз, поспешно испорченный магией крови, в этом состоянии он необычайно хрупок."
 	normal_integrity = 150
 	damage_deflection = 5
 	armor_type = /datum/armor/none
@@ -599,7 +599,7 @@
 //Pinion airlocks: Clockwork doors that only let servants of Ratvar through.
 /obj/machinery/door/airlock/clockwork
 	name = "pinion airlock"
-	desc = "A massive cogwheel set into two heavy slabs of brass."
+	desc = "Массивное зубчатое колесо закреплено на двух тяжелых латунных плитах."
 	icon = 'icons/obj/doors/airlocks/clockwork/pinion_airlock.dmi'
 	overlays_file = 'icons/obj/doors/airlocks/clockwork/overlays.dmi'
 	hackProof = TRUE

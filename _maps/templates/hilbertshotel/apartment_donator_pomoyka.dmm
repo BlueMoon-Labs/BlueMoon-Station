@@ -233,7 +233,7 @@
 	dir = 4
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -485,7 +485,7 @@
 	dir = 6
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -498,7 +498,7 @@
 	name = "fence"
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -577,7 +577,7 @@
 	color = "#9c9898"
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -699,7 +699,7 @@
 	icon = 'icons/obj/crates.dmi';
 	icon_state = "trash";
 	name = "trash cart";
-	desc = "A heavy, metal trashcart with wheels.";
+	desc = "Тяжелая металлическая мусорная тележка на колесах.";
 	dir = 1;
 	pixel_y = 13;
 	color = "#9c9898";
@@ -760,7 +760,7 @@
 	dir = 1
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -32;
@@ -858,7 +858,7 @@
 /area/hilbertshotel)
 "Fg" = (
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -919,7 +919,7 @@
 	dir = 5
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -34;
@@ -930,7 +930,7 @@
 	name = "fence"
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	pixel_x = -2;
@@ -1088,7 +1088,7 @@
 	dir = 1
 	},
 /obj/structure/decorative{
-	desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+	desc = "Забор из сетки-рабицы. Не так надёжен, как стена, но обычно не даёт людям пройти.";
 	icon = 'modular_bluemoon/icons/obj/urbanism/urbanism_structure32x64.dmi';
 	icon_state = "hugefence";
 	dir = 4;
@@ -1297,7 +1297,7 @@
 	icon = 'icons/obj/crates.dmi';
 	icon_state = "trash";
 	name = "trash cart";
-	desc = "A heavy, metal trashcart with wheels.";
+	desc = "Тяжелая металлическая мусорная тележка на колесах.";
 	dir = 1;
 	pixel_y = 13;
 	color = "#9c9898";
@@ -1415,7 +1415,7 @@
 /obj/item/reagent_containers/food/drinks/bottle/whiskey{
 	dir = 8;
 	name = "Whiskey";
-	desc = "Alcohol, ready to be exported";
+	desc = "Алкоголь, готовый к экспорту";
 	icon_state = "whiskeysodaglass";
 	pixel_x = 6;
 	pixel_y = 4
@@ -1423,7 +1423,7 @@
 /obj/item/reagent_containers/food/drinks/bottle/whiskey{
 	dir = 8;
 	name = "Whiskey";
-	desc = "Alcohol, ready to be exported";
+	desc = "Алкоголь, готовый к экспорту";
 	icon_state = "whiskeysodaglass";
 	pixel_x = -5;
 	pixel_y = -10

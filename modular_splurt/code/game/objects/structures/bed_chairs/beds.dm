@@ -18,21 +18,21 @@
 
 /obj/structure/bed/shadow
 	name = "shadow bed"
-	desc = "A bunch of shadow planks strewn together. Better than sleeping on the ground."
+	desc = "Куча кое-как сколоченных теневых досок. Лучше, чем спать на земле."
 	icon_state = "bed_shadow"
 	icon = 'modular_splurt/icons/obj/structures/beds.dmi'
 	buildstacktype = /obj/item/stack/sheet/mineral/wood/shadow
 
 /obj/structure/bed/double/shadow
 	name = "shadow double bed"
-	desc = "A double shadow bed, because tribals need luxury too."
+	desc = "Двуспальная кровать из теневого дерева, ведь дикарям тоже нужна роскошь."
 	icon = 'modular_splurt/icons/obj/structures/beds.dmi'
 	icon_state = "bed_wide_shadow"
 	buildstacktype = /obj/item/stack/sheet/mineral/wood/shadow
 
 /obj/structure/bed/matress
 	name = "matress"
-	desc = "This is used to lie in, sleep in or strap on."
+	desc = "На ней можно лежать, спать или пристёгиваться."
 	icon_state = "mattress0"
 	buildstacktype = /obj/item/stack/sheet/cloth
 
@@ -48,7 +48,7 @@
 
 /obj/structure/bed/secbed
 	name = "security pet bed"
-	desc = "A comfy-looking pet bed, now in the classic security colors."
+	desc = "Уютная на вид лежанка для питомцев в классических цветах службы безопасности."
 	//icon_state = "secbed" //doesn't exist...?
 	anchored = FALSE
 

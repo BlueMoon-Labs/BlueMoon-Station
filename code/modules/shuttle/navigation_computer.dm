@@ -1,6 +1,6 @@
 /obj/machinery/computer/camera_advanced/shuttle_docker
 	name = "navigation computer"
-	desc = "Used to designate a precise transit location for a spacecraft."
+	desc = "Используется для задания точной точки прибытия космического корабля."
 	jump_action = null
 	move_up_action = null
 	move_down_action = null

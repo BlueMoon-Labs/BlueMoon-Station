@@ -42,7 +42,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet
 	name = "bedsheet"
-	desc = "A surprisingly soft linen bedsheet."
+	desc = "Удивительно мягкая льняная простыня."
 	icon = 'icons/obj/bedsheets.dmi'
 	icon_state = "sheetwhite"
 	item_state = "bedsheet"
@@ -125,13 +125,13 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/patriot
 	name = "patriotic bedsheet"
-	desc = "You've never felt more free than when sleeping on this."
+	desc = "Вы никогда не чувствовали себя более свободным, чем когда спите на нем."
 	icon_state = "sheetUSA"
 	dream_messages = list("America", "freedom", "fireworks", "bald eagles")
 
 /obj/item/bedsheet/rainbow
 	name = "rainbow bedsheet"
-	desc = "A multicolored blanket. It's actually several different sheets cut up and sewn together."
+	desc = "Разноцветное одеяло. На самом деле это несколько разных простыней, разрезанных и сшитых вместе."
 	icon_state = "sheetrainbow"
 	dream_messages = list("red", "orange", "yellow", "green", "blue", "purple", "a rainbow")
 
@@ -159,25 +159,25 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/mime
 	name = "mime's blanket"
-	desc = "A very soothing striped blanket.  All the noise just seems to fade out when you're under the covers in this."
+	desc = "Очень успокаивающее полосатое одеяло.  Кажется, весь шум затихает, когда ты находишься под одеялом."
 	icon_state = "sheetmime"
 	dream_messages = list("silence", "gestures", "a pale face", "a gaping mouth", "the mime")
 
 /obj/item/bedsheet/clown
 	name = "clown's blanket"
-	desc = "A rainbow blanket with a clown mask woven in. It smells faintly of bananas."
+	desc = "Радужное одеяло с вытканной маской клоуна. Оно слегка пахнет бананами."
 	icon_state = "sheetclown"
 	dream_messages = list("honk", "laughter", "a prank", "a joke", "a smiling face", "the clown")
 
 /obj/item/bedsheet/captain
 	name = "captain's bedsheet"
-	desc = "It has a Nanotrasen symbol on it, and was woven with a revolutionary new kind of thread guaranteed to have 0.01% permeability for most non-chemical substances, popular among most modern captains."
+	desc = "Украшено символом НаноТрейзен и соткано из революционной нити, гарантирующей проницаемость всего 0.01% для большинства нехимических веществ. Пользуется популярностью у современных капитанов."
 	icon_state = "sheetcaptain"
 	dream_messages = list("authority", "a golden ID", "sunglasses", "a green disc", "an antique gun", "the captain")
 
 /obj/item/bedsheet/rd
 	name = "research director's bedsheet"
-	desc = "It appears to have a beaker emblem, and is made out of fire-resistant material, although it probably won't protect you in the event of fires you're familiar with every day."
+	desc = "Украшено эмблемой химического стакана и сделано из огнестойкого материала. Впрочем, от привычных вам ежедневных пожаров это вряд ли спасёт."
 	icon_state = "sheetrd"
 	dream_messages = list("authority", "a silvery ID", "a bomb", "a mech", "a facehugger", "maniacal laughter", "the research director")
 
@@ -185,42 +185,42 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 // for Free Golems.
 /obj/item/bedsheet/rd/royal_cape
 	name = "Royal Cape of the Liberator"
-	desc = "Majestic."
+	desc = "Величественно."
 	dream_messages = list("mining", "stone", "a golem", "freedom", "doing whatever")
 
 /obj/item/bedsheet/medical
 	name = "medical blanket"
-	desc = "It's a sterilized* blanket commonly used in the Medbay.  *Sterilization is voided if a virologist is present onboard the station."
+	desc = "Это стерилизованное* одеяло, обычно используемое в медотсеке.  *Стерилизация аннулируется, если на станции присутствует вирусолог."
 	icon_state = "sheetmedical"
 	dream_messages = list("healing", "life", "surgery", "a doctor")
 
 /obj/item/bedsheet/cmo
 	name = "chief medical officer's bedsheet"
-	desc = "It's a sterilized blanket that has a cross emblem. There's some cat fur on it, likely from Runtime."
+	desc = "Стерилизованное одеяло с эмблемой креста. На нём немного кошачьей шерсти, вероятно, от Рантайм."
 	icon_state = "sheetcmo"
 	dream_messages = list("authority", "a silvery ID", "healing", "life", "surgery", "a cat", "the chief medical officer")
 
 /obj/item/bedsheet/hos
 	name = "head of security's bedsheet"
-	desc = "It is decorated with a shield emblem. While crime doesn't sleep, you do, but you are still THE LAW!"
+	desc = "Украшено эмблемой щита. Преступность не дремлет, в отличие от вас, но вы всё равно ЗАКОН!"
 	icon_state = "sheethos"
 	dream_messages = list("authority", "a silvery ID", "handcuffs", "a baton", "a flashbang", "sunglasses", "the head of security")
 
 /obj/item/bedsheet/hop
 	name = "head of personnel's bedsheet"
-	desc = "It is decorated with a key emblem. For those rare moments when you can rest and cuddle with Ian without someone screaming for you over the radio."
+	desc = "Украшено эмблемой ключа. Для тех редких моментов, когда можно отдохнуть в обнимку с Йеном, а не слушать, как вас зовут по радио."
 	icon_state = "sheethop"
 	dream_messages = list("authority", "a silvery ID", "obligation", "a computer", "an ID", "a corgi", "the head of personnel")
 
 /obj/item/bedsheet/ce
 	name = "chief engineer's bedsheet"
-	desc = "It is decorated with a wrench emblem. It's highly reflective and stain resistant, so you don't need to worry about ruining it with oil."
+	desc = "Украшено эмблемой гаечного ключа. Отлично отражает свет и устойчиво к пятнам, так что можно не бояться испортить его маслом."
 	icon_state = "sheetce"
 	dream_messages = list("authority", "a silvery ID", "the engine", "power tools", "an APC", "a parrot", "the chief engineer")
 
 /obj/item/bedsheet/qm
 	name = "quartermaster's bedsheet"
-	desc = "It is decorated with a crate emblem in silver lining.  It's rather tough, and just the thing to lie on after a hard day of pushing paper."
+	desc = "Украшено эмблемой ящика с серебристой окантовкой. Довольно прочное — в самый раз, чтобы прилечь после тяжёлого дня бумажной работы."
 	icon_state = "sheetqm"
 	dream_messages = list("a grey ID", "a shuttle", "a crate", "a sloth", "the quartermaster")
 
@@ -234,37 +234,37 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/centcom
 	name = "\improper CentCom bedsheet"
-	desc = "Woven with advanced nanothread for warmth as well as being very decorated, essential for all officials."
+	desc = "Соткана из усовершенствованной нанонити для сохранения тепла и богато украшена — необходимая вещь для любого чиновника."
 	icon_state = "sheetcentcom"
 	dream_messages = list("a unique ID", "authority", "artillery", "an ending")
 
 /obj/item/bedsheet/syndie
 	name = "syndicate bedsheet"
-	desc = "It has a syndicate emblem."
+	desc = "Имеет эмблему синдиката."
 	icon_state = "sheetsyndie"
 	dream_messages = list("a green disc", "a red crystal", "a glowing blade", "a wire-covered ID")
 
 /obj/item/bedsheet/inteq
 	name = "inteq bedsheet"
-	desc = "It has a inteq emblem and it has an aura of evil."
+	desc = "Украшено эмблемой InteQ и источает ауру зла."
 	icon_state = "sheetinteq"
 	dream_messages = list("a green disc", "a red crystal", "a glowing blade", "a wire-covered ID")
 
 /obj/item/bedsheet/cult
 	name = "cultist's bedsheet"
-	desc = "You might dream of Nar'Sie if you sleep with this. It seems rather tattered and glows of an eldritch presence."
+	desc = "Под ним вам может присниться Нар'Си. Потрёпанное одеяло источает ощущение жуткого присутствия."
 	icon_state = "sheetcult"
 	dream_messages = list("a tome", "a floating red crystal", "a glowing sword", "a bloody symbol", "a massive humanoid figure")
 
 /obj/item/bedsheet/wiz
 	name = "wizard's bedsheet"
-	desc = "A special fabric enchanted with magic so you can have an enchanted night. It even glows!"
+	desc = "Особая ткань, зачарованная магией, чтобы вы могли провести волшебную ночь. Она даже светится!"
 	icon_state = "sheetwiz"
 	dream_messages = list("a book", "an explosion", "lightning", "a staff", "a skeleton", "a robe", "magic")
 
 /obj/item/bedsheet/nanotrasen
 	name = "nanotrasen bedsheet"
-	desc = "It has the Nanotrasen logo on it and has an aura of duty."
+	desc = "Украшено логотипом НаноТрейзен и источает ауру долга."
 	icon_state = "sheetNT"
 	dream_messages = list("authority", "an ending")
 
@@ -278,13 +278,13 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/pirate
 	name = "Pirate's bedsheet"
-	desc = "It has a Jolly Roger emblem on it and has a faint scent of grog."
+	desc = "Украшено эмблемой Весёлого Роджера и слегка пахнет грогом."
 	icon_state = "sheetpirate"
 	dream_messages = list("doing whatever oneself wants", "cause a pirate is free", "being a pirate", "stealing", "landlubbers", "gold", "a buried treasure", "yarr", "avast", "a swashbuckler", "sailing the Seven Seas", "a parrot", "a monkey", "an island", "a talking skull")
 
 /obj/item/bedsheet/gondola
 	name = "gondola bedsheet"
-	desc = "A precious bedsheet made from the hide of a rare and peculiar critter."
+	desc = "Драгоценная простыня из шкуры редкого и своеобразного животного."
 	icon_state = "sheetgondola"
 	var/g_mouth
 	var/g_eyes
@@ -304,7 +304,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/cosmos
 	name = "cosmic space bedsheet"
-	desc = "Made from the dreams of those who wonder at the stars."
+	desc = "Соткано из грёз тех, кто любуется звёздами."
 	icon_state = "sheetcosmos"
 	dream_messages = list("the infinite cosmos", "Hans Zimmer music", "a flight through space", "the galaxy", "being fabulous", "shooting stars")
 	light_power = 2
@@ -313,7 +313,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 /obj/item/bedsheet/random
 	icon_state = "random_bedsheet"
 	name = "random bedsheet"
-	desc = "If you're reading this description ingame, something has gone wrong! Honk!"
+	desc = "Если вы читаете это описание в игре, значит, что-то пошло не так! Хонк!"
 
 /obj/item/bedsheet/random/Initialize(mapload)
 	. = ..()
@@ -490,7 +490,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 
 /obj/item/bedsheet/chameleon //donator chameleon bedsheet
 	name = "chameleon bedsheet"
-	desc = "Bedsheet technology has truly gone too far."
+	desc = "Технология простыней действительно зашла слишком далеко."
 	var/datum/action/item_action/chameleon/change/chameleon_action
 
 /obj/item/bedsheet/chameleon/New()
@@ -504,30 +504,30 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 //unlockable bedsheets
 /obj/item/bedsheet/unlockable
 	name = "unlockable bedsheet"
-	desc = "this shouldn't be here!"
+	desc = "этого не должно быть здесь!"
 
 //janitor: clean 100 messes with mop as janitor
 /obj/item/bedsheet/unlockable/janitor
 	name = "janitor bedsheet"
-	desc = "A white bedsheet, with a warning sign on the front."
+	desc = "Белая простыня с предупреждающей табличкой спереди."
 	icon_state = "sheetjanitor"
 
 //cook: use microwave 100 times properly (contents must make one good item) as cook
 /obj/item/bedsheet/unlockable/cook
 	name = "cook bedsheet"
-	desc = "A grey bedsheet, with a microwave on the front."
+	desc = "Серая простыня с изображением микроволновой печи спереди."
 	icon_state = "sheetcook"
 
 //miner: redeem 100,000 mining points
 /obj/item/bedsheet/unlockable/miner
 	name = "miner bedsheet"
-	desc = "A red and black bedsheet. It seems to be made with goliath hide."
+	desc = "Красно-чёрная простыня. Похоже, сделана из шкуры голиафа."
 	icon_state = "sheetminer"
 
 //bedsheet bin
 /obj/structure/bedsheetbin
 	name = "linen bin"
-	desc = "It looks rather cosy."
+	desc = "Выглядит довольно уютно."
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "linenbin-full"
 	anchored = TRUE
@@ -638,7 +638,7 @@ GLOBAL_LIST_INIT(double_bedsheets, list(/obj/item/bedsheet/double,
 			hidden = null
 
 /obj/structure/bedsheetbin/towel
-	desc = "It looks rather cosy. This one is designed to hold towels."
+	desc = "Выглядит довольно уютно. Этот предназначен для хранения полотенец."
 	sheet_types = list(/obj/item/reagent_containers/rag/towel)
 
 /obj/structure/bedsheetbin/color

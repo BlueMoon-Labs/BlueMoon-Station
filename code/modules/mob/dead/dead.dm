@@ -81,7 +81,7 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 /mob/dead/proc/server_hop()
 	set category = "OOC"
 	set name = "Server Hop!"
-	set desc= "Jump to the other server"
+	set desc= "Перейти на другой сервер"
 	if(mob_transforming)
 		return
 	var/list/our_id = CONFIG_GET(string/cross_comms_name)

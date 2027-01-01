@@ -112,7 +112,7 @@
 // Action for updating genital fluids
 /datum/action/item_action/genital_fluid_infuse
 	name = "Infuse Genital Fluids"
-	desc = "Activate an integrated reagent receptor device to modify your genital contents."
+	desc = "Активируйте встроенное рецепторное устройство для реагентов, чтобы изменить содержимое ваших половых органов."
 	icon_icon = 'modular_splurt/icons/obj/implants.dmi'
 	button_icon_state = "genital_fluid"
 	background_icon_state = "bg_tech"
@@ -142,7 +142,7 @@
 // Implant case item
 /obj/item/implantcase/genital_fluid
 	name = "implant case - 'Genital Fluid'"
-	desc = "A glass case containing a Genital Fluid Infuser implant."
+	desc = "Стеклянный футляр с имплантатом Genital Fluid Infuser."
 	imp_type = /obj/item/implant/genital_fluid
 
 // Implant case item, emagged

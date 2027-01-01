@@ -2,7 +2,7 @@
 
 /obj/item/clothing/glasses/hud/security/sunglasses/inteq
 	name = "yellow hud sunglasses"
-	desc = "Stylish 'ski' goggles that allow you to distinguish between the professions of crew members. It is enough just to look at the person."
+	desc = "Стильные «лыжные» очки, позволяющие различать профессии членов экипажа. Достаточно просто посмотреть на человека."
 	icon = 'modular_bluemoon/krashly/icons/obj/clothing/glasses.dmi'
 	mob_overlay_icon = 'modular_bluemoon/krashly/icons/mob/clothing/glasses.dmi'
 	icon_state = "inteq_goggles"

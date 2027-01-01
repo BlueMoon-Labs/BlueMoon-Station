@@ -17,7 +17,7 @@
 
 /obj/item/clothing/neck/tie
 	name = "tie"
-	desc = "A neosilk clip-on tie."
+	desc = "Галстук-застежка из неошелка."
 	icon = 'icons/obj/clothing/neck.dmi'
 	icon_state = "bluetie"
 	item_state = ""	//no inhands
@@ -37,12 +37,12 @@
 
 /obj/item/clothing/neck/tie/horrible
 	name = "horrible tie"
-	desc = "A neosilk clip-on tie. This one is disgusting."
+	desc = "Галстук-застежка из неошелка. Этот отвратительный."
 	icon_state = "horribletie"
 
 /obj/item/clothing/neck/stethoscope
 	name = "stethoscope"
-	desc = "An outdated medical apparatus for listening to the sounds of the human body. It also makes you look like you know what you're doing."
+	desc = "Устаревший медицинский аппарат для прослушивания звуков человеческого тела. Это также заставляет вас выглядеть так, будто вы знаете, что делаете."
 	icon_state = "stethoscope"
 
 /obj/item/clothing/neck/stethoscope/suicide_act(mob/living/carbon/user)
@@ -87,7 +87,7 @@
 /obj/item/clothing/neck/scarf //Default white color, same functionality as beanies.
 	name = "white scarf"
 	icon_state = "scarf"
-	desc = "A stylish scarf. The perfect winter accessory for those with a keen fashion sense, and those who just can't handle a cold breeze on their necks."
+	desc = "Стильный шарф. Идеальный зимний аксессуар для тех, кто тонко чувствует моду, а также для тех, кто просто не переносит холодный ветерок на шее."
 	dog_fashion = /datum/dog_fashion/head
 
 /obj/item/clothing/neck/scarf/black
@@ -167,7 +167,7 @@
 
 /obj/item/clothing/neck/petcollar
 	name = "pet collar"
-	desc = "It's for pets. Though you probably could wear it yourself, you'd doubtless be the subject of ridicule. It seems to be made out of a polychromic material."
+	desc = "Это для домашних животных. Хотя вы, вероятно, могли бы носить его сами, вы, несомненно, стали бы предметом насмешек. Кажется, что он сделан из полихромного материала."
 	icon_state = "petcollar"
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/small/collar
 	var/poly_states = 1
@@ -206,14 +206,14 @@
 	poly_colors = list("#222222", "#888888")
 
 /obj/item/clothing/neck/petcollar/choker
-	desc = "Quite fashionable... if you're somebody who's just read their first BDSM-themed erotica novel."
+	desc = "Довольно модно... если вы только что прочитали свой первый эротический роман на тему БДСМ."
 	name = "choker"
 	icon_state = "choker"
 	poly_colors = list("#222222")
 
 /obj/item/clothing/neck/petcollar/locked
 	name = "locked collar"
-	desc = "A collar that has a small lock on it to keep it from being removed."
+	desc = "Ошейник с небольшим замком, предотвращающим его снятие."
 	pocket_storage_component_path = /datum/component/storage/concrete/pockets/small/collar/locked
 	treat_path = /obj/item/key/collar
 	var/lock = FALSE
@@ -252,23 +252,23 @@
 
 /obj/item/clothing/neck/petcollar/locked/choker
 	name = "choker"
-	desc = "Quite fashionable... if you're somebody who's just read their first BDSM-themed erotica novel."
+	desc = "Довольно модно... если вы только что прочитали свой первый эротический роман на тему БДСМ."
 	icon_state = "choker"
 	poly_colors = list("#222222")
 
 /obj/item/clothing/neck/necklace/cowbell
 	name = "cowbell collar"
-	desc = "Who would wear this? Take this off, you aren't a cow, you're just an awful degenerate."
+	desc = "Кто бы это носил? Сними это, ты не корова, ты просто ужасный дегенерат."
 	icon = 'icons/obj/clothing/neck.dmi'
 	icon_state = "cowbell"
 
 /obj/item/key/collar
 	name = "Collar Key"
-	desc = "A key for a tiny lock on a collar or bag."
+	desc = "Ключик для крошечного замка на ошейнике или сумке."
 
 /obj/item/clothing/neck/maid
 	name = "polychromic maid collar"
-	desc = "A collar that goes with the polychromic maid outfit."
+	desc = "Воротник, сочетающийся с полихромным нарядом горничной."
 	icon_state = "maid_neck"
 
 /obj/item/clothing/neck/maid/ComponentInitialize()
@@ -281,12 +281,12 @@
 
 /obj/item/clothing/neck/necklace/dope
 	name = "gold necklace"
-	desc = "Damn, it feels good to be a gangster."
+	desc = "Черт, как приятно быть гангстером."
 	icon = 'icons/obj/clothing/neck.dmi'
 	icon_state = "bling"
 
 /obj/item/clothing/neck/necklace/dope/merchant
-	desc = "Don't ask how it works, the proof is in the holochips!"
+	desc = "Не спрашивайте, как это работает, доказательство — в голочипах!"
 	/// scales the amount received in case an admin wants to emulate taxes/fees.
 	var/profit_scaling = 1
 	/// toggles between sell (TRUE) and get price post-fees (FALSE)

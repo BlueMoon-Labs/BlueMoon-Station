@@ -1,6 +1,6 @@
 /datum/gauntlet_style
 	var/name = "Baseline"
-	var/desc = "Somehow, you sense two things; one, that there's no combos on this, and two, that you should probably have someone address this."
+	var/desc = "Каким-то образом вы чувствуете две вещи; во-первых, здесь нет комбинаций, и во-вторых, вам, вероятно, следует попросить кого-нибудь заняться этим вопросом."
 	var/obj/item/kinetic_crusher/glaive/gauntlets/hands // catch these
 
 /datum/gauntlet_style/proc/on_apply(obj/item/kinetic_crusher/glaive/gauntlets/theseNewHands)
@@ -20,7 +20,7 @@
 #define BRAWLER_COMBO_CROSS "DH"
 /datum/gauntlet_style/brawler
 	name = "Rough and Tumble"
-	desc = "Throwing a punch is simple. Throwing a punch with a destabilizing module strapped to your hand is less so, but still doable."
+	desc = "Нанести удар просто. Нанести удар с помощью дестабилизирующего модуля, привязанного к руке, сложнее, но все же выполнимо."
 
 /datum/gauntlet_style/brawler/examine_more_info()
 	var/msg = list(span_notice(desc))

@@ -185,7 +185,7 @@
 	// Let's reserve the other hand
 	offhand_item = new(user)
 	offhand_item.name = "[parent_item.name] - offhand"
-	offhand_item.desc = "Your second grip on [parent_item]."
+	offhand_item.desc = "Этой рукой вы придерживаете [parent_item]."
 	offhand_item.wielded = TRUE
 	RegisterSignal(offhand_item, COMSIG_ITEM_DROPPED, PROC_REF(on_drop))
 	// Оффхенд умеет самоудаляться (equipped в не-руку) - без сигнала компонент

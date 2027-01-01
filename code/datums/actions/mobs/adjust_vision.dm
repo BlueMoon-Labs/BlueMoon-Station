@@ -1,7 +1,7 @@
 
 /datum/action/adjust_vision
 	name = "Adjust Vision"
-	desc = "See better in the dark. Or don't. Your advanced vision allows either."
+	desc = "Лучше видеть в темноте. Или нет. Ваше развитое зрение позволяет и то, и другое."
 	icon_icon = 'icons/mob/actions/actions_animal.dmi'
 	button_icon_state = "adjust_vision"
 	background_icon_state = "bg_default"

@@ -43,7 +43,7 @@
 // LifeWeb Statues integrated in BM
 /obj/item/choice_beacon/box/creepy_statue_kit
 	name = "Creepy statue construction kit"
-	desc = "Construction requires a crowbar & screwdriver . Put it on the ground first!"
+	desc = "Для сборки понадобятся лом и отвёртка. Сначала положите на пол!"
 	icon = 'modular_bluemoon/icons/obj/statue.dmi'
 	icon_state = "const_box"
 	throwforce = 0
@@ -80,7 +80,7 @@
 
 /obj/structure/statue/creepy_statue
 	//name = "Creepy statue"
-	desc = "Goosebumps run when you see it."
+	desc = "Когда видишь это, мурашки бегут по коже."
 	icon = 'modular_bluemoon/icons/obj/statue.dmi'
 	anchored = 0
 
@@ -171,7 +171,7 @@
 
 /obj/structure/statue/big_monument
 	name = "Big monument"
-	desc = "The scale is mesmerizing."
+	desc = "Масштаб завораживает."
 	icon = 'modular_bluemoon/icons/obj/statue_big.dmi'
 	density = TRUE
 

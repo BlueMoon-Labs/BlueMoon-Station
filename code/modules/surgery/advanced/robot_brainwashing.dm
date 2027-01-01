@@ -1,6 +1,6 @@
 /datum/surgery/advanced/robot_brainwashing
 	name = "Reprogramming"
-	desc = "Хирургическая процедура, при которой директивы жестко встраиваются в логические программы пациента, что делает их абсолютным приоритетом. Их можно удалить с помощью имплантата mindshield."
+	desc = "Хирургическая процедура, встраивающая директивы в логические программы пациента и делающая их абсолютным приоритетом. Директивы можно удалить имплантом защиты разума."
 	possible_locs = list(BODY_ZONE_HEAD)
 	requires_bodypart_type = BODYPART_ROBOTIC
 	steps = list(/datum/surgery_step/mechanic_open,

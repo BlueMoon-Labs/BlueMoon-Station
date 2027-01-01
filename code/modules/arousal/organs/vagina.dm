@@ -3,7 +3,7 @@
 	ru_name = "вагина" // BLUEMOON ADD
 	ru_name_v = "вагине" // BLUEMOON ADD
 	ru_name_capital = "Вагина" // BLUEMOON ADD
-	desc = "A female reproductive organ."
+	desc = "Женский репродуктивный орган."
 	icon = 'icons/obj/genitals/vagina.dmi'
 	icon_state = ORGAN_SLOT_VAGINA
 	zone = BODY_ZONE_PRECISE_GROIN

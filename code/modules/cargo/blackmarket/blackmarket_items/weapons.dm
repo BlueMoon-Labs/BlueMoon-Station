@@ -3,7 +3,7 @@
 
 /datum/blackmarket_item/weapon/bear_trap
 	name = "Bear Trap"
-	desc = "Get the janitor back at his own game with this affordable prank kit."
+	desc = "Отомстите уборщику его же методами с помощью этого недорогого набора для розыгрышей."
 	item = /obj/item/restraints/legcuffs/beartrap
 	price_min = 300
 	price_max = 550
@@ -12,9 +12,9 @@
 
 /datum/blackmarket_item/weapon/shotgun_dart
 	name = "Shotgun Dart"
-	desc = "These handy darts can be filled up with any chemical and be shot with a shotgun! \
-	Prank your friends by shooting them with laughter! \
-	Not recommended for commercial use."
+	desc = "Эти удобные дротики можно наполнить любым химикатом и стрелять из дробовика! \
+	Разыграйте друзей, выстрелив в них порцией смеха! \
+	Не рекомендуется для коммерческого использования."
 	item = /obj/item/ammo_casing/shotgun/dart
 	price_min = 10
 	price_max = 50
@@ -24,7 +24,7 @@
 
 /datum/blackmarket_item/weapon/bone_spear
 	name = "Bone Spear"
-	desc = "Authentic tribal spear, made from real bones! A steal at any price, especially if you're a caveman."
+	desc = "Подлинное племенное копьё из настоящих костей! Выгодная покупка за любые деньги, особенно если ты пещерный человек."
 	item = /obj/item/spear/bonespear
 	price_min = 200
 	price_max = 300
@@ -33,7 +33,7 @@
 
 /datum/blackmarket_item/weapon/emp_grenade
 	name = "EMP Grenade"
-	desc = "Use this grenade for SHOCKING results!"
+	desc = "Используйте эту гранату, чтобы получить ШОКИРУЮЩИЕ результаты!"
 	item = /obj/item/grenade/empgrenade
 	price_min = 300
 	price_max = 600
@@ -42,7 +42,7 @@
 
 /datum/blackmarket_item/weapon/smoke_grenade
 	name = "Smoke Grenade"
-	desc = "Used for obcuring a large area with thick smoke."
+	desc = "Используется, чтобы скрыть большую область за густым дымом."
 	item = /obj/item/grenade/smokebomb
 	price_min = 100
 	price_max = 300
@@ -51,7 +51,7 @@
 
 /datum/blackmarket_item/weapon/derringer
 	name = ".38 Derringer"
-	desc = "Compact safety! Now at a premium!"
+	desc = "Компактная защита! Теперь по завышенной цене!"
 	item = /obj/item/gun/ballistic/derringer
 	price_min = 500
 	price_max = 1500

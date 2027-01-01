@@ -1,7 +1,7 @@
 /client/proc/reset_tram()
 	set category = "Debug.3) Fixing"
 	set name = "Reset Tram"
-	set desc = "Reset a tram controller or its contents."
+	set desc = "Сбросьте контроллер трамвая или его содержимое."
 
 	if(!check_rights(R_DEBUG|R_ADMIN))
 		return

@@ -1,6 +1,6 @@
 /obj/machinery/plumbing/fermenter //FULLY AUTOMATIC BEER BREWING. TRULY, THE FUTURE.
 	name = "chemical fermenter"
-	desc = "Turns plants into various types of booze."
+	desc = "Превращает растения в различные виды выпивки."
 	icon_state = "fermenter"
 	layer = ABOVE_ALL_MOB_LAYER
 	reagent_flags = TRANSPARENT | DRAINABLE

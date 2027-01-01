@@ -21,7 +21,7 @@
 
 /obj/machinery/cryptominer
 	name = "cryptocurrency miner"
-	desc = "This handy-dandy machine will produce credits for Cargo's enjoyment."
+	desc = "Эта удобная машина будет производить кредиты для удовольствия Карго."
 	icon = 'modular_sand/icons/obj/machines/cryptominer.dmi'
 	icon_state = "off"
 	density = TRUE
@@ -303,7 +303,7 @@
 
 /obj/machinery/cryptominer/syndie
 	name = "syndicate cryptocurrency miner"
-	desc = "This handy-dandy machine will produce credits for your own personal enjoyment. This one won't snitch on you to Cargo."
+	desc = "Эта удобная машина будет производить кредиты для вашего личного удовольствия. Она не выдаст вас отделу снабжения."
 	icon_state = "off_syndie"
 	density = TRUE
 	use_power = IDLE_POWER_USE
@@ -326,7 +326,7 @@
 
 /obj/machinery/cryptominer/nanotrasen
 	name = "nanotrasen cryptocurrency miner"
-	desc = "This handy-dandy machine will produce credits for your enjoyment. This doesn't turn off easily."
+	desc = "Эта удобная и модная машина будет производить кредиты для вашего удовольствия. Это нелегко отключить."
 	icon_state = "off_nano"
 	density = TRUE
 	use_power = IDLE_POWER_USE

@@ -32,7 +32,7 @@
 
 /datum/supply_pack/security/armory/chemimp
 	name = "Chemical Implants Crate"
-	desc = "Содержит пять Remote Chemical implants. Для открытия требуется доступ к оружейной."
+	desc = "Содержит пять химических имплантов с дистанционным управлением. Для открытия требуется доступ к оружейной."
 	cost = 1700
 	contains = list(/obj/item/storage/box/chemimp)
 	crate_name = "chemical implant crate"

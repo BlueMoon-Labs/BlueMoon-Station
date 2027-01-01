@@ -1,6 +1,6 @@
 /datum/material/pizza
 	name = "pizza"
-	desc = "~Jamme, jamme, n'coppa, jamme ja! Jamme, jamme, n'coppa jamme ja, funi-culi funi-cala funi-culi funi-cala!! Jamme jamme ja funiculi funicula!~"
+	desc = "~Поехали, поехали, наверх, давай! Поехали, поехали, наверх, давай! Фуникули-фуникула, фуникули-фуникула! Поехали, давай, фуникули-фуникула!~"
 	color = "#FF9F23"
 	categories = list(MAT_CATEGORY_RIGID = TRUE, MAT_CATEGORY_BASE_RECIPES = TRUE)
 	sheet_type = /obj/item/stack/sheet/pizza

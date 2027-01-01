@@ -1,6 +1,6 @@
 /datum/design/roller_normal
 	name = "Roller bed"
-	desc = "A collapsed roller bed that can be carried around."
+	desc = "Складная кровать-каталка, которую можно носить с собой."
 	id = "normal_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000)
@@ -10,7 +10,7 @@
 
 /datum/design/roller_heavy
 	name = "Heavy roller bed"
-	desc = "A collapsed roller bed that can be carried around. Can be used to move heavy spacemens and spacevulfs."
+	desc = "Складная кровать-каталка, которую можно носить с собой. Подходит для перевозки тяжёлых космонавтов и космических вульфов."
 	id = "heavy_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000)
@@ -20,7 +20,7 @@
 
 /datum/design/roller_stasis
 	name = "Stasis roller bed"
-	desc = "A collapsed roller bed with a stasis function that can be carried around."
+	desc = "Складная кровать-каталка с функцией стазиса, которую можно носить с собой."
 	id = "stasis_roller_bed"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 4000, /datum/material/glass = 400, /datum/material/silver = 2000)
@@ -48,7 +48,7 @@
 
 /datum/design/janicart_uprgade_omni
 	name = "(janicart) vacuum + floor buffer Upgrade"
-	desc = "A dual upgrade that can be attached to vehicular janicarts."
+	desc = "Двойное улучшение для самоходных уборочных тележек."
 	id = "omni_janicart"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 400, /datum/material/silver = 500)
@@ -58,7 +58,7 @@
 
 /datum/design/adv_mop_uprgade_cleaner
 	name = "(advanced mop) cleaner modification"
-	desc = "Upgrade for advanced mop"
+	desc = "Улучшение для продвинутой швабры."
 	id = "adv_mop_cleaner"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 8000, /datum/material/glass = 1500, /datum/material/silver = 2000, /datum/material/gold = 2000, /datum/material/diamond = 2000)
@@ -68,7 +68,7 @@
 
 /datum/design/adv_mop_uprgade_charge
 	name = "(advanced mop) charge modification"
-	desc = "Upgrade for advanced mop"
+	desc = "Улучшение для продвинутой швабры."
 	id = "adv_mop_charge"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 2000, /datum/material/silver = 1000, /datum/material/gold = 1000)
@@ -78,7 +78,7 @@
 
 /datum/design/adv_mop_uprgade_light
 	name = "(advanced mop) light modification"
-	desc = "Upgrade for advanced mop"
+	desc = "Улучшение для продвинутой швабры."
 	id = "adv_mop_light"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/glass = 5000)
@@ -88,7 +88,7 @@
 
 /datum/design/adv_mop_uprgade_capacity
 	name = "(advanced mop) capacity modification"
-	desc = "Upgrade for advanced mop"
+	desc = "Улучшение для продвинутой швабры."
 	id = "adv_mop_capacity"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 10000, /datum/material/glass = 5000)
@@ -98,7 +98,7 @@
 
 /datum/design/adv_mop_uprgade_reach
 	name = "(advanced mop) reach modification"
-	desc = "Upgrade for advanced mop"
+	desc = "Улучшение для продвинутой швабры."
 	id = "adv_mop_reach"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/iron = 6000, /datum/material/glass = 400, /datum/material/silver = 500)

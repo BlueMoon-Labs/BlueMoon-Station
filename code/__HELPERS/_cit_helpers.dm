@@ -173,7 +173,7 @@ GLOBAL_VAR_INIT(miscreants_allowed, FALSE)
 /client/proc/give_humans_genitals()
 	set name = "Mass Give Genitals"
 	set category = "Dangerous"
-	set desc = "Gives every human mob genitals for testing purposes. WARNING: NOT FOR LIVE SERVER USAGE!!"
+	set desc = "Дает каждому человеческому мобу гениталии для тестирования. ВНИМАНИЕ: НЕ ДЛЯ ИСПОЛЬЗОВАНИЯ НА РЕАЛЬНОМ СЕРВЕРЕ!"
 
 	log_admin("[src] gave everyone genitals.")
 	message_admins("[src] gave everyone genitals.")

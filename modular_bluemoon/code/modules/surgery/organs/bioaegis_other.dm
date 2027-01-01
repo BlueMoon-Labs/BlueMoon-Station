@@ -3,7 +3,7 @@
 
 /obj/item/organ/darkveil
 	name = "Darkveil ossmodula"
-	desc = "A special gland which was made out of artificial bacteria via nanites. In this case, they are programmed to harden skin and prevent harm from light, and can be removed afterwards."
+	desc = "Особая железа, созданная из искусственных бактерий с помощью нанитов. Бактерии запрограммированы на укрепление кожи и защиту от вредного воздействия света. После этого железу можно удалить."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "darkveil"
 	slot = ORGAN_SLOT_OSSMODULA
@@ -30,7 +30,7 @@
 
 /obj/item/organ/optisia
 	name = "Optisia ossmodula"
-	desc = "A special gland which was made out of artificial bacteria via nanites. In this case, they are programmed to rewire some parts of neural system and can be removed afterwards."
+	desc = "Особая железа, созданная из искусственных бактерий с помощью нанитов. Бактерии запрограммированы на перестройку некоторых участков нервной системы. После этого железу можно удалить."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "optisia"
 	slot = ORGAN_SLOT_OSSMODULA
@@ -67,7 +67,7 @@
 
 /obj/item/organ/eyes/night_vision/aegis
 	name = "Adaptive eyes"
-	desc = "Not-so-spooky set of eyes that can see in the dark."
+	desc = "Не такие уж и жуткие глаза, которые видят в темноте."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "adaptiveeyes"
 	see_in_dark = 8
@@ -79,7 +79,7 @@
 
 /obj/item/organ/eyes/thermalaegis
 	name = "Thermographic eyes"
-	desc = "These modified eyes are...intersting, since they provide thermal oversight while not succumbing to flashy lights. These also help with..'lights'..."
+	desc = "Эти модифицированные глаза... любопытны: они дают тепловое зрение и при этом защищены от ярких вспышек. Ещё они помогают со... «светом»..."
 	icon = 'modular_bluemoon/icons/obj/surgery.dmi'
 	icon_state = "thermalaegis"
 	see_in_dark = 8
@@ -111,7 +111,7 @@
 
 /obj/item/organ/vocal_cords/babyloncords
 	name = "Babylon's Vocal Cords"
-	desc = "They carry the voice of everyone who has ever lived."
+	desc = "Они несут в себе голос каждого, кто когда-либо жил."
 	icon_state = "babylon_cords"
 	decay_factor = 0
 	var/datum/language_holder/last_language

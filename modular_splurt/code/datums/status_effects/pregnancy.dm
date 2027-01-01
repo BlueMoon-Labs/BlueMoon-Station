@@ -4,7 +4,7 @@
  */
 /atom/movable/screen/alert/status_effect/pregnancy
 	name = "Pregnant"
-	desc = "Welp, you sure are pregnant."
+	desc = "Блин, ты точно беременна."
 	icon = 'modular_splurt/icons/mob/screen_alert.dmi'
 	icon_state = "baby"
 
@@ -16,7 +16,7 @@
 
 /atom/movable/screen/alert/status_effect/lactation
 	name = "Lactation"
-	desc = "You're lactating!"
+	desc = "У тебя лактация!"
 	icon_state = "sweat2"
 
 /datum/status_effect/lactation

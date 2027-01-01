@@ -169,7 +169,7 @@
 // Indestructible away mission ladders which link based on a mapped ID and height value rather than X/Y/Z.
 /obj/hotel_things/train/fake_door
 	name = "door"
-	desc = "An extremely sturdy metal ladder."
+	desc = "Очень прочная металлическая лестница."
 	icon = 'modular_bluemoon/icons/obj/aesthetics/airlock/airlocks/hatch/centcom.dmi'
 	icon_state = "fake_on"
 	resistance_flags = INDESTRUCTIBLE

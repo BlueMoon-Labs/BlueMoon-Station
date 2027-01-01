@@ -2,7 +2,7 @@
 
 /obj/structure/bed/nest
 	name = "alien nest"
-	desc = "It's a gruesome pile of thick, sticky resin shaped like a nest."
+	desc = "Это жуткая куча толстой, липкой смолы, имеющая форму гнезда."
 	icon = 'icons/obj/smooth_structures/alien/nest.dmi'
 	icon_state = "nest"
 	max_integrity = 120

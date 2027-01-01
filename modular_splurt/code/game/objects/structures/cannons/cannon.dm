@@ -5,7 +5,7 @@
 
 /obj/structure/cannon
 	name = "cannon"
-	desc = "Holemaker Deluxe: A sporty model with a good stop power. Any cannon enthusiast should be expected to start here."
+	desc = "Holemaker Deluxe: спортивная модель с хорошим останавливающим действием. С неё стоит начать любому любителю пушек."
 	density = TRUE
 	anchored = TRUE
 	icon = 'modular_splurt/icons/obj/structures/cannons.dmi'
@@ -106,7 +106,7 @@
 
 /obj/structure/cannon/trash
 	name = "trash cannon"
-	desc = "Okay, sure, you could call it a toolbox welded to an opened oxygen tank cabled to a skateboard, but it's a TRASH CANNON to us."
+	desc = "Ладно, конечно, вы могли бы назвать это ящиком для инструментов, приваренным к открытому кислородному баллону, подсоединенному кабелем к скейтборду, но для нас это МУСОРНАЯ ПУШКА."
 	icon_state = "garbagegun"
 	anchored = FALSE
 	anchorable_cannon = FALSE

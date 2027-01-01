@@ -34,7 +34,7 @@
 
 /datum/design/constructionhardsuit
 	name = "Construction Hardsuit"
-	desc = "A hardsuit, designed for EVA construction and hazardous material transportation"
+	desc = "Скафандр, предназначенный для строительства в открытом космосе и перевозки опасных материалов."
 	id = "chardsuit"
 	build_type = PROTOLATHE
 	build_path = /obj/item/clothing/suit/space/hardsuit/engine
@@ -45,7 +45,7 @@
 
 /datum/design/integratedjpack
 	name = "Hardsuit Jetpack Upgrade"
-	desc = "A modular upgrade for any hardsuit, giving it an integrated jetpack."
+	desc = "Модуль улучшения, добавляющий любому скафандру встроенный реактивный ранец."
 	id = "hardsuitjpack"
 	build_type = PROTOLATHE
 	build_path = /obj/item/tank/jetpack/suit

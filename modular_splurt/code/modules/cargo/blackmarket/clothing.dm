@@ -6,7 +6,7 @@
 
 /datum/blackmarket_item/clothing/stalker
 	name = "S.T.A.L.K.E.R. mask"
-	desc = "Smells like reactor four."
+	desc = "Пахнет четвертым реактором."
 	item = /obj/item/clothing/mask/gas/stalker
 	price_min = 400
 	price_max = 800
@@ -16,7 +16,7 @@
 
 /datum/blackmarket_item/clothing/military
 	name = "Military Gas Mask"
-	desc = "A rare PMC gas mask, one of the very expensive kinds. The inside looks comfortable to wear for a while. The blood red eyes however seem to stare back at you. Creepy."
+	desc = "Редкий противогаз ЧВК из числа очень дорогих. Судя по внутренней отделке, в нём будет удобно даже при длительном ношении. Однако кроваво-красные глаза, кажется, смотрят на вас в ответ. Жутко."
 	item = /obj/item/clothing/mask/gas/military
 	price_min = 400
 	price_max = 800
@@ -28,7 +28,7 @@
 
 /datum/blackmarket_item/syndi/clothing/tactical
 	name = "Tactical turtleneck"
-	desc = "A non-descript and slightly suspicious looking turtleneck with digital camouflage cargo pants."
+	desc = "Невзрачная и немного подозрительно выглядящая водолазка и брюки-карго с цифровым камуфляжем."
 	item = /obj/item/clothing/under/syndicate
 	price = 50000
 	stock_min = 1
@@ -37,7 +37,7 @@
 
 /datum/blackmarket_item/syndi/clothing/tacticalskirt
 	name = "Tactical skirtleneck"
-	desc = "A non-descript and slightly suspicious looking skirtleneck."
+	desc = "Невзрачная и немного подозрительная на вид водолазка с юбкой."
 	item = /obj/item/clothing/under/syndicate/tacticool
 	price = 50000
 	stock_min = 1
@@ -46,7 +46,7 @@
 
 /datum/blackmarket_item/syndi/clothing/tacticalskirt
 	name = "Combat uniform"
-	desc = "With a suit lined with this many pockets, you are ready to operate."
+	desc = "В костюме с таким количеством карманов вы готовы к работе."
 	item = /obj/item/clothing/under/syndicate/combat
 	price = 50000
 	stock_min = 1
@@ -55,7 +55,7 @@
 
 /datum/blackmarket_item/syndi/clothing/fullred_spacesuit_set
 	name = "Red Spacesuit Box"
-	desc = "A boxed Syndicate space suit"
+	desc = "Космический скафандр Синдиката в коробке."
 	item = /obj/item/storage/box
 	price = 75000
 	stock_min = 1
@@ -66,14 +66,14 @@
 /datum/blackmarket_item/syndi/clothing/fullred_spacesuit_set/spawn_item(loc)
 	var/obj/item/storage/box/B = ..()
 	B.name = "Spacesuit Box"
-	B.desc = "It has a NT logo crossed with marker on it."
+	B.desc = "На нем есть логотип NT, перечеркнутый маркером."
 	new /obj/item/clothing/head/helmet/space/syndicate(B)
 	new /obj/item/clothing/suit/space/syndicate(B)
 	return B
 
 /datum/blackmarket_item/syndi/clothing/fullgreen_spacesuit_set
 	name = "Green Spacesuit Box"
-	desc = "A boxed Syndicate space suit"
+	desc = "Космический скафандр Синдиката в коробке."
 	item = /obj/item/storage/box
 	price = 75000
 	stock_min = 1
@@ -83,14 +83,14 @@
 /datum/blackmarket_item/syndi/clothing/fullgreen_spacesuit_set/spawn_item(loc)
 	var/obj/item/storage/box/B = ..()
 	B.name = "Spacesuit Box"
-	B.desc = "It has a NT logo crossed with marker on it."
+	B.desc = "На нем есть логотип NT, перечеркнутый маркером."
 	new /obj/item/clothing/head/helmet/space/syndicate/green(B)
 	new /obj/item/clothing/suit/space/syndicate/green(B)
 	return B
 
 /datum/blackmarket_item/syndi/clothing/fullgreen_spacesuit_set
 	name = "Dark Green Spacesuit Box"
-	desc = "A boxed Syndicate space suit"
+	desc = "Космический скафандр Синдиката в коробке."
 	item = /obj/item/storage/box
 	price = 75000
 	stock_min = 1
@@ -100,7 +100,7 @@
 /datum/blackmarket_item/syndi/clothing/fullgreen_spacesuit_set/spawn_item(loc)
 	var/obj/item/storage/box/B = ..()
 	B.name = "Spacesuit Box"
-	B.desc = "It has a NT logo crossed with marker on it."
+	B.desc = "На нем есть логотип NT, перечеркнутый маркером."
 	new /obj/item/clothing/head/helmet/space/syndicate/green/dark(B)
 	new /obj/item/clothing/suit/space/syndicate/green/dark(B)
 	return B

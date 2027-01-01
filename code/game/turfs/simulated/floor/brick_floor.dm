@@ -1,5 +1,5 @@
 /turf/open/floor/brick
-	desc = "Stylish brick floor."
+	desc = "Стильный кирпичный пол."
 	icon_state = "stone_floor"
 
 /turf/open/floor/brick/steel

@@ -1,7 +1,7 @@
 // - Crocin -
 /obj/item/implant/aphrodisiac_pump
 	name = "crocin pumping implant"
-	desc = "A pump that injects an aphrodisiac drug into the bloodstream constantly."
+	desc = "Насос, который постоянно впрыскивает в кровоток афродизиак."
 	activated = FALSE
 	var/reagent = /datum/reagent/drug/aphrodisiac
 	var/base_amount = 5
@@ -48,7 +48,7 @@
 
 /obj/item/implantcase/aphrodisiac_pump
 	name = "implant case - 'Crocin pump'"
-	desc = "A glass case containing a crocin pumping implant."
+	desc = "Стеклянный ящик с насосным имплантатом кроцина."
 	imp_type = /obj/item/implant/aphrodisiac_pump
 
 /obj/item/implantcase/aphrodisiac_pump/attack_self(mob/user)
@@ -66,7 +66,7 @@
 // - Hexacrocin -
 /obj/item/implant/aphrodisiac_pump/plus
 	name = "hexacrocin pumping implant"
-	desc = "A pump that injects a potent aphrodisiac drug into the bloodstream constantly."
+	desc = "Насос, который постоянно впрыскивает в кровоток мощный афродизиак."
 	reagent = /datum/reagent/drug/aphrodisiacplus
 
 /obj/item/implant/aphrodisiac_pump/plus/get_data()
@@ -86,13 +86,13 @@
 
 /obj/item/implantcase/aphrodisiac_pump/plus
 	name = "implant case - 'Hexacrocin pump'"
-	desc = "A glass case containing a hexacrocin pumping implant."
+	desc = "Стеклянный ящик с имплантатом для перекачки гексакроцина."
 	imp_type = /obj/item/implant/aphrodisiac_pump/plus
 //
 
 /obj/item/storage/box/aphrodisiac_pump
 	name = "crocin pump box"
-	desc = "Comes with an implanter and an implant case for quick application!"
+	desc = "В комплект поставки входит имплантатор и футляр для имплантатов для быстрого применения!"
 	icon = 'modular_sand/icons/obj/fleshlight.dmi'
 	icon_state = "box"
 	illustration = null

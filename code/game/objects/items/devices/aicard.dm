@@ -1,6 +1,6 @@
 /obj/item/aicard
 	name = "intelliCard"
-	desc = "A storage device for AIs. Patent pending."
+	desc = "Устройство хранения данных для ИИ. Ожидается получение патента."
 	icon = 'icons/obj/aicards.dmi'
 	icon_state = "aicard" // aicard-full
 	item_state = "electronic"
@@ -16,12 +16,12 @@
 
 /obj/item/aicard/aitater
 	name = "intelliTater"
-	desc = "A stylish upgrade (?) to the intelliCard."
+	desc = "Стильное обновление (?) карты IntelliCard."
 	icon_state = "aitater"
 
 /obj/item/aicard/aispook
 	name = "intelliLantern"
-	desc = "A spoOoOoky upgrade to the intelliCard."
+	desc = "Жу-у-уткое улучшение для intelliCard."
 	icon_state = "aispook"
 
 /obj/item/aicard/suicide_act(mob/living/user)

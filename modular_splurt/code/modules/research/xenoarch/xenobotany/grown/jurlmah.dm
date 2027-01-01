@@ -1,6 +1,6 @@
 /obj/item/seeds/jurlmah
 	name = "pack of jurlmah seeds"
-	desc = "These seeds grow into jurlmah plants."
+	desc = "Из этих семян вырастают растения юрлмах."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "jurlmah"
 	species = "jurlmah"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/jurlmah
 	seed = /obj/item/seeds/jurlmah
 	name = "jurlmah"
-	desc = "It's a little piece of jurlmah."
+	desc = "Это маленький кусочек юрлмаха."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "jurlmah"
 	filling_color = "#FF4500"

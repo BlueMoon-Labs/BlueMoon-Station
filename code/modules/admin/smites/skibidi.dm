@@ -12,7 +12,7 @@
 
 /obj/structure/toilet/skibidi
 	name = "skibidi toilet"
-	desc = "Everybody wants to rule the world."
+	desc = "Все хотят править миром."
 	max_integrity = 300
 	integrity_failure = 0.5
 

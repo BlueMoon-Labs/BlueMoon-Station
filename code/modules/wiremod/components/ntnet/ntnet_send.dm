@@ -6,7 +6,7 @@
 
 /obj/item/circuit_component/ntnet_send
 	display_name = "NTNet Transmitter"
-	desc = "Sends a data package through NTNet. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key."
+	desc = "Отправляет пакет данных через NTNet. Если установлен ключ шифрования, передаваемые данные будут приниматься только получателями с тем же ключом шифрования."
 
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL
 

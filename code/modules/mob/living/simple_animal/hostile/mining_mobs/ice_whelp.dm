@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/asteroid/ice_whelp
 	name = "ice whelp"
-	desc = "The offspring of an ice drake, weak in comparison but still terrifying."
+	desc = "Потомок ледяного дракона, слабый по сравнению с ним, но все же устрашающий."
 	icon = 'icons/mob/icemoon/icemoon_monsters.dmi'
 	icon_state = "ice_whelp"
 	icon_living = "ice_whelp"

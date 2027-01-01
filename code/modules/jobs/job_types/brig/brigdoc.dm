@@ -121,13 +121,13 @@
 
 /obj/item/radio/headset/headset_brigdoc
 	name = "brig physician  radio headset"
-	desc = "This is used by your elite security force's brig physician."
+	desc = "Используется бригмедиком вашей элитной службы безопасности."
 	icon_state = "sec_headset"
 	keyslot = new /obj/item/encryptionkey/headset_brigdoc
 
 /obj/item/radio/headset/headset_brigdoc/alt
 	name = "brig physician bowman headset"
-	desc = "This is used by your elite security force's brig physician. Protects ears from flashbangs."
+	desc = "Используется бригмедиком вашей элитной службы безопасности. Защищает уши от светошумовых гранат."
 	icon_state = "sec_headset_alt"
 	item_state = "sec_headset_alt"
 	bowman = TRUE

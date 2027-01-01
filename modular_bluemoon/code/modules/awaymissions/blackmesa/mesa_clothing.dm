@@ -86,7 +86,7 @@
 
 /obj/item/clothing/head/helmet/balaclava
 	name = "Powered Combat balaclava"
-	desc = "do some war crimes"
+	desc = "совершить несколько военных преступлений"
 	icon = 'icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/icons/mob/clothing/hecu/hecumob_muzzled.dmi'

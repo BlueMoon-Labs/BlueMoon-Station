@@ -1,6 +1,6 @@
 /datum/design/pin_electronic
 	name = "Electronic Firing Pin"
-	desc = "A small authentication device, to be inserted into a firearm receiver to allow operation. NT safety regulations require all new designs to incorporate one."
+	desc = "Небольшое устройство аутентификации, которое вставляется в ствольную коробку огнестрельного оружия для обеспечения работы. Правила безопасности NT требуют, чтобы все новые конструкции включали его."
 	id = "pin_electronic"
 	build_type = PROTOLATHE
 	materials = list(/datum/material/silver = 600, /datum/material/diamond = 600, /datum/material/uranium = 200)

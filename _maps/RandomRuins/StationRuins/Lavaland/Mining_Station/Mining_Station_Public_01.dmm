@@ -277,7 +277,7 @@
 /area/mine/living_quarters)
 "eS" = (
 /obj/structure/statue{
-	desc = "A lifelike statue of a horrifying monster.";
+	desc = "Реалистичная статуя ужасающего монстра.";
 	dir = 8;
 	icon = 'icons/mob/lavaland/lavaland_monsters.dmi';
 	icon_state = "goliath";
@@ -518,7 +518,7 @@
 "ja" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "A horn off of a bicycle. This one has been charred to hell and back, yet somehow it still honks.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -1323,7 +1323,7 @@
 "uJ" = (
 /obj/item/bikehorn{
 	color = "#000";
-	desc = "A horn off of a bicycle. This one has been charred to hell and back, yet somehow it still honks.";
+	desc = "Велосипедный гудок. Он обуглился до чертей, но каким-то образом всё ещё гудит.";
 	name = "charred bike horn"
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -3077,7 +3077,7 @@
 	icon_state = "1-2"
 	},
 /mob/living/simple_animal/bot/secbot/beepsky{
-	desc = "Powered by the tears and sweat of laborers.";
+	desc = "Работает от слёз и пота рабочих.";
 	name = "Prison Ofitser"
 	},
 /turf/open/floor/plasteel,

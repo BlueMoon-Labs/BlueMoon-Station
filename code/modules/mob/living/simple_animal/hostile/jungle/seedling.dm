@@ -7,8 +7,8 @@
 //It will fire flurries of solar energy, and occasionally charge up a powerful blast that makes it vulnerable to attack.
 /mob/living/simple_animal/hostile/jungle/seedling
 	name = "seedling"
-	desc = "This oversized, predatory flower conceals what can only be described as an organic energy cannon, and it will not die until its hidden vital organs are sliced out. \
-	The concentrated streams of energy it sometimes produces require its full attention, attacking it during this time will prevent it from finishing its attack."
+	desc = "Этот огромный хищный цветок таит в себе то, что можно назвать только органической энергетической пушкой, и он не умрет, пока не будут вырезаны его скрытые жизненно важные органы. \
+	Концентрированные потоки энергии, которые он иногда производит, требуют его полного внимания, атака на него в это время не позволит ему завершить атаку."
 	icon = 'icons/mob/jungle/seedling.dmi'
 	icon_state = "seedling"
 	icon_living = "seedling"

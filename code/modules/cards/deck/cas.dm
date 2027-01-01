@@ -11,7 +11,7 @@
 
 /obj/item/toy/cards/deck/cas
 	name = "\improper CAS deck (white)"
-	desc = "A deck for the game Cards Against Spess, still popular after all these centuries. Warning: may include traces of broken fourth wall. This is the white deck."
+	desc = "Колода для игры Cards Against Spess, все еще популярной спустя столетия. Внимание: могут быть следы разрушенной четвертой стены. Это белая колода."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "deck_caswhite_full"
 	deckstyle = "caswhite"
@@ -24,7 +24,7 @@
 
 /obj/item/toy/cards/deck/cas/black
 	name = "\improper CAS deck (black)"
-	desc = "A deck for the game Cards Against Spess, still popular after all these centuries. Warning: may include traces of broken fourth wall. This is the black deck."
+	desc = "Колода для игры Cards Against Spess, все еще популярной спустя столетия. Внимание: могут быть следы разрушенной четвертой стены. Это черная колода."
 	icon_state = "deck_casblack_full"
 	deckstyle = "casblack"
 	card_face = "cas_black"
@@ -89,7 +89,7 @@
 
 /obj/item/toy/cards/singlecard/cas
 	name = "CAS card"
-	desc = "A CAS card."
+	desc = "Карта CAS."
 	icon_state = "cas_white"
 	flipped = FALSE
 	allow_merge = FALSE

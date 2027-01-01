@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/stickman
 	name = "Angry Stick Man"
-	desc = "A being from a realm with only 2 dimensions. At least it's trying to stay faced towards you."
+	desc = "Существо из мира, имеющего только два измерения. По крайней мере, он пытается оставаться лицом к вам."
 	icon_state = "stickman"
 	icon_living = "stickman"
 	icon_dead = "stickman_dead"
@@ -42,7 +42,7 @@
 
 /mob/living/simple_animal/hostile/stickman/dog
 	name = "Angry Stick Dog"
-	desc = "Stickman's best friend, if he could see him at least."
+	desc = "Лучший друг Стикмена, если бы он мог его хотя бы увидеть."
 	icon_state = "stickdog"
 	icon_living = "stickdog"
 	icon_dead = "stickdog_dead"

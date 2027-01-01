@@ -254,7 +254,7 @@
 /obj/item/gun/energy/laser/sniper
 
 	name = "Omni rifle"
-	desc = "Sniper Energy Rifle against Drones"
+	desc = "Снайперская энергетическая винтовка против дронов"
 	icon = 'modular_bluemoon/Ren/Icons/Obj/40x32.dmi'
 	icon_state = "railgun"
 	item_state = "railgun"
@@ -316,7 +316,7 @@
 
 /datum/design/ammo_garand
 	name = "Enbloc clip (.308)."
-	desc = "An enbloc clip for a Mars Service Rifle."
+	desc = "Пачка патронов для служебной винтовки Mars."
 	id = "ammo_garand"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 28000)
@@ -325,7 +325,7 @@
 
 /datum/design/ammo_garand_rubber
 	name = "Enbloc clip (.308) rubber."
-	desc = "An enbloc clip for a Mars Service Rifle. Now non lethal"
+	desc = "Пачка патронов для служебной винтовки Mars. Теперь с нелетальными боеприпасами."
 	id = "ammo_garand_rubber"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 28000)
@@ -349,7 +349,7 @@
 
 /datum/design/ammo_ks23
 	name = "ammo box (KS23 slugs)"
-	desc = "Ammo for KS23."
+	desc = "Патроны для КС23."
 	id = "ammo_ks23"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 42000)
@@ -388,7 +388,7 @@
 
 /datum/design/ammo_makarov_mag
 	name = "pistol magazine (10mm)"
-	desc = "A gun magazine."
+	desc = "Оружейный магазин."
 	id = "ammo_makarov_mag"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 6000)
@@ -397,21 +397,21 @@
 
 /datum/design/ammo_makarov_mag/ap
 	name = "pistol magazine (10mm AP)"
-	desc = "A gun magazine. Loaded with rounds which penetrate armour, but are less effective against normal targets."
+	desc = "Оружейный магазин. Заряжен патронами, которые пробивают броню, но менее эффективны против обычных целей."
 	id = "ammo_makarov_mag_ap"
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 6500)
 	build_path = /obj/item/ammo_box/magazine/m10mm/ap
 
 /datum/design/ammo_makarov_mag/hp
 	name = "pistol magazine (10mm HP)"
-	desc = "A gun magazine. Loaded with hollow-point rounds, extremely effective against unarmored targets, but nearly useless against protective clothing."
+	desc = "Оружейный магазин с экспансивными патронами, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "ammo_makarov_mag_hp"
 	materials = list(/datum/material/iron = 7500, /datum/material/glass = 5000)
 	build_path = /obj/item/ammo_box/magazine/m10mm/hp
 
 /datum/design/ammo_makarov_mag/fire
 	name = "pistol magazine (10mm incendiary)"
-	desc = "A gun magazine. Loaded with rounds which ignite the target."
+	desc = "Оружейный магазин. Заряжен патронами, которые поджигают цель."
 	id = "ammo_makarov_mag_fire"
 	materials = list(/datum/material/plasma = 5000, /datum/material/iron = 7500)
 	build_path = /obj/item/ammo_box/magazine/m10mm/fire
@@ -431,7 +431,7 @@
 
 /datum/design/ammo_stechkin_mag
 	name = "pistol magazine (9mm)"
-	desc = "A gun magazine."
+	desc = "Оружейный магазин."
 	id = "ammo_stechkin_mag"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 7500)
@@ -440,14 +440,14 @@
 
 /datum/design/ammo_stechkin_mag/ap
 	name = "pistol magazine (9mm AP)"
-	desc = "A gun magazine. Loaded with rounds which penetrate armour."
+	desc = "Оружейный магазин. Заряжен патронами, пробивающими броню."
 	id = "ammo_stechkin_mag_ap"
 	materials = list(/datum/material/iron = 7500, /datum/material/titanium = 6500)
 	build_path = /obj/item/ammo_box/magazine/pistolm9mm/ap
 
 /datum/design/ammo_stechkin_mag/inc
 	name = "pistol magazine (9mm incendiary)"
-	desc = "A gun magazine. Loaded with rounds which ignite the target."
+	desc = "Оружейный магазин. Заряжен патронами, которые поджигают цель."
 	id = "ammo_stechkin_mag_inc"
 	materials = list(/datum/material/plasma = 5000, /datum/material/iron = 7500)
 	build_path = /obj/item/ammo_box/magazine/pistolm9mm/inc
@@ -549,7 +549,7 @@
 
 /obj/item/melee/baseball_bat/ablative/inteq
 	name = "Iron will"
-	desc = "A metal bat. Very robust"
+	desc = "Металлическая бита. Очень прочная."
 	force = 26
 	throwforce = 30
 
@@ -570,7 +570,7 @@
 
 /datum/design/speedloader
 	name = "speed loader (.357)"
-	desc = "Designed to quickly reload revolvers."
+	desc = "Предназначен для быстрой перезарядки револьверов."
 	id = "speedloader"
 	build_type = AUTOLATHE
 	materials = list(/datum/material/iron = 9200) // в старом крафте было 6 патрон на револьвер + 1 метал с инструментами, добовляю цену 1 метала как сборку под спидлоудер
@@ -579,21 +579,21 @@
 
 /datum/design/speedloader/ap
 	name = "speed loader (.357 AP)"
-	desc = "Designed to quickly reload revolvers. These rounds are comes with hard tip, making it penetrate armour rather easy."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны имеют твердый наконечник, что позволяет легко пробить броню."
 	id = "speedloader_ap"
 	materials = list(/datum/material/iron = 9200, /datum/material/titanium = 3600)
 	build_path = /obj/item/ammo_box/a357/ap
 
 /datum/design/speedloader/dumdum
 	name = "speed loader (.357 DumDum)"
-	desc = "A gun magazine. Loaded with hollow-point rounds, extremely effective against unarmored targets, but nearly useless against protective clothing."
+	desc = "Оружейный магазин с экспансивными патронами, чрезвычайно эффективными против небронированных целей, но почти бесполезными против защитной одежды."
 	id = "speedloader_dumdum"
 	materials = list(/datum/material/iron = 16400)
 	build_path = /obj/item/ammo_box/a357/dumdum
 
 /datum/design/speedloader/match
 	name = "speed loader (.357 Match)"
-	desc = "Designed to quickly reload revolvers. These rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with."
+	desc = "Предназначен для быстрой перезарядки револьверов. Эти патроны изготовлены с чрезвычайно строгими допусками, что позволяет с лёгкостью демонстрировать трюковые выстрелы."
 	id = "speedloader_match"
 	materials = list(/datum/material/plastic = 3600, /datum/material/iron = 9200)
 	build_path = /obj/item/ammo_box/a357/match

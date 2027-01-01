@@ -1,7 +1,7 @@
 // Inteq type
 /obj/item/shieldbelt
 	name = "shielded belt"
-	desc = "A belt with built in energy shielding. Will rapidly recharge when not under fire."
+	desc = "Пояс со встроенной энергетической защитой. Быстро перезаряжается, когда не находится под огнем."
 	icon = 'modular_bluemoon/icons/obj/clothing/belts.dmi'
 	icon_state = "shieldbelt"
 	item_state = "belt"

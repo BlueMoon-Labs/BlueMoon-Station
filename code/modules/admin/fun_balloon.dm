@@ -1,6 +1,6 @@
 /obj/effect/fun_balloon
 	name = "fun balloon"
-	desc = "This is going to be a laugh riot."
+	desc = "Вот уж будет умора."
 	icon = 'icons/obj/toys/balloons.dmi'
 	icon_state = "syndballoon"
 	anchored = TRUE
@@ -44,7 +44,7 @@
 
 /obj/effect/fun_balloon/sentience
 	name = "sentience fun balloon"
-	desc = "When this pops, things are gonna get more aware around here."
+	desc = "Когда этот шар лопнет, окружающие предметы станут более сознательными."
 	var/effect_range = 3
 	var/group_name = "a bunch of giant spiders"
 
@@ -76,7 +76,7 @@
 
 /obj/effect/fun_balloon/scatter
 	name = "scatter fun balloon"
-	desc = "When this pops, you're not going to be around here anymore."
+	desc = "Когда этот шар лопнет, вас здесь больше не будет."
 	var/effect_range = 5
 
 /obj/effect/fun_balloon/scatter/effect()
@@ -88,7 +88,7 @@
 
 /obj/effect/station_crash
 	name = "station crash"
-	desc = "With no survivors!"
+	desc = "Без выживших!"
 	icon = 'icons/obj/toys/balloons.dmi'
 	icon_state = "syndballoon"
 	anchored = TRUE
@@ -134,11 +134,11 @@
 
 /obj/effect/landmark/shuttle_arena_safe
 	name = "hall of champions"
-	desc = "For the winners."
+	desc = "Для победителей."
 
 /obj/effect/landmark/shuttle_arena_entrance
 	name = "the arena"
-	desc = "A lava filled battlefield."
+	desc = "Поле битвы, заполненное лавой."
 
 
 /obj/effect/forcefield/arena_shuttle_entrance

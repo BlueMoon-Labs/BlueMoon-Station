@@ -13,7 +13,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45
 	name = "Mk. 45 Black Legionnaire helmet"
-	desc = "The standard-issue helmet of the Catcrin army. Developed in 2545, it can be worn independently of its accompanying suit by removing a protective cover on the lower section of the helmet, sporting specially designed earpieces to accommodate Catcrin anatomy. Besides maximizing comfort, these earpieces also automaticly swivel towards sound sources thanks to a set of inbuilt servo-motors, designed to pick up background noise while also dampening louder sounds for hearing protection. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Стандартный шлем армии Каткрина, разработанный в 2545 году. Если снять защитную накладку снизу, его можно носить отдельно от комплектного костюма. Специальные ушные модули учитывают анатомию каткринов и обеспечивают максимальное удобство. Встроенные сервомоторы автоматически поворачивают их к источникам звука, позволяя улавливать фоновый шум и одновременно приглушать громкие звуки для защиты слуха. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet"
@@ -24,7 +24,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_desert
 	name = "Mk. 45 Desert Hunter helmet"
-	desc = "A modified helmet commonly used by desert Catcrins. Among the most noticeable differences is a layer of fabric designed to minimize the wear-and-tear caused by sandstorms, prolonging its lifespan in desert environments.  The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Модифицированный шлем, распространённый среди пустынных каткринов. Главное отличие — тканевое покрытие, уменьшающее износ от песчаных бурь и продлевающее срок службы в пустыне. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_desert"
@@ -35,7 +35,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_anomalist
 	name = "Mk. 45 Anomalist helmet"
-	desc = "Helmet of the anomalist of the Catcrin army with additional decoration in the form of light armored fabric on it. It also provides protection from small shrapnel and shows the status of the wearer. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Шлем аномалиста армии Каткрина, украшенный лёгкой бронетканью, которая защищает от мелких осколков и обозначает статус владельца. Снаружи нанесён его личный код. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_anomalist"
@@ -46,7 +46,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_combatengineer
 	name = "Mk. 45 Combat engineer helmet"
-	desc = "Helmet of a combat engineer of the Catcrin army with a slight tinting on the visor to protect the eyes while working. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Шлем боевого инженера армии Каткрина со слегка тонированным забралом для защиты глаз во время работы. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_combatengineer"
@@ -57,7 +57,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_support
 	name = "Mk. 45 Support helmet"
-	desc = "Helmet of a Catcrin army support trooper with a white cross on it for identification purposes. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Шлем бойца поддержки армии Каткрина с опознавательным белым крестом. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_support"
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_snow
 	name = "Mk. 45 Snow Cover helmet"
-	desc = "A modified Catcrin helmet optimized for cold-weather operations, differing wildly in appearance from its original form. An additional light plate is attached to the top of the helmet to deflect snow, and the visor itself has been made smaller. The inside of the helmet is lined with wool, with only the ears having been left unaffected. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Модифицированный каткринский шлем для действий в холодном климате, внешне сильно отличающийся от оригинала. Сверху закреплена дополнительная лёгкая пластина для отвода снега, а забрало уменьшено. Изнутри шлем подбит шерстью, кроме ушных секций. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_snow"
@@ -79,7 +79,7 @@
 
 /obj/item/clothing/head/HoS/mark45_officer
 	name = "Mk. 45 officer helmet"
-	desc = "An Catcrins officer's helmet with special distinguishing marks on it. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Каткринский офицерский шлем со специальными знаками различия. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_officer"
@@ -91,7 +91,7 @@
 
 /obj/item/clothing/head/helmet/sec/mark45_ce //Личный предмет.
 	name = "Mk. 45 Master Engineer Specialist Helmet"
-	desc = "A modified Mk.45 Snow Cover helmet of the Catcrin army. It seems to have an armor comb on it alongside engineer-grade visor and Yernela white color scheme. The whole helmet looks like an individual design and does have personal code written on the helmet nape: ME-KVM:82991"
+	desc = "Модифицированный шлем Mk.45 Snow Cover армии Каткрина. Оснащён бронированным гребнем и инженерным забралом, окрашен в белые цвета Йернелы. Похоже, изготовлен по индивидуальному проекту. На затылочной части нанесён личный код: ME-KVM:82991."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_helmet_ce"
@@ -102,7 +102,7 @@
 
 /obj/item/clothing/head/helmet/brigdoc/mark45_medic_l
 	name = "Mk. 45 light medic helmet"
-	desc = "A modified lightweight helmet of Catcrin Army medics to assist in combat encounters. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Модифицированный лёгкий шлем медиков армии Каткрина для работы в бою. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "mark45_helmet_medic_l"
@@ -110,7 +110,7 @@
 
 /obj/item/clothing/head/helmet/brigdoc/mark45_medic_h
 	name = "Mk. 45 heavy medic helmet"
-	desc = "A modified heavy helmet of Catcrin Army medics to assist in combat encounters. The personal code of the person who wears this helmet is written on the outside. This one looks worn out, most likely the helmet was removed from the corpse."
+	desc = "Модифицированный тяжёлый шлем медиков армии Каткрина для работы в бою. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, его сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "mark45_helmet_medic_h"
@@ -120,7 +120,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor
 	name = "Mk. 45 Black Legionnaire Armor"
-	desc = "The standard-issue armor of the Catcrin army. Developed in 2545. The armor is noticeably light, does not restrict movement and covers most of the body, but does not lose its protective properties, remaining on an equal footing with similar ones. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Стандартная броня армии Каткрина, разработанная в 2545 году. Заметно легче аналогов, не стесняет движений и закрывает большую часть тела, не уступая им в защите. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor"
@@ -131,7 +131,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor/mark45_armor_desert
 	name = "Mk. 45 Desert Hunter Armor"
-	desc = "A modified armor commonly used by desert Catcrins. Among the most noticeable differences is a layer of fabric designed to minimize the wear-and-tear caused by sandstorms, prolonging its lifespan in desert environments. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Модифицированная броня, распространённая среди пустынных каткринов. Главное отличие — тканевое покрытие, уменьшающее износ от песчаных бурь и продлевающее срок службы в пустыне. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_desert"
@@ -142,7 +142,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor/mark45_armor_snow
 	name = "Mk. 45 Snow Cover Аrmor"
-	desc = "A modified Catcrin armor optimized for cold-weather operations. A layer of warm wool is visible inside the armor to preserve the warmth of the wearer. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Модифицированная каткринская броня для действий в холодном климате. Изнутри видна тёплая шерстяная подкладка, сохраняющая тепло тела. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_snow"
@@ -153,7 +153,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor/mark45_armor_anomalist
 	name = "Mk. 45 Anomalist Аrmor"
-	desc = "Armor made on the basis of Mk. 45. This armor is worn by Catcrin anomalists, those who study the otherworldly world of ghosts, as well as associated with the elimination of various kinds of hostile anomalies. It is also decorated with special light armored fabric, showing the status of the carrier, and also protects it from potential shrapnel. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Броня на базе Mk. 45 для каткринов-аномалистов, изучающих потусторонний мир призраков и устраняющих враждебные аномалии. Украшена специальной лёгкой бронетканью, обозначающей статус владельца и защищающей от осколков. Снаружи нанесён его личный код. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_anomalist"
@@ -164,7 +164,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor/mark45_armor_combatengineer
 	name = "Mk. 45 Combat engineer Аrmor"
-	desc = "A modified version of the armor created for combat engineers in the Catcrin army, with a special auxiliary manipulator. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Модифицированная броня боевых инженеров армии Каткрина со специальным вспомогательным манипулятором. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_combatengineer"
@@ -175,7 +175,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor/mark45_armor_support
 	name = "Mk. 45 Support Аrmor"
-	desc = "A lighter version of the Mk armor. 45 with additional pouches and a support mark on the shoulder pad. It is used by auxiliary fighters in the Catcrin army. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Облегчённая версия брони Mk. 45 с дополнительными подсумками и знаком подразделений поддержки на наплечнике. Используется бойцами поддержки армии Каткрина. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_support"
@@ -186,7 +186,7 @@
 
 /obj/item/clothing/suit/armor/mark45_armor_ce //Личный респрайт.
 	name = "Mk. 45 Master Engineer Specialist Armor"
-	desc = "An exquisite example of extra-padded engineer mark 45 armor of the Catcrin army with officer-rank cape, featuring some of the Yernela winter armor elements and white color scheme. It seems that this armor is special design for one specific individual and does have his personal code written on the neckplate: ME-KVM:829917"
+	desc = "Изысканный образец усиленной инженерной брони марки 45 армии Каткрина с накидкой офицерского звания, с некоторыми элементами зимней брони Йернелы и белой цветовой гаммой. Похоже, что эта броня создана специально для одного конкретного человека, и на шейной пластине написан его личный код: ME-KVM:829917."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_ce"
@@ -197,7 +197,7 @@
 
 /obj/item/clothing/suit/armor/hos/mark45_armor_officer
 	name = "Mk. 45 Officer Аrmor"
-	desc = "Slightly more reinforced armor worn by officers in the Catcrin army with special cape on it's left shoulder. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Несколько усиленная броня офицеров армии Каткрина со специальной накидкой на левом плече. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	icon_state = "mark45_armor_officer"
@@ -208,7 +208,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc/mark45_armor/medic_l
 	name = "Mk. 45 medic's combat coat"
-	desc = "A special coat for a Catcrin Army medic with light plates in the chest, shoulder protection and armored fabric to minimize movement interference. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Специальное пальто медика армии Каткрина с лёгкими нагрудными пластинами, защитой плеч и бронетканью, почти не стесняющей движений. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "mark45_armor_medic_l"
@@ -217,7 +217,7 @@
 
 /obj/item/clothing/suit/armor/brigdoc/mark45_armor/medic_h
 	name = "Mk. 45 heavy combat medic Аrmor"
-	desc = "heavier by medical standards, modified Catcrin armor. This one has a distinctive mark on a noticeably larger shoulder pad and is much more often used in combat encounters. The personal code of the person who wears this armor is written on the outside. This one looks worn out, most likely the armor was removed from the corpse."
+	desc = "Модифицированная каткринская броня, тяжёлая по меркам медицинского снаряжения. Отличается заметно увеличенным наплечником с опознавательным знаком и гораздо чаще применяется в бою. Снаружи нанесён личный код владельца. Этот экземпляр выглядит изношенным — скорее всего, броню сняли с трупа."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "mark45_armor_medic_h"
@@ -228,7 +228,7 @@
 
 /obj/item/clothing/under/rank/brigdoc/catcrin_combat_medic_uniform_blue
 	name = "Catcrin combat medic uniform"
-	desc= "Uniform for combat medics in the Catcrin army. Most of it is made of a material similar to rubber. This one is blue."
+	desc= "Униформа боевых медиков армии Каткрина, в основном из материала, похожего на резину. Этот комплект синий."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "medic_blue"
@@ -237,7 +237,7 @@
 
 /obj/item/clothing/under/rank/brigdoc/catcrin_combat_medic_uniform_green
 	name = "Catcrin combat medic uniform"
-	desc= "Uniform for combat medics in the Catcrin army. Most of it is made of a material similar to rubber. This one is green."
+	desc= "Униформа боевых медиков армии Каткрина, в основном из материала, похожего на резину. Этот комплект зелёный."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45medic.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45medic.dmi'
 	icon_state = "medic_green"
@@ -246,7 +246,7 @@
 
 /obj/item/clothing/under/catcrin_underarmor
 	name = "Catcrin underarmor unifrom"
-	desc= "A uniform originally created for the Catcrin combat synthetics, but later adopted by the masses due to its strange popularity. Give you no tactical advantage whatsoever."
+	desc= "Униформа, изначально созданная для боевых синтетиков Каткрина, но позднее распространившаяся среди населения благодаря необъяснимой популярности. Не даёт никакого тактического преимущества."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/under.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/under.dmi'
 	icon_state = "catcrin_underarmor"
@@ -272,7 +272,7 @@
 
 /obj/item/clothing/head/helmet/space/hardsuit/security/mark46_sec
 	name = "Mk.46-SH"
-	desc = "Mark 46 based on the previous version. This space suit is designed specifically for combat in space, capable of providing protection from both weapons and vacuum."
+	desc = "Марк 46 на базе предыдущей версии. Этот скафандр создан специально для боевых действий в космосе и способен обеспечить защиту как от оружия, так и от вакуума."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
@@ -283,7 +283,7 @@
 
 /obj/item/clothing/suit/space/hardsuit/security/mark46_sec
 	name = "Mk.46-SS"
-	desc = "Mark 46 based on the previous version. This space suit is designed specifically for combat in space, capable of providing protection from both weapons and vacuum."
+	desc = "Марк 46 на базе предыдущей версии. Этот скафандр создан специально для боевых действий в космосе и способен обеспечить защиту как от оружия, так и от вакуума."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/mark45.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
 	anthro_mob_worn_overlay = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/mark45.dmi'
@@ -309,13 +309,13 @@
 
 /obj/item/modkit/mark46_kit
 	name = "Catcrin space suit"
-	desc = "A modkit for making a security hardsuit into a Mark 46 Catcrin armor."
+	desc = "Модкит для превращения скафандра охраны в броню Mark 46 Catcrin."
 	product = /obj/item/clothing/suit/space/hardsuit/security/mark46_sec
 	fromitem = list(/obj/item/clothing/suit/space/hardsuit/security)
 
 /obj/item/modkit/mark45_kit
 	name = "Catcrin MOD suit"
-	desc = "A modkit for making a security MODsuit into a Mark 45 MOD suit armor."
+	desc = "Модкит для превращения модкостюма службы безопасности в модульную броню Mark 45."
 	product = /obj/item/mod/control/pre_equipped/security/catcrin
 	fromitem = list(/obj/item/mod/control/pre_equipped/security)
 
@@ -323,7 +323,7 @@
 
 /obj/item/clothing/neck/tie/maskchalat
 	name = "Catcrin maskhalat"
-	desc = "A disguise used in the regular Catcrin army. It is painted in different colors to disguise itself in different areas and locations, as well as to hide things worn underneath."
+	desc = "Маскировочное снаряжение регулярной армии Каткрина. Выпускается в разных расцветках для различных типов местности и скрывает надетые под ним вещи."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/neck.dmi'
 	mob_overlay_icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/clothing/neck.dmi'
 	icon_state = "maskchalat"
@@ -335,7 +335,7 @@
 
 /obj/item/gun/energy/e_gun/hos/karabiner_m13
 	name = "\improper Karabiner-M13"
-	desc = "The development of the Catcrin army. It is used extremely rarely and only by the highest ranks. It has several different shooting modes."
+	desc = "Разработка армии Каткрина. Используется крайне редко и только высшими чинами. Имеет несколько режимов стрельбы."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/aa_multiphasecarabinb.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -361,7 +361,7 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/energy/e_gun/hos/karabiner_m13
 
 /obj/item/modkit/karabiner_kit
 	name = "Karabiner-M13 Kit"
-	desc = "A modkit for making a MultiPhase Energy Gun into Karabiner-M13."
+	desc = "Модкомплект для превращения многофазной энергетической пушки в Карабинер-М13."
 	product = /obj/item/gun/energy/e_gun/hos/karabiner_m13
 	fromitem = list(/obj/item/gun/energy/e_gun/hos)
 
@@ -369,13 +369,13 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/energy/e_gun/hos/karabiner_m13
 
 /obj/item/modkit/frontline
 	name = " CS-Frontline-2534 Kit"
-	desc = "A modkit for making a combat shotgun into a CS-Frontline-2534."
+	desc = "Модкомплект для превращения боевого дробовика в CS-Frontline-2534."
 	product = /obj/item/gun/ballistic/shotgun/automatic/combat/frontline
 	fromitem = list(/obj/item/gun/ballistic/shotgun/automatic/combat)
 
 /obj/item/gun/ballistic/shotgun/automatic/combat/frontline
 	name = "CS-Frontline-2534"
-	desc = "A standard assault automatic shotgun with a 7-shot magazine used by the Catcrin Empire army"
+	desc = "Стандартный штурмовой автоматический дробовик с магазином на 7 патронов, используемый армией Империи Каткрин."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/csfrontline.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -395,13 +395,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/automatic/combat/fron
 
 /obj/item/modkit/yernela
 	name = " PS-Yernela-2525 Kit"
-	desc = "A modkit for making a riot shotgun into a PS-Yernela-2525."
+	desc = "Модкомплект для превращения полицейского дробовика в PS-Yernela-2525."
 	product = /obj/item/gun/ballistic/shotgun/riot/yernela
 	fromitem = list(/obj/item/gun/ballistic/shotgun/riot)
 
 /obj/item/gun/ballistic/shotgun/riot/yernela
 	name = "PS-Yernela-2525"
-	desc = "A standard assault pump-action shotgun with a 7-shot magazine used by the Catcrin Empire army, was developed on planet Yernela."
+	desc = "Стандартное штурмовое помповое ружье с магазином на 7 патронов, используемое армией Империи Каткрин, было разработано на планете Йернела."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/yernela.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -415,13 +415,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/shotgun/riot/yernela)
 
 /obj/item/modkit/gewehr550
 	name = "Gewehr-550 Kit"
-	desc = "A modkit for making a WT-550 Gun into a Gewehr-550 Gun."
+	desc = "Модкомплект для превращения пушки WT-550 в пушку Gewehr-550."
 	product = /obj/item/gun/ballistic/automatic/wt550/gewehr550
 	fromitem = list(/obj/item/gun/ballistic/automatic/wt550)
 
 /obj/item/gun/ballistic/automatic/wt550/gewehr550
 	name = "\improper Gewehr-550"
-	desc = "A regular shortened assault rifle made in the Catcrin Empire for fighting in narrow spaces in the likeness of stations and shuttles."
+	desc = "Стандартный укороченный автомат Империи Каткрин для боя в тесных помещениях станций и шаттлов."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/aa_gewehr550.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -442,13 +442,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/wt550/gewehr550)
 
 /obj/item/modkit/hwal2572
 	name = " H-Wal-2572 Kit"
-	desc = "A modkit for making a hybrid taser into a H-Wal-2572."
+	desc = "Модкит для превращения гибридного электрошокера в H-Wal-2572."
 	product = /obj/item/gun/energy/e_gun/advtaser/hwal2572
 	fromitem = list(/obj/item/gun/energy/e_gun/advtaser)
 
 /obj/item/gun/energy/e_gun/advtaser/hwal2572
 	name = "\improper H-Wal-2572"
-	desc = "A hybrid taser made by Catcrin's waffenschmied that combines electric and energy shots. There is a small circle on the handle showing the charging level."
+	desc = "Гибридный электрошокер каткринских оружейников, сочетающий электрические и энергетические выстрелы. Небольшой круглый индикатор на рукояти показывает уровень заряда."
 	icon_state = "hwal"
 	item_state = "hwal"
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/hwal.dmi'
@@ -471,13 +471,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/energy/e_gun/advtaser/hwal2572)
 
 /obj/item/modkit/stunspear_kit
 	name = "Stunspear Kit"
-	desc = "A modkit for making an stunbaton into a stunspear."
+	desc = "Модкомплект для превращения электрошоковой дубинки в электрошоковое копье."
 	product = /obj/item/melee/baton/stunspear
 	fromitem = list(/obj/item/melee/baton, /obj/item/melee/baton/loaded)
 
 /obj/item/melee/baton/stunspear
 	name = "One-handed stun spear"
-	desc = "A standard non-lethal spear used by Catcrin's law enforcement agencies."
+	desc = "Стандартное несмертельное копье, используемое правоохранительными органами Каткрина."
 	item_state = "stunspear"
 	icon_state = "stunspear"
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/stunspear.dmi'
@@ -497,13 +497,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/melee/baton/stunspear)
 
 /obj/item/modkit/ffshield
 	name = "Force-field riot shield Kit"
-	desc = "A modkit for making an telescopic riot shield into a Catcrin force-field riot shield."
+	desc = "Модкомплект для превращения телескопического щита в щит Каткрина с силовым полем."
 	product = /obj/item/shield/riot/tele/ffshield
 	fromitem = list(/obj/item/shield/riot/tele)
 
 /obj/item/shield/riot/tele/ffshield
 	name = "Force-field riot shield"
-	desc = "A small special shield developed in the Catcrin Empire that uses a force field charge to block physical influences."
+	desc = "Небольшой специальный щит, разработанный в Империи Каткрин, который использует заряд силового поля для блокировки физических воздействий."
 	icon_state = "ffshield0"
 	base_icon_state = "ffshield"
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/ffshield.dmi'
@@ -516,13 +516,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/shield/riot/tele/ffshield)
 
 /obj/item/modkit/bwal2572_kit
 	name = "B-Wal-2542"
-	desc = "A modkit for making an Enforcer into a B-Wal-2542."
+	desc = "Модкит для превращения Enforcer в B-Wal-2542."
 	product = /obj/item/gun/ballistic/automatic/pistol/enforcer/bwal2572
 	fromitem = list(/obj/item/gun/ballistic/automatic/pistol/enforcer/nomag, /obj/item/gun/ballistic/automatic/pistol/enforcer, /obj/item/gun/ballistic/automatic/pistol/enforcergold)
 
 /obj/item/gun/ballistic/automatic/pistol/enforcer/bwal2572
 	name = "\improper B-Wal-2542"
-	desc = "A one-handed pistol used in the regular Catcrin Army."
+	desc = "Одноручный пистолет, используемый в регулярной армии Каткрина."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/bwal.dmi'
 	icon_state = "bwal"
 	fire_sound = 'modular_bluemoon/fluffs/code/modules/catcrin/sounds/weapons/bwalshot.ogg'
@@ -536,13 +536,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/pistol/enforcer/bwa
 
 /obj/item/modkit/bwal2570_kit
 	name = "B-Wal-2540"
-	desc = "A modkit for making an Apostle into a B-Wal-2540."
+	desc = "Модкит для превращения Апостола в B-Wal-2540."
 	product = /obj/item/gun/ballistic/revolver/Apostle/bwal2570
 	fromitem = list(/obj/item/gun/ballistic/revolver/Apostle)
 
 /obj/item/gun/ballistic/revolver/Apostle/bwal2570
 	name = "\improper B-Wal-2540"
-	desc = "A standart issue Catctin police revolver. Despite its weight, it is still popular among some military units of the Catctrin army due to its ease of use."
+	desc = "Стандартный полицейский револьвер Каткрина. Несмотря на вес, благодаря простоте использования всё ещё популярен в некоторых подразделениях каткринской армии."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/rwal.dmi'
 	icon_state = "rwal"
 	fire_sound = 'modular_bluemoon/fluffs/code/modules/catcrin/sounds/weapons/rwalshot.ogg'
@@ -556,13 +556,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Apostle/bwal2570)
 
 /obj/item/modkit/magrrinei_kit
 	name = "MAG-R-Rinei"
-	desc = "A modkit for making an Magrifle into a MAG-R-Rinei."
+	desc = "Модкомплект для превращения Магрифла в MAG-R-Rinei."
 	product = /obj/item/gun/ballistic/automatic/magrifle/magrrinei
 	fromitem = list(/obj/item/gun/ballistic/automatic/magrifle/nopin) //Иначе не выйдет к сожалению.
 
 /obj/item/gun/ballistic/automatic/magrifle/magrrinei
 	name = "MAG-R-Rinei"
-	desc = "An assault rifle developed on a planet belonging to the Catcrins : - Lar'rinei, the principle of operation is similar to the Gauss system, ammunition and battery charging are needed."
+	desc = "Штурмовая винтовка, разработанная на каткринской планете Лар'риней. Работает по принципу системы Гаусса, требует боеприпасов и зарядки аккумулятора."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/magweapon.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -578,13 +578,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/magrifle/magrrinei)
 
 /obj/item/modkit/magplar_kit
 	name = "MAG-P-Lar"
-	desc = "A modkit for making an Magpistol into a MAG-P-Lar."
+	desc = "Модкомплект для превращения магпистолета в MAG-P-Lar."
 	product = /obj/item/gun/ballistic/automatic/magrifle/pistol/magplar
 	fromitem = list(/obj/item/gun/ballistic/automatic/magrifle/pistol/nopin) //Иначе не выйдет к сожалению.
 
 /obj/item/gun/ballistic/automatic/magrifle/pistol/magplar
 	name = "MAG-P-Lar"
-	desc = "A one-handed submachine gun with a slow-motion firing mode made specifically on the basis of Gauss rifle. Due to the reduced appearance, the rate of fire and the magazine suffered, but it is popular among Catcrins due to its compactness and ease of use in the caves of the planet Lar'rinei."
+	desc = "Одноручный пистолет-пулемёт с пониженным темпом стрельбы, созданный на базе винтовки Гаусса. Уменьшение размеров сказалось на скорострельности и ёмкости магазина, но компактность и удобство в пещерах Лар'риней сделали его популярным среди каткринов."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/magweapon.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -597,13 +597,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/automatic/magrifle/pistol/mag
 
 /obj/item/modkit/magphar_kit
 	name = "MAG-H-Lar"
-	desc = "A modkit for making an Dies Iraen into a MAG-H-Lar."
+	desc = "Модкит для превращения Dies Iraen в MAG-H-Lar."
 	product = /obj/item/gun/ballistic/revolver/Dies_Irae/maghlar
 	fromitem = list(/obj/item/gun/ballistic/revolver/Dies_Irae)
 
 /obj/item/gun/ballistic/revolver/Dies_Irae/maghlar
 	name = "MAG-H-Lar"
-	desc = "A heavy, bulky, but sufficiently powerful high‑caliber revolver used by the Lar’rinei tribunal for the show execution of rebellious prisoners. However, the high lethality, caused by the revolver’s design based on the Gaus rifle, which is capable of penetrating a ship’s hull, led some Catcrins soldiers to use it as an auxiliary weapon."
+	desc = "Тяжёлый и громоздкий, но весьма мощный крупнокалиберный револьвер трибунала Лар'риней для показательных казней непокорных заключённых. Его конструкция на основе винтовки Гаусса обеспечивает убойность, достаточную для пробития корабельного корпуса, поэтому некоторые каткринские солдаты используют его как вспомогательное оружие."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/magweapon.dmi'
 	lefthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_left.dmi'
 	righthand_file = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/hands/guns_right.dmi'
@@ -629,13 +629,13 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/modkit/hopesh_kit
 	name = "HO-P3-sh Kit"
-	desc = "A modkit for making an combat knife into a HO-P3-sh."
+	desc = "Модкит для превращения боевого ножа в НО-П3-ш."
 	product = /obj/item/kitchen/knife/combat/hopesh
 	fromitem = list(/obj/item/kitchen/knife/combat)
 
 /obj/item/kitchen/knife/combat/hopesh
 	name = "HO-P3-sh"
-	desc = "A sharp dagger used in the Catcrin army as a regular melee weapon. It is issued to each soldier in a case. Its blade is extremely sharp and slightly curved."
+	desc = "Острый кинжал, используемый в армии Каткрина как обычное оружие ближнего боя. Выдается каждому военнослужащему в футляре. Его лезвие чрезвычайно острое и слегка изогнутое."
 	item_state = "hopesh"
 	icon_state = "hopesh"
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/weapons/icons/hopesh.dmi'
@@ -648,7 +648,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/clothing/mask/gas/syndicate/cool_version
 	name = "Tactical Catcrin Gasmask"
-	desc = "A mask with a red visor and special filters. It seems to have a kind of cat whiskers on it."
+	desc = "Маска с красным визором и специальными фильтрами. Похоже, на ней есть что-то вроде кошачьих усов."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "syndicate_cool"
@@ -690,7 +690,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_one
 	name = "Tactical combat Catcrin gasmask"
-	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
+	desc = "Противогаз со специальным визором и фильтрами, распространённый в армии Каткрина."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "catcrin_one"
@@ -698,7 +698,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_two
 	name = "Tactical combat Catcrin gasmask"
-	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
+	desc = "Противогаз со специальным визором и фильтрами, распространённый в армии Каткрина."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "catcrin_two"
@@ -706,7 +706,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/clothing/mask/gas/syndicate/cool_version/catcrin_combatmask_three
 	name = "Tactical combat Catcrin gasmask"
-	desc = "Gasmask with special visor and filters that typicaly used in the Catcrin army."
+	desc = "Противогаз со специальным визором и фильтрами, распространённый в армии Каткрина."
 	icon = 'modular_bluemoon/icons/obj/clothing/masks.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/masks.dmi'
 	icon_state = "catcrin_three"
@@ -718,19 +718,19 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 	name = "Banner of Catcrin Empire"
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/accessories.dmi'
 	icon_state = "banner_catcrin"
-	desc = "Banner of Catcrin Empire"
+	desc = "Знамя Империи Каткрин"
 	inspiration_available = FALSE
 
 /obj/item/sign/flag/catcrin
 	name = "folded flag of the Catcrin Empire"
-	desc = "The folded flag of the Catcrin Empire."
+	desc = "Сложенный флаг Империи Каткрин."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/accessories.dmi'
 	icon_state = "flag_catcrin"
 	sign_path = /obj/structure/sign/flag/catcrin
 
 /obj/structure/sign/flag/catcrin
 	name = "flag of Catcrin Empire"
-	desc = "The official flag of Catcrin Empire. Mostly flown as a ceremonial piece, or to mark land on a new frontier."
+	desc = "Официальный флаг Империи Каткрин. Обычно поднимается на церемониях или для обозначения владений на новых рубежах."
 	icon = 'modular_bluemoon/fluffs/code/modules/catcrin/icons/mob/icons/accessories_32x48.dmi'
 	icon_state = "flag_catcrin"
 	pixel_y = -12
@@ -740,7 +740,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/storage/box/catcrin_kit
 	name = "Catcrin kit"
-	desc = "Military box that contains a full kit of Catcrin equipment."
+	desc = "Военный ящик с полным комплектом каткринского снаряжения."
 	icon_state = "ammobox"
 
 /obj/item/storage/box/catcrin_kit/PopulateContents()
@@ -768,7 +768,7 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/gun/ballistic/revolver/Dies_Irae/maghlar)
 
 /obj/item/storage/box/poster_box
 	name = "Box with posters"
-	desc = "Contains three posters inside."
+	desc = "Внутри три плаката."
 	icon_state = "box"
 
 /obj/item/storage/box/poster_box/PopulateContents()

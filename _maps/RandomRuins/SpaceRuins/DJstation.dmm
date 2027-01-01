@@ -58,7 +58,7 @@
 	icon_state = "0-2"
 	},
 /obj/machinery/power/smes/magical{
-	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit.";
+	desc = "Сверхпроводящий магнитный накопитель энергии (СМЕС) большой емкости.";
 	name = "power storage unit"
 	},
 /turf/open/floor/plating,

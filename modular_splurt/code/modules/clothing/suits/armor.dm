@@ -1,6 +1,6 @@
 /obj/item/clothing/suit/armor/vest/stripper
 	name = "stripper armor"
-	desc = "Talk about lightweight."
+	desc = "Вот это я понимаю — лёгкая броня."
 	icon = 'modular_splurt/icons/obj/clothing/suits.dmi'
 	mob_overlay_icon = 'modular_splurt/icons/mob/clothing/suit.dmi' //null I know you're reading this, you couldn't even edit the right file you absolute buffoon
 	mutantrace_variation = NONE
@@ -12,7 +12,7 @@
 
 /obj/item/clothing/suit/armor/vest/stripper/bikini
 	name = "bikini armor"
-	desc = "How is this even supposed to work? It barely covers anything!"
+	desc = "Как это вообще должно работать? Он почти ничего не покрывает!"
 	icon_state = "armorstripperalt"
 	item_state = "armorstripperalt"
 

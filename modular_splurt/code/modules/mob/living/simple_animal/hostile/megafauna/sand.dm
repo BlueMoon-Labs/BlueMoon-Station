@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/megafauna/sand
 	name = "Corrupted Mayhem"
-	desc = "The longer you look at this creature the more you feel your gut twist and you begin to feel sick..."
+	desc = "Чем дольше вы смотрите на это существо, тем сильнее у вас скручивает кишечник и вас начинает тошнить..."
 	//Богиня финальной комнаты гейта Killthemall - декорация, а не босс: бьёт
 	//только того, кто ударил первым. Раньше неагрессивность держалась на
 	//карточном хаке AIStatus = AI_Z_OFF (моб с карты в idle_mobs_by_zlevel не

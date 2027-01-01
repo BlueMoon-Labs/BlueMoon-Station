@@ -92,7 +92,7 @@
 /atom/movable/screen/guardian/Manifest
 	icon_state = "manifest"
 	name = "Manifest"
-	desc = "Spring forth into battle!"
+	desc = "В бой!"
 
 /atom/movable/screen/guardian/Manifest/Click()
 	if(isguardian(usr))
@@ -103,7 +103,7 @@
 /atom/movable/screen/guardian/Recall
 	icon_state = "recall"
 	name = "Recall"
-	desc = "Return to your user."
+	desc = "Вернитесь к своему пользователю."
 
 /atom/movable/screen/guardian/Recall/Click()
 	if(isguardian(usr))
@@ -113,7 +113,7 @@
 /atom/movable/screen/guardian/ToggleMode
 	icon_state = "toggle"
 	name = "Toggle Mode"
-	desc = "Switch between ability modes."
+	desc = "Переключение между режимами способностей."
 
 /atom/movable/screen/guardian/ToggleMode/Click()
 	if(isguardian(usr))
@@ -126,12 +126,12 @@
 /atom/movable/screen/guardian/ToggleMode/Assassin
 	icon_state = "stealth"
 	name = "Toggle Stealth"
-	desc = "Enter or exit stealth."
+	desc = "Войдите или выйдите из скрытности."
 
 /atom/movable/screen/guardian/Communicate
 	icon_state = "communicate"
 	name = "Communicate"
-	desc = "Communicate telepathically with your user."
+	desc = "Общайтесь телепатически с вашим пользователем."
 
 /atom/movable/screen/guardian/Communicate/Click()
 	if(isguardian(usr))
@@ -142,7 +142,7 @@
 /atom/movable/screen/guardian/ToggleLight
 	icon_state = "light"
 	name = "Toggle Light"
-	desc = "Glow like star dust."
+	desc = "Светиться, как звездная пыль."
 
 /atom/movable/screen/guardian/ToggleLight/Click()
 	if(isguardian(usr))

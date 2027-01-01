@@ -6,7 +6,7 @@
 
 /datum/language
 	var/name = "an unknown language"  // Fluff name of language if any.
-	var/desc = "A language."          // Short description for 'Check Languages'.
+	var/desc = "Язык."          // Short description for 'Check Languages'.
 	var/speech_verb = "говорит"          // 'says', 'hisses', 'farts'.
 	var/ask_verb = "спрашивает"             // Used when sentence ends in a ?
 	var/exclaim_verb = "восклицает"     // Used when sentence ends in a !

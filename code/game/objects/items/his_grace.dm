@@ -6,7 +6,7 @@
 //Using His Grace effectively requires extreme speed and care.
 /obj/item/his_grace
 	name = "artistic toolbox"
-	desc = "A toolbox painted bright green. Looking at it makes you feel uneasy."
+	desc = "Ящик для инструментов, окрашенный в ярко-зеленый цвет. Глядя на это, чувствуешь себя неловко."
 	icon_state = "his_grace"
 	item_state = "toolbox_green"
 	lefthand_file = 'icons/mob/inhands/equipment/toolbox_lefthand.dmi'
@@ -130,7 +130,7 @@
 	awakened = TRUE
 	user.visible_message("<span class='boldwarning'>[src] begins to rattle. He thirsts.</span>", "<span class='his_grace'>You flick [src]'s latch up. You hope this is a good idea.</span>")
 	name = "His Grace"
-	desc = "A bloodthirsty artifact created by a profane rite."
+	desc = "Кровожадный артефакт, созданный в результате нечестивого обряда."
 	gender = MALE
 	adjust_bloodthirst(1)
 	force_bonus = HIS_GRACE_FORCE_BONUS * LAZYLEN(contents)
@@ -249,7 +249,7 @@
 		return
 	var/mob/living/carbon/human/master = loc
 	force_bonus += ascend_bonus
-	desc = "A legendary toolbox and a distant artifact from The Age of Three Powers. On its three latches engraved are the words \"The Sun\", \"The Moon\", and \"The Stars\". The entire toolbox has the words \"The World\" engraved into its sides."
+	desc = "Легендарный ящик с инструментами, древний артефакт из «Эпохи трёх сил». На трёх защёлках выгравированы слова \"Солнце\", \"Луна\" и \"Звёзды\". На боках ящика выгравировано: \"Мир\"."
 	icon_state = "his_grace_ascended"
 	item_state = "toolbox_gold"
 	ascended = TRUE

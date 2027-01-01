@@ -56,7 +56,7 @@
 
 /atom/movable/screen/alert/status_effect/limp
 	name = "Limping"
-	desc = "One or more of your legs has been wounded, slowing down steps with that leg! Get it fixed, or at least splinted!"
+	desc = "Одна или несколько ваших ног ранены, и шаги ранеными ногами замедлены! Вылечите их или хотя бы наложите шины!"
 
 /datum/status_effect/limp/proc/check_step(mob/whocares, OldLoc, Dir, forced)
 	if(!owner.client || !(owner.mobility_flags & MOBILITY_STAND) || !owner.has_gravity() || (owner.movement_type & FLYING) || forced)

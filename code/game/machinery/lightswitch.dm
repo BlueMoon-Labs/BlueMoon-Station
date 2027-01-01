@@ -4,7 +4,7 @@
 	icon = 'icons/obj/power.dmi'
 	icon_state = "light1"
 	base_icon_state = "light"
-	desc = "Make dark."
+	desc = "Сделать темным."
 	mouse_over_pointer = MOUSE_HAND_POINTER
 	var/area/area = null
 	var/otherarea = null
@@ -155,7 +155,7 @@
 
 /obj/item/wallframe/light_switch
 	name = "light switch frame"
-	desc = "An unmounted light switch. Attach it to a wall to use."
+	desc = "Несмонтированный выключатель света. Прикрепите его к стене, чтобы использовать."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "light-p"
 	result_path = /obj/machinery/light_switch

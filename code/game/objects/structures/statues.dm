@@ -1,6 +1,6 @@
 /obj/structure/statue
 	name = "statue"
-	desc = "Placeholder. Yell at Firecage if you SOMEHOW see this."
+	desc = "Заглушка. Накричите на Firecage, если КАКИМ-ТО ОБРАЗОМ увидите это."
 	icon = 'icons/obj/statue.dmi'
 	icon_state = ""
 	density = TRUE
@@ -73,19 +73,19 @@
 
 /obj/structure/statue/uranium/nuke
 	name = "statue of a nuclear fission explosive"
-	desc = "This is a grand statue of a Nuclear Explosive. It has a sickening green colour."
+	desc = "Величественная статуя ядерной бомбы. Тошнотворно-зелёного цвета."
 	icon_state = "nuke"
 
 /obj/structure/statue/uranium/eng
 	name = "Statue of an engineer"
-	desc = "This statue has a sickening green colour."
+	desc = "Эта статуя имеет тошнотворный зеленый цвет."
 	icon_state = "eng"
 
 ////////////////////////////plasma///////////////////////////////////////////////////////////////////////
 
 /obj/structure/statue/plasma
 	max_integrity = 200
-	desc = "This statue is suitably made from plasma."
+	desc = "Эта статуя сделана из плазмы."
 	impressiveness = 20
 	custom_materials = list(/datum/material/plasma=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/plasma
@@ -152,7 +152,7 @@
 
 /obj/structure/statue/gold
 	max_integrity = 300
-	desc = "This is a highly valuable statue made from gold."
+	desc = "Это очень ценная статуя, сделанная из золота."
 	impressiveness = 30
 	custom_materials = list(/datum/material/gold=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/gold
@@ -181,7 +181,7 @@
 
 /obj/structure/statue/silver
 	max_integrity = 300
-	desc = "This is a valuable statue made from silver."
+	desc = "Это ценная статуя, сделанная из серебра."
 	impressiveness = 25
 	custom_materials = list(/datum/material/silver=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/silver
@@ -210,7 +210,7 @@
 
 /obj/structure/statue/diamond
 	max_integrity = 1000
-	desc = "This is a very expensive diamond statue."
+	desc = "Это очень дорогая бриллиантовая статуя."
 	impressiveness = 60
 	custom_materials = list(/datum/material/diamond=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/diamond
@@ -231,7 +231,7 @@
 
 /obj/structure/statue/bananium
 	max_integrity = 300
-	desc = "A bananium statue with a small engraving:'HOOOOOOONK'."
+	desc = "Статуя из бананиума с небольшой гравировкой: «ХООООООНК»."
 	impressiveness = 65
 	custom_materials = list(/datum/material/bananium=MINERAL_MATERIAL_AMOUNT*5)
 	abstract_type = /obj/structure/statue/bananium
@@ -250,13 +250,13 @@
 
 /obj/structure/statue/sandstone/assistant
 	name = "statue of an assistant"
-	desc = "A cheap statue of sandstone for a greyshirt."
+	desc = "Дешевая статуя из песчаника для серого ассистента."
 	icon_state = "assist"
 
 
 /obj/structure/statue/sandstone/venus //call me when we add marble i guess
 	name = "statue of a pure maiden"
-	desc = "An ancient marble statue. The subject is depicted with a floor-length braid and is wielding a toolbox. By Jove, it's easily the most gorgeous depiction of a woman you've ever seen. The artist must truly be a master of his craft. Shame about the broken arm, though."
+	desc = "Древняя мраморная статуя. Субъект изображен с косой до пола и держит в руках ящик с инструментами. Ей-богу, это, пожалуй, самое великолепное изображение женщины, которое вы когда-либо видели. Художник должен действительно быть мастером своего дела. Хотя очень жаль сломанную руку."
 	icon = 'icons/obj/statuelarge.dmi'
 	icon_state = "venus"
 
@@ -269,12 +269,12 @@
 
 /obj/structure/statue/snow/snowman
 	name = "snowman"
-	desc = "Several lumps of snow put together to form a snowman."
+	desc = "Несколько комочков снега сложили в снеговика."
 	icon_state = "snowman"
 
 /obj/structure/statue/snow/snowlegion
 	name = "snowlegion"
-	desc = "Looks like that weird kid with the tiger plushie has been round here again."
+	desc = "Похоже, тот странный ребенок с плюшевым тигром снова был здесь."
 	icon_state = "snowlegion"
 
 ///////////////////////////////bronze///////////////////////////////////
@@ -285,14 +285,14 @@
 
 /obj/structure/statue/bronze/marx
 	name = "\improper Karl Marx bust"
-	desc = "A bust depicting a certain 19th century economist. You get the feeling a specter is haunting the station."
+	desc = "Бюст некоего экономиста XIX века. Кажется, по станции бродит призрак."
 	icon_state = "marx"
 	art_type = /datum/element/art/rev
 
 /////////// Elder Atmosian (craft: metal_hydrogen + zaukerite + metal) ///////////
 /obj/structure/statue/elder_atmosian
 	name = "Elder Atmosian"
-	desc = "A statue of an Elder Atmosian, capable of bending the laws of thermodynamics to their will."
+	desc = "Статуя Старшего Атмосианина, способного подчинить законы термодинамики своей воле."
 	icon_state = "eng"
 	custom_materials = list(
 		/datum/material/metalhydrogen = SHEET_MATERIAL_AMOUNT * 20,
@@ -303,7 +303,7 @@
 
 /obj/item/chisel
 	name = "chisel"
-	desc = "Breaking and making art since 4000 BC. This one uses advanced technology to allow creation of lifelike moving statues."
+	desc = "Ломание и создание искусства с 4000 г. до н.э. Здесь используются передовые технологии, позволяющие создавать реалистичные движущиеся статуи."
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "chisel"
 	item_state = "screwdriver_nuke"
@@ -435,7 +435,7 @@ Moving interrupts
 
 /obj/structure/carving_block
 	name = "block"
-	desc = "Ready for sculpting."
+	desc = "Готов к лепке."
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "block"
 	obj_flags = CAN_BE_HIT | UNIQUE_RENAME
@@ -508,7 +508,7 @@ Moving interrupts
 		var/mutable_appearance/ma = current_target
 		new_statue.dir = ma.dir
 		new_statue.name = "statue of [ma.name]"
-		new_statue.desc = "A statue depicting [ma.name]."
+		new_statue.desc = "Статуя, изображающая [ma.name]."
 		qdel(src)
 
 /obj/structure/carving_block/proc/set_completion(value)

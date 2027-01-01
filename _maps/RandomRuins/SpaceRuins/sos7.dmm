@@ -11,7 +11,7 @@
 "d" = (
 /obj/structure/alien/resin/wall{
 	color = "#8EC127";
-	desc = "Thick material shaped into a wall. Eugh.";
+	desc = "Толстый слой вещества в форме стены. Фу.";
 	icon_state = "smooth";
 	name = "gelatinous wall"
 	},
@@ -38,7 +38,7 @@
 "i" = (
 /obj/structure/alien/resin/membrane{
 	color = "#4BAE56";
-	desc = "A strange combination of thin, gelatinous material.";
+	desc = "Странное сочетание тонкого студенистого материала.";
 	icon_state = "smooth";
 	name = "gelatinous membrane"
 	},
@@ -85,20 +85,20 @@
 "o" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "A thick gelatinous surface covers the floor.  Someone get the golashes.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/grille/broken,
 /mob/living/simple_animal/hostile/netherworld{
 	name = "human?";
-	desc = "Something that was once human..."
+	desc = "Что-то, что когда-то было человеком..."
 	},
 /turf/open/floor/mineral/titanium/white/airless,
 /area/ruin/space/has_grav)
 "p" = (
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "A thick gelatinous surface covers the floor.  Someone get the golashes.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /obj/structure/grille,
@@ -110,7 +110,7 @@
 	},
 /obj/structure/alien/weeds{
 	color = "#4BAE56";
-	desc = "A thick gelatinous surface covers the floor.  Someone get the golashes.";
+	desc = "Толстый студенистый слой покрывает пол. Кто-нибудь, принесите галоши.";
 	name = "gelatinous floor"
 	},
 /turf/open/floor/mineral/titanium/white/airless,

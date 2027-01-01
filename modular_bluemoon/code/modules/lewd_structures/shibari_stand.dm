@@ -1,6 +1,6 @@
 /obj/structure/chair/shibari_stand
 	name = "shibari stand"
-	desc = "A stand for buckling people with ropes."
+	desc = "Стенд для связывания людей веревками."
 	icon = 'modular_bluemoon/icons/obj/structures/shibari_stand.dmi'
 	icon_state = "shibari_stand_black"
 	max_integrity = 75

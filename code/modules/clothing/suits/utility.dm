@@ -11,7 +11,7 @@
 
 /obj/item/clothing/suit/fire
 	name = "Emergency Firesuit"
-	desc = "A suit that helps protect against fire and heat."
+	desc = "Костюм, который помогает защитить от огня и жары."
 	icon_state = "fire"
 	item_state = "ro_suit"
 	tail_state = "atmos"
@@ -42,7 +42,7 @@
 
 /obj/item/clothing/suit/fire/heavy
 	name = "heavy firesuit"
-	desc = "An old, bulky thermal protection suit."
+	desc = "Старый, громоздкий термозащитный костюм."
 	icon_state = "thermal"
 	item_state = "ro_suit"
 	tail_state = "atmos"
@@ -50,7 +50,7 @@
 
 /obj/item/clothing/suit/fire/atmos
 	name = "High-Quality Firesuit"
-	desc = "An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame."
+	desc = "Дорогой пожарный костюм, который защитит даже от самых смертоносных пожаров на станции. Предназначен для защиты, даже если владелец подожжен."
 	icon_state = "atmos_firesuit"
 	item_state = "firesuit_atmos"
 	tail_state = "atmos"
@@ -67,7 +67,7 @@
  */
 /obj/item/clothing/head/bomb_hood
 	name = "bomb hood"
-	desc = "Use in case of bomb."
+	desc = "Используйте при угрозе взрыва бомбы."
 	icon_state = "bombsuit"
 	clothing_flags = THICKMATERIAL
 	armor_type = /datum/armor/bomb_suit
@@ -86,7 +86,7 @@
 
 /obj/item/clothing/suit/bomb_suit
 	name = "bomb suit"
-	desc = "A suit designed for safety when handling explosives."
+	desc = "Костюм, предназначенный для обеспечения безопасности при обращении со взрывчатыми веществами."
 	icon_state = "bombsuit"
 	item_state = "bombsuit"
 	tail_state = "bombsuit"
@@ -133,7 +133,7 @@
 /obj/item/clothing/head/radiation
 	name = "radiation hood"
 	icon_state = "rad"
-	desc = "A hood with radiation protective properties. The label reads, 'Made with lead. Please do not consume insulation.'"
+	desc = "Капюшон, защищающий от радиации. На этикетке написано: «Изготовлено со свинцом. Пожалуйста, не ешьте изоляцию»."
 	clothing_flags = THICKMATERIAL
 	flags_inv = HIDEMASK|HIDEEARS|HIDEFACE|HIDEEYES|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 	armor_type = /datum/armor/radiation
@@ -147,7 +147,7 @@
 
 /obj/item/clothing/suit/radiation
 	name = "radiation suit"
-	desc = "A suit that protects against radiation. The label reads, 'Made with lead. Please do not consume insulation.'"
+	desc = "Костюм, защищающий от радиации. На этикетке написано: «Изготовлено со свинцом. Пожалуйста, не ешьте изоляцию»."
 	icon_state = "rad"
 	item_state = "rad_suit"
 	tail_state = "ert-engineer"

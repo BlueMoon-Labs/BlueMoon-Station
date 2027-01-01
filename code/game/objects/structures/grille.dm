@@ -1,5 +1,5 @@
 /obj/structure/grille
-	desc = "A flimsy framework of metal rods."
+	desc = "Хлипкий каркас из металлических прутьев."
 	name = "grille"
 	icon = 'icons/obj/structures.dmi'
 	icon_state = "grille"
@@ -311,7 +311,7 @@
 /obj/structure/grille/ratvar
 	icon_state = "ratvargrille"
 	name = "cog grille"
-	desc = "A strangely-shaped grille."
+	desc = "Решетка странной формы."
 	broken_type = /obj/structure/grille/ratvar/broken
 
 /obj/structure/grille/ratvar/New()

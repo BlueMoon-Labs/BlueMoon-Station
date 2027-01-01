@@ -2,7 +2,7 @@
 
 /datum/action/item_action/ninjapulse
 	name = "EM Burst (50E)"
-	desc = "Disable any nearby technology with an electro-magnetic pulse."
+	desc = "Отключите любую близлежащую технику с помощью электромагнитного импульса."
 	button_icon_state = "emp"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"

@@ -14,7 +14,7 @@ This memorial has been designed for him and any future coders to perish.
 
 /obj/structure/fluff/arc
 	name = "Tomb of the Unknown Employee"
-	desc = "Here rests an unknown employee\nUnknown by name or rank\nWhose acts will not be forgotten"
+	desc = "Здесь покоится неизвестный сотрудник\nНеизвестен по имени и званию\nЧьи деяния не будут забыты"
 	icon = 'icons/obj/tomb.dmi'
 	icon_state = "memorial"
 	density = TRUE

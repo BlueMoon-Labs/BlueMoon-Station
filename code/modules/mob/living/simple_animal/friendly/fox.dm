@@ -1,7 +1,7 @@
 //Foxxy
 /mob/living/simple_animal/pet/fox
 	name = "fox"
-	desc = "It's a fox."
+	desc = "Это лиса."
 	icon = 'icons/mob/pets.dmi'
 	icon_state = "fox"
 	icon_living = "fox"
@@ -37,7 +37,7 @@
 //Captain fox
 /mob/living/simple_animal/pet/fox/Renault
 	name = "Renault"
-	desc = "Renault, the Captain's trustworthy fox."
+	desc = "Рено, верный лис капитана."
 	gender = FEMALE
 	gold_core_spawnable = NO_SPAWN
 	unique_pet = TRUE
@@ -48,7 +48,7 @@
 	gender = NEUTER
 	mob_biotypes = MOB_ROBOTIC
 	blood_volume = 0
-	desc = "It's a Cybersun MiniVix robotic model wearing a microsized syndicate MODsuit and a cute little cap. Quite pretty."
+	desc = "Это роботизированная модель Cybersun MiniVix, одетая в микрокостюм MOD Синдиката и милую маленькую кепку. Довольно симпатичная."
 	icon = 'modular_bluemoon/icons/mob/smiley_pets.dmi'
 	icon_state = "syndifox"
 	icon_living = "syndifox"
@@ -74,7 +74,7 @@
 
 /mob/living/simple_animal/hostile/tegu
 	name = "tegu"
-	desc = "That's a tegu."
+	desc = "Это тегу."
 	icon = 'modular_bluemoon/icons/mob/smiley_pets.dmi'
 	icon_state = "tegu"
 	icon_living = "tegu"
@@ -129,7 +129,7 @@
 
 /mob/living/simple_animal/pet/fox/fennec
 	name = "Red"
-	desc = "It's a fennec!"
+	desc = "Это фенек!"
 	icon_state = "fennec"
 	icon_living = "fennec"
 	icon_dead = "fennec_dead"

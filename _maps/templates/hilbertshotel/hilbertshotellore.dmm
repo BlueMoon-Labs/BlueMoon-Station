@@ -9,7 +9,7 @@
 /obj/structure/table/wood/fancy,
 /obj/structure/mirror{
 	broken = 1;
-	desc = "Oh no, seven years of bad luck!";
+	desc = "О нет, семь лет невезения!";
 	icon_state = "mirror_broke";
 	pixel_y = 24
 	},

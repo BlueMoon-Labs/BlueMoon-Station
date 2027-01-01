@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/automatic/magrifle
 	name = "magnetic rifle"
-	desc = "A simple upscalling of the technologies used in the magpistol, the magrifle is capable of firing slightly larger slugs in bursts. Compatible with the magpistol's slugs."
+	desc = "Магнитная винтовка использует ту же технологию, что и магнитный пистолет, но в увеличенном масштабе: она способна стрелять очередями чуть более крупными пулями. Совместима с пулями магнитного пистолета."
 	icon_state = "magrifle"
 	item_state = "arifle-wielded"
 	force = 10
@@ -61,7 +61,7 @@
 
 /obj/item/gun/ballistic/automatic/magrifle/hyperburst
 	name = "\improper Hyper-Burst rifle"
-	desc = "An extremely beefed up version of a stolen Nanotrasen weapon prototype, this 'rifle' is more like a cannon, with an extremely large bore barrel capable of generating several smaller magnetic 'barrels' to simultaneously launch multiple projectiles at once."
+	desc = "Радикально усиленная версия украденного прототипа оружия НаноТрейзен. Эта «винтовка» больше похожа на пушку: в её стволе огромного калибра формируется несколько меньших магнитных «стволов», одновременно запускающих несколько снарядов."
 	icon_state = "hyperburst"
 	slot_flags = NONE //too lazy for the sprites rn and it's pretty stronk anyway.
 	mag_type = /obj/item/ammo_box/magazine/mhyper
@@ -78,7 +78,7 @@
 
 /obj/item/gun/ballistic/automatic/magrifle/pistol
 	name = "magpistol"
-	desc = "A handgun utilizing maglev technologies to propel a ferromagnetic slug to extreme velocities."
+	desc = "Пистолет, использующий технологию магнитной подвески для разгона ферромагнитной пули до экстремальных скоростей."
 	icon_state = "magpistol"
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT

@@ -1,6 +1,6 @@
 /obj/item/gun/medbeam
 	name = "Medical Beamgun"
-	desc = "Don't cross the streams!"
+	desc = "Не скрещивайте лучи!"
 	icon = 'icons/obj/chronos.dmi'
 	icon_state = "chronogun"
 	item_state = "chronogun"
@@ -260,7 +260,7 @@
 
 /obj/item/gun/medbeam/weak
 	name = "Civilian Medical Beamgun"
-	desc = "Just like a regular beamgun, but cheaper."
+	desc = "Как обычная лучевая пушка, но дешевле."
 	main_heal = -5
 	second_heal = -2.5
 	blood_restore_per_tick = 2.5

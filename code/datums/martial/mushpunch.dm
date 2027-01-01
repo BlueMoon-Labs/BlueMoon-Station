@@ -24,7 +24,7 @@
 
 /obj/item/mushpunch
 	name = "odd mushroom"
-	desc = "<I>Sapienza Ophioglossoides</I>:An odd mushroom from the flesh of a mushroom person. it has apparently retained some innate power of it's owner, as it quivers with barely-contained POWER!"
+	desc = "<I>Sapienza Ophioglossoides</I>: Странный гриб из плоти человека-гриба. Очевидно, он сохранил часть врождённой мощи своего владельца, ведь он дрожит от едва сдерживаемой СИЛЫ!"
 	icon = 'icons/obj/hydroponics/seeds.dmi'
 	icon_state = "mycelium-angel"
 

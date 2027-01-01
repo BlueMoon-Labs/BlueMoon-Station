@@ -13,7 +13,7 @@
 
 /// Modify description to add notice that this is aimed.
 /datum/action/cooldown/bloodsucker/targeted/New(Target)
-	desc += "<br>\[<i>Targeted Power</i>\]"
+	desc += "<br>\[<i>Направленная способность</i>\]"
 	return ..()
 
 /datum/action/cooldown/bloodsucker/targeted/Remove(mob/living/remove_from)

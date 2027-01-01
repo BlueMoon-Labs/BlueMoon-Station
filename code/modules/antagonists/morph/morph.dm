@@ -3,7 +3,7 @@
 /mob/living/simple_animal/hostile/morph
 	name = "morph"
 	real_name = "morph"
-	desc = "A revolting, pulsating pile of flesh."
+	desc = "Отвратительная, пульсирующая куча плоти."
 	speak_emote = list("gurgles")
 	emote_hear = list("gurgles")
 	icon = 'icons/mob/animal.dmi'

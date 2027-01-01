@@ -1,6 +1,6 @@
 /obj/vehicle
 	name = "generic vehicle"
-	desc = "Yell at coderbus."
+	desc = "Крикните на кодербус."
 	icon = 'icons/obj/vehicles.dmi'
 	icon_state = "fuckyou"
 	max_integrity = 300

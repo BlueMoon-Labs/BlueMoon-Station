@@ -1,6 +1,6 @@
 /obj/machinery/vending/hydroseeds
 	name = "\improper MegaSeed Servitor"
-	desc = "When you need seeds fast!"
+	desc = "Когда срочно нужны семена!"
 	product_slogans = "ЗДЕСЬ ЖИВУТ СЕМЕНА! GIT YOU SOME!;Лучший выбор семян на станции!;Также в наличии некоторые сорта грибов, больше для экспертов!; Получите сертификат сегодня!;Мы любим растения!;Выращивайте урожай!;Расти, детка, расти!;Ай да сынок!"
 	icon_state = "seeds"
 	//panel_type = "panel2"

@@ -1,7 +1,7 @@
 /turf/open/floor/plating/dirt
 	gender = PLURAL
 	name = "dirt"
-	desc = "Upon closer examination, it's still dirt."
+	desc = "При ближайшем рассмотрении это все равно грязь."
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "dirt"
 	base_icon_state = "dirt"
@@ -25,7 +25,7 @@
 /turf/open/floor/plating/dirt/space
 	baseturfs = /turf/baseturf_bottom
 	planetary_atmos = FALSE
-	desc = "Upon closer examination there's plating beneath the dirt."
+	desc = "При ближайшем рассмотрении под грязью обнаруживается металлическое покрытие."
 
 /turf/open/floor/plating/dirt/space/airless
 	initial_gas_mix = AIRLESS_ATMOS
@@ -34,4 +34,4 @@
 	baseturfs = /turf/open/floor/plating
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	planetary_atmos = FALSE
-	desc = "Upon closer examination there's plating beneath the dirt."
+	desc = "При ближайшем рассмотрении под грязью обнаруживается металлическое покрытие."

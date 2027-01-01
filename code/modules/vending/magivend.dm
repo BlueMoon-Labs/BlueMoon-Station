@@ -2,7 +2,7 @@
 
 /obj/machinery/vending/magivend
 	name = "\improper MagiVend"
-	desc = "A magic vending machine."
+	desc = "Волшебный торговый автомат."
 	icon_state = "MagiVend"
 	//panel_type = "panel10"
 	product_slogans = "Накладывайте заклинания правильным способом с помощью MagiVend!;Станьте своим собственным Гудини! Используйте MagiVend!;FJKLFJSD;AJKFLBJAKL;1234 LOONIES;LOL!;>MFW;KOS!!!;GET DAT FUKKEN DISK;HONK!;EI NATH;Destroy the station!;Admin conspiracies since forever!;Space-time bending hardware!"

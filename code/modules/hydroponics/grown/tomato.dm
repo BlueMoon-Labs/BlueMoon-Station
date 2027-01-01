@@ -1,7 +1,7 @@
 // Tomato
 /obj/item/seeds/tomato
 	name = "pack of tomato seeds"
-	desc = "These seeds grow into tomato plants."
+	desc = "Из этих семян вырастают растения томата."
 	icon_state = "seed-tomato"
 	species = "tomato"
 	plantname = "Tomato Plants"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato
 	seed = /obj/item/seeds/tomato
 	name = "tomato"
-	desc = "I say to-mah-to, you say tom-mae-to."
+	desc = "Я говорю «то-ма-то», ты говоришь «то-мэй-то»."
 	icon_state = "tomato"
 	splat_type = /obj/effect/decal/cleanable/tomato_smudge
 	filling_color = "#FF6347"
@@ -31,7 +31,7 @@
 // Blood Tomato
 /obj/item/seeds/tomato/blood
 	name = "pack of blood-tomato seeds"
-	desc = "These seeds grow into blood-tomato plants."
+	desc = "Из этих семян вырастают растения кровяных томатов."
 	icon_state = "seed-bloodtomato"
 	species = "bloodtomato"
 	plantname = "Blood-Tomato Plants"
@@ -43,7 +43,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/blood
 	seed = /obj/item/seeds/tomato/blood
 	name = "blood-tomato"
-	desc = "So bloody...so...very...bloody....AHHHH!!!!"
+	desc = "Так кроваво... так... очень... кроваво... ААААА!!!!"
 	icon_state = "bloodtomato"
 	splat_type = /obj/effect/gibspawner/generic
 	filling_color = "#FF0000"
@@ -54,7 +54,7 @@
 // Blue Tomato
 /obj/item/seeds/tomato/blue
 	name = "pack of blue-tomato seeds"
-	desc = "These seeds grow into blue-tomato plants."
+	desc = "Из этих семян вырастают растения синих томатов."
 	icon_state = "seed-bluetomato"
 	species = "bluetomato"
 	plantname = "Blue-Tomato Plants"
@@ -69,7 +69,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/blue
 	seed = /obj/item/seeds/tomato/blue
 	name = "blue-tomato"
-	desc = "I say blue-mah-to, you say blue-mae-to."
+	desc = "Я говорю «блю-ма-то», ты говоришь «блю-мэй-то»."
 	icon_state = "bluetomato"
 	splat_type = /obj/effect/decal/cleanable/oil
 	filling_color = "#0000FF"
@@ -78,7 +78,7 @@
 // Bluespace Tomato
 /obj/item/seeds/tomato/blue/bluespace
 	name = "pack of bluespace tomato seeds"
-	desc = "These seeds grow into bluespace tomato plants."
+	desc = "Из этих семян вырастают блюспейс томатные растения."
 	icon_state = "seed-bluespacetomato"
 	species = "bluespacetomato"
 	plantname = "Bluespace Tomato Plants"
@@ -92,7 +92,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/blue/bluespace
 	seed = /obj/item/seeds/tomato/blue/bluespace
 	name = "bluespace tomato"
-	desc = "So lubricated, you might slip through space-time."
+	desc = "Настолько смазанный, что вы можете проскользнуть сквозь пространство-время."
 	icon_state = "bluespacetomato"
 	distill_reagent = null
 	wine_power = 80
@@ -100,7 +100,7 @@
 // Killer Tomato
 /obj/item/seeds/tomato/killer
 	name = "pack of killer-tomato seeds"
-	desc = "These seeds grow into killer-tomato plants."
+	desc = "Из этих семян вырастают помидоры-убийцы."
 	icon_state = "seed-killertomato"
 	species = "killertomato"
 	plantname = "Killer-Tomato Plants"
@@ -117,7 +117,7 @@
 /obj/item/reagent_containers/food/snacks/grown/tomato/killer
 	seed = /obj/item/seeds/tomato/killer
 	name = "killer-tomato"
-	desc = "I say to-mah-to, you say tom-mae-to... OH GOD IT'S EATING MY LEGS!!"
+	desc = "Я говорю «то-ма-то», ты говоришь «то-мэй-то»... О БОЖЕ, ОНО ЕСТ МОИ НОГИ!!"
 	icon_state = "killertomato"
 	var/awakening = 0
 	filling_color = "#FF0000"

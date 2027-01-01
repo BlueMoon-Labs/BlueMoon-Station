@@ -1,6 +1,6 @@
 /obj/item/melee/baton/cattleprod/teleprod
 	name = "teleprod"
-	desc = "A prod with a bluespace crystal on the end. The crystal doesn't look too fun to touch."
+	desc = "Электропогонялка с блюспейс-кристаллом на конце. Прикасаться к кристаллу, похоже, будет неприятно."
 	w_class = WEIGHT_CLASS_NORMAL
 	icon_state = "teleprod"
 	item_state = "teleprod"

@@ -1,6 +1,6 @@
 /obj/machinery/the_singularitygen/tesla
 	name = "energy ball generator"
-	desc = "Makes the wardenclyffe look like a child's plaything when shot with a particle accelerator."
+	desc = "Стоит облучить его ускорителем частиц — и башня Ворденклиф покажется детской игрушкой."
 	icon = 'icons/obj/tesla_engine/tesla_generator.dmi'
 	icon_state = "TheSingGen"
 	creation_type = /obj/singularity/energy_ball

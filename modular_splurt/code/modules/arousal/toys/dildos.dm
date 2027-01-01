@@ -1,6 +1,6 @@
 /obj/item/dildo/flared/gigantic
 	name 				= "Bitch Breaker"
-	desc 				= "You can barely carry this thing! Meant for... \"advanced\" interrogation techniques."
+	desc 				= "Вы едва сможете унести эту штуку! Предназначена для... \"продвинутых\" методов допроса."
 	dildo_size 			= 5
 	force				= 20
 	attack_verb 		= list("penetrated", "slapped", "gaped", "prolapsed", "inseminated", "destroyed", "broke", "demolished", "whacked")

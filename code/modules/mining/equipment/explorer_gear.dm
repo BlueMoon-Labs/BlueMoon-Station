@@ -1,7 +1,7 @@
 /****************Explorer's Suit and Mask****************/
 /obj/item/clothing/suit/hooded/explorer
 	name = "Explorer Suit"
-	desc = "An armoured suit for exploring harsh environments."
+	desc = "Бронированный костюм для исследований в суровых условиях."
 	icon_state = "explorer-normal"
 	item_state = "explorer-normal"
 	tail_state = "atmos"
@@ -52,7 +52,7 @@
 
 /obj/item/clothing/head/hooded/explorer
 	name = "Explorer Hood"
-	desc = "An armoured hood for exploring harsh environments."
+	desc = "Бронированный капюшон для исследований в суровых условиях."
 	icon_state = "explorer-normal"
 	item_state = "explorer-normal"
 	var/suit_type = "normal"
@@ -138,7 +138,7 @@
 
 /obj/item/clothing/mask/gas/explorer
 	name = "Explorer Gas Mask"
-	desc = "A military-grade gas mask that can be connected to an air supply."
+	desc = "Противогаз военного образца, который можно подключить к источнику подачи воздуха."
 	icon_state = "gas_mining"
 	item_state = "explorer_gasmask"
 	visor_flags = BLOCK_GAS_SMOKE_EFFECT | ALLOWINTERNALS
@@ -163,7 +163,7 @@
 
 /obj/item/clothing/suit/space/hostile_environment
 	name = "H.E.C.K. suit"
-	desc = "Hostile Environment Cross-Kinetic Suit: A suit designed to withstand the wide variety of hazards from Lavaland. It wasn't enough for its last owner."
+	desc = "Кросс-кинетический костюм враждебной среды: костюм, созданный для того, чтобы противостоять широкому спектру опасностей Лавалэнда. Предыдущему владельцу этого было недостаточно."
 	icon_state = "hostile_env"
 	item_state = "hostile_env"
 	clothing_flags = THICKMATERIAL //not spaceproof
@@ -207,7 +207,7 @@
 
 /obj/item/clothing/head/helmet/space/hostile_environment
 	name = "H.E.C.K. helmet"
-	desc = "Hostile Environiment Cross-Kinetic Helmet: A helmet designed to withstand the wide variety of hazards from Lavaland. It wasn't enough for its last owner."
+	desc = "Кросс-кинетический шлем враждебной среды: шлем, созданный для того, чтобы противостоять широкому спектру опасностей Лавалэнда. Предыдущему владельцу этого было недостаточно."
 	icon_state = "hostile_env"
 	item_state = "hostile_env"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -239,8 +239,8 @@
 
 /obj/item/clothing/suit/hooded/explorer/heva
 	name = "HEVA suit"
-	desc = "The Hazardous Environments extra-Vehicular Activity suit, developed by WanTon & Sons Perilous Mining and sold to Nanotrasen for missions within inhospitable, mineral-rich zones. \
-			Its sleek plating deflects most biological - radioactive - and chemical substances and materials. Most notably, this will negate the effects of ash storms and give goliaths better grip against you."
+	desc = "Костюм для работы вне транспортных средств в опасной среде, разработанный компанией WanTon & Sons Perilous Mining и проданный НаноТрейзен для миссий в негостеприимных, богатых минералами зонах. \
+			Гладкое покрытие отталкивает большинство биологических, радиоактивных и химических веществ. Защищает от пепельных бурь, но голиафам легче вас схватить."
 	icon_state = "heva"
 	item_state = "heva"
 	w_class = WEIGHT_CLASS_BULKY
@@ -251,8 +251,8 @@
 
 /obj/item/clothing/head/hooded/explorer/heva
 	name = "HEVA hood"
-	desc = "The Hazardous Environments extra-Vehiclar Activity hood, developed by WanTon & Sons Perilous Mining. \
-			Its sleek plating deflects most biological - radioactive - and chemical substances and materials. An instructive tag dictates that the provided mask is required for full protection."
+	desc = "Капюшон для работы вне транспортных средств в опасной среде, разработанный компанией WanTon & Sons Perilous Mining. \
+			Его гладкое покрытие отталкивает большинство биологических, радиоактивных и химических веществ и материалов. Согласно инструкции на бирке, для полной защиты необходима маска из комплекта."
 	icon_state = "heva"
 	item_state = "heva"
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
@@ -272,8 +272,8 @@
 
 /obj/item/clothing/mask/gas/heva
 	name = "HEVA mask"
-	desc = "The Hazardous Environments extra-Vehiclar Activity mask, developed by WanTon & Sons Perilous Mining. \
-			Its sleek plating deflects most biological - radioactive - and chemical substances and materials. An instructive tag dictates that the provided protective attire is required for full protection."
+	desc = "Маска для работы вне транспортных средств в опасной среде, разработанная компанией WanTon & Sons Perilous Mining. \
+			Её гладкое покрытие отталкивает большинство биологических, радиоактивных и химических веществ и материалов. Согласно инструкции на бирке, для полной защиты необходима защитная одежда из комплекта."
 	icon_state = "heva"
 	item_state = "heva"
 	flags_inv = HIDEFACIALHAIR|HIDEFACE|HIDEEYES|HIDEEARS|HIDEHAIR
@@ -283,7 +283,7 @@
 
 /obj/item/clothing/suit/hooded/explorer/exo
 	name = "Exo-suit"
-	desc = "A robust suit for fighting dangerous animals. Its design and material make it harder for a Goliath to keep their grip on the wearer."
+	desc = "Прочный костюм для борьбы с опасными животными. Его дизайн и материал мешают Голиафу удерживать владельца."
 	icon_state = "exo"
 	item_state = "exo"
 	icon = 'modular_sand/icons/obj/clothing/suits.dmi'
@@ -297,7 +297,7 @@
 
 /obj/item/clothing/head/hooded/explorer/exo
 	name = "Exo-hood"
-	desc = "A robust helmet for fighting dangerous animals. Its design and material make it harder for a Goliath to keep their grip on the wearer."
+	desc = "Прочный шлем для борьбы с опасными животными. Его дизайн и материал мешают Голиафу удерживать владельца."
 	icon = 'modular_sand/icons/obj/clothing/head.dmi'
 	mob_overlay_icon = 'modular_sand/icons/mob/clothing/head.dmi'
 	anthro_mob_worn_overlay = 'modular_sand/icons/mob/clothing/head_muzzled.dmi'
@@ -308,7 +308,7 @@
 
 /obj/item/clothing/mask/gas/exo
 	name = "Exosuit Mask"
-	desc = "A face-covering mask that can be connected to an air supply. Intended for use with the Exosuit."
+	desc = "Маска, закрывающая лицо, которую можно подключить к источнику воздуха. Предназначена для использования с экзокостюмом."
 	icon_state = "exo"
 	item_state = "exo"
 	resistance_flags = FIRE_PROOF

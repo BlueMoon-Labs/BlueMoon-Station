@@ -3,7 +3,7 @@ GLOBAL_LIST_EMPTY(plague_rats)
 
 /mob/living/simple_animal/hostile/plaguerat
 	name = "plague rat"
-	desc = "A large decaying rat.  It spreads its filth and emits a putrid odor to create more of its kind."
+	desc = "Большая разлагающаяся крыса. Она разносит грязь и источает гнилостный запах, создавая ещё больше себе подобных."
 	icon_state = "plaguerat"
 	icon_living = "plaguerat"
 	icon_dead = "plaguerat_dead"
@@ -138,7 +138,7 @@ GLOBAL_LIST_EMPTY(plague_rats)
 
 /datum/action/cooldown/scavenge
 	name = "Scavenge"
-	desc = "Spread the plague, scavenge for trash and fresh meat to reproduce."
+	desc = "Распространяйте чуму, собирайте мусор и свежее мясо для размножения."
 	icon_icon = 'icons/mob/actions/actions_animal.dmi'
 	background_icon_state = "bg_clock"
 	button_icon_state = "coffer"

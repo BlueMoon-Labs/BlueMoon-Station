@@ -8,7 +8,7 @@
 
 /obj/item/integrated_circuit/input/button
 	name = "button"
-	desc = "This tiny button must do something, right?"
+	desc = "Эта крошечная кнопка должна что-то делать, верно?"
 	icon_state = "button"
 	complexity = 1
 	can_be_asked_input = 1
@@ -23,7 +23,7 @@
 
 /obj/item/integrated_circuit/input/toggle_button
 	name = "toggle button"
-	desc = "It toggles on, off, on, off..."
+	desc = "Он включается, выключается, включается, выключается..."
 	icon_state = "toggle_button"
 	complexity = 1
 	can_be_asked_input = 1
@@ -40,7 +40,7 @@
 
 /obj/item/integrated_circuit/input/numberpad
 	name = "number pad"
-	desc = "This small number pad allows someone to input a number into the system."
+	desc = "Эта небольшая цифровая клавиатура позволяет кому-либо ввести число в систему."
 	icon_state = "numberpad"
 	complexity = 2
 	can_be_asked_input = 1
@@ -59,7 +59,7 @@
 
 /obj/item/integrated_circuit/input/textpad
 	name = "text pad"
-	desc = "This small text pad allows someone to input a string into the system."
+	desc = "Эта небольшая текстовая панель позволяет кому-либо ввести строку в систему."
 	icon_state = "textpad"
 	complexity = 2
 	can_be_asked_input = 1
@@ -78,7 +78,7 @@
 
 /obj/item/integrated_circuit/input/colorpad
 	name = "color pad"
-	desc = "This small color pad allows someone to input a hexadecimal color into the system."
+	desc = "Эта небольшая цветная панель позволяет кому-либо ввести в систему шестнадцатеричный цвет."
 	icon_state = "colorpad"
 	complexity = 2
 	can_be_asked_input = 1
@@ -97,7 +97,7 @@
 
 /obj/item/integrated_circuit/input/med_scanner
 	name = "integrated medical analyser"
-	desc = "A very small version of the common medical analyser. This allows the machine to know how healthy someone is."
+	desc = "Очень маленькая версия обычного медицинского анализатора. Это позволяет машине узнать, насколько здоров человек."
 	icon_state = "medscan"
 	complexity = 4
 	inputs = list("target" = IC_PINTYPE_REF)
@@ -125,8 +125,8 @@
 
 /obj/item/integrated_circuit/input/adv_med_scanner
 	name = "integrated adv. medical analyser"
-	desc = "A very small version of the medbot's medical analyser. This allows the machine to know how healthy someone is. \
-	This type is much more precise, allowing the machine to know much more about the target than a normal analyzer."
+	desc = "Очень маленькая версия медицинского анализатора медбота. Это позволяет машине узнать, насколько человек здоров. \
+	Этот тип гораздо более точен и позволяет машине узнать гораздо больше о цели, чем обычный анализатор."
 	icon_state = "medscan_adv"
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
@@ -164,7 +164,7 @@
 
 /obj/item/integrated_circuit/input/slime_scanner
 	name = "slime_scanner"
-	desc = "A very small version of the xenobio analyser. This allows the machine to know every needed properties of slime. Output mutation list is non-associative."
+	desc = "Миниатюрный ксенобиологический анализатор. Позволяет устройству узнать все необходимые свойства слайма. Выходной список мутаций неассоциативный."
 	icon_state = "medscan_adv"
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
@@ -207,8 +207,8 @@
 
 /obj/item/integrated_circuit/input/plant_scanner
 	name = "integrated plant analyzer"
-	desc = "A very small version of the plant analyser. This allows the machine to know all valuable parameters of plants in trays. \
-			It can only scan plants, not seeds or fruits."
+	desc = "Очень маленькая версия анализатора растений. Это позволяет машине знать все ценные параметры растений в лотках. \
+			Он может сканировать только растения, но не семена или плоды."
 	icon_state = "medscan_adv"
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
@@ -271,7 +271,7 @@
 
 /obj/item/integrated_circuit/input/gene_scanner
 	name = "gene scanner"
-	desc = "This circuit will scan the target plant for traits and reagent genes. Output is non-associative."
+	desc = "Эта схема сканирует признаки и гены выработки реагентов у выбранного растения. Выходной список неассоциативный."
 	extended_desc = "This allows the machine to scan plants in trays for reagent and trait genes. \
 			It can only scan plants, not seeds or fruits."
 	inputs = list(
@@ -309,8 +309,8 @@
 
 /obj/item/integrated_circuit/input/examiner
 	name = "examiner"
-	desc = "It's a little machine vision system. It can return the name, description, distance, \
-	relative coordinates, total amount of reagents, maximum amount of reagents, density, and opacity of the referenced object."
+	desc = "Небольшая система машинного зрения. Возвращает имя, описание, расстояние, \
+	относительные координаты, общее и максимально возможное количество реагентов, плотность и непрозрачность объекта по ссылке."
 	icon_state = "video_camera"
 	complexity = 6
 	inputs = list(
@@ -380,7 +380,7 @@
 
 /obj/item/integrated_circuit/input/turfpoint
 	name = "Tile pointer"
-	desc = "This circuit will get a tile ref with the provided absolute coordinates."
+	desc = "Эта схема получит ссылку на тайл с предоставленными абсолютными координатами."
 	extended_desc = "If the machine	cannot see the target, it will not be able to calculate the correct direction.\
 	This circuit only works while inside an assembly."
 	icon_state = "numberpad"
@@ -410,7 +410,7 @@
 
 /obj/item/integrated_circuit/input/turfscan
 	name = "tile analyzer"
-	desc = "This circuit can analyze the contents of the scanned turf, and can read letters on the turf."
+	desc = "Эта схема анализирует содержимое отсканированной клетки и читает надписи на ней."
 	icon_state = "video_camera"
 	complexity = 5
 	inputs = list(
@@ -458,8 +458,8 @@
 
 /obj/item/integrated_circuit/input/local_locator
 	name = "local locator"
-	desc = "This is needed for certain devices that demand a reference for a target to act upon. This type only locates something \
-	that is holding the machine containing it."
+	desc = "Нужно устройствам, которым требуется ссылка на цель для воздействия. Эта версия находит только того, \
+	кто держит сборку с этой схемой."
 	inputs = list()
 	outputs = list("located ref"		= IC_PINTYPE_REF,
 					"is ground"			= IC_PINTYPE_BOOLEAN,
@@ -482,8 +482,8 @@
 
 /obj/item/integrated_circuit/input/adjacent_locator
 	name = "adjacent locator"
-	desc = "This is needed for certain devices that demand a reference for a target to act upon. This type only locates something \
-	that is standing up to a meter away from the machine."
+	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает только объект, \
+	находящийся на расстоянии до метра от машины."
 	extended_desc = "The first pin requires a ref to the kind of object that you want the locator to acquire. This means that it will \
 	give refs to nearby objects that are similar. If more than one valid object is found nearby, it will choose one of them at \
 	random."
@@ -522,8 +522,8 @@
 /obj/item/integrated_circuit/input/advanced_locator_list
 	complexity = 6
 	name = "list advanced locator"
-	desc = "This is needed for certain devices that demand list of names for a target to act upon. This type locates something \
-	that is standing in given radius of up to 8 meters. Output is non-associative. Input will only consider keys if associative."
+	desc = "Это необходимо для некоторых устройств, которым требуется список имен для цели, на которую можно воздействовать. Этот тип обнаруживает нечто, \
+	находящееся в заданном радиусе до 8 метров. Вывод неассоциативный. Если входной список ассоциативный, учитываются только его ключи."
 	extended_desc = "The first pin requires a list of the kinds of objects that you want the locator to acquire. It will locate nearby objects by name and description, \
 	and will then provide a list of all found objects which are similar. \
 	The second pin is a radius."
@@ -583,8 +583,8 @@
 /obj/item/integrated_circuit/input/advanced_locator
 	complexity = 6
 	name = "advanced locator"
-	desc = "This is needed for certain devices that demand a reference for a target to act upon. This type locates something \
-	that is standing in given radius of up to 8 meters"
+	desc = "Это необходимо для некоторых устройств, которым требуется ссылка на цель для воздействия. Этот тип обнаруживает нечто, \
+	находящееся в заданном радиусе до 8 метров."
 	extended_desc = "The first pin requires a ref to the kind of object that you want the locator to acquire. This means that it will \
 	give refs to nearby objects which are similar. If this pin is a string, the locator will search for an \
 	item matching the desired text in its name and description. If more than one valid object is found nearby, it will choose one of them at \
@@ -647,7 +647,7 @@
 
 /obj/item/integrated_circuit/input/signaler
 	name = "integrated signaler"
-	desc = "Signals from a signaler can be received with this, allowing for remote control. It can also send signals."
+	desc = "С его помощью можно принимать сигналы от сигнализатора, что позволяет осуществлять дистанционное управление. Он также может отправлять сигналы."
 	extended_desc = "When a signal is received from another signaler, the 'on signal received' activator pin will be pulsed. \
 	The two input pins are to configure the integrated signaler's settings. Note that the frequency should not have a decimal in it, \
 	meaning the default frequency is expressed as 1457, not 145.7. To send a signal, pulse the 'send signal' activator pin."
@@ -732,7 +732,7 @@
 
 /obj/item/integrated_circuit/input/ntnet_packet
 	name = "NTNet networking circuit"
-	desc = "Enables the sending and receiving of messages over NTNet via packet data protocol."
+	desc = "Позволяет отправлять и получать сообщения через NTNet по протоколу пакетной передачи данных."
 	extended_desc = "Data can be sent or received using the second pin on each side, \
 	with additonal data reserved for the third pin. When a message is received, the second activation pin \
 	will pulse whatever is connected to it. Pulsing the first activation pin will send a message; when the send \
@@ -769,7 +769,7 @@
 	var/datum/component/ntnet_interface/net = LoadComponent(/datum/component/ntnet_interface)
 	address = net.hardware_id
 	net.differentiate_broadcast = FALSE
-	desc += "<br>This circuit's NTNet hardware address is: [address]"
+	desc += "<br>Аппаратный адрес NTNet этой схемы: [address]"
 
 /obj/item/integrated_circuit/input/ntnet_packet/do_work()
 	var/target_address = get_pin_data(IC_INPUT, 1)
@@ -795,7 +795,7 @@
 
 /obj/item/integrated_circuit/input/ntnet_advanced
 	name = "Low level NTNet transreceiver"
-	desc = "Enables the sending and receiving of messages over NTNet via packet data protocol. Allows advanced control of message contents and signalling. Must use associative lists. Outputs associative list. Has a slower transmission rate than normal NTNet circuits, due to increased data processing complexity."
+	desc = "Позволяет отправлять и получать сообщения через NTNet по протоколу пакетной передачи данных. Обеспечивает расширенный контроль над содержимым сообщений и сигналами. Необходимо использовать ассоциативные списки. Выводит ассоциативный список. Передаёт данные медленнее обычных схем NTNet из-за более сложной обработки данных."
 	extended_desc = "Data can be sent or received using the second pin on each side, \
 	When a message is received, the second activation pin will pulse whatever is connected to it. \
 	Pulsing the first activation pin will send a message; when the send succeeds, the third activation pin pulses. \
@@ -825,7 +825,7 @@
 	var/datum/component/ntnet_interface/net = LoadComponent(/datum/component/ntnet_interface)
 	address = net.hardware_id
 	net.differentiate_broadcast = FALSE
-	desc += "<br>This circuit's NTNet hardware address is: [address]"
+	desc += "<br>Аппаратный адрес NTNet этой схемы: [address]"
 
 /obj/item/integrated_circuit/input/ntnet_advanced/do_work()
 	var/target_address = get_pin_data(IC_INPUT, 1)
@@ -850,7 +850,7 @@
 //This circuit gives information on where the machine is.
 /obj/item/integrated_circuit/input/gps
 	name = "global positioning system"
-	desc = "This allows you to easily know the position of a machine containing this device."
+	desc = "Это позволяет вам легко узнать положение машины, на которой установлено это устройство."
 	extended_desc = "The coordinates that the GPS outputs are absolute, not relative. The full coords output has the coords separated by commas and is in string format."
 	icon_state = "gps"
 	complexity = 4
@@ -879,7 +879,7 @@
 
 /obj/item/integrated_circuit/input/microphone
 	name = "microphone"
-	desc = "Useful for spying on people, or for voice-activated machines."
+	desc = "Полезно для слежки за людьми или для машин с голосовым управлением."
 	extended_desc = "This will automatically translate most languages it hears to Galactic Common. \
 	The first activation pin is always pulsed when the circuit hears someone talk, while the second one \
 	is only triggered if it hears someone speaking a language other than Galactic Common."
@@ -912,7 +912,7 @@
 
 /obj/item/integrated_circuit/input/sensor
 	name = "sensor"
-	desc = "Scans and obtains a reference for any objects or persons near you. All you need to do is shove the machine in their face."
+	desc = "Сканирует и получает ссылку на любые объекты или людей рядом с вами. Все, что вам нужно сделать, это ткнуть машиной им в лицо."
 	extended_desc = "If the 'ignore storage' pin is set to true, the sensor will disregard scanning various storage containers such as backpacks."
 	icon_state = "recorder"
 	complexity = 12
@@ -940,7 +940,7 @@
 
 /obj/item/integrated_circuit/input/sensor/ranged
 	name = "ranged sensor"
-	desc = "Scans and obtains a reference for any objects or persons in range. All you need to do is point the machine towards the target."
+	desc = "Сканирует и получает ссылку на любые объекты или людей в радиусе действия. Все, что вам нужно сделать, это направить машину на цель."
 	extended_desc = "If the 'ignore storage' pin is set to true, the sensor will disregard scanning various storage containers such as backpacks."
 	icon_state = "recorder"
 	complexity = 36
@@ -973,7 +973,7 @@
 
 /obj/item/integrated_circuit/input/obj_scanner
 	name = "scanner"
-	desc = "Scans and obtains a reference for any objects you use on the assembly."
+	desc = "Сканирует и получает ссылки на любые предметы, которыми воздействуют на сборку."
 	extended_desc = "If the 'put down' pin is set to true, the assembly will take the scanned object from your hands to its location. \
 	Useful for interaction with the grabber. The scanner only works using the help intent."
 	icon_state = "recorder"
@@ -1000,7 +1000,7 @@
 
 /obj/item/integrated_circuit/input/internalbm
 	name = "internal battery monitor"
-	desc = "This monitors the charge level of an internal battery."
+	desc = "Он контролирует уровень заряда внутренней батареи."
 	icon_state = "internalbm"
 	extended_desc = "This circuit will give you the values of charge, max charge, and the current percentage of the internal battery on demand."
 	w_class = WEIGHT_CLASS_TINY
@@ -1035,7 +1035,7 @@
 
 /obj/item/integrated_circuit/input/externalbm
 	name = "external battery monitor"
-	desc = "This can read the battery state of any device in view."
+	desc = "Он может считывать состояние батареи любого видимого устройства."
 	icon_state = "externalbm"
 	extended_desc = "This circuit will give you the charge, max charge, and the current percentage values of any device or battery in view."
 	w_class = WEIGHT_CLASS_TINY
@@ -1070,7 +1070,7 @@
 
 /obj/item/integrated_circuit/input/ntnetsc
 	name = "NTNet scanner"
-	desc = "This can return the NTNet IDs of a component inside the given object, if there are any."
+	desc = "Это может вернуть идентификаторы NTNet компонента внутри данного объекта, если таковые имеются."
 	icon_state = "signalsc"
 	w_class = WEIGHT_CLASS_TINY
 	complexity = 2
@@ -1170,7 +1170,7 @@
 
 /obj/item/integrated_circuit/input/atmospheric_analyzer
 	name = "atmospheric analyzer"
-	desc = "A miniaturized analyzer which can scan anything that contains gases. Leave target as NULL to scan the air around the assembly."
+	desc = "Миниатюрный анализатор, способный сканировать все, что содержит газы. Оставьте значение NULL, чтобы сканировать воздух вокруг сборки."
 	extended_desc = "The nth element of gas amounts is the number of moles of the \
 					nth gas in gas list. \
 					Pressure is in kPa, temperature is in Kelvin. \
@@ -1229,7 +1229,7 @@
 
 /obj/item/integrated_circuit/input/data_card_reader
 	name = "data card reader"
-	desc = "A circuit that can read from and write to data cards."
+	desc = "Схема, которая может читать и записывать на карты данных."
 	extended_desc = "Setting the \"write mode\" boolean to true will cause any data cards that are used on the assembly to replace\
  their existing function and data strings with the given strings, if it is set to false then using a data card on the assembly will cause\
  the function and data strings stored on the card to be written to the output pins."
@@ -1285,7 +1285,7 @@
 // -Inputlist- //
 /obj/item/integrated_circuit/input/selection
 	name = "selection circuit"
-	desc = "This circuit lets you choose between different strings from a selection."
+	desc = "Эта схема позволяет вам выбирать между различными строками из набора."
 	extended_desc = "This circuit lets you choose between up to 4 different values from selection of up to 8 strings that you can set. Null values are ignored and the chosen value is put out in selected."
 	icon_state = "addition"
 	can_be_asked_input = 1
@@ -1322,7 +1322,7 @@
 
 /obj/item/integrated_circuit/input/list_selection
 	name = "list selection circuit"
-	desc = "This circuit lets you choose between different strings from a selection."
+	desc = "Эта схема позволяет вам выбирать между различными строками из набора."
 	extended_desc = "This circuit accepts a list of text values ​​as input; the user selects a value from this list, and the selected value is provided as the output."
 	icon_state = "addition"
 	can_be_asked_input = 1
@@ -1349,7 +1349,7 @@
 // -storage examiner- // **works**
 /obj/item/integrated_circuit/input/storage_examiner
 	name = "storage examiner circuit"
-	desc = "This circuit lets you scan a storage's content. (backpacks, toolboxes etc.)"
+	desc = "Эта схема позволяет сканировать содержимое хранилища. (рюкзаки, ящики для инструментов и т. д.)"
 	extended_desc = "The items are put out as reference, which makes it possible to interact with them. Additionally also gives the amount of items."
 	icon_state = "grabber"
 	can_be_asked_input = 1
@@ -1386,7 +1386,7 @@
 
 /obj/item/integrated_circuit/input/anomaly_scanner
 	name = "anomaly scanner"
-	desc = "A small anomaly analyzer, it is accurate enough to give the frequency, but it may make a mistake with the code. It will be equal to a random number within a radius of 10 numbers from the desired number."
+	desc = "Небольшой анализатор аномалий. Точно определяет частоту, но может ошибиться с кодом: выдаёт случайное число, отличающееся от правильного не более чем на 10."
 	complexity = 12
 	inputs = list("target" = IC_PINTYPE_REF)
 	outputs = list(

@@ -1,7 +1,7 @@
 /////SINGULARITY SPAWNER
 /obj/machinery/the_singularitygen
 	name = "Gravitational Singularity Generator"
-	desc = "An odd device which produces a Gravitational Singularity when set up."
+	desc = "Необычное устройство, создающее гравитационную сингулярность после установки."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "TheSingGen"
 	anchored = FALSE

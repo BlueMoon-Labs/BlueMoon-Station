@@ -6,103 +6,103 @@
 
 /datum/award/achievement/mafia/assistant
 	name = "Assistant Victory"
-	desc = "If you got killed instead of someone more important, you just flexed the true strength of your \"\"\"\"role\"\"\"\"."
+	desc = "Если вас убили вместо кого-то более важного, вы просто проявили истинную силу своей \"\"\"\"роли\"\"\"\"."
 	database_id = MAFIA_MEDAL_ASSISTANT
 	icon = "town"
 
 /datum/award/achievement/mafia/detective
 	name = "Detective Victory"
-	desc = "If you did this with a Medical Doctor in the game, i'm not really that impressed."
+	desc = "Если вы сделали это, когда в игре был врач, я не особо впечатлён."
 	database_id = MAFIA_MEDAL_DETECTIVE
 	icon = "town"
 
 /datum/award/achievement/mafia/psychologist
 	name = "Psychologist Victory"
-	desc = "You learned how to not reveal someone random night one! Or... maybe you're just a lucky bastard."
+	desc = "Вы научились не раскрывать случайного игрока в первую же ночь! Или... может быть, вы просто везучий ублюдок."
 	database_id = MAFIA_MEDAL_PSYCHOLOGIST
 	icon = "town"
 
 /datum/award/achievement/mafia/chaplain
 	name = "Chaplain Victory"
-	desc = "Useless... until the one night the thoughtfeeder confidently claims themselves as detective. Mafia's true bullshit detector."
+	desc = "Бесполезен... до той ночи, когда пожиратель мыслей уверенно выдаёт себя за детектива. Настоящий детектор вранья в мафии."
 	database_id = MAFIA_MEDAL_CHAPLAIN
 	icon = "town"
 
 /datum/award/achievement/mafia/md
 	name = "Medical Doctor Victory"
-	desc = "Congratulations on learning how to not talk!"
+	desc = "Поздравляем с тем, что вы научились не говорить!"
 	database_id = MAFIA_MEDAL_MD
 	icon = "town"
 
 /datum/award/achievement/mafia/officer
 	name = "Security Officer Victory"
-	desc = "Don't worry, you can win this if you're dead! You... did use your ability to become dead, right?"
+	desc = "Не волнуйтесь, вы можете победить, даже будучи мёртвым! Вы ведь... воспользовались своей способностью, чтобы умереть, да?"
 	database_id = MAFIA_MEDAL_OFFICER
 	icon = "town"
 
 /datum/award/achievement/mafia/lawyer
 	name = "Lawyer Victory"
-	desc = "Oh don't mind me, i'm just the worst rol- Oops, I just instantly ended the game."
+	desc = "Ой, не обращайте на меня внимания, я просто худшая ро... Упс, я только что мгновенно завершил игру."
 	database_id = MAFIA_MEDAL_LAWYER
 	icon = "town"
 
 /datum/award/achievement/mafia/hop
 	name = "Head of Personnel Victory"
-	desc = "King of Assistants, waster of a single mafia's night, thrower of games."
+	desc = "Король ассистентов, тот, кто заставляет мафию потратить ночь впустую и сливает игры."
 	database_id = MAFIA_MEDAL_HOP
 	icon = "town"
 
 /datum/award/achievement/mafia/warden
 	name = "Warden Victory"
-	desc = "Make changelings think you're detective, go on lockdown, actual detective investigates you and dies. Cha cha real smooth!"
+	desc = "Убедите генокрадов, что вы детектив, запритесь на ночь — и настоящий детектив придёт вас проверить и погибнет. Вот это ловко!"
 	database_id = MAFIA_MEDAL_WARDEN
 	icon = "town"
 
 /datum/award/achievement/mafia/hos
 	name = "Head of Security Victory"
-	desc = "Certified not shitcurity."
+	desc = "Официально не щитсек."
 	database_id = MAFIA_MEDAL_HOS
 	icon = "town"
 
 /datum/award/achievement/mafia/changeling
 	name = "Changeling Victory"
-	desc = "I think the changelings are metacomming."
+	desc = "По-моему, генокрады общаются вне игры."
 	database_id = MAFIA_MEDAL_CHANGELING
 	icon = "mafia"
 
 /datum/award/achievement/mafia/thoughtfeeder
 	name = "Thoughtfeeder Victory"
-	desc = "Clown's best friend. And Obsessed. And fugitive? Whose side are you on?!"
+	desc = "Лучший друг клоуна. И одержимого. И беглеца? Ты на чьей стороне?!"
 	database_id = MAFIA_MEDAL_THOUGHTFEEDER
 	icon = "mafia"
 
 /datum/award/achievement/mafia/traitor
 	name = "Traitor Victory"
-	desc = "Guys, we still have two more changelings to ki-!! TRAITOR VICTORY !!"
+	desc = "Ребята, нам осталось ещё двух генокрадов уби-!! ПОБЕДА ПРЕДАТЕЛЯ!!"
 	database_id = MAFIA_MEDAL_TRAITOR
 	icon = "neutral"
 
 /datum/award/achievement/mafia/nightmare
 	name = "Nightmare Victory"
-	desc = "DID YOUR LIGHT FLICKER?!"
+	desc = "У ВАС МЕРЦАЛ СВЕТ?!"
 	database_id = MAFIA_MEDAL_NIGHTMARE
 	icon = "neutral"
 
 /datum/award/achievement/mafia/fugitive
 	name = "Fugitive Victory"
-	desc = "I'm just the description on an achievement, but if you end up having to choose between town and changelings, go changelings."
+	desc = "Я всего лишь описание достижения, но если вам придётся выбирать между мирными жителями и генокрадами, выбирайте генокрадов."
 	database_id = MAFIA_MEDAL_FUGITIVE
 	icon = "neutral"
 
 /datum/award/achievement/mafia/obsessed
 	name = "Obsessed Victory"
-	desc = "You got your target lynched, so instead of being spiteful and annoying, you're just smug and annoying."
+	desc = "Вы добились линчевания своей цели, так что теперь вы не злобный и назойливый, а всего лишь самодовольный и назойливый."
 	database_id = MAFIA_MEDAL_OBSESSED
 	icon = "neutral"
 
 /datum/award/achievement/mafia/clown
 	name = "Clown Victory"
-	desc = "Did you know this works on traitors, despite their immunity? If you hit the jackpot and manage to kill one, they'll salt into the next dimension. Clown tips!"
+	desc = "Знаете ли вы, что это действует на предателей, несмотря на их иммунитет? Если вам повезёт убить одного из них, от его горения полыхнёт в соседнем измерении. Советы клоунам!"
 	database_id = MAFIA_MEDAL_CLOWN
 	icon = "neutral"
 
@@ -110,6 +110,6 @@
 
 /datum/award/achievement/mafia/universally_hated
 	name = "Universally Hated"
-	desc = "Managed to get more than 12 votes when put up on trial, jesus christ."
+	desc = "Вы умудрились получить более 12 голосов на суде. Иисусе Христе."
 	database_id = MAFIA_MEDAL_HATED
 	icon = "hated"

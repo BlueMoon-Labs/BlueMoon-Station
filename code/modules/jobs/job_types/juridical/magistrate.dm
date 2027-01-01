@@ -65,7 +65,7 @@
 
 /obj/item/clothing/suit/armor/ntr
 	name = "NanoTrasen Officer Coat"
-	desc = "A greatcoat enhanced with a special alloy for some extra protection and style for those with a commanding presence."
+	desc = "Шинель, усиленная специальным сплавом ради дополнительной защиты и стиля. Для тех, кто одним своим видом внушает уважение."
 	icon_state = "ntr"
 	item_state = "ntr"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/suits.dmi'
@@ -80,7 +80,7 @@
 
 /obj/item/clothing/head/beret/sec/ntr
 	name = "NanoTrasen Officer Cap"
-	desc = "The standard-issue cap of the NanoTrasen Central Command. For showing the officers and HoS who's in charge."
+	desc = "Стандартная фуражка Центрального командования НаноТрейзен. Чтобы показать офицерам и главе службы безопасности, кто здесь главный."
 	icon_state = "ntr"
 	item_state = "ntr"
 	icon = 'modular_bluemoon/kovac_shitcode/icons/obj/clothing/hats.dmi'
@@ -88,13 +88,13 @@
 
 /obj/item/clothing/head/beret/sec/ntr_beret
 	name = "NanoTrasen Representative Beret"
-	desc = "The standard-issue beret of the NanoTrasen Central Command."
+	desc = "Штатный берет Центрального командования НаноТрейзен."
 	icon_state = "ntrberet"
 	item_state = "ntrberet"
 
 /obj/item/clothing/head/beret/sec/ntr_hat
 	name = "nanotrasen consultant's hat"
-	desc = "A cap made from durathread, it has an insignia on the front denoting the rank of \"Nanotrasen Consultant\"."
+	desc = "Фуражка из дюранити со знаком отличия спереди, обозначающим звание \"Консультант НаноТрейзен\"."
 	icon_state = "ntrhat"
 	item_state = "ntrhat"
 

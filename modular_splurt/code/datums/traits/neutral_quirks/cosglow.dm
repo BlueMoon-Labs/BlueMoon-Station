@@ -33,13 +33,13 @@
 //Copy and pasted. Cry about it.
 /datum/action/cosglow
 	name = "Broken Glow Action"
-	desc = "Report this to a coder."
+	desc = "Сообщите об этом программисту."
 	icon_icon = 'icons/effects/effects.dmi'
 	button_icon_state = "static"
 
 /datum/action/cosglow/update_glow
 	name = "Modify Glow"
-	desc = "Change your glow color."
+	desc = "Измените цвет свечения."
 	button_icon_state = "blank"
 
 	// Glow color to use

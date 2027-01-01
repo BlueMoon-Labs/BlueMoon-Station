@@ -52,14 +52,14 @@
 
 /obj/item/crowbar/brown
 	icon = 'modular_bluemoon/Ren/Icons/Obj/infiltrator.dmi'
-	desc = "A small brown crowbar that seems to have extra sharped edges."
+	desc = "Небольшой коричневый лом с очень острыми краями."
 	icon_state = "crowbar_brown"
 	force = 8
 	toolspeed = 0.9
 
 /obj/item/wirecutters/brown
 	icon = 'modular_bluemoon/Ren/Icons/Obj/infiltrator.dmi'
-	desc = "Pair of brown wirecutters with fairly sharp blades."
+	desc = "Пара коричневых кусачек с довольно острыми лезвиями."
 	icon_state = "cutters"
 	random_color = FALSE
 	force = 9
@@ -488,7 +488,7 @@
 
 /obj/structure/billboard/fishstore
 	name = "Billboard"
-	desc = "An advertisement for a fishing store."
+	desc = "Реклама рыболовного магазина."
 	icon = 'modular_bluemoon/Ren/Icons/Obj/billboard.dmi'
 	icon_state = "billboard_fishstore"
 	max_integrity = 1000

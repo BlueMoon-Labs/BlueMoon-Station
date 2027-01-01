@@ -1,7 +1,7 @@
 /obj/item/clothing/shoes
 	name = "shoes"
 	icon = 'icons/obj/clothing/shoes.dmi'
-	desc = "Comfortable-looking shoes."
+	desc = "Удобная на вид обувь."
 	gender = PLURAL //Carn: for grammarically correct text-parsing
 	var/chained = 0
 

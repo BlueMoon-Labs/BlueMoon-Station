@@ -3,7 +3,7 @@
 	name = "transit tube"
 	icon = 'icons/obj/atmospherics/pipes/transit_tube.dmi'
 	icon_state = "straight"
-	desc = "A transit tube for moving things around."
+	desc = "Транзитная труба для перемещения вещей."
 	density = TRUE
 	layer = LOW_ITEM_LAYER
 	anchored = TRUE

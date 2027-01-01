@@ -5,7 +5,7 @@
  */
 /obj/item/circuit_component/pathfind
 	display_name = "Pathfinder"
-	desc = "When triggered, the next step to the target's location as an entity. This can be used with the direction component and the drone shell to make it move on its own. The Id Card input port is for considering ID access when pathing, it does not give the shell actual access."
+	desc = "При срабатывании возвращает следующий шаг к цели в виде объекта. В сочетании с компонентом направления и оболочкой дрона позволяет организовать самостоятельное движение. Вход ID-карты учитывает её доступы при построении пути, но не предоставляет их самой оболочке."
 	circuit_flags = CIRCUIT_FLAG_INPUT_SIGNAL|CIRCUIT_FLAG_OUTPUT_SIGNAL
 
 	var/datum/port/input/input_X

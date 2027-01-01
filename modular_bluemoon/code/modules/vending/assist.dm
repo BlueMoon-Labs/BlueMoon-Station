@@ -1,6 +1,6 @@
 /obj/machinery/vending/assist
 	name = "\improper Part-Mart"
-	desc = "All the finest of miscellaneous electronics one could ever need! Not responsible for any injuries caused by reckless misuse of parts."
+	desc = "Вся лучшая электроника, которая только может понадобиться! Не несет ответственности за любые травмы, вызванные неосторожным использованием деталей."
 	//icon_state = "parts"
 	//icon_deny = "parts-deny"
 	//panel_type = "panel10"

@@ -3,7 +3,7 @@
 //ERT
 /obj/item/clothing/gloves/color/yellow/nuclear_sanitation
 	name = "thick gloves"
-	desc = "A pair of yellow gloves. They help protect from radiation."
+	desc = "Пара желтых перчаток. Они помогают защититься от радиации."
 	siemens_coefficient = 0.85
 	permeability_coefficient = 0.7
 	cold_protection = HANDS
@@ -13,15 +13,15 @@
 	armor_type = /datum/armor/glove_nuclear_sanitation
 
 /obj/item/clothing/shoes/jackboots/nuclear_sanitation
-	desc = "A pair of jackboots, sewn with special material to help protect from radiation."
+	desc = "Пара сапог, сшитых из специального материала, защищающего от радиации."
 	armor_type = /datum/armor/shoe_nuclear_sanitation
 
 /obj/item/clothing/suit/space/hardsuit/rd/hev/no_sound/nuclear_sanitation
 	name = "improved radiation suit"
-	desc = "A radiation suit that's been manufactured for being a hardsuit. It provides complete protection from radiation and bio contaminants."
+	desc = "Противорадиационный костюм, выполненный в виде скафандра. Обеспечивает полную защиту от радиации и биологических загрязнений."
 	helmettype = /obj/item/clothing/head/helmet/space/hardsuit/rd/hev/no_scanner/nuclear_sanitation
 	slowdown = 0.25		//removes 30% of the slowness. This is actually a considerable amount
 
 /obj/item/clothing/head/helmet/space/hardsuit/rd/hev/no_scanner/nuclear_sanitation
 	name = "improved radiation hood"
-	desc = "It protects from radiation and bio contaminants."
+	desc = "Он защищает от радиации и биологических загрязнений."

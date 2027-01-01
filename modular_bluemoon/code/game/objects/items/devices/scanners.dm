@@ -1,6 +1,6 @@
 /obj/item/t_scanner/dirt_scanner
 	name = "\improper MuckGyver scanning device"
-	desc = "A MuckGyver sniffing device and scanner used to detect any dirt even invisible to the naked eye."
+	desc = "Детектор и сканер MuckGyver, вынюхивающий любую грязь, даже невидимую невооружённым глазом."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "d-ray0"
 	item_state = "electronic"

@@ -1,6 +1,6 @@
 /obj/item/basaltblock
 	name = "basalt block"
-	desc = "A block of basalt."
+	desc = "Блок базальта."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "sandvilnoir"
 
@@ -84,7 +84,7 @@
 
 /obj/item/ingot/ratvar
 	custom_materials = list(/datum/material/brass=12000)
-	desc = "On closer inspection, what appears to be wholly-unsuitable-for-smithing brass is actually primarily replicant alloy. Nezbere must have switched it while you weren't looking."
+	desc = "При ближайшем рассмотрении то, что казалось совершенно непригодной для ковки латунью, на самом деле в основном состоит из репликантного сплава. Незбер, должно быть, подменил его, пока вы не видели."
 
 /obj/item/smithing/examine(mob/user)
 	. = ..()
@@ -190,7 +190,7 @@ GLOBAL_LIST_INIT(smithing_material_damage, list(
 		dwarfyartifact(finalitem, mat_name)
 	else
 		finalitem.name = "[qualname] [mat_name] [initial(finalitem.name)]"
-		finalitem.desc = "A [qualname] [initial(finalitem.name)]. Its quality is [quality]."
+		finalitem.desc = "[qualname] [initial(finalitem.name)]. Качество: [quality]."
 	finalitem.forceMove(get_turf(src))
 	qdel(src)
 
@@ -393,7 +393,7 @@ GLOBAL_LIST_INIT(smithing_material_damage, list(
 	finalitem.icon = 'icons/obj/smith.dmi'
 	finalitem.icon_state = "dagger"
 	finalitem.name = "dagger"
-	finalitem.desc = "A dagger."
+	finalitem.desc = "Кинжал."
 	var/mutable_appearance/overlay = mutable_appearance('icons/obj/smith.dmi', "daggerhilt")
 	overlay.appearance_flags = RESET_COLOR
 	finalitem.add_overlay(overlay)
@@ -475,13 +475,13 @@ GLOBAL_LIST_INIT(smithing_material_damage, list(
 
 /obj/item/stick
 	name = "wooden rod"
-	desc = "It's a rod, suitable for use of a handle of a tool. Also could serve as a weapon, in a pinch."
+	desc = "Это стержень, пригодный для использования в качестве ручки инструмента. В крайнем случае, также может служить оружием."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "stick"
 	force = 7
 
 /obj/item/swordhandle
 	name = "sword handle"
-	desc = "It's a crudlely shaped wooden sword hilt."
+	desc = "Грубо вырезанная деревянная рукоять меча."
 	icon = 'icons/obj/smith.dmi'
 	icon_state = "shorthilt"

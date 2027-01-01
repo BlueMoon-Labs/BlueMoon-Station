@@ -1,6 +1,6 @@
 /obj/item/newspaper
 	name = "newspaper"
-	desc = "An issue of The Griffon, the newspaper circulating aboard Nanotrasen Space Stations."
+	desc = "Выпуск газеты «Гриффон», распространяющейся на борту космических станций «НаноТрейзен»."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "newspaper"
 	lefthand_file = 'icons/mob/inhands/misc/books_lefthand.dmi'
@@ -140,4 +140,4 @@
 			scribble = s
 			SStgui.update_uis(src)
 	else
-		return ..()
+		return ..()

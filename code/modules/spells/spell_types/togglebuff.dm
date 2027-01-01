@@ -1,6 +1,6 @@
 /obj/effect/proc_holder/spell/self/mantra
 	name = "Inner Mantra"
-	desc = "Control your Inner Mantra, gaining strength and durability for a cost."
+	desc = "Управляйте своей внутренней мантрой, обретая силу и стойкость определённой ценой."
 	clothes_req = NONE
 	mobs_whitelist = list(/mob/living/carbon/human)
 	charge_max = 100
@@ -20,7 +20,7 @@
 
 /obj/effect/proc_holder/spell/self/asura
 	name = "Asura's Wrath"
-	desc = "Unleash your rage as corrosive power fills your muscles."
+	desc = "Дайте волю своей ярости, пока разрушительная сила наполняет ваши мышцы."
 	clothes_req = NONE
 	mobs_whitelist = list(/mob/living/carbon/human)
 	charge_max = 100

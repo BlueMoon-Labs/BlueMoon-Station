@@ -10,7 +10,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/plain
 	name = "burger"
-	desc = "The cornerstone of every nutritious breakfast."
+	desc = "Краеугольный камень каждого питательного завтрака."
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
 	foodtype = GRAIN | MEAT
 
@@ -21,17 +21,17 @@
 		playsound(src, 'sound/effects/smoke.ogg', 50, TRUE)
 		visible_message("<span class='warning'>Oh, ye gods! [src] is ruined! But what if...?</span>")
 		name = "steamed ham"
-		desc = pick("Ahh, Head of Personnel, welcome. I hope you're prepared for an unforgettable luncheon!",
-		"And you call these steamed hams despite the fact that they are obviously microwaved?",
-		"Aurora Station 13? At this time of shift, in this time of year, in this sector of space, localized entirely within your freezer?",
-		"You know, these hamburgers taste quite similar to the ones they have at the Maltese Falcon.")
+		desc = pick("А-а-а, глава персонала, добро пожаловать. Надеюсь, вы готовы к незабываемому обеду!",
+		"И вы называете эту ветчину приготовленной на пару, несмотря на то, что ее явно готовят в микроволновой печи?",
+		"Станция Аврора 13? В этот момент смены, в это время года, в этом секторе космоса, целиком внутри вашего морозильника?",
+		"Знаете, эти гамбургеры по вкусу очень похожи на те, что подают в «Мальтийском соколе».")
 		tastes = list("fast food hamburger" = 1)
 
 /obj/item/reagent_containers/food/snacks/burger/human
 	var/subjectname = ""
 	var/subjectjob = null
 	name = "human burger"
-	desc = "A bloody burger."
+	desc = "Кровавый бургер."
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 4)
 	foodtype = MEAT | GRAIN | GROSS
 
@@ -50,13 +50,13 @@
 
 /obj/item/reagent_containers/food/snacks/burger/corgi
 	name = "corgi burger"
-	desc = "You monster."
+	desc = "Ты монстр."
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 1)
 	foodtype = GRAIN | MEAT | GROSS
 
 /obj/item/reagent_containers/food/snacks/burger/appendix
 	name = "appendix burger"
-	desc = "Tastes like appendicitis."
+	desc = "На вкус как аппендицит."
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 6)
 	icon_state = "appendixburger"
 	tastes = list("bun" = 4, "grass" = 2)
@@ -64,7 +64,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/fish
 	name = "fillet -o- carp sandwich"
-	desc = "Almost like a carp is yelling somewhere... Give me back that fillet -o- carp, give me that carp."
+	desc = "Будто карп где-то кричит... Верните мне это филе-о-карпа, дайте мне этого карпа."
 	icon_state = "fishburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 3)
 	tastes = list("bun" = 4, "fish" = 4)
@@ -72,7 +72,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/tofu
 	name = "tofu burger"
-	desc = "What.. is that meat?"
+	desc = "Что... это мясо?"
 	icon_state = "tofuburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 2)
 	tastes = list("bun" = 4, "tofu" = 4)
@@ -80,7 +80,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/roburger
 	name = "roburger"
-	desc = "The lettuce is the only organic component. Beep."
+	desc = "Салат — единственный органический компонент. Бип."
 	icon_state = "roburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/nanomachines = 2, /datum/reagent/consumable/nutriment/vitamin = 5)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/nanomachines = 5, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -89,7 +89,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/roburgerbig
 	name = "roburger"
-	desc = "This massive patty looks like poison. Beep."
+	desc = "Эта огромная котлета выглядит ядовитой. Бип."
 	icon_state = "roburger"
 	volume = 120
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/nanomachines = 70, /datum/reagent/consumable/nutriment/vitamin = 10)
@@ -99,7 +99,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/xeno
 	name = "xenoburger"
-	desc = "Smells caustic. Tastes like heresy."
+	desc = "Едко пахнет. На вкус как ересь."
 	icon_state = "xburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 6)
 	tastes = list("bun" = 4, "acid" = 4)
@@ -107,28 +107,28 @@
 
 /obj/item/reagent_containers/food/snacks/burger/bearger
 	name = "bearger"
-	desc = "Best served rawr."
+	desc = "Лучше всего подавать с р-р-рыком."
 	icon_state = "bearger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 6)
 	foodtype = GRAIN | MEAT
 
 /obj/item/reagent_containers/food/snacks/burger/clown
 	name = "clown burger"
-	desc = "This tastes funny..."
+	desc = "Это забавно на вкус..."
 	icon_state = "clownburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 6, /datum/reagent/consumable/banana = 6)
 	foodtype = GRAIN | FRUIT
 
 /obj/item/reagent_containers/food/snacks/burger/mime
 	name = "mime burger"
-	desc = "Its taste defies language."
+	desc = "Его вкус не поддается описанию."
 	icon_state = "mimeburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 4, /datum/reagent/consumable/nutriment/vitamin = 6, /datum/reagent/consumable/nothing = 6)
 	foodtype = GRAIN
 
 /obj/item/reagent_containers/food/snacks/burger/brain
 	name = "brainburger"
-	desc = "A strange looking burger. It looks almost sentient."
+	desc = "Странный на вид бургер. Он выглядит почти разумным."
 	icon_state = "brainburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/medicine/mannitol = 6, /datum/reagent/consumable/nutriment/vitamin = 5)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/medicine/mannitol = 5, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -138,7 +138,7 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /obj/item/reagent_containers/food/snacks/burger/ghost
 	name = "ghost burger"
-	desc = "Too Spooky!"
+	desc = "Слишком жутко!"
 	icon_state = "ghostburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 12)
 	tastes = list("bun" = 4, "ectoplasm" = 2)
@@ -189,7 +189,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/red
 	name = "red burger"
-	desc = "Perfect for hiding the fact it's burnt to a crisp."
+	desc = "Идеально подходит, чтобы скрыть, что бургер сгорел до углей."
 	icon_state = "cburger"
 	color = "#DA0000FF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/red = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -197,7 +197,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/orange
 	name = "orange burger"
-	desc = "Contains 0% juice."
+	desc = "Содержит 0% сока."
 	icon_state = "cburger"
 	color = "#FF9300FF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/orange = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -205,7 +205,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/yellow
 	name = "yellow burger"
-	desc = "Bright to the last bite."
+	desc = "Яркий до последнего кусочка."
 	icon_state = "cburger"
 	color = "#FFF200FF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/yellow = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -213,7 +213,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/green
 	name = "green burger"
-	desc = "It's not tainted meat, it's painted meat!"
+	desc = "Это не испорченное мясо, это крашеное мясо!"
 	icon_state = "cburger"
 	color = "#A8E61DFF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/green = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -221,7 +221,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/blue
 	name = "blue burger"
-	desc = "Is this blue rare?"
+	desc = "Это прожарка «блю»?"
 	icon_state = "cburger"
 	color = "#00B7EFFF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/blue = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -229,7 +229,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/purple
 	name = "purple burger"
-	desc = "Regal and low class at the same time."
+	desc = "Царственный и простонародный одновременно."
 	icon_state = "cburger"
 	color = "#DA00FFFF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/purple = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -237,7 +237,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/black
 	name = "black burger"
-	desc = "This is overcooked."
+	desc = "Это пережарено."
 	icon_state = "cburger"
 	color = "#1C1C1C"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/black = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -245,7 +245,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/white
 	name = "white burger"
-	desc = "Delicous Titanium!"
+	desc = "Вкусный титан!"
 	icon_state = "cburger"
 	color = "#FFFFFF"
 	bonus_reagents = list(/datum/reagent/colorful_reagent/crayonpowder/white = 10, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -253,7 +253,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/spell
 	name = "spell burger"
-	desc = "This is absolutely Ei Nath."
+	desc = "Это абсолютно Эй Натх."
 	icon_state = "spellburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/nutriment/vitamin = 10)
 	tastes = list("bun" = 4, "magic" = 2)
@@ -261,7 +261,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/bigbite
 	name = "big bite burger"
-	desc = "Forget the Big Mac. THIS is the future!"
+	desc = "Забудьте о Биг Маке. ЭТО будущее!"
 	icon_state = "bigbiteburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 6)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 10, /datum/reagent/consumable/nutriment/vitamin = 2)
@@ -270,7 +270,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/jelly
 	name = "jelly burger"
-	desc = "Culinary delight..?"
+	desc = "Кулинарное наслаждение..?"
 	icon_state = "jellyburger"
 	tastes = list("bun" = 4, "jelly" = 2)
 	foodtype = GRAIN | MEAT
@@ -287,7 +287,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/superbite
 	name = "super bite burger"
-	desc = "This is a mountain of a burger. FOOD!"
+	desc = "Не бургер, а целая гора. ЕДА!"
 	icon_state = "superbiteburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment/vitamin = 10)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 40, /datum/reagent/consumable/nutriment/vitamin = 5)
@@ -299,7 +299,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/fivealarm
 	name = "five alarm burger"
-	desc = "HOT! HOT!"
+	desc = "ГОРЯЧО! ГОРЯЧО!"
 	icon_state = "fivealarmburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 5)
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6, /datum/reagent/consumable/capsaicin = 5, /datum/reagent/consumable/capsaicin/reaper = 5, /datum/reagent/consumable/nutriment/vitamin = 1)
@@ -307,21 +307,21 @@
 
 /obj/item/reagent_containers/food/snacks/burger/rat
 	name = "rat burger"
-	desc = "Pretty much what you'd expect..."
+	desc = "Примерно то, что и следовало ожидать..."
 	icon_state = "ratburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	foodtype = GRAIN | MEAT | GROSS
 
 /obj/item/reagent_containers/food/snacks/burger/baseball
 	name = "home run baseball burger"
-	desc = "It's still warm. The steam coming off of it looks like baseball."
+	desc = "Ещё тёплый. Поднимающийся от него пар напоминает бейсбольный мяч."
 	icon_state = "baseball"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1, /datum/reagent/consumable/nutriment/vitamin = 1)
 	foodtype = GRAIN | GROSS
 
 /obj/item/reagent_containers/food/snacks/burger/baconburger
 	name = "bacon burger"
-	desc = "The perfect combination of all things American."
+	desc = "Идеальное сочетание всего американского."
 	icon_state = "baconburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/nutriment/vitamin = 1)
 	tastes = list("bun" = 4, "bacon" = 2)
@@ -329,7 +329,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/empoweredburger
 	name = "empowered burger"
-	desc = "It's shockingly good, if you live off of electricity that is."
+	desc = "Это потрясающе хорошо, если вы живете за счет электричества."
 	icon_state = "empoweredburger"
 	list_reagents = list(/datum/reagent/consumable/nutriment = 8, /datum/reagent/consumable/liquidelectricity = 5)
 	tastes = list("bun" = 2, "pure electricity" = 4)
@@ -337,7 +337,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/soylent
 	name = "soylent burger"
-	desc = "A eco-friendly burger made using upcycled low value biomass."
+	desc = "Экологичный бургер, приготовленный из переработанной низкоценной биомассы."
 	icon_state = "soylentburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/consumable/nutriment/vitamin = 3)
 	tastes = list("bun" = 2, "assistant" = 4)
@@ -345,7 +345,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/crab
 	name = "crab burger"
-	desc = "A delicious patty of the crabby kind, slapped in between a bun."
+	desc = "Вкусная крабовая котлета между половинками булочки."
 	icon_state = "crabburger"
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 2, /datum/reagent/consumable/nutriment/vitamin = 3)
 	tastes = list("bun" = 2, "crab meat" = 4)
@@ -353,7 +353,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/rib
 	name = "mcrib"
-	desc = "An elusive rib shaped burger with limited availablity across the galaxy. Not as good as you remember it."
+	desc = "Редкий бургер в форме рёбрышка, который трудно найти в галактике. Не такой вкусный, как вам запомнилось."
 	icon_state = "mcrib"
 	bonus_reagents = list(/datum/reagent/consumable/bbqsauce = 5, /datum/reagent/consumable/nutriment/vitamin = 3)
 	tastes = list("bun" = 2, "pork patty" = 4)
@@ -361,7 +361,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/mcguffin
 	name = "mcguffin"
-	desc = "A cheap and greasy imitation of an eggs benedict."
+	desc = "Дешевая и жирная имитация яиц Бенедикт."
 	icon_state = "mcguffin"
 	tastes = list("muffin" = 2, "bacon" = 3)
 	bonus_reagents = list(/datum/reagent/consumable/eggyolk = 3, /datum/reagent/consumable/nutriment = 1)
@@ -369,7 +369,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/chicken
 	name = "chicken sandwich" //Apparently the proud people of Americlapstan object to this thing being called a burger. Apparently McDonald's just calls it a burger in Europe as to not scare and confuse us.
-	desc = "A delicious chicken sandwich, it is said the proceeds from this treat helps criminalize disarming people on the space frontier."
+	desc = "Говорят, что доходы от этого вкусного сэндвича с курицей помогают криминализировать разоружение людей на границе космоса."
 	icon_state = "chickenburger"
 	tastes = list("bun" = 2, "chicken" = 4, "God's covenant" = 1)
 	bonus_reagents = list(/datum/reagent/consumable/mayonnaise = 3, /datum/reagent/consumable/cooking_oil = 2, /datum/reagent/consumable/nutriment = 2)
@@ -377,7 +377,7 @@
 
 /obj/item/reagent_containers/food/snacks/burger/cheese
 	name = "cheese burger"
-	desc = "This noble burger stands proudly clad in golden cheese."
+	desc = "Этот благородный бургер гордо покрыт золотистым сыром."
 	icon_state = "cheeseburger"
 	tastes = list("bun" = 2, "beef patty" = 4, "cheese" = 3)
 	bonus_reagents = list(/datum/reagent/consumable/nutriment = 1)

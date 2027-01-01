@@ -7,7 +7,7 @@
 // Reishi
 /obj/item/seeds/reishi
 	name = "pack of reishi mycelium"
-	desc = "This mycelium grows into something medicinal and relaxing."
+	desc = "Этот мицелий превращается во что-то лекарственное и расслабляющее."
 	icon_state = "mycelium-reishi"
 	species = "reishi"
 	plantname = "Reishi"
@@ -27,14 +27,14 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/reishi
 	seed = /obj/item/seeds/reishi
 	name = "reishi"
-	desc = "<I>Ganoderma lucidum</I>: A special fungus known for its medicinal and stress relieving properties."
+	desc = "<I>Ganoderma lucidum</I>: Особый гриб, известный своими лечебными и снимающими стресс свойствами."
 	icon_state = "reishi"
 	filling_color = "#FF4500"
 
 // Fly Amanita
 /obj/item/seeds/amanita
 	name = "pack of fly amanita mycelium"
-	desc = "This mycelium grows into something horrible."
+	desc = "Этот мицелий вырастает во что-то ужасное."
 	icon_state = "mycelium-amanita"
 	species = "amanita"
 	plantname = "Fly Amanitas"
@@ -54,14 +54,14 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/amanita
 	seed = /obj/item/seeds/amanita
 	name = "fly amanita"
-	desc = "<I>Amanita Muscaria</I>: Learn poisonous mushrooms by heart. Only pick mushrooms you know."
+	desc = "<I>Amanita Muscaria</I>: Выучите наизусть ядовитые грибы. Собирайте только грибы, которые знаете."
 	icon_state = "amanita"
 	filling_color = "#FF0000"
 
 // Destroying Angel
 /obj/item/seeds/angel
 	name = "pack of destroying angel mycelium"
-	desc = "This mycelium grows into something devastating."
+	desc = "Этот мицелий вырастает во что-то разрушительное."
 	icon_state = "mycelium-angel"
 	species = "angel"
 	plantname = "Destroying Angels"
@@ -81,7 +81,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/angel
 	seed = /obj/item/seeds/angel
 	name = "destroying angel"
-	desc = "<I>Amanita Virosa</I>: Deadly poisonous basidiomycete fungus filled with alpha amatoxins."
+	desc = "<I>Amanita Virosa</I>: Смертельно ядовитый базидиальный гриб, наполненный альфа-аматоксинами."
 	icon_state = "angel"
 	filling_color = "#C0C0C0"
 	wine_power = 60
@@ -89,7 +89,7 @@
 // Liberty Cap
 /obj/item/seeds/liberty
 	name = "pack of liberty-cap mycelium"
-	desc = "This mycelium grows into liberty-cap mushrooms."
+	desc = "Из этого мицелия вырастают псилоцибе полуланцетовидные."
 	icon_state = "mycelium-liberty"
 	species = "liberty"
 	plantname = "Liberty-Caps"
@@ -107,7 +107,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/libertycap
 	seed = /obj/item/seeds/liberty
 	name = "liberty-cap"
-	desc = "<I>Psilocybe Semilanceata</I>: Liberate yourself!"
+	desc = "<I>Psilocybe Semilanceata</I>: Освободи себя!"
 	icon_state = "libertycap"
 	filling_color = "#DAA520"
 	wine_power = 80
@@ -115,7 +115,7 @@
 // Plump Helmet
 /obj/item/seeds/plump
 	name = "pack of plump-helmet mycelium"
-	desc = "This mycelium grows into helmets... maybe."
+	desc = "Этот мицелий вырастает в каски... может быть."
 	icon_state = "mycelium-plump"
 	species = "plump"
 	plantname = "Plump-Helmet Mushrooms"
@@ -133,7 +133,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/plumphelmet
 	seed = /obj/item/seeds/plump
 	name = "plump-helmet"
-	desc = "<I>Plumus Hellmus</I>: Plump, soft and s-so inviting~"
+	desc = "<I>Plumus Hellmus</I>: Пухлый, мягкий и такой манящий~"
 	icon_state = "plumphelmet"
 	filling_color = "#9370DB"
 	distill_reagent = /datum/reagent/consumable/ethanol/manly_dorf
@@ -181,7 +181,7 @@
 // Chanterelle
 /obj/item/seeds/chanter
 	name = "pack of chanterelle mycelium"
-	desc = "This mycelium grows into chanterelle mushrooms."
+	desc = "Из этого мицелия вырастают лисички."
 	icon_state = "mycelium-chanter"
 	species = "chanter"
 	plantname = "Chanterelle Mushrooms"
@@ -204,14 +204,14 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/chanterelle
 	seed = /obj/item/seeds/chanter
 	name = "chanterelle cluster"
-	desc = "<I>Cantharellus Cibarius</I>: These jolly yellow little shrooms sure look tasty!"
+	desc = "<I>Cantharellus Cibarius</I>: Эти веселые желтые грибочки выглядят очень аппетитно!"
 	icon_state = "chanterelle"
 	filling_color = "#FFA500"
 
 //Jupiter Cup
 /obj/item/seeds/chanterelle/jupitercup
 	name = "pack of jupiter cup mycelium"
-	desc = "This mycelium grows into jupiter cups. Zeus would be envious at the power at your fingertips."
+	desc = "Этот мицелий вырастает в чашечки Юпитера. Зевс позавидовал бы силе, которой ты обладаешь."
 	icon_state = "mycelium-jupitercup"
 	species = "jupitercup"
 	plantname = "Jupiter Cups"
@@ -234,14 +234,14 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/jupitercup
 	seed = /obj/item/seeds/chanterelle/jupitercup
 	name = "jupiter cup"
-	desc = "A strange red mushroom, its surface is moist and slick. You wonder how many tiny worms have met their fate inside."
+	desc = "Странный красный гриб, поверхность его влажная и скользкая. Вы задаетесь вопросом, сколько крошечных червячков встретило свою судьбу внутри."
 	icon_state = "jupitercup"
 	filling_color = "#B5003D"
 
 // Glowshroom
 /obj/item/seeds/glowshroom
 	name = "pack of glowshroom mycelium"
-	desc = "This mycelium -glows- into mushrooms!"
+	desc = "Из этого мицелия вырастают грибы — и светятся!"
 	icon_state = "mycelium-glowshroom"
 	species = "glowshroom"
 	plantname = "Glowshrooms"
@@ -263,7 +263,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/glowshroom
 	seed = /obj/item/seeds/glowshroom
 	name = "glowshroom cluster"
-	desc = "<I>Mycena Bregprox</I>: This species of mushroom glows in the dark."
+	desc = "<I>Mycena Bregprox</I>: Этот вид грибов светится в темноте."
 	icon_state = "glowshroom"
 	filling_color = "#00FA9A"
 	var/effect_path = /obj/structure/glowshroom
@@ -295,7 +295,7 @@
 // Glowcap
 /obj/item/seeds/glowshroom/glowcap
 	name = "pack of glowcap mycelium"
-	desc = "This mycelium -powers- into mushrooms!"
+	desc = "Этот мицелий даёт грибам энергию!"
 	icon_state = "mycelium-glowcap"
 	species = "glowcap"
 	icon_harvest = "glowcap-harvest"
@@ -309,7 +309,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/glowshroom/glowcap
 	seed = /obj/item/seeds/glowshroom/glowcap
 	name = "glowcap cluster"
-	desc = "<I>Mycena Ruthenia</I>: This species of mushroom glows in the dark, but isn't actually bioluminescent. They're warm to the touch..."
+	desc = "<I>Mycena Ruthenia</I>: Этот вид грибов светится в темноте, но на самом деле не является биолюминесцентным. Они теплые на ощупь..."
 	icon_state = "glowcap"
 	filling_color = "#00FA9A"
 	effect_path = /obj/structure/glowshroom/glowcap
@@ -319,7 +319,7 @@
 //Shadowshroom
 /obj/item/seeds/glowshroom/shadowshroom
 	name = "pack of shadowshroom mycelium"
-	desc = "This mycelium will grow into something shadowy."
+	desc = "Из этого мицелия вырастет нечто теневое."
 	icon_state = "mycelium-shadowshroom"
 	species = "shadowshroom"
 	icon_grow = "shadowshroom-grow"
@@ -334,7 +334,7 @@
 /obj/item/reagent_containers/food/snacks/grown/mushroom/glowshroom/shadowshroom
 	seed = /obj/item/seeds/glowshroom/shadowshroom
 	name = "shadowshroom cluster"
-	desc = "<I>Mycena Umbra</I>: This species of mushroom emits shadow instead of light."
+	desc = "<I>Mycena Umbra</I>: Этот вид грибов излучает тень вместо света."
 	icon_state = "shadowshroom"
 	effect_path = /obj/structure/glowshroom/shadowshroom
 	tastes = list("shadow" = 1, "mushroom" = 1)

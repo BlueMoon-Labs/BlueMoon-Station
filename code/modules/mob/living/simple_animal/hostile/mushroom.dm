@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/mushroom
 	name = "walking mushroom"
-	desc = "It's a massive mushroom... with legs?"
+	desc = "Это огромный гриб... с ножками?"
 	icon_state = "mushroom_color"
 	icon_living = "mushroom_color"
 	icon_dead = "mushroom_dead"

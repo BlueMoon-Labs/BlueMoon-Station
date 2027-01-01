@@ -6,7 +6,7 @@
 
 /obj/item/storage/bag/egg
 	name = "Egg bag"
-	desc = "This is a bag for eggs, and obviously not chicken ones..."
+	desc = "Это пакет для яиц, и явно не куриных..."
 	icon = 'modular_bluemoon/icons/obj/objects.dmi'
 	icon_state = "eggbag"
 	w_class = WEIGHT_CLASS_NORMAL

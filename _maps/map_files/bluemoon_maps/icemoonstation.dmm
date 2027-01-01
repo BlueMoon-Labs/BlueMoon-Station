@@ -1507,7 +1507,7 @@
 	name = "storage marker"
 	},
 /obj/structure/mecha_wreckage/durand{
-	desc = "The remains of what was once a Syndicate-made Durand. The name 'china mauler' is written on its chassis with marker.";
+	desc = "Остатки изготовленного Синдикатом Дюранда. На корпусе маркером написано имя «china mauler».";
 	name = "old mech wreckage"
 	},
 /obj/effect/decal/cleanable/oil/slippery,
@@ -8643,7 +8643,7 @@
 /area/science/mixing)
 "bFF" = (
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/structure/table,
@@ -10570,11 +10570,11 @@
 	dir = 10
 	},
 /mob/living/simple_animal/hostile/retaliate/bat/secbat{
-	desc = "An adorable fruit bat with a cute little hat, may or may not have a reputation for biting out eyeballs, or at least that's what the HoS'd tell you.";
+	desc = "Очаровательная фруктовая летучая мышь в милой шляпке. Говорят, она может выкусывать глазные яблоки — по крайней мере, так утверждает Глава службы безопасности.";
 	name = "Colonel Chomps"
 	},
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /turf/open/floor/wood/wood_large,
@@ -13681,7 +13681,7 @@
 "cye" = (
 /obj/structure/table,
 /obj/machinery/microwave{
-	desc = "It looks really dirty.";
+	desc = "Это выглядит очень грязно.";
 	name = "maintenance microwave";
 	pixel_y = 5
 	},
@@ -25042,7 +25042,7 @@
 /area/maintenance/department/science)
 "eAA" = (
 /obj/structure/mecha_wreckage/durand{
-	desc = "The remains of what was once a Syndicate-made Durand. The name 'china mauler' is written on its chassis with marker.";
+	desc = "Остатки изготовленного Синдикатом Дюранда. На корпусе маркером написано имя «china mauler».";
 	name = "old mech wreckage"
 	},
 /turf/open/floor/plating/asteroid/snow/icemoon,
@@ -33943,7 +33943,7 @@
 /area/icemoon/surface/outdoors)
 "gie" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = -32
@@ -38973,7 +38973,7 @@
 /area/commons/dorms)
 "hgE" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath1";
 	name = "Bathroom"
 	},
@@ -47452,7 +47452,7 @@
 	},
 /obj/machinery/door/airlock/external,
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -52919,7 +52919,7 @@
 /obj/effect/turf_decal/tile/purple,
 /mob/living/simple_animal/bot/medbot{
 	auto_patrol = 1;
-	desc = "A little medical robot, officially part of the Nanotrasen medical inspectorate. He looks somewhat underwhelmed.";
+	desc = "Маленький медицинский робот, официально входящий в медицинскую инспекцию NanoTrasen. Похоже, он не впечатлён.";
 	name = "Experimentor Lab Medibot"
 	},
 /turf/open/floor/plasteel/dark/side{
@@ -54203,7 +54203,7 @@
 /obj/item/storage/box/rndboards{
 	pixel_y = 4;
 	name = "machine board set box";
-	desc = "A box containing a middle-sized set of different machine boards."
+	desc = "Коробка с набором среднего размера из различных плат для машин."
 	},
 /obj/effect/turf_decal/bot/white,
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -54811,7 +54811,7 @@
 /area/security/brig)
 "jXw" = (
 /obj/structure/sign/warning/securearea{
-	desc = "A warning sign which reads 'BOMB RANGE";
+	desc = "Предупреждающий знак с надписью «ПОЛИГОН ДЛЯ ИСПЫТАНИЯ БОМБ».";
 	name = "BOMB RANGE"
 	},
 /turf/closed/wall,
@@ -56030,7 +56030,7 @@
 /obj/structure/bed,
 /obj/item/bedsheet/cult,
 /obj/machinery/button/door{
-	desc = "Bolts the doors to the Library.";
+	desc = "Запирает двери в библиотеку.";
 	id = "PrivateStudy";
 	name = "Library Door Lock";
 	normaldoorcontrol = 1;
@@ -60728,7 +60728,7 @@
 /area/medical/medbay/zone2)
 "kZz" = (
 /turf/closed/indestructible{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	desc = "Стена, пропитанная Фиксиумом, способная легко выдержать мощные взрывы.";
 	icon_state = "riveted";
 	name = "hyper-reinforced wall"
 	},
@@ -61709,7 +61709,7 @@
 /area/hallway/primary/fore)
 "ljA" = (
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Privacy Shutters"
 	},
@@ -63125,7 +63125,7 @@
 /obj/machinery/button/door/directional/south{
 	pixel_x = -7;
 	name = "right switch";
-	desc = "'So... did I just hear three distinct light switch clicks?'"
+	desc = "— Итак… я только что услышал три отчетливых щелчка выключателя?"
 	},
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -66731,7 +66731,7 @@
 /obj/effect/turf_decal/trimline/yellow/filled/line,
 /obj/effect/turf_decal/siding/yellow,
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	req_access_txt = "10";
@@ -72420,7 +72420,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate researcher."
+	desc = "Черная кепка, подходящая для исследователя Синдиката."
 	},
 /obj/item/kitchen/knife/combat/survival,
 /obj/item/binoculars,
@@ -77945,7 +77945,7 @@
 /area/hallway/primary/fore)
 "ogn" = (
 /obj/machinery/button/door{
-	desc = "A remote control-switch for secure storage.";
+	desc = "Пульт дистанционного управления защищённым хранилищем.";
 	id = "Secure Storage";
 	name = "Engineering Secure Storage";
 	pixel_x = 24;
@@ -84822,23 +84822,23 @@
 /area/maintenance/department/electrical)
 "puu" = (
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/clothing/suit/hazardvest{
-	desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks.";
+	desc = "Спасательный жилет повышенной видимости со свистком и креплением для кислородных баллонов.";
 	name = "emergency lifejacket"
 	},
 /obj/item/tank/internals/emergency_oxygen{
@@ -86344,7 +86344,7 @@
 	req_access = list("syndicate")
 	},
 /obj/item/storage/box/syndie_kit/chameleon/ghostcafe{
-	desc = "It's a box, for storing things.";
+	desc = "Это ящик для хранения вещей.";
 	name = "chameleon kit"
 	},
 /obj/item/clothing/suit/space/hardsuit/syndi/elite,
@@ -87939,7 +87939,7 @@
 /obj/machinery/power/apc/auto_name/south,
 /obj/structure/cable,
 /obj/structure/bed/dogbed{
-	desc = "A comfy-looking pet bed. You can even strap your pet in, in case the gravity turns off.";
+	desc = "Удобная кроватка для домашнего животного. Вы даже можете пристегнуть своего питомца на случай, если гравитация отключится.";
 	name = "pet bed"
 	},
 /mob/living/simple_animal/pet/fox/fennec,
@@ -89303,7 +89303,7 @@
 "qhj" = (
 /obj/structure/table/glass,
 /obj/machinery/reagentgrinder{
-	desc = "Used to grind things up into raw materials and liquids.";
+	desc = "Используется для измельчения вещей, превращая их в сырьё и жидкости.";
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/mineral/plasma{
@@ -89400,7 +89400,7 @@
 /area/security/checkpoint/escape)
 "qhA" = (
 /mob/living/simple_animal/pet/cat/Runtime{
-	desc = "Meow.";
+	desc = "Мяу.";
 	gender = "male";
 	name = "Salem"
 	},
@@ -93464,7 +93464,7 @@
 /area/science/robotics/mechbay)
 "qSu" = (
 /obj/item/paper{
-	desc = "Smexy Station by Unknown. IceMoon Station by balaam_. 29.12.2024"
+	desc = "Smexy Station — автор Unknown. IceMoon Station — автор balaam_. 29.12.2024"
 	},
 /turf/open/indestructible/binary,
 /area/icemoon/underground/unexplored/rivers)
@@ -93594,7 +93594,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate security officer."
+	desc = "Черная кепка, подходящая офицеру службы безопасности Синдиката."
 	},
 /obj/item/kitchen/knife/combat,
 /obj/item/binoculars,
@@ -96745,7 +96745,7 @@
 /area/engineering/main/reactor_core)
 "rvy" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -101745,7 +101745,7 @@
 "spf" = (
 /obj/effect/spawner/structure/window/plastitanium,
 /obj/machinery/door/firedoor/window{
-	desc = "A second window that slides in when the original window is broken, designed to protect against hull breaches. Truly a work of genius by Cybersun engineers."
+	desc = "Второе окно, которое выдвигается, если первое разбито, защищая от разгерметизации корпуса. Поистине гениальная работа инженеров Cybersun."
 	},
 /turf/open/floor/plating,
 /area/ruin/icemoon/unpowered/glacier/outsidestorage)
@@ -101976,7 +101976,7 @@
 /obj/item/clothing/under/syndicate/combat,
 /obj/item/clothing/head/HoS/beret/syndicate,
 /obj/item/clothing/head/HoS/syndicate{
-	desc = "A black cap fit for a Syndicate engineer."
+	desc = "Черная кепка инженера Синдиката."
 	},
 /obj/item/storage/toolbox/syndicate,
 /obj/item/kitchen/knife/combat/survival,
@@ -102001,7 +102001,7 @@
 /area/maintenance/department/security)
 "sqU" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},
@@ -104474,7 +104474,7 @@
 /area/engineering/atmos)
 "sME" = (
 /obj/machinery/vending/games{
-	desc = "Vends things that the Commander is probably not going to appreciate you fiddling with instead of your job...";
+	desc = "Продаёт вещи, возню с которыми вместо работы командир вряд ли оценит...";
 	onstation = 0
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -105907,7 +105907,7 @@
 	},
 /obj/machinery/button/door/directional/east{
 	id = "glaciersurgery";
-	desc = "That feeling when knee surgery is tomorrow.";
+	desc = "То чувство, когда завтра операция на колене.";
 	name = "surgery privacy shutters"
 	},
 /turf/open/floor/plasteel/white,
@@ -108874,7 +108874,7 @@
 "tBV" = (
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/food/drinks/britcup{
-	desc = "Kingston's personal cup.";
+	desc = "Личная кружка Кингстона.";
 	pixel_x = 12;
 	pixel_y = 2
 	},
@@ -130098,7 +130098,7 @@
 /area/maintenance/disposal)
 "xzL" = (
 /obj/machinery/door/poddoor/shutters/preopen{
-	desc = "Privacy shutters for the Private Study. Stops people spying in on your game.";
+	desc = "Жалюзи личного кабинета. Не дают посторонним подсматривать за вашей игрой.";
 	id = "PrivateStudy1";
 	name = "Privacy Shutters"
 	},
@@ -130645,7 +130645,7 @@
 /area/service/sauna)
 "xEQ" = (
 /obj/structure/sign/directions/engineering{
-	desc = "A sign that shows there are doors here. There are doors everywhere!";
+	desc = "Знак, показывающий, что здесь есть двери. Двери повсюду!";
 	icon_state = "doors";
 	name = "WARNING: EXTERNAL AIRLOCK";
 	pixel_y = 32
@@ -131531,7 +131531,7 @@
 /area/maintenance/department/electrical2)
 "xMm" = (
 /obj/machinery/door/airlock{
-	desc = "A small bathroom with a sink, toilet and shower.";
+	desc = "Небольшая ванная комната с раковиной, унитазом и душем.";
 	id_tag = "Bath2";
 	name = "Bathroom"
 	},
@@ -133968,7 +133968,7 @@
 /area/engineering/main/reactor_core)
 "yit" = (
 /obj/structure/sink/kitchen{
-	desc = "A sink used for washing one's hands and face. It looks rusty and home-made";
+	desc = "Раковина для мытья рук и лица. Похоже, она ржавая и самодельная.";
 	name = "old sink";
 	pixel_y = 28
 	},

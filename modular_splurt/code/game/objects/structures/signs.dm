@@ -1,12 +1,12 @@
 /obj/structure/sign/directions/cryo
 	name = "cryo"
-	desc = "A direction sign, pointing out which way cryogenics is."
+	desc = "Указатель направления, указывающий, в каком направлении находится криогеника."
 	icon = 'modular_splurt/icons/obj/decals.dmi'
 	icon_state = "direction_cryo"
 
 /obj/structure/sign/directions/dormsdirection
 	name = "dorm"
-	desc = "A direction sign, pointing out which way the dorms are."
+	desc = "Указатель направления, указывающий, в какой стороне находятся общежития."
 	icon = 'modular_splurt/icons/obj/decals.dmi'
 	icon_state = "direction_dorm"
 

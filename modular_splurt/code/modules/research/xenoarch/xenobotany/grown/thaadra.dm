@@ -1,6 +1,6 @@
 /obj/item/seeds/thaadra
 	name = "pack of thaadra seeds"
-	desc = "These seeds grow into thaadra plants."
+	desc = "Из этих семян вырастают растения таадра."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/seeds.dmi'
 	icon_state = "thaadra"
 	species = "thaadra"
@@ -18,7 +18,7 @@
 /obj/item/reagent_containers/food/snacks/grown/thaadra
 	seed = /obj/item/seeds/thaadra
 	name = "thaadra"
-	desc = "It's a little piece of thaadra."
+	desc = "Это маленький кусочек таадры."
 	icon = 'modular_splurt/code/modules/research/xenoarch/xenobotany/icons/harvests.dmi'
 	icon_state = "thaadra"
 	filling_color = "#FF4500"

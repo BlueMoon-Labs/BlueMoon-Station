@@ -1,6 +1,6 @@
 /obj/item/storage/lockbox/anti_singulo
 	name = "Singularity Buster Kit"
-	desc = "Lockbox containing experimental rocket launcher to deal with little problems."
+	desc = "Сейф с экспериментальной ракетной установкой для решения небольших проблем."
 	req_access = list(ACCESS_CE)
 
 /obj/item/storage/lockbox/anti_singulo/PopulateContents()

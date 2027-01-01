@@ -1,6 +1,6 @@
 /obj/item/organ/zombie_infection
 	name = "Festering Ooze"
-	desc = "A black web of pus and viscera."
+	desc = "Черная паутина гноя и внутренностей."
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_ZOMBIE
 	icon_state = "blacktumor"

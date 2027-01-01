@@ -14,7 +14,7 @@
 "f" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = -28
 	},
@@ -26,7 +26,7 @@
 /obj/effect/decal/cleanable/blood/tracks,
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = -28
 	},
@@ -46,7 +46,7 @@
 "k" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = 28
 	},
@@ -57,7 +57,7 @@
 "l" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = 28
 	},
@@ -66,7 +66,7 @@
 "m" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = -28
 	},
@@ -80,7 +80,7 @@
 "o" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_x = -28
 	},
@@ -99,7 +99,7 @@
 "T" = (
 /obj/structure/mirror{
 	broken = 1;
-	desc = "This mirror has been shattered. It looks like the bad luck energies spilling from it are taking immediate effect on your surroundings!";
+	desc = "Это зеркало разбито. Похоже, что энергия неудач, вытекающая из него, немедленно оказывает влияние на ваше окружение!";
 	icon_state = "mirror_broke";
 	pixel_y = 28
 	},

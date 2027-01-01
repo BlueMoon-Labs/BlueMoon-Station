@@ -1,6 +1,6 @@
 /obj/item/integrated_circuit/memory
 	name = "memory chip"
-	desc = "This tiny chip can store one piece of data."
+	desc = "Этот крошечный чип может хранить один фрагмент данных."
 	icon_state = "memory"
 	complexity = 1
 	inputs = list()
@@ -42,28 +42,28 @@
 
 /obj/item/integrated_circuit/memory/tiny
 	name = "small memory circuit"
-	desc = "This circuit can store two pieces of data."
+	desc = "Эта схема может хранить две части данных."
 	icon_state = "memory4"
 	power_draw_per_use = 2
 	number_of_pins = 2
 
 /obj/item/integrated_circuit/memory/medium
 	name = "medium memory circuit"
-	desc = "This circuit can store four pieces of data."
+	desc = "Эта схема может хранить четыре фрагмента данных."
 	icon_state = "memory4"
 	power_draw_per_use = 2
 	number_of_pins = 4
 
 /obj/item/integrated_circuit/memory/large
 	name = "large memory circuit"
-	desc = "This big circuit can store eight pieces of data."
+	desc = "Эта большая схема может хранить восемь фрагментов данных."
 	icon_state = "memory8"
 	power_draw_per_use = 4
 	number_of_pins = 8
 
 /obj/item/integrated_circuit/memory/huge
 	name = "large memory stick"
-	desc = "This stick of memory can store up up to sixteen pieces of data."
+	desc = "Эта карта памяти может хранить до шестнадцати фрагментов данных."
 	icon_state = "memory16"
 	w_class = WEIGHT_CLASS_SMALL
 	spawn_flags = IC_SPAWN_RESEARCH
@@ -72,7 +72,7 @@
 
 /obj/item/integrated_circuit/memory/constant
 	name = "constant chip"
-	desc = "This tiny chip can store one piece of data, which cannot be overwritten without disassembly."
+	desc = "Этот крошечный чип может хранить один фрагмент данных, который невозможно перезаписать без разборки."
 	icon_state = "memory"
 	inputs = list()
 	outputs = list("output pin" = IC_PINTYPE_ANY)

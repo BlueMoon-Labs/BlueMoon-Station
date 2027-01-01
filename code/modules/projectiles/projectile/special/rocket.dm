@@ -12,7 +12,7 @@
 /// PM9 standard HE rocket
 /obj/item/projectile/bullet/a84mm
 	name = "\improper HE rocket"
-	desc = "Boom."
+	desc = "Бум."
 	icon_state= "missile"
 	damage = 75
 	armour_penetration = BULLET_BR13
@@ -57,7 +57,7 @@ among other potential differences. This granularity is helpful for things like t
 /// PM9 HEAP rocket - the anti-anything missile you always craved.
 /obj/item/projectile/bullet/a84mm/he
 	name = "\improper HEAP rocket"
-	desc = "I am become death."
+	desc = "Я стал смертью."
 	icon_state = "84mm-heap"
 	damage = 125
 	armour_penetration = 100
@@ -70,7 +70,7 @@ among other potential differences. This granularity is helpful for things like t
 
 /obj/item/projectile/bullet/a84mm/br
 	name ="\improper HE missile"
-	desc = "Boom."
+	desc = "Бум."
 	icon_state = "missile"
 	damage = 50
 	armour_penetration = BULLET_BR13
@@ -83,7 +83,7 @@ among other potential differences. This granularity is helpful for things like t
 
 /obj/item/broken_missile
 	name = "\improper broken missile"
-	desc = "A missile that did not detonate. The tail has snapped and it is in no way fit to be used again."
+	desc = "Неразорвавшаяся ракета. Хвостовая часть сломана, повторное использование совершенно невозможно."
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "missile_broken"
 	w_class = WEIGHT_CLASS_TINY

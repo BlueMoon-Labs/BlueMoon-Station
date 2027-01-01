@@ -3,7 +3,7 @@
 
 /obj/item/clothing/neck/undertale
 	name = "Sylphaen Heart Locket"
-	desc = "A heart shaped locket...The name: 'Zander Sylphaen is inscribed on the front. Something about this necklace fills you with determination."
+	desc = "Медальон в форме сердца... На лицевой стороне написано имя: «Zander Sylphaen». Что-то в этом ожерелье наполняет вас решимостью."
 	icon = 'modular_citadel/icons/obj/clothing/cit_neck.dmi'
 	item_state = "undertale"
 	icon_state = "undertale"

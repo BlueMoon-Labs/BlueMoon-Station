@@ -38,7 +38,7 @@
 
 /obj/structure/alien/gelpod
 	name = "gelatinous mound"
-	desc = "A mound of jelly-like substance encasing something inside."
+	desc = "Кучка желеобразной субстанции, заключающая что-то внутри."
 	icon = 'icons/obj/fluff.dmi'
 	icon_state = "gelmound"
 
@@ -52,7 +52,7 @@
  */
 /obj/structure/alien/resin
 	name = "resin"
-	desc = "Looks like some kind of thick resin."
+	desc = "Похоже на какую-то густую смолу."
 	icon = 'icons/obj/smooth_structures/alien/resin_wall.dmi'
 	icon_state = "smooth"
 	density = TRUE
@@ -76,7 +76,7 @@
 
 /obj/structure/alien/resin/wall
 	name = "resin wall"
-	desc = "Thick resin solidified into a wall."
+	desc = "Густая смола затвердела в стену."
 	icon = 'icons/obj/smooth_structures/alien/resin_wall.dmi'
 	icon_state = "smooth"	//same as resin, but consistency ho!
 	resintype = "wall"
@@ -87,7 +87,7 @@
 
 /obj/structure/alien/resin/membrane
 	name = "resin membrane"
-	desc = "Resin just thin enough to let light pass through."
+	desc = "Смола достаточно тонкая, чтобы пропускать свет."
 	icon = 'icons/obj/smooth_structures/alien/resin_membrane.dmi'
 	icon_state = "smooth"
 	opacity = 0
@@ -110,7 +110,7 @@ GLOBAL_VAR_INIT(alien_weeds_revision, 0)
 /obj/structure/alien/weeds
 	gender = PLURAL
 	name = "resin floor"
-	desc = "A thick resin surface covers the floor."
+	desc = "Толстая смоляная поверхность покрывает пол."
 	anchored = TRUE
 	density = FALSE
 	layer = ABOVE_NORMAL_TURF_LAYER
@@ -221,7 +221,7 @@ GLOBAL_VAR_INIT(alien_weeds_revision, 0)
 //Weed nodes
 /obj/structure/alien/weeds/node
 	name = "glowing resin"
-	desc = "Blue bioluminescence shines from beneath the surface."
+	desc = "Голубая биолюминесценция сияет из-под поверхности."
 	icon_state = "weednode"
 	light_color = LIGHT_COLOR_BLUE
 	light_power = 0.5
@@ -297,7 +297,7 @@ GLOBAL_VAR_INIT(alien_weeds_revision, 0)
 
 /obj/structure/alien/egg
 	name = "egg"
-	desc = "A large mottled egg."
+	desc = "Большое пятнистое яйцо."
 	var/base_icon = "egg"
 	icon_state = "egg_hugger1"
 	density = FALSE

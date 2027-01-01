@@ -1,7 +1,7 @@
 /turf/open/pool
 	icon = 'icons/turf/pool.dmi'
 	name = "poolwater"
-	desc = "You're safer here than in the deep."
+	desc = "Здесь ты в большей безопасности, чем на глубине."
 	icon_state = "pool_tile"
 	// BLUEMOON: pools are sunken basins. This blocks walking out (see
 	// /turf/open/CanPass in the liquids module) and makes falling in a real drop,

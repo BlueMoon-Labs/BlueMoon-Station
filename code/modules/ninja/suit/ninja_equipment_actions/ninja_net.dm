@@ -1,6 +1,6 @@
 /datum/action/item_action/ninjanet
 	name = "Energy Net (40E)"
-	desc = "Captures a fallen opponent in a net of energy."
+	desc = "Захватывает упавшего противника сетью энергии."
 	button_icon_state = "energynet"
 	icon_icon = 'icons/mob/actions/actions_ninja.dmi'
 	background_icon_state = "background_green"

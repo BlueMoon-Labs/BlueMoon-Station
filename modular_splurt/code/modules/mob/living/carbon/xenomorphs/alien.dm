@@ -1,7 +1,7 @@
 									///Handles modular code for Xenomorph features///
 /mob/living/carbon/alien/verb/toggle_gender()
 	set name = "Set Mob Gender"
-	set desc = "Allows you to set your gender."
+	set desc = "Позволяет вам установить свой пол."
 	set category = "IC"
 	change_gender()
 

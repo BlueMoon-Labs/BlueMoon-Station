@@ -1,6 +1,6 @@
 /obj/machinery/vending/sexmachine
 	name = "KinkMate"
-	desc = "A vending machine for all your unmentionable desires."
+	desc = "Торговый автомат для всех ваших желаний, о которых не принято говорить вслух."
 	product_slogans = "Извращённый, хи-хи!;Сексуальный, мр!;Осмотри мой Внутренний Мир, большой мальчик!;Загляни в мою душу, милый!;Отругай меня!;Ах, какой брутал!;У тебя есть меч?;Я привяжу тебя к кровати!"
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "sexnow"

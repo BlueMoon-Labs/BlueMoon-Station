@@ -60,7 +60,7 @@ Slimecrossing Armor
 
 /obj/item/clothing/glasses/prism_glasses
 	name = "prism glasses"
-	desc = "The lenses seem to glow slightly, and reflect light into dazzling colors."
+	desc = "Линзы словно слегка светятся и отражают свет ослепительными переливами."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "prismglasses"
 	actions_types = list(/datum/action/item_action/change_prism_colour, /datum/action/item_action/place_light_prism)
@@ -72,7 +72,7 @@ Slimecrossing Armor
 
 /obj/structure/light_prism
 	name = "light prism"
-	desc = "A shining crystal of semi-solid light. Looks fragile."
+	desc = "Сияющий кристалл полутвердого света. Выглядит хрупким."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "lightprism"
 	density = FALSE
@@ -124,7 +124,7 @@ Slimecrossing Armor
 
 /obj/item/clothing/head/peaceflower
 	name = "heroine bud"
-	desc = "An extremely addictive flower, full of peace magic."
+	desc = "Цветок, вызывающий сильнейшую зависимость и наполненный магией умиротворения."
 	icon = 'icons/obj/slimecrossing.dmi'
 	icon_state = "peaceflower"
 	item_state = "peaceflower"

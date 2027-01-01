@@ -1,6 +1,6 @@
 /obj/item/clothing/underwear/briefs/garland_panties
 	name = "garland panties"
-	desc = "X-mas garland panties."
+	desc = "Трусики с рождественской гирляндой."
 	icon = 'modular_bluemoon/icons/obj/clothing/underwear.dmi'
 	mob_overlay_icon = 'modular_bluemoon/icons/mob/clothing/underwear.dmi'
 	mutantrace_variation = STYLE_NO_ANTHRO_ICON

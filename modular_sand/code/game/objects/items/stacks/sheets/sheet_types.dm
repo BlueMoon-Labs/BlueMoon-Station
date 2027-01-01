@@ -26,7 +26,7 @@
 
 /obj/item/stack/sheet/mineral/wood
 	name = "wooden plank"
-	desc = "One can only guess that this is a bunch of wood. You might be able to make a stake with this if you use something sharp on it"
+	desc = "Можно лишь предположить, что это кучка древесины. Возможно, из неё получится сделать кол, если воспользоваться чем-нибудь острым."
 	singular_name = "wood plank"
 	icon_state = "sheet-wood"
 	item_state = "sheet-wood"

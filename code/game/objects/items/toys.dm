@@ -157,7 +157,7 @@
  */
 /obj/item/toy/gun
 	name = "cap gun"
-	desc = "Looks almost like the real thing! Ages 8 and up. Please recycle in an autolathe when you're out of caps."
+	desc = "Выглядит почти как настоящий! Для детей от 8 лет. Когда пистоны закончатся, сдайте на переработку в автолат."
 	icon = 'icons/obj/guns/projectile.dmi'
 	icon_state = "revolver"
 	item_state = "gun"
@@ -216,7 +216,7 @@
 
 /obj/item/toy/ammo/gun
 	name = "capgun ammo"
-	desc = "Make sure to recyle the box in an autolathe when it gets empty."
+	desc = "Когда коробка опустеет, обязательно сдайте её на переработку в автолат."
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "357OLD-7"
 	w_class = WEIGHT_CLASS_TINY
@@ -235,7 +235,7 @@
  */
 /obj/item/toy/sword
 	name = "toy sword"
-	desc = "A cheap, plastic replica of an energy sword. Realistic sounds! Ages 8 and up."
+	desc = "Дешевая пластиковая копия энергетического меча. Реалистичные звуки! Возраст от 8 лет и старше."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "sword0"
 	item_state = "sword0"
@@ -310,7 +310,7 @@
 
 /obj/item/toy/sword/cx
 	name = "\improper DX Non-Euplastic LightSword"
-	desc = "A deluxe toy replica of an energy sword. Realistic visuals and sounds! Ages 8 and up."
+	desc = "Роскошная игрушечная копия энергетического меча. Реалистичные визуальные эффекты и звуки! Возраст от 8 лет и старше."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "cxsword_hilt"
 	item_state = "cxsword"
@@ -397,7 +397,7 @@
  */
 /obj/item/toy/foamblade
 	name = "foam armblade"
-	desc = "It says \"Sternside Changs #1 fan\" on it."
+	desc = "На нём написано \"Фанат №1 Sternside Changs\"."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "foamblade"
 	item_state = "arm_blade"
@@ -415,7 +415,7 @@
 
 /obj/item/toy/windupToolbox
 	name = "windup toolbox"
-	desc = "A replica toolbox that rumbles when you turn the key."
+	desc = "Копия ящика для инструментов, который грохочет при повороте ключа."
 	icon_state = "his_grace"
 	item_state = "toolbox_green"
 	lefthand_file = 'icons/mob/inhands/equipment/toolbox_lefthand.dmi'
@@ -465,7 +465,7 @@
  */
 /obj/item/dualsaber/toy
 	name = "double-bladed toy sword"
-	desc = "A cheap, plastic replica of TWO energy swords.  Double the fun!"
+	desc = "Дешевая пластиковая копия ДВУХ энергетических мечей.  Удвойте удовольствие!"
 	force = 0
 	throwforce = 0
 	throw_speed = 3
@@ -483,7 +483,7 @@
 
 /obj/item/dualsaber/hypereutactic/toy
 	name = "\improper DX Hyper-Euplastic LightSword"
-	desc = "A supermassive toy envisioned to cleave the very fabric of space and time itself in twain. Realistic visuals and sounds! Ages 8 and up."
+	desc = "Сверхмассивная игрушка, призванная расколоть саму ткань пространства и времени пополам. Реалистичные визуальные эффекты и звуки! Возраст от 8 лет и старше."
 	force = 0
 	throwforce = 0
 	throw_speed = 3
@@ -507,12 +507,12 @@
 
 /obj/item/dualsaber/hypereutactic/toy/rainbow
 	name = "\improper Hyper-Euclidean Reciprocating Trigonometrc Zweihander"
-	desc = "A custom-built toy with fancy rainbow lights built-in."
+	desc = "Изготовленная на заказ игрушка со встроенными причудливыми радужными огнями."
 	hacked = TRUE
 
 /obj/item/toy/katana
 	name = "replica katana"
-	desc = "Woefully underpowered in D20."
+	desc = "До обидного слаб в D20."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "katana"
 	item_state = "katana"
@@ -538,7 +538,7 @@
 
 /obj/item/toy/snappop
 	name = "snap pop"
-	desc = "Wow!"
+	desc = "Вау!"
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "snappop"
 	w_class = WEIGHT_CLASS_TINY
@@ -571,7 +571,7 @@
 
 /obj/item/toy/snappop/phoenix
 	name = "phoenix snap pop"
-	desc = "Wow! And wow! And wow!"
+	desc = "Вау! И вау! И вау!"
 	ash_type = /obj/effect/decal/cleanable/ash/snappop_phoenix
 
 /obj/effect/decal/cleanable/ash/snappop_phoenix
@@ -613,67 +613,67 @@
 
 /obj/item/toy/prize/ripley
 	name = "toy Ripley"
-	desc = "Mini-Mecha action figure! Collect them all! 1/12."
+	desc = "Мини-фигурка меха! Соберите их все! 1/12."
 
 /obj/item/toy/prize/fireripley
 	name = "toy firefighting Ripley"
-	desc = "Mini-Mecha action figure! Collect them all! 2/12."
+	desc = "Мини-фигурка меха! Соберите их все! 2/12."
 	icon_state = "fireripleytoy"
 
 /obj/item/toy/prize/deathripley
 	name = "toy deathsquad Ripley"
-	desc = "Mini-Mecha action figure! Collect them all! 3/12."
+	desc = "Мини-фигурка меха! Соберите их все! 3/12."
 	icon_state = "deathripleytoy"
 
 /obj/item/toy/prize/gygax
 	name = "toy Gygax"
-	desc = "Mini-Mecha action figure! Collect them all! 4/12."
+	desc = "Мини-фигурка меха! Соберите их все! 4/12."
 	icon_state = "gygaxtoy"
 
 /obj/item/toy/prize/durand
 	name = "toy Durand"
-	desc = "Mini-Mecha action figure! Collect them all! 5/12."
+	desc = "Мини-фигурка меха! Соберите их все! 5/12."
 	icon_state = "durandprize"
 
 /obj/item/toy/prize/honk
 	name = "toy H.O.N.K."
-	desc = "Mini-Mecha action figure! Collect them all! 6/12."
+	desc = "Мини-фигурка меха! Соберите их все! 6/12."
 	icon_state = "honkprize"
 
 /obj/item/toy/prize/marauder
 	name = "toy Marauder"
-	desc = "Mini-Mecha action figure! Collect them all! 7/12."
+	desc = "Мини-фигурка меха! Соберите их все! 7/12."
 	icon_state = "marauderprize"
 
 /obj/item/toy/prize/seraph
 	name = "toy Seraph"
-	desc = "Mini-Mecha action figure! Collect them all! 8/12."
+	desc = "Мини-фигурка меха! Соберите их все! 8/12."
 	icon_state = "seraphprize"
 
 /obj/item/toy/prize/mauler
 	name = "toy Mauler"
-	desc = "Mini-Mecha action figure! Collect them all! 9/12."
+	desc = "Мини-фигурка меха! Соберите их все! 9/12."
 	icon_state = "maulerprize"
 
 /obj/item/toy/prize/odysseus
 	name = "toy Odysseus"
-	desc = "Mini-Mecha action figure! Collect them all! 10/12."
+	desc = "Мини-фигурка меха! Соберите их все! 10/12."
 	icon_state = "odysseusprize"
 
 /obj/item/toy/prize/phazon
 	name = "toy Phazon"
-	desc = "Mini-Mecha action figure! Collect them all! 11/12."
+	desc = "Мини-фигурка меха! Соберите их все! 11/12."
 	icon_state = "phazonprize"
 
 /obj/item/toy/prize/reticence
 	name = "toy Reticence"
-	desc = "Mini-Mecha action figure! Collect them all! 12/12."
+	desc = "Мини-фигурка меха! Соберите их все! 12/12."
 	icon_state = "reticenceprize"
 	quiet = 1
 
 /obj/item/toy/talking
 	name = "talking action figure"
-	desc = "A generic action figure modeled after nothing in particular."
+	desc = "Обычная фигурка, не изображающая никого конкретного."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "owlprize"
 	w_class = WEIGHT_CLASS_SMALL
@@ -725,7 +725,7 @@
  */
 /obj/item/toy/talking/AI
 	name = "toy AI"
-	desc = "A little toy model AI core with real law announcing action!"
+	desc = "Маленькая игрушечная модель ядра ИИ, которая и вправду зачитывает законы!"
 	icon_state = "AI"
 
 /obj/item/toy/talking/AI/generate_messages()
@@ -733,7 +733,7 @@
 
 /obj/item/toy/talking/codex_gigas
 	name = "Toy Codex Gigas"
-	desc = "A tool to help you write fictional devils!"
+	desc = "Инструмент, который поможет вам придумывать вымышленных дьяволов!"
 	icon = 'icons/obj/library.dmi'
 	icon_state = "demonomicon"
 	lefthand_file = 'icons/mob/inhands/misc/books_lefthand.dmi'
@@ -759,7 +759,7 @@
 
 /obj/item/toy/talking/owl
 	name = "owl action figure"
-	desc = "An action figure modeled after 'The Owl', defender of justice."
+	desc = "Фигурка, созданная по образцу Совы, защитника справедливости."
 	icon_state = "owlprize"
 	messages = list("You won't get away this time, Griffin!", "Stop right there, criminal!", "Hoot! Hoot!", "I am the night!")
 	chattering = TRUE
@@ -767,7 +767,7 @@
 
 /obj/item/toy/talking/griffin
 	name = "griffin action figure"
-	desc = "An action figure modeled after 'The Griffin', criminal mastermind."
+	desc = "Фигурка, созданная по образцу «Грифона», криминального вдохновителя."
 	icon_state = "griffinprize"
 	messages = list("You can't stop me, Owl!", "My plan is flawless! The vault is mine!", "Caaaawwww!", "You will never catch me!")
 	chattering = TRUE
@@ -779,7 +779,7 @@
 
 /obj/item/toy/nuke
 	name = "\improper Nuclear Fission Explosive toy"
-	desc = "A plastic model of a Nuclear Fission Explosive."
+	desc = "Пластиковая модель ядерной бомбы."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "nuketoyidle"
 	w_class = WEIGHT_CLASS_SMALL
@@ -823,7 +823,7 @@
 
 /obj/item/toy/minimeteor
 	name = "\improper Mini-Meteor"
-	desc = "Relive the excitement of a meteor shower! SweetMeat-eor. Co is not responsible for any injuries, headaches or hearing loss caused by Mini-Meteor."
+	desc = "Вновь испытайте восторг от метеоритного дождя! SweetMeat-eor. Co не несёт ответственности за травмы, головные боли и потерю слуха, вызванные мини-метеором."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "minimeteor"
 	w_class = WEIGHT_CLASS_SMALL
@@ -850,7 +850,7 @@
  */
 /obj/item/toy/redbutton
 	name = "big red button"
-	desc = "A big, plastic red button. Reads 'From HonkCo Pranks?' on the back."
+	desc = "Большая пластиковая красная кнопка. На обратной стороне написано: «От HonkCo Pranks?»"
 	icon = 'icons/obj/assemblies.dmi'
 	icon_state = "bigred"
 	w_class = WEIGHT_CLASS_SMALL
@@ -875,7 +875,7 @@
 
 /obj/item/toy/snowball
 	name = "snowball"
-	desc = "A compact ball of snow. Good for throwing at people."
+	desc = "Плотный снежок. Отлично подходит, чтобы бросаться им в людей."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "snowball"
 	throwforce = 12 //pelt your enemies to death with lumps of snow
@@ -912,7 +912,7 @@
 
 /obj/item/toy/clockwork_watch
 	name = "steampunk watch"
-	desc = "A stylish steampunk watch made out of thousands of tiny cogwheels."
+	desc = "Стильные часы в стиле стимпанк, сделанные из тысяч крошечных зубчатых колесиков."
 	icon = 'icons/obj/clockwork_objects.dmi'
 	icon_state = "clockwork_slab"
 	slot_flags = ITEM_SLOT_BELT
@@ -937,7 +937,7 @@
 
 /obj/item/toy/toy_dagger
 	name = "toy dagger"
-	desc = "A cheap plastic replica of a dagger. Produced by THE ARM Toys, Inc."
+	desc = "Дешевая пластиковая копия кинжала. Производство компании ARM Toys, Inc."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "render"
 	item_state = "cultdagger"
@@ -953,7 +953,7 @@
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "toy_xeno"
 	name = "xenomorph action figure"
-	desc = "MEGA presents the new Xenos Isolated action figure! Comes complete with realistic sounds! Pull back string to use."
+	desc = "МЕГА представляет новую фигурку Ксенос Изолированный! Поставляется в комплекте с реалистичными звуками! Потяните веревку, чтобы использовать."
 	w_class = WEIGHT_CLASS_SMALL
 	var/cooldown = 0
 
@@ -978,7 +978,7 @@
 
 /obj/item/toy/cattoy
 	name = "toy mouse"
-	desc = "A colorful toy mouse!"
+	desc = "Красочная игрушечная мышка!"
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "toy_mouse"
 	w_class = WEIGHT_CLASS_SMALL
@@ -1001,7 +1001,7 @@
 	var/toysound = 'sound/machines/click.ogg'
 
 /obj/item/toy/figure/New()
-	desc = "A \"Space Life\" brand [src]."
+	desc = "[src] марки \"Space Life\"."
 	..()
 
 /obj/item/toy/figure/attack_self(mob/user as mob)
@@ -1215,7 +1215,7 @@
 
 /obj/item/toy/dummy
 	name = "ventriloquist dummy"
-	desc = "It's a dummy, dummy."
+	desc = "Это манекен, тупица."
 	icon = 'icons/obj/toys/toy.dmi'
 	icon_state = "assistant"
 	item_state = "doll"
@@ -1243,7 +1243,7 @@
 
 /obj/item/toy/seashell
 	name = "seashell"
-	desc = "May you always have a shell in your pocket and sand in your shoes. Whatever that's supposed to mean."
+	desc = "Пусть у тебя всегда будет ракушка в кармане и песок в ботинках. Что бы это ни значило."
 	icon = 'icons/misc/beach.dmi'
 	icon_state = "shell1"
 	var/static/list/possible_colors = list("" =  2, COLOR_PURPLE_GRAY = 1, COLOR_OLIVE = 1, COLOR_PALE_BLUE_GRAY = 1, COLOR_RED_GRAY = 1)
@@ -1258,7 +1258,7 @@
 
 /obj/item/toy/prizeball
 	name = "prize ball"
-	desc = "A toy is a toy, but a prize ball could be anything! It could even be a toy!"
+	desc = "Игрушка игрушкой, а призовой шар может быть чем угодно! Это может быть даже игрушка!"
 	icon = 'icons/obj/machines/arcade.dmi'
 	icon_state = "prizeball_1"
 	var/opening = 0
@@ -1266,17 +1266,17 @@
 
 /obj/item/toy/prizeball/figure
 	name = "Action Figure Capsule"
-	desc = "Contains one action figure!"
+	desc = "Содержит одну фигурку!"
 	possible_contents = list(/obj/effect/spawner/lootdrop/figure)
 
 /obj/item/toy/prizeball/therapy
 	name = "Therapy Doll Capsule"
-	desc = "Contains one squishy therapy doll."
+	desc = "В комплект входит одна мягкая кукла для терапии."
 	possible_contents = list(/obj/effect/spawner/lootdrop/therapy)
 
 /obj/effect/spawner/lootdrop/figure
 	name = "Random Action Figure"
-	desc = "This is a random toy action figure"
+	desc = "Это случайная игрушечная фигурка."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "nuketoy"
 
@@ -1286,7 +1286,7 @@
 
 /obj/effect/spawner/lootdrop/therapy
 	name = "Random Therapy Doll"
-	desc = "This is a random therapy doll."
+	desc = "Это случайная терапевтическая кукла."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "therapyred"
 
@@ -1317,7 +1317,7 @@
 
 /obj/item/toy/prizeball/therapy
 	name = "Therapy Doll Capsule"
-	desc = "Contains one squishy therapy doll."
+	desc = "В комплект входит одна мягкая кукла для терапии."
 	possible_contents = list(/obj/effect/spawner/lootdrop/therapy)
 
 ////////////////////
@@ -1326,7 +1326,7 @@
 
 /obj/item/gobbler
 	name = "Coin Gobbler"
-	desc = "Feed it credits, and activate it, with a chance to spit out DOUBLE the amount!"
+	desc = "Загрузите в него кредиты и активируйте: есть шанс, что он выдаст ВДВОЕ больше!"
 	icon = 'icons/obj/plushes.dmi'
 	icon_state = "debug"
 	var/money = 0
@@ -1395,7 +1395,7 @@
 //BLUE MOON ADD
 /obj/item/toy/desk
 	name = "desk toy master"
-	desc = "A parent object for desk toys."
+	desc = "Родительский объект для настольных игрушек."
 	icon = 'icons/obj/toy.dmi'
 	layer = ABOVE_MOB_LAYER
 	var/on = FALSE
@@ -1428,17 +1428,17 @@
 
 /obj/item/toy/desk/officetoy
 	name = "office toy"
-	desc = "A generic microfusion powered office desk toy. Only generates magnetism and ennui."
+	desc = "Обычная настольная игрушка с микротермоядерным питанием. Генерирует только магнетизм и скуку."
 	icon_state = "desktoy"
 
 /obj/item/toy/desk/dippingbird
 	name = "dipping bird toy"
-	desc = "An ancient human bird idol, worshipped by clerks and desk jockeys."
+	desc = "Древний человеческий идол в виде птицы, которому поклоняются клерки и офисные работники."
 	icon_state = "dippybird"
 
 /obj/item/toy/desk/newtoncradle
 	name = "Newton's cradle"
-	desc = "An ancient 21st century desk toy demonstrating Sir Isaac Newton’s deadliness."
+	desc = "Древняя настольная игрушка XXI века, демонстрирующая смертоносность сэра Исаака Ньютона."
 	icon_state = "newtoncradle"
 	var/sound_playing = FALSE
 
@@ -1455,7 +1455,7 @@
 
 /obj/item/toy/desk/fan
 	name = "office fan"
-	desc = "Your greatest fan."
+	desc = "Ваш самый большой фанат."
 	icon_state = "fan"
 	var/sound_playing = FALSE
 

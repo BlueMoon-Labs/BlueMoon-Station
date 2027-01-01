@@ -24,7 +24,7 @@ Difficulty: Medium
 
 /mob/living/simple_animal/hostile/megafauna/dragon/glaurung
 	name = "Glaurung"
-	desc = "An ancient Ash Drake untouched except for age. It's eyes glow a soft blue color as opposed to a regular yellow. It carries itself with more strength than the standard drake, eyeing those who come near with caution. Perhaps it is smarter and capable of speech?"
+	desc = "Древний пепельный дракон, которого коснулся лишь возраст. Его глаза светятся мягким голубым светом вместо обычного жёлтого. В нём чувствуется больше силы, чем в обычном драконе, и он настороженно следит за приближающимися. Возможно, он умнее и способен говорить?"
 	health = 2500
 	maxHealth = 2500
 	spacewalk = TRUE
@@ -119,5 +119,5 @@ Difficulty: Medium
 /obj/item/gps/internal/glaurung
 	icon_state = null
 	gpstag = "Wise Signal"
-	desc = "Something ancient lies this way."
+	desc = "Здесь лежит что-то древнее."
 	invisibility = 100
