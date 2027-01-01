@@ -64,6 +64,11 @@
 
 	return ..()
 
+/obj/item/toy/plush/bm/shark/ikea
+	name = "BLÅHAJ Plushie"
+	desc = "Та самая плюшевая акула из IKEA: сине-серая спинка, белое пузико и улыбка с мягкими зубками. Создана для объятий, сборка не требуется."
+	icon_state = "blahaj-ikea"
+
 /obj/item/toy/plush/bm/shark/grey
 	name = "Shark Grey Plushie"
 	icon_state = "blahaj-grey"
