@@ -203,6 +203,7 @@ a creative player the means to solve many problems.  Circuits are held inside an
 		if(!usr.client?.prefs)
 			return
 		usr.client.prefs.ie_classic_circuit_ui = FALSE
+		usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
 		usr << browse(null, "window=scannernew")
 		ui_interact(usr)
 		return

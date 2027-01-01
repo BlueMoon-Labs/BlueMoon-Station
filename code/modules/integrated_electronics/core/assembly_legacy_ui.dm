@@ -25,21 +25,21 @@
 
 	var/builtin_components = ""
 	var/removables = ""
-	var/remove_num = 1
+	var/component_index = 0
 
 	for(var/obj/item/integrated_circuit/circuit as anything in assembly_components)
+		component_index++
 		if(!circuit.removable)
 			if(circuit == circuit_pins)
 				builtin_components += "[html_encode(circuit.displayed_name)]<br>"
 			else
 				builtin_components += "<a href='?src=[REF(src)];component=[REF(circuit)]'>[html_encode(circuit.displayed_name)]</a><br>"
 		else
-			removables += "<a href='?src=[REF(src)];component=[REF(circuit)];change_pos=1' style='text-decoration:none;'>[remove_num].</a> | "
+			removables += "<a href='?src=[REF(src)];component=[REF(circuit)];change_pos=1' style='text-decoration:none;'>[component_index].</a> | "
 			if(circuit == circuit_pins)
 				removables += "[html_encode(circuit.displayed_name)]<br>"
 			else
 				removables += "<a href='?src=[REF(src)];component=[REF(circuit)]'>[html_encode(circuit.displayed_name)]</a><br>"
-			remove_num++
 
 	if(builtin_components)
 		html += "<hr> Встроенные:<br> [builtin_components] <hr> Съёмные: <br>"
@@ -246,8 +246,16 @@
 	popup.set_content(html)
 	popup.open()
 
-/datum/integrated_io/proc/ie_legacy_display_data()
-	if(istype(src, /datum/integrated_io/color) && !isnull(data))
-		return "(<font color='[sanitize_hexcolor(data, 6, TRUE)]'>[html_encode(data)]</font>)"
-	// Сохраняем переносы списков, экранируя пользовательские значения и имена объектов.
-	return replacetext(html_encode(display_data(data)), "&lt;br&gt;", "<br>")
+/datum/integrated_io/proc/ie_legacy_display_data(input = data)
+	if(islist(input))
+		var/list/entries = input
+		var/list/formatted_entries = list()
+		for(var/entry in entries)
+			formatted_entries += ie_legacy_display_data(entry)
+		if(length(entries))
+			return "list\[[length(entries)]\](<br>[jointext(formatted_entries, ",<br>")]<br>)"
+		return "list\[0\]()"
+	if(istype(src, /datum/integrated_io/color) && !isnull(input))
+		return "(<font color='[sanitize_hexcolor(input, 6, TRUE)]'>[html_encode(input)]</font>)"
+	// Разделители списка добавляются отдельно, чтобы текст значений не становился HTML.
+	return html_encode(display_data(input))

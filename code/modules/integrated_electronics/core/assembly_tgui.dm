@@ -840,6 +840,7 @@ GLOBAL_LIST_INIT(ie_integrated_circuit_ui_types, list("string", "number", "boole
 			if(!usr?.client?.prefs || !check_interactivity(usr))
 				return
 			usr.client.prefs.ie_classic_circuit_ui = TRUE
+			usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
 			SStgui.close_user_uis(usr, src)
 			ie_legacy_ui_interact(usr, null)
 			return TRUE
@@ -1170,6 +1171,7 @@ GLOBAL_LIST_INIT(ie_integrated_circuit_ui_types, list("string", "number", "boole
 			if(!usr?.client?.prefs || !check_interactivity(usr))
 				return
 			usr.client.prefs.ie_classic_circuit_ui = TRUE
+			usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
 			SStgui.close_user_uis(usr, src)
 			ie_legacy_ui_interact_chip(usr)
 			return TRUE
