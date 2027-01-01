@@ -413,6 +413,9 @@
 	return overdrive && ..()
 
 /obj/vehicle/ridden/scooter/skateboard/hoverboard/light_cycle/play_crash_effects()
+	// После удара на первом подшаге диагонали отменяем попытку объехать препятствие сбоку.
+	if(moving_diagonally == FIRST_DIAG_STEP)
+		moving_diagonally = 0
 	clear_trail()
 	// При ударе во время превращения его таймер не должен сложить светоцикл под водителем.
 	if(transform_timer)
