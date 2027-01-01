@@ -1,33 +1,9 @@
-// Стартовые слаймы WhiteMoon и гибриды BlueMoon.
-
-/datum/species/jelly/roundstartslime/hybrid/New()
-	..()
-	// У исходных спрайтов полупрозрачны сами пиксели. Общий атлас оставляем без изменений.
-	var/static/icon/opaque_limbs
-	if(!opaque_limbs)
-		opaque_limbs = icon(DEFAULT_BODYPART_ICON_ORGANIC)
-		opaque_limbs.ChangeOpacity(255)
-	override_bp_icon = opaque_limbs
-
-/datum/species/jelly/roundstartslime/hybrid/Cannibalize_Body(mob/living/carbon/human/H)
-	// Гипоксия не должна мешать гибриду восполнять желе при вдохе плазмы.
-	if(HAS_TRAIT(H, TRAIT_NOBREATH))
-		return
-	if(H.health >= H.crit_threshold)
-		H.adjustOxyLoss(HUMAN_MAX_OXYLOSS)
-	else if(!HAS_TRAIT(H, TRAIT_NOCRITDAMAGE))
-		H.adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
-
-/datum/species/jelly/roundstartslime/hybrid/get_species_description()
-	return list(
-		"У гибридов слайма непрозрачное тело, обычный мозг, глаза и уши. Глаза и уши можно модифицировать. После смерти тело сохраняется. Вода для гибридов безопасна.",
-		"Гибриды могут менять облик и отращивать конечности за счёт желе. При нехватке желе они задыхаются. Вдыхание плазмы восполняет запас желе, но для дыхания всё равно нужен кислород.",
-	)
+// Раса слаймов, перенесённая из WhiteMoon-Station.
 
 /datum/species/jelly/roundstartslime/get_species_description()
 	return list(
-		"Полупрозрачное тело слайма чувствительно к холоду и воде. Слайм может менять облик, очищать себя и снаряжение, временно защищаться от воды и включать GPS-сигнал ядра. После смерти тело растекается. Из уцелевшего ядра можно вырастить новое тело с помощью плазмы.",
-		"Вместо крови у слаймов циркулирует желе. Оно позволяет отращивать утраченные конечности. При нехватке желе слайм начинает расходовать собственные конечности, пока не останется лишь ядро. Вдыхая плазму, слайм восполняет запасы желе.",
+		"Полупрозрачное тело слайма чувствительно к холоду. Смену облика, регенерацию конечностей, взаимодействие с водой, очищение слизью и GPS-сигнал ядра можно выбрать во вкладке «Врожденное». После смерти тело растекается. Из уцелевшего ядра можно вырастить новое тело с помощью плазмы.",
+		"Вместо крови у слаймов циркулирует желе. При его нехватке слайм начинает расходовать собственные конечности, пока не останется лишь ядро. Вдыхая плазму, слайм восполняет запасы желе. В отличие от ксенобиологических слаймов, стартовый вид не делится на несколько тел.",
 	)
 
 /datum/species/jelly/roundstartslime/get_species_lore()
@@ -225,6 +201,8 @@
 		if(new_body.dna.species?.type != stored_dna.species.type)
 			new_body.set_species(stored_dna.species.type, icon_update = FALSE)
 		stored_dna.copy_dna(new_body.dna)
+		// Способности восстанавливаются по ДНК ядра, даже если игрок уже изменил настройки слота.
+		new_body.set_species(stored_dna.species.type, icon_update = FALSE)
 		new_body.real_name = new_body.dna.real_name
 		new_body.name = new_body.real_name
 	new_body.underwear = "Nude"

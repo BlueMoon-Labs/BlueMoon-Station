@@ -738,9 +738,6 @@
 
 	maxHealth = 250
 
-/obj/item/organ/lungs/slime/hybrid
-	organ_flags = ORGAN_EDIBLE
-
 /obj/item/organ/lungs/slime/populate_gas_info()
 	. = ..()
 	gas_max -= GAS_PLASMA

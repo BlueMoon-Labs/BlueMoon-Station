@@ -95,6 +95,8 @@ interface AppearanceSlice {
   hasPuddleSlime: boolean;
   puddleSlime: boolean;
   slimeIndependentHair: boolean;
+  slimeTransparency: number;
+  slimeTransparencyCustom: boolean;
   antagOptIn?: AntagOptIn;
 }
 
@@ -409,6 +411,29 @@ export const GeneralTab = () => {
                 />
               </Box>
             </>
+          )}
+          {!!appearance?.hasPuddleSlime && (
+            <FieldRow
+              label="Прозрачность тела"
+              tooltip="0% — непрозрачное тело, 100% — полностью прозрачное. Меняет тело, волосы и цветные маркинги слайма; одежда сохраняет свою прозрачность.">
+              <NumberInput
+                value={appearance.slimeTransparency}
+                minValue={0}
+                maxValue={100}
+                step={1}
+                unit="%"
+                width="90px"
+                onChange={(e, value) => act('set_slime_transparency', { value })}
+              />
+              <Button
+                icon="undo"
+                ml={1}
+                disabled={!appearance.slimeTransparencyCustom}
+                tooltip="Вернуть исходную прозрачность спрайтов."
+                onClick={() => act('reset_slime_transparency')}>
+                Сбросить
+              </Button>
+            </FieldRow>
           )}
           {!!appearance?.hasPuddleSlime && (
             <ToggleRow

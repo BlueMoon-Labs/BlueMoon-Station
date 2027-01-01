@@ -798,6 +798,9 @@
 	data["hasPuddleSlime"] = istype(species, /datum/species/jelly)
 	data["puddleSlime"] = !!prefs.features["puddle_slime_fea"]
 	data["slimeIndependentHair"] = isnull(prefs.features["slime_independent_hair"]) ? TRUE : !!prefs.features["slime_independent_hair"]
+	var/slime_transparency = sanitize_slime_transparency(prefs.features["slime_transparency"])
+	data["slimeTransparency"] = isnull(slime_transparency) ? round(100 * (1 - initial(species.hair_alpha) / 255)) : slime_transparency
+	data["slimeTransparencyCustom"] = !isnull(slime_transparency)
 	data["hasScars"] = (HAS_FLESH in species.species_traits) || (HAS_BONE in species.species_traits)
 	data["jumpsuitStyle"] = prefs.jumpsuit_style
 	data["jumpsuitStyles"] = list(PREF_SUIT = "Комбинезон", PREF_SKIRT = "Юбка")
@@ -4701,6 +4704,9 @@
 		if("innate_toggle")
 			toggle_innate_feature(params["id"])
 			return TRUE
+		if("species_feature_toggle")
+			toggle_species_feature(params["id"])
+			return TRUE
 
 		if("quirk_reset")
 			quirk_reset()
@@ -4951,6 +4957,23 @@
 			if(!istype(prefs.pref_species, /datum/species/jelly) || !(params["value"] in list(TRUE, FALSE)))
 				return FALSE
 			prefs.features["slime_independent_hair"] = params["value"]
+			preview_dirty = TRUE
+			return TRUE
+
+		if("set_slime_transparency")
+			if(!istype(prefs.pref_species, /datum/species/jelly))
+				return FALSE
+			var/transparency = num_param(params["value"])
+			if(isnull(transparency))
+				return FALSE
+			prefs.features["slime_transparency"] = sanitize_slime_transparency(transparency)
+			preview_dirty = TRUE
+			return TRUE
+
+		if("reset_slime_transparency")
+			if(!istype(prefs.pref_species, /datum/species/jelly))
+				return FALSE
+			prefs.features -= "slime_transparency"
 			preview_dirty = TRUE
 			return TRUE
 

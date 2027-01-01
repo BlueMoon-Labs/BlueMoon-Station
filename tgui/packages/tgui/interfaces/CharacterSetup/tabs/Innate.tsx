@@ -13,7 +13,11 @@ interface InnateFeature {
 }
 
 interface InnateContext {
-  innateTab?: { balance: number; items: InnateFeature[] };
+  innateTab?: {
+    balance: number;
+    items: InnateFeature[];
+    speciesFeatures?: { id: string; name: string; desc: string; selected: boolean }[];
+  };
 }
 
 export const InnateTab = () => {
@@ -24,6 +28,26 @@ export const InnateTab = () => {
   }
   return (
     <Stack vertical>
+      {!!tab.speciesFeatures?.length && (
+        <Stack.Item>
+          <Section title="Расовые особенности">
+            <Box color="label" mb={1}>
+              Выберите механики своей расы. Настройки сохраняются для персонажа
+              и применяются при создании тела.
+            </Box>
+            {tab.speciesFeatures.map(feature => (
+              <Box key={feature.id} mb={1}>
+                <Button.Checkbox
+                  checked={!!feature.selected}
+                  onClick={() => act('species_feature_toggle', { id: feature.id })}>
+                  {feature.name}
+                </Button.Checkbox>
+                <Box color="label" mt={0.5}>{feature.desc}</Box>
+              </Box>
+            ))}
+          </Section>
+        </Stack.Item>
+      )}
       <Stack.Item>
         <Section>
           <Box color="label" mb={1}>

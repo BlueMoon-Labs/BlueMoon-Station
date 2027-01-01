@@ -425,7 +425,3 @@
 	organ_flags = ORGAN_UNREMOVABLE
 	say_mod = "chirps"
 	say_mod_ru = "чирикает"
-
-/obj/item/organ/tongue/jelly/hybrid
-	zone = BODY_ZONE_PRECISE_MOUTH
-	organ_flags = ORGAN_EDIBLE

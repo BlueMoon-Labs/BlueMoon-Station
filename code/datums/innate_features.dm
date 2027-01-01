@@ -1,4 +1,103 @@
 GLOBAL_LIST_INIT(innate_features, init_innate_features())
+GLOBAL_LIST_INIT(species_features, init_species_features())
+
+/proc/init_species_features()
+	var/list/features = list()
+	for(var/datum/species_feature/feature_type as anything in subtypesof(/datum/species_feature))
+		if(!initial(feature_type.id))
+			continue
+		var/datum/species_feature/feature = new feature_type
+		features[feature.id] = feature
+	return features
+
+// Явные FALSE сохраняются: отсутствие записи означает только значение по умолчанию.
+/proc/sanitize_species_features(list/selected)
+	var/list/result = list()
+	if(islist(selected))
+		for(var/feature_id in GLOB.species_features)
+			var/value = selected[feature_id]
+			if(isnum(value) && (value == FALSE || value == TRUE))
+				result[feature_id] = value
+	return result
+
+/datum/species_feature
+	var/id
+	var/display_name
+	var/desc
+	var/species_type
+	var/enabled_by_default = TRUE
+
+/datum/species_feature/slime_form
+	id = SPECIES_FEATURE_SLIME_FORM
+	display_name = "Изменение формы"
+	desc = "Позволяет менять внешность и превращаться в сгусток слизи."
+	species_type = /datum/species/jelly/roundstartslime
+
+/datum/species_feature/slime_regrowth
+	id = SPECIES_FEATURE_SLIME_REGROWTH
+	display_name = "Регенерация конечностей"
+	desc = "Позволяет отращивать утраченные конечности за счёт запаса желе. Если отключить, после восстановления из ядра для возвращения конечностей потребуется помощь."
+	species_type = /datum/species/jelly/roundstartslime
+
+/datum/species_feature/slime_water
+	id = SPECIES_FEATURE_SLIME_WATER
+	display_name = "Взаимодействие с водой"
+	desc = "Вода разжижает тело и расходует желе. Взамен слайм получает временную защиту от воды и медленно восстанавливается при полном запасе желе, пока тело сухое."
+	species_type = /datum/species/jelly/roundstartslime
+
+/datum/species_feature/slime_washing
+	id = SPECIES_FEATURE_SLIME_WASHING
+	display_name = "Очищение слизью"
+	desc = "Позволяет очищать себя и снаряжение слизью."
+	species_type = /datum/species/jelly/roundstartslime
+
+/datum/species_feature/slime_gps
+	id = SPECIES_FEATURE_SLIME_GPS
+	display_name = "Сигнал ядра"
+	desc = "Позволяет включать GPS-сигнал, по которому можно найти ядро после гибели тела."
+	species_type = /datum/species/jelly/roundstartslime
+
+/datum/species_feature/vox_grip
+	id = SPECIES_FEATURE_VOX_GRIP
+	display_name = "Цепкие лапы"
+	desc = "Захват сразу становится агрессивным. Перчатки и рукавицы MOD несовместимы с такими лапами."
+	species_type = /datum/species/mammal/vox
+	enabled_by_default = FALSE
+
+/datum/species/proc/species_feature_enabled(feature_id, list/features)
+	var/datum/species_feature/feature = GLOB.species_features[feature_id]
+	if(!feature || !istype(src, feature.species_type))
+		return FALSE
+	var/list/selected = features?["species_features"]
+	var/value = islist(selected) ? selected[feature_id] : null
+	if(!isnum(value) || (value != FALSE && value != TRUE))
+		return feature.enabled_by_default
+	return value == TRUE
+
+/datum/character_setup/proc/build_species_features_data()
+	var/list/items = list()
+	for(var/feature_id in GLOB.species_features)
+		var/datum/species_feature/feature = GLOB.species_features[feature_id]
+		if(!istype(prefs.pref_species, feature.species_type))
+			continue
+		items += list(list(
+			"id" = feature.id,
+			"name" = feature.display_name,
+			"desc" = feature.desc,
+			"selected" = prefs.pref_species.species_feature_enabled(feature_id, prefs.features),
+		))
+	return items
+
+/datum/character_setup/proc/toggle_species_feature(feature_id)
+	if(!istext(feature_id))
+		return
+	var/datum/species_feature/feature = GLOB.species_features[feature_id]
+	if(!feature || !istype(prefs.pref_species, feature.species_type))
+		return
+	var/list/selected = sanitize_species_features(prefs.features["species_features"])
+	selected[feature_id] = !prefs.pref_species.species_feature_enabled(feature_id, prefs.features)
+	prefs.features["species_features"] = selected
+	preview_dirty = TRUE
 
 /proc/init_innate_features()
 	var/list/features = list()
@@ -168,7 +267,7 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 			"available" = feature.available(prefs),
 			"requirements" = feature.requirements(prefs),
 		))
-	return list("items" = items, "balance" = prefs.quirk_balance())
+	return list("items" = items, "balance" = prefs.quirk_balance(), "speciesFeatures" = build_species_features_data())
 
 /datum/character_setup/proc/toggle_innate_feature(feature_id)
 	if(!istext(feature_id))
