@@ -35,7 +35,7 @@ GLOBAL_LIST_INIT(science_positions, list(
 	"Scientist",
 	"Roboticist",
 	"Geneticist",
-	"Vanguard Operative")) //BlueMoon edit
+	"Expeditor")) //BlueMoon edit
 
 GLOBAL_LIST_INIT(supply_positions, list(
 	"Quartermaster",

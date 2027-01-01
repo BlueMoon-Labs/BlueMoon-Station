@@ -251,7 +251,7 @@
   * * rotate_placement_to_orientation - Has no effect if centered. Should we rotate where we load it around the turf we're loading at? Used for stuff like engine submaps when the station is rotated.
   *
   */
-/datum/map_template/proc/load(turf/T, centered = FALSE, orientation = SOUTH, annihilate = default_annihilate, force_cache = FALSE, rotate_placement_to_orientation = FALSE, no_changeturf_override = null)
+/datum/map_template/proc/load(turf/T, centered = FALSE, orientation = SOUTH, annihilate = default_annihilate, force_cache = FALSE, rotate_placement_to_orientation = FALSE)
 	ensure_size()
 	var/old_T = T
 	if(centered)
@@ -312,7 +312,7 @@
 	SSair.StartLoadingMap()
 	var/list/bounds
 	try
-		if(!parsed.load(T.x, T.y, T.z, cropMap=TRUE, no_changeturf=(no_changeturf_override != null ? no_changeturf_override : (SSatoms.initialized == INITIALIZATION_INSSATOMS)), placeOnTop=TRUE, orientation = orientation, annihilate_tiles = (annihilate == MAP_TEMPLATE_ANNIHILATE_LOADING)))
+		if(!parsed.load(T.x, T.y, T.z, cropMap=TRUE, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop=TRUE, orientation = orientation, annihilate_tiles = (annihilate == MAP_TEMPLATE_ANNIHILATE_LOADING)))
 			SSair.StopLoadingMap()
 			return
 		bounds = parsed.bounds

@@ -112,4 +112,5 @@
 	"cooler_mining", "cooler", "infiltrator_case", "infiltrator_case_security", "ammo_workbench", "infiltrator_case_command", "infiltrator_case_medical", "infiltrator_case_engineering", "infiltrator_case_mining", "bountyvend", "contrabandpad", "contrabandpadterminal", "infiltrator_case_science", "astro_sensor", "41_rubber_sp", "41_lethal_sp", "exorcist_rubber", "exorcist_lethal", "41_taser", "410_slug", "fishing_rod_fiberglass", "fishing_rod_titanium", "fishing_rod_science")
 	// Астрометрический сенсор доступен сразу: наблюдать явление за бортом надо в тот
 	// раунд, когда оно идёт, а не после того, как его исследуют.
+	"astro_sensor",)
 	// BLUEMOON ADD ^ - добавлены "cooler_mining", "cooler" //ещё один add- ammoworkbench staff

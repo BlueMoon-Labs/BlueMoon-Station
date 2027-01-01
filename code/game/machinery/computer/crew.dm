@@ -91,7 +91,7 @@ GLOBAL_DATUM_INIT(crewmonitor_command, /datum/crewmonitor/command, new)
 	jobs["Research Director"] = 30
 	jobs["Scientist"] = 31
 	jobs["Roboticist"] = 32
-	jobs["Vanguard Operative"] = 33 //BlueMoon edit
+	jobs["Expeditor"] = 33 //BlueMoon edit
 	jobs["Geneticist"] = 34
 	// Engineering
 	jobs["Chief Engineer"] = 40

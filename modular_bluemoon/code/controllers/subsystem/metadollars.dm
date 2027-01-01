@@ -636,10 +636,6 @@ SUBSYSTEM_DEF(metadollars)
 			lines += "Получено обменом: <b>[E["voucher"]]</b> М$"
 		if(E["relief"])
 			lines += "Вход в пустой отдел: <b>[E["relief"]]</b> М$"
-		if(E["ruin_vip"])
-			lines += "VIP-эвакуация (возвращение на ЦК): <b>[E["ruin_vip"]]</b> М$"
-		if(E["ruin_headhunt"])
-			lines += "Охота за головами (выживание): <b>[E["ruin_headhunt"]]</b> М$"
 		if(E["mesa_boss"])
 			lines += "Боссы ИhateGordon: <b>[E["mesa_boss"]]</b> М$"
 		if(C.mob?.mind?.job_priority_boost)

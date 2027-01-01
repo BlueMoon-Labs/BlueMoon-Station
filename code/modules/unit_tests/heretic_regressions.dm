@@ -240,7 +240,7 @@
 		for(var/ruleset_type in list(/datum/dynamic_ruleset/roundstart/heretics, /datum/dynamic_ruleset/roundstart/heretics/quintet, /datum/dynamic_ruleset/midround/crew_conversion/heretic, /datum/dynamic_ruleset/latejoin/heretic_smuggler))
 			var/datum/dynamic_ruleset/ruleset = allocate(ruleset_type)
 			SSdirector.apply_role_protection(ruleset)
-			TEST_ASSERT_EQUAL(("Vanguard Operative" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты оперативников.")
+			TEST_ASSERT_EQUAL(("Expeditor" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты оперативников.")
 			TEST_ASSERT_EQUAL(("Chaplain" in ruleset.restricted_roles), protection_enabled, "Назначение [ruleset.type] учитывает настройку защиты священника.")
 			TEST_ASSERT(!("Scientist" in ruleset.restricted_roles), "Защита оперативников не запрещает обычную профессию экипажа.")
 		for(var/ruleset_type in list(/datum/dynamic_ruleset/roundstart/bloodcult, /datum/dynamic_ruleset/roundstart/clockcult, /datum/dynamic_ruleset/roundstart/cultwar, /datum/dynamic_ruleset/midround/narsie_awakening, /datum/dynamic_ruleset/midround/ratvar_awakening))

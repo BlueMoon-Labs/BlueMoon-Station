@@ -121,7 +121,6 @@
 #define SECHUD_STATION_ENGINEER "hudstationengineer"
 #define SECHUD_VIROLOGIST "hudvirologist"
 #define SECHUD_WARDEN "hudwarden"
-#define SECHUD_VANGUARD_OPERARIVE "hudvanguardoperative"
 
 #define SECHUD_CHEF "hudchef"
 
