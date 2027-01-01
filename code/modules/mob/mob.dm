@@ -418,8 +418,7 @@
 		return
 
 	if(is_blind(src) && !blind_examine_check(A))
-		to_chat(src, "<span class='warning'>Здесь что-то есть, но вы не можете это увидеть!</span>")
-		return
+		return // текст сообщений обрабатывается blind_examine_check
 
 	face_atom(A)
 	var/list/result
@@ -468,8 +467,8 @@
 
 /mob/living/blind_examine_check(atom/examined_thing)
 	//need to be next to something and awake
-	if(!Adjacent(examined_thing) || incapacitated())
-		to_chat(src, "<span class='warning'>Something is there, but you can't see it!</span>")
+	if((examined_thing.loc != loc && !Adjacent(examined_thing)) || incapacitated())
+		to_chat(src, "<span class='warning'>Здесь что-то есть, но вы не можете это увидеть!</span>")
 		return FALSE
 
 	var/active_item = get_active_held_item()

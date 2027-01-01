@@ -1,5 +1,3 @@
-#define SPECIES_NUCLEATION		"nucleation"
-
 // ОРГАНЫ. НУ ПЕЧОНОЧКА ТАМ, СЕРДЕЧКО.
 /obj/item/organ/nucleation
 	name = "орган нуклеации"

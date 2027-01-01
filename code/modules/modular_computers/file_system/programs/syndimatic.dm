@@ -80,6 +80,9 @@
 	var/list/follow_authors
 	var/list/follow_posts
 	var/administration_mode = FALSE
+	var/hide_nsfw = FALSE
+	var/list/filtered_feed
+	var/filtered_feed_version = -1
 
 /datum/computer_file/program/syndimatic/Destroy()
 	close_syndimatic_window()
@@ -251,6 +254,9 @@
 	follow_authors = null
 	follow_posts = null
 	administration_mode = FALSE
+	hide_nsfw = FALSE
+	filtered_feed = null
+	filtered_feed_version = -1
 	clear_syndimatic_draft()
 
 /datum/computer_file/program/syndimatic/proc/clear_syndimatic_draft()
@@ -311,6 +317,7 @@
 	data["canSetNotifications"] = !!actor && !administration_mode
 	data["notifications"] = !administration_mode && !!actor?.syndimatic_notifications
 	data["view"] = browse_view
+	data["hideNsfw"] = hide_nsfw
 	if(viewing_blocks && is_admin)
 		var/list/rows = list()
 		for(var/id in SSpersistence.syndimatic_blocks)
@@ -412,7 +419,7 @@
 		return data
 
 	var/list/posts = SSpersistence.syndimatic_posts
-	var/list/ids = profile_id ? SSpersistence.syndimatic_posts_by_author[profile_id] : SSpersistence.syndimatic_feed
+	var/list/ids = profile_id ? SSpersistence.syndimatic_posts_by_author[profile_id] : get_syndimatic_feed()
 	if(data["view"] == "subscriptions")
 		data["followNotifications"] = !!user.client?.prefs?.syndimatic_follow_notifications
 		refresh_syndimatic_follows(data["followedProfiles"])
@@ -427,6 +434,9 @@
 			data["pages"] = pages
 			return data
 		ids = follow_posts
+
+	if(hide_nsfw && length(ids) && (profile_id || data["view"] == "subscriptions"))
+		ids = ids & get_syndimatic_feed()
 
 	var/pages = max(1, CEILING(length(ids) / SYNDIMATIC_PAGE_SIZE, 1))
 	gallery_page = clamp(gallery_page, 1, pages)
@@ -492,8 +502,20 @@
 			"available" = !!profile,
 		))
 
+/datum/computer_file/program/syndimatic/proc/get_syndimatic_feed()
+	if(!hide_nsfw)
+		return SSpersistence.syndimatic_feed
+	if(filtered_feed_version != SSpersistence.syndimatic_post_index_version)
+		filtered_feed = list()
+		for(var/id in SSpersistence.syndimatic_feed)
+			var/list/post = SSpersistence.syndimatic_posts[id]
+			if(!post["nsfw"])
+				filtered_feed[id] = TRUE
+		filtered_feed_version = SSpersistence.syndimatic_post_index_version
+	return filtered_feed
+
 /datum/computer_file/program/syndimatic/proc/syndimatic_feed_data(full = FALSE, changed_profile_id)
-	var/list/feed = SSpersistence.syndimatic_feed
+	var/list/feed = get_syndimatic_feed()
 	var/feed_size = min(feed_limit, length(feed))
 	var/list/ids = list()
 	var/list/sent_ids = list()
@@ -549,6 +571,7 @@
 		"authorId" = post["author"],
 		"author" = profile?["name"] || post["name"],
 		"caption" = post["caption"],
+		"nsfw" = !!post["nsfw"],
 		"likes" = length(post["likes"]),
 		"comments" = length(post["comments"]),
 	)
@@ -571,7 +594,7 @@
 	var/is_admin = administration_mode && check_rights_for(user.client, R_ADMIN)
 	if(administration_mode)
 		var/static/list/admin_actions = list(
-			"toggle_administration", "feed", "gallery", "profile", "blocks", "feed_more", "feed_photo",
+			"toggle_administration", "toggle_nsfw", "feed", "gallery", "profile", "blocks", "feed_more", "feed_photo",
 			"open_post", "back", "page", "show_comments", "sort_comments", "comment",
 			"delete_post", "delete_comment", "set_block", "give_warning", "remove_warning",
 		)
@@ -584,6 +607,10 @@
 		target_id = params["id"]
 	var/list/post = target_id ? SSpersistence.get_visible_syndimatic_post(target_id) : null
 	switch(action)
+		if("toggle_nsfw")
+			hide_nsfw = !hide_nsfw
+			gallery_page = 1
+			feed_limit = SYNDIMATIC_FEED_BATCH_SIZE
 		if("toggle_administration")
 			if(!check_rights_for(user.client, R_ADMIN))
 				return FALSE
@@ -647,7 +674,7 @@
 				return FALSE
 			SSpersistence.notify_syndimatic_viewers(src, follow_account_id = viewer_account_id)
 		if("feed_more")
-			var/feed_size = length(SSpersistence.syndimatic_feed)
+			var/feed_size = length(get_syndimatic_feed())
 			var/known_limit = params["limit"]
 			if(!is_feed || !isnum(known_limit) || known_limit > feed_limit)
 				return FALSE
@@ -660,7 +687,7 @@
 			return FALSE
 		if("feed_photo")
 			var/id = params["id"]
-			var/list/feed = SSpersistence.syndimatic_feed
+			var/list/feed = get_syndimatic_feed()
 			if(!is_feed || !istext(id) || !feed.Find(id, 1, min(feed_limit, length(feed)) + 1))
 				return FALSE
 			// Передаём полноразмерный снимок отдельно от обновлений счётчиков.
@@ -824,6 +851,9 @@
 				return FALSE
 			if(!draft_photo || draft_kind != "compose" || params["id"] != draft_id || !istext(params["caption"]))
 				return FALSE
+			var/nsfw = params["nsfw"]
+			if(!isnum(nsfw) || (nsfw != TRUE && nsfw != FALSE))
+				return FALSE
 			var/photo_hash = syndimatic_photo_hash(draft_photo)
 			if(!photo_hash)
 				to_chat(user, span_warning("Не удалось прочитать снимок."))
@@ -831,7 +861,7 @@
 			if(SSpersistence.syndimatic_feed_photos[photo_hash])
 				to_chat(user, span_warning("Этот снимок уже опубликован в ленте Syndimatic."))
 				return FALSE
-			var/id = SSpersistence.publish_syndimatic_post(actor, draft_photo, trim(params["caption"], PHOTO_CAPTION_LIMIT + 1), photo_hash, user.client?.prefs?.syndimatic_photo_limit)
+			var/id = SSpersistence.publish_syndimatic_post(actor, draft_photo, trim(params["caption"], PHOTO_CAPTION_LIMIT + 1), photo_hash, user.client?.prefs?.syndimatic_photo_limit, nsfw = nsfw)
 			// Пока очищалась квота, игрок мог закрыть окно или открыть другой черновик.
 			if(QDELETED(src) || draft_id != params["id"])
 				if(id)

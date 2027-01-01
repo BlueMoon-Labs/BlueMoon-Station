@@ -313,7 +313,7 @@
 	var/displayed_key = key
 	if(client?.holder?.fakekey)
 		displayed_key = null
-	deadchat_broadcast(rendered, source, follow_target = src, speaker_key = displayed_key)
+	deadchat_broadcast(rendered, source, follow_target = src, speaker_key = displayed_key, runechat_message = message)
 
 /mob/proc/check_emote(message)
 	if(message[1] == "*")

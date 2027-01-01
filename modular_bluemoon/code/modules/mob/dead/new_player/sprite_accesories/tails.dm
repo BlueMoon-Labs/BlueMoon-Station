@@ -146,6 +146,15 @@
 	icon_state = "bigandfluffy"
 	matrixed_sections = MATRIX_RED
 
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/bigandfluffy
+	name = "Shadekin Big and Fluffy"
+	icon = 'modular_bluemoon/icons/mob/tails64x32.dmi'
+	icon_state = "bigandfluffy"
+	dimension_x = 64
+	dimension_y = 32
+	center = TRUE
+	matrixed_sections = MATRIX_RED
+
 /datum/sprite_accessory/tails/mam_tails/bm_tails/nightstalker_alt
 	name = "Nightstalker (3 colors)"
 	icon_state = "nightstalker_alt"
@@ -284,8 +293,19 @@
 	dimension_y = 32
 	center = TRUE
 
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/shade_tails
+	icon = 'modular_bluemoon/icons/mob/shade_tails64x32.dmi'
+	dimension_x = 64
+	dimension_y = 32
+	center = TRUE
+
 /*******************************************/
 /datum/sprite_accessory/tails/mam_tails/bm_tails/shade_tails/shade
+	name = "Shade"
+	icon_state = "shade"
+	matrixed_sections = MATRIX_RED_GREEN
+
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/shade_tails/shade
 	name = "Shade"
 	icon_state = "shade"
 	matrixed_sections = MATRIX_RED_GREEN
@@ -293,6 +313,11 @@
 
 /*******************************************/
 /datum/sprite_accessory/tails/mam_tails/bm_tails/shade_tails/long
+	name = "Shade (Long)"
+	icon_state = "shade_long"
+	matrixed_sections = MATRIX_RED
+
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/shade_tails/long
 	name = "Shade (Long)"
 	icon_state = "shade_long"
 	matrixed_sections = MATRIX_RED
@@ -305,11 +330,21 @@
 	icon_state = "shade_striped"
 	matrixed_sections = MATRIX_RED_GREEN
 
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/shade_tails/striped
+	name = "Shade (Striped)"
+	icon_state = "shade_striped"
+	matrixed_sections = MATRIX_RED_GREEN
+
 
 
 /*******************************************/
 
 /datum/sprite_accessory/tails/mam_tails/bm_tails/chemalt
+	name = "RadFox"
+	icon_state = "radfox"
+	matrixed_sections = MATRIX_ALL
+
+/datum/sprite_accessory/tails_animated/mam_tails_animated/bm_tails_animated/chemalt
 	name = "RadFox"
 	icon_state = "radfox"
 	matrixed_sections = MATRIX_ALL

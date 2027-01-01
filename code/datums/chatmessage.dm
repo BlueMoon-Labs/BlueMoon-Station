@@ -906,7 +906,8 @@
 	if(client?.prefs && !client.prefs.runechat_allows(src, speaker, spans))
 		return
 	//Skyrat changes
-	if(!message_language && (lang_treat(speaker, message_language, raw_message, spans, null, TRUE) == "makes a strange sound.") && !("emote" in spans))
+	// Дедчат не использует игровые языки: его реплики не заменяются неразборчивым звуком.
+	if(!message_language && !("deadsay" in spans) && (lang_treat(speaker, message_language, raw_message, spans, null, TRUE) == "makes a strange sound.") && !("emote" in spans))
 		var/nospeak = "makes a strange sound."
 		new /datum/chatmessage(nospeak, speaker, src, message_language, list("emote", "italics"))
 	else if(message_language)

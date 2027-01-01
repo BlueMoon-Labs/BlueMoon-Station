@@ -28,6 +28,40 @@
 		sleep(world.tick_lag)
 	TEST_ASSERT(QDELETED(avatar), "Отключённый аватар должен удалиться на следующем тике")
 
+// Возврат из битрана повторно выдаёт действия исходному телу через transfer_to().
+/datum/unit_test/bitrunning_cosglow_preserves_settings/Run()
+	var/mob/living/carbon/human/old_body = allocate(/mob/living/carbon/human)
+	old_body.mind_initialize()
+	var/datum/quirk/cosglow/cosmetic = allocate(/datum/quirk/cosglow, old_body)
+	var/datum/action/body_glow/cosmetic/glow = cosmetic.glow
+	TEST_ASSERT_NOTNULL(glow, "Косметический источник должен выдать действие подсветки")
+	TEST_ASSERT_EQUAL(glow.glow_intensity, 48, "Начальная яркость подсветки сохраняется")
+	var/filter_id = "glow-[REF(glow)]"
+	glow.glow_color = "#317ac4"
+	glow.glow_range = 3
+
+	for(var/intensity in list(0, 127, 255))
+		glow.glow_intensity = intensity
+		old_body.mind.transfer_to(old_body, force_key_move = TRUE)
+		TEST_ASSERT_EQUAL(glow.owner, old_body, "Подсветка остаётся у исходного тела")
+		TEST_ASSERT_EQUAL(glow.glow_color, "#317ac4", "Возврат из битрана сохраняет цвет подсветки")
+		TEST_ASSERT_EQUAL(glow.glow_range, 3, "Возврат из битрана сохраняет радиус подсветки")
+		TEST_ASSERT_EQUAL(glow.glow_intensity, intensity, "Возврат из битрана сохраняет яркость, включая отключённую подсветку")
+		if(!intensity)
+			TEST_ASSERT_NULL(old_body.get_filter(filter_id), "Нулевая яркость остаётся отключённой после возврата")
+		else
+			TEST_ASSERT_EQUAL(old_body.filter_data[filter_id]["color"], "#317ac4" + num2hex(intensity, 2), "Контур использует сохранённую яркость")
+			TEST_ASSERT_EQUAL(old_body.filter_data[filter_id]["size"], 3, "Контур использует сохранённый радиус")
+
+	glow.Remove(old_body)
+	TEST_ASSERT_NULL(old_body.get_filter(filter_id), "Снятие действия убирает контур с прежнего владельца")
+	glow.Grant(old_body)
+	TEST_ASSERT_EQUAL(glow.glow_intensity, 255, "Повторная выдача действия сохраняет яркость")
+	TEST_ASSERT_EQUAL(old_body.filter_data[filter_id]["color"], "#317ac4" + num2hex(255, 2), "Повторная выдача восстанавливает цвет и яркость контура")
+	TEST_ASSERT_EQUAL(old_body.filter_data[filter_id]["size"], 3, "Повторная выдача восстанавливает радиус контура")
+	glow.Grant(null)
+	TEST_ASSERT_NULL(old_body.get_filter(filter_id), "Выдача без владельца безопасно снимает контур")
+
 /datum/unit_test/bitrunning_protean_damage/proc/create_connection()
 	var/obj/machinery/quantum_server/server = allocate(/obj/machinery/quantum_server)
 	var/obj/machinery/netpod/pod = allocate(/obj/machinery/netpod, get_step(run_loc_floor_bottom_left, EAST))

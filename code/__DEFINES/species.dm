@@ -43,6 +43,13 @@
 #define SPECIES_XENOHYBRID			"xeno"
 #define SPECIES_ZOMBIE				"zombie"
 #define SPECIES_DIONA 				"diona"
+#define SPECIES_NUCLEATION			"nucleation"
+#define SPECIES_DIONA_POD			"diomorph"
+#define SPECIES_SPECBOT				"spectre_bot"
+#define SPECIES_SHADEKIN			"shadekin"
+#define SPECIES_ASHWALKER_WEST		"ashlizard_west"
+#define SPECIES_ASHWALKER_EAST		"ashlizard_east"
+
 
 // Species Category Defines ---------------------
 
