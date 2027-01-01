@@ -202,6 +202,9 @@
 				I.power_fail()
 
 /obj/item/electronic_assembly/interact(mob/user, circuit)
+	if(user?.client?.prefs?.ie_classic_circuit_ui)
+		ie_legacy_ui_interact(user, circuit)
+		return
 	ui_interact(user, circuit)
 
 /obj/item/electronic_assembly/Topic(href, href_list)
@@ -225,8 +228,19 @@
 	if(!check_interactivity(usr))
 		return
 
+	if(href_list["ie_ui_mode"] == "tgui")
+		if(!usr.client?.prefs)
+			return
+		usr.client.prefs.ie_classic_circuit_ui = FALSE
+		usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
+		usr << browse(null, "window=scannernew")
+		ui_interact(usr, null)
+		return
+
 	if(href_list["rename"])
 		rename(usr)
+		if(QDELETED(src) || !check_interactivity(usr))
+			return
 
 	if(href_list["remove_cell"])
 		if(!battery)
@@ -259,26 +273,23 @@
 			else
 				to_chat(usr, "<span class='warning'>You need a debugger set to 'ref' mode to do that.</span>")
 
-		// Builtin components are not supposed to be removed or rearranged
+		// Встроенные компоненты можно просматривать, но нельзя извлекать или переставлять.
 		if(!component.removable)
+			interact(usr, component)
 			return
 
 		add_allowed_scanner(usr.ckey)
 
-		// Find the position of a first removable component
-		var/first_removable_pos = 0
-		for(var/i in assembly_components)
-			first_removable_pos++
-			var/obj/item/integrated_circuit/temp_component = i
-			if(temp_component.removable)
-				break
-
 		if(href_list["remove"])
 			if(try_remove_component(component, usr))
 				component = null
+			interact(usr, component)
+			return
 
 		if(href_list["rename_component"])
 			component.rename_component(usr)
+			if(QDELETED(src) || QDELETED(component) || !check_interactivity(usr) || !(component in assembly_components))
+				return
 			if(component.assembly)
 				component.assembly.add_allowed_scanner(usr.ckey)
 
@@ -292,9 +303,16 @@
 		// Adjust the position
 		if(href_list["change_pos"])
 			var/new_pos = tgui_input_number(usr, "Введите новый номер.", "Новая позиция")
-			if(isnull(new_pos))
+			if(isnull(new_pos) || QDELETED(src) || QDELETED(component) || !check_interactivity(usr) || !(component in assembly_components))
 				return
-			new_pos = max(new_pos, 1)
+			// Пересчитываем границу после ввода: состав сборки мог измениться.
+			var/first_removable_pos = 0
+			for(var/obj/item/integrated_circuit/entry as anything in assembly_components)
+				first_removable_pos++
+				if(entry.removable)
+					break
+
+			new_pos = max(round(new_pos), 1)
 
 			if(new_pos > assembly_components.len)
 				new_pos = assembly_components.len

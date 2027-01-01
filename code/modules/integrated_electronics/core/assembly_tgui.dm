@@ -836,6 +836,14 @@ GLOBAL_LIST_INIT(ie_integrated_circuit_ui_types, list("string", "number", "boole
 		. = TRUE
 		return
 	switch(action)
+		if("ie_switch_classic_ui")
+			if(!usr?.client?.prefs || !check_interactivity(usr))
+				return
+			usr.client.prefs.ie_classic_circuit_ui = TRUE
+			usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
+			SStgui.close_user_uis(usr, src)
+			ie_legacy_ui_interact(usr, null)
+			return TRUE
 		if("ie_eject_battery")
 			if(!battery || !usr)
 				return
@@ -1159,6 +1167,14 @@ GLOBAL_LIST_INIT(ie_integrated_circuit_ui_types, list("string", "number", "boole
 		. = TRUE
 		return
 	switch(action)
+		if("ie_switch_classic_ui")
+			if(!usr?.client?.prefs || !check_interactivity(usr))
+				return
+			usr.client.prefs.ie_classic_circuit_ui = TRUE
+			usr.client.prefs.save_pref_var("ie_classic_circuit_ui")
+			SStgui.close_user_uis(usr, src)
+			ie_legacy_ui_interact_chip(usr)
+			return TRUE
 		if("set_component_display_name")
 			var/nn = params["display_name"]
 			if(isnull(nn))
