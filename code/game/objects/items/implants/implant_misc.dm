@@ -1,3 +1,138 @@
+/obj/item/implant/superheavy
+	name = "superheavy actuator implant"
+	desc = "Миниатюрный привод меха для сверхтяжёлого тела."
+	var/next_use = 0
+
+/obj/item/implant/superheavy/can_be_implanted_in(mob/living/target)
+	if(!..() || !ishuman(target) || target.mob_weight != MOB_WEIGHT_HEAVY_SUPER)
+		return FALSE
+	return TRUE
+
+/obj/item/implant/superheavy/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+	if(!force && (istype(src, /obj/item/implant/superheavy/dash) || istype(src, /obj/item/implant/superheavy/leap)))
+		for(var/obj/item/implant/superheavy/module in target.implants)
+			if(istype(module, /obj/item/implant/superheavy/dash) || istype(module, /obj/item/implant/superheavy/leap))
+				return FALSE
+	return ..()
+
+/obj/item/implant/superheavy/activate()
+	if(QDELETED(imp_in) || !ishuman(imp_in) || imp_in.mob_weight != MOB_WEIGHT_HEAVY_SUPER)
+		return FALSE
+	if(imp_in.incapacitated() || imp_in.buckled || imp_in.throwing || !isturf(imp_in.loc))
+		return FALSE
+	if(world.time < next_use)
+		to_chat(imp_in, span_warning("Привод ещё перезаряжается."))
+		return FALSE
+	. = ..()
+	return TRUE
+
+/obj/item/implant/superheavy/emp_act(severity)
+	. = ..()
+	if(. & EMP_PROTECT_SELF)
+		return
+	next_use = max(next_use, world.time + SUPERHEAVY_MODULE_COOLDOWN)
+
+/obj/effect/temp_visual/ratvar/warp_marker/superheavy_leap
+	duration = SUPERHEAVY_LEAP_CHARGE + 1 SECONDS
+
+/obj/effect/temp_visual/ratvar/warp_marker/superheavy_leap/Initialize(mapload, mob/living/servant)
+	. = ..()
+	if(!QDELETED(src))
+		animate(src, alpha = 255, time = 1 SECONDS)
+
+/obj/item/implant/superheavy/dash
+	name = "superheavy dash implant"
+	desc = "Привод короткого рывка: до трёх клеток вперёд раз в 30 секунд. Не проходит сквозь стены и не позволяет топтать во время рывка."
+	icon_state = "superheavy_dash"
+
+/obj/item/implant/superheavy/dash/activate()
+	if(!..())
+		return FALSE
+	if(imp_in.pulling || imp_in.pulledby || !CHECK_MOBILITY(imp_in, MOBILITY_MOVE) || !imp_in.has_gravity())
+		return FALSE
+	var/turf/destination = get_ranged_target_turf(imp_in, imp_in.dir, SUPERHEAVY_DASH_RANGE)
+	// Без thrower: импульс обычного движения не удлиняет рывок.
+	if(!imp_in.safe_throw_at(destination, SUPERHEAVY_DASH_RANGE, 1, spin = FALSE, gentle = TRUE))
+		return FALSE
+	next_use = world.time + SUPERHEAVY_MODULE_COOLDOWN
+	to_chat(imp_in, span_notice("Привод бросает ваше тело вперёд!"))
+	return TRUE
+
+/obj/item/implant/superheavy/leap
+	name = "superheavy leap implant"
+	desc = "Привод прыжка для сверхтяжёлого тела. После двух секунд подготовки переносит до четырёх клеток вперёд; место посадки заметно заранее. Перезарядка — 45 секунд. Несовместим с приводом рывка."
+	icon_state = "superheavy_leap"
+
+/obj/item/implant/superheavy/leap/activate()
+	if(!..())
+		return FALSE
+	if(imp_in.pulling || imp_in.pulledby || !CHECK_MOBILITY(imp_in, MOBILITY_MOVE) || !imp_in.has_gravity())
+		return FALSE
+	var/mob/living/carbon/human/user = imp_in
+	var/turf/launch_turf = get_turf(user)
+	var/turf/landing_turf = launch_turf
+	for(var/step_number in 1 to SUPERHEAVY_LEAP_RANGE)
+		var/turf/next_turf = get_step(landing_turf, user.dir)
+		if(!next_turf || next_turf.density || !next_turf.Enter(user, landing_turf, TRUE))
+			break
+		landing_turf = next_turf
+	if(landing_turf == launch_turf)
+		return FALSE
+
+	var/obj/effect/temp_visual/ratvar/warp_marker/superheavy_leap/landing_marker = new(landing_turf, user)
+	landing_turf.visible_message(span_warning("[user] принимает низкую стойку; пол под [user] начинает дрожать!"))
+	if(!do_after(user, SUPERHEAVY_LEAP_CHARGE, user))
+		qdel(landing_marker)
+		return FALSE
+	if(QDELETED(src) || imp_in != user || !(src in user.implants) || user.incapacitated() || user.buckled || user.pulling || user.pulledby || !user.has_gravity() || get_turf(user) != launch_turf)
+		qdel(landing_marker)
+		return FALSE
+	if(QDELETED(landing_turf) || !isturf(landing_turf) || landing_turf.density || !landing_turf.Enter(user, launch_turf, TRUE))
+		qdel(landing_marker)
+		return FALSE
+	qdel(landing_marker)
+	user.visible_message(span_danger("[user] с грохотом прыгает вперёд!"), span_notice("Вы с грохотом прыгаете вперёд!"))
+	user.forceMove(landing_turf)
+	user.Immobilize(1 SECONDS)
+	user.DelayNextAction(1 SECONDS, flush = TRUE)
+	next_use = world.time + SUPERHEAVY_LEAP_COOLDOWN
+	return TRUE
+
+/obj/item/implant/superheavy/defense
+	name = "superheavy defense implant"
+	desc = "Адаптированный усилитель брони меха: +10 к защите от рукопашных ударов, пуль и лазеров на 5 секунд. Перезарядка — 30 секунд. Работает только в сверхтяжёлом теле."
+	icon_state = "superheavy_defense"
+	var/active_until = 0
+
+/obj/item/implant/superheavy/defense/activate()
+	if(!..())
+		return FALSE
+	active_until = world.time + SUPERHEAVY_DEFENSE_DURATION
+	next_use = world.time + SUPERHEAVY_MODULE_COOLDOWN
+	to_chat(imp_in, span_notice("Усилитель защиты включён на пять секунд."))
+	return TRUE
+
+/obj/item/implant/superheavy/defense/removed(mob/living/source, silent = FALSE, special = 0)
+	active_until = 0
+	return ..()
+
+/obj/item/implant/superheavy/defense/emp_act(severity)
+	. = ..()
+	if(!(. & EMP_PROTECT_SELF))
+		active_until = 0
+
+/obj/item/implanter/superheavy_dash
+	name = "Implanter (superheavy dash)"
+	imp_type = /obj/item/implant/superheavy/dash
+
+/obj/item/implanter/superheavy_leap
+	name = "Implanter (superheavy leap)"
+	imp_type = /obj/item/implant/superheavy/leap
+
+/obj/item/implanter/superheavy_defense
+	name = "Implanter (superheavy defense)"
+	imp_type = /obj/item/implant/superheavy/defense
+
 /obj/item/implant/weapons_auth
 	name = "firearms authentication implant"
 	desc = "Lets you shoot your guns."

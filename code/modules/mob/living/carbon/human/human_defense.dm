@@ -24,6 +24,7 @@
 	if(!d_type || !def_zone)
 		return FALSE
 	var/protection = 0
+	var/superheavy_bonus = 0
 	var/coverage_flags = zone2body_parts_covered_complicated(def_zone.get_clothing_zone()) | def_zone.body_part
 	var/list/body_parts = list(head, wear_mask, wear_suit, w_uniform, w_underwear, w_socks, w_shirt, back, gloves, wrists, shoes, belt, s_store, glasses, ears, ears_extra, wear_id, wear_neck) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor) //skyrat edit
 	body_parts += w_top
@@ -36,10 +37,19 @@
 				var/rating = C.armor.getRating(d_type)
 				if(isnum(rating))
 					protection += rating
+					if(C.superheavy_expanded && mob_weight == MOB_WEIGHT_HEAVY_SUPER && (d_type == MELEE || d_type == BULLET || d_type == LASER))
+						var/size_bonus = round(max(get_size(src) - 1, 0) * SUPERHEAVY_ARMOR_BONUS)
+						superheavy_bonus += min(size_bonus, SUPERHEAVY_ARMOR_MAX_BONUS)
 	if(physiology?.armor)
 		var/phys_rating = physiology.armor.getRating(d_type)
 		if(isnum(phys_rating))
 			protection += phys_rating
+	if(mob_weight == MOB_WEIGHT_HEAVY_SUPER && (d_type == MELEE || d_type == BULLET || d_type == LASER))
+		for(var/obj/item/implant/superheavy/defense/module in implants)
+			if(module.active_until > world.time)
+				superheavy_bonus += SUPERHEAVY_ARMOR_BONUS
+				break
+	protection += min(superheavy_bonus, SUPERHEAVY_ARMOR_MAX_BONUS)
 	return protection
 
 ///Get all the clothing on a specific body part

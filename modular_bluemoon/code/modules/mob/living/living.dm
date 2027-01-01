@@ -41,6 +41,7 @@
 			movespeed_override = MOB_WEIGHT_HEAVY_SUPER_FLOOR
 		else
 			movespeed_override = 0
+	update_equipment_speed_mods()
 
 /mob/living/proc/has_tentacles() // проверка на наличие тентаклей (для ебли)
 	return has_tentacles
