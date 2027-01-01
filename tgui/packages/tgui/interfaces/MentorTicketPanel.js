@@ -57,40 +57,44 @@ export const MentorTicketPanel = (props) => {
             <Stack vertical fill>
               <Stack.Item>
                 <Section fitted>
-                  <Tabs fluid>
-                    <Tabs.Tab
-                      selected={tab === 1}
-                      color="purple"
-                      icon="question-circle"
-                      rightSlot={
-                        active_count > 0 ? '(' + active_count + ')' : null
-                      }
-                      onClick={() => setTab(1)}
-                    >
-                      Актив.
-                    </Tabs.Tab>
-                    <Tabs.Tab
-                      selected={tab === 2}
-                      icon="times-circle"
-                      rightSlot={
-                        closed_count > 0 ? '(' + closed_count + ')' : null
-                      }
-                      onClick={() => setTab(2)}
-                    >
-                      Закр.
-                    </Tabs.Tab>
-                    <Tabs.Tab
-                      selected={tab === 3}
-                      color="green"
-                      icon="check-circle"
-                      rightSlot={
-                        resolved_count > 0 ? '(' + resolved_count + ')' : null
-                      }
-                      onClick={() => setTab(3)}
-                    >
-                      Реш.
-                    </Tabs.Tab>
-                  </Tabs>
+                  {data.can_view_history ? (
+                    <Tabs fluid>
+                      <Tabs.Tab
+                        selected={tab === 1}
+                        color="purple"
+                        icon="question-circle"
+                        rightSlot={
+                          active_count > 0 ? '(' + active_count + ')' : null
+                        }
+                        onClick={() => setTab(1)}
+                      >
+                        Актив.
+                      </Tabs.Tab>
+                      <Tabs.Tab
+                        selected={tab === 2}
+                        icon="times-circle"
+                        rightSlot={
+                          closed_count > 0 ? '(' + closed_count + ')' : null
+                        }
+                        onClick={() => setTab(2)}
+                      >
+                        Закр.
+                      </Tabs.Tab>
+                      <Tabs.Tab
+                        selected={tab === 3}
+                        color="green"
+                        icon="check-circle"
+                        rightSlot={
+                          resolved_count > 0 ? '(' + resolved_count + ')' : null
+                        }
+                        onClick={() => setTab(3)}
+                      >
+                        Реш.
+                      </Tabs.Tab>
+                    </Tabs>
+                  ) : (
+                    <Box p={1}>Активные обращения: {active_count}</Box>
+                  )}
                 </Section>
               </Stack.Item>
               <Stack.Item grow>
@@ -245,13 +249,13 @@ const TicketDetailPanel = (props) => {
   const pingTyping = () => {
     const now = Date.now();
     if (now - lastTypingPing > 2000) {
-      act('typing_start');
+      act('typing_start', { ref: ticket.ref });
       setLastTypingPing(now);
     }
   };
 
   const stopTyping = () => {
-    act('typing_stop');
+    act('typing_stop', { ref: ticket.ref });
     setLastTypingPing(0);
   };
 
@@ -259,7 +263,7 @@ const TicketDetailPanel = (props) => {
     const message = replyMessage.trim();
     if (!message) return;
     stopTyping();
-    act('send_reply', { message });
+    act('send_reply', { ref: ticket.ref, message });
     setReplyMessage('');
   };
 
@@ -361,14 +365,14 @@ const TicketDetailPanel = (props) => {
           </Flex>
         </Section>
       </Stack.Item>
-      {isActive && (
+      {isActive && !!ticket.can_finish && (
         <Stack.Item>
           <Section title="Действия">
             <Flex wrap="wrap" align="center">
-              <Button icon="check-circle" color="green" mr={0.5} onClick={() => act('resolve')}>
+              <Button icon="check-circle" color="green" mr={0.5} onClick={() => act('resolve', { ref: ticket.ref })}>
                 Решить
               </Button>
-              <Button icon="times" color="red" mr={0.5} onClick={() => act('close')}>
+              <Button icon="times" color="red" mr={0.5} onClick={() => act('close', { ref: ticket.ref })}>
                 Закрыть
               </Button>
             </Flex>
@@ -378,7 +382,7 @@ const TicketDetailPanel = (props) => {
       {!isActive && (
         <Stack.Item>
           <Section title="Действия">
-            <Button icon="undo" color="purple" onClick={() => act('reopen')}>
+            <Button icon="undo" color="purple" onClick={() => act('reopen', { ref: ticket.ref })}>
               Переоткрыть
             </Button>
           </Section>
@@ -433,7 +437,7 @@ const TicketDetailPanel = (props) => {
                 : 'печатают'}...
             </Box>
           )}
-          <Section title={'Ответить ' + (ticket.initiator_ckey || 'ckey')}>
+          <Section title={'Ответить ' + (ticket.initiator_ckey || 'игроку')}>
             <Flex>
               <Flex.Item grow>
                 <Input

@@ -128,6 +128,7 @@ GLOBAL_PROTECT(href_token)
 			to_chat(C, span_userdanger("Сборка переполнила таблицу процов: [length(GLOB.uncallable_verbs)] вербов игроки не вызовут (например, [GLOB.uncallable_verbs[1]]). Нужен откат ТМ или правка verb_id_order.dm, подробности в runtime.log."))
 
 		// mentor stuff
+		GLOB.mentors -= C
 		if(!C.mentor_datum)
 			C.mentor_datum_set(TRUE)
 		else if(C.dementored && CHECK_BITFIELD(owner.prefs.deadmin, DEADMIN_AUTODMENTOR))
@@ -139,8 +140,11 @@ GLOBAL_PROTECT(href_token)
 		return
 	if(owner)
 		// mentor stuff
-		if(owner.mentor_datum && !owner.dementored && CHECK_BITFIELD(owner.prefs.deadmin, DEADMIN_AUTODMENTOR))
-			owner.cmd_mentor_dementor()
+		if(owner.is_mentor() && owner.can_answer_mentor_tickets())
+			if(CHECK_BITFIELD(owner.prefs.deadmin, DEADMIN_AUTODMENTOR))
+				owner.cmd_mentor_dementor()
+			else
+				GLOB.mentors |= owner
 
 		GLOB.admins -= owner
 		owner.remove_admin_verbs()

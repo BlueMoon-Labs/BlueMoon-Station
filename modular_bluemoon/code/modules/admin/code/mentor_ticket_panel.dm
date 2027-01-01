@@ -15,38 +15,41 @@
 		ui.open()
 
 /datum/mentor_ticket_panel/ui_state(mob/user)
-	if(user?.client?.is_mentor())
+	if(user?.client?.can_answer_mentor_tickets())
 		return GLOB.always_state
 	return GLOB.admin_state
 
 /datum/mentor_ticket_panel/ui_data(mob/user)
-	. = list()
-	.["ckey"] = user?.ckey
-
+	. = list("tickets" = list())
+	var/client/viewer = user?.client
+	if(!viewer?.can_answer_mentor_tickets())
+		return
+	.["ckey"] = viewer.ckey
+	var/is_admin = check_rights_for(viewer, R_ADMIN)
+	.["can_view_history"] = is_admin
 	var/list/tickets_data = list()
-
-	if(GLOB.mentor_tickets)
-		for(var/datum/mentor_ticket/MT in GLOB.mentor_tickets.active_tickets)
-			tickets_data += list(serialize_ticket(MT))
-		for(var/datum/mentor_ticket/MT in GLOB.mentor_tickets.closed_tickets)
-			tickets_data += list(serialize_ticket(MT))
-		for(var/datum/mentor_ticket/MT in GLOB.mentor_tickets.resolved_tickets)
-			tickets_data += list(serialize_ticket(MT))
-
+	for(var/datum/mentor_ticket/ticket as anything in GLOB.mentor_tickets.active_tickets)
+		if(ticket.can_access(viewer))
+			tickets_data += list(serialize_ticket(ticket, is_admin))
+	.["active_count"] = length(tickets_data)
+	.["closed_count"] = 0
+	.["resolved_count"] = 0
+	if(is_admin)
+		for(var/datum/mentor_ticket/ticket as anything in GLOB.mentor_tickets.closed_tickets)
+			if(ticket.can_access(viewer))
+				tickets_data += list(serialize_ticket(ticket, TRUE))
+		.["closed_count"] = length(tickets_data) - .["active_count"]
+		for(var/datum/mentor_ticket/ticket as anything in GLOB.mentor_tickets.resolved_tickets)
+			if(ticket.can_access(viewer))
+				tickets_data += list(serialize_ticket(ticket, TRUE))
+		.["resolved_count"] = length(tickets_data) - .["active_count"] - .["closed_count"]
 	.["tickets"] = tickets_data
-
-	if(selected_ticket)
+	if(selected_ticket?.can_access(viewer))
 		.["selected_ticket_ref"] = REF(selected_ticket)
-	else
-		.["selected_ticket_ref"] = null
-
-	.["active_count"] = length(GLOB.mentor_tickets?.active_tickets)
-	.["closed_count"] = length(GLOB.mentor_tickets?.closed_tickets)
-	.["resolved_count"] = length(GLOB.mentor_tickets?.resolved_tickets)
 	.["selected_state"] = selected_state
 	.["time"] = world.time
 
-/datum/mentor_ticket_panel/proc/serialize_ticket(datum/mentor_ticket/MT)
+/datum/mentor_ticket_panel/proc/serialize_ticket(datum/mentor_ticket/MT, is_admin)
 	. = list()
 	.["ref"] = REF(MT)
 	.["id"] = MT.id
@@ -59,26 +62,19 @@
 	.["closed_at_text"] = MT.closed_at ? GAMETIMESTAMP("hh:mm:ss", MT.closed_at) : null
 	.["closed_ago_text"] = MT.closed_at ? DisplayTimeText(world.time - MT.closed_at) : null
 	.["close_reason"] = MT.close_reason
-	.["initiator_ckey"] = MT.initiator_ckey
-	.["initiator_key_name"] = MT.initiator_key_name
+	.["initiator_ckey"] = is_admin ? MT.initiator_ckey : null
+	.["initiator_key_name"] = is_admin ? MT.initiator_key_name : "Игрок"
+	.["can_finish"] = is_admin || (MT.handler && MT.last_responder == MT.handler)
 	.["has_initiator"] = !isnull(MT.initiator)
 	.["handler"] = MT.handler
 	var/list/typing = list()
 	for(var/typing_ckey in MT.typing_mentors)
 		if(world.time - MT.typing_mentors[typing_ckey] < 5 SECONDS)
-			typing += typing_ckey
+			typing += is_admin ? typing_ckey : "Ментор"
 		else
-			var/client/C = GLOB.directory[typing_ckey]
-			if(C?.reply_modal_open)
-				typing += typing_ckey
-			else
-				MT.typing_mentors -= typing_ckey
+			MT.typing_mentors -= typing_ckey
 	.["typing_admins"] = typing
 	.["initiator_typing"] = (MT.initiator_typing_time != null && world.time - MT.initiator_typing_time < 5 SECONDS)
-	if(!.["initiator_typing"] && MT.initiator_ckey)
-		var/client/C = GLOB.directory[MT.initiator_ckey]
-		if(C?.reply_modal_open)
-			.["initiator_typing"] = TRUE
 	.["interactions"] = MT._interactions.Copy()
 
 /datum/mentor_ticket_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -86,20 +82,24 @@
 	if(.)
 		return
 
-	if(!usr.client?.is_mentor())
+	var/client/viewer = usr?.client
+	if(!viewer?.can_answer_mentor_tickets())
 		return
-
+	if(action == "refresh")
+		return TRUE
+	if(action == "select_ticket")
+		var/ref = params["ref"]
+		if(!istext(ref))
+			return
+		var/datum/mentor_ticket/ticket = locate(ref)
+		selected_ticket = istype(ticket) && ticket.can_access(viewer) ? ticket : null
+		return TRUE
+	if(!selected_ticket?.can_access(viewer) || params["ref"] != REF(selected_ticket))
+		return TRUE
+	if(action in list("close", "resolve"))
+		if(!check_rights_for(viewer, R_ADMIN) && selected_ticket.last_responder != viewer.ckey)
+			return TRUE
 	switch(action)
-		if("select_ticket")
-			var/ref = params["ref"]
-			selected_ticket = locate(ref) in (GLOB.mentor_tickets?.active_tickets + GLOB.mentor_tickets?.closed_tickets + GLOB.mentor_tickets?.resolved_tickets)
-			if(!selected_ticket)
-				return TRUE
-			. = TRUE
-
-		if("refresh")
-			. = TRUE
-
 		if("send_reply")
 			if(!selected_ticket || selected_ticket.state != MENTOR_TICKET_ACTIVE)
 				return TRUE
@@ -110,11 +110,7 @@
 			if(!message)
 				return TRUE
 			message = copytext_char(message, 1, MAX_MESSAGE_LEN)
-			if(!selected_ticket.handler)
-				selected_ticket.handle_issue()
-			selected_ticket.typing_mentors -= usr.ckey
-			if(selected_ticket.initiator)
-				usr.client.cmd_mentor_pm(selected_ticket.initiator, message)
+			selected_ticket.reply(viewer, message)
 			. = TRUE
 
 		if("reopen")
@@ -136,7 +132,7 @@
 			. = TRUE
 
 		if("handle_issue")
-			if(!selected_ticket || selected_ticket.state != MENTOR_TICKET_ACTIVE)
+			if(!check_rights_for(viewer, R_ADMIN) || selected_ticket.state != MENTOR_TICKET_ACTIVE)
 				return TRUE
 			selected_ticket.handle_issue()
 			. = TRUE

@@ -14,13 +14,15 @@
 		return
 
 	if(msg)
-		msg = sanitize(copytext_char(msg, 1, MAX_MESSAGE_LEN))
-		if(!msg || !mob)
+		msg = trim(copytext_char(msg, 1, MAX_MESSAGE_LEN))
+		if(!msg || !mob || jobban_isbanned(mob, "ahelp"))
+			return
+		if(!mob || !prefs || (prefs.muted & MUTE_ADMINHELP) || GLOB.say_disabled)
 			return
 		if(GLOB.mentor_tickets?.CKey2Ticket(ckey))
 			to_chat(src, "<span class='warning'>У вас уже есть открытый ментор-тикет.</span>")
 			return
-		new /datum/mentor_ticket(msg, src, FALSE)
+		new /datum/mentor_ticket(msg, src)
 		return
 
 	if(prefs.muted & MUTE_ADMINHELP)

@@ -143,6 +143,9 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 		.["mob_scale"] = mobSize
 
 	var/resolved_ckey = resolve_mob_ban_ckey(targetMob)
+	if(resolved_ckey && check_rights_for(user.client, R_ADMIN) && SSplayer_ranks.mentor_controller)
+		.["mentor_rating"] = SSplayer_ranks.mentor_controller.rating_text(resolved_ckey)
+		.["mentor_blocked"] = !!SSplayer_ranks.mentor_controller.blocked[resolved_ckey]
 	if(targetMob.client)
 		targetClient = targetMob.client
 		.["client_ckey"] = targetClient.ckey
@@ -694,11 +697,8 @@ GLOBAL_LIST_INIT(pp_implants, init_pp_implants())
 				return
 			requesting_mind.do_edit_objectives_ambitions()
 
-		if("makementor")
-			admin.holder.makeMentor(ckey = targetMob.ckey)
-
-		if("removementor")
-			admin.holder.removeMentor(ckey = targetMob.ckey)
+		if("makementor", "removementor")
+			SSplayer_ranks.mentor_controller?.set_blocked(admin, resolve_mob_ban_ckey(targetMob), action == "removementor")
 
 		if ("traitor_panel")
 			admin.holder.show_traitor_panel(targetMob)

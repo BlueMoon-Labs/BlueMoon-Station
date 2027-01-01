@@ -23,7 +23,7 @@ GLOBAL_PROTECT(bluemoon_mentor_verbs)
 /client/proc/open_mentor_ticket_panel()
 	set category = "Mentor"
 	set name = "Mentor Ticket Panel"
-	if(!is_mentor())
+	if(!can_answer_mentor_tickets())
 		return
 	var/datum/mentor_ticket_panel/panel = new()
 	panel.ui_interact(usr)

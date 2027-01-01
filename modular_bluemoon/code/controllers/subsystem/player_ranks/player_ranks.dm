@@ -26,7 +26,7 @@ SUBSYSTEM_DEF(player_ranks)
 	if(IsAdminAdvancedProcCall())
 		return
 
-	load_mentors()
+	mentor_controller = new
 
 	return ..()
 
@@ -50,33 +50,7 @@ SUBSYSTEM_DEF(player_ranks)
 	if(!istype(user))
 		CRASH("Invalid user type provided to is_mentor(), expected 'client' and obtained '[user ? user.type : "null"]'.")
 
-	return user.is_mentor(admin_bypass)
-
-
-/// Handles loading mentors either via SQL or using the legacy system,
-/// based on configs.
-/datum/controller/subsystem/player_ranks/proc/load_mentors()
-	PROTECTED_PROC(TRUE)
-
-	if(IsAdminAdvancedProcCall())
-		return
-
-	mentor_controller = new
-
-	if(CONFIG_GET(flag/mentor_legacy_system))
-		mentor_controller.load_legacy()
-		return
-
-	if(!SSdbcore.Connect())
-		var/message = "Failed to connect to database in load_mentors(). Reverting to legacy system."
-		log_config(message)
-		log_game(message)
-		message_admins(message)
-		CONFIG_SET(flag/mentor_legacy_system, TRUE)
-		mentor_controller.load_legacy()
-		return
-
-	load_player_rank_sql(mentor_controller)
+	return user.can_answer_mentor_tickets() && (admin_bypass || (user in GLOB.mentors))
 
 /**
  * Handles populating the player rank from the database.
@@ -112,10 +86,9 @@ SUBSYSTEM_DEF(player_ranks)
 
 	rank_title = lowertext(rank_title)
 
-	// Can't make switch() statements with non-constant values.
-
+	// Менторство больше не выдаётся через SQL или список постоянных рангов.
 	if(rank_title == mentor_controller.rank_title)
-		return mentor_controller
+		return null
 
 	CRASH("Invalid player_rank_controller \"[rank_title || "*null*"]\" used in get_controller_for_group()!")
 
