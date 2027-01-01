@@ -52,6 +52,20 @@
 /obj/effect/timestop/magic
 	check_anti_magic = TRUE
 
+/obj/effect/timestop/sepia
+	duration = 5 SECONDS
+	check_anti_magic = TRUE
+
+// Взрыв не должен снять заморозку до обработки остальных целей на клетке.
+/obj/effect/timestop/sepia/ex_act(severity, target, origin)
+	return
+
+/obj/effect/timestop/sepia/wave_ex_act(power, datum/wave_explosion/explosion, dir)
+	return power
+
+/datum/movespeed_modifier/sepia_field
+	multiplicative_slowdown = 2
+
 /datum/proximity_monitor/advanced/timestop
 	name = "chronofield"
 	setup_field_turfs = TRUE
@@ -66,6 +80,7 @@
 	var/check_holy = FALSE
 
 	var/static/list/global_frozen_atoms = list()
+	var/list/slowed_mobs
 
 /datum/proximity_monitor/advanced/timestop/Destroy()
 	unfreeze_all()
@@ -79,11 +94,20 @@
 		return FALSE
 	if(ismob(A))
 		var/mob/M = A
+		if(HAS_TRAIT(M, TRAIT_TIME_STOP_IMMUNE))
+			return FALSE
 		if(M.anti_magic_check(check_anti_magic, check_holy))
+			if(LAZYFIND(slowed_mobs, M))
+				stop_slowing(M)
 			immune[A] = TRUE
-			return
+			return FALSE
 	var/frozen = TRUE
 	if(isliving(A))
+		if(istype(host, /obj/effect/timestop/sepia) && (HAS_TRAIT(A, TRAIT_HERETIC_ASCENDED) || astype(A, /mob/living/carbon/true_devil)?.ascended))
+			slow_mob(A)
+			return FALSE
+		if(LAZYFIND(slowed_mobs, A))
+			stop_slowing(A)
 		freeze_mob(A)
 	else if(istype(A, /obj/item/projectile))
 		freeze_projectile(A)
@@ -109,6 +133,8 @@
 	return TRUE
 
 /datum/proximity_monitor/advanced/timestop/proc/unfreeze_all()
+	for(var/mob/living/victim as anything in slowed_mobs)
+		stop_slowing(victim)
 	for(var/i in frozen_things)
 		unfreeze_atom(i)
 	for(var/T in frozen_turfs)
@@ -187,11 +213,37 @@
 /datum/proximity_monitor/advanced/timestop/proc/unfreeze_projectile(obj/item/projectile/P)
 	P.paused = FALSE
 
+/datum/proximity_monitor/advanced/timestop/proc/slow_mob(mob/living/victim)
+	if(LAZYFIND(slowed_mobs, victim))
+		return
+	LAZYADD(slowed_mobs, victim)
+	ADD_TRAIT(victim, TRAIT_SEPIA_SLOWED, REF(src))
+	victim.add_movespeed_modifier(/datum/movespeed_modifier/sepia_field)
+	RegisterSignal(victim, COMSIG_MOVABLE_MOVED, PROC_REF(on_slowed_move))
+	RegisterSignal(victim, list(COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_TIME_STOP_IMMUNE)), PROC_REF(stop_slowing))
+
+/datum/proximity_monitor/advanced/timestop/proc/on_slowed_move(mob/living/victim)
+	SIGNAL_HANDLER
+	if(!(victim.loc in field_turfs))
+		stop_slowing(victim)
+
+/datum/proximity_monitor/advanced/timestop/proc/stop_slowing(mob/living/victim)
+	SIGNAL_HANDLER
+	UnregisterSignal(victim, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_TIME_STOP_IMMUNE)))
+	LAZYREMOVE(slowed_mobs, victim)
+	REMOVE_TRAIT(victim, TRAIT_SEPIA_SLOWED, REF(src))
+	// Пересекающиеся поля дают одно замедление до выхода из последнего поля.
+	if(!QDELETED(victim) && !HAS_TRAIT(victim, TRAIT_SEPIA_SLOWED))
+		victim.remove_movespeed_modifier(/datum/movespeed_modifier/sepia_field)
+
 /datum/proximity_monitor/advanced/timestop/proc/freeze_mob(mob/living/L)
 	frozen_mobs += L
+	if(istype(host, /obj/effect/timestop/sepia))
+		ADD_TRAIT(L, TRAIT_SEPIA_FROZEN, TIMESTOP_TRAIT)
 	L.Stun(20, ignore_canstun = TRUE)
 	ADD_TRAIT(L, TRAIT_MUTE, TIMESTOP_TRAIT)
 	walk(L, 0) //stops them mid pathing even if they're stunimmune
+	RegisterSignal(L, SIGNAL_TRAIT(TRAIT_TIME_STOP_IMMUNE), PROC_REF(unfreeze_atom))
 	RegisterSignal(L, COMSIG_LIVING_DEATH, PROC_REF(on_frozen_death))
 	RegisterSignal(L, COMSIG_MOB_LOGIN, PROC_REF(on_frozen_login))
 	RegisterSignal(L, COMSIG_MOB_STATCHANGE, PROC_REF(on_frozen_stat_change))
@@ -213,8 +265,9 @@
 
 /datum/proximity_monitor/advanced/timestop/proc/unfreeze_mob(mob/living/L)
 	L.AdjustStun(-20, ignore_canstun = TRUE)
+	REMOVE_TRAIT(L, TRAIT_SEPIA_FROZEN, TIMESTOP_TRAIT)
 	REMOVE_TRAIT(L, TRAIT_MUTE, TIMESTOP_TRAIT)
-	UnregisterSignal(L, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGIN, COMSIG_MOB_STATCHANGE))
+	UnregisterSignal(L, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGIN, COMSIG_MOB_STATCHANGE, SIGNAL_TRAIT(TRAIT_TIME_STOP_IMMUNE)))
 	restore_live_world(L)
 	frozen_mobs -= L
 	if(isanimal(L))

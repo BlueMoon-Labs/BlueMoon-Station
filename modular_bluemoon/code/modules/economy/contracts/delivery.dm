@@ -66,7 +66,7 @@
 		return FALSE
 	return !completed && !is_expired() && !refuses_bought(thing) && bounty.applies_to(thing)
 
-/// Купленное не засчитывается, кроме тары, которую заказ ценит за то, что в неё вложил игрок.
+// Купленное не засчитывается, кроме исключений конкретного баунти: дробовиков и тары с содержимым игрока.
 /datum/econ_contract/delivery/proc/refuses_bought(atom/movable/thing)
 	return thing.econ_imported && !bounty.econ_accepts_bought(thing)
 
@@ -139,7 +139,7 @@
 				.++
 				break
 
-/// Купленную вещь заказ берёт, только если ему нужна не она, а то, что в неё вложил игрок: наполненный презерватив, свой коктейль в стакане из автомата.
+// По умолчанию покупки не принимаются; отдельные баунти разрешают их или проверяют содержимое тары.
 /datum/bounty/proc/econ_accepts_bought(atom/movable/thing)
 	return FALSE
 

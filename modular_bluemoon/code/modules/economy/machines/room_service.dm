@@ -784,6 +784,8 @@ GLOBAL_DATUM_INIT(room_service, /datum/room_service, new)
 	var/obj/machinery/room_service_panel/panel = locate() in src
 	if(!panel)
 		var/datum/map_template/hilbertshotel/template = parentSphere.getMapTemplate(roomType)
+		if(!template.spawn_room_service_panel)
+			return null
 		var/turf/landing = locate(reservation.bottom_left_coords[1] + template.landingZoneRelativeX, reservation.bottom_left_coords[2] + template.landingZoneRelativeY, reservation.bottom_left_coords[3])
 		if(!landing || get_area(landing) != src)
 			return null

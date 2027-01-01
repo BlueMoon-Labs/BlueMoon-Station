@@ -191,6 +191,9 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 			heads |= head_category[1]
 
 	var/latejoin_mode = (mode == JOB_MENU_LATEJOIN)
+	var/quirk_balance
+	if(prefs && CONFIG_GET(flag/roundstart_traits) && length(SSquirks?.quirks))
+		quirk_balance = prefs.quirk_balance()
 
 	if(latejoin_mode)
 		for(var/datum/job/prioritized_job in SSjob.prioritized_jobs.Copy())
@@ -223,7 +226,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 				// Вакансии которые ваще не доступны скрываем
 				if(!istype(J) || J.IsJobUnavailable(job_datum.title, TRUE) != JOB_AVAILABLE)
 					continue
-			jobs += list(build_job_entry(job_datum, user, heads))
+			jobs += list(build_job_entry(job_datum, user, heads, quirk_balance))
 
 		var/department_type = head_job.exp_type_department
 		var/vacancy_dept = latejoin_mode ? director_dept_of_job(category[1]) : null
@@ -236,7 +239,7 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 		))
 
 /// строка профессии
-/datum/job_menu/proc/build_job_entry(datum/job/job_datum, mob/user, list/heads)
+/datum/job_menu/proc/build_job_entry(datum/job/job_datum, mob/user, list/heads, quirk_balance)
 	var/list/entry = list(
 		"title" = job_datum.title,
 		"command" = (job_datum.title in GLOB.command_positions),
@@ -250,6 +253,8 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 		if(prefs.alt_titles_preferences[job_datum.title])
 			display_title = prefs.alt_titles_preferences[job_datum.title]
 		entry["displayTitle"] = display_title
+		if(!isnull(quirk_balance) && length(job_datum.blacklisted_quirks))
+			entry["quirkRestrictions"] = SSquirks.job_quirk_restrictions(prefs.all_quirks, job_datum.blacklisted_quirks, quirk_balance)
 
 	if(length(job_datum.alt_titles))
 		entry["hasAltTitles"] = TRUE

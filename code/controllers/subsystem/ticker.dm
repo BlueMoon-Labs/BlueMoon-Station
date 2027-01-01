@@ -91,6 +91,13 @@ SUBSYSTEM_DEF(ticker)
 
 	// BLUEMOON ADD END
 
+	// Общий экранный отсчёт ближайшего запланированного перезапуска.
+	var/atom/movable/screen/text/reboot_countdown/reboot_countdown
+
+/datum/controller/subsystem/ticker/Destroy()
+	QDEL_NULL(reboot_countdown)
+	return ..()
+
 /// Reject even an on/off cycle that restored the boolean while a dialog was open.
 /datum/controller/subsystem/ticker/proc/round_end_delay_current(expected_delay, expected_revision)
 	return delay_end == expected_delay && delay_end_revision == expected_revision
@@ -885,17 +892,27 @@ SUBSYSTEM_DEF(ticker)
 
 	var/skip_delay = check_rights()
 	if(delay_end && !skip_delay)
-		to_chat(world, "<span class='boldwarning'>An admin has delayed the round end.</span>")
+		to_chat(world, span_boldwarning("Администратор отложил конец раунда."))
 		return
 
-	to_chat(world, "<span class='boldannounce'>Rebooting World in [DisplayTimeText(delay)]. [reason]</span>")
+	to_chat(world, span_boldannounce("Сервер перезапустится через [DisplayTimeText(delay)]. [reason]"))
+
+	if(!reboot_countdown)
+		reboot_countdown = new(null, null, src)
+	var/atom/movable/screen/text/reboot_countdown/countdown = reboot_countdown
+	var/list/reboot_request = list("reboot_at" = world.time + delay, "skip_delay" = skip_delay)
+	countdown.reboot_requests += list(reboot_request)
+	countdown.update_countdown()
 
 	var/start_wait = world.time
 	UNTIL(round_end_sound_sent || (world.time - start_wait) > (delay * 2))	//don't wait forever
 	sleep(delay - (world.time - start_wait))
 
 	if(delay_end && !skip_delay)
-		to_chat(world, "<span class='boldannounce'>Reboot was cancelled by an admin.</span>")
+		if(!QDELETED(countdown))
+			countdown.reboot_requests -= list(reboot_request)
+			countdown.update_countdown()
+		to_chat(world, span_boldannounce("Администратор отменил перезапуск сервера."))
 		return
 	if(end_string)
 		end_state = end_string

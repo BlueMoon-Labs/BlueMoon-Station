@@ -1189,6 +1189,9 @@ GLOBAL_LIST_INIT(forge_sword_sheath_types, typecacheof(list(
 /obj/item/clothing/shoes/forge/ui_action_click(mob/user, actiontype)
 	if(!bhop_enabled || !isliving(user) || jumping)
 		return FALSE
+	if(isspaceturf(get_turf(user)))
+		to_chat(user, span_warning("В открытом космосе не от чего оттолкнуться."))
+		return FALSE
 	if(recharging_time > world.time)
 		to_chat(user, span_warning("Встроенный ускоритель ботинок ещё перезаряжается."))
 		return FALSE

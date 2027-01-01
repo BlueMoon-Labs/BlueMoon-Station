@@ -382,17 +382,17 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 		return deny(request, user) ? "Заявка №[uid] отклонена." : "Заявка №[uid] не отклонена."
 	return approve(request, user) ? "Заявка №[uid] одобрена, заказ ушёл в снабжение[request.cargo_topup ? ", недостающие [request.cargo_topup] кр. доплатил бюджет снабжения" : ""]." : order_refusal(request.pack, request, user)
 
-/// Сколько излишка снабжения доплатит отделу к закупке за price: вся недостача, если её хватает в излишке снабжения и она не больше surplus_topup_max_share% цены; иначе 0.
+// Бюджет снабжения покрывает всю недостачу, если в нём достаточно денег.
 /datum/economy_department/proc/surplus_topup_for(price)
 	var/shortfall = price - max(account.account_balance, 0)
-	if(id == ACCOUNT_CAR || shortfall <= 0 || shortfall > round(price * SSeconomy.settings.surplus_topup_max_share / 100))
+	if(id == ACCOUNT_CAR || shortfall <= 0)
 		return 0
-	return econ_cargo_surplus() >= shortfall ? shortfall : 0
+	return econ_cargo_topup_available() >= shortfall ? shortfall : 0
 
-/// Свободный излишек снабжения сверх его порога: из него доплачиваются закупки других отделов.
-/proc/econ_cargo_surplus()
+// На доплату доступен бюджет снабжения, а не только излишек сверх порога.
+/proc/econ_cargo_topup_available()
 	var/datum/economy_department/cargo = SSeconomy.get_department(ACCOUNT_CAR)
-	return cargo ? cargo.budget_surplus() : 0
+	return max(cargo?.account.account_balance || 0, 0)
 
 /// Почему заказ пака за бюджет не прошёл.
 /datum/economy_department/proc/order_refusal(datum/supply_pack/pack, datum/econ_request/request, mob/living/user)
@@ -402,7 +402,7 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 	if(account.account_balance < price && request && cargo_tops_up(request, user))
 		return "В бюджете отдела [account.account_balance] кр. из [price], а в бюджете снабжения нет недостающих [request_shortfall(request)] кр."
 	if(account.account_balance < price)
-		return "В бюджете не хватает денег: \"[pack.name]\" стоит [price] кр.[id == ACCOUNT_CAR ? "" : " Излишек снабжения доплачивает до [SSeconomy.settings.surplus_topup_max_share]% цены, сейчас свободно [econ_cargo_surplus()] кр."]"
+		return "В бюджете не хватает денег: \"[pack.name]\" стоит [price] кр.[id == ACCOUNT_CAR ? "" : " Бюджет снабжения покрывает всю недостачу, сейчас доступно [econ_cargo_topup_available()] кр."]"
 	return "Заказ не оформлен."
 
 /// Заявки отделу с окна снабжения: ответ произносит speaker, о ждущих решения слышит канал отдела через radio.
@@ -535,8 +535,8 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 			qdel(request)
 
 /// automatic - без решения человека: такой заказ не трогает деньги, отложенные на долги и следующую зарплату сотрудникам, а начальство получает строку на карту с отменой.
-/datum/economy_department/proc/approve(datum/econ_request/request, mob/living/user, automatic = FALSE)
-	if(!(request in requests) || request.status != ECON_REQUEST_PENDING || (!automatic && !can_decide(request, user)))
+/datum/economy_department/proc/approve(datum/econ_request/request, mob/living/user, automatic = FALSE, allow_staff = FALSE)
+	if(!(request in requests) || request.status != ECON_REQUEST_PENDING || (!automatic && !can_decide(request, user, allow_staff)))
 		return FALSE
 	if(automatic && !keeps_wage_reserve(request.pack))
 		return FALSE
@@ -560,7 +560,7 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 	order.econ_request_uid = request.uid
 	order.requester_account_id = request.requester_account_id
 	request.status = ECON_REQUEST_APPROVED
-	var/by_whom = automatic || by_manager ? "" : (isAI(user) ? " ИИ" : " снабжением")
+	var/by_whom = automatic || by_manager ? "" : (isAI(user) ? " ИИ" : (allow_staff ? " сотрудником станции" : " снабжением"))
 	log_econ("Заявка [request.uid] отдела [name] одобрена[by_whom]: [automatic ? "автоматически" : key_name(user)]")
 	request.notify_requester("Заявка на \"[request.pack.name]\" одобрена[by_whom] и ушла в снабжение[topup ? ", недостающие [topup] кр. доплатил бюджет снабжения" : ""].")
 	if(topup)
@@ -570,17 +570,17 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 	econ_trim_resolved(requests)
 	return TRUE
 
-/datum/economy_department/proc/deny(datum/econ_request/request, mob/living/user)
-	if(!(request in requests) || request.status != ECON_REQUEST_PENDING || !can_decide(request, user))
+/datum/economy_department/proc/deny(datum/econ_request/request, mob/living/user, allow_staff = FALSE)
+	if(!(request in requests) || request.status != ECON_REQUEST_PENDING || !can_decide(request, user, allow_staff))
 		return FALSE
 	request.status = ECON_REQUEST_DENIED
 	log_econ("[key_name(user)] отклонил заявку [request.uid] отдела [name]")
-	request.notify_requester("Заявка на \"[request.pack.name]\" отклонена[can_manage(user) ? "" : (isAI(user) ? " ИИ" : " снабжением")].")
+	request.notify_requester("Заявка на \"[request.pack.name]\" отклонена[can_manage(user) ? "" : (isAI(user) ? " ИИ" : (allow_staff ? " сотрудником станции" : " снабжением"))].")
 	econ_trim_resolved(requests)
 	return TRUE
 
 /// Заказ из каталога или пачки скупки для отдела за счёт бюджета: деньги списываются сразу, заказ встаёт в очередь снабжения предоплаченным. Возвращает заказ или FALSE.
-/// surplus_topup - решение человека или ИИ: недостающее до цены доплачивает излишек снабжения (surplus_topup_for).
+// surplus_topup - решение человека или ИИ: недостающее доплачивает бюджет снабжения.
 /datum/economy_department/proc/order_pack(datum/supply_pack/pack, mob/living/user, reason, automatic = FALSE, surplus_topup = FALSE)
 	if(!pack || !(econ_bundle_department(pack) == id || (pack in catalog())) || (!automatic && !can_manage(user)) || econ_pack_unavailable(pack))
 		return FALSE
@@ -614,7 +614,7 @@ GLOBAL_VAR_INIT(econ_department_packs_count, 0)
 		clear_saving_goal(ordered = TRUE)
 	log_econ("[user ? key_name(user) : "Автоодобрение"]: заказ [pack.name] для [name] за [price] кр.")
 	if(topup)
-		log_econ("Излишек снабжения доплатил [topup] кр. к закупке [pack.name] отдела [name]")
+		log_econ("Бюджет снабжения доплатил [topup] кр. к закупке [pack.name] отдела [name]")
 	if(id != ACCOUNT_CAR && COOLDOWN_FINISHED(src, supply_notice_cooldown))
 		COOLDOWN_START(src, supply_notice_cooldown, ECON_CARGO_REQUEST_RADIO_COOLDOWN)
 		paperwork_radio("Отдел \"[name]\" оплатил заказ: [pack.name], в корзине снабжения.", RADIO_CHANNEL_SUPPLY)

@@ -58,6 +58,7 @@ GLOBAL_LIST_INIT(vore_addon_options, list(
 	"TURBO MODE",
 	"Leave Remains",
 	"Absorbed Prey Can Devour",
+	"Digest Bones"
 ))
 
 /// Доступные жидкости для нутра

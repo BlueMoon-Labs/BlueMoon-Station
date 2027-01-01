@@ -707,12 +707,7 @@
 
 	// Delete the digested mob
 	if(("Leave Remains" in mode_addons) && !(M.vore_flags & NO_REMAINS))
-		var/remain_path = /obj/effect/decal/remains/human
-		if(iscyborg(M))
-			remain_path = /obj/effect/decal/remains/robot
-		else if(!ishuman(M))
-			remain_path = /obj/effect/decal/remains/xeno
-		new remain_path(owner ? owner.loc : get_turf(src))
+		handle_remains_leaving(M)
 	qdel(M)
 
 	//Update owner

@@ -66,3 +66,63 @@
 
 /obj/item/organ/cyberimp/leg/single_test
 	occupies_both_legs = FALSE
+
+// CI: усиленные лодыжки не запускают рывок в космосе, в том числе от ЭМИ; с пола рывок сохраняется.
+/datum/unit_test/fortified_ankles_no_space_launch/Run()
+	var/turf/start_floor = run_loc_floor_bottom_left
+	var/turf/start_space = run_loc_floor_top_right.ChangeTurf(/turf/open/space)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, start_space)
+	var/obj/item/organ/cyberimp/leg/ankles/implant = allocate(/obj/item/organ/cyberimp/leg/ankles)
+	implant.Insert(user)
+	implant.ui_action_click(user)
+	TEST_ASSERT_NULL(user.throwing, "Усиленные лодыжки оттолкнулись от космоса")
+	TEST_ASSERT_EQUAL(user.loc, start_space, "Рывок лодыжек переместил персонажа в космосе")
+	TEST_ASSERT_EQUAL(implant.recharging_time, 0, "Отказ рывка в космосе запустил перезарядку")
+	implant.emp_self_activate(80)
+	TEST_ASSERT_NULL(user.throwing, "ЭМИ позволил лодыжкам оттолкнуться от космоса")
+	TEST_ASSERT_EQUAL(implant.recharging_time, 0, "Самоактивация в космосе запустила перезарядку")
+	user.forceMove(start_floor)
+	user.setDir(EAST)
+	implant.ui_action_click(user)
+	TEST_ASSERT(implant.recharging_time > world.time, "Усиленные лодыжки перестали работать с пола")
+	TEST_ASSERT(user.throwing || user.loc != start_floor, "Лодыжки не запустили рывок с пола")
+	user.throwing?.finalize(FALSE)
+
+// CI: все варианты джамп-бутсов требуют некосмический тайл для старта, но работают с пола.
+/datum/unit_test/jump_boots_no_space_launch/Run()
+	var/turf/start_floor = run_loc_floor_bottom_left
+	var/turf/start_space = run_loc_floor_top_right.ChangeTurf(/turf/open/space)
+	for(var/boots_type in typesof(/obj/item/clothing/shoes/bhop))
+		var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, start_space)
+		var/obj/item/clothing/shoes/bhop/boots = allocate(boots_type, user)
+		TEST_ASSERT(user.equip_to_slot_if_possible(boots, ITEM_SLOT_FEET), "Не удалось надеть [boots_type]")
+		boots.ui_action_click(user)
+		TEST_ASSERT_NULL(user.throwing, "[boots_type] оттолкнулись от космоса")
+		TEST_ASSERT_EQUAL(user.loc, start_space, "[boots_type] переместили персонажа в космосе")
+		TEST_ASSERT_EQUAL(boots.recharging_time, 0, "Отказ [boots_type] в космосе запустил перезарядку")
+		user.forceMove(start_floor)
+		user.setDir(EAST)
+		boots.ui_action_click(user)
+		TEST_ASSERT(boots.recharging_time > world.time, "[boots_type] перестали работать с пола")
+		TEST_ASSERT(user.throwing || user.loc != start_floor, "[boots_type] не запустили рывок с пола")
+		user.throwing?.finalize(FALSE)
+		qdel(user)
+
+// CI: перековка джамп-бутсов не возвращает возможность оттолкнуться от космоса.
+/datum/unit_test/forged_jump_boots_no_space_launch/Run()
+	var/turf/start_floor = run_loc_floor_bottom_left
+	var/turf/start_space = run_loc_floor_top_right.ChangeTurf(/turf/open/space)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, start_space)
+	var/obj/item/clothing/shoes/bhop/source_boots = allocate(/obj/item/clothing/shoes/bhop)
+	var/obj/item/clothing/shoes/forge/boots = allocate(/obj/item/clothing/shoes/forge, user)
+	boots.configure(source = source_boots)
+	TEST_ASSERT(boots.bhop_enabled, "Перековка не перенесла ускоритель джамп-бутсов")
+	TEST_ASSERT(user.equip_to_slot_if_possible(boots, ITEM_SLOT_FEET), "Не удалось надеть перекованные джамп-бутсы")
+	boots.ui_action_click(user)
+	TEST_ASSERT_NULL(user.throwing, "Перекованные джамп-бутсы оттолкнулись от космоса")
+	TEST_ASSERT_EQUAL(boots.recharging_time, 0, "Отказ перекованных ботинок запустил перезарядку")
+	user.forceMove(start_floor)
+	user.setDir(EAST)
+	TEST_ASSERT(boots.ui_action_click(user), "Перекованные джамп-бутсы перестали работать с пола")
+	TEST_ASSERT(user.throwing || user.loc != start_floor, "Перекованные джамп-бутсы не запустили рывок с пола")
+	user.throwing?.finalize(FALSE)

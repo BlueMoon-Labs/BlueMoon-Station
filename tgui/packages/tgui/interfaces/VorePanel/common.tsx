@@ -252,12 +252,14 @@ export const VORE_TYPE_RU: Record<string, string> = {
 export const ADDON_RU: Record<string, string> = {
   'TURBO MODE': 'Турбо',
   'Leave Remains': 'Оставлять останки',
+  'Digest Bones': 'Переваривать кости',
   'Absorbed Prey Can Devour': 'Поглощённые могут есть',
 };
 
 export const ADDON_TIP: Record<string, string> = {
   'TURBO MODE': 'Переваривание идёт в 6 раз быстрее.',
   'Leave Remains': 'После переваривания остаются останки.',
+  'Digest Bones': 'В режиме переваривания вещей кости будут перевариваться.',
   'Absorbed Prey Can Devour': 'Поглощённая добыча может есть других.',
 };
 

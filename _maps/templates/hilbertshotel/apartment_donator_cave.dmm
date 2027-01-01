@@ -2036,7 +2036,6 @@
 /turf/open/floor/carpet/black,
 /area/hilbertshotel)
 "XJ" = (
-/obj/structure/falsewall/wood,
 /turf/open/floor/plating/cobblestone/alleyway,
 /area/hilbertshotel)
 "XN" = (
@@ -2387,12 +2386,12 @@ CX
 QU
 WE
 zg
-Gm
-Gm
-Gm
-Gm
-Gm
-Gm
+GM
+GM
+GM
+GM
+GM
+GM
 Fw
 XX
 cM
@@ -2420,7 +2419,7 @@ uy
 CX
 QU
 IA
-Gm
+GM
 XJ
 xE
 Bd
@@ -2454,7 +2453,7 @@ CX
 OJ
 QU
 hV
-Gm
+GM
 OQ
 Zf
 oh
@@ -2488,7 +2487,7 @@ CX
 CX
 QU
 kn
-Gm
+GM
 DW
 gg
 gg
@@ -2522,7 +2521,7 @@ CX
 CX
 QU
 QL
-Gm
+GM
 Gm
 oS
 Ko
@@ -2556,7 +2555,7 @@ CX
 uY
 QU
 kn
-Gm
+GM
 WM
 pb
 De
@@ -2590,7 +2589,7 @@ CX
 CX
 QU
 Mz
-Gm
+GM
 PG
 Ck
 DI
@@ -2828,14 +2827,14 @@ CX
 CX
 QU
 Ar
-Gm
+GM
 Py
 Pm
 Ob
 fV
 qO
 xg
-Gm
+GM
 KE
 ON
 ly
@@ -2862,14 +2861,14 @@ CX
 CX
 od
 pf
-Gm
-Gm
+GM
+GM
 Bn
 Uj
 ay
 Ol
-Gm
-Gm
+GM
+GM
 ST
 HV
 HV

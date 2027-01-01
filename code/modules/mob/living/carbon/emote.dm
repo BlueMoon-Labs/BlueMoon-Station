@@ -119,8 +119,11 @@
 	message_param = "даёт сигнал для %t своими пальцами."
 
 /datum/emote/sound/human/carbon/tail
+	name = "tail"
 	key = "tail"
+	key_third_person = ""
 	message = "начинает двигать своим хвостом."
+	parent_type = /datum/emote/sound/human/carbon/human/wag
 
 /datum/emote/sound/human/carbon/tailslap
 	name = "Tail Slap"

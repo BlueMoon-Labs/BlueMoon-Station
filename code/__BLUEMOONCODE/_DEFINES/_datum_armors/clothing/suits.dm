@@ -94,7 +94,7 @@
 	bullet = 70
 	laser = 40
 	energy = 40
-	bomb = 80
+	bomb = 50
 	bio = 80
 	rad = 80
 	fire = 70
