@@ -59,8 +59,13 @@
 	name = /obj/item/toy/plush/bm/shark::name
 	icon_state = /obj/item/toy/plush/bm/shark::icon_state
 	// Записываем все подтипы в рескины
-	for(var/sub_type in subtypesof(/obj/item/toy/plush/bm/shark) - type)
-		unique_reskin[sub_type:name] = list("name" = sub_type:name, RESKIN_ICON_STATE = sub_type:icon_state)
+	for(var/obj/item/toy/plush/bm/shark/shark_type as anything in subtypesof(/obj/item/toy/plush/bm/shark) - type)
+		unique_reskin[initial(shark_type.name)] = list(
+			"name" = initial(shark_type.name),
+			"desc" = initial(shark_type.desc),
+			"normal_desc" = initial(shark_type.desc),
+			RESKIN_ICON_STATE = initial(shark_type.icon_state),
+		)
 
 	return ..()
 
