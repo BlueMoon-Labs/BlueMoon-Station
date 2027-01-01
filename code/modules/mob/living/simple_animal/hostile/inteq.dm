@@ -12,7 +12,6 @@
 /mob/living/simple_animal/hostile/inteq
 	name = "InteQ Operative"
 	desc = "Смерть Nanotrasen и Синдикату!"
-	gold_core_spawnable = HOSTILE_SPAWN
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "syndicate"
 	icon_living = "syndicate"
@@ -81,8 +80,8 @@
 	icon_living = "syndicate_knife"
 	loot = list(/obj/effect/gibspawner/human)
 	random_loot = list(
-		/obj/item/inteq_sledgehammer = 1,
-		/obj/item/broken/inteq_sledgehammer = 44,
+		/obj/item/inteq_sledgehammer = 5,
+		/obj/item/broken/inteq_sledgehammer = 40,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
 		/obj/item/clothing/suit/armor/inteq = 5,
@@ -105,8 +104,8 @@
 	speed = 1
 	spacewalk = TRUE
 	random_loot = list(
-		/obj/item/inteq_sledgehammer = 1,
-		/obj/item/broken/inteq_sledgehammer = 44,
+		/obj/item/inteq_sledgehammer = 5,
+		/obj/item/broken/inteq_sledgehammer = 40,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
 		/obj/item/clothing/head/helmet/space/syndicate/inteq = 5,
@@ -125,8 +124,8 @@
 	maxHealth = 250
 	health = 250
 	random_loot = list(
-		/obj/item/inteq_sledgehammer = 1,
-		/obj/item/broken/inteq_sledgehammer = 44,
+		/obj/item/inteq_sledgehammer = 5,
+		/obj/item/broken/inteq_sledgehammer = 40,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
 		/obj/item/clothing/suit/space/hardsuit/syndi/elite/inteq = 5,
@@ -147,6 +146,7 @@
 	status_flags = 0
 	var/obj/effect/light_emitter/red_energy_sword/sord
 	random_loot = list(
+		/obj/item/dualsaber = 1,
 		/obj/item/broken/dualsaber = 15,
 		/obj/item/melee/transforming/energy/sword/saber = 5,
 		/obj/item/broken/energy_sword = 40,
@@ -182,6 +182,7 @@
 	speed = 1
 	spacewalk = TRUE
 	random_loot = list(
+		/obj/item/dualsaber = 1,
 		/obj/item/broken/dualsaber = 15,
 		/obj/item/melee/transforming/energy/sword/saber = 5,
 		/obj/item/broken/energy_sword = 40,
@@ -208,6 +209,7 @@
 	maxHealth = 250
 	health = 250
 	random_loot = list(
+		/obj/item/dualsaber = 1,
 		/obj/item/broken/dualsaber = 15,
 		/obj/item/melee/transforming/energy/sword/saber = 5,
 		/obj/item/broken/energy_sword = 20,
@@ -295,7 +297,8 @@
 	casingtype = /obj/item/ammo_casing/c45/lethal
 	projectilesound = 'sound/weapons/gunshot_smg.ogg'
 	random_loot = list(
-		/obj/item/broken/c20r = 35,
+		/obj/item/gun/ballistic/automatic/c20r = 5,
+		/obj/item/broken/c20r = 30,
 		/obj/item/ammo_box/magazine/smgm45 = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
@@ -320,7 +323,8 @@
 	speed = 1
 	spacewalk = TRUE
 	random_loot = list(
-		/obj/item/broken/c20r = 35,
+		/obj/item/gun/ballistic/automatic/c20r = 5,
+		/obj/item/broken/c20r = 30,
 		/obj/item/ammo_box/magazine/smgm45 = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
@@ -340,7 +344,8 @@
 	maxHealth = 250
 	health = 250
 	random_loot = list(
-		/obj/item/broken/c20r = 15,
+		/obj/item/gun/ballistic/automatic/c20r = 5,
+		/obj/item/broken/c20r = 10,
 		/obj/item/ammo_box/magazine/smgm45 = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
@@ -357,7 +362,8 @@
 	icon_living = "syndicate_shotgun"
 	casingtype = /obj/item/ammo_casing/shotgun/buckshot //buckshot (up to 72.5 brute) fired in a two-round burst
 	random_loot = list(
-		/obj/item/broken/bulldog = 35,
+		/obj/item/gun/ballistic/automatic/shotgun/bulldog = 5,
+		/obj/item/broken/bulldog = 30,
 		/obj/item/ammo_box/magazine/m12g = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
@@ -377,7 +383,8 @@
 	speed = 1
 	spacewalk = TRUE
 	random_loot = list(
-		/obj/item/broken/bulldog = 35,
+		/obj/item/gun/ballistic/automatic/shotgun/bulldog = 5,
+		/obj/item/broken/bulldog = 30,
 		/obj/item/ammo_box/magazine/m12g = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,
@@ -397,7 +404,8 @@
 	maxHealth = 250
 	health = 250
 	random_loot = list(
-		/obj/item/broken/bulldog = 15,
+		/obj/item/gun/ballistic/automatic/shotgun/bulldog = 5,
+		/obj/item/broken/bulldog = 10,
 		/obj/item/ammo_box/magazine/m12g = 10,
 		/obj/item/clothing/under/inteq = 15,
 		/obj/item/clothing/mask/gas/inteq = 10,

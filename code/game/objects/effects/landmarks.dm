@@ -232,7 +232,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	icon_state = "Research Director"
 
 /obj/effect/landmark/start/expeditor
-	name = "Vanguard Operative"
+	name = "Expeditor"
 	icon_state = "Research Director"
 
 /obj/effect/landmark/start/geneticist

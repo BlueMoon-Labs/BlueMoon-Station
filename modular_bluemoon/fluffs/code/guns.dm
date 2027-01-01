@@ -927,7 +927,7 @@ DONATE_ITEM_TOOLTIP_PARENT_HIGHRISK(/obj/item/gun/energy/e_gun/hos/Anabel)
 	name = "Anabel Kit"
 	desc = "A modkit for making a Miniature Energy Gun into Anabel."
 	product = /obj/item/gun/energy/e_gun/hos/Anabel
-	fromitem = list(/obj/item/gun/energy/e_gun/mini)
+	fromitem = list(/obj/item/gun/energy/e_gun/mini, /obj/item/gun/energy/e_gun/mini/expeditor)
 
 ////////////////////////////////////////////////////////////////////////////////////////
 

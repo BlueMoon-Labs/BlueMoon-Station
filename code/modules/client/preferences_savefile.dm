@@ -160,13 +160,13 @@
 		sound_toggles |= SOUND_BUTTONS
 
 	if(current_version < 83) // Переносим часики экспедиторов
-		var/playtime_summ = (exp["Expeditor"] || 0) + (exp["Vanguard operative"] || 0)
+		var/playtime_summ = (exp["Expeditor"] || 0) + (exp["Expeditor"] || 0)
 
 		if(playtime_summ > 0)
-			exp["Vanguard Operative"] = (exp["Vanguard Operative"] || 0) + playtime_summ
+			exp["Expeditor"] = (exp["Expeditor"] || 0) + playtime_summ
 
 		exp -= "Expeditor"
-		exp -= "Vanguard operative"
+		exp -= "Expeditor"
 
 	// уже включённая антаг-роль поднимает порог согласия, так что HK-47 его не меняет
 	if(current_version < 85 && antag_opt_in_prefs_force_minimum(src) && !(ROLE_HK47 in be_special))

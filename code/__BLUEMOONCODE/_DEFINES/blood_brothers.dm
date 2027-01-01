@@ -138,7 +138,7 @@
 #define TRAIT_BLOOD_OATH_SEVERED "blood_oath_severed"
 
 /// Должности, недоступные братьям: раскрывается в list(...) рулсетов и GLOB.brother_protected_roles
-#define BROTHER_PROTECTED_ROLE_NAMES "Vanguard Operative", "NanoTrasen Representative", "Internal Affairs Agent", "Security Officer", "Blueshield", "Peacekeeper", "Brig Physician", "Warden", "Detective", "Head of Security", "Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director"
+#define BROTHER_PROTECTED_ROLE_NAMES "Expeditor", "NanoTrasen Representative", "Internal Affairs Agent", "Security Officer", "Blueshield", "Peacekeeper", "Brig Physician", "Warden", "Detective", "Head of Security", "Bridge Officer", "Captain", "Head of Personnel", "Quartermaster", "Chief Engineer", "Chief Medical Officer", "Research Director"
 
 /// Отправляется команде братьев: (new_tier, old_tier)
 #define COMSIG_BROTHER_TEAM_TIER_CHANGED "brother_team_tier_changed"

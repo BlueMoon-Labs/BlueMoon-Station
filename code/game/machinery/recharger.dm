@@ -25,7 +25,6 @@
 		/obj/item/ammo_casing/mws_batt,
 		/obj/item/ammo_box/magazine/mws_mag,
 		/obj/item/electrostaff,
-		/obj/item/melee/tomahawk,
 		/obj/item/gun/ballistic/automatic/magrifle,
 		/obj/item/paicard))
 
@@ -168,7 +167,7 @@
 		if(istype(charging, /obj/item/ammo_box/magazine/recharge))
 			var/obj/item/ammo_box/magazine/recharge/R = charging
 			if(R.add_charged_rounds(1))
-				use_power(1000 * recharge_coeff)
+				use_power(200 * recharge_coeff)
 				using_power = TRUE
 			update_appearance()
 			return

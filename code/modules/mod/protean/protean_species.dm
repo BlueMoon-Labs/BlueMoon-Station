@@ -54,7 +54,7 @@
 		"Scientist" = "research",
 		"Geneticist" = "research",
 		"Roboticist" = "research",
-		"Vanguard Operative" = "vanguard",
+		"Expeditor" = "vanguard",
 		"Cargo Technician" = "loader",
 		"Shaft Miner" = "mining",
 	)

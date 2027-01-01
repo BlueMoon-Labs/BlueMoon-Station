@@ -456,18 +456,18 @@
 		}
 	},
 	"_maps/RuinGeneration/49x47_autism.dmm": {
-		"smartfridges_in_walls": {
-			"/obj/machinery/smartfridge/chemistry/preloaded": 2
+		"dmm_parse": {
+			"": 1
 		}
 	},
 	"_maps/RuinGeneration/69x45_charliestation.dmm": {
-		"barricade_stacking": {
-			"/obj/structure/barricade/wooden": 1
+		"dmm_parse": {
+			"": 1
 		}
 	},
 	"_maps/RuinGeneration/9x9_chemlab.dmm": {
-		"smartfridges_in_walls": {
-			"/obj/machinery/smartfridge/chemistry/preloaded": 1
+		"dmm_parse": {
+			"": 1
 		}
 	},
 	"_maps/archive/IceTaxi/Smexistation/IcemoonUnderground_Above_Splurt.dmm": {
@@ -1265,8 +1265,8 @@
 		}
 	},
 	"_maps/shuttles/exploration_shuttle.dmm": {
-		"docking_port_varedits": {
-			"/obj/docking_port/mobile": 3
+		"dmm_parse": {
+			"": 1
 		}
 	},
 	"_maps/shuttles/ferry_base.dmm": {

@@ -178,9 +178,6 @@
 /obj/item/card/emag/empty
 	uses = 0
 
-/obj/item/card/emag/oneuse
-	uses = 1
-
 /obj/item/emagrecharge
 	name = "electromagnet charging device"
 	desc = "Небольшой аккумулятор двумя лениво воткнутыми штырями. Похоже, она нужна для заряжения небольших батарей в электромагнитных устройствах и, к несчастью, без возможности нормальной зарядки."
@@ -227,7 +224,6 @@
 	var/id_type_name = "Identification Card"
 	var/mining_points = 0 //For redeeming at mining equipment vendors
 	var/mining_points_total = 0 //Для отслеживания рабты шахтёров
-	var/contraband_points = 0 //BLUEMOON ADD - for BountyVend
 	var/list/access = list()
 	var/registered_name = null // The name registered_name on the card
 	var/assignment = null
