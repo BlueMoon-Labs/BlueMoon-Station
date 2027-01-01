@@ -635,6 +635,36 @@
 	emote_cooldown = 5 SECONDS
 	emote_pitch_variance = FALSE
 
+/datum/emote/sound/human/amogus
+	name = "Among Us Impostor"
+	key = "amogus"
+	key_third_person = "amogus"
+	message = "издаёт подозрительный звук."
+	message_mime = "подозрительно оглядывается."
+	sound = 'modular_bluemoon/sound/emotes/among_us_impostor.ogg'
+	emote_cooldown = 6 SECONDS
+	emote_pitch_variance = FALSE
+
+/datum/emote/sound/human/amogus/get_sound(mob/living/user)
+	if(user.mind?.miming)
+		return null
+	return ..()
+
+/datum/emote/sound/human/amogus_cursed
+	name = "Cursed Among Us"
+	key = "amogus_cursed"
+	key_third_person = "amogus_cursed"
+	message = "издаёт жуткий подозрительный звук."
+	message_mime = "зловеще и подозрительно оглядывается."
+	sound = 'modular_bluemoon/sound/emotes/among_us_cursed.ogg'
+	emote_cooldown = 6 SECONDS
+	emote_pitch_variance = FALSE
+
+/datum/emote/sound/human/amogus_cursed/get_sound(mob/living/user)
+	if(user.mind?.miming)
+		return null
+	return ..()
+
 /*
  * XENO EMOTES START
  */
