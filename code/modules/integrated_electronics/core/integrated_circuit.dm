@@ -172,6 +172,12 @@ a creative player the means to solve many problems.  Circuits are held inside an
 	return
 
 /obj/item/integrated_circuit/interact(mob/user)
+	if(user?.client?.prefs?.ie_classic_circuit_ui)
+		if(assembly)
+			assembly.ie_legacy_ui_interact(user, src)
+		else
+			ie_legacy_ui_interact_chip(user)
+		return
 	ui_interact(user)
 
 /obj/item/integrated_circuit/ui_interact(mob/user, datum/tgui/ui)
@@ -193,6 +199,14 @@ a creative player the means to solve many problems.  Circuits are held inside an
 	if(..())
 		return TRUE
 
+	if(href_list["ie_ui_mode"] == "tgui")
+		if(!usr.client?.prefs)
+			return
+		usr.client.prefs.ie_classic_circuit_ui = FALSE
+		usr << browse(null, "window=scannernew")
+		ui_interact(usr)
+		return
+
 	var/update = TRUE
 	var/update_to_assembly = FALSE
 
@@ -200,6 +214,8 @@ a creative player the means to solve many problems.  Circuits are held inside an
 
 	if(href_list["rename"])
 		rename_component(usr)
+		if(QDELETED(src) || !check_interactivity(usr))
+			return
 		if(assembly)
 			assembly.add_allowed_scanner(usr.ckey)
 
@@ -232,6 +248,9 @@ a creative player the means to solve many problems.  Circuits are held inside an
 	if(href_list["return"])
 		update_to_assembly = TRUE
 
+
+	if(QDELETED(src) || !check_interactivity(usr))
+		return
 
 	if(update)
 		if(assembly && update_to_assembly)

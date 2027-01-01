@@ -3111,6 +3111,7 @@
 #include "code\modules\integrated_electronics\_defines.dm"
 #include "code\modules\integrated_electronics\core\analyzer.dm"
 #include "code\modules\integrated_electronics\core\assemblies.dm"
+#include "code\modules\integrated_electronics\core\assembly_legacy_ui.dm"
 #include "code\modules\integrated_electronics\core\assembly_tgui.dm"
 #include "code\modules\integrated_electronics\core\debugger.dm"
 #include "code\modules\integrated_electronics\core\detailer.dm"
