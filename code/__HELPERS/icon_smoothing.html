@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>code/__HELPERS/icon_smoothing.dm - Space Station 13</title></head><body><header><a href="index.html">Space Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>code/__HELPERS/icon_smoothing.dm <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/140de9e9a946c346381522e2a6cd8df193624d26/code/__HELPERS/icon_smoothing.dm"><img src="git.png" width="16" height="16" title="code/__HELPERS/icon_smoothing.dm"></a></h1><table class="summary" cellspacing="0"><tr><th>/proc/<a href="global.html#proc/build_smooth_corner_table">build_smooth_corner_table</a></th><td>Плоская таблица строк углов для всех 2048 комбинаций битов N_*:
+четыре строки на вариант (NW, NE, SW, SE). cardinal_smooth вызывается
+сотни тысяч раз, поэтому комбинации считаются один раз.</td></tr><tr><th>/proc/<a href="global.html#proc/get_smooth_canwith_data">get_smooth_canwith_data</a></th><td>Таблица «тип -&gt; позиция в canSmoothWith» для быстрого поиска цели
+сглаживания. Ключ кэша — тип источника (не список: список в роли
+ассоциативного ключа в BYOND неожиданно дорог). У турфов canSmoothWith —
+отдельный список на инстанс, поэтому сравнение ссылки на список не
+срабатывало и таблица пересобиралась на каждый турф; содержимое задаётся
+типом, так что достаточно проверить тип и длину списка.</td></tr></table></main><footer>tgstation.dme <a href="https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/140de9e9a946c346381522e2a6cd8df193624d26">140de9e</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.12.0</a></footer></body></html>
