@@ -122,6 +122,8 @@
 	/// does this limb have replacement capability, despite probably not being robotic?
 	// see code\modules\surgery\limb_augmentation.dm, or code\game\machinery\limbgrower.dm
 	var/forcereplace = FALSE
+	// Прозрачность сохраняется при отделении и пересадке конечности; null оставляет исходный спрайт.
+	var/slime_alpha
 
 /obj/item/bodypart/New()
 	. = ..()
@@ -754,12 +756,18 @@
 		return
 
 	vox_body_dye = null // Bluemoon ADD
+	slime_alpha = null
 	if(!animal_origin)
 		var/mob/living/carbon/human/H = C
 		if(H.dna?.species)
 			color_src = FALSE
 
 			var/datum/species/S = H.dna.species
+			if(isjellyperson(H))
+				var/datum/species/jelly/slime_species = S
+				slime_species.update_slime_transparency(H.dna.features)
+				if(!isnull(sanitize_slime_transparency(H.dna.features["slime_transparency"])))
+					slime_alpha = slime_species.hair_alpha
 			base_bp_icon = S?.icon_limbs || DEFAULT_BODYPART_ICON
 			species_id = S.mutant_bodyparts["limbs_id"]
 			species_flags_list = H.dna.species.species_traits
@@ -1174,7 +1182,27 @@
 		second_limb.icon_state = "[original_state]_behind"
 		second_limb.color = limb.color
 
+	if(!isnull(slime_alpha) && is_organic_limb())
+		apply_slime_transparency(limb)
+		if(second_limb)
+			apply_slime_transparency(second_limb)
+		for(var/image/part as anything in aux)
+			apply_slime_transparency(part)
+
 	. += get_bodypart_overlay_images()
+
+// Меняем только пиксели тела: одежда, импланты и вложенные маркинги не получают повторный множитель alpha.
+/obj/item/bodypart/proc/apply_slime_transparency(image/part)
+	var/static/list/translucent_icons = list()
+	var/cache_key = "[part.icon]|[part.icon_state]|[slime_alpha]"
+	var/icon/translucent_icon = translucent_icons[cache_key]
+	if(!translucent_icon)
+		translucent_icon = icon(part.icon, part.icon_state)
+		translucent_icon.ChangeOpacity(255)
+		translucent_icon.ChangeOpacity(slime_alpha / 255)
+		translucent_icons[cache_key] = translucent_icon
+	part.icon = translucent_icon
+	part.icon_state = ""
 
 /obj/item/bodypart/deconstruct(disassembled = TRUE)
 	drop_organs()

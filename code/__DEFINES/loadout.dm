@@ -111,6 +111,12 @@
 #define MODIFICATIONS_CHAR_TAB	7
 #define INNATE_CHAR_TAB 8
 #define INNATE_NAGA_TAIL "naga_tail"
+#define SPECIES_FEATURE_SLIME_FORM "slime_form"
+#define SPECIES_FEATURE_SLIME_REGROWTH "slime_regrowth"
+#define SPECIES_FEATURE_SLIME_WATER "slime_water"
+#define SPECIES_FEATURE_SLIME_WASHING "slime_washing"
+#define SPECIES_FEATURE_SLIME_GPS "slime_gps"
+#define SPECIES_FEATURE_VOX_GRIP "vox_grip"
 #define TRAIT_NAGA_ANATOMY "naga_anatomy"
 #define TRAIT_NAGA_LOCOMOTION "naga_locomotion"
 #define NAGA_TAIL_COVERAGE (CHEST | GROIN)

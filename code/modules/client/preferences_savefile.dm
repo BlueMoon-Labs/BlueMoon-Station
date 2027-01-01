@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	97
+#define SAVEFILE_VERSION_MAX	98
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -598,6 +598,11 @@
 		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
+
+	if(current_version < 98)
+		// Возвращаем временный ID из разделения стартовых слаймов к совместимому ID обычного вида.
+		if((S || document) && PLAYER_SAVE_VALUE(S, document, "species") == "slimepeople")
+			pref_species = new /datum/species/jelly/roundstartslime
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -2107,6 +2112,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "all_quirks", all_quirks)
 	READ_PLAYER_SAVE(S, document, "innate_features", innate_features)
 	sanitize_innate_features()
+	READ_PLAYER_SAVE(S, document, "species_features", features["species_features"])
+	features["species_features"] = sanitize_species_features(features["species_features"])
 
 	READ_PLAYER_SAVE(S, document, "language", language)
 
@@ -2230,6 +2237,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
 	READ_PLAYER_SAVE(S, document, "feature_slime_independent_hair", features["slime_independent_hair"])
 	features["slime_independent_hair"] = isnull(features["slime_independent_hair"]) ? TRUE : (features["slime_independent_hair"] ? TRUE : FALSE)
+	READ_PLAYER_SAVE(S, document, "feature_slime_transparency", features["slime_transparency"])
+	features["slime_transparency"] = sanitize_slime_transparency(features["slime_transparency"])
 	// Barks
 	READ_PLAYER_SAVE(S, document, "bark_id", bark_id)
 	READ_PLAYER_SAVE(S, document, "bark_speed", bark_speed)
@@ -3159,6 +3168,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	WRITE_PLAYER_SAVE(S, document, "feature_neckfire_color", features["neckfire_color"])
 	WRITE_PLAYER_SAVE(S, document, "feature_puddle_slime_fea", features["puddle_slime_fea"])
 	WRITE_PLAYER_SAVE(S, document, "feature_slime_independent_hair", !!features["slime_independent_hair"])
+	WRITE_PLAYER_SAVE(S, document, "feature_slime_transparency", sanitize_slime_transparency(features["slime_transparency"]))
 
 	WRITE_PLAYER_SAVE(S, document, "alt_titles_preferences", alt_titles_preferences)
 
@@ -3219,6 +3229,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	//Quirks
 	WRITE_PLAYER_SAVE(S, document, "all_quirks"			, all_quirks)
 	WRITE_PLAYER_SAVE(S, document, "innate_features", innate_features)
+	WRITE_PLAYER_SAVE(S, document, "species_features", sanitize_species_features(features["species_features"]))
 	//SKYRAT ADDITION - additional language
 	WRITE_PLAYER_SAVE(S, document, "language"			, language)
 	//

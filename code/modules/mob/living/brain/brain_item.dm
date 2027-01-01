@@ -354,7 +354,7 @@
 
 /obj/item/organ/brain/slime
 	name = "slime nucleus"
-	desc = "A slimey membranous mass from a slimeperson."
+	desc = "Студенистая мембрана, окружающая ядро слайма."
 	icon_state = "brain-s"
 
 /obj/item/organ/brain/proc/check_for_repair(obj/item/item, mob/user)

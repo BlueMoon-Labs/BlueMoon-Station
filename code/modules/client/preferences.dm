@@ -1499,6 +1499,7 @@ GLOBAL_LIST_INIT(body_mod_implants, list(
 		save_character()
 
 	character.dna.features = features.Copy()
+	character.dna.features["species_features"] = sanitize_species_features(features["species_features"])
 	var/can_draw = hair_paint_allowed(parent)
 	character.dna.features["mam_body_markings"] = appearance_paint_copy_markings(features["mam_body_markings"], include_paint = can_draw)
 	if(!can_draw)

@@ -86,11 +86,15 @@
 		parts += part
 	return parts
 
-// Ботинки остаются свёрнутыми у персонажей без обувного слота.
+// Несовместимые с анатомией части остаются свёрнутыми и не мешают включить костюм.
 /obj/item/mod/control/proc/get_deployable_parts()
 	var/list/parts = get_mod_parts(include_cell = FALSE)
 	if(wearer && HAS_TRAIT(wearer, TRAIT_NAGA_ANATOMY))
 		parts -= get_boots()
+	if(ishuman(wearer))
+		var/mob/living/carbon/human/human = wearer
+		if(human.dna?.species?.species_feature_enabled(SPECIES_FEATURE_VOX_GRIP, human.dna.features))
+			parts -= get_gauntlets()
 	return parts
 
 //Проверяет, надет ли этот элемент одежды, а так же включён ли МОД

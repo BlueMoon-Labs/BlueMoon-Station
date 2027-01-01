@@ -121,6 +121,14 @@
 
 //Форсим стандартные цвета, кривые ноги и морду.
 /datum/species/mammal/vox/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
+	// Ограничение слота задаётся до родителя, чтобы уже надетые перчатки тоже снимались.
+	var/list/default_no_equip = initial(no_equip)
+	var/list/default_traits = initial(inherent_traits)
+	no_equip = default_no_equip.Copy()
+	inherent_traits = default_traits.Copy()
+	if(species_feature_enabled(SPECIES_FEATURE_VOX_GRIP, C.dna.features))
+		no_equip |= ITEM_SLOT_GLOVES
+		inherent_traits |= TRAIT_STRONG_GRABBER
 	C.dna.features["mam_tail"] = resolve_vox_tail_style(C.dna.features["mam_tail"]) // Bluemoon EDIT
 	if(C.dna.features["legs"] != "Digitigrade")
 		C.dna.features["legs"] = "Digitigrade"

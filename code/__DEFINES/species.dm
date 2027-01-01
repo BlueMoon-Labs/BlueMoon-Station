@@ -1,6 +1,10 @@
 
 // Species ID Defines ---------------------------
 
+// Диапазон косметической прозрачности тела слайма в процентах.
+#define SLIME_TRANSPARENCY_MIN 0
+#define SLIME_TRANSPARENCY_MAX 100
+
 #define SPECIES_ABDUCTOR			"abductor"
 #define SPECIES_ANDROID				"android"
 #define SPECIES_MAMMAL				"mammal"

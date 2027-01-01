@@ -1,3 +1,6 @@
+// Ксенобиология выдаёт виды с особыми механиками, а стартовый вид остаётся в редакторе.
+GLOBAL_LIST_INIT(slime_transformation_species, subtypesof(/datum/species/jelly) - typesof(/datum/species/jelly/roundstartslime))
+
 /datum/species/jelly
 	// Entirely alien beings that seem to be made entirely out of gel. They have three eyes and a skeleton visible within them.
 	name = "Xenobiological Jelly Entity"
@@ -76,31 +79,56 @@
 	..()
 
 /datum/species/jelly/on_species_gain(mob/living/carbon/C, datum/species/old_species)
+	update_slime_transparency(C.dna.features)
+	var/customizable = istype(src, /datum/species/jelly/roundstartslime)
+	if(customizable)
+		var/list/default_traits = initial(inherent_traits)
+		inherent_traits = default_traits.Copy()
+		if(!species_feature_enabled(SPECIES_FEATURE_SLIME_WATER, C.dna.features))
+			inherent_traits -= TRAIT_HYDROPHILIC
 	..()
 	C.AddElement(/datum/element/soft_landing)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
 		remove_slime_actions(H)
-		H.grant_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH), ABILITY_SOURCE_SPECIES)
-		H.set_ability_property(INNATE_ABILITY_LIMB_REGROWTH, PROPERTY_LIMB_REGROWTH_USAGE_TYPE, REGROWTH_USES_BLOOD)
-		alter_form = new
-		alter_form.Grant(H)
-		slime_washing = new
-		slime_washing.Grant(H)
-		slime_hydrophobia = new
-		slime_hydrophobia.Grant(H)
-		core_signal = new
-		core_signal.Grant(H)
+		if(!customizable || species_feature_enabled(SPECIES_FEATURE_SLIME_FORM, C.dna.features))
+			H.grant_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM), ABILITY_SOURCE_SPECIES)
+			alter_form = new
+			alter_form.Grant(H)
+		if(!customizable || species_feature_enabled(SPECIES_FEATURE_SLIME_REGROWTH, C.dna.features))
+			H.grant_ability_from_source(list(INNATE_ABILITY_LIMB_REGROWTH), ABILITY_SOURCE_SPECIES)
+			H.set_ability_property(INNATE_ABILITY_LIMB_REGROWTH, PROPERTY_LIMB_REGROWTH_USAGE_TYPE, REGROWTH_USES_BLOOD)
+		if(ispath(mutant_brain, /obj/item/organ/brain/slime))
+			if(!customizable || species_feature_enabled(SPECIES_FEATURE_SLIME_WASHING, C.dna.features))
+				slime_washing = new
+				slime_washing.Grant(H)
+			if(!customizable || species_feature_enabled(SPECIES_FEATURE_SLIME_WATER, C.dna.features))
+				slime_hydrophobia = new
+				slime_hydrophobia.Grant(H)
+			if(!customizable || species_feature_enabled(SPECIES_FEATURE_SLIME_GPS, C.dna.features))
+				core_signal = new
+				core_signal.Grant(H)
 		var/independent_hair = C.dna?.features["slime_independent_hair"]
 		hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
 	C.faction |= "slime"
 
 /datum/species/jelly/handle_body(mob/living/carbon/human/H)
+	update_slime_transparency(H.dna.features)
 	. = ..()
 	//update blood color to body color
 	exotic_blood_color = "#" + H.dna.features["mcolor"]
 	var/independent_hair = H.dna.features["slime_independent_hair"]
 	hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
+
+// null сохраняет исходную прозрачность пикселей и волос для старых персонажей.
+/proc/sanitize_slime_transparency(value)
+	if(!isnum(value))
+		return null
+	return round(clamp(value, SLIME_TRANSPARENCY_MIN, SLIME_TRANSPARENCY_MAX))
+
+/datum/species/jelly/proc/update_slime_transparency(list/features)
+	var/transparency = sanitize_slime_transparency(features["slime_transparency"])
+	hair_alpha = isnull(transparency) ? initial(hair_alpha) : round(255 * (1 - transparency / 100))
 
 #define SLIME_JELLY_REGEN_RATE 1.5
 #define SLIME_JELLY_REGEN_RATE_EMPTY 2.5
@@ -150,6 +178,8 @@
 
 /datum/species/jelly/spec_life(mob/living/carbon/human/H)
 	. = ..()
+	if(!(TRAIT_HYDROPHILIC in inherent_traits))
+		return
 	var/wetness = H.wet_stacks
 	if(H.has_status_effect(/datum/status_effect/shower_wet))
 		wetness = max(wetness, 6)
