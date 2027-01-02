@@ -87,6 +87,30 @@
 	for(var/i in 1 to 10)
 		new /obj/item/reagent_containers/pill/peen_pop(src)
 
+/obj/item/storage/pill_bottle/testicle_enlargement
+	name = "testicle enlargement pills"
+	desc = "Баночка с десятью пилюлями Satyr extract для увеличения яичек."
+
+/obj/item/storage/pill_bottle/testicle_enlargement/PopulateContents()
+	for(var/i in 1 to 10)
+		new /obj/item/reagent_containers/pill/testicle_enlargement(src)
+
+/obj/item/storage/pill_bottle/testicle_reduction
+	name = "testicle reduction pills"
+	desc = "Баночка с десятью пилюлями Satyr restraint для уменьшения яичек."
+
+/obj/item/storage/pill_bottle/testicle_reduction/PopulateContents()
+	for(var/i in 1 to 10)
+		new /obj/item/reagent_containers/pill/testicle_reduction(src)
+
+/obj/item/storage/pill_bottle/testicle_recovery
+	name = "testicle recovery pills"
+	desc = "Баночка с десятью пилюлями Satyr vitality для постоянного ускорения восстановления содержимого яичек."
+
+/obj/item/storage/pill_bottle/testicle_recovery/PopulateContents()
+	for(var/i in 1 to 10)
+		new /obj/item/reagent_containers/pill/testicle_recovery(src)
+
 /obj/item/storage/pill_bottle/PEsmaller
 	name = "penis reduction pills"
 	desc = "You want penis reduction pills?"

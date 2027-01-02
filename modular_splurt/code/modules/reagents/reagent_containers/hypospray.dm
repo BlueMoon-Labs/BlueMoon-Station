@@ -44,6 +44,35 @@
 	amount_per_transfer_from_this = 30
 	list_reagents = list(/datum/reagent/fermi/penis_enlarger = 30)
 
+/obj/item/reagent_containers/hypospray/medipen/testiclegrowth
+	name = "Satyr extract autoinjector"
+	desc = "Медипен с 30 единицами Satyr extract для увеличения яичек."
+	icon = 'modular_splurt/icons/obj/syringe.dmi'
+	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
+	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
+	icon_state = "incupen"
+	item_state = "incupen"
+	volume = 30
+	amount_per_transfer_from_this = 30
+	list_reagents = list(/datum/reagent/fermi/testicle_enlarger = 30)
+
+/obj/item/reagent_containers/hypospray/medipen/himbo
+	name = "Himbofication medipen"
+	desc = "Медипен для увеличения пениса и яичек с постоянным ускорением восстановления содержимого яичек. Содержит по 30 единиц Incubus draft, Satyr extract и Satyr vitality."
+	icon = 'modular_splurt/icons/obj/syringe.dmi'
+	lefthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_lefthand.dmi'
+	righthand_file = 'modular_splurt/icons/mob/inhands/equipment/medical_righthand.dmi'
+	icon_state = "incupen"
+	item_state = "incupen"
+	reagent_flags = NO_REACT
+	volume = 90
+	amount_per_transfer_from_this = 120
+	list_reagents = list(
+		/datum/reagent/fermi/penis_enlarger = 60,
+		/datum/reagent/fermi/testicle_enlarger = 30,
+		/datum/reagent/fermi/testicle_recovery = 30
+	)
+
 /obj/item/reagent_containers/hypospray/medipen/buttgrowth
 	name = "Denbu Tincture autoinjector"
 	desc = "Also known as \"Emergency cozy beanbags deployer\"."

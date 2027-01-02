@@ -20,6 +20,8 @@
 	/// -1 means the first access starts with a filled reservoir.
 	var/stored_fluid = -1
 	var/last_fluid_update = 0
+	// Постоянное усиление восстановления сохраняется за органом после выведения реагента.
+	var/recovery_multiplier = 1
 	masturbation_verb = "massage"
 	layer_index = TESTICLES_LAYER_INDEX
 
@@ -144,7 +146,7 @@
 	var/elapsed = max(0, world.time - last_fluid_update)
 	last_fluid_update = world.time
 	if(elapsed && owner && owner.stat != DEAD && (genital_flags & GENITAL_FUID_PRODUCTION))
-		stored_fluid += max(0, fluid_rate * fluid_mult) * elapsed / (10 SECONDS)
+		stored_fluid += max(0, fluid_rate * fluid_mult * recovery_multiplier) * elapsed / (10 SECONDS)
 	stored_fluid = clamp(stored_fluid, 0, max(0, fluid_max_volume))
 
 /obj/item/organ/genital/testicles/get_fluid()
