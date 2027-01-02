@@ -65,6 +65,70 @@
 	TEST_ASSERT_EQUAL(length(pruned), 1, "Проверка перед выдачей оставляет только активного: [length(pruned)]")
 	TEST_ASSERT(active in pruned, "Активный игрок проходит проверку перед выдачей")
 
+// Аватары, носители и мирные гост-роли битрана не получают станционные мидраунд-роли.
+/datum/unit_test/midround_pick_filters_skip_afk/bitrunning/Run()
+	var/mob/living/carbon/human/candidate = make_candidate()
+	var/datum/game_mode/dynamic/test_mode = allocate(/datum/game_mode/dynamic)
+	test_mode.current_players[CURRENT_LIVING_PLAYERS] = list(candidate)
+	var/datum/dynamic_ruleset/midround/test_afk_filter/rule = allocate(/datum/dynamic_ruleset/midround/test_afk_filter)
+	rule.mode = test_mode
+	var/datum/dynamic_ruleset/midround/crew_conversion/heretic/heretic_rule = allocate(/datum/dynamic_ruleset/midround/crew_conversion/heretic)
+	var/datum/dynamic_ruleset/midround/autotraitor/traitor_rule = allocate(/datum/dynamic_ruleset/midround/autotraitor)
+	candidate.mock_client.prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
+	var/area/candidate_area = get_area(candidate)
+	var/saved_area_flags = candidate_area.area_flags
+	var/saved_role = candidate.mind.assigned_role
+
+	for(var/scenario in list(TRAIT_TEMPORARY_BODY, TRAIT_MIND_TEMPORARILY_GONE, VIRTUAL_AREA))
+		rule.trim_candidates()
+		var/picked_before = candidate in rule.living_players
+		if(scenario == VIRTUAL_AREA)
+			candidate_area.area_flags |= VIRTUAL_AREA
+			candidate.mind.assigned_role = "Virtual Beach Bum"
+		else
+			ADD_TRAIT(candidate, scenario, TRAIT_SOURCE_UNIT_TESTS)
+
+		var/picked_inside
+		var/pruned_inside
+		var/converted_inside
+		var/traitor_granted
+		try
+			rule.trim_candidates()
+			picked_inside = candidate in rule.living_players
+			rule.living_players = list(candidate)
+			rule.prune_stale_living_players()
+			pruned_inside = candidate in rule.living_players
+			converted_inside = heretic_rule.can_convert(candidate)
+			traitor_rule.living_players = list(candidate)
+			traitor_granted = traitor_rule.execute()
+		catch(var/exception/error)
+			candidate_area.area_flags = saved_area_flags
+			candidate.mind.assigned_role = saved_role
+			if(scenario != VIRTUAL_AREA)
+				REMOVE_TRAIT(candidate, scenario, TRAIT_SOURCE_UNIT_TESTS)
+			candidate.mock_client = null
+			throw error
+
+		if(scenario == VIRTUAL_AREA)
+			candidate_area.area_flags = saved_area_flags
+			candidate.mind.assigned_role = saved_role
+		else
+			REMOVE_TRAIT(candidate, scenario, TRAIT_SOURCE_UNIT_TESTS)
+		rule.trim_candidates()
+		var/picked_after = candidate in rule.living_players
+		rule.prune_stale_living_players()
+		var/pruned_after = candidate in rule.living_players
+		var/converted_after = heretic_rule.can_convert(candidate)
+
+		TEST_ASSERT(picked_before, "[scenario]: до входа в битран игрок участвует в отборе")
+		TEST_ASSERT(!picked_inside, "[scenario]: битран исключён из первичного отбора")
+		TEST_ASSERT(!pruned_inside, "[scenario]: повторная проверка исключает битран, даже если игрок вошёл после отбора")
+		TEST_ASSERT(!converted_inside, "[scenario]: битран не подходит для пробуждения еретика")
+		TEST_ASSERT(!traitor_granted, "[scenario]: отложенная выдача предателя отменяется")
+		TEST_ASSERT_NULL(candidate.mind.special_role, "[scenario]: станционная антаг-роль не выдана")
+		TEST_ASSERT(picked_after && pruned_after && converted_after, "[scenario]: после выхода из битрана игрок снова участвует в отборе")
+	candidate.mock_client = null
+
 // Снятое после отбора согласие должно учитываться до фактической выдачи роли.
 /datum/unit_test/midround_pick_rechecks_preferences/Run()
 	for(var/rule_type in list(/datum/dynamic_ruleset/midround/crew_conversion/heretic, /datum/dynamic_ruleset/midround/crew_conversion/blood_brothers))

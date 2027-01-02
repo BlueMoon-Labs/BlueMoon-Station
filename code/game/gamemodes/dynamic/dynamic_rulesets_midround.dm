@@ -44,6 +44,15 @@
 /// Живого члена экипажа роль находит без опроса, поэтому отошедший от клавиатуры (10782: пробуждение
 /// еретика досталось игроку без ввода 10 минут) и отказавшийся от роли в кандидаты не идут.
 /proc/midround_crew_pick_blocked(mob/living/player)
+	if(QDELETED(player))
+		return TRUE
+	// Роль останется у временного разума после выхода; тело носителя тоже не участвует в отборе.
+	if(HAS_TRAIT(player, TRAIT_TEMPORARY_BODY) || HAS_TRAIT(player, TRAIT_MIND_TEMPORARILY_GONE))
+		return TRUE
+	// Мирные гост-роли домена могут не иметь ни антаг-датума, ни трейта временного тела.
+	var/area/player_area = get_area(player)
+	if(player_area?.area_flags & VIRTUAL_AREA)
+		return TRUE
 	var/datum/client_interface/player_client = GET_CLIENT(player)
 	if(player_client?.is_afk())
 		return TRUE
