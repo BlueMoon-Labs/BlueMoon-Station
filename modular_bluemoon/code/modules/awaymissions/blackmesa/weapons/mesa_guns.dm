@@ -393,7 +393,7 @@
 
 /obj/item/gun/ballistic/shotgun/before_firing(atom/target, mob/user)
 	. = ..()
-	if(!mesa_shotgun_bonus || !user || !target || get_dist(user, target) > 1)
+	if(!mesa_shotgun_bonus || !user || !target || !in_range(user, target))
 		return
 	mesa_pointblank_original_damage_multiplier = projectile_damage_multiplier
 	projectile_damage_multiplier *= 2
@@ -441,7 +441,7 @@
 
 /obj/item/ammo_casing/shotgun/buckshot/aa12/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", fired_from)
 	. = ..()
-	if(BB && get_dist(user, target) <= 1)
+	if(BB && in_range(user, target))
 		BB.damage *= 2
 
 /obj/item/ammo_casing/shotgun/buckshot/pancor
@@ -462,7 +462,7 @@
 	if(BB)
 		var/obj/item/projectile/bullet/pellet/shotgun_buckshot/pancor/projectile = BB
 		projectile.firing_shell = src
-	if(BB && get_dist(user, target) <= 1)
+	if(BB && in_range(user, target))
 		BB.damage *= 3
 		BB.simple_mob_damage_multiplier = 3
 
@@ -470,7 +470,7 @@
 	name = "AA-12 buckshot pellet"
 
 /obj/item/projectile/bullet/pellet/shotgun_buckshot/aa12/on_hit(atom/target, blocked = FALSE, pierce_hit)
-	var/pointblank_hit = firer && get_dist(firer, target) <= 1
+	var/pointblank_hit = firer && in_range(firer, target)
 	. = ..()
 	if(pointblank_hit && blocked < 100 && isliving(target) && !QDELETED(target))
 		var/mob/living/L = target
@@ -481,7 +481,7 @@
 	var/obj/item/ammo_casing/shotgun/buckshot/pancor/firing_shell
 
 /obj/item/projectile/bullet/pellet/shotgun_buckshot/pancor/on_hit(atom/target, blocked = FALSE, pierce_hit)
-	var/pointblank_hit = firer && get_dist(firer, target) <= 1
+	var/pointblank_hit = firer && in_range(firer, target)
 	. = ..()
 	if(isliving(target) && blocked < 100 && !QDELETED(target) && firing_shell && firing_shell.stun_roll && !firing_shell.stun_applied)
 		firing_shell.stun_applied = TRUE

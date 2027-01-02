@@ -227,6 +227,8 @@ GLOBAL_LIST_INIT(context_menu_mob_verbs, list(
 ))
 
 /proc/context_menu_mob_verb_usable(verb_path, mob/target, mob/user)
+	if(verb_path == /mob/verb/deathmatch_end_game || verb_path == /mob/verb/deathmatch_leave_game)
+		return FALSE
 	if(verb_path == /mob/living/simple_animal/verb/toggle_digestion)
 		var/mob/living/simple_animal/animal = target
 		return target != user && user.Adjacent(target) && animal.vore_active

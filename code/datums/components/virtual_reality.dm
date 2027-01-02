@@ -12,6 +12,11 @@
 	var/datum/mind/mastermind
 	//the current mob's mind, which we need to keep track for mind transfer.
 	var/datum/mind/current_mind
+	//The mob whose key was taken when the session started. A ghost's mind can still
+	//point at an old living body, so mastermind.current is not always the place the
+	//player came from. This is session state only: it never changes the mind's
+	//permanent current/body link.
+	var/mob/session_return_mob
 	//the action datum used by the mob to quit the vr session.
 	var/datum/action/quit_vr/quit_action
 	//This one's name should be self explainatory, currently used for emags.
@@ -24,6 +29,8 @@
 	var/session_paused = TRUE
 	//Used to stop unwarranted behaviour from happening in cases where the master mind transference is unsupported. Set on Initialize().
 	var/allow_mastermind_transfer = FALSE
+	/// Whether dead observers (ghosts) are allowed to connect to this virtual reality body. Used for minigames like deathmatch.
+	var/allow_ghost_connect = FALSE
 
 /datum/component/virtual_reality/Initialize(yolo = FALSE, _allow_mastermind_transfer = FALSE)
 	var/mob/M = parent
@@ -78,14 +85,19 @@
   */
 /datum/component/virtual_reality/proc/connect(mob/M)
 	var/mob/vr_M = parent
-	if(!M.mind || M.stat == DEAD || !vr_M.mind || vr_M.stat == DEAD)
+	if(!M.mind || (M.stat == DEAD && !allow_ghost_connect) || !vr_M.mind || vr_M.stat == DEAD)
 		return FALSE
 	var/datum/component/virtual_reality/VR = M.GetComponent(/datum/component/virtual_reality)
 	if(VR)
 		VR.level_below = src
 		level_above = VR
 	mastermind = M.mind
-	mastermind.current.audiovisual_redirect = parent
+	// Remember where this particular session took the key from. For a ghost this
+	// can differ from mastermind.current, which may still name the body they died
+	// in; returning there would put a former player back in the wrong mob. No
+	// mind/body link is rewritten here.
+	session_return_mob = M
+	session_return_mob?.audiovisual_redirect = parent
 	M.transfer_ckey(vr_M, FALSE)
 	RegisterSignal(mastermind, COMSIG_PRE_MIND_TRANSFER, PROC_REF(switch_player))
 	RegisterSignal(M, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(game_over))
@@ -116,6 +128,9 @@
 	UnregisterSignal(old_mob, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING, COMSIG_MOB_PRE_PLAYER_CHANGE))
 	RegisterSignal(new_mob, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(game_over))
 	RegisterSignal(new_mob, COMSIG_MOB_PRE_PLAYER_CHANGE, PROC_REF(player_hijacked))
+	// Keep the session's return target in step with the body that now owns the
+	// signals, without touching the mind's permanent current mob.
+	session_return_mob = new_mob
 	old_mob.audiovisual_redirect = null
 	new_mob.audiovisual_redirect = parent
 
@@ -127,14 +142,14 @@
 /datum/component/virtual_reality/proc/pre_player_transfer(datum/source, mob/new_mob, mob/old_mob)
 	if(!mastermind || session_paused)
 		return
-	if(new_mob == mastermind.current)
+	if(new_mob == session_return_mob || new_mob == mastermind.current)
 		quit()
 		return COMPONENT_STOP_MIND_TRANSFER
 	if(!level_above)
 		return
 	var/datum/component/virtual_reality/VR = level_above
 	while(VR)
-		if(VR.mastermind.current == new_mob)
+		if(VR.session_return_mob == new_mob || VR.mastermind.current == new_mob)
 			VR.quit() //this will revert the ckey back to new_mob.
 			return COMPONENT_STOP_MIND_TRANSFER
 		VR = VR.level_above
@@ -209,7 +224,7 @@
 	var/mob/M = parent
 	if(!session_paused)
 		session_paused = TRUE
-		var/mob/dreamer = override || mastermind.current
+		var/mob/dreamer = override || session_return_mob || mastermind?.current
 		if(!dreamer) //This shouldn't happen.
 			stack_trace("virtual reality component quit() called without a mob to transfer the parent ckey to.")
 			to_chat(M, "<span class='warning'>You feel a dreadful sensation, something terrible happened. You try to wake up, but you find yourself unable to...</span>")
@@ -222,14 +237,15 @@
 			if(deathcheck)
 				to_chat(dreamer, "<span class='warning'>You feel everything fading away...</span>")
 				dreamer.death(FALSE)
-		mastermind.current.audiovisual_redirect = null
+		session_return_mob?.audiovisual_redirect = null
 		if(!cleanup)
 			if(level_above)
 				level_above.level_below = null
 				level_above = null
-			UnregisterSignal(mastermind.current, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING, COMSIG_MOB_PRE_PLAYER_CHANGE))
+			UnregisterSignal(session_return_mob, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING, COMSIG_MOB_PRE_PLAYER_CHANGE))
 			UnregisterSignal(mastermind, COMSIG_PRE_MIND_TRANSFER)
 			mastermind = null
+			session_return_mob = null
 	if(cleanup)
 		var/obj/effect/vr_clean_master/cleanbot = locate() in get_base_area(M)
 		cleanbot?.add_corpse(M)

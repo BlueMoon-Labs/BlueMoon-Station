@@ -1,6 +1,14 @@
 /obj/item/ammo_casing/proc/fire_casing(atom/target, mob/living/user, params, distro, quiet, zone_override, spread, atom/fired_from)
 	distro += variance
-	var/targloc = get_turf(target)
+	var/turf/targloc = get_turf(target)
+	var/turf/vertical_origin
+	if(istype(fired_from, /obj/item/gun/ballistic) && istype(user) && targloc)
+		var/turf/shooter_turf = get_turf(user)
+		if(targloc.z != shooter_turf?.z)
+			var/obj/item/gun/ballistic/weapon = fired_from
+			vertical_origin = weapon.vertical_fire_origin(user, target)
+			if(!vertical_origin)
+				return FALSE
 	ready_proj(target, user, quiet, zone_override, fired_from)
 	if(pellets == 1)
 		if(distro) //We have to spread a pixel-precision bullet. throw_proj was called before so angles should exist by now...
@@ -8,13 +16,13 @@
 				spread = round((rand() - 0.5) * distro)
 			else //Smart spread
 				spread = round(1 - 0.5) * distro
-		if(!throw_proj(target, targloc, user, params, spread))
+		if(!throw_proj(target, targloc, user, params, spread, vertical_origin))
 			return FALSE
 	else
 		if(isnull(BB))
 			return FALSE
 		AddComponent(/datum/component/pellet_cloud, projectile_type, pellets)
-		SEND_SIGNAL(src, COMSIG_PELLET_CLOUD_INIT, target, user, fired_from, randomspread, spread, zone_override, params, distro)
+		SEND_SIGNAL(src, COMSIG_PELLET_CLOUD_INIT, target, user, fired_from, randomspread, spread, zone_override, params, distro, vertical_origin)
 
 	user.DelayNextAction(considered_action = TRUE, immediate = FALSE)
 	user.newtonian_move(get_dir(target, user))
@@ -51,7 +59,7 @@
 		reagents.trans_to(BB, reagents.total_volume) //For chemical darts/bullets
 		qdel(reagents)
 
-/obj/item/ammo_casing/proc/throw_proj(atom/target, turf/targloc, mob/living/user, params, spread)
+/obj/item/ammo_casing/proc/throw_proj(atom/target, turf/targloc, mob/living/user, params, spread, turf/vertical_origin)
 	var/turf/curloc = get_turf(user)
 	if (!istype(targloc) || !istype(curloc) || !BB)
 		return FALSE
@@ -62,15 +70,18 @@
 	if(!BB.suppressed && firing_effect_type)
 		new firing_effect_type(curloc, firing_dir)
 
-	// Always originate from the shooter's turf; BB stays inside casing until here (can mis-resolve through loc during pulls/movement).
+	// Вспышка остаётся у стрелка, а на соседнем этаже траектория начинается на выходе из проёма.
+	if(vertical_origin)
+		curloc = vertical_origin
+		BB.starting = vertical_origin
 	BB.forceMove(curloc)
 
-	var/direct_target
+	var/atom/direct_target
 	if(targloc == curloc)
-		if(target) //if the target is right on our location we'll skip the travelling code in the proj's fire()
-			direct_target = target
+		// На выходе из проёма пуля ещё не двигалась, поэтому обычная проверка попадания по мобам не сработает.
+		direct_target = (vertical_origin && isturf(target)) ? (BB.select_target(curloc) || target) : target
 	if(!direct_target)
-		BB.preparePixelProjectile(target, user, params, spread)
+		BB.preparePixelProjectile(target, user, params, spread, vertical_origin)
 	BB.fire(null, direct_target)
 	BB = null
 	return TRUE

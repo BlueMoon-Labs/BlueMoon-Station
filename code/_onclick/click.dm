@@ -79,6 +79,14 @@
 			return CtrlMiddleClickOn(A)
 		else
 			return MiddleClickOn(A)
+	if(isliving(src))
+		var/mob/living/shooter = src
+		if((shooter.looking_vertically || (A.z && A.z != z)) && shooter.vertical_fire_click(modifiers))
+			var/atom/aim_target = shooter.vertical_fire_target(A)
+			if(aim_target)
+				// Обе кнопки проходят обычные проверки атаки с исходными координатами мыши.
+				A = aim_target
+				modifiers[RIGHT_CLICK] = FALSE
 	if(right_click_opens_menu(modifiers, A))
 		open_context_menu(A, params)
 		return

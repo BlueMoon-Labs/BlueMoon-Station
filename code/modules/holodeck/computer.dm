@@ -44,6 +44,7 @@
 	var/list/spawned = list()
 	var/list/effects = list()
 	var/current_cd = 0
+	var/list/program_sources
 
 /obj/machinery/computer/holodeck/Initialize(mapload)
 	..()
@@ -90,6 +91,8 @@
 /obj/machinery/computer/holodeck/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		if(program_type == /area/holodeck/rec_center && !program_sources[/area/holodeck/rec_center/vr_playtime])
+			generate_program_list()
 		ui = new(user, src, "Holodeck", name)
 		ui.open()
 
@@ -100,7 +103,7 @@
 	if(obj_flags & EMAGGED)
 		data["emagged"] = TRUE
 		data["emag_programs"] = emag_programs
-	data["program"] = program
+	data["program"] = program?.type
 	data["can_toggle_safety"] = hasSiliconAccessInArea(user) || IsAdminGhost(user)
 
 	return data
@@ -111,31 +114,21 @@
 	. = TRUE
 	switch(action)
 		if("load_program")
+			if(!istext(params["type"]))
+				return FALSE
 			var/program_to_load = text2path(params["type"])
-			if(!ispath(program_to_load))
+			if(!ispath(program_to_load, program_type))
 				return FALSE
-			var/valid = FALSE
-			var/list/checked = program_cache.Copy()
-			for(var/prog in checked)
-				var/list/P = prog
-				if(P["type"] == program_to_load)
-					valid = TRUE
-					break
-			if(obj_flags & EMAGGED) //split up into separate for loops instead of together so we can adminlog it
-				checked = emag_programs.Copy()
-				for(var/prog in checked)
-					var/list/P = prog
-					if(P["type"] == program_to_load)
-						valid = TRUE
-						log_game("[key_name(usr)] has loaded the restricted holodeck program [program_to_load]")
-						message_admins("[ADMIN_LOOKUPFLW(usr)] has loaded the restricted holodeck program [program_to_load]")
-						break
-			if(!valid)
+			var/datum/weakref/source_ref = program_sources[program_to_load]
+			var/area/holodeck/source = source_ref?.resolve()
+			if(!source || !length(source.contents))
 				return FALSE
-
-			var/area/A = locate(program_to_load) in GLOB.sortedAreas
-			if(A)
-				load_program(A)
+			if(source.restricted)
+				if(!(obj_flags & EMAGGED))
+					return FALSE
+				log_game("[key_name(usr)] has loaded the restricted holodeck program [source.type]")
+				message_admins("[ADMIN_LOOKUPFLW(usr)] has loaded the restricted holodeck program [source.type]")
+			load_program(source)
 		if("safety")
 			if((obj_flags & EMAGGED) && program)
 				emergency_shutdown()
@@ -223,17 +216,26 @@
 	return ..()
 
 /obj/machinery/computer/holodeck/proc/generate_program_list()
-	for(var/typekey in subtypesof(program_type))
-		var/area/holodeck/A = GLOB.areas_by_type[typekey]
-		if(!A || !A.contents.len)
+	// Берём зоны из того же списка, что и get_area_turfs() при проекции.
+	program_cache = list()
+	emag_programs = list()
+	program_sources = list()
+	var/list/other_programs = list()
+	for(var/area/holodeck/source in GLOB.sortedAreas)
+		if(QDELETED(source) || source.type == program_type || !istype(source, program_type) || !length(source.contents))
 			continue
-		var/list/info_this = list()
-		info_this["name"] = A.name
-		info_this["type"] = A.type
-		if(A.restricted)
-			LAZYADD(emag_programs, list(info_this))
+		if(program_sources[source.type])
+			continue
+		program_sources[source.type] = WEAKREF(source)
+		var/list/info = list("name" = source.name, "type" = source.type)
+		if(source.restricted)
+			emag_programs += list(info)
+		else if(source == offline_program || source.type == /area/holodeck/rec_center/vr_playtime)
+			// Обе кнопки должны быть видны без прокрутки даже в уменьшенном окне.
+			program_cache += list(info)
 		else
-			LAZYADD(program_cache, list(info_this))
+			other_programs += list(info)
+	program_cache += other_programs
 
 /obj/machinery/computer/holodeck/proc/toggle_power(toggleOn = FALSE)
 	if(active == toggleOn)
@@ -267,6 +269,38 @@
 		var/obj/effect/holodeck_effect/HE = e
 		HE.safety(active)
 
+/**
+ * A sleeper can also be the real body of somebody in a deathmatch lobby. That VR
+ * component lives on the arena body, not on the copied sleeper, so the eject
+ * signal alone would leave them in the game after their capsule was derezed.
+ */
+/obj/machinery/computer/holodeck/proc/eject_deathmatch_player(mob/real_body)
+	for(var/lobby_ref in GLOB.deathmatch_lobbies)
+		var/datum/deathmatch_lobby/lobby = lobby_ref
+		if(!istype(lobby))
+			continue
+		for(var/player_ref in lobby.players)
+			var/datum/deathmatch_player/player = player_ref
+			if(istype(player) && player.real_body == real_body)
+				lobby.remove_player(player, "the holodeck shut down")
+				return
+
+/**
+ * Holodeck capsules are copied machines, so their VR sessions live on the copies
+ * in spawned[]. Opening a sleeper sends COMSIG_MACHINE_EJECT_OCCUPANT, which the
+ * virtual_reality component turns into quit() - the player is back in their real
+ * body before derez() deletes the hologram. Covers shutdown and program swaps.
+ */
+/obj/machinery/computer/holodeck/proc/eject_vr_capsule_occupants()
+	for(var/obj/machinery/vr_sleeper/sleeper in spawned)
+		if(!sleeper.occupant)
+			continue
+		var/mob/real_body = sleeper.occupant
+		eject_deathmatch_player(real_body)
+		var/notice_target = sleeper.vr_mob || real_body
+		to_chat(notice_target, span_warning("The holodeck is shutting down. Disconnecting from virtual reality."))
+		sleeper.open_machine()
+
 /obj/machinery/computer/holodeck/proc/load_program(area/A, force = FALSE, add_delay = TRUE)
 	if(!is_operational())
 		A = offline_program
@@ -294,6 +328,7 @@
 			if(is_cleanable(O))
 				qdel(O)
 
+	eject_vr_capsule_occupants()
 	// derez() правит spawned, снимок обязателен - иначе часть клонов старой
 	// программы остаётся на голодеке до конца раунда
 	for(var/item in spawned.Copy())

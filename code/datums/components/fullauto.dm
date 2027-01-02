@@ -10,6 +10,8 @@
 	var/mouse_parameters
 	var/autofire_shot_delay = 0.3 SECONDS //Time between individual shots.
 	var/mouse_status = AUTOFIRE_MOUSEUP //This seems hacky but there can be two MouseDown() without a MouseUp() in between if the user holds click and uses alt+tab, printscreen or similar.
+	var/vertical_fire = FALSE
+	var/vertical_look = NONE
 
 	COOLDOWN_DECLARE(next_shot_cd)
 
@@ -110,15 +112,11 @@
 		autofire_on(source.client)
 
 /datum/component/automatic_fire/proc/on_mouse_down(client/source, atom/_target, turf/location, control, params)
-	var/list/modifiers = params2list(params) //If they're shift+clicking, for example, let's not have them accidentally shoot.
-
-	if(LAZYACCESS(modifiers, SHIFT_CLICK))
-		return
+	SIGNAL_HANDLER_DOES_SLEEP
+	var/list/modifiers = params2list(params)
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		return
 	if(LAZYACCESS(modifiers, MIDDLE_CLICK))
-		return
-	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		return
@@ -126,16 +124,25 @@
 		return
 	if(!isturf(source.mob.loc)) //No firing inside lockers and stuff.
 		return
-	if(get_dist(source.mob, _target) < 2) //Adjacent clicking.
+	var/vertical_click = (shooter.looking_vertically || (_target.z && _target.z != shooter.z)) && istype(parent, /obj/item/gun/ballistic)
+	if(modifiers[SHIFT_CLICK] || (modifiers[RIGHT_CLICK] && !vertical_click))
+		return
+	if(!vertical_click && get_dist(source.mob, _target) < 2) //Adjacent clicking.
 		return
 
 	if(isnull(location)) //Clicking on a screen object.
-		if(_target.plane != CLICKCATCHER_PLANE) //The clickcatcher is a special case. We want the click to trigger then, under it.
+		if(!istype(_target, /atom/movable/screen/click_catcher))
 			return //If we click and drag on our worn backpack, for example, we want it to open instead.
 		_target = params2turf(modifiers["screen-loc"], get_turf(source.eye), source)
 		if(!_target)
 			CRASH("Failed to get the turf under clickcatcher")
 
+	if(vertical_click)
+		if(!shooter.vertical_fire_click(modifiers) || shooter.active_context_menu || shooter.click_intercept || source.click_intercept)
+			return
+		_target = shooter.vertical_fire_target(_target)
+		if(!_target || _target.IsObscured())
+			return
 	if(SEND_SIGNAL(src, COMSIG_AUTOFIRE_ONMOUSEDOWN, source, _target, location, control, params) & COMPONENT_AUTOFIRE_ONMOUSEDOWN_BYPASS)
 		return
 
@@ -149,6 +156,8 @@
 	target = _target
 	target_loc = get_turf(target)
 	mouse_parameters = params
+	vertical_fire = vertical_click
+	vertical_look = shooter.looking_vertically
 	start_autofiring()
 
 
@@ -208,6 +217,8 @@
 	target = null
 	target_loc = null
 	mouse_parameters = null
+	vertical_fire = FALSE
+	vertical_look = NONE
 
 /datum/component/automatic_fire/proc/on_mouse_drag(client/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
@@ -225,8 +236,11 @@
 		target = new_target
 		target_loc = new_target
 		return
-	target = over_object
-	target_loc = get_turf(over_object)
+	target = vertical_fire ? shooter.vertical_fire_target(over_object) : over_object
+	if(vertical_fire && !target)
+		stop_autofiring()
+		return
+	target_loc = get_turf(target)
 	mouse_parameters = params
 
 
@@ -235,10 +249,20 @@
 		return
 	if(QDELETED(target) || get_turf(target) != target_loc) //Target moved or got destroyed since we last aimed.
 		target = target_loc //So we keep firing on the emptied tile until we move our mouse and find a new target.
-	if(get_dist(shooter, target) <= 0)
+	if(vertical_fire)
+		if(!clicker || clicker.mob != shooter || !target || target.z == shooter.z || shooter.looking_vertically != vertical_look \
+			|| shooter.get_active_held_item() != parent || !shooter.can_fire_vertically())
+			stop_autofiring()
+			return FALSE
+	else if(shooter.looking_vertically && target?.z != shooter.z && istype(parent, /obj/item/gun/ballistic))
+		stop_autofiring()
+		return FALSE
+	else if(get_dist(shooter, target) <= 0)
 		target = get_step(shooter, shooter.dir) //Shoot in the direction faced if the mouse is on the same tile as we are.
 		target_loc = target
 	if(shooter.incapacitated() || !CHECK_MOBILITY(shooter, MOBILITY_USE))
+		if(vertical_fire)
+			stop_autofiring()
 		return FALSE
 	else if(!in_view_range(shooter, target))
 		stop_autofiring() //Elvis has left the building.
@@ -275,14 +299,19 @@
 		return NONE
 	var/obj/item/gun/akimbo_gun = shooter.get_inactive_held_item()
 	var/bonus_spread = 0
+	var/vertical_shot = target && target.z != shooter.z && istype(src, /obj/item/gun/ballistic)
+	if(vertical_shot && !istype(akimbo_gun, /obj/item/gun/ballistic))
+		akimbo_gun = null
 	if(istype(akimbo_gun) && weapon_weight < WEAPON_MEDIUM && shooter.a_intent == INTENT_HARM && !HAS_TRAIT(shooter, TRAIT_MOD_NO_AKIMBO))
 		if(akimbo_gun.weapon_weight < WEAPON_MEDIUM && akimbo_gun.can_trigger_gun(shooter))
 			if(HAS_TRAIT(shooter, TRAIT_AKIMBO))
 				bonus_spread = 20
 			else
 				bonus_spread = dual_wield_spread
-			addtimer(CALLBACK(akimbo_gun, TYPE_PROC_REF(/obj/item/gun, process_fire), target, shooter, TRUE, params, null, bonus_spread), 1)
-	process_fire(target, shooter, TRUE, params, null, bonus_spread)
+			addtimer(CALLBACK(akimbo_gun, TYPE_PROC_REF(/obj/item/gun, fire_offhand), target, shooter, params, bonus_spread, 0, vertical_shot), 1)
+	var/success = process_fire(target, shooter, TRUE, params, null, bonus_spread)
+	if(vertical_shot && !success)
+		return NONE
 	return COMPONENT_AUTOFIRE_SHOT_SUCCESS //All is well, we can continue shooting.
 #undef AUTOFIRE_MOUSEUP
 #undef AUTOFIRE_MOUSEDOWN

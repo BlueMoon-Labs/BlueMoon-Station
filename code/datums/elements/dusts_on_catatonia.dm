@@ -24,6 +24,9 @@
 		if(isnull(attached_mob))
 			found_null = TRUE
 			continue
+		// В VR ключ находится у аватара, а исходное тело ждёт возвращения игрока.
+		if(!QDELETED(attached_mob.audiovisual_redirect))
+			continue
 		if(!attached_mob.key && !attached_mob.get_ghost() && !HAS_TRAIT(attached_mob, TRAIT_TRAINING_DREAMER))
 			attached_mob.dust(TRUE, FALSE, TRUE)
 			Detach(attached_mob)

@@ -5,6 +5,8 @@
 	var/obj/effect/abstract/looking_holder/looking_holder
 
 /obj/effect/abstract/looking_holder
+	// Иначе openspace после создания роняет глаз обратно к стрелку.
+	anchored = TRUE
 	invisibility = INVISIBILITY_ABSTRACT
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	var/look_direction
@@ -46,7 +48,7 @@
 	if(!isturf(owner.loc))
 		update_container()
 	set_glide_size(container.glide_size)
-	var/turf/looking_turf = owner.get_looking_turf(look_direction)
+	var/turf/looking_turf = owner.get_looking_turf(look_direction, silent = TRUE)
 	if(!looking_turf)
 		owner.end_look()
 		return
@@ -70,7 +72,7 @@
 	return TRUE
 
 /// Переводит глаз на соседний этаж. Повторный вызов в другую сторону только возвращает взгляд.
-/mob/living/proc/look_vertically(direction)
+/mob/living/proc/look_vertically(direction, silent = FALSE)
 	if(looking_vertically == direction)
 		return FALSE
 	if(looking_vertically)
@@ -78,10 +80,10 @@
 		return FALSE
 	if(!can_look_vertically())
 		return FALSE
-	changeNext_move(CLICK_CD_LOOK_UP)
-	var/turf/looking_turf = get_looking_turf(direction)
+	var/turf/looking_turf = get_looking_turf(direction, silent)
 	if(!looking_turf)
 		return FALSE
+	changeNext_move(CLICK_CD_LOOK_UP)
 	looking_vertically = direction
 	looking_holder = new(looking_turf, src, direction)
 	reset_perspective(looking_holder)
@@ -95,27 +97,37 @@
 	if(reset_view)
 		reset_perspective()
 
-/// Турф, куда встанет глаз: над дырой в потолке или под дырой в полу - своей, перед мобом или соседней.
-/mob/living/proc/get_looking_turf(direction)
-	if(!get_turf(src))
+// Сначала пробуем свою клетку и направление взгляда, затем открытые края по сторонам и диагоналям.
+/mob/living/proc/get_looking_turf(direction, silent = FALSE)
+	var/turf/origin = get_turf(src)
+	if(!origin)
 		return null
-	if(!get_step_multiz(src, direction))
-		to_chat(src, span_warning((direction == UP ? "Выше этажей нет." : "Ниже этажей нет.")))
+	var/turf/other_level = get_step_multiz(origin, direction)
+	if(!other_level)
+		if(!silent)
+			to_chat(src, span_warning((direction == UP ? "Выше этажей нет." : "Ниже этажей нет.")))
 		return null
-	var/turf/hole = direction == UP ? get_step_multiz(src, UP) : get_turf(src)
-	if(!hole.shows_level_below())
-		var/turf/front_hole = get_step(hole, dir)
-		if(front_hole?.shows_level_below())
-			hole = front_hole
-		else
-			for(var/turf/neighbour as anything in TURF_NEIGHBORS(hole))
-				if(neighbour.shows_level_below())
-					hole = neighbour
-					break
-		if(!hole.shows_level_below())
-			to_chat(src, span_warning((direction == UP ? "Сквозь потолок ничего не видно." : "Сквозь пол ничего не видно.")))
-			return null
-	return direction == UP ? hole : GET_TURF_BELOW(hole)
+	if(can_see_through_edge(origin, other_level, direction))
+		return other_level
+	var/turf/front = get_step(other_level, dir)
+	if(can_see_through_edge(get_step(origin, dir), front, direction))
+		return front
+	for(var/side in GLOB.alldirs)
+		if(side == dir)
+			continue
+		var/turf/neighbour = get_step(other_level, side)
+		if(can_see_through_edge(get_step(origin, side), neighbour, direction))
+			return neighbour
+	if(!silent)
+		to_chat(src, span_warning((direction == UP ? "Рядом нет открытого прохода наверх." : "Рядом нет открытого прохода вниз.")))
+	return null
+
+// Проём над сплошной стеной и диагональ за закрытым углом не подходят для взгляда.
+/mob/living/proc/can_see_through_edge(turf/entry, turf/exit_turf, direction)
+	if(!entry || !exit_turf || entry.density || exit_turf.density)
+		return FALSE
+	var/turf/opening = direction == UP ? exit_turf : entry
+	return opening.shows_level_below() && entry.Adjacent(src)
 
 /mob/living/proc/toggle_look_vertically(direction)
 	if(looking_vertically)

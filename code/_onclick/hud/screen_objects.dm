@@ -230,6 +230,7 @@
 	name = "Языковое меню"
 	icon = 'icons/mob/screen_midnight.dmi'
 	icon_state = "talk_wheel"
+	pixel_x = 5
 	screen_loc = ui_language_menu
 	mouse_over_pointer = MOUSE_HAND_POINTER
 

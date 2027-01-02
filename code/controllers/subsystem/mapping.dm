@@ -627,7 +627,7 @@ GLOBAL_LIST_EMPTY(the_station_areas)
 	var/list/ztraits
 	switch(choice)
 		if(VIRT_REALITY_NAME)
-			possible_options = GLOB.potential_vr_levels
+			possible_options = GLOB.potential_vr_levels.Copy()
 			ztraits = list(ZTRAIT_AWAY = TRUE, ZTRAIT_VR = TRUE)
 		if(AWAY_MISSION_NAME)
 			if(!GLOB.the_gateway)
