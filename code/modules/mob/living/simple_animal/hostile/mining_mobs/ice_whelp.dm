@@ -13,11 +13,11 @@
 	speed = 30
 	move_to_delay = 30
 	ranged = TRUE
-	ranged_cooldown_time = 40
+	ranged_cooldown_time = 8 SECONDS
 	maxHealth = 350
 	health = 350
 	obj_damage = 40
-	armour_penetration = 20
+	armour_penetration = 0
 	melee_damage_lower = 20
 	melee_damage_upper = 20
 	attack_verb_continuous = "chomps"
@@ -35,15 +35,19 @@
 	deathsound = 'sound/magic/demon_dies.ogg'
 	stat_attack = UNCONSCIOUS
 	robust_searching = TRUE
-	/// How far the whelps fire can go
+	// Дальность огненного дыхания в клетках.
 	var/fire_range = 4
+	var/fire_damage = 10
+	var/fire_delay = 0.4 SECONDS
 
 /mob/living/simple_animal/hostile/asteroid/ice_whelp/OpenFire()
-	if(HAS_TRAIT(src, TRAIT_PACIFISM))
+	if(HAS_TRAIT(src, TRAIT_PACIFISM) || stat == DEAD || QDELETED(target))
 		return
+	// Перезарядка начинается до первого ожидания, чтобы ИИ не накладывал несколько потоков.
+	ranged_cooldown = world.time + ranged_cooldown_time
 	var/turf/T = get_ranged_target_turf_direct(src, target, fire_range)
 	var/list/burn_turfs = getline(src, T) - get_turf(src)
-	dragon_fire_line(src, burn_turfs)
+	dragon_fire_line(src, burn_turfs, fire_damage = fire_damage, fire_delay = fire_delay, respect_armor = TRUE)
 
 /mob/living/simple_animal/hostile/asteroid/ice_whelp/BiologicalLife(delta_time, times_fired)
 	if(!(. = ..()))
