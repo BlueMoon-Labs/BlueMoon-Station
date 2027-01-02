@@ -1,18 +1,19 @@
 /datum/orbital_objective/nuclear_bomb
 	name = "Ядерное Правосудие"
+	mission_type = "Уничтожение объекта"
+	target_description = "Добыть диск и уничтожить аванпост выданной боеголовкой"
+	mission_icon = "radiation"
 	var/generated = FALSE
 	//The blackbox required to recover.
 	var/obj/machinery/nuclearbomb/decomission/nuclear_bomb
 	var/obj/item/disk/nuclear/decommission/nuclear_disk
-	//Relatively easy mission.
-	min_payout = 75 * CARGO_CRATE_VALUE
-	max_payout = 125 * CARGO_CRATE_VALUE
 
 /datum/orbital_objective/nuclear_bomb/generate_objective_stuff(turf/chosen_turf)
 	generated = TRUE
 	if(!nuclear_bomb)
 		return
 	nuclear_disk = new(chosen_turf)
+	nuclear_disk.desc += " Контракт №[id], аванпост [station_name]."
 	nuclear_bomb.target_z = chosen_turf.z
 	nuclear_bomb.linked_objective = src
 
@@ -44,6 +45,8 @@
 	if(!T)
 		return
 	nuclear_bomb = new /obj/machinery/nuclearbomb/decomission(T)
+	nuclear_bomb.linked_objective = src
+	nuclear_bomb.desc += " Контракт №[id], аванпост [station_name]."
 
 /datum/orbital_objective/nuclear_bomb/check_failed()
 	if((!QDELETED(nuclear_bomb) && !QDELETED(nuclear_disk) && !QDELETED(linked_beacon)) || !generated)
@@ -140,9 +143,8 @@
 
 
 /obj/machinery/nuclearbomb/decomission/disk_check(obj/item/disk/nuclear/D)
-	if(istype(D, /obj/item/disk/nuclear/decommission))
-		return TRUE
-	return FALSE
+	// Одновременно могут выполняться несколько ядерных контрактов: диски не взаимозаменяемы.
+	return !QDELETED(linked_objective) && D && D == linked_objective.nuclear_disk
 
 /obj/machinery/nuclearbomb/decomission/set_safety()
 	safety = !safety

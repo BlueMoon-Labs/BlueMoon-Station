@@ -1,8 +1,22 @@
 /datum/generator_settings/blob
-	probability = 2
+	// Нулевой вес исключает тему из реестра случайных сигналов и контрактов.
+	probability = 0
 	floor_break_prob = 8
 	structure_damage_prob = 6
 	signal_name = "Сигнал био-угрозы"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/blob/blobspore/weak = 1),
+		list(/mob/living/simple_animal/hostile/blob/blobspore = 1),
+		list(/mob/living/simple_animal/hostile/blob/blobbernaut/independent/expedition_light = 1),
+		list(/mob/living/simple_animal/hostile/blob/blobbernaut/independent = 1),
+	)
+
+/mob/living/simple_animal/hostile/blob/blobbernaut/independent/expedition_light
+	desc = "Молодой автономный блоббернаут: меньше зрелой особи, но всё ещё опасен."
+	health = 250
+	maxHealth = 250
+	melee_damage_lower = 25
+	melee_damage_upper = 35
 
 /datum/generator_settings/blob/get_floortrash()
 	. = list(

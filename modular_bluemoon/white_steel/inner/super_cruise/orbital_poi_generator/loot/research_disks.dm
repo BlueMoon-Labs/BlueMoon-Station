@@ -2,8 +2,10 @@
 	desc = "A research disk that will unlock a research node when uploaded into a research console."
 	var/node_id
 
-/obj/item/disk/tech_disk/research/Initialize()
-	. = ..()
+/obj/item/disk/tech_disk/research/Initialize(mapload, research_node_id)
+	if(research_node_id)
+		node_id = research_node_id
+	. = ..(mapload)
 	SSorbits.research_disks += src
 	if(node_id)
 		//Диск содержит узел как «изученный», чтобы copy_research_to() при аплоаде в консоль
@@ -17,7 +19,7 @@
 	SSorbits.research_disks -= src
 	. = ..()
 
-/obj/item/disk/tech_disk/research/random/Initialize()
+/obj/item/disk/tech_disk/research/random/Initialize(mapload, research_node_id)
 	//Пул — ВСЕ узлы игры, кроме стартовых и BEPIS (experimental).
 	var/list/valid_nodes = list()
 	for(var/node_id in SSresearch.techweb_nodes)

@@ -3,6 +3,33 @@
 	floor_break_prob = 30
 	structure_damage_prob = 40
 	signal_name = "Сигнал преисподней"
+	// Предварительный состав по портальному шторму Нар-Си; веса и тиры уточняются отдельно.
+	expedition_enemy_tiers = list(
+		list(
+			/mob/living/simple_animal/hostile/cult/spear = 1,
+			/mob/living/simple_animal/hostile/cult/assassin = 1,
+			/mob/living/simple_animal/hostile/construct/wraith/hostile = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/cult/warrior = 1,
+			/mob/living/simple_animal/hostile/cult/horror = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/cult/ghost = 1,
+			/mob/living/simple_animal/hostile/cult/mannequin = 1,
+			/mob/living/simple_animal/hostile/construct/armored/hostile = 1,
+			/mob/living/simple_animal/hostile/cult/magic = 1,
+		),
+		list(/mob/living/simple_animal/hostile/cult/magic/elite = 1),
+	)
+	expedition_excluded_trash = list(/obj/structure/spawner/nether, /obj/effect/rune/blood_boil, /obj/effect/rune/empower)
+	// На III–IV сложности сокращаем только T1, не меняя общие профили остальных сигналов.
+	expedition_compositions = list(
+		list("min" = list(12, 0, 0, 0), "max" = list(12, 0, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(18, 6, 0, 0), "max" = list(18, 6, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(10, 12, 4, 0), "max" = list(10, 12, 4, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(8, 16, 6, 2), "max" = list(8, 16, 6, 2), "chance" = list(100, 100, 100, 100)),
+	)
 
 /datum/generator_settings/netherworld/get_floortrash()
 	. = list(

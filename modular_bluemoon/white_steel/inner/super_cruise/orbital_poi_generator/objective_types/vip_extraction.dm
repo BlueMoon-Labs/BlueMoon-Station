@@ -1,10 +1,9 @@
 /datum/orbital_objective/vip_recovery
 	name = "VIP эвакуация"
+	mission_type = "Эвакуация"
+	target_description = "Доставить VIP на Центральное Командование живым"
 	var/generated = FALSE
 	var/mob/mob_to_recover
-	//Relatively easy mission.
-	min_payout = 65 * CARGO_CRATE_VALUE
-	max_payout = 125 * CARGO_CRATE_VALUE
 	var/vip_timeout = 0
 	var/vip_timer_id
 

@@ -3,6 +3,8 @@
 
 /datum/orbital_objective/headhunt
 	name = "Охота за головами"
+	mission_type = "Захват цели"
+	target_description = "Доставить преступника живым или мёртвым"
 	var/generated = FALSE
 	var/mob/living/mob_to_recover
 	var/obj/structure/closet/supplypod/extractionpod/extraction_pod
@@ -12,8 +14,6 @@
 	var/objective_ended = FALSE
 	var/headhunt_target_escaped = FALSE
 	var/headhunt_escape_at = 0
-	min_payout = 225 * CARGO_CRATE_VALUE
-	max_payout = 300 * CARGO_CRATE_VALUE
 
 /datum/orbital_objective/headhunt/get_text()
 	return "Требуется ликвидировать опасного преступника, скрывающегося на [station_name]. \

@@ -1,6 +1,6 @@
 /obj/docking_port/mobile/proc/enter_supercruise()
 	//Must be idle to supercruise.
-	if(mode != SHUTTLE_IDLE)
+	if(mode != SHUTTLE_IDLE || !canMove())
 		return
 	//Inherit orbital velocity of the place we are leaving
 	var/datum/space_level/z_level = SSmapping.get_level(z)

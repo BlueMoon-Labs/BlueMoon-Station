@@ -1,8 +1,65 @@
+#define INTEQ_EXPEDITION_BOSS_TIER 4
+
 /datum/generator_settings/inteq
 	probability = 6
 	floor_break_prob = 8
 	structure_damage_prob = 10
 	signal_name = "Вражеский сигнал"
+	expedition_enemy_tiers = list(
+		list(
+			/mob/living/simple_animal/hostile/inteq/melee = 1,
+			/mob/living/simple_animal/hostile/inteq/melee/ushm = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/smg = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/shotgun = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/inteq/melee/sword = 1,
+			/mob/living/simple_animal/hostile/inteq/melee/space = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/space = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/smg/space = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/shotgun/space = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/space/stormtrooper = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/inteq/melee/sword/space = 1,
+			/mob/living/simple_animal/hostile/inteq/melee/space/stormtrooper = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/smg/space/stormtrooper = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/inteq/ranged/shotgun/space/stormtrooper = 1,
+			/mob/living/simple_animal/hostile/inteq/melee/sword/space/stormtrooper = 1,
+			/mob/living/simple_animal/hostile/inteq/ranged/sniper = 1,
+		),
+	)
+	expedition_diverse_enemies = TRUE
+	// Один босс за миссию, только на IV сложности; пулемётчик в список не входит.
+	var/list/expedition_boss_chances = list(0, 0, 0, 20)
+	var/list/expedition_boss_types = list(
+		/mob/living/simple_animal/hostile/gigachad_inteq,
+		/mob/living/simple_animal/hostile/gigachad_inteq/space/expedition,
+		/mob/living/simple_animal/hostile/gigachad_inteq/shooter/sniper,
+	)
+
+/datum/generator_settings/inteq/customize_expedition_spawn_plan(list/spawn_plan, datum/expedition_difficulty/difficulty)
+	. = ..()
+	var/boss_chance = expedition_boss_chances[difficulty.level]
+	if(!boss_chance)
+		return
+	var/list/boss_candidates = list()
+	for(var/list/entry as anything in spawn_plan)
+		if(entry["tier"] == INTEQ_EXPEDITION_BOSS_TIER)
+			boss_candidates += list(entry)
+	if(!length(boss_candidates) || !prob(boss_chance))
+		return
+	var/list/boss_entry = pick(boss_candidates)
+	boss_entry["type"] = pick(expedition_boss_types)
+
+/mob/living/simple_animal/hostile/gigachad_inteq/space/expedition
+	desc = "Массивный мутант InteQ в герметичном скафандре."
+	// У родителя границы перепутаны: исправляем только экспедиционный вариант.
+	melee_damage_lower = 20
+	melee_damage_upper = 30
 
 /datum/generator_settings/inteq/get_floortrash()
 	. = list(
@@ -69,3 +126,5 @@
 		/obj/structure/extinguisher_cabinet = 2,
 		null = 30,
 	)
+
+#undef INTEQ_EXPEDITION_BOSS_TIER

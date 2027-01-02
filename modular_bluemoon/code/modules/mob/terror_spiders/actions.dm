@@ -158,6 +158,7 @@
 			else
 				var/obj/structure/spider/terrorweb/W = new web_type(loc)
 				W.creator_ckey = ckey
+				W.expedition_noghost = expedition_noghost
 
 /obj/structure/spider/terrorweb
 	name = "terror web"
@@ -168,6 +169,7 @@
 	max_integrity = 20 // two welders, or one laser shot (15 for the normal spider webs)
 	icon_state = "stickyweb1"
 	var/creator_ckey = null
+	var/expedition_noghost = FALSE
 
 /obj/structure/spider/terrorweb/Initialize(mapload)
 	. = ..()

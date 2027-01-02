@@ -57,6 +57,8 @@
 	//The collision flags we register with
 	//Add to this when you want THIS objects collision proc to be called.
 	var/collision_flags = NONE
+	// Идентификатор биома для изображения планетоида в TGUI.
+	var/planet_biome
 
 /datum/orbital_object/New(datum/orbital_vector/position, datum/orbital_vector/velocity, orbital_map_index)
 	if(orbital_map_index)

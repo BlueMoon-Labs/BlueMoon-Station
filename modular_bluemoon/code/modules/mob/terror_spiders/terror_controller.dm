@@ -206,7 +206,8 @@
 	var/obj/structure/spider/terrorweb/existing_web = locate() in get_turf(spider)
 	if(existing_web)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-	new spider.web_type(spider.loc)
+	var/obj/structure/spider/terrorweb/web = new spider.web_type(spider.loc)
+	web.expedition_noghost = spider.expedition_noghost
 	spider.visible_message("<span class='notice'>[spider] puts up some spider webs.</span>")
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 

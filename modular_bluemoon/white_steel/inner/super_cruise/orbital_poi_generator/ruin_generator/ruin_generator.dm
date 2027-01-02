@@ -17,6 +17,8 @@
 /proc/generate_space_ruin(center_x, center_y, center_z, border_x, border_y, datum/orbital_objective/linked_objective, forced_decoration, datum/ruin_event/ruin_event, allowed_flags = RUIN_PART_DEFAULT)
 	var/datum/space_level/space_level = SSmapping.get_level(center_z)
 	space_level.generating = TRUE
+	if(linked_objective)
+		SSorbits.update_objective_computers()
 	try
 		_generate_space_ruin(center_x, center_y, center_z, border_x, border_y, linked_objective, forced_decoration, ruin_event, allowed_flags)
 	catch(var/exception/e)
@@ -24,6 +26,9 @@
 		log_runtime("Space ruin failed to generate! [e] on [e.file]:[e.line]")
 		SSair.unpause_z(center_z)
 	space_level.generating = FALSE
+	// Иначе статические данные могли навсегда оставить кнопку отмены заблокированной.
+	if(!QDELETED(linked_objective))
+		SSorbits.update_objective_computers()
 
 //WHITE-STEEL PORT: кэш доступных тем генерации руин с их весами.
 /proc/get_generator_settings_weighted_list()
@@ -77,6 +82,10 @@
 	var/sanity = 1000
 
 	var/list/valid_ruin_parts = generator_settings.get_valid_rooms(allowed_flags)
+	if(linked_objective)
+		for(var/datum/map_template/ruin_part/part as anything in valid_ruin_parts.Copy())
+			if(part.has_baked_enemies)
+				valid_ruin_parts -= part
 
 	ruin_event?.pre_spawn(center_z)
 
@@ -299,12 +308,22 @@
 		if(valid)
 			new /obj/machinery/door/airlock/hatch(T)
 
+	// Окружение создаётся после помещений: планета не затирает руину и её входы.
+	var/list/planet_turfs
+	if(linked_objective?.planned_biome)
+		planet_turfs = _generate_exoplanet(center_z, linked_objective.planned_biome, blocked_turfs)
+
 	//Repopulate areas
 	repopulate_sorted_areas()
 
 	//Fill with shit
 	var/list/floortrash = generator_settings.get_floortrash()
 	generator_settings.add_rare_salvage(floortrash)
+	var/datum/expedition_difficulty/difficulty
+	var/list/mission_trash
+	if(linked_objective)
+		difficulty = SSorbits.expedition_difficulties[linked_objective.difficulty_level]
+		mission_trash = difficulty.filter_floor_trash(floortrash, generator_settings.expedition_excluded_trash)
 	var/list/directional_walltrash = generator_settings.get_directional_walltrash()
 	var/list/nondirectional_walltrash = generator_settings.get_non_directional_walltrash()
 	var/structure_damage_prob = generator_settings.structure_damage_prob
@@ -327,10 +346,15 @@
 			continue
 		if(prob(floor_break_prob) && istype(T, /turf/open/floor/plasteel))
 			T = T.ScrapeAway()
-		//Spawn floortrash.
-		var/new_floortrash = pickweight(floortrash)
-		if(ispath(new_floortrash))
-			new new_floortrash(T)
+		// У миссий мусор не содержит мобов: точный состав отряда создаётся отдельно.
+		if(difficulty)
+			if(length(mission_trash) && prob(difficulty.trash_spawn_chance))
+				var/trash_type = pickweight(mission_trash)
+				new trash_type(T)
+		else
+			var/new_floortrash = pickweight(floortrash)
+			if(ispath(new_floortrash))
+				new new_floortrash(T)
 		//Check for walls and spawn walltrash
 		for(var/direction in GLOB.cardinals)
 			var/turf/T1 = get_step(T, direction)
@@ -382,6 +406,19 @@
 			var/turf/T = locate(text2num(split_loc[1]), text2num(split_loc[2]), center_z)
 			linked_objective.generate_objective_stuff(T)
 
+	if(difficulty)
+		var/list/enemy_turfs = list()
+		for(var/place in floor_turfs)
+			CHECK_TICK
+			var/list/coordinates = splittext(place, "_")
+			var/turf/open/floor/floor = locate(text2num(coordinates[1]), text2num(coordinates[2]), center_z)
+			if(istype(floor) && !isnogenerationturf(floor))
+				enemy_turfs += floor
+		if(!difficulty.spawn_enemies(generator_settings, enemy_turfs, linked_objective))
+			message_admins("Экспедиция #[linked_objective.id]: не удалось разместить заданный состав противников. Контракт отменён без награды.")
+			log_mapping("Ошибка размещения противников экспедиции #[linked_objective.id] на z=[center_z].")
+			linked_objective.remove_objective()
+
 	if(RUIN_PART_DEFAULT & allowed_flags)
 		//Generate research disks
 		for(var/i in 1 to rand(1, 5))
@@ -400,9 +437,11 @@
 	if(ruin_event)
 		SSorbits.ruin_events += ruin_event
 
-	//WHITE-STEEL PORT: возвращаем атмосферу только на полах руины, а не на всём Z.
-	//unpause_z без списка гонял Initalize_Atmos по ~65k турфов уровня.
+	// Инициализируем атмосферу на поверхности планетоида и полах руины.
+	// У космической миссии по-прежнему не обходим все пустые турфы уровня.
 	var/list/reinit_turfs = list()
+	if(planet_turfs)
+		reinit_turfs += planet_turfs
 	for(var/place in floor_turfs)
 		var/splitplace = splittext(place, "_")
 		var/turf/T = locate(text2num(splitplace[1]), text2num(splitplace[2]), center_z)

@@ -1,23 +1,93 @@
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight/mission_noghost
 	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/lurker/mission_noghost
 	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/mission_noghost
 	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/strong/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/reaper/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/builder/mission_noghost
 	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/widow/mission_noghost
 	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/guardian/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/destroyer/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/prince/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/mother/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/princess/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/mission_noghost
+	ai_playercontrol_allowtype = 0
+	expedition_noghost = TRUE
 
 /datum/generator_settings/abandoned
 	probability = 6
 	floor_break_prob = 4
 	structure_damage_prob = 2
 	signal_name = "Шипящий сигнал"
+	expedition_enemy_tiers = list(
+		list(
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/knight/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/lurker/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/healer/strong/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/reaper/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/builder/mission_noghost = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/widow/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/guardian/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/destroyer/mission_noghost = 1,
+		),
+		list(
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/defiler/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/prince/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/mother/mission_noghost = 1,
+			/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/princess/mission_noghost = 1,
+		),
+		list(/mob/living/simple_animal/hostile/retaliate/poison/terror_spider/queen/mission_noghost = 1),
+	)
+	expedition_diverse_enemies = TRUE
+	expedition_compositions = list(
+		list("min" = list(12, 2, 0, 0), "max" = list(12, 3, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(18, 8, 1, 0), "max" = list(18, 8, 1, 0), "chance" = list(100, 100, 15, 100)),
+		list("min" = list(0, 24, 2, 0), "max" = list(0, 24, 3, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(0, 36, 3, 1), "max" = list(0, 36, 5, 1), "chance" = list(100, 100, 100, 5)),
+	)
 
 /datum/generator_settings/abandoned/get_floortrash()
 	. = list(

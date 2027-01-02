@@ -14,6 +14,8 @@
 	var/loot_room = FALSE
 	//Special flags for special fags
 	var/special_flags = RUIN_PART_DEFAULT
+	// Миссии используют только комнаты без встроенных врагов сверх заданного состава.
+	var/has_baked_enemies = FALSE
 
 /datum/map_template/ruin_part/New(path, rename, cache)
 	mappath = "_maps/[typegen]/[file_name].dmm"
@@ -90,6 +92,8 @@
 
 /datum/map_template/ruin_part/proc/instance_atom(path,list/attributes, xcrd, ycrd)
 	var/dir = SOUTH
+	if(ispath(path, /mob/living/simple_animal/hostile) || ispath(path, /obj/structure/spawner))
+		has_baked_enemies = TRUE
 
 	if(attributes.Find("dir"))
 		dir = attributes["dir"]

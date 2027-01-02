@@ -145,6 +145,8 @@ GLOBAL_LIST_EMPTY(ts_spiderling_list)
 	// DEBUG OPTIONS & COMMANDS
 	var/spider_growinstantly = FALSE
 	var/spider_debug = FALSE
+	// Запрет гостевого управления сохраняется у потомства, даже после ухода с руины.
+	var/expedition_noghost = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/Initialize(mapload)
 	. = ..()
@@ -312,7 +314,7 @@ GLOBAL_LIST_EMPTY(ts_spiderling_list)
 	spider_creation_time = world.time
 
 /mob/living/simple_animal/hostile/retaliate/poison/terror_spider/proc/announcetoghosts()
-	if(spider_awaymission)
+	if(spider_awaymission || expedition_noghost)
 		return
 	if(stat == DEAD)
 		return

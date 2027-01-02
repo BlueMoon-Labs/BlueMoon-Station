@@ -3,6 +3,25 @@
 	floor_break_prob = 8
 	structure_damage_prob = 6
 	signal_name = "Окультный сигнал"
+	expedition_enemy_tiers = list(
+		list(/mob/living/simple_animal/hostile/clockcultistmelee = 1),
+		list(/mob/living/simple_animal/hostile/clockcultistranged = 1),
+		list(/mob/living/simple_animal/hostile/clockwork/marauder = 2, /mob/living/simple_animal/hostile/clockwork/clocktank = 1),
+		list(/mob/living/simple_animal/hostile/boss/clockcultistboss = 1),
+	)
+	expedition_excluded_trash = list(
+		/obj/effect/clockwork/sigil/transgression,
+		/obj/structure/destructible/clockwork/ocular_warden,
+		/obj/structure/destructible/clockwork/powered/mania_motor,
+		/obj/structure/destructible/clockwork/heralds_beacon,
+	)
+	// Со II сложности сокращаем массовые тиры, сохраняя двух механиков на IV.
+	expedition_compositions = list(
+		list("min" = list(12, 0, 0, 0), "max" = list(12, 0, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(12, 4, 0, 0), "max" = list(12, 4, 0, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(10, 8, 3, 0), "max" = list(10, 8, 3, 0), "chance" = list(100, 100, 100, 100)),
+		list("min" = list(8, 10, 4, 2), "max" = list(8, 10, 4, 2), "chance" = list(100, 100, 100, 100)),
+	)
 
 /datum/generator_settings/ratvar/get_floortrash()
 	. = list(

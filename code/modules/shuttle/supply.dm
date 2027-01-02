@@ -99,6 +99,7 @@ GLOBAL_LIST_INIT(cargo_shuttle_leave_behind_typecache, typecacheof(list(
 
 /obj/docking_port/mobile/supply/initiate_docking()
 	if(getDockedId() == "supply_away") // Buy when we leave home.
+		load_expedition_rewards()
 		buy()
 		request_mail()
 	. = ..() // Fly/enter transit.
@@ -109,6 +110,24 @@ GLOBAL_LIST_INIT(cargo_shuttle_leave_behind_typecache, typecacheof(list(
 		sell()
 	else if(getDockedId() == "supply_home")
 		notify_personal_arrivals()
+
+// Невместившиеся награды остаются в очереди до следующего рейса, даже без обычных заказов.
+/obj/docking_port/mobile/supply/proc/load_expedition_rewards()
+	if(!length(SSorbits.pending_expedition_rewards))
+		return
+	var/list/empty_turfs = list()
+	for(var/area/shuttle/shuttle_area as anything in shuttle_areas)
+		for(var/turf/open/floor/shuttle_floor in shuttle_area)
+			if(!is_blocked_turf(shuttle_floor))
+				empty_turfs += shuttle_floor
+	for(var/datum/expedition_reward/reward as anything in SSorbits.pending_expedition_rewards.Copy())
+		if(!length(empty_turfs))
+			break
+		if(!reward.deliver(pick_n_take(empty_turfs)))
+			continue
+		SSorbits.pending_expedition_rewards -= reward
+		qdel(reward)
+	SSorbits.update_objective_computers()
 
 /obj/docking_port/mobile/supply/proc/buy()
 	var/list/obj/miscboxes = list() //miscboxes are combo boxes that contain all goody orders grouped

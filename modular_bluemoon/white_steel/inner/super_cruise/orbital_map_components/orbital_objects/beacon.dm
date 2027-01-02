@@ -72,10 +72,17 @@
 // Random-Ruin z-levels
 //====================
 /datum/orbital_object/z_linked/beacon/ruin
-	//The linked objective to the ruin, for generating extra stuff if required.
-	var/datum/orbital_objective/linked_objective
 	//WHITE-STEEL PORT: подписывать сигнал по теме генерации этой руины.
 	pick_ruin_generator = TRUE
+	// Задание, дополнительные цели которого создаются на руине.
+	var/datum/orbital_objective/linked_objective
+	// Общий профиль, выбранный при создании контракта; маяк им не владеет.
+	var/datum/exoplanet_biome/planned_biome
+
+/datum/orbital_object/z_linked/beacon/ruin/get_signal_prefix()
+	. = ..()
+	if(planned_biome)
+		return "[planned_biome.display_name]: [.]"
 
 /datum/orbital_object/z_linked/beacon/ruin/Destroy()
 	//Remove linked objective.
@@ -93,6 +100,10 @@
 
 /datum/orbital_object/z_linked/beacon/ruin/finish_z_level_assignment(datum/space_level/assigned_space_level)
 	. = ..()
+	// Уровень берётся из общего пула: сбрасываем гравитацию предыдущей планеты.
+	assigned_space_level.traits = assigned_space_level.traits.Copy()
+	assigned_space_level.traits[ZTRAIT_GRAVITY] = planned_biome ? STANDARD_GRAVITY : 0
+	SSmapping.calculate_z_level_gravity(assigned_space_level.z_value)
 	generate_space_ruin(world.maxx / 2, world.maxy / 2, assigned_space_level.z_value, 100, 100, linked_objective, planned_generator, ruin_event)
 
 /datum/orbital_object/z_linked/beacon/ruin/post_map_setup()

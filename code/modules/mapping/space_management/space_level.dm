@@ -12,6 +12,8 @@
 	var/datum/orbital_object/z_linked/orbital_body
 	/// Is something generating on this level? (supercruise system, WHITESTEEL)
 	var/generating = FALSE
+	// Общий профиль климата; уровень не владеет им и сбрасывает ссылку после зачистки.
+	var/datum/exoplanet_biome/exoplanet_biome
 	// Не допускаем переходы через врата до успешного завершения загрузки шаблона.
 	var/template_load_complete = TRUE
 

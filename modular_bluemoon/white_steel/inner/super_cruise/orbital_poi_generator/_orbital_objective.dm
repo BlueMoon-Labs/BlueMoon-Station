@@ -1,15 +1,11 @@
 //WHITE-STEEL FIX: сколько подряд на руине не должно быть живых игроков, прежде чем
 //экспедиционный шаттл уедет сам. Защита от транзитного сбоя проверки.
 #define MISSION_SHUTTLE_EMPTY_GRACE (30 SECONDS)
-#define ORBITAL_OBJECTIVE_PAYOUT_CAP 10000
 
 /datum/orbital_objective
 	var/name = "Null Objective"
 	var/datum/orbital_object/z_linked/beacon/ruin/linked_beacon
-	var/payout = 0
 	var/completed = FALSE
-	var/min_payout = 0
-	var/max_payout = 0
 	var/id = 0
 	var/station_name
 	var/static/objective_num = 0
@@ -22,13 +18,29 @@
 	//Шаттл уедет сам, только если это длится дольше MISSION_SHUTTLE_EMPTY_GRACE.
 	var/mission_shuttle_empty_since = 0
 	//WHITE-STEEL PORT: ckey'и авангардцев, зафиксированные на борту шаттла в момент старта миссии.
-	//null - снимок не сделан (ограничение по очкам не применяется), list() - на шаттле никого не было.
+	// null — снимок не сделан, list() — на шаттле никого не было.
 	var/list/expedition_crew_ckeys
 	//WHITE-STEEL FIX: ДНК авангардцев на старте миссии. По нему узнаём тела без mind и ckey
 	//(после ghost'а) - тот же ключ, что использует find_brainless_body() при фултоне останков.
 	var/list/expedition_crew_enzymes
 	//WHITE-STEEL FIX: чтобы не спамить лог, пока заражение блокирует авто-возврат.
 	var/mission_shuttle_infection_blocked = FALSE
+	var/difficulty_level = 1
+	var/mission_type = "Экспедиция"
+	var/target_count = 1
+	var/target_description = "Выполнить основную задачу"
+	// Ссылка на общий профиль темы; задание им не владеет.
+	var/datum/generator_settings/planned_generator
+	var/list/spawned_enemy_counts
+	var/list/planned_enemy_counts
+	// Общий профиль биома; отсутствие профиля означает космическую миссию.
+	var/datum/exoplanet_biome/planned_biome
+	var/mission_icon = "crosshairs"
+	// Карточки принадлежат контракту: закрытие окна и другая консоль не перебрасывают их.
+	var/list/reward_cards
+	var/reward_department
+	// Только пути трофеев, без удержания ссылок на противников или сектор.
+	var/list/reward_trophy_types = list()
 
 /datum/orbital_objective/New()
 	. = ..()
@@ -36,16 +48,19 @@
 	station_name = new_station_name()
 
 /datum/orbital_objective/Destroy()
-	//WHITE-STEEL FIX: разрываем цикл objective <-> beacon. Без этого при удалении
-	//задания (QDEL_NULL(SSorbits.current_objective)) живой маяк удерживал objective
-	//через linked_objective, а objective удерживал маяк через linked_beacon, и оба
-	//датума не собирались GC (hard del, утечка маяков/заданий).
+	SSorbits.possible_objectives -= src
+	SSorbits.active_objectives -= src
+	// Несгенерированный маяк принадлежит контракту; посещённый сектор живёт до зачистки.
 	if(linked_beacon)
 		linked_beacon.linked_objective = null
+		if(!LAZYLEN(linked_beacon.linked_z_level))
+			QDEL_NULL(linked_beacon)
 		linked_beacon = null
 	//WHITE-STEEL PORT: миссия закончилась и экспедиция улетела с руины - тела погибших
 	//авангардцев отправляем домой на приёмный маяк, иначе их съест аннигилятор уровня.
 	fulton_dead_expeditors_home(TRUE)
+	planned_generator = null
+	planned_biome = null
 	return ..()
 
 /datum/orbital_objective/proc/on_assign(obj/machinery/computer/objective/objective_computer)
@@ -85,16 +100,22 @@
 		target.ghostize()
 	qdel(target)
 
-/datum/orbital_objective/proc/generate_payout()
-	payout = rand(min(min_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP), min(max_payout, ORBITAL_OBJECTIVE_PAYOUT_CAP))
-
 /datum/orbital_objective/proc/generate_attached_beacon()
 	linked_beacon = new
-	linked_beacon.name = "(ЗАДАНИЕ) [linked_beacon.name]"
+	if(planned_generator)
+		linked_beacon.planned_generator = planned_generator
+	linked_beacon.planned_biome = planned_biome
+	if(planned_biome)
+		linked_beacon.render_mode = RENDER_MODE_PLANET
+		linked_beacon.planet_biome = planned_biome.biome_id
+	linked_beacon.name = "(T[difficulty_level] №[id]) [linked_beacon.get_signal_prefix()][linked_beacon.signal_suffix]"
 	linked_beacon.linked_objective = src
 
 /datum/orbital_objective/proc/remove_objective()
-	QDEL_NULL(SSorbits.current_objective)
+	if(!(src in SSorbits.active_objectives) && !(src in SSorbits.possible_objectives))
+		return
+	qdel(src)
+	SSorbits.update_objective_computers()
 
 //=====================
 // WHITE-STEEL PORT: эвакуация экспедиции с миссии
@@ -162,7 +183,7 @@
 
 //WHITE-STEEL FIX: экспедиция заражена яйцами пауков ужаса? Смотрим живых и трупы авангардцев
 //на руине, плюс всё содержимое шаттла (орган может лежать в трупе/рюкзаке, а не в mob_living_list).
-/datum/orbital_objective/proc/expedition_has_terror_eggs()
+/datum/orbital_objective/proc/expedition_has_terror_eggs(include_ruin = TRUE)
 	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
 	var/atom/movable/npc_target = get_target()
 	for(var/mob/living/carbon/C as anything in GLOB.mob_living_list)
@@ -171,7 +192,7 @@
 		var/turf/T = get_turf(C)
 		if(!T)
 			continue
-		var/on_ruin = (T.z == objective_z_level)
+		var/on_ruin = include_ruin && (T.z == objective_z_level)
 		var/on_shuttle = exploration && (get_area(C) in exploration.shuttle_areas)
 		if(!on_ruin && !on_shuttle)
 			continue
@@ -369,32 +390,6 @@
 		console.speak_common("Потеряна связь с датчиками экспедиции, возвращаюсь на станцию.")
 		break
 
-//WHITE-STEEL PORT: есть ли живой подключённый игрок вне шаттла на руине текущей миссии.
-//Используется консолью шаттла, чтобы запретить запуск, пока часть состава снаружи.
-/datum/orbital_objective/proc/expedition_crew_left_behind()
-	if(!objective_z_level)
-		return FALSE
-	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
-	if(!exploration)
-		return FALSE
-	//WHITE-STEEL FIX: гейт нужен, только когда шаттл СТОИТ на руине миссии (тогда запуск =
-	//бросок экипажа). Если шаттл уже у базы, запуск — это отправка на спасение, блокировать нельзя.
-	if(exploration.z != objective_z_level)
-		return FALSE
-	var/atom/movable/npc_target = get_target()
-	for(var/mob/living/carbon/human/H as() in GLOB.human_list)
-		if(QDELETED(H) || H.z != objective_z_level || H.stat == DEAD || !H.mind)
-			continue
-		if(H == npc_target)
-			continue
-		var/area/A = get_area(H)
-		if(!A)
-			continue
-		if(A in exploration.shuttle_areas)
-			continue
-		return TRUE
-	return FALSE
-
 //WHITE-STEEL PORT: голосование призраков за гостроль (ВИП/цель охоты). В отличие от
 //notify_ghosts + клика по телу, это полноценный опрос (SSpolling) с HUD-иконкой.
 //Опрос блокирующий (UNTIL), поэтому запускаем через INVOKE_ASYNC; если тело так и
@@ -426,109 +421,28 @@
 
 /datum/orbital_objective/proc/snapshot_expedition_crew()
 	var/obj/docking_port/mobile/exploration = SSshuttle.getShuttle("exploration")
-	if(!exploration)
+	if(!expedition_crew_ckeys)
 		expedition_crew_ckeys = list()
+	if(!expedition_crew_enzymes)
 		expedition_crew_enzymes = list()
+	if(!exploration)
 		return
-	expedition_crew_ckeys = list()
-	expedition_crew_enzymes = list()
 	for(var/mob/living/carbon/human/H as() in GLOB.human_list)
 		if(QDELETED(H) || H.stat == DEAD || !H.mind || !H.ckey)
 			continue
 		var/area/A = get_area(H)
 		if(!A || !(A in exploration.shuttle_areas))
 			continue
-		expedition_crew_ckeys += H.ckey
+		expedition_crew_ckeys |= H.ckey
 		if(H.dna?.unique_enzymes)
-			expedition_crew_enzymes += H.dna.unique_enzymes
-
-/datum/controller/subsystem/economy
-	/// Сколько денег орбитальные задания выпустили за смену: людям и доля снабжения
-	var/orbital_paid = 0
-
-/// Какую часть награды payout NT оплатит, если задание закрыть сейчас: до orbital_shift_cap за смену - всю (и задание, которое его перешагнёт), после - orbital_overcap_share процентов.
-/datum/controller/subsystem/economy/proc/orbital_payable(payout)
-	var/cap = settings.orbital_shift_cap
-	if(!cap || orbital_paid < cap)
-		return payout
-	return round(payout * settings.orbital_overcap_share / 100)
-
-/// Оплачиваемая часть награды payout; вся эмиссия задания идёт в счёт потолка смены.
-/datum/controller/subsystem/economy/proc/claim_orbital_payout(payout)
-	. = orbital_payable(payout)
-	orbital_paid += . + round(. * settings.orbital_cargo_mult)
-
-/datum/controller/subsystem/economy/proc/orbital_payout_left()
-	var/cap = settings.orbital_shift_cap
-	return cap ? max(cap - orbital_paid, 0) : null
+			expedition_crew_enzymes |= H.dna.unique_enzymes
 
 /datum/orbital_objective/proc/complete_objective()
-	if(completed)
-		//Delete
-		QDEL_NULL(SSorbits.current_objective)
+	// Повторный вызов старой цели не выдаёт груз и не удаляет следующий контракт.
+	if(QDELETED(src) || completed || !reward_department || !(src in SSorbits.active_objectives))
 		return
 	completed = TRUE
-	var/paid = SSeconomy.claim_orbital_payout(payout)
-	var/cap_note = paid < payout ? " Задания смены вместе с долей снабжения уже выпустили больше [SSeconomy.settings.orbital_shift_cap] кр., поэтому NT платит [SSeconomy.settings.orbital_overcap_share]% награды: [paid] из [payout] кр." : ""
-	var/list/datum/bank_account/ranger_accounts = list()
-	var/list/datum/bank_account/crew_accounts = list()
-	for(var/datum/bank_account/payee_account as anything in SSeconomy.bank_accounts)
-		if(payee_account.offstation || payee_account.state != ACCOUNT_ACTIVE || !payee_account.owner_ref)
-			continue
-		if(istype(payee_account, /datum/bank_account/department) || istype(payee_account, /datum/bank_account/system))
-			continue
-		if(istype(payee_account.account_job, /datum/job/expeditor))
-			ranger_accounts += payee_account
-		else
-			crew_accounts += payee_account
-	var/ranger_share = length(ranger_accounts) ? round((paid / 2) / length(ranger_accounts)) : 0
-	for(var/datum/bank_account/payee_account as anything in ranger_accounts)
-		var/net = SSeconomy.pay_personal(null, payee_account, ranger_share, ECON_ORBITAL, memo = "Орбитальное задание")
-		if(net)
-			payee_account.bank_card_talk("Орбитальное задание: [ranger_share] кр. до налога, на руки [net] кр.[cap_note]", balloon = "задание +[net] кр")
-		else if(!paid)
-			payee_account.bank_card_talk("Орбитальное задание выполнено, но задания смены уже выпустили больше [SSeconomy.settings.orbital_shift_cap] кр., а сверх этого NT сейчас не платит: денег за него не будет, очки Авангарда - участникам вылета.")
-	var/crew_share = length(crew_accounts) ? round((paid / 2) / length(crew_accounts)) : 0
-	for(var/datum/bank_account/payee_account as anything in crew_accounts)
-		var/net = SSeconomy.pay_personal(null, payee_account, crew_share, ECON_ORBITAL, memo = "Содействие орбитальному заданию")
-		if(net)
-			payee_account.bank_card_talk("Содействие орбитальному заданию NT: [crew_share] кр. до налога, на руки [net] кр.", quiet = TRUE)
-	//WHITE-STEEL PORT: очки задания. Половина пула начисляется на общий счёт карго,
-	//каждый действующий авангард дополнительно получает В ДВА раза больше очков на свой ID.
-	var/cargo_share = round(payout / 2)
-	GLOB.cargo_objective_points += cargo_share
-	for(var/mob/living/carbon/human/H as() in GLOB.human_list)
-		if(!H.mind)
-			continue
-		var/is_vanguard = FALSE
-		var/datum/job/J = SSjob.GetJob(H.mind.assigned_role)
-		if(istype(J, /datum/job/expeditor))
-			is_vanguard = TRUE
-		var/obj/item/card/id/id_card = H.get_idcard(TRUE)
-		if(!is_vanguard && id_card)
-			var/assign = lowertext(id_card.get_assignment_name() || "")
-			if(findtext(assign, "vanguard") || findtext(assign, "expeditor"))
-				is_vanguard = TRUE
-		if(!is_vanguard && H.mind.assigned_role)
-			var/role_txt = lowertext(H.mind.assigned_role)
-			if(findtext(role_txt, "vanguard") || findtext(role_txt, "expeditor"))
-				is_vanguard = TRUE
-		if(!is_vanguard)
-			continue
-		if(!isnull(expedition_crew_ckeys) && (!H.ckey || !(H.ckey in expedition_crew_ckeys)))
-			continue
-		if(!id_card)
-			id_card = H.get_idcard(TRUE)
-		if(!id_card)
-			continue
-		id_card.contraband_points += cargo_share * 2
-		to_chat(H, span_notice("Вы получили [cargo_share * 2] очков Авангарда за выполнение задания."))
-	var/datum/bank_account/department/cargo_dep = SSeconomy.get_dep_account(ACCOUNT_CAR)
-	var/cargo_money = round(paid * SSeconomy.settings.orbital_cargo_mult)
-	if(cargo_dep && cargo_money > 0)
-		cargo_dep.credit(cargo_money, ECON_ORBITAL, memo = "Орбитальное задание")
-	log_econ("Орбитальное задание \"[name]\" выполнено: награда [payout] кр., оплачено [paid] кр., рейнджерам [length(ranger_accounts)] x [ranger_share], экипажу [length(crew_accounts)] x [crew_share], снабжению [cargo_dep ? cargo_money : 0]")
-	//Delete
-	QDEL_NULL(SSorbits.current_objective)
-
-#undef ORBITAL_OBJECTIVE_PAYOUT_CAP
+	SSorbits.active_objectives -= src
+	SSorbits.record_expedition_success(src)
+	qdel(src)
+	SSorbits.update_objective_computers()

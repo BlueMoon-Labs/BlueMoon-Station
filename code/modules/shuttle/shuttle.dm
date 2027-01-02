@@ -482,7 +482,8 @@
 
 //this is a hook for custom behaviour. Maybe at some point we could add checks to see if engines are intact
 /obj/docking_port/mobile/proc/canMove()
-	return TRUE
+	// Повторная проверка перед входом в транзит: участник мог выйти во время прогрева.
+	return !expedition_crew_left_behind()
 
 //this is to check if this shuttle can physically dock at dock S
 /obj/docking_port/mobile/proc/canDock(obj/docking_port/stationary/S)
@@ -537,6 +538,9 @@
 
 //call the shuttle to destination S
 /obj/docking_port/mobile/proc/request(obj/docking_port/stationary/S)
+	// Обычный удалённый вызов не проходит через launch_shuttle() орбитальной консоли.
+	if(expedition_crew_left_behind())
+		return 2
 	if(!check_dock(S))
 		testing("check_dock failed on request for [src]")
 		return

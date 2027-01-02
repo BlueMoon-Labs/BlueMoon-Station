@@ -38,14 +38,16 @@
 			continue
 		if(check_mine && T.spider_myqueen != src)
 			continue
-		if(check_list && !(T.type in mytypes))
+		// Технические /mission_noghost считаются родной кастой, а не отдельным видом улья.
+		var/spider_type = initial(T.expedition_noghost) ? T.parent_type : T.type
+		if(check_list && !(spider_type in mytypes))
 			continue
 		if(T == src)
 			continue
-		if(spider_totals[T.type])
-			spider_totals[T.type]++
+		if(spider_totals[spider_type])
+			spider_totals[spider_type]++
 		else
-			spider_totals[T.type] = 1
+			spider_totals[spider_type] = 1
 		spider_totals["all"]++
 	for(var/thing in GLOB.ts_egg_list)
 		var/obj/structure/spider/eggcluster/terror_eggcluster/E = thing
