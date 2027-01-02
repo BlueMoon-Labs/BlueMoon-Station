@@ -1,3 +1,5 @@
+#define HEART_MESSAGE_MAX_LENGTH 256
+
 /// Whether a client currently has an active OOC heart badge.
 /proc/client_has_active_heart(client/C)
 	return C?.prefs && C.prefs.hearted_until > world.realtime
@@ -229,23 +231,31 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 		var/mob/hearted_mob = get_mob_by_ckey(hearted_ckey)
 		if(!hearted_mob?.client)
 			continue
-		hearted_mob.client.adjust_heart()
+		hearted_mob.client.adjust_heart(heart_messages = hearts[hearted_ckey])
 		commended += hearted_ckey
 	if(length(commended))
 		message_admins("The following players were commended this round: [commended.Join(", ")]")
 	LAZYCLEARLIST(hearts)
 
 ///Gives someone hearted status for OOC, from behavior commendations
-/client/proc/adjust_heart(duration = 24 HOURS)
+/client/proc/adjust_heart(duration = 24 HOURS, list/heart_messages)
 	var/new_duration = world.realtime + duration
-	if(prefs.hearted_until > new_duration)
+	if(prefs.hearted_until <= new_duration)
+		prefs.hearted_until = new_duration
+		prefs.hearted = TRUE
+		sync_hearted_pref(prefs)
+		prefs.save_pref_var("hearted_until")
+	if(QDELETED(src))
 		return
-	prefs.hearted_until = new_duration
-	prefs.hearted = TRUE
-	sync_hearted_pref(prefs)
-	prefs.save_pref_var("hearted_until")
+	var/notification = "Вас поблагодарили за прошлый раунд!"
+	to_chat(src, span_nicegreen(notification))
+	for(var/heart_message in heart_messages)
+		to_chat(src, span_nicegreen("Послание: «[html_encode(heart_message)]»"))
+	// Полные тексты остаются в чате: размер окна не зависит от числа и длины посланий.
+	if(length(heart_messages))
+		notification += "\n\nПосланий: [length(heart_messages)]. Прочитать их можно в чате."
 	// Зовётся из declare_completion: алерт не должен ждать ответа игрока.
-	tgui_alert_async(src, "Кто-то поблагодарил меня за прошлый раунд!", "<3!", list("Лан"))
+	tgui_alert_async(src, notification, "<3!", list("Лан"))
 
 /// Ask someone if they'd like to award a commendation for the round, 3 tries to get the name they want before we give up
 /mob/proc/query_heart(attempt=1)
@@ -275,12 +285,26 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 
 	for(var/i in name_checks)
 		var/mob/heart_contender = i
-		if(heart_contender == src)
+		if(QDELETED(heart_contender) || !heart_contender.client || heart_contender == src)
 			continue
 
 		switch(tgui_alert(src, "Это нужный господин/госпожа: [heart_contender.real_name]?", "<3?", list("Да!", "Не", "Отмена"), timeout = 15 SECONDS))
 			if("Да!")
-				heart_contender.receive_heart(src)
+				if(QDELETED(src) || !client || QDELETED(heart_contender) || !heart_contender.client)
+					return
+				var/client/sender_client = client
+				var/recipient_ckey = heart_contender.client.ckey
+				var/heart_message
+				if(!(client.prefs.muted & MUTE_OOC) && !jobban_isbanned(src, "OOC"))
+					heart_message = tgui_input_text(src, "Хочешь оставить короткое анонимное послание? До [HEART_MESSAGE_MAX_LENGTH] символов. Пустое поле или отмена — отправить сердечко без послания.", "Послание к сердечку", max_length = HEART_MESSAGE_MAX_LENGTH)
+				if(QDELETED(src) || !client || client != sender_client)
+					return
+				// За время ввода получатель мог сменить тело или выйти из игры.
+				heart_contender = get_mob_by_ckey(recipient_ckey)
+				if(QDELETED(heart_contender) || !heart_contender.client)
+					to_chat(src, span_warning("Получатель вышел из игры. Сердечко не отправлено."))
+					return
+				heart_contender.receive_heart(src, heart_message = heart_message)
 				return
 			if("Не")
 				continue
@@ -300,15 +324,34 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 * * duration: How long from the moment it's applied the heart will last
 * * instant: If TRUE (or if the round is already over), we'll give them the heart status now, if FALSE, we wait until the end of the round (which is the standard behavior)
 */
-/mob/proc/receive_heart(mob/heart_sender, duration = 24 HOURS, instant = FALSE)
+/mob/proc/receive_heart(mob/heart_sender, duration = 24 HOURS, instant = FALSE, heart_message)
 	if(!client)
 		return
+	// Проверяем санкции повторно после ввода и при прямых вызовах этого прока.
+	if(istext(heart_message) && length(heart_message))
+		if(QDELETED(heart_sender) || !heart_sender.client || (heart_sender.client.prefs.muted & MUTE_OOC) || jobban_isbanned(heart_sender, "OOC"))
+			heart_message = ""
+	if(istext(heart_message))
+		heart_message = strip_control_chars(copytext_char(heart_message, 1, HEART_MESSAGE_MAX_LENGTH + 1))
+		heart_message = trimtext(sanitize_simple(heart_message, list("\n" = " ", "\t" = " ", ascii2text(13) = " ")))
+	else
+		heart_message = ""
 	to_chat(heart_sender, span_nicegreen("Отправлено!"))
-	message_admins("[key_name(heart_sender)] commended [key_name(src)] [instant ? "(instant)" : ""]")
-	log_admin("[key_name(heart_sender)] commended [key_name(src)] [instant ? "(instant)" : ""]")
+	var/log_message = "[key_name(heart_sender)] commended [key_name(src)] [instant ? "(instant)" : ""][length(heart_message) ? " Послание: [html_encode(heart_message)]" : ""]"
+	message_admins(log_message)
+	log_admin(log_message)
 	if(instant || SSticker.current_state == GAME_STATE_FINISHED)
-		client.adjust_heart(duration)
+		client.adjust_heart(duration, length(heart_message) ? list(heart_message) : null)
 	else
 		var/recipient_ckey = client.ckey
-		if(recipient_ckey && (!SSticker.hearts || !(recipient_ckey in SSticker.hearts)))
-			LAZYADD(SSticker.hearts, recipient_ckey)
+		if(!recipient_ckey)
+			return
+		// Очередь хранит ckey и тексты, не удерживая ссылки на игроков.
+		LAZYINITLIST(SSticker.hearts)
+		if(!(recipient_ckey in SSticker.hearts))
+			SSticker.hearts[recipient_ckey] = list()
+		if(length(heart_message))
+			var/list/pending_messages = SSticker.hearts[recipient_ckey]
+			pending_messages += heart_message
+
+#undef HEART_MESSAGE_MAX_LENGTH
