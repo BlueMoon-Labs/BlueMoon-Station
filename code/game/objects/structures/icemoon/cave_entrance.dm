@@ -94,6 +94,8 @@ GLOBAL_LIST_INIT(ore_probability, list(/obj/item/stack/ore/uranium = 50,
 
 /obj/structure/spawner/ice_moon/demonic_portal/ice_whelp
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/ice_whelp)
+	max_mobs = 1
+	spawn_time = 60 SECONDS
 
 /obj/structure/spawner/ice_moon/demonic_portal/snowlegion
 	mob_types = list(/mob/living/simple_animal/hostile/asteroid/hivelord/legion/snow/tendril)

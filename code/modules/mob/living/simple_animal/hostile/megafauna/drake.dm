@@ -375,8 +375,8 @@ Difficulty: Medium
 /mob/living/simple_animal/hostile/megafauna/dragon/lesser/grant_achievement(medaltype,scoretype)
 	return
 
-//fire line keeps going even if dragon is deleted
-/proc/dragon_fire_line(source, list/turfs)
+// Огненная линия продолжает движение даже после удаления дракона.
+/proc/dragon_fire_line(source, list/turfs, fire_damage = 20, fire_delay = 0.15 SECONDS, respect_armor = FALSE)
 	var/list/hit_list = list()
 	for(var/turf/T in turfs)
 		if(istype(T, /turf/closed))
@@ -387,8 +387,12 @@ Difficulty: Medium
 			if(L in hit_list || L == source)
 				continue
 			hit_list += L
-			L.adjustFireLoss(20)
-			to_chat(L, "<span class='userdanger'>You're hit by [source]'s fire breath!</span>")
+			if(respect_armor)
+				var/armor = L.run_armor_check(attack_flag = FIRE, armour_penetration = 0, silent = TRUE)
+				L.apply_damage(fire_damage, BURN, blocked = armor, spread_damage = TRUE)
+			else
+				L.adjustFireLoss(fire_damage)
+			to_chat(L, span_userdanger("Вас задело огненное дыхание [source]!"))
 
 		// deals damage to mechs
 		for(var/obj/vehicle/sealed/mecha/M in T.contents)
@@ -396,4 +400,4 @@ Difficulty: Medium
 				continue
 			hit_list += M
 			M.take_damage(45, BRUTE, "melee", 1)
-		sleep(1.5)
+		sleep(fire_delay)
