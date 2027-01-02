@@ -121,6 +121,61 @@
 	maptext_height = 480
 	maptext_width = 480
 
+/atom/movable/screen/text/reboot_countdown
+	plane = ABOVE_HUD_PLANE
+	screen_loc = "CENTER:-224,NORTH:-32"
+	maptext_height = 32
+	clear_with_screen = FALSE
+	var/list/reboot_requests = list()
+	var/datum/weakref/ticker_ref
+	var/update_timer
+
+/atom/movable/screen/text/reboot_countdown/Initialize(mapload, datum/hud/hud_owner, datum/controller/subsystem/ticker/ticker)
+	. = ..(mapload, hud_owner)
+	ticker_ref = WEAKREF(ticker)
+	RegisterSignal(SSdcs, COMSIG_GLOB_CLIENT_CONNECT, PROC_REF(on_client_connect))
+	for(var/client/viewer as anything in GLOB.clients)
+		viewer.screen |= src
+	update_timer = addtimer(CALLBACK(src, PROC_REF(update_countdown)), 1 SECONDS, TIMER_LOOP | TIMER_STOPPABLE)
+
+/atom/movable/screen/text/reboot_countdown/Destroy()
+	UnregisterSignal(SSdcs, COMSIG_GLOB_CLIENT_CONNECT)
+	if(update_timer)
+		deltimer(update_timer)
+	update_timer = null
+	var/datum/controller/subsystem/ticker/ticker = ticker_ref?.resolve()
+	if(ticker?.reboot_countdown == src)
+		ticker.reboot_countdown = null
+	ticker_ref = null
+	reboot_requests = null
+	for(var/client/viewer as anything in GLOB.clients)
+		viewer.screen -= src
+	return ..()
+
+/atom/movable/screen/text/reboot_countdown/proc/on_client_connect(datum/source, client/viewer)
+	SIGNAL_HANDLER
+	viewer.screen |= src
+
+/atom/movable/screen/text/reboot_countdown/proc/update_countdown()
+	var/datum/controller/subsystem/ticker/ticker = ticker_ref?.resolve()
+	if(QDELETED(ticker) || !length(reboot_requests))
+		qdel(src)
+		return
+	// Показываем ближайший разрешённый ребут, включая принудительный запрос во время задержки.
+	var/reboot_at
+	for(var/list/request as anything in reboot_requests)
+		if(ticker.delay_end && !request["skip_delay"])
+			continue
+		if(isnull(reboot_at) || request["reboot_at"] < reboot_at)
+			reboot_at = request["reboot_at"]
+	var/countdown_text = "Перезапуск отложен администратором."
+	if(!isnull(reboot_at))
+		var/seconds_left = CEILING(max(0, reboot_at - world.time) / (1 SECONDS), 1)
+		countdown_text = seconds_left ? "До перезапуска сервера: [round(seconds_left / 60)]:[add_zero("[seconds_left % 60]", 2)]" : "Сервер готовится к перезапуску…"
+	var/new_maptext = MAPTEXT("<span class='center' style='font-family: Verdana; font-size: 12pt; color: #ffdd88; -dm-text-outline: 1px black'>[countdown_text]</span>")
+	if(maptext != new_maptext)
+		maptext = new_maptext
+
 /atom/movable/screen/swap_hand
 	plane = HUD_PLANE
 	name = "Сменить руку"

@@ -1044,6 +1044,7 @@
 	/// "путь|реагент" записи -> чем станция производит её без закупки
 	var/list/station_produced = list(
 		"/obj/item/stack/sheet/mineral/diamond|" = "шахта",
+		"/obj/item/stack/sheet/mineral/uranium|" = "переработка урановой руды из шахты",
 		"/obj/item/stack/sheet/animalhide/goliath_hide|" = "охота на Лаваленде",
 		"/obj/item/stack/sheet/bone|" = "охота и разделка",
 		"/obj/item/slime_extract/gold|" = "ксенобиология",

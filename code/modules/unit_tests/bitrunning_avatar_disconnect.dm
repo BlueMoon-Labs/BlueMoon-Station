@@ -28,6 +28,32 @@
 		sleep(world.tick_lag)
 	TEST_ASSERT(QDELETED(avatar), "Отключённый аватар должен удалиться на следующем тике")
 
+// Возврат из битрана повторно выдаёт действия исходному телу через transfer_to().
+/datum/unit_test/bitrunning_cosglow_preserves_settings/Run()
+	var/mob/living/carbon/human/old_body = allocate(/mob/living/carbon/human)
+	old_body.mind_initialize()
+	var/datum/action/cosglow/update_glow/glow = allocate(/datum/action/cosglow/update_glow, old_body)
+	glow.Grant(old_body)
+	glow.glow_color = "#317ac4"
+	glow.glow_range = 3
+
+	for(var/intensity in list("00", "7f", "ff"))
+		glow.glow_intensity = intensity
+		old_body.mind.transfer_to(old_body, force_key_move = TRUE)
+		TEST_ASSERT_EQUAL(glow.owner, old_body, "Подсветка остаётся у исходного тела")
+		TEST_ASSERT_EQUAL(glow.glow_color, "#317ac4", "Возврат из битрана сохраняет цвет подсветки")
+		TEST_ASSERT_EQUAL(glow.glow_range, 3, "Возврат из битрана сохраняет радиус подсветки")
+		TEST_ASSERT_EQUAL(glow.glow_intensity, intensity, "Возврат из битрана сохраняет яркость, включая отключённую подсветку")
+		TEST_ASSERT_EQUAL(old_body.filter_data["rad_fiend_glow"]["color"], "#317ac4" + intensity, "Контур использует сохранённую яркость")
+		TEST_ASSERT_EQUAL(old_body.filter_data["rad_fiend_glow"]["size"], 3, "Контур использует сохранённый радиус")
+
+	glow.Remove(old_body)
+	TEST_ASSERT_NULL(old_body.get_filter("rad_fiend_glow"), "Снятие действия убирает контур с прежнего владельца")
+	glow.Grant(old_body)
+	TEST_ASSERT_EQUAL(glow.glow_intensity, "ff", "Повторная выдача действия сохраняет яркость")
+	glow.Grant(null)
+	TEST_ASSERT_NULL(old_body.get_filter("rad_fiend_glow"), "Выдача без владельца безопасно снимает контур")
+
 /datum/unit_test/bitrunning_protean_damage/proc/create_connection()
 	var/obj/machinery/quantum_server/server = allocate(/obj/machinery/quantum_server)
 	var/obj/machinery/netpod/pod = allocate(/obj/machinery/netpod, get_step(run_loc_floor_bottom_left, EAST))

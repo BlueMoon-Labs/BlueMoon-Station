@@ -111,4 +111,24 @@
 	miner.update_sight()
 	mineral_scan_pulse(start, 2, miner)
 	TEST_ASSERT_EQUAL(length(recipient.images), 0, "После снятия мезонов повторный импульс оставил личную метку")
+
+	// Проверяем настоящий модуль меха: пилота внутри кабины нет в range().
+	var/obj/vehicle/sealed/mecha/working/ripley/mecha = allocate(/obj/vehicle/sealed/mecha/working/ripley, start)
+	var/obj/item/mecha_parts/mecha_equipment/mining_scanner/scanner = allocate(/obj/item/mecha_parts/mecha_equipment/mining_scanner, start)
+	scanner.attach(mecha)
+	TEST_ASSERT(mecha.mob_enter(miner, silent = TRUE), "Не удалось посадить шахтёра в Рипли")
+	TEST_ASSERT(!(miner in range(2, start)), "Пилот в кабине не должен попадать в обычный поиск по радиусу")
+	TEST_ASSERT(miner.equip_to_slot_if_possible(mesons, ITEM_SLOT_EYES), "Не удалось снова надеть мезоны")
+	miner.update_sight()
+	scanner.process()
+	TEST_ASSERT_EQUAL(length(recipient.images), 1, "Сканер меха должен показывать руду пилоту в мезонах")
+	marker = recipient.images[1]
+	TEST_ASSERT_EQUAL(marker.loc, start, "Метка пилота должна быть привязана к тайлу меха")
+	TEST_ASSERT_EQUAL(marker.icon_state, ore.scan_state, "Метка пилота показывает другую руду")
+	miner.dropItemToGround(mesons)
+	miner.update_sight()
+	scanner.scanning_time = 0
+	scanner.process()
+	TEST_ASSERT_EQUAL(length(recipient.images), 0, "Сканер меха не должен показывать скрытую руду пилоту без мезонов")
+	mecha.mob_exit(miner, silent = TRUE)
 	miner.mock_client = null

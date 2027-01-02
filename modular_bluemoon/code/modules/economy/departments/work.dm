@@ -32,7 +32,7 @@ GLOBAL_LIST_INIT(econ_work_cooldown_groups, list(
 	var/user_key = user?.mind?.key || user?.key
 	return user_key ? ckey(user_key) : null
 
-/proc/econ_account_of(mob/living/user)
+/proc/econ_account_of(mob/living/user) as /datum/bank_account
 	if(!isliving(user))
 		return null
 	if(ishuman(user))

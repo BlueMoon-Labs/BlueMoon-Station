@@ -571,7 +571,7 @@
 	syndimatic_posts[id] = post
 	return TRUE
 
-/datum/controller/subsystem/persistence/proc/publish_syndimatic_post(datum/mind/actor, datum/picture/photo, caption, photo_hash, preferred_limit)
+/datum/controller/subsystem/persistence/proc/publish_syndimatic_post(datum/mind/actor, datum/picture/photo, caption, photo_hash, preferred_limit, nsfw = FALSE)
 	var/account = actor.syndimatic_owner_account
 	if(syndimatic_accounts_pruning[account] || !actor.has_syndimatic_access())
 		return null
@@ -585,6 +585,7 @@
 		"author" = actor.syndimatic_profile_id,
 		"name" = actor.syndimatic_character_name,
 		"caption" = caption,
+		"nsfw" = !!nsfw,
 		"photo_hash" = photo_hash,
 		"likes" = list(),
 		"comments" = list(),
@@ -658,7 +659,8 @@
 					message = "Новая публикация по подписке от [author_name]. <a href='[link]post;post=[id]'>Открыть публикацию</a>"
 				else
 					message = "Новая публикация от [author_name]. <a href='[link]feed'>Открыть ленту</a>"
-				to_chat(holder, span_info("[icon2html(device, holder)] Syndimatic: [message]"))
+				var/notification = "[icon2html(device, holder)] Syndimatic: [post["nsfw"] ? "(NSFW) " : ""][message]"
+				to_chat(holder, post["nsfw"] ? span_lewd(notification) : span_info(notification))
 			if(!device.silent)
 				var/datum/computer_file/program/messenger/messenger = locate() in programs
 				device.ring(messenger ? messenger.ringtone : MESSENGER_RINGTONE_DEFAULT, list(holder))

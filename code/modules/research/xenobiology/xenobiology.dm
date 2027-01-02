@@ -572,6 +572,7 @@
 
 /obj/item/slime_extract/sepia
 	name = "sepia slime extract"
+	desc = "При смешивании с плазмой через 3 секунды останавливает время в квадрате 5×5 на 5 секунд. Антимагия защищает от поля. Вознёсшиеся только замедляются."
 	icon_state = "sepia slime extract"
 	effectmod = "lengthened"
 	activate_reagents = list(/datum/reagent/blood, /datum/reagent/toxin/plasma, /datum/reagent/water)
@@ -589,7 +590,7 @@
 		if(SLIME_ACTIVATE_MAJOR)
 			to_chat(user, "<span class='warning'>You feel time slow down...</span>")
 			if(do_after(user, 30, target = user))
-				new /obj/effect/timestop(get_turf(user), 2, 50, list(user))
+				new /obj/effect/timestop/sepia(get_turf(user), null, null, list(user))
 				return 900
 
 /obj/item/slime_extract/rainbow

@@ -32,6 +32,11 @@ type JobEntry = {
   overflow?: BooleanLike;
   locked?: BooleanLike;
   hasAltTitles?: BooleanLike;
+  quirkRestrictions?: {
+    banned: string[];
+    conflicts: string[];
+    compensation: string[];
+  };
 };
 
 /** Копактное описание гост ролбки */
@@ -284,6 +289,16 @@ const PriorityDots = (props: {
   );
 };
 
+const quirkWarning = (job: JobEntry) => {
+  const restrictions = job.quirkRestrictions;
+  if (!restrictions?.conflicts.length) return null;
+  const { conflicts, compensation } = restrictions;
+  const message = `Несовместимы с профессией: ${conflicts.join(', ')}.`;
+  return compensation.length
+    ? `${message} Для баланса очков также снимут: ${compensation.join(', ')}.`
+    : message;
+};
+
 const JobRow = (props: {
   job: JobEntry;
   mode: string;
@@ -303,6 +318,8 @@ const JobRow = (props: {
   const hints: string[] = [];
   if (baseTitle) hints.push(`Профессия: ${baseTitle}`);
   if (job.pinned) hints.push('Приоритетная вакансия — ×2 метадоллара за час');
+  const warning = quirkWarning(job);
+  if (warning) hints.push(warning);
 
   let rightSide: ReactNode = null;
   let rightColor: string | undefined;
@@ -347,6 +364,7 @@ const JobRow = (props: {
           alignItems: 'baseline',
           gap: '4px',
         }}>
+        {warning && <Icon name="triangle-exclamation" color="orange" />}
         <Box
           style={{
             flex: '1 1 auto',
@@ -770,7 +788,32 @@ const buildJoinButton = (
 
 const PREVIEW_BOX = 256;
 
-/** Левая колонка превью, название, подчинение, описание, кнопки. */
+const JobQuirks = ({ job }: { job: JobEntry }) => {
+  const restrictions = job.quirkRestrictions;
+  if (!restrictions?.banned.length) return null;
+  const warning = quirkWarning(job);
+  const other = restrictions.banned.filter(
+    (name) => !restrictions.conflicts.includes(name),
+  );
+  return (
+    <Box mt={1} fontSize="12px">
+      {warning && (
+        <NoticeBox>
+          <Box bold>Какие квирки снимут на эту смену</Box>
+          {warning}
+        </NoticeBox>
+      )}
+      {other.length > 0 && (
+        <Box color={SUBTLE}>
+          <b>{warning ? 'Также запрещены' : 'Запрещённые квирки'}:</b>{' '}
+          {other.join(', ')}.
+        </Box>
+      )}
+    </Box>
+  );
+};
+
+// Левая колонка: превью, название, подчинение, описание и кнопки.
 const InfoColumn = (props: {
   selected: string | null;
   selectedGhost: string | null;
@@ -871,6 +914,7 @@ const InfoColumn = (props: {
         {!!selectedJob && (
           <>
             <JobTitle job={selectedJob} dept={selectedDept} act={act} />
+            <JobQuirks job={selectedJob} />
 
             {!!selectedJob.command && (
               <Box fontSize="11px" color={SUBTLE}>

@@ -504,39 +504,39 @@
 		P = locate() in all_contents
 
 	var/obj/item/uplink_loc
-	var/implant = FALSE
+	// Безбилетнику выдаём имплант вместо аплинка в карманной рации, в том числе при отсутствии КПК.
+	var/is_stowaway = assigned_role == "Stowaway"
+	switch(traitor_mob.client?.prefs?.uplink_spawn_loc)
+		if(UPLINK_PDA)
+			uplink_loc = PDA
+			if(!uplink_loc && !is_stowaway)
+				uplink_loc = R || P
+		if(UPLINK_RADIO)
+			if(!is_stowaway)
+				uplink_loc = R || PDA || P
+		if(UPLINK_PEN)
+			uplink_loc = P
 
-	if(traitor_mob.client && traitor_mob.client.prefs)
-		switch(traitor_mob.client.prefs.uplink_spawn_loc)
-			if(UPLINK_PDA)
-				uplink_loc = PDA
-				if(!uplink_loc)
-					uplink_loc = R
-				if(!uplink_loc)
-					uplink_loc = P
-			if(UPLINK_RADIO)
-				uplink_loc = R
-				if(!uplink_loc)
-					uplink_loc = PDA
-				if(!uplink_loc)
-					uplink_loc = P
-			if(UPLINK_PEN)
-				uplink_loc = P
-			if(UPLINK_IMPLANT)
-				implant = TRUE
-
-	if(!uplink_loc) // We've looked everywhere, let's just implant you
-		implant = TRUE
-
-	if(implant)
-		var/obj/item/implant/uplink/starting/new_implant = new(traitor_mob)
+	var/datum/antagonist/traitor/traitor = antag_datum ? astype(antag_datum, /datum/antagonist/traitor) : has_antag_datum(/datum/antagonist/traitor)
+	if(!uplink_loc)
+		var/obj/item/implant/uplink/new_implant = new /obj/item/implant/uplink/starting(traitor_mob)
+		var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
 		if(!isnull(starting_tc))
-			var/datum/component/uplink/implant_uplink = new_implant.GetComponent(/datum/component/uplink)
 			implant_uplink.telecrystals = starting_tc
-		new_implant.implant(traitor_mob, null, silent = TRUE)
+		if(!new_implant.implant(traitor_mob, null, silent = TRUE))
+			qdel(new_implant)
+			return
+		// При слиянии заряд переходит в уже установленный имплант, а новый удаляется.
+		if(QDELETED(new_implant))
+			new_implant = locate() in traitor_mob.implants
+			implant_uplink = new_implant?.GetComponent(/datum/component/uplink)
+			if(!implant_uplink)
+				return
+		implant_uplink.unlock_text = "Аплинк вживлён. Чтобы открыть магазин, нажмите кнопку импланта на панели действий."
+		traitor?.set_uplink(implant_uplink)
 		if(!silent)
-			var/fee_text = isnull(starting_tc) ? ", for a small CR fee" : ""
-			to_chat(traitor_mob, span_boldnotice("Your Uplink has been cunningly implanted in you[fee_text]. Simply trigger the uplink to access it."))
+			var/fee_text = isnull(starting_tc) ? " Стоимость импланта: [UPLINK_IMPLANT_TELECRYSTAL_COST] CR." : ""
+			to_chat(traitor_mob, span_boldnotice("[implant_uplink.unlock_text][fee_text]"))
 		return new_implant
 
 	. = uplink_loc
@@ -552,6 +552,7 @@
 	else if(uplink_loc == P)
 		unlock_text = "Your Uplink is cunningly disguised as your [P.name]. Simply twist the top of the pen [english_list(new_uplink.unlock_code)] from its starting position to unlock its hidden features."
 	new_uplink.unlock_text = unlock_text
+	traitor?.set_uplink(new_uplink)
 	if(!silent)
 		to_chat(traitor_mob, span_boldnotice(unlock_text))
 	if(!antag_datum)
@@ -1895,15 +1896,25 @@ GLOBAL_LIST(objective_choices)
 		obj_count++
 
 /datum/mind/proc/find_syndicate_uplink()
-	var/list/L = current.GetAllContents()
-	for (var/i in L)
-		var/atom/movable/I = i
-		. = I.GetComponent(/datum/component/uplink)
-		if(.)
-			break
+	if(!current)
+		return
+	var/list/holders = current.GetAllContents()
+	// После вживления импланты находятся в nullspace и не попадают в GetAllContents().
+	if(length(current.implants))
+		holders += current.implants
+	for(var/obj/item/holder in holders)
+		var/datum/component/uplink/uplink = holder.GetComponent(/datum/component/uplink)
+		if(uplink)
+			return uplink
 
 /datum/mind/proc/take_uplink()
-	qdel(find_syndicate_uplink())
+	var/datum/component/uplink/uplink = find_syndicate_uplink()
+	var/obj/item/implant/uplink/implant = uplink?.parent
+	if(istype(implant) && implant.imp_in == current)
+		// Вместе с имплантом снимается и кнопка активации.
+		qdel(implant)
+		return
+	qdel(uplink)
 
 /datum/mind/proc/make_Traitor()
 	if(!(has_antag_datum(/datum/antagonist/traitor)))

@@ -475,7 +475,7 @@
 
 /obj/item/storage/bag/ammo
 	name = "ammo pouch"
-	desc = "A pouch for your ammo that goes in your pocket."
+	desc = "Карманный подсумок на девять магазинов, обойм .308, револьверных спидлоадеров или отдельных патронов."
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "ammopouch"
 	slot_flags = ITEM_SLOT_POCKETS
@@ -489,7 +489,18 @@
 	STR.max_combined_w_class = 90
 	STR.max_items = 9
 	STR.display_numerical_stacking = FALSE
-	STR.can_hold = typecacheof(list(/obj/item/ammo_box/magazine, /obj/item/ammo_casing))
+	STR.can_hold = typecacheof(list(
+		/obj/item/ammo_box/magazine,
+		/obj/item/ammo_casing,
+		/obj/item/ammo_box/a308,
+		/obj/item/ammo_box/a357,
+		/obj/item/ammo_box/c38,
+		/obj/item/ammo_box/cal41,
+		/obj/item/ammo_box/magnum44,
+		/obj/item/ammo_box/magnum44_kinetic,
+		/obj/item/ammo_box/speedloader,
+		/obj/item/ammo_box/hlrsh12,
+	))
 
 /*
 Bag for holding materials
