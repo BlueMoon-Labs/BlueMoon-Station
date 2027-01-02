@@ -631,6 +631,38 @@ SUBSYSTEM_DEF(jukeboxes)
 #undef TRACK_ID
 #undef TRACK_GROUP
 
+// Ближайшая публичная колонка, трек которой уже отправлен слушателю.
+/datum/controller/subsystem/jukeboxes/proc/dance_music(mob/listener)
+	if(!listener?.client?.prefs || !jukebox_sound_enabled(listener))
+		return null
+	var/best_distance = JUKEBOX_HEARING_RANGE + 1
+	var/list/result
+	for(var/list/info as anything in activejukeboxes)
+		var/list/sent = info[JUKE_SENT]
+		var/obj/box = info[JUKE_BOX]
+		if(info[JUKE_PERSONAL] || !sent[listener.ckey] || QDELETED(box) || info[JUKE_FALLOFF] <= 0)
+			continue
+		var/turf/source = get_turf(box)
+		if(!source || source.z != listener.z || get_dist(source, listener) >= best_distance)
+			continue
+		var/datum/component/jukebox/player = box.GetComponent(/datum/component/jukebox)
+		if(!player?.active || player.current_jukeinfo != info || !jukebox_area_allows(listener, box, get_jukebox_area_limit(get_area(box))))
+			continue
+		var/datum/track/song = info[JUKE_TRACK]
+		best_distance = get_dist(source, listener)
+		var/elapsed = jukebox_catchup_seconds(info[JUKE_START_REAL], info[JUKE_START])
+		result = list(
+			"source" = box.name,
+			"distance" = best_distance,
+			"title" = song.song_title || song.song_name,
+			"artist" = song.song_artist,
+			"elapsed" = elapsed,
+			"duration" = max(1, song.play_end_ds - song.play_start_ds) / (1 SECONDS),
+			"bpm" = song.bpm_confidence >= 0.1 ? song.bpm : 0,
+			"phase" = (elapsed + info[JUKE_OFFSET]) * (1 SECONDS) - song.beat_offset_ds,
+		)
+	return result
+
 #undef JUKE_TRACK
 #undef JUKE_CHANNEL
 #undef JUKE_BOX
