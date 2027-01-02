@@ -81,6 +81,48 @@
 	UnregisterSignal(patient, COMSIG_CARBON_CHECK_SURGERY)
 	TEST_ASSERT(eyes.can_start(surgeon, patient, drapes), "Запрет сохранился после снятия обработчика.")
 
+/datum/unit_test/surgery_emergency_reboot_mmi/Run()
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)
+	var/obj/item/surgical_drapes/drapes = allocate(/obj/item/surgical_drapes)
+	var/obj/item/multitool/tool = allocate(/obj/item/multitool)
+	var/datum/surgery/emergency_reboot/prototype = allocate(/datum/surgery/emergency_reboot)
+	var/datum/surgery_step/force_reboot/step = allocate(/datum/surgery_step/force_reboot)
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/ipc)
+	prefs.organ_mods = list(ORGAN_SLOT_BRAIN = "mmi")
+	for(var/patient_type in list(/mob/living/carbon/human, /mob/living/carbon/human/econ_test_patient))
+		var/mob/living/carbon/human/patient = allocate(patient_type)
+		patient.set_species(/datum/species/ipc)
+		prefs.apply_prefs_body_mods(patient)
+		var/obj/item/mmi/core = patient.consciousness_carrier
+		TEST_ASSERT(core?.type == /obj/item/mmi && core.brain && core.brainmob, "IPC не получил ММИ с органическим мозгом.")
+		allocated += core
+		var/obj/item/organ/brain/original = core.brain
+		var/mob/living/brain/resident = core.brainmob
+		var/medical_revival_allowed = patient.is_antag_training_patient()
+		if(medical_revival_allowed)
+			patient.mind_initialize()
+			allocated += patient.mind
+		var/datum/mind/person = patient.mind
+		patient.death()
+		TEST_ASSERT(!patient.client && patient.stat == DEAD && !!patient.can_be_medically_revived() == medical_revival_allowed, "Не подготовлен мёртвый IPC с нужным допуском к реанимации.")
+		var/list/chest_surgeries = get_available_surgeries(drapes, patient, surgeon, BODY_ZONE_CHEST)
+		var/list/head_surgeries = get_available_surgeries(drapes, patient, surgeon, BODY_ZONE_HEAD)
+		TEST_ASSERT(istype(chest_surgeries[prototype.name], /datum/surgery/emergency_reboot), "Перезапуск IPC с ММИ отсутствует в меню операций на груди без подключённого игрока.")
+		TEST_ASSERT_NULL(head_surgeries[prototype.name], "Перезапуск грудного ММИ предлагается через голову.")
+		var/datum/surgery/emergency_reboot/procedure = allocate(/datum/surgery/emergency_reboot, patient, BODY_ZONE_CHEST, patient.get_bodypart(BODY_ZONE_CHEST))
+		TEST_ASSERT(!QDELETED(procedure) && procedure.validate_target(surgeon), "Не удалось начать перезапуск установленного ММИ.")
+		TEST_ASSERT_EQUAL(!!step.success(surgeon, patient, BODY_ZONE_CHEST, tool, procedure), medical_revival_allowed, "Перезапуск не соблюдает медицинский допуск к возвращению сознания.")
+		TEST_ASSERT_EQUAL(patient.stat != DEAD, medical_revival_allowed, "Итоговое состояние IPC не соответствует результату перезапуска.")
+		TEST_ASSERT(patient.consciousness_carrier == core && core.brain == original && original.linked_body == patient && core.brainmob == resident && !resident.mind && patient.mind == person, "Перезапуск подменил ММИ, органический мозг или личность.")
+		TEST_ASSERT(procedure.validate_target(surgeon), "После перезапуска нельзя закончить операцию на прежнем ММИ.")
+		if(medical_revival_allowed)
+			TEST_ASSERT(!prototype.can_start(surgeon, patient, drapes), "Живому IPC без взлома предлагается экстренный перезапуск.")
+			continue
+		patient.mind_initialize()
+		allocated += patient.mind
+		TEST_ASSERT(!patient.can_be_medically_revived() && prototype.can_start(surgeon, patient, drapes), "Отсутствие игрока у сохранённой личности снова скрыло перезапуск.")
+
 /datum/unit_test/surgery_ipc_core_replacement/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
 	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human)

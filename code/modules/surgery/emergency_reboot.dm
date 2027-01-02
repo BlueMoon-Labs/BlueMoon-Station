@@ -26,8 +26,7 @@
 
 	if(target.stat != DEAD)
 		return FALSE
-	if(!target.can_be_medically_revived())
-		return FALSE
+	// Допуск сознания проверяется в revive(), чтобы отсутствие игрока не скрывало операцию.
 	if(!HAS_TRAIT(target, TRAIT_ROBOTIC_ORGANISM))
 		return FALSE
 	var/obj/item/bodypart/brain_part = get_target_bodypart(target, target.get_anatomy_zone(ORGAN_SLOT_BRAIN))
