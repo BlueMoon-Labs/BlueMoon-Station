@@ -50,6 +50,25 @@
 	list_reagents = list(/datum/reagent/drug/genital_stimulator/peen_pop = 5)
 	icon_state = "pill15"
 
+/obj/item/reagent_containers/pill/testicle_enlargement
+	name = "testicle enlargement pill"
+	desc = "Пилюля с 5 единицами Satyr extract для увеличения яичек."
+	icon = 'modular_splurt/icons/obj/chemical.dmi'
+	icon_state = "pill_lewd"
+	list_reagents = list(/datum/reagent/fermi/testicle_enlarger = 5)
+
+/obj/item/reagent_containers/pill/testicle_reduction
+	name = "testicle reduction pill"
+	desc = "Пилюля с 5 единицами Satyr restraint для уменьшения яичек."
+	icon_state = "pill19"
+	list_reagents = list(/datum/reagent/fermi/testicle_reducer = 5)
+
+/obj/item/reagent_containers/pill/testicle_recovery
+	name = "testicle recovery pill"
+	desc = "Пилюля с 5 единицами Satyr vitality для постоянного ускорения восстановления содержимого яичек."
+	icon_state = "pill15"
+	list_reagents = list(/datum/reagent/fermi/testicle_recovery = 5)
+
 /obj/item/reagent_containers/pill/PEsmaller
 	name = "penis reduction pill"
 	desc = "Causes atrophy of the penis."

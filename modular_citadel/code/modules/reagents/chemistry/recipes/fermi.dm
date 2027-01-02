@@ -260,6 +260,20 @@
 	required_reagents = list(/datum/reagent/fermi/penis_enlarger = 2, /datum/reagent/consumable/semen = 1)
 	mix_message = "Смесь приобретает кремовый оттенок и ореховый запах."
 
+/datum/chemical_reaction/fermi/testicle_reducer
+	name = "Satyr restraint"
+	id = /datum/reagent/fermi/testicle_reducer
+	results = list(/datum/reagent/fermi/testicle_reducer = 3)
+	required_reagents = list(/datum/reagent/fermi/PEsmaller = 2, /datum/reagent/consumable/semen = 1)
+	mix_message = "Смесь приобретает сиреневый оттенок и горький ореховый запах."
+
+/datum/chemical_reaction/fermi/testicle_recovery
+	name = "Satyr vitality"
+	id = /datum/reagent/fermi/testicle_recovery
+	results = list(/datum/reagent/fermi/testicle_recovery = 3)
+	required_reagents = list(/datum/reagent/fermi/testicle_enlarger = 1, /datum/reagent/medicine/salglu_solution = 1, /datum/reagent/medicine/synthflesh = 1)
+	mix_message = "Смесь становится золотистой и пахнет мёдом с орехами."
+
 /datum/chemical_reaction/fermi/astral
 	name = "Astrogen"
 	id = /datum/reagent/fermi/astral

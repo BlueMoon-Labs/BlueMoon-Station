@@ -292,7 +292,64 @@
 		to_chat(human, span_notice("Вы чувствуете, как ваши яички увеличиваются."))
 	return ..()
 
+/datum/reagent/fermi/testicle_reducer
+	name = "Satyr restraint"
+	description = "Гормональная смесь для уменьшения яичек до выбранного минимального размера."
+	color = "#A090C8"
+	taste_description = "горьких орехов"
+	metabolization_rate = 0.5
+	can_synth = FALSE
+	value = REAGENT_VALUE_COMMON
+
+/datum/reagent/fermi/testicle_reducer/on_mob_life(mob/living/carbon/M)
+	if(!ishuman(M))
+		return ..()
+	var/mob/living/carbon/human/human = M
+	if(!(human.client?.prefs.cit_toggles & PENIS_ENLARGEMENT))
+		return ..()
+	var/obj/item/organ/genital/testicles/testicles = human.getorganslot(ORGAN_SLOT_TESTICLES)
+	if(!testicles || current_cycle % TESTICLE_ENLARGER_GROWTH_CYCLES)
+		return ..()
+	var/size_limit = human.dna.features["balls_min_size"]
+	if(!size_limit)
+		size_limit = BALLS_SIZE_MIN
+	size_limit = clamp(size_limit, BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX)
+	if(testicles.size > size_limit)
+		testicles.size = max(testicles.size - 1, size_limit)
+		testicles.update()
+		to_chat(human, span_notice("Вы чувствуете, как ваши яички уменьшаются."))
+	return ..()
+
 #undef TESTICLE_ENLARGER_GROWTH_CYCLES
+
+#define TESTICLE_RECOVERY_GAIN 0.05
+#define TESTICLE_RECOVERY_MAX_MULTIPLIER 5
+
+/datum/reagent/fermi/testicle_recovery
+	name = "Satyr vitality"
+	description = "Постоянно повышает скорость восстановления содержимого яичек. Усиление сохраняется за органом после выведения реагента и достигает пятикратной скорости."
+	color = "#E6C65C"
+	taste_description = "мёда с орехами"
+	metabolization_rate = 0.5
+	can_synth = FALSE
+	value = REAGENT_VALUE_COMMON
+
+/datum/reagent/fermi/testicle_recovery/on_mob_life(mob/living/carbon/M)
+	if(!ishuman(M))
+		return ..()
+	var/mob/living/carbon/human/human = M
+	if(!(human.client?.prefs.cit_toggles & PENIS_ENLARGEMENT))
+		return ..()
+	var/obj/item/organ/genital/testicles/testicles = human.getorganslot(ORGAN_SLOT_TESTICLES)
+	if(!testicles || testicles.recovery_multiplier >= TESTICLE_RECOVERY_MAX_MULTIPLIER)
+		return ..()
+	// Начисляем накопившееся содержимое по прежней скорости до её повышения.
+	testicles.update_fluid_reserve()
+	testicles.recovery_multiplier = min(testicles.recovery_multiplier + TESTICLE_RECOVERY_GAIN, TESTICLE_RECOVERY_MAX_MULTIPLIER)
+	return ..()
+
+#undef TESTICLE_RECOVERY_GAIN
+#undef TESTICLE_RECOVERY_MAX_MULTIPLIER
 
 /datum/reagent/fermi/PEsmaller // Due to cozmo's request...!
 	name = "Chastity draft"
