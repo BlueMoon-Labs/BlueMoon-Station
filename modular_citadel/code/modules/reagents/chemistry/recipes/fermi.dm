@@ -253,6 +253,13 @@
 		holder.remove_reagent(type, cached_volume)
 		holder.add_reagent(/datum/reagent/fermi/PEsmaller, cached_volume)
 
+/datum/chemical_reaction/fermi/testicle_enlarger
+	name = "Satyr extract"
+	id = /datum/reagent/fermi/testicle_enlarger
+	results = list(/datum/reagent/fermi/testicle_enlarger = 3)
+	required_reagents = list(/datum/reagent/fermi/penis_enlarger = 2, /datum/reagent/consumable/semen = 1)
+	mix_message = "Смесь приобретает кремовый оттенок и ореховый запах."
+
 /datum/chemical_reaction/fermi/astral
 	name = "Astrogen"
 	id = /datum/reagent/fermi/astral

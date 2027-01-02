@@ -251,6 +251,49 @@
 		T.Insert(M)
 	return ..()
 
+#define TESTICLE_ENLARGER_GROWTH_CYCLES 10
+
+/datum/reagent/fermi/testicle_enlarger
+	name = "Satyr extract"
+	description = "Гормональная смесь для увеличения размера яичек."
+	color = "#C8B090"
+	taste_description = "сливок с орехами"
+	metabolization_rate = 0.5
+	can_synth = FALSE
+	value = REAGENT_VALUE_COMMON
+
+/datum/reagent/fermi/testicle_enlarger/on_mob_life(mob/living/carbon/M)
+	if(!ishuman(M))
+		return ..()
+	var/mob/living/carbon/human/human = M
+	if(!(human.client?.prefs.cit_toggles & PENIS_ENLARGEMENT))
+		return ..()
+
+	var/obj/item/organ/genital/testicles/testicles = human.getorganslot(ORGAN_SLOT_TESTICLES)
+	if(!testicles)
+		if(human.emergent_genital_call())
+			human.genital_override = TRUE
+		testicles = new
+		testicles.Insert(human)
+		testicles.size = BALLS_SIZE_MIN
+		testicles.update()
+		to_chat(human, span_notice("Вы чувствуете тепло в паху: у вас формируются яички."))
+		return ..()
+
+	if(current_cycle % TESTICLE_ENLARGER_GROWTH_CYCLES)
+		return ..()
+	var/size_limit = human.dna.features["balls_max_size"]
+	if(!size_limit)
+		size_limit = BALLS_SIZE_NEW_MAX
+	size_limit = clamp(size_limit, BALLS_SIZE_MIN, BALLS_SIZE_NEW_MAX)
+	if(testicles.size < size_limit)
+		testicles.size = min(testicles.size + 1, size_limit)
+		testicles.update()
+		to_chat(human, span_notice("Вы чувствуете, как ваши яички увеличиваются."))
+	return ..()
+
+#undef TESTICLE_ENLARGER_GROWTH_CYCLES
+
 /datum/reagent/fermi/PEsmaller // Due to cozmo's request...!
 	name = "Chastity draft"
 	description = "A volatile collodial mixture derived from various masculine solutions that encourages a smaller gentleman's package via a potent testosterone mix. Produced by reacting impure Incubus draft."
