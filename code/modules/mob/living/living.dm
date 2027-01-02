@@ -1374,9 +1374,12 @@
 		to_chat(G, "<span class='holoparasite'>Your summoner has changed form!</span>")
 
 /mob/living/rad_act(amount)
+	SHOULD_CALL_PARENT(TRUE)
 	. = ..()
 
-	if(!amount || (amount < RAD_MOB_SKIN_PROTECTION) || HAS_TRAIT(src, TRAIT_RADIMMUNE))
+	if(QDELETED(src) || !amount || (amount < RAD_MOB_SKIN_PROTECTION) || HAS_TRAIT(src, TRAIT_RADIMMUNE))
+		return
+	if((SEND_SIGNAL(src, COMSIG_LIVING_RAD_ACT, amount) & COMPONENT_LIVING_RADIATION_HANDLED) || QDELETED(src))
 		return
 
 	amount -= RAD_BACKGROUND_RADIATION // This will always be at least 1 because of how skin protection is calculated

@@ -199,11 +199,11 @@
 
 /datum/species/ethereal/spec_life(mob/living/carbon/human/H)
 	. = ..()
-	if(!is_active_on(H) || H.stat == DEAD)
-		return
+	if(!.)
+		return FALSE
 	var/datum/body_store/storage = find_body_store(H, COMSIG_CARBON_BIOELECTRIC_STORAGE)
 	if(!is_active_on(H) || H.stat == DEAD)
-		return
+		return FALSE
 	var/charge = storage?.amount || ETHEREAL_CHARGE_NONE
 	brutemod = initial(brutemod)
 	if(charge > ETHEREAL_CHARGE_NORMAL)

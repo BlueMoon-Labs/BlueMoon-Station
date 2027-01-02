@@ -722,10 +722,12 @@
 			hit_clothes.take_damage(damage_amount, damage_type, damage_flag, 0)
 
 /mob/living/carbon/can_hear()
+	if(HAS_TRAIT(src, TRAIT_DEAF))
+		return FALSE
 	var/obj/item/organ/ears/ears = getorganslot(ORGAN_SLOT_EARS)
-	if(istype(ears) && !ears.deaf)
+	if(istype(ears) && ears.installed_in(src) && !ears.deaf && !(ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		return TRUE
-	return !ears && !HAS_TRAIT(src, TRAIT_DEAF) && (SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EARS) & COMPONENT_SENSE_AVAILABLE)
+	return !ears && (SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EARS) & COMPONENT_SENSE_AVAILABLE)
 
 /mob/living/carbon/getBruteLoss_nonProsthetic()
 	var/amount = 0

@@ -52,11 +52,13 @@
 	var/list/turf/open/zone = list(left, middle, right)
 	var/list/turf/open/stamped = stamp_zone_walk_surroundings(origin, zone, cycle)
 
+	// Пересчёт будит и соседей: заканчиваем всю геометрию до усыпления зоны.
+	for(var/turf/open/T as anything in zone)
+		T.ImmediateCalculateAdjacentTurfs()
+
 	// Равные объёмы и равная температура: после сведения у каждого окажется
 	// среднее, то есть ровно то, что уже держит середина.
 	for(var/turf/open/T as anything in zone)
-		// После смены пола пересчёт соседей может ещё ждать в очереди.
-		T.ImmediateCalculateAdjacentTurfs()
 		T.air.clear()
 		T.air.set_temperature(T20C)
 		SSair.remove_from_active(T)
@@ -64,6 +66,7 @@
 	middle.air.set_moles(GAS_O2, 100)
 	right.air.set_moles(GAS_O2, 120)
 
+	var/zone_asleep_before = !left.excited && !middle.excited && !right.excited
 	var/middle_moles_before = middle.air.total_moles()
 	var/did_work = middle.equalize_pressure_in_zone(cycle)
 	var/middle_moles_after = middle.air.total_moles()
@@ -72,6 +75,7 @@
 	var/right_excited = right.excited
 	restore_zone_walk_turfs(zone, stamped)
 
+	TEST_ASSERT(zone_asleep_before, "Подготовка оставила клетки активными до выравнивания")
 	TEST_ASSERT(did_work, "Обход зоны не выполнился")
 	TEST_ASSERT(abs(middle_moles_after - middle_moles_before) < TEST_CHURN_EPSILON, "В средней клетке ожидалось [middle_moles_before] моль, получено [middle_moles_after]")
 	TEST_ASSERT(!middle_excited, "Выравнивание активировало клетку с неизменным составом воздуха")

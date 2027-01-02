@@ -475,6 +475,20 @@
 		"replacements" = list(/obj/item/organ/stomach),
 	)
 
+/obj/item/organ/stomach/shrimp
+	name = "crustacean stomach"
+	desc = "Желудок креветки с жевательными пластинками для измельчения пищи."
+	ru_name = "жевательный желудок"
+
+/datum/body_modification/organ_stomach_shrimp
+	item_type = /obj/item/organ/stomach/shrimp
+	placement_zones = ORGAN_PLACEMENT_TORSO
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/shrimp,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/stomach),
+	)
+
 /obj/item/organ/stomach/pod
 	name = "nutrient vacuole"
 	desc = "Растительный орган переработки питания. Не устраняет зависимость организма от света."

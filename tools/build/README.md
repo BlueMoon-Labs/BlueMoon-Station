@@ -17,6 +17,22 @@ run builds without `sudo`.
 
 The script will skip build steps whose inputs have not changed since the last run.
 
+## Временные файлы TGUI на Windows
+
+Цели `tgui`, `tgui-analyze` и `tgui-dev` запускают дочерние Yarn/Vite-процессы
+с отдельным каталогом `LocalLow/MOLOT-BlueMoon-Station/tgui-*` в профиле
+пользователя. Он нужен, когда `esbuild.exe` унаследовал низкий уровень целостности
+Windows из checkout: такой процесс не может удалить временный файл, созданный
+системным Node в обычном `Temp`. Обычных разрешений FullControl для этого
+недостаточно. Права проекта и исполняемых файлов не изменяются.
+
+Путь определяется через абсолютный `LOCALAPPDATA`; `TEMP` и `TMP` меняются
+только у дочерних процессов TGUI. Каталог уникален для каждого запуска и
+удаляется после завершения, включая отказ сборки и синхронный выход Juke при отмене. Если очистке мешает открытый
+файл, сборщик сообщает оставшийся путь. На остальных платформах окружение
+сохраняется. Прямой вызов Yarn из `tgui/` эту обёртку не использует; для обычной
+локальной сборки запускайте `tools\build\build.bat -DLOWMEMORYMODE`.
+
 ## Unit tests
 
 `dm-test` remains the compile-and-run entrypoint. Test compilation and execution

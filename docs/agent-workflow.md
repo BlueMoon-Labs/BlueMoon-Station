@@ -73,6 +73,12 @@ OpenCode объединяет инструкции без автоматичес
 | NanoMap | `tools\build\build.bat nanomaps` | `tools/build/build nanomaps` |
 | Bootstrap Python | `tools\bootstrap\python.bat <args>` | `tools/bootstrap/python <args>` |
 
+На Windows [штатные цели TGUI](../tools/build/README.md#временные-файлы-tgui-на-windows)
+передают дочерним процессам отдельный `TEMP`/`TMP` в пользовательском `LocalLow`.
+Это устраняет отказ удаления временного файла при разных уровнях целостности
+системного Node и esbuild из checkout. Глобальное окружение и права файлов
+не изменяются; прямой вызов Yarn из `tgui/` обёртку не использует.
+
 ### Проверка изменений DM
 
 1. По ходу работы используйте DreamChecker для быстрой проверки. Он проверяет в том числе [аннотации SpacemanDMM](../code/__DEFINES/spaceman_dmm.dm), например `SHOULD_CALL_PARENT` и `SHOULD_NOT_SLEEP`.

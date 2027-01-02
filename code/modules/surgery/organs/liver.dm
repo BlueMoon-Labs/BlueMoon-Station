@@ -3,6 +3,7 @@
 #define LIVER_DEFAULT_TOX_LETHALITY 0.01 //lower values lower how harmful toxins are to the liver
 #define LIVER_FAILURE_TOX_DAMAGE 4
 #define LIVER_FAILURE_PAIN_CHANCE 15
+#define CHEMICAL_PROCESSOR_DISGUST_RECOVERY 0.5
 
 /obj/item/organ/liver
 	name = "liver"
@@ -226,6 +227,56 @@
 			to_chat(owner, span_userdanger("Fatal failure detected in [src] - Seek for replace immediately."))
 // BLUEMOON ADD END
 
+/obj/item/organ/liver/chemical_processor
+	name = "xenometabolic nexus"
+	desc = "Обменный узел похитителя. Перерабатывает поступившие вещества и выводит загрязнения без отдельного пищеварительного тракта. При отказе лекарства перестают усваиваться; пища не требуется для поддержания тела."
+	ru_name = "ксенометаболический узел"
+	ru_name_capital = "Ксенометаболический узел"
+
+/datum/body_modification/organ_liver_chemical_processor
+	item_type = /obj/item/organ/liver/chemical_processor
+	placement_zones = ORGAN_PLACEMENT_TORSO
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/chemical_processor,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/regenerative),
+	)
+
+/obj/item/organ/liver/chemical_processor/on_life(seconds, times_fired, processed = NONE)
+	var/mob/living/carbon/human/body = owner
+	var/datum/species/form = body?.dna?.species
+	. = ..()
+	if(!. || !istype(body) || !ORGAN_INSTALLED_IN(src, body) || body.dna?.species != form || body.getorganslot(ORGAN_SLOT_STOMACH))
+		return
+	// У тела без пищеварительного тракта загрязнение уходит без человеческой тошноты.
+	// Трансплантат рядом с желудком не ускоряет его обработку и не подавляет симптомы.
+	body.adjust_disgust(-CHEMICAL_PROCESSOR_DISGUST_RECOVERY)
+	body.clear_alert("disgust")
+	body.clear_mood_event_if_set("disgust")
+
+/obj/item/organ/liver/chemical_processor/synthetic
+	name = "autonomous reagent processor"
+	desc = "Химический процессор синтетического тела. Обеспечивает усвоение реагентов и вывод загрязнений без желудка. Не превращает пищу в энергию; при поломке или отключении ЭМИ обработка веществ прекращается."
+	icon_state = "liver-c"
+	status = ORGAN_ROBOTIC
+	organ_flags = ORGAN_SYNTHETIC
+	ru_name = "автономный химический процессор"
+	ru_name_capital = "Автономный химический процессор"
+
+/datum/body_modification/organ_liver_chemical_processor_synthetic
+	item_type = /obj/item/organ/liver/chemical_processor/synthetic
+	placement_zones = ORGAN_PLACEMENT_TORSO
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/chemical_processor/synthetic,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/liver/chemical_processor/synthetic/emp_act(severity)
+	. = ..()
+	if(. & EMP_PROTECT_SELF)
+		return
+	organ_flags |= ORGAN_SYNTHETIC_EMP
+	schedule_emp_recovery()
+
 /obj/item/organ/liver/cybernetic
 	name = "basic cybernetic liver"
 	icon_state = "liver-c"
@@ -320,6 +371,20 @@
 		"replacements" = list(/obj/item/organ/liver),
 	)
 
+/obj/item/organ/liver/shrimp
+	name = "hepatopancreas"
+	desc = "Пищеварительная железа креветки, перерабатывающая реагенты и очищающая гемолимфу."
+	ru_name = "гепатопанкреас"
+
+/datum/body_modification/organ_liver_shrimp
+	item_type = /obj/item/organ/liver/shrimp
+	placement_zones = ORGAN_PLACEMENT_TORSO
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/shrimp,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/liver),
+	)
+
 /obj/item/organ/liver/pod
 	name = "nutrient filter"
 	desc = "Живая растительная ткань, перерабатывающая растворённые вещества."
@@ -392,3 +457,4 @@
 
 #undef LIVER_FAILURE_TOX_DAMAGE
 #undef LIVER_FAILURE_PAIN_CHANCE
+#undef CHEMICAL_PROCESSOR_DISGUST_RECOVERY

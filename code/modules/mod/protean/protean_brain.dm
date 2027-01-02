@@ -243,28 +243,34 @@
 
 		owner.death()
 
-/obj/item/organ/brain/protean/proc/handle_refactory(obj/item/organ)
+/obj/item/organ/brain/protean/proc/handle_refactory(obj/item/organ/organ)
 	var/mob/living/carbon/body = owner
-	if(!body || istype(organ, /obj/item/organ/stomach/protean) || body.loc == get_protean_modsuit(body))
+	if(!body || body.loc == get_protean_modsuit(body))
+		return
+	if(istype(organ, /obj/item/organ/stomach/protean) && organ.installed_in(body) && !(organ.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		return
 	body.adjustBruteLoss(PROTEAN_MISSING_STOMACH_DAMAGE, forced = TRUE, only_organic = FALSE)
 	if(!installed_in(body) || !isprotean(body) || body.getorganslot(ORGAN_SLOT_STOMACH) != organ)
 		return
+	if(istype(organ, /obj/item/organ/stomach/protean) && !(organ.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		return
 	if(COOLDOWN_FINISHED(src, refactory_cooldown))
-		to_chat(body, span_warning("Без рефактория ваша наномасса постепенно разрушается!"))
+		to_chat(body, span_warning("Без исправного рефактория ваша наномасса постепенно разрушается!"))
 		COOLDOWN_START(src, refactory_cooldown, PROTEAN_ORGAN_WARNING_TIME)
 
-/obj/item/organ/brain/protean/proc/handle_orchestrator(obj/item/organ)
+/obj/item/organ/brain/protean/proc/handle_orchestrator(obj/item/organ/organ)
 	var/mob/living/carbon/body = owner
 	if(!body || !COOLDOWN_FINISHED(src, orchestrator_cooldown) || body.loc == get_protean_modsuit(body))
 		return
 
-	if(!istype(organ, /obj/item/organ/heart/protean))
+	if(!istype(organ, /obj/item/organ/heart/protean) || !organ.installed_in(body) || (organ.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		body.Knockdown(1 SECONDS)
 		if(!installed_in(body) || !isprotean(body) || body.getorganslot(ORGAN_SLOT_HEART) != organ)
 			return
+		if(istype(organ, /obj/item/organ/heart/protean) && !(organ.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+			return
 		body.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown, multiplicative_slowdown = PROTEAN_STARVATION_SLOWDOWN)
-		to_chat(body, span_warning("Без оркестратора вам трудно передвигаться!"))
+		to_chat(body, span_warning("Без исправного оркестратора вам трудно передвигаться!"))
 	else
 		body.remove_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
 
@@ -511,7 +517,10 @@
 /obj/item/organ/brain/protean/proc/revive()
 	repair_task = null
 	var/mob/living/carbon/body = owner
-	if(!can_repair() || !istype(body.getorganslot(ORGAN_SLOT_STOMACH), /obj/item/organ/stomach/protean))
+	if(!can_repair())
+		return
+	var/obj/item/organ/stomach/protean/refactory = body.getorganslot(ORGAN_SLOT_STOMACH)
+	if(!istype(refactory) || !refactory.installed_in(body) || (refactory.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		return
 	if(body.stat == DEAD)
 		body.revive(full_heal = TRUE)
@@ -531,7 +540,7 @@
 	if(repair_task?.resolve() || !dead || !can_repair())
 		return
 	var/obj/item/organ/stomach/protean/refactory = owner.getorganslot(ORGAN_SLOT_STOMACH)
-	if(!istype(refactory) || !refactory.installed_in(owner))
+	if(!istype(refactory) || !refactory.installed_in(owner) || (refactory.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		return
 	// Отсоединение любой из двух деталей прерывает ремонт, даже если её сразу поставили обратно.
 	var/duration = IS_CHANGELING(owner) ? PROTEAN_CHANGELING_REPAIR_TIME : PROTEAN_REPAIR_TIME

@@ -15,7 +15,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { execFileSync, spawn } from 'child_process';
 import { DreamDaemon, DreamMaker, dreamDaemonArguments, getDmPath, getDreamDaemonPath } from './lib/byond.js';
-import { yarn } from './lib/yarn.js';
+import { yarn, yarnWithBuildTemp } from './lib/yarn.js';
 import { NanomapsTarget, isLowMemoryBuild } from './lib/nanomaps.js';
 import { RustGDllTarget } from './lib/rustg.js';
 import { canRetry, cleanRun, failedTests, finished, passedRetry } from '../ci/dm_test_results.mjs';
@@ -751,6 +751,8 @@ export const TguiTarget = new Juke.Target({
   dependsOn: [YarnTarget, LoadoutCryptoRuntimeTarget],
   inputs: [
     'tgui/.yarn/install-target',
+    'tools/build/lib/build-temp.js',
+    'tools/build/lib/yarn.js',
     'tgui/vite.base.config.cjs',
     'tgui/vite.tgui.config.cjs',
     'tgui/vite.tgui-panel.config.cjs',
@@ -767,9 +769,7 @@ export const TguiTarget = new Juke.Target({
     'tgui/public/tgui.lazy.*.bundle.js',
   ],
   executes: async () => {
-    await yarn('vite', 'build', '--mode=production', '--config', 'vite.tgui.config.cjs');
-    await yarn('vite', 'build', '--mode=production', '--config', 'vite.tgui-panel.config.cjs');
-    await yarn('node', 'scripts/build-lazy.mjs', '--mode', 'production');
+    await yarnWithBuildTemp('run', 'tgui:build');
   },
 });
 
@@ -807,16 +807,14 @@ export const TguiLintTarget = new Juke.Target({
 export const TguiDevTarget = new Juke.Target({
   dependsOn: [YarnTarget],
   executes: async ({ args }) => {
-    await yarn('run', 'tgui:dev', ...args);
+    await yarnWithBuildTemp('run', 'tgui:dev', ...args);
   },
 });
 
 export const TguiAnalyzeTarget = new Juke.Target({
   dependsOn: [YarnTarget],
   executes: async () => {
-    await yarn('vite', 'build', '--mode=production', '--sourcemap', '--config', 'vite.tgui.config.cjs');
-    await yarn('vite', 'build', '--mode=production', '--sourcemap', '--config', 'vite.tgui-panel.config.cjs');
-    await yarn('node', 'scripts/build-lazy.mjs', '--mode', 'production', '--sourcemap');
+    await yarnWithBuildTemp('run', 'tgui:analyze');
   },
 });
 

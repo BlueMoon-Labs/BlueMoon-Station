@@ -40,7 +40,6 @@
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/insect),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/insect),
 			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
 				ORGAN_SLOT_SPINNERET = new /datum/organ_socket/organ(/obj/item/organ/spinneret, regenerates = FALSE),
 			),
 		),

@@ -171,13 +171,16 @@
 // Для точных зон глаза и рот делят голову. При нескольких одинаковых частях вид может указать конкретное место.
 /mob/living/carbon/proc/anatomy_limb_id(slot, target_zone)
 	var/datum/species/form = dna?.species
+	if(!target_zone)
+		target_zone = get_anatomy_zone(slot) || form?.resolve_organ_zone(slot)
+	// Абстрактный орган не принадлежит штатной конечности своей роли.
+	if(target_zone == "abstract")
+		return null
 	var/datum/organ_slot/place = form?.resolve_organ_socket(slot)
 	var/id = place?.limb_id
 	if(id)
 		return id
 	if(!target_zone)
-		target_zone = get_anatomy_zone(slot) || form?.resolve_organ_zone(slot)
-	if(!target_zone || target_zone == "abstract")
 		return null
 	return get_surgery_zone(src, check_zone(target_zone))
 

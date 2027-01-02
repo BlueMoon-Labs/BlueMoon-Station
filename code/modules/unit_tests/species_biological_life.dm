@@ -1,6 +1,64 @@
 /datum/unit_test/species_biological_life
 	abstract_type = /datum/unit_test/species_biological_life
 
+/datum/unit_test/species_biological_life/jelly_recovery_reentry
+	abstract_type = /datum/unit_test/species_biological_life/jelly_recovery_reentry
+	var/interruption_signal = COMSIG_CARBON_UPDATEHEALTH
+	var/recovery_started = FALSE
+	var/changes = 0
+	var/blood_after_change
+	var/nutrition_after_change
+	var/limbs_after_change
+
+/datum/unit_test/species_biological_life/jelly_recovery_reentry/health
+
+/datum/unit_test/species_biological_life/jelly_recovery_reentry/nutrition
+	interruption_signal = COMSIG_CARBON_ADJUST_NUTRITION
+
+/datum/unit_test/species_biological_life/jelly_recovery_reentry/proc/on_recovery(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	recovery_started = TRUE
+
+/datum/unit_test/species_biological_life/jelly_recovery_reentry/proc/change_form(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	if(!recovery_started)
+		return
+	UnregisterSignal(body, interruption_signal)
+	body.set_species(/datum/species/human)
+	changes++
+	body.blood_volume = BLOOD_VOLUME_BAD / 2
+	body.nutrition = NUTRITION_LEVEL_WELL_FED
+	blood_after_change = body.blood_volume
+	nutrition_after_change = body.nutrition
+	limbs_after_change = length(body.bodyparts)
+	if(interruption_signal == COMSIG_CARBON_ADJUST_NUTRITION)
+		return COMPONENT_NUTRITION_BLOCKED
+
+/datum/unit_test/species_biological_life/jelly_recovery_reentry/Run()
+	for(var/full_cycle in list(FALSE, TRUE))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(/datum/species/jelly)
+		// Малокровие делает остаточное списание желе наблюдаемым после сигнала питания.
+		var/datum/quirk/blooddeficiency/deficiency = allocate(/datum/quirk/blooddeficiency, body, FALSE, FALSE)
+		TEST_ASSERT(body.has_quirk(/datum/quirk/blooddeficiency) && deficiency.quirk_holder == body, "Не удалось подготовить малокровие контрольного желе.")
+		body.blood_volume = interruption_signal == COMSIG_CARBON_UPDATEHEALTH ? 0 : BLOOD_VOLUME_BAD / 2
+		body.integrating_blood = 0
+		body.nutrition = NUTRITION_LEVEL_WELL_FED
+		var/changes_before = changes
+		recovery_started = FALSE
+		RegisterSignal(body, COMSIG_CARBON_BLOOD_RECOVERY, PROC_REF(on_recovery))
+		RegisterSignal(body, interruption_signal, PROC_REF(change_form))
+		if(full_cycle)
+			TEST_ASSERT(!body.BiologicalLife(2, 1), "После смены формы внутри восстановления желе старый биологический цикл завершился успешно.")
+		else
+			body.dispatch_life_function(COMSIG_CARBON_BLOOD_RECOVERY, 2, 1)
+		UnregisterSignal(body, COMSIG_CARBON_BLOOD_RECOVERY)
+		UnregisterSignal(body, interruption_signal)
+		TEST_ASSERT(recovery_started && changes == changes_before + 1 && is_species(body, /datum/species/human), "Восстановление желе не выполнило однократную смену вида внутри [interruption_signal].")
+		TEST_ASSERT_EQUAL(body.blood_volume, blood_after_change, "Прежнее желе изменило кровь новой формы после [interruption_signal].")
+		TEST_ASSERT_EQUAL(body.nutrition, nutrition_after_change, "Прежнее желе потратило питание новой формы после [interruption_signal].")
+		TEST_ASSERT_EQUAL(length(body.bodyparts), limbs_after_change, "Прежнее желе поглотило конечность новой формы после [interruption_signal].")
+
 /datum/biology/carbon/test_stage_registration
 	var/list/stage_calls = list()
 

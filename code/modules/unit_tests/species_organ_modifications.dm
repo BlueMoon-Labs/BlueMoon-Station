@@ -468,14 +468,24 @@
 
 /datum/unit_test/species_organ_modifications/generated_groups/Run()
 	var/datum/body_modification_catalogue/catalogue = allocate(/datum/body_modification_catalogue)
-	TEST_ASSERT_EQUAL(length(catalogue.groups), 13, "Потеряна группа или наследование создало лишние группы.")
+	var/list/tongue_group = catalogue.groups[ORGAN_SLOT_TONGUE]
+	TEST_ASSERT_NOTNULL(tongue_group, "Политики речевых органов не создали новую группу языка.")
+	TEST_ASSERT_EQUAL(length(catalogue.groups) - 1, 13, "Кроме новой группы языка изменился набор прежних групп.")
+	TEST_ASSERT_EQUAL(length(tongue_group["options"]), 1, "Общая группа языка получила видовые улучшения или замены.")
+	var/list/tongue_options = tongue_group["options"]
+	var/list/tongue_stock = tongue_options[1]
+	TEST_ASSERT(tongue_stock["id"] == "stock" && tongue_stock["cost"] == 0 && !tongue_stock["path"] && !tongue_stock["modification"] && !tongue_stock["remove"], "Общий штатный вариант языка подменяет или удаляет физический орган.")
+	var/list/brain_group = catalogue.groups[ORGAN_SLOT_BRAIN]
+	TEST_ASSERT_NOTNULL(brain_group, "Новые мозговые политики удалили группу ММИ.")
+	TEST_ASSERT(brain_group["base"] == /obj/item/mmi && brain_group["socket_type"] == /datum/organ_socket/consciousness, "Новые мозговые политики изменили предметную группу ММИ.")
 	var/choice_count = 0
 	for(var/slot in catalogue.groups)
 		var/list/group = catalogue.groups[slot]
 		var/list/seen = list()
 		TEST_ASSERT_EQUAL(group["slot"], slot, "Группа попала в чужой слот.")
 		for(var/list/option as anything in group["options"])
-			choice_count++
+			if(slot != ORGAN_SLOT_TONGUE)
+				choice_count++
 			TEST_ASSERT(!seen[option["id"]], "Повторный ID [option["id"]] в группе [slot].")
 			seen[option["id"]] = TRUE
 			var/obj/item/item_type = option["path"]
@@ -488,6 +498,26 @@
 				var/obj/item/stock_parts/cell/cell_type = item_type
 				TEST_ASSERT(!initial(cell_type.self_recharge), "В стартовом каталоге появилась самозарядная батарея.")
 	TEST_ASSERT_EQUAL(choice_count, 48, "Изменился набор прежних стартовых вариантов.")
+	var/list/tongue_types = list(
+		/datum/species/shrimp = /obj/item/organ/tongue/shrimp,
+		/datum/species/golem = /obj/item/organ/tongue/golem,
+		/datum/species/golem/alloy = /obj/item/organ/tongue/abductor/golem,
+	)
+	for(var/species_type in tongue_types)
+		var/datum/species/form = allocate(species_type)
+		var/organ_type = tongue_types[species_type]
+		var/list/native_group = catalogue.body_mod_organ_group(ORGAN_SLOT_TONGUE, form)
+		TEST_ASSERT_NOTNULL(native_group, "[species_type] потерял каталог штатного речевого органа.")
+		TEST_ASSERT(native_group == catalogue.organs[organ_type] && native_group["base"] == form.resolve_organ_type(ORGAN_SLOT_TONGUE), "[species_type] получил каталог чужого речевого органа.")
+		TEST_ASSERT(!catalogue.body_mod_organ_locked(ORGAN_SLOT_TONGUE, form), "Штатный речевой орган [species_type] закрыт для собственных улучшений.")
+		for(var/list/option as anything in native_group["options"])
+			TEST_ASSERT(!option["path"] || option["path"] == organ_type, "Каталог [species_type] разрешил подмену речевого органа другим типом.")
+		var/list/reinforced = catalogue.body_mod_organ_option(ORGAN_SLOT_TONGUE, "reinforced", form)
+		TEST_ASSERT(reinforced?["path"] == organ_type && reinforced["modification"] == /datum/organ_modification/reinforced, "Укрепление [species_type] не сохраняет штатный тип речевого органа.")
+	var/datum/species/human/human_form = allocate(/datum/species/human)
+	TEST_ASSERT(catalogue.body_mod_organ_locked(ORGAN_SLOT_TONGUE, human_form), "Человек без явной политики языка получил доступ к чужому видовому каталогу.")
+	TEST_ASSERT_NULL(catalogue.body_mod_organ_option(ORGAN_SLOT_TONGUE, "stock", human_form), "Общий штатный вариант разрешил человеку чужой язык.")
+	TEST_ASSERT_NULL(catalogue.body_mod_organ_option(ORGAN_SLOT_TONGUE, "reinforced", human_form), "Человек унаследовал улучшение чужого речевого органа.")
 	var/list/cell_group = catalogue.groups[ORGAN_SLOT_POWER_CELL]
 	var/list/cell_prices = list(
 		"stock" = 0, "basic" = -3, "upgraded" = -3, "upgraded_plus" = -2,
@@ -520,11 +550,11 @@
 			TEST_ASSERT(!option["path"] || option["path"] == organ_type, "Новая группа разрешила модификацию чужого типа.")
 
 /datum/unit_test/species_organ_modifications/catalogue_stability/Run()
-	TEST_ASSERT_EQUAL(length(GLOB.body_modifications.organs), 75, "Не собраны явные политики штатных органов.")
+	TEST_ASSERT_EQUAL(length(GLOB.body_modifications.organs), 91, "Не собраны явные политики штатных органов.")
 	var/groups_before = json_encode(GLOB.body_modifications.groups)
 	var/organs_before = json_encode(GLOB.body_modifications.organs)
 	var/datum/preferences/prefs = allocate(/datum/preferences, null)
-	for(var/species_type in list(/datum/species/mammal/vox, /datum/species/lizard, /datum/species/human, /datum/species/ipc, /datum/species/skeleton))
+	for(var/species_type in list(/datum/species/mammal/vox, /datum/species/lizard, /datum/species/human, /datum/species/ipc, /datum/species/skeleton, /datum/species/golem, /datum/species/shrimp, /datum/species/android, /datum/species/synth, /datum/species/abductor))
 		prefs.pref_species = allocate(species_type)
 		for(var/slot in GLOB.body_modifications.groups)
 			var/list/group = prefs.body_mod_organ_group(slot)

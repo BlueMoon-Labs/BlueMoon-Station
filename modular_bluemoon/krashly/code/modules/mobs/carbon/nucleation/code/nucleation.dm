@@ -69,7 +69,10 @@
 
 	species_traits = list(LIPS,NOBLOOD,HAIR) // НЕТ СИСИК, НЕТ ПИСИК, НЕТ КРОВИ (МЫ ВСЁ ТАКИ ФЭМЭЛИ ФРЕНДЛИ СЕРВЕР), А ТАК ЖЕ НИКАКИХ ПОШЛОСТЕЙ.
 	inherent_traits = list(TRAIT_NOBREATH,TRAIT_VIRUSIMMUNE,TRAIT_NOBLEED) // Тот кто это делал, явный дурачок. Поправляем Нюклей, теперь они и правда лечатся от радиации.
-	species_signals = list(COMSIG_CARBON_REAGENT_DOSE = PROC_REF(on_reagent_dose))
+	species_signals = list(
+		COMSIG_CARBON_REAGENT_DOSE = PROC_REF(on_reagent_dose),
+		COMSIG_LIVING_RAD_ACT = PROC_REF(on_external_radiation),
+	)
 
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
@@ -85,9 +88,6 @@
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/crystal),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/crystal),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/strange_crystal, regenerates = FALSE),
 		),
 	)
@@ -118,24 +118,29 @@
 	if(clone_damage && is_active_on(body))
 		body.adjustCloneLoss(-clone_damage, FALSE)
 
-// Внешняя радиация (волны, аномалии) - для нуклеаций конвертируется в лечение, без ожогов
-/mob/living/carbon/human/species/nucleation/rad_act(amount)
-	if(!amount || amount < RAD_MOB_SKIN_PROTECTION)
+// Внешнюю дозу преобразует текущий вид тела, независимо от исходного класса моба.
+/datum/species/nucleation/proc/on_external_radiation(mob/living/carbon/human/body, amount)
+	SIGNAL_HANDLER
+	if(!is_active_on(body))
 		return
 	amount -= RAD_BACKGROUND_RADIATION
-	var/blocked = getarmor(null, RAD)
-	if(blocked >= 100)
+	var/blocked = body.getarmor(null, RAD)
+	if(!is_active_on(body))
 		return
-	// Не получаем burn-урон от радиации
-	var/rad_to_add = (amount*RAD_MOB_COEFFICIENT)/max(1, (radiation**2)*RAD_OVERDOSE_REDUCTION)
+	if(blocked >= 100)
+		return COMPONENT_LIVING_RADIATION_HANDLED
+	var/rad_to_add = (amount*RAD_MOB_COEFFICIENT)/max(1, (body.radiation**2)*RAD_OVERDOSE_REDUCTION)
 	rad_to_add = rad_to_add * (100 - blocked)/100
 	if(rad_to_add > 0)
-		radiation += rad_to_add
-		// моментальный хил от внешней дозы
-		adjustBruteLoss(-min(rad_to_add * 0.7, 2), 0)
-		adjustFireLoss(-min(rad_to_add * 0.7, 2), 0)
-		adjustToxLoss(-min(rad_to_add * 0.5, 1.5), 0)
-	return
+		body.radiation += rad_to_add
+		body.adjustBruteLoss(-min(rad_to_add * 0.7, 2), FALSE)
+		if(!is_active_on(body))
+			return COMPONENT_LIVING_RADIATION_HANDLED
+		body.adjustFireLoss(-min(rad_to_add * 0.7, 2), FALSE)
+		if(!is_active_on(body))
+			return COMPONENT_LIVING_RADIATION_HANDLED
+		body.adjustToxLoss(-min(rad_to_add * 0.5, 1.5), FALSE)
+	return COMPONENT_LIVING_RADIATION_HANDLED
 
 // Вид целиком заменяет обычную стадию радиации, в том числе при нулевом запасе.
 /datum/species/nucleation/handle_mutations_and_radiation(mob/living/carbon/human/body)

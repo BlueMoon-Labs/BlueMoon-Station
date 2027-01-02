@@ -6,12 +6,10 @@
 
 /datum/species/proc/on_undead_life(mob/living/carbon/human/body, delta_time, times_fired)
 	SIGNAL_HANDLER
-	if(!is_active_on(body) || body.stat == DEAD)
+	if(!run_species_life(body))
 		return
-	spec_life(body)
-	if(is_active_on(body) && body.stat != DEAD)
-		body.set_screwyhud(SCREWYHUD_HEALTHY, src)
-		body.adjustStaminaLoss(-5)
+	body.set_screwyhud(SCREWYHUD_HEALTHY, src)
+	body.adjustStaminaLoss(-5)
 
 /datum/species/mammal/undead
 	organ_layout = list(
@@ -78,9 +76,6 @@
 			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/decayed_heart),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/insect),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/insect),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 // Lighter than other zombies. Spaceproofed

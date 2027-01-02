@@ -332,7 +332,7 @@
 			GLOB.default_carbon_biology.process_organ_stage(subject, COMSIG_CARBON_HEARTBEAT, SSMOBS_DT, fire, tick)
 			qdel(tick)
 		if("spec_life")
-			subject.dna.species.spec_life(subject)
+			subject.dna.species.run_species_life(subject)
 		if("updatehealth")
 			subject.updatehealth()
 		if("mood_clear")

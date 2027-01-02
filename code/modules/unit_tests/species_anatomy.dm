@@ -126,6 +126,30 @@
 	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_LEFT_ARM_AUG), "Смена вида или лечение скопировали извлечённый штатный зарядник.")
 	TEST_ASSERT(SEND_SIGNAL(body, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_CORD, "Правый зарядник не подключил функцию зарядки к телу.")
 
+/datum/unit_test/species_anatomy/hearing_traits/Run()
+	for(var/form in list(/datum/species/human, /datum/species/ipc, /datum/species/skeleton))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form)
+		TEST_ASSERT(body.can_hear(), "Штатная анатомия [form] не обеспечивает слух.")
+		ADD_TRAIT(body, TRAIT_DEAF, src)
+		TEST_ASSERT(!body.can_hear(), "[form] слышит после выдачи глухоты до первого Life органа.")
+		ADD_TRAIT(body, TRAIT_DEAF, "independent_hearing_test")
+		REMOVE_TRAIT(body, TRAIT_DEAF, src)
+		TEST_ASSERT(!body.can_hear(), "[form] потерял глухоту другого источника.")
+		REMOVE_TRAIT(body, TRAIT_DEAF, "independent_hearing_test")
+		TEST_ASSERT(body.can_hear(), "[form] не восстановил слух сразу после снятия последнего источника глухоты.")
+		var/obj/item/organ/ears/ears = body.getorganslot(ORGAN_SLOT_EARS)
+		if(ears)
+			ears.deaf = 2
+			ADD_TRAIT(body, TRAIT_DEAF, src)
+			REMOVE_TRAIT(body, TRAIT_DEAF, src)
+			TEST_ASSERT(!body.can_hear() && ears.deaf == 2, "Снятие общей глухоты вылечило независимую временную глухоту [form].")
+			ears.restoreEars()
+			TEST_ASSERT(body.can_hear(), "Восстановление слухового органа [form] не вернуло слух.")
+		else
+			var/obj/item/organ/brain/bone_marrow/marrow = body.getorganslot(ORGAN_SLOT_BRAIN)
+			TEST_ASSERT(istype(marrow) && body.can_hear(), "Слух через физический костный мозг утрачен.")
+
 /datum/unit_test/species_anatomy/skeleton_senses/Run()
 	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
 	body.set_species(/datum/species/skeleton)
@@ -728,7 +752,7 @@
 /datum/unit_test/species_anatomy/diona_change/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
 	patient.set_species(/datum/species/diona)
-	TEST_ASSERT(istype(patient.getorganslot(ORGAN_SLOT_APPENDIX), /obj/item/organ/appendix/diona), "При смене вида сохранился человеческий аппендикс.")
+	TEST_ASSERT_NULL(patient.getorganslot(ORGAN_SLOT_APPENDIX), "Диона сохранила человеческий аппендикс или его неработающую растительную имитацию.")
 	qdel(patient.getorganslot(ORGAN_SLOT_HEART))
 	patient.regenerate_organs()
 	TEST_ASSERT(istype(patient.getorganslot(ORGAN_SLOT_HEART), /obj/item/organ/heart/diona), "Лечение не восстановило сердце дионы.")
@@ -736,9 +760,47 @@
 
 	patient.set_species(/datum/species/human)
 	var/obj/item/organ/appendix/appendix = patient.getorganslot(ORGAN_SLOT_APPENDIX)
-	TEST_ASSERT_EQUAL(appendix?.type, /obj/item/organ/appendix, "При возвращении в человека остался аппендикс дионы.")
+	TEST_ASSERT_EQUAL(appendix?.type, /obj/item/organ/appendix, "Возвращение в человека не восстановило его штатный аппендикс.")
 	patient.set_species(/datum/species/human)
 	TEST_ASSERT_EQUAL(patient.getorganslot(ORGAN_SLOT_APPENDIX), appendix, "Повторное применение вида заменило совместимый аппендикс.")
+
+/datum/unit_test/species_anatomy/nonhuman_appendix/Run()
+	var/list/forms = typesof(/datum/species/jelly) | typesof(/datum/species/nucleation) | typesof(/datum/species/insect) | typesof(/datum/species/fly) | typesof(/datum/species/arachnid) | typesof(/datum/species/diona) | typesof(/datum/species/pod) | typesof(/datum/species/mush)
+	var/datum/disease/appendicitis/condition = allocate(/datum/disease/appendicitis)
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	for(var/form_type in forms)
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form_type)
+		TEST_ASSERT(!body.dna.species.resolve_organ_socket(ORGAN_SLOT_APPENDIX) && !body.getorganslot(ORGAN_SLOT_APPENDIX), "[form_type] получил аппендикс из прежней человеческой формы или полной схемы подвида.")
+		TEST_ASSERT(!body.CanContractDisease(condition), "[form_type] подвержен аппендициту без аппендикса.")
+		var/obj/item/organ/liver/filter = body.getorganslot(ORGAN_SLOT_LIVER)
+		TEST_ASSERT_NOTNULL(filter, "У [form_type] пропал действующий химический орган вместе с аппендиксом.")
+		qdel(filter)
+		body.regenerate_organs()
+		TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) && !body.getorganslot(ORGAN_SLOT_APPENDIX), "Лечение [form_type] не вернуло химический орган или создало аппендикс.")
+		body.set_species(form_type)
+		TEST_ASSERT_NULL(body.getorganslot(ORGAN_SLOT_APPENDIX), "Повторная выдача [form_type] создала аппендикс.")
+		prefs.pref_species = allocate(form_type)
+		for(var/list/row as anything in prefs.build_anatomy_preview())
+			TEST_ASSERT(row["slot"] != ORGAN_SLOT_APPENDIX, "Редактор показывает [form_type] отсутствующий аппендикс.")
+		if(istype(body.dna.species, /datum/species/arachnid))
+			TEST_ASSERT(istype(body.getorganslot(ORGAN_SLOT_SPINNERET), /obj/item/organ/spinneret), "Удаление аппендикса затронуло соседнюю паутинную железу.")
+	var/mob/living/carbon/human/control = allocate(/mob/living/carbon/human)
+	TEST_ASSERT(control.getorganslot(ORGAN_SLOT_APPENDIX) && control.CanContractDisease(condition), "Человеческий рудимент или его заболевание исчезли вместе с нечеловеческими имитациями.")
+
+/datum/unit_test/species_anatomy/foreign_appendix/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/jelly/roundstartslime)
+	var/obj/item/organ/appendix/transplant = allocate(/obj/item/organ/appendix)
+	transplant.Insert(body)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_APPENDIX) == transplant && transplant.owner == body, "Не удалось установить сторонний орган для проверки сохранности трансплантата.")
+	transplant.setOrganDamage(7)
+	body.set_species(/datum/species/jelly/roundstartslime)
+	body.regenerate_organs()
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_APPENDIX) == transplant && transplant.owner == body && transplant.damage == 7, "Новая штатная анатомия удалила, заменила или вылечила сторонний трансплантат.")
+	transplant.Remove(TRUE)
+	body.regenerate_organs()
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_APPENDIX) && !QDELETED(transplant), "После извлечения стороннего органа лечение создало его копию или удалило исходный предмет.")
 
 /datum/unit_test/species_anatomy/transplant_repair/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
@@ -2025,6 +2087,153 @@
 	TEST_ASSERT(istype(stock, /obj/item/mmi/posibrain) && stock.loc == core, "У обычного ИИ нет физического носителя.")
 	stock.forceMove(run_loc_floor_top_right)
 	TEST_ASSERT(!core.ai_mob_to_structure() && !QDELETED(core) && !core.mmi && core.mind && stock.loc == run_loc_floor_top_right, "После изъятия носителя разборка создала второй экземпляр.")
+
+/datum/unit_test/species_anatomy/regenerative_life_reentry
+	var/changes = 0
+	var/brute_after_change
+	var/toxins_after_change
+	var/oxygen_after_change
+
+/datum/unit_test/species_anatomy/regenerative_life_reentry/proc/replace_form(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, COMSIG_CARBON_UPDATEHEALTH)
+	body.set_species(/datum/species/human)
+	changes++
+	brute_after_change = body.getBruteLoss()
+	toxins_after_change = body.getToxLoss()
+	oxygen_after_change = body.getOxyLoss()
+
+/datum/unit_test/species_anatomy/regenerative_life_reentry/Run()
+	for(var/wetness in list(0, 4))
+		var/mob/living/carbon/human/breathless = allocate(/mob/living/carbon/human)
+		breathless.set_species(/datum/species/jelly)
+		var/datum/species/jelly/old_jelly = breathless.dna.species
+		ADD_TRAIT(breathless, TRAIT_NOBREATH, src)
+		breathless.adjustBruteLoss(20)
+		breathless.setOxyLoss(5, FALSE)
+		breathless.losebreath = 7
+		breathless.wet_stacks = wetness
+		breathless.blood_volume = BLOOD_VOLUME_NORMAL
+		var/changes_before = changes
+		RegisterSignal(breathless, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(replace_form))
+		old_jelly.run_species_life(breathless)
+		TEST_ASSERT(is_species(breathless, /datum/species/human) && changes == changes_before + 1, "Родительский spec_life не вызвал однократную смену вида при сбросе кислородного урона.")
+		TEST_ASSERT(breathless.getBruteLoss() == brute_after_change && breathless.wet_stacks == wetness && breathless.losebreath == 7, "Желе продолжило регенерацию, высыхание или сброс дыхания после вложенной смены вида в родителе.")
+
+	for(var/form_type in list(/datum/species/jelly, /datum/species/golem/alloy))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form_type)
+		var/datum/species/form = body.dna.species
+		body.adjustBruteLoss(20)
+		body.setToxLoss(10, forced = TRUE)
+		body.setOxyLoss(10, FALSE)
+		body.blood_volume = BLOOD_VOLUME_NORMAL
+		var/changes_before = changes
+		RegisterSignal(body, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(replace_form))
+		form.run_species_life(body)
+		TEST_ASSERT(is_species(body, /datum/species/human) && changes == changes_before + 1, "Не выполнена однократная смена вида при регенерации [form_type].")
+		TEST_ASSERT(body.getToxLoss() == toxins_after_change && body.getOxyLoss() == oxygen_after_change, "[form_type] продолжил лечение токсинов или кислородного урона после смены вида внутри лечения тканей.")
+		form.run_species_life(body)
+		TEST_ASSERT(body.getBruteLoss() == brute_after_change && body.getToxLoss() == toxins_after_change && body.getOxyLoss() == oxygen_after_change, "Прежний экземпляр [form_type] продолжил лечить уже чужое тело.")
+
+/datum/unit_test/species_anatomy/diona_feeding/Run()
+	var/mob/living/simple_animal/diona_nymph/nymph = allocate(/mob/living/simple_animal/diona_nymph)
+	// Квантование реагентов до 0.001 оставляет погрешность float; допуск меньше этого кванта.
+	var/nutrition_tolerance = 0.0001
+	var/list/cases = list(
+		list("reagents" = list(/datum/reagent/consumable/nutriment = 6), "nutrition" = 12),
+		list("reagents" = list(/datum/reagent/consumable/nutriment/vitamin = 4), "nutrition" = 8),
+		list("reagents" = list(/datum/reagent/consumable/nutriment = 3, /datum/reagent/consumable/nutriment/vitamin = 2, /datum/reagent/water = 5), "nutrition" = 10),
+		list("reagents" = list(/datum/reagent/consumable/nutriment = 0.75, /datum/reagent/consumable/nutriment/vitamin = 0.125, /datum/reagent/water = 5), "nutrition" = 1.75),
+		list("reagents" = list(/datum/reagent/water = 5), "nutrition" = 2),
+		list("reagents" = list(), "nutrition" = 2),
+	)
+	for(var/list/feeding_case as anything in cases)
+		var/obj/item/reagent_containers/food/snacks/grown/apple/plant = allocate(/obj/item/reagent_containers/food/snacks/grown/apple)
+		plant.reagents.clear_reagents()
+		var/list/ingredients = feeding_case["reagents"]
+		for(var/reagent_type in ingredients)
+			plant.reagents.add_reagent(reagent_type, ingredients[reagent_type])
+		nymph.set_nutrition(0)
+		nymph.consume_plant(plant)
+		var/expected_nutrition = feeding_case["nutrition"]
+		TEST_ASSERT(abs(nymph.nutrition - expected_nutrition) < nutrition_tolerance, "Питание нимфы не соответствует объёму питательных реагентов: ожидалось [expected_nutrition], получено [nymph.nutrition], отклонение [nymph.nutrition - expected_nutrition].")
+		TEST_ASSERT(QDELETED(plant), "Съеденное растение сохранилось и позволяет повторное питание.")
+	var/obj/item/reagent_containers/food/snacks/grown/apple/last_plant = allocate(/obj/item/reagent_containers/food/snacks/grown/apple)
+	last_plant.reagents.clear_reagents()
+	last_plant.reagents.add_reagent(/datum/reagent/consumable/nutriment, 10)
+	nymph.set_nutrition(499)
+	nymph.consume_plant(last_plant)
+	TEST_ASSERT_EQUAL(nymph.nutrition, 500, "Последняя порция должна довести нимфу до порога роста без переполнения.")
+	TEST_ASSERT(QDELETED(last_plant), "Последняя порция питания не была израсходована.")
+	var/obj/item/reagent_containers/food/snacks/grown/apple/refused_plant = allocate(/obj/item/reagent_containers/food/snacks/grown/apple)
+	var/remaining_volume = refused_plant.reagents.total_volume
+	nymph.consume_plant(refused_plant)
+	TEST_ASSERT(!QDELETED(refused_plant) && refused_plant.reagents.total_volume == remaining_volume && nymph.nutrition == 500, "Сытая нимфа потратила корм или превысила запас для роста.")
+
+/datum/unit_test/species_anatomy/teshari_nested_gain/proc/change_again(mob/living/carbon/human/body, datum/species/gained)
+	SIGNAL_HANDLER
+	if(istype(gained, /datum/species/mammal/teshari))
+		body.set_species(/datum/species/human)
+
+/datum/unit_test/species_anatomy/teshari_nested_gain/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.setMaxHealth(120)
+	RegisterSignal(body, COMSIG_SPECIES_GAIN, PROC_REF(change_again))
+	body.set_species(/datum/species/mammal/teshari)
+	UnregisterSignal(body, COMSIG_SPECIES_GAIN)
+	TEST_ASSERT(is_species(body, /datum/species/human), "Вложенный переход не вернул человеческий вид.")
+	TEST_ASSERT_EQUAL(body.maxHealth, 120, "Завершённый вложенный переход получил ограничение здоровья отменённого тешари.")
+	TEST_ASSERT(!body.has_movespeed_modifier(/datum/movespeed_modifier/teshari), "Отменённый тешари оставил ускорение новому виду.")
+	TEST_ASSERT(!(/mob/living/carbon/human/proc/sonar_ping in body.verbs) && !(/mob/living/carbon/human/proc/hide in body.verbs), "Отменённый переход выдал человеку команды тешари.")
+
+/datum/unit_test/species_anatomy/sonar_lifecycle/proc/begin_tracking(mob/living/carbon/human/body)
+	var/atom/movable/screen/sonar_ping/marker = allocate(/atom/movable/screen/sonar_ping)
+	body.track_sonar_markers(list(marker), body.getorganslot(ORGAN_SLOT_EARS), body.x, body.y, body.z)
+	return marker
+
+/datum/unit_test/species_anatomy/sonar_lifecycle/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/mammal/teshari)
+	var/obj/item/organ/ears/ears = body.getorganslot(ORGAN_SLOT_EARS)
+	var/atom/movable/screen/sonar_ping/marker = begin_tracking(body)
+	var/update_timer = body.sonar_update_timer
+	var/cleanup_timer = body.sonar_cleanup_timer
+	ADD_TRAIT(body, TRAIT_DEAF, src)
+	TEST_ASSERT(QDELETED(marker) && !body.sonar_markers && !body.sonar_ears_ref && !body.sonar_update_timer && !body.sonar_cleanup_timer, "Глухота не завершила сеанс сонара и не освободила его ресурсы.")
+	TEST_ASSERT(isnull(timeleft(update_timer)) && isnull(timeleft(cleanup_timer)), "Глухота оставила активные таймеры сонара.")
+	body.next_sonar_ping = 0
+	body.sonar_ping()
+	TEST_ASSERT_EQUAL(body.next_sonar_ping, 0, "Глухота до следующего Life не блокирует новый сеанс сонара.")
+	REMOVE_TRAIT(body, TRAIT_DEAF, src)
+	marker = begin_tracking(body)
+	allocated += ears
+	ears.Remove(TRUE)
+	TEST_ASSERT(QDELETED(marker) && !body.sonar_markers && !body.sonar_ears_ref, "Извлечение слухового органа не завершило сеанс.")
+	body.sonar_ping()
+	TEST_ASSERT_EQUAL(body.next_sonar_ping, 0, "Отсутствие ушей не блокирует новый сеанс сонара.")
+	TEST_ASSERT(ears.Insert(body, special = TRUE), "Не удалось вернуть слуховой орган после проверки извлечения.")
+	ears.deaf = 2
+	body.sonar_ping()
+	TEST_ASSERT_EQUAL(body.next_sonar_ping, 0, "Временная глухота не блокирует сонар.")
+	ears.restoreEars()
+	body.sonar_ping()
+	TEST_ASSERT(body.next_sonar_ping > world.time, "Восстановленный слуховой орган не позволяет снова пользоваться сонаром.")
+	marker = begin_tracking(body)
+	body.death()
+	TEST_ASSERT(QDELETED(marker) && !body.sonar_markers, "Смерть не сняла маркеры сонара.")
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human)
+	other.set_species(/datum/species/mammal/teshari)
+	marker = begin_tracking(other)
+	SEND_SIGNAL(other, COMSIG_MOB_LOGOUT)
+	TEST_ASSERT(QDELETED(marker) && !other.sonar_markers, "Выход клиента не снял маркеры сонара.")
+	marker = begin_tracking(other)
+	other.set_species(/datum/species/human)
+	TEST_ASSERT(QDELETED(marker) && !other.sonar_markers, "Смена вида не завершила сеанс сонара.")
+	TEST_ASSERT(!other.signal_procs?[other]?[COMSIG_LIVING_DEATH] && !other.signal_procs?[other]?[SIGNAL_TRAIT(TRAIT_DEAF)], "После завершения сонара остались его подписки.")
+	marker = begin_tracking(other)
+	qdel(other)
+	TEST_ASSERT(QDELETED(marker), "Удаление тела оставило маркер сонара.")
 
 /datum/unit_test/species_anatomy/diona_evolution/Run()
 	var/mob/living/simple_animal/diona_nymph/nymph = allocate(/mob/living/simple_animal/diona_nymph)

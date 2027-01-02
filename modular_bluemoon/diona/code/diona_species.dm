@@ -86,9 +86,6 @@
 			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/diona),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/diona),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/pod),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix/diona),
-			),
 		),
 	)
 	var/pod_grown = FALSE

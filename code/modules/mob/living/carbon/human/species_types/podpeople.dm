@@ -40,9 +40,6 @@
 			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/pod),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/pod),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/pod),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 // Увядание заменяет обычный тик вида. Свет обрабатывается независимо от него.

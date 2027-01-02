@@ -573,7 +573,7 @@
 	var/timer = regen.regen_timer
 	body.set_species(/datum/species/mammal/xenochimera)
 	TEST_ASSERT(body.GetComponent(/datum/component/chimera_regeneration) == regen && regen.regen_timer == timer, "Повторный выбор ксенохимеры заменил текущую реконструкцию.")
-	body.dna.species.spec_life(body)
+	body.dna.species.run_species_life(body)
 	TEST_ASSERT(timer && body.AmountParalyzed() > 5 SECONDS, "Реконструкция не началась.")
 	body.set_species(/datum/species/human)
 	TEST_ASSERT(QDELETED(regen) && isnull(timeleft(timer)) && !body.GetComponent(/datum/component/chimera_regeneration), "После потери вида остались таймер или состояние реконструкции.")
@@ -589,9 +589,9 @@
 	body.set_species(/datum/species/mammal/xenochimera)
 	form = body.dna.species
 	TEST_ASSERT(form.begin_regeneration(body), "После прерывания невозможно начать следующую реконструкцию.")
-	body.dna.species.spec_life(body)
+	body.dna.species.run_species_life(body)
 	body.AdjustParalyzed(-4 SECONDS)
-	body.dna.species.spec_life(body)
+	body.dna.species.run_species_life(body)
 	body.set_species(/datum/species/human)
 	TEST_ASSERT(!body.IsParalyzed(), "Сокращённый лекарством паралич реконструкции сохранился после смены вида.")
 
@@ -1594,11 +1594,11 @@
 	TEST_ASSERT(!find_body_store(body, COMSIG_CARBON_BIOELECTRIC_STORAGE) && storage.amount == ETHEREAL_CHARGE_FULL + 4.5, "Станция обошла запрет на доступ.")
 	UnregisterSignal(body, COMSIG_CARBON_BIOELECTRIC_STORAGE)
 	storage.adjust(body, -storage.amount)
-	form.spec_life(body)
+	form.run_species_life(body)
 	mood.HandleNutrition(body)
 	TEST_ASSERT(body.alerts["ethereal_charge"] && istype(mood.mood_events["charge"], /datum/mood_event/decharged), "Пустой накопитель не вызвал предупреждение и смену настроения.")
 	storage.adjust(body, ETHEREAL_CHARGE_FULL)
-	form.spec_life(body)
+	form.run_species_life(body)
 	TEST_ASSERT(!body.alerts["ethereal_charge"] && body.alerts["ethereal_overcharge"], "При резкой смене заряда осталось прежнее предупреждение.")
 	TEST_ASSERT(organ.Remove(TRUE) == body && !find_body_store(body, COMSIG_CARBON_BIOELECTRIC_STORAGE), "Извлечённый орган по-прежнему подключён.")
 	TEST_ASSERT(organ.Insert(recipient) && storage.connected_to(recipient) && !storage.connected_to(body) && !can_channel_power(recipient), "Трансплантат выдал ручной обмен или сохранил прежнего владельца.")
@@ -1894,6 +1894,132 @@
 	check_dose(body, /datum/reagent/uranium, 2, 0)
 	check_dose(body, /datum/reagent/toxin/polonium, 8, 0)
 	UnregisterSignal(body, COMSIG_CARBON_REAGENT_PROCESSED)
+
+/datum/unit_test/species_effects_lifecycle/zombie_life_reentry
+	var/changes = 0
+
+/datum/unit_test/species_effects_lifecycle/zombie_life_reentry/proc/replace_form(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, list(COMSIG_CARBON_UPDATEHEALTH, COMSIG_CARBON_CRITICAL_DECLINE))
+	changes++
+	body.set_species(/datum/species/human)
+
+/datum/unit_test/species_effects_lifecycle/zombie_life_reentry/Run()
+	for(var/signal in list(COMSIG_CARBON_UPDATEHEALTH, COMSIG_CARBON_CRITICAL_DECLINE))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(/datum/species/zombie/infectious)
+		var/datum/species/zombie/infectious/form = body.dna.species
+		form.regen_cooldown = world.time - 1
+		body.adjustBruteLoss(signal == COMSIG_CARBON_CRITICAL_DECLINE ? 110 : 20)
+		body.setToxLoss(10)
+		body.a_intent = INTENT_HELP
+		if(signal == COMSIG_CARBON_UPDATEHEALTH)
+			body.setOxyLoss(5, FALSE)
+			body.losebreath = 7
+		var/brute_before = body.getBruteLoss()
+		var/toxins_before = body.getToxLoss()
+		var/changes_before = changes
+		RegisterSignal(body, signal, PROC_REF(replace_form))
+		form.run_species_life(body)
+		TEST_ASSERT(body.dna.species.type == /datum/species/human && changes == changes_before + 1, "Не выполнена однократная смена вида внутри [signal].")
+		TEST_ASSERT(body.getBruteLoss() == brute_before && body.getToxLoss() == toxins_before && body.a_intent == INTENT_HELP, "Прежний вид продолжил критический урон, лечение или принудительное намерение после [signal].")
+		if(signal == COMSIG_CARBON_UPDATEHEALTH)
+			TEST_ASSERT_EQUAL(body.losebreath, 7, "Прежний вид сбросил дыхание новой формы после пересчёта здоровья.")
+	var/mob/living/carbon/human/recovering = allocate(/mob/living/carbon/human)
+	recovering.set_species(/datum/species/zombie/infectious)
+	var/datum/species/zombie/infectious/zombie = recovering.dna.species
+	zombie.regen_cooldown = world.time - 1
+	recovering.adjustBruteLoss(20)
+	recovering.setToxLoss(10)
+	var/toxins_before = recovering.getToxLoss()
+	RegisterSignal(recovering, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(replace_form))
+	zombie.run_species_life(recovering)
+	TEST_ASSERT(recovering.dna.species.type == /datum/species/human && recovering.getToxLoss() == toxins_before, "Зомби продолжил лечение токсинов после смены вида во время восстановления тканей.")
+
+/datum/unit_test/species_effects_lifecycle/nucleation_external_radiation
+	var/atom_exposures = 0
+
+/datum/unit_test/species_effects_lifecycle/nucleation_external_radiation/proc/observe_exposure(mob/living/body, amount)
+	SIGNAL_HANDLER
+	atom_exposures++
+
+/datum/unit_test/species_effects_lifecycle/nucleation_external_radiation/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/nucleation)
+	var/datum/species/nucleation/form = body.dna.species
+	body.adjustBruteLoss(10)
+	body.adjustFireLoss(10)
+	body.setToxLoss(10)
+	var/brute_before = body.getBruteLoss()
+	var/burn_before = body.getFireLoss()
+	var/toxins_before = body.getToxLoss()
+	RegisterSignal(body, COMSIG_ATOM_RAD_ACT, PROC_REF(observe_exposure))
+	body.rad_act(0)
+	body.rad_act(RAD_MOB_SKIN_PROTECTION - 1)
+	TEST_ASSERT(!body.radiation && body.getBruteLoss() == brute_before && body.getFireLoss() == burn_before && body.getToxLoss() == toxins_before, "Нулевая или подпороговая доза лечит нуклеацию.")
+	body.rad_act(RAD_MOB_SKIN_PROTECTION)
+	TEST_ASSERT(abs(body.radiation - 1) < 0.001, "Пороговая внешняя доза не накопилась ровно один раз у превращённого человека.")
+	TEST_ASSERT(body.getBruteLoss() < brute_before && body.getFireLoss() < burn_before && body.getToxLoss() < toxins_before, "Кристаллическое тело не вылечилось от внешней радиации.")
+	TEST_ASSERT_EQUAL(atom_exposures, 3, "Преобразование дозы пропустило общее уведомление приборов.")
+	body.radiation = 0
+	brute_before = body.getBruteLoss()
+	burn_before = body.getFireLoss()
+	toxins_before = body.getToxLoss()
+	body.physiology.armor = body.physiology.armor.setRating(rad = 100)
+	body.rad_act(2 * RAD_BURN_THRESHOLD)
+	TEST_ASSERT(!body.radiation && body.getBruteLoss() == brute_before && body.getFireLoss() == burn_before && body.getToxLoss() == toxins_before, "Полностью экранированная доза лечит или обжигает нуклеацию.")
+	body.physiology.armor = body.physiology.armor.setRating(rad = 0)
+	ADD_TRAIT(body, TRAIT_RADIMMUNE, REF(src))
+	body.rad_act(2 * RAD_BURN_THRESHOLD)
+	REMOVE_TRAIT(body, TRAIT_RADIMMUNE, REF(src))
+	TEST_ASSERT(!body.radiation && body.getFireLoss() == burn_before, "Радиммунность не блокирует внешний приём дозы.")
+	body.set_species(/datum/species/nucleation)
+	TEST_ASSERT(!form.signal_procs?[body], "Прежний экземпляр вида сохранил подписку на внешнюю радиацию.")
+	form = body.dna.species
+	body.rad_act(2 * RAD_BURN_THRESHOLD)
+	TEST_ASSERT(body.radiation > 0 && body.getBruteLoss() < brute_before && body.getFireLoss() < burn_before, "Новая регистрация вида не преобразовала дозу либо добавила радиационный ожог.")
+	UnregisterSignal(body, COMSIG_ATOM_RAD_ACT)
+	qdel(body)
+	TEST_ASSERT(!form.signal_procs?[body], "Удалённое тело осталось подписано на обработчик внешней радиации вида.")
+	var/mob/living/carbon/human/species/nucleation/original = allocate(/mob/living/carbon/human/species/nucleation)
+	original.set_species(/datum/species/human)
+	original.adjustBruteLoss(10)
+	original.adjustFireLoss(10)
+	original.setToxLoss(10)
+	brute_before = original.getBruteLoss()
+	burn_before = original.getFireLoss()
+	toxins_before = original.getToxLoss()
+	original.rad_act(2 * RAD_BURN_THRESHOLD)
+	TEST_ASSERT(original.radiation > 0 && original.getFireLoss() > burn_before && original.getBruteLoss() == brute_before && original.getToxLoss() == toxins_before, "Исходный класс нуклеации сохранил лечение или защиту от ожога после смены вида.")
+
+/datum/unit_test/species_effects_lifecycle/radiation_dispatch/proc/block_exposure(mob/living/body, amount)
+	SIGNAL_HANDLER
+	return COMPONENT_LIVING_RADIATION_HANDLED
+
+/datum/unit_test/species_effects_lifecycle/radiation_dispatch/proc/delete_body(mob/living/body, amount)
+	SIGNAL_HANDLER
+	qdel(body)
+
+/datum/unit_test/species_effects_lifecycle/radiation_dispatch/proc/replace_form(mob/living/carbon/human/body, amount)
+	SIGNAL_HANDLER
+	body.set_species(/datum/species/human)
+
+/datum/unit_test/species_effects_lifecycle/radiation_dispatch/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	RegisterSignal(body, COMSIG_LIVING_RAD_ACT, PROC_REF(block_exposure))
+	body.rad_act(2 * RAD_BURN_THRESHOLD)
+	TEST_ASSERT(!body.radiation && !body.getFireLoss(), "Полная замена внешней дозы не остановила стандартное накопление и ожог.")
+	UnregisterSignal(body, COMSIG_LIVING_RAD_ACT)
+	body.set_species(/datum/species/nucleation)
+	RegisterSignal(body, COMSIG_ATOM_RAD_ACT, PROC_REF(replace_form))
+	body.rad_act(2 * RAD_BURN_THRESHOLD)
+	TEST_ASSERT(body.dna.species.type == /datum/species/human && body.radiation > 0 && body.getFireLoss() > 0, "После смены вида внутри уведомления доза попала обработчику прежней нуклеации.")
+	UnregisterSignal(body, COMSIG_ATOM_RAD_ACT)
+	for(var/signal in list(COMSIG_ATOM_RAD_ACT, COMSIG_LIVING_RAD_ACT))
+		var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)
+		RegisterSignal(victim, signal, PROC_REF(delete_body))
+		victim.rad_act(2 * RAD_BURN_THRESHOLD)
+		TEST_ASSERT(QDELETED(victim) && !signal_procs?[victim], "Внешняя доза продолжила работать с удалённым телом или оставила его подписку.")
 
 /datum/unit_test/species_effects_lifecycle/plasma_outfit/Run()
 	var/mob/living/carbon/human/body = allocate_four_arm_body(FALSE, /datum/species/plasmaman)

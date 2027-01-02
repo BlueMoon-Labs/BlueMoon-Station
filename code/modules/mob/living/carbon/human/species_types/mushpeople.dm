@@ -43,9 +43,6 @@
 			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/mushroom),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/mushroom),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/mushroom),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 	var/tmp/datum/martial_art/mushpunch/mush

@@ -192,27 +192,33 @@
 /obj/item/mod/control/pre_equipped/protean/proc/install_refactory(obj/item/organ/stomach/protean/stomach, mob/living/user)
 	var/mob/living/carbon/human/human = get_protean()
 	var/obj/item/organ/brain/protean/brain = human?.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!istype(brain) || QDELETED(user) || QDELETED(stomach) || !user.is_holding(stomach))
+	if(!istype(brain) || QDELETED(user) || QDELETED(stomach) || stomach.owner || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !user.is_holding(stomach))
 		return TRUE
 	var/cycle = brain.transform_cycle
-	if(!can_install_refactory(human, brain, cycle) || !do_after(user, PROTEAN_REPAIR_INSTALL_TIME, src))
+	var/obj/item/organ/previous = human.getorganslot(ORGAN_SLOT_STOMACH)
+	var/datum/species/form = human.dna?.species
+	var/datum/mind/person = human.mind
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || !do_after(user, PROTEAN_REPAIR_INSTALL_TIME, src))
 		return TRUE
-	if(!can_install_refactory(human, brain, cycle) || QDELETED(user) || QDELETED(stomach) || !user.is_holding(stomach) || !user.temporarilyRemoveItemFromInventory(stomach))
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || QDELETED(user) || QDELETED(stomach) || stomach.owner || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !user.is_holding(stomach) || !user.temporarilyRemoveItemFromInventory(stomach))
 		return TRUE
 	// Сигналы инвентаря могут передать деталь другому получателю или уже занять гнездо.
 	if(QDELETED(user) || QDELETED(stomach) || stomach.owner || stomach.loc != user || (stomach.item_flags & IN_INVENTORY))
 		return TRUE
-	if(!can_install_refactory(human, brain, cycle) || !stomach.Insert(human, special = TRUE))
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !stomach.Insert(human, special = TRUE))
 		if(!QDELETED(user) && !QDELETED(stomach) && !stomach.owner && stomach.loc == user && !(stomach.item_flags & IN_INVENTORY))
 			user.put_in_hands(stomach)
 		return TRUE
-	if(!QDELETED(src) && get_protean() == human && human.loc == src && brain.installed_in(human) && brain.transform_cycle == cycle && stomach.installed_in(human))
+	if(!QDELETED(src) && get_protean() == human && human.loc == src && human.dna?.species == form && human.mind == person && brain.installed_in(human) && brain.transform_cycle == cycle && stomach.installed_in(human))
 		brain.revive_timer()
 	return TRUE
 
-/obj/item/mod/control/pre_equipped/protean/proc/can_install_refactory(mob/living/carbon/human/human, obj/item/organ/brain/protean/brain, cycle)
-	return !QDELETED(src) && !QDELETED(brain) && brain.transform_cycle == cycle && brain.dead && brain.installed_in(human) && brain.can_repair() \
-		&& is_open() && get_protean() == human && human.loc == src && !human.getorganslot(ORGAN_SLOT_STOMACH)
+/obj/item/mod/control/pre_equipped/protean/proc/can_install_refactory(mob/living/carbon/human/human, obj/item/organ/brain/protean/brain, cycle, obj/item/organ/previous, datum/species/form, datum/mind/person)
+	if(QDELETED(src) || QDELETED(brain) || brain.transform_cycle != cycle || !brain.dead || !brain.installed_in(human) || !brain.can_repair())
+		return FALSE
+	if(!is_open() || get_protean() != human || human.loc != src || human.dna?.species != form || human.mind != person || human.getorganslot(ORGAN_SLOT_STOMACH) != previous)
+		return FALSE
+	return !previous || (istype(previous, /obj/item/organ/stomach/protean) && previous.installed_in(human) && (previous.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 
 /obj/item/mod/control/pre_equipped/protean/proc/retract_parts()
 	if(is_active())

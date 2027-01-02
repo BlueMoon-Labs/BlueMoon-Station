@@ -1007,6 +1007,19 @@
 		"replacements" = list(/obj/item/organ/lungs),
 	)
 
+/obj/item/organ/lungs/shrimp
+	name = "branchial chambers"
+	desc = "Жаберные камеры креветки, приспособленные к газообмену с воздухом. Для дыхания им нужен кислород."
+	ru_name = "жаберные камеры"
+
+/datum/body_modification/organ_lungs_shrimp
+	item_type = /obj/item/organ/lungs/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/shrimp,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
 /obj/item/organ/lungs/pod
 	name = "respiratory nodules"
 	desc = "Газообменные ткани растения. Фотосинтез не отменяет потребность этого организма в дыхании."

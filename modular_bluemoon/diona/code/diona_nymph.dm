@@ -157,10 +157,10 @@
 		to_chat(src, span_warning("Ты слишком сыт, чтобы есть это! Может, пора подрасти..."))
 		return
 	var/found = FALSE
-	for(var/datum/reagent/R in plant.reagents?.reagent_list)
-		if(R.name in list("nutriment", "plantmatter", "vitamin"))
+	for(var/datum/reagent/consumable/nutriment/nutrients in plant.reagents?.reagent_list)
+		if(nutrients.volume > 0)
 			found = TRUE
-			adjust_nutrition(R.volume * 2, NYMPH_EVOLVE_NUTRITION)
+			adjust_nutrition(nutrients.volume * 2, NYMPH_EVOLVE_NUTRITION)
 	if(!found)
 		adjust_nutrition(2, NYMPH_EVOLVE_NUTRITION)
 	visible_message(span_notice("[src] грызёт [plant]."))

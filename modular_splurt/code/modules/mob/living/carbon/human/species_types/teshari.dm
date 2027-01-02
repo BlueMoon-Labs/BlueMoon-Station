@@ -88,7 +88,7 @@
 
 /datum/species/mammal/teshari/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
 	. = ..()
-	if(!ishuman(C) || !isnull(health_delta))
+	if(!ishuman(C) || !is_active_on(C) || !isnull(health_delta))
 		return
 	grant_species_verbs(C, list(/mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/hide))
 	// При потере вида возвращаем только разницу, чтобы сохранить последующие прибавки.
@@ -205,6 +205,7 @@
 	var/list/sonar_markers // Список активных маркеров для очистки
 	var/sonar_update_timer
 	var/sonar_cleanup_timer
+	var/datum/weakref/sonar_ears_ref
 
 /mob/living/carbon/human/proc/stop_teshari_hiding()
 	RESET_PLANE_EXPLICIT(src, src)
@@ -231,7 +232,7 @@
 
 /mob/living/carbon/human/proc/sonar_ping()
 	set name = "Listen In"
-	set desc = "Allows you to listen in to movement and noises around you."
+	set desc = "Позволяет прислушаться к движениям и звукам вокруг вас."
 	set category = "Abilities"
 
 	if(incapacitated())
@@ -243,7 +244,7 @@
 		return
 
 	var/obj/item/organ/ears/ears = getorganslot(ORGAN_SLOT_EARS)
-	if(QDELETED(ears) || ears.deaf > 0 || (ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+	if(HAS_TRAIT(src, TRAIT_DEAF) || QDELETED(ears) || !ears.installed_in(src) || ears.deaf > 0 || (ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 		to_chat(src, span_warning("Для сонара нужны исправные органы слуха."))
 		return
 
@@ -290,26 +291,36 @@
 		// Обновляем позицию маркера на экране
 		marker.update_position(src, start_x, start_y, start_z)
 
-	// Сохраняем список маркеров
-	sonar_markers = markers
-
-	// Обновляем позиции маркеров
-	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS, TIMER_STOPPABLE)
-
-	// Удаляем через 3 секунды
-	sonar_cleanup_timer = addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS, TIMER_STOPPABLE)
+	track_sonar_markers(markers, ears, start_x, start_y, start_z)
 
 	if(!heard_something)
 		to_chat(src, "<span class='notice'>Вы ничего не слышите кроме как себя.</span>")
 	else
 		to_chat(src, "<span class='notice'>Вы улавливаете звуки движения поблизости...</span>")
 
-// Рекурсивное обновление позиций маркеров
+/mob/living/carbon/human/proc/track_sonar_markers(list/markers, obj/item/organ/ears/ears, start_x, start_y, start_z)
+	if(sonar_markers)
+		remove_sonar_markers(sonar_markers)
+	sonar_markers = markers
+	sonar_ears_ref = WEAKREF(ears)
+	RegisterSignals(src, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGOUT, COMSIG_SPECIES_LOSS, COMSIG_MOB_ON_NEW_MIND, COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_DEAF)), PROC_REF(cancel_sonar_tracking))
+	RegisterSignals(ears, list(COMSIG_ORGAN_REMOVED, COMSIG_PARENT_QDELETING), PROC_REF(cancel_sonar_tracking))
+	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS, TIMER_STOPPABLE)
+	sonar_cleanup_timer = addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS, TIMER_STOPPABLE)
+
+/mob/living/carbon/human/proc/cancel_sonar_tracking(datum/source)
+	SIGNAL_HANDLER
+	if(sonar_markers)
+		remove_sonar_markers(sonar_markers)
+
+// Каждый сеанс остаётся связан с тем же слуховым органом до его завершения.
 /mob/living/carbon/human/proc/update_sonar_positions(list/markers, start_x, start_y, start_z, iteration)
 	if(markers != sonar_markers)
 		return
 	sonar_update_timer = null
-	if(iteration >= 30 || !client) // 30 итераций = 3 секунды
+	var/obj/item/organ/ears/ears = sonar_ears_ref?.resolve()
+	if(iteration >= 30 || !client || incapacitated() || HAS_TRAIT(src, TRAIT_DEAF) || QDELETED(ears) || !ears.installed_in(src) || ears.deaf > 0 || (ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		remove_sonar_markers(markers)
 		return
 
 	for(var/atom/movable/screen/sonar_ping/marker in markers)
@@ -321,23 +332,23 @@
 
 // Удаление маркеров
 /mob/living/carbon/human/proc/remove_sonar_markers(list/markers)
-	//Снятие с экрана шло через client моба. Если за три секунды звучания эхолокации
-	//игрок ушёл в госта или переподключился, client тут уже пуст - и маркеры
-	//оставались висеть в client.screen до конца раунда. Теперь маркер снимает себя
-	//сам, с того клиента, которому его выдали.
-	for(var/atom/movable/screen/sonar_ping/marker as anything in markers)
-		qdel(marker)
-	//sonar_markers - ТОТ ЖЕ объект списка, а не копия: без очистки моб держал бы
-	//пачку уже удалённых маркеров до следующего пинга, а то и до конца раунда.
-	markers.Cut()
 	if(sonar_markers == markers)
 		sonar_markers = null
+		UnregisterSignal(src, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGOUT, COMSIG_SPECIES_LOSS, COMSIG_MOB_ON_NEW_MIND, COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_DEAF)))
+		var/obj/item/organ/ears/ears = sonar_ears_ref?.resolve()
+		if(ears)
+			UnregisterSignal(ears, list(COMSIG_ORGAN_REMOVED, COMSIG_PARENT_QDELETING))
+		sonar_ears_ref = null
 		if(sonar_update_timer)
 			deltimer(sonar_update_timer)
 			sonar_update_timer = null
 		if(sonar_cleanup_timer)
 			deltimer(sonar_cleanup_timer)
 			sonar_cleanup_timer = null
+	// Маркер сам снимается с клиента, которому его выдали, даже после выхода из тела.
+	for(var/atom/movable/screen/sonar_ping/marker as anything in markers)
+		qdel(marker)
+	markers.Cut()
 
 /atom/movable/screen/sonar_ping
 	name = ""

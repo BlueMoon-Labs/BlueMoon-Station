@@ -95,6 +95,8 @@
 
 /datum/species/zombie/infectious/spec_life(mob/living/carbon/C)
 	. = ..()
+	if(!.)
+		return FALSE
 	C.a_intent = INTENT_HARM // THE SUFFERING MUST FLOW
 
 	//Zombies never actually die, they just fall down until they regenerate enough to rise back up.
@@ -103,12 +105,14 @@
 		var/heal_amt = heal_rate
 		if(C.InCritical())
 			heal_amt *= 2
-		C.heal_overall_damage(heal_amt,heal_amt)
-		C.adjustToxLoss(-heal_amt)
+		if(!apply_species_regeneration(C, brute = heal_amt, burn = heal_amt, toxin = heal_amt))
+			return FALSE
 		for(var/i in C.all_wounds)
 			var/datum/wound/iter_wound = i
 			if(prob(4-iter_wound.severity))
 				iter_wound.remove_wound()
+				if(!is_active_on(C) || C.stat == DEAD)
+					return FALSE
 	if(!C.InCritical() && prob(4))
 		playsound(C, pick(spooks), 50, TRUE, 10)
 

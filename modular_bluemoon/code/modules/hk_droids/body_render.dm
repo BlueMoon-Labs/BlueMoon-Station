@@ -30,8 +30,8 @@
 
 /datum/species/ipc/hk/spec_life(mob/living/carbon/human/droid)
 	. = ..()
-	if(!is_active_on(droid))
-		return
+	if(!.)
+		return FALSE
 	if(droid.InCritical())
 		if(++eye_blink_ticks >= HK_EYE_BLINK_TICKS)
 			eye_blink_ticks = 0

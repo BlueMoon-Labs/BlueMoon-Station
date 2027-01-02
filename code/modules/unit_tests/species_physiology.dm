@@ -169,6 +169,276 @@
 		TEST_ASSERT(body.stamina_mod == expected && body.armor == expected_armor, "После цикла [cycle] изменилась точность коэффициента или профиль брони.")
 	TEST_ASSERT(length(body.modifiers) == 1 && length(body.modifier_sources) == 1, "После повторных снятий остались лишние записи или источники.")
 
+// Один медицинский цикл выполняется отдельно для каждого семейства органики.
+/datum/unit_test/species_physiology/organic_lifecycle
+	abstract_type = /datum/unit_test/species_physiology/organic_lifecycle
+	var/form_type = /datum/species/human
+
+/datum/unit_test/species_physiology/organic_lifecycle/human
+	form_type = /datum/species/human
+
+/datum/unit_test/species_physiology/organic_lifecycle/felinid
+	form_type = /datum/species/human/felinid
+
+/datum/unit_test/species_physiology/organic_lifecycle/lizard
+	form_type = /datum/species/lizard
+
+/datum/unit_test/species_physiology/organic_lifecycle/dwarf
+	form_type = /datum/species/dwarf
+
+/datum/unit_test/species_physiology/organic_lifecycle/arachnid
+	form_type = /datum/species/arachnid
+
+/datum/unit_test/species_physiology/organic_lifecycle/insect
+	form_type = /datum/species/insect
+
+/datum/unit_test/species_physiology/organic_lifecycle/fly
+	form_type = /datum/species/fly
+
+/datum/unit_test/species_physiology/organic_lifecycle/mammal
+	form_type = /datum/species/mammal
+
+/datum/unit_test/species_physiology/organic_lifecycle/teshari
+	form_type = /datum/species/mammal/teshari
+
+/datum/unit_test/species_physiology/organic_lifecycle/vox
+	form_type = /datum/species/mammal/vox
+
+/datum/unit_test/species_physiology/organic_lifecycle/shrimp
+	form_type = /datum/species/shrimp
+
+/datum/unit_test/species_physiology/organic_lifecycle/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(form_type)
+	TEST_ASSERT(body.dna.species.type == form_type && body.has_vital_organs(TRUE), "Штатное тело [form_type] неработоспособно.")
+	var/list/original_organs = body.internal_organs.Copy()
+	body.set_species(form_type)
+	body.regenerate_organs()
+	for(var/obj/item/organ/organ as anything in original_organs)
+		TEST_ASSERT(organ.installed_in(body), "Повторная выдача [form_type] заменила установленный [organ.type].")
+
+	var/obj/item/organ/liver/native_liver = body.getorganslot(ORGAN_SLOT_LIVER)
+	allocated += native_liver
+	var/obj/item/organ/liver/donor_liver = allocate(/obj/item/organ/liver)
+	donor_liver.Insert(body, TRUE)
+	donor_liver.setOrganDamage(10)
+	body.regenerate_organs()
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) == donor_liver && donor_liver.damage == 10, "Восстановление органов [form_type] заменило или бесплатно вылечило исправный трансплантат.")
+	body.fully_heal()
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) == donor_liver && !donor_liver.damage, "Полное лечение [form_type] не сохранило и не вылечило трансплантат.")
+
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	TEST_ASSERT(istype(brain), "У [form_type] нет органического носителя сознания.")
+	allocated += brain
+	brain.Remove(TRUE)
+	body.BiologicalLife(2, 8)
+	TEST_ASSERT(body.stat == DEAD && !body.can_be_revived(), "[form_type] продолжил жить без жизненно важного мозга.")
+	TEST_ASSERT(!body.revive(full_heal = TRUE) && !body.getorganslot(ORGAN_SLOT_BRAIN), "Обычная реанимация [form_type] создала новый мозг.")
+	brain.Insert(body, TRUE)
+	TEST_ASSERT(body.stat == DEAD && body.getorganslot(ORGAN_SLOT_BRAIN) == brain, "Установка мозга [form_type] сама оживила пациента или заменила орган.")
+	TEST_ASSERT(body.revive(full_heal = TRUE), "[form_type] не оживает после возвращения исходного мозга.")
+	TEST_ASSERT(body.stat != DEAD && body.getorganslot(ORGAN_SLOT_BRAIN) == brain && body.getorganslot(ORGAN_SLOT_LIVER) == donor_liver, "Реанимация [form_type] потеряла исходный мозг или донорскую печень.")
+
+/datum/unit_test/species_physiology/hearing_failure/Run()
+	for(var/form_type in list(/datum/species/human, /datum/species/ipc))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form_type)
+		var/obj/item/organ/ears/ears = body.getorganslot(ORGAN_SLOT_EARS)
+		TEST_ASSERT(body.can_hear(), "Штатный слух [form_type] не работает.")
+		ears.setOrganDamage(ears.maxHealth)
+		TEST_ASSERT(!body.can_hear(), "Отказавшие уши [form_type] продолжают слышать до следующего Life.")
+		ears.fully_heal_organ()
+		TEST_ASSERT(body.can_hear(), "Восстановленные уши [form_type] не вернули слух.")
+		if(form_type == /datum/species/ipc)
+			ears.organ_flags |= ORGAN_SYNTHETIC_EMP
+			TEST_ASSERT(!body.can_hear(), "Отключённые ЭМИ уши шасси продолжают слышать.")
+			ears.fully_heal_organ()
+			TEST_ASSERT(body.can_hear(), "Восстановление после ЭМИ не вернуло слух.")
+
+/datum/unit_test/species_physiology/shrimp_anatomy/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/shrimp)
+	var/list/expected = list(
+		ORGAN_SLOT_BRAIN = /obj/item/organ/brain/shrimp,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes/shrimp,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears/shrimp,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/shrimp,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart/shrimp,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs/shrimp,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver/shrimp,
+		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach/shrimp,
+	)
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(/datum/species/shrimp)
+	for(var/slot in expected)
+		var/obj/item/organ/organ = body.getorganslot(slot)
+		TEST_ASSERT(organ?.type == expected[slot], "Креветка получила человеческий орган в роли [slot].")
+		var/list/catalogue = GLOB.body_modifications.organs[organ.type]
+		TEST_ASSERT(catalogue, "Штатный орган креветки отсутствует в каталоге редактора: [slot].")
+		if(slot == ORGAN_SLOT_BRAIN)
+			TEST_ASSERT(prefs.body_mod_organ_locked(slot), "Редактор предлагает подмену органического носителя креветки предметным интерфейсом.")
+		else
+			TEST_ASSERT(prefs.body_mod_organ_option(slot, "stock"), "В редакторе отсутствует штатный выбор органа креветки: [slot].")
+		allocated += organ
+		organ.Remove(TRUE)
+		body.regenerate_organs()
+		if(slot == ORGAN_SLOT_BRAIN)
+			TEST_ASSERT(!body.getorganslot(slot) && findtext(organ.name, initial(organ.name)), "Регенерация создала вторые ганглии или исходный носитель потерял своё название.")
+			organ.Insert(body, TRUE)
+			TEST_ASSERT(body.getorganslot(slot) == organ, "Креветке не вернулись те же физические ганглии.")
+			continue
+		var/obj/item/organ/restored = body.getorganslot(slot)
+		TEST_ASSERT(restored?.type == expected[slot], "Регенерация креветки вырастила человеческий орган в роли [slot].")
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_APPENDIX) && !body.dna.species.resolve_organ_socket(ORGAN_SLOT_APPENDIX), "Креветка сохранила человеческий аппендикс.")
+	body.set_species(/datum/species/human)
+	var/obj/item/organ/lungs/human_lungs = body.getorganslot(ORGAN_SLOT_LUNGS)
+	TEST_ASSERT(human_lungs?.type == /obj/item/organ/lungs && body.getorganslot(ORGAN_SLOT_APPENDIX), "Возвращение в человека сохранило жабры или потеряло аппендикс.")
+
+/datum/unit_test/species_physiology/shrimp_senses/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/shrimp)
+	var/obj/item/organ/eyes/shrimp/eyes = body.getorganslot(ORGAN_SLOT_EYES)
+	var/obj/item/organ/ears/shrimp/antennae = body.getorganslot(ORGAN_SLOT_EARS)
+	var/obj/item/organ/tongue/shrimp/mouthparts = body.getorganslot(ORGAN_SLOT_TONGUE)
+	TEST_ASSERT(!eyes.blink_animation && body.get_total_tint() < TINT_BLIND && body.can_hear(), "Штатные органы чувств креветки неработоспособны или получили веки.")
+	allocated += list(eyes, antennae, mouthparts)
+	eyes.Remove(TRUE)
+	antennae.Remove(TRUE)
+	mouthparts.Remove(TRUE)
+	TEST_ASSERT(body.get_total_tint() >= TINT_BLIND && !body.can_hear() && !body.could_speak_language(/datum/language/common), "Извлечение сенсоров или ногочелюстей сохранило их функции.")
+	eyes.Insert(body, TRUE)
+	antennae.Insert(body, TRUE)
+	mouthparts.Insert(body, TRUE, custom_speech_verb_ru = TRUE)
+	TEST_ASSERT(body.get_total_tint() < TINT_BLIND && body.can_hear() && body.could_speak_language(/datum/language/common) && body.dna.species.say_mod == "булькает", "Возвращение тех же органов не восстановило восприятие и речь креветки.")
+	antennae.setOrganDamage(antennae.maxHealth)
+	TEST_ASSERT(!body.can_hear(), "Отказавшие антенны продолжают передавать звук.")
+	antennae.fully_heal_organ()
+	TEST_ASSERT(body.can_hear(), "Лечение тех же антенн не вернуло слух.")
+
+/datum/unit_test/species_physiology/golem_anatomy/Run()
+	for(var/form_type in list(/datum/species/golem, /datum/species/golem/adamantine, /datum/species/golem/alloy, /datum/species/golem/clockwork/no_scrap, /datum/species/golem/bronze, /datum/species/golem/bone))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.set_species(form_type)
+		var/obj/item/organ/brain/golem/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+		TEST_ASSERT(istype(core) && body.has_vital_organs(TRUE) && core.name == initial(core.name), "У [form_type] нет работающего материального ядра.")
+		TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_APPENDIX) && !body.dna.species.resolve_organ_socket(ORGAN_SLOT_APPENDIX), "[form_type] получил человеческий аппендикс.")
+		var/datum/preferences/prefs = allocate(/datum/preferences)
+		prefs.pref_species = allocate(form_type)
+		var/list/original_organs = body.internal_organs.Copy()
+		body.set_species(form_type)
+		for(var/obj/item/organ/organ as anything in original_organs)
+			TEST_ASSERT(organ.installed_in(body), "Повторная выдача [form_type] заменила физический узел.")
+			if(organ.slot == ORGAN_SLOT_ADAMANTINE_RESONATOR || organ.slot == ORGAN_SLOT_VOICE || (form_type == /datum/species/golem/bone && organ.slot == ORGAN_SLOT_TONGUE))
+				continue
+			TEST_ASSERT((organ.organ_flags & ORGAN_NO_SPOIL) && !(organ.organ_flags & ORGAN_SYNTHETIC), "Материальный узел [organ.type] гниёт или получил новую уязвимость к ЭМИ.")
+			TEST_ASSERT(GLOB.body_modifications.organs[organ.type], "Материальный узел [organ.type] отсутствует в редакторе.")
+			if(organ.slot == ORGAN_SLOT_BRAIN)
+				TEST_ASSERT(prefs.body_mod_organ_locked(organ.slot), "Редактор разрешил подмену минерального ядра предметным интерфейсом.")
+			else
+				TEST_ASSERT(prefs.body_mod_organ_option(organ.slot, "stock"), "В редакторе отсутствует штатный выбор узла [organ.type].")
+		var/obj/item/organ/eyes/golem/eyes = body.getorganslot(ORGAN_SLOT_EYES)
+		TEST_ASSERT(istype(eyes) && !eyes.blink_animation, "Минеральная зрительная решётка [form_type] подменена человеческими глазами.")
+		if(form_type == /datum/species/golem/bronze)
+			var/obj/item/organ/ears/bronze/ears = body.getorganslot(ORGAN_SLOT_EARS)
+			TEST_ASSERT(istype(ears) && ears.damage_multiplier == initial(ears.damage_multiplier) && ears.bang_protect == initial(ears.bang_protect), "Бронзовый голем потерял защиту слуха.")
+		if(form_type == /datum/species/golem/alloy)
+			var/obj/item/organ/tongue/abductor/channel = body.getorganslot(ORGAN_SLOT_TONGUE)
+			TEST_ASSERT(istype(channel), "Сплавный голем потерял закрытый речевой канал.")
+			var/original_channel = channel.mothership
+			allocated += channel
+			channel.Remove(TRUE)
+			channel.Insert(body, TRUE)
+			TEST_ASSERT(body.getorganslot(ORGAN_SLOT_TONGUE) == channel && channel.mothership == original_channel, "Пересадка сбросила настройку канала сплавного голема.")
+
+/datum/unit_test/species_physiology/golem_core_lifecycle/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/golem)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/item/organ/brain/golem/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	allocated += core
+	core.Remove(TRUE)
+	TEST_ASSERT(core.brainmob?.mind == person && person.current == core.brainmob && !body.mind, "Извлечение ядра потеряло личность или оставило её в теле.")
+	body.BiologicalLife(2, 8)
+	TEST_ASSERT(body.stat == DEAD && !body.revive(full_heal = TRUE) && !body.getorganslot(ORGAN_SLOT_BRAIN), "Голем ожил без физического ядра или создал новый носитель.")
+	core.Insert(body, TRUE)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_BRAIN) == core && body.mind == person && person.current == body, "Возвращение исходного ядра не вернуло его личность.")
+	TEST_ASSERT(body.revive(full_heal = TRUE) && body.getorganslot(ORGAN_SLOT_BRAIN) == core, "Голем не ожил после возвращения своего ядра.")
+
+/datum/unit_test/species_physiology/species_life_dispatch/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/human/test_physiology)
+	var/datum/species/human/test_physiology/form = body.dna.species
+	TEST_ASSERT(form.run_species_life(body) && form.normal_ticks == 1, "Общий вход не запустил видовую жизнь ровно один раз.")
+	body.death()
+	TEST_ASSERT(!form.run_species_life(body) && form.normal_ticks == 1, "Общий вход пропустил мёртвое тело в override.")
+	body.set_species(/datum/species/human)
+	TEST_ASSERT(body.revive(full_heal = TRUE), "Не удалось подготовить живое тело нового вида.")
+	TEST_ASSERT(!form.run_species_life(body) && form.normal_ticks == 1, "Снятый вид получил живое тело новой формы.")
+	TEST_ASSERT(!form.run_species_life(null), "Общий вход принял отсутствующее тело.")
+
+/datum/unit_test/species_physiology/regeneration_death/proc/kill_patient(mob/living/carbon/human/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, COMSIG_CARBON_UPDATEHEALTH)
+	body.death()
+
+/datum/unit_test/species_physiology/regeneration_death/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(/datum/species/golem/alloy)
+	var/datum/species/form = body.dna.species
+	body.adjustBruteLoss(10)
+	body.setToxLoss(10)
+	body.setOxyLoss(10)
+	var/toxins_before = body.getToxLoss()
+	var/oxygen_before = body.getOxyLoss()
+	RegisterSignal(body, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(kill_patient))
+	TEST_ASSERT(!form.run_species_life(body) && body.stat == DEAD, "Смерть во время лечения не прервала видовую жизнь.")
+	TEST_ASSERT(body.getToxLoss() == toxins_before && body.getOxyLoss() == oxygen_before, "Общая регенерация продолжила следующие каналы после смерти пациента.")
+
+/datum/unit_test/species_physiology/jelly_recovery_death
+	var/mob/living/carbon/human/patient
+	var/obj/item/bodypart/detached_limb
+	var/die_on_delete = FALSE
+	var/blood_at_death
+
+/datum/unit_test/species_physiology/jelly_recovery_death/proc/on_limb_removed(mob/living/carbon/human/body, obj/item/bodypart/limb)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, COMSIG_CARBON_POST_REMOVE_LIMB)
+	detached_limb = limb
+	allocated += limb
+	if(die_on_delete)
+		RegisterSignal(limb, COMSIG_PARENT_QDELETING, PROC_REF(kill_patient))
+	else
+		kill_patient()
+
+/datum/unit_test/species_physiology/jelly_recovery_death/proc/kill_patient()
+	SIGNAL_HANDLER
+	patient.death()
+	blood_at_death = patient.blood_volume
+
+/datum/unit_test/species_physiology/jelly_recovery_death/Run()
+	for(var/delete_stage in list(FALSE, TRUE))
+		die_on_delete = delete_stage
+		patient = allocate(/mob/living/carbon/human)
+		patient.set_species(/datum/species/jelly)
+		patient.blood_volume = BLOOD_VOLUME_BAD / 2
+		patient.integrating_blood = 0
+		patient.nutrition = NUTRITION_LEVEL_STARVING - 1
+		var/datum/species/jelly/form = patient.dna.species
+		RegisterSignal(patient, COMSIG_CARBON_POST_REMOVE_LIMB, PROC_REF(on_limb_removed))
+		patient.dispatch_life_function(COMSIG_CARBON_BLOOD_RECOVERY, 2, 1)
+		TEST_ASSERT(patient.stat == DEAD && detached_limb, "Восстановление желе не вызвало смерть на выбранном этапе поглощения конечности.")
+		TEST_ASSERT_EQUAL(patient.blood_volume, blood_at_death, "Восстановление начислило желе после смерти при поглощении конечности.")
+		if(die_on_delete)
+			TEST_ASSERT(QDELETED(detached_limb), "Смерть на этапе удаления не завершила поглощение физической конечности.")
+		else
+			TEST_ASSERT(!QDELETED(detached_limb) && !detached_limb.owner && detached_limb.loc == get_turf(patient), "Восстановление уничтожило или потеряло физическую конечность после смерти на этапе отделения.")
+		TEST_ASSERT(!form.consume_limb(patient) && patient.blood_volume == blood_at_death, "Мёртвое желе поглотило ещё одну конечность.")
+		UnregisterSignal(detached_limb, COMSIG_PARENT_QDELETING)
+		detached_limb = null
+	patient = null
+
 /datum/unit_test/species_physiology/layouts/Run()
 	var/list/reserved = list(
 		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
@@ -1041,6 +1311,123 @@
 /datum/unit_test/species_physiology/medical_scan/proc/block_scan(mob/living/patient, datum/medical_scan/scan)
 	SIGNAL_HANDLER
 	return COMPONENT_SCAN_BLOCKED
+
+// Один физический узел заменяет печень и ненужный желудок, сохраняя реальный обмен веществ.
+/datum/unit_test/species_physiology/chemical_processor
+	abstract_type = /datum/unit_test/species_physiology/chemical_processor
+	var/form_type
+	var/processor_type = /obj/item/organ/liver/chemical_processor/synthetic
+
+/datum/unit_test/species_physiology/chemical_processor/android
+	form_type = /datum/species/android
+
+/datum/unit_test/species_physiology/chemical_processor/synth
+	form_type = /datum/species/synth
+
+/datum/unit_test/species_physiology/chemical_processor/military
+	form_type = /datum/species/synth/military
+
+/datum/unit_test/species_physiology/chemical_processor/abductor
+	form_type = /datum/species/abductor
+	processor_type = /obj/item/organ/liver/chemical_processor
+
+/datum/unit_test/species_physiology/chemical_processor/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.set_species(form_type)
+	var/obj/item/organ/liver/chemical_processor/processor = body.getorganslot(ORGAN_SLOT_LIVER)
+	TEST_ASSERT(processor?.type == processor_type, "У [form_type] отсутствует штатный химический узел.")
+	TEST_ASSERT(!body.getorganslot(ORGAN_SLOT_STOMACH) && !body.dna.species.resolve_organ_socket(ORGAN_SLOT_STOMACH), "У [form_type] остался человеческий желудок.")
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	prefs.pref_species = allocate(form_type)
+	TEST_ASSERT(GLOB.body_modifications.organs[processor.type] && prefs.body_mod_organ_option(ORGAN_SLOT_LIVER, "stock"), "Узел [form_type] отсутствует в штатном выборе редактора.")
+	TEST_ASSERT_NULL(prefs.body_mod_organ_option(ORGAN_SLOT_STOMACH, "stock"), "Редактор [form_type] предлагает отсутствующий желудок.")
+	var/obj/item/stock_parts/cell/cell = body.get_anatomy_item(ORGAN_SLOT_POWER_CELL)
+	if(form_type == /datum/species/android)
+		var/datum/component/organ_socket/socket = body.get_organ_socket(ORGAN_SLOT_POWER_CELL)
+		TEST_ASSERT(socket && !cell, "Android потерял разъём или получил незапрошенную стартовую батарею.")
+		// У Android штатно пустой разъём; сохранность проверяем на установленной тестом ячейке.
+		cell = allocate(/obj/item/stock_parts/cell/super)
+		TEST_ASSERT(socket.install(cell), "Не удалось установить батарею для проверки сохранности при обслуживании химического узла.")
+	body.set_species(form_type)
+	body.regenerate_organs()
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) == processor && body.get_anatomy_item(ORGAN_SLOT_POWER_CELL) == cell, "Повторная выдача [form_type] заменила узел или батарею.")
+	TEST_ASSERT(body.stat != DEAD && body.has_vital_organs(require_functional = TRUE, life_tick = TRUE), "Штатный носитель [form_type] не допускает живой биологический цикл.")
+
+	// System Cleaner разрешён органическим и роботизированным телам и не саморасходуется без печени.
+	body.reagents.add_reagent(/datum/reagent/medicine/system_cleaner, 12)
+	var/datum/reagent/medicine/system_cleaner/dose = body.reagents.has_reagent(/datum/reagent/medicine/system_cleaner)
+	TEST_ASSERT(dose && !dose.self_consuming, "Не удалось подготовить несаморасходующееся лекарство.")
+	var/nutrition_before = body.nutrition
+	var/tick = body.life_periodic_phase
+	body.set_disgust(10)
+	body.throw_alert("disgust", /atom/movable/screen/alert/gross)
+	var/volume_before = dose.volume
+	body.BiologicalLife(2, tick)
+	TEST_ASSERT(dose.current_cycle == 1 && dose.volume < volume_before, "Исправный узел [form_type] не исполнил реальный обмен лекарства ровно один раз.")
+	TEST_ASSERT(body.disgust == 9.5 && !body.alerts["disgust"], "Исправный узел [form_type] не вывел загрязнение без человеческой тошноты.")
+	TEST_ASSERT_EQUAL(body.nutrition, nutrition_before, "Химический узел [form_type] начал расходовать питание вместо прежнего источника существования.")
+	processor.setOrganDamage(processor.maxHealth)
+	volume_before = dose.volume
+	var/cycles_before = dose.current_cycle
+	var/disgust_before = body.disgust
+	body.BiologicalLife(2, tick + 2)
+	TEST_ASSERT(dose.current_cycle == cycles_before && dose.volume == volume_before && body.disgust == disgust_before, "Отказавший узел [form_type] продолжает усваивать лекарство или выводить загрязнение.")
+	processor.fully_heal_organ()
+	body.BiologicalLife(2, tick + 4)
+	TEST_ASSERT(body.getorganslot(ORGAN_SLOT_LIVER) == processor && dose.current_cycle == cycles_before + 1 && body.disgust < disgust_before, "Ремонт [form_type] не вернул работу того же физического узла.")
+
+	allocated += processor
+	processor.setOrganDamage(5)
+	TEST_ASSERT(processor.Remove(TRUE), "Не удалось извлечь химический узел [form_type].")
+	volume_before = dose.volume
+	cycles_before = dose.current_cycle
+	disgust_before = body.disgust
+	body.BiologicalLife(2, tick + 6)
+	TEST_ASSERT(dose.current_cycle == cycles_before && dose.volume == volume_before && body.disgust == disgust_before, "После извлечения узла [form_type] осталась его обработка.")
+	TEST_ASSERT(processor.Insert(body, TRUE) && processor.damage == 5, "Возврат узла [form_type] потерял физический предмет или бесплатно его вылечил.")
+	processor.fully_heal_organ()
+	body.BiologicalLife(2, tick + 8)
+	TEST_ASSERT(dose.current_cycle == cycles_before + 1 && body.disgust < disgust_before, "Возвращённый узел [form_type] не возобновил обработку.")
+
+	if(processor.organ_flags & ORGAN_SYNTHETIC)
+		processor.setOrganDamage(5)
+		body.BiologicalLife(2, tick + 10)
+		TEST_ASSERT_EQUAL(processor.damage, 5, "Синтетический узел [form_type] самопроизвольно зажил как органическая печень.")
+		processor.emp_act(1)
+		TEST_ASSERT((processor.organ_flags & ORGAN_SYNTHETIC_EMP) && processor.emp_recovery_timer, "ЭМИ не отключил синтетический узел [form_type] через штатное восстановление.")
+		volume_before = dose.volume
+		cycles_before = dose.current_cycle
+		disgust_before = body.disgust
+		body.BiologicalLife(2, tick + 12)
+		TEST_ASSERT(dose.current_cycle == cycles_before && dose.volume == volume_before && body.disgust == disgust_before, "Отключённый ЭМИ узел [form_type] продолжает обрабатывать вещества.")
+		processor.fully_heal_organ()
+		TEST_ASSERT(!processor.damage && !processor.emp_recovery_timer && !(processor.organ_flags & ORGAN_SYNTHETIC_EMP), "Ремонт узла [form_type] оставил повреждение, таймер или отключение ЭМИ.")
+		body.BiologicalLife(2, tick + 14)
+		TEST_ASSERT(dose.current_cycle == cycles_before + 1 && body.getorganslot(ORGAN_SLOT_LIVER) == processor, "Ремонт после ЭМИ [form_type] не вернул метаболизм того же узла.")
+	TEST_ASSERT(body.get_anatomy_item(ORGAN_SLOT_POWER_CELL) == cell, "Обслуживание химического узла [form_type] заменило батарею.")
+
+/datum/unit_test/species_physiology/chemical_processor_transplant/Run()
+	var/mob/living/carbon/human/donor = allocate(/mob/living/carbon/human)
+	donor.set_species(/datum/species/android)
+	var/obj/item/organ/liver/chemical_processor/processor = donor.getorganslot(ORGAN_SLOT_LIVER)
+	allocated += processor
+	TEST_ASSERT(processor.Remove(TRUE), "Не удалось извлечь донорский химический процессор.")
+	var/mob/living/carbon/human/recipient = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/liver/native_liver = recipient.getorganslot(ORGAN_SLOT_LIVER)
+	allocated += native_liver
+	TEST_ASSERT(processor.Insert(recipient, TRUE), "Не удалось пересадить процессор человеку.")
+	TEST_ASSERT(recipient.getorganslot(ORGAN_SLOT_STOMACH), "Пересадка процессора вытеснила желудок реципиента.")
+	recipient.set_disgust(10)
+	donor.BiologicalLife(2, donor.life_periodic_phase)
+	TEST_ASSERT_EQUAL(recipient.disgust, 10, "Прежний владелец продолжает активировать пересаженный процессор.")
+	recipient.reagents.add_reagent(/datum/reagent/medicine/bicaridine, 5)
+	var/datum/reagent/medicine/bicaridine/dose = recipient.reagents.has_reagent(/datum/reagent/medicine/bicaridine)
+	recipient.adjustBruteLoss(10)
+	var/brute_before = recipient.getBruteLoss()
+	recipient.BiologicalLife(2, recipient.life_periodic_phase)
+	TEST_ASSERT(dose.current_cycle == 1 && recipient.getBruteLoss() < brute_before, "Донорский процессор не обеспечивает реальное лечение человеческого реципиента.")
+	TEST_ASSERT_EQUAL(recipient.disgust, 9.5, "Пересаженный процессор повторно обработал отвращение вместе с желудком.")
+	TEST_ASSERT(recipient.getorganslot(ORGAN_SLOT_LIVER) == processor && !processor.signal_procs?[donor]?[COMSIG_CARBON_ORGAN_LIFE], "Пересадка заменила процессор или сохранила живую подписку донора.")
 
 #undef TEST_SLOT_CORE
 #undef TEST_SLOT_FILTER

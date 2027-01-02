@@ -25,8 +25,7 @@
 			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
 		),
 		BODY_ZONE_CHEST = list(
-			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
-			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/chemical_processor/synthetic),
 			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell,
 		),
 	)

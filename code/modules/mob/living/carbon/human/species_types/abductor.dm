@@ -22,8 +22,7 @@
 			),
 		),
 		BODY_ZONE_CHEST = list(
-			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
-			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/chemical_processor),
 		),
 	)
 	var/tmp/abductor_hud_granted = FALSE

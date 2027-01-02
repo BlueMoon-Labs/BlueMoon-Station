@@ -48,9 +48,6 @@
 			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
 			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
 			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
@@ -119,6 +116,8 @@
 	if(available_volume <= 0)
 		H.blood_volume += SLIME_JELLY_REGEN_RATE_EMPTY * delta_time
 		H.adjustBruteLoss(2.5 * delta_time)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return
 		to_chat(H, span_danger("Внутри совсем не осталось желе!"))
 
 	if(H.blood_volume < BLOOD_VOLUME_NORMAL)
@@ -127,6 +126,8 @@
 			// Раствор глюкозы и соли оставляет 10 единиц до полного объёма.
 			if(H.blood_volume <= SLIME_JELLY_FREE_REGEN_THRESHOLD)
 				H.adjust_nutrition(-1.25 * delta_time)
+				if(!is_active_on(H) || H.stat == DEAD)
+					return
 
 	// В BlueMoon малокровие не обрабатывается SSquirks. Учитываем его в тике регенерации.
 	if(H.has_quirk(/datum/quirk/blooddeficiency))
@@ -139,7 +140,7 @@
 
 	if(available_volume < BLOOD_VOLUME_BAD)
 		consume_limb(H)
-		if(!is_active_on(H))
+		if(!is_active_on(H) || H.stat == DEAD)
 			return
 
 	var/datum/action/innate/ability/regrowth = H.ability_actions[INNATE_ABILITY_LIMB_REGROWTH]
@@ -152,6 +153,8 @@
 
 /datum/species/jelly/spec_life(mob/living/carbon/human/H)
 	. = ..()
+	if(!.)
+		return FALSE
 	var/wetness = H.wet_stacks
 	if(H.has_status_effect(/datum/status_effect/shower_wet))
 		wetness = max(wetness, 6)
@@ -177,15 +180,15 @@
 			H.blood_volume = max(0, H.blood_volume - 1)
 
 	if(H.blood_volume >= BLOOD_VOLUME_NORMAL && healing)
-		H.heal_overall_damage(brute = 0.25, burn = 0.25)
-		H.adjustOxyLoss(-0.5)
+		if(!apply_species_regeneration(H, brute = 0.25, burn = 0.25, oxygen = 0.5))
+			return FALSE
 		if(H.health < H.maxHealth)
 			new /obj/effect/temp_visual/heal(get_turf(H), "#FF0000")
 
 #define JELLY_LIMB_MASS 20
 
 /datum/species/jelly/proc/consume_limb(mob/living/carbon/human/body)
-	if(!is_active_on(body))
+	if(!is_active_on(body) || body.stat == DEAD)
 		return FALSE
 	var/list/candidates = list()
 	var/found_support = FALSE
@@ -209,14 +212,14 @@
 	var/turf/floor = get_turf(fallback)
 	if(!floor || !limb.drop_limb(voluntary = TRUE))
 		return FALSE
-	if(!is_active_on(body) || QDELETED(limb) || limb.owner || limb.loc != fallback)
+	if(!is_active_on(body) || body.stat == DEAD || QDELETED(limb) || limb.owner || limb.loc != fallback)
 		return FALSE
 	var/spilled = FALSE
 	for(var/obj/item/item in limb.contents.Copy())
 		if(QDELETED(item) || item.loc != limb)
 			continue
 		item.forceMove(floor)
-		if(!is_active_on(body) || QDELETED(limb) || limb.owner || limb.loc != fallback)
+		if(!is_active_on(body) || body.stat == DEAD || QDELETED(limb) || limb.owner || limb.loc != fallback)
 			return FALSE
 		if(!QDELETED(item) && item.loc == floor)
 			spilled = TRUE
@@ -226,7 +229,7 @@
 		return FALSE
 	var/limb_name = limb.ru_name || limb.name
 	qdel(limb)
-	if(!is_active_on(body) || !QDELETED(limb))
+	if(!is_active_on(body) || body.stat == DEAD || !QDELETED(limb))
 		return FALSE
 	body.blood_volume = min(BLOOD_VOLUME_MAXIMUM, body.blood_volume + JELLY_LIMB_MASS)
 	to_chat(body, span_userdanger("Вы теряете форму! Ваше тело втягивает конечность ([limb_name])."))
@@ -337,8 +340,10 @@
 	else if(H.nutrition >= NUTRITION_LEVEL_WELL_FED)
 		H.adjust_integration_blood(3)
 		H.adjust_nutrition(-2.5)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
 
-	..()
+	return ..()
 
 // Интерфейс принадлежит группе. При переносе разума SStgui меняет только пользователя окна.
 /datum/slime_body_group
@@ -599,9 +604,6 @@
 			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/roundstartslime),
 			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
 			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
@@ -637,9 +639,6 @@
 			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
 			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
 			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),

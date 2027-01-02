@@ -1,3 +1,76 @@
+/datum/unit_test/dullahan_neckfire_lifecycle/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.mind_initialize()
+	var/datum/mind/person = body.mind
+	allocated += person
+	var/obj/item/organ/brain/brain = body.getorganslot(ORGAN_SLOT_BRAIN)
+	body.AddComponent(/datum/component/dullahan)
+	TEST_ASSERT(body.stat != DEAD && body.getorganslot(ORGAN_SLOT_BRAIN) == brain && brain.owner == body && !QDELETED(brain), "Отделение головы дуллахана извлекло или уничтожило исходный мозг.")
+	TEST_ASSERT(body.mind == person && person.current == body, "Отделение головы дуллахана перенесло или потеряло личность.")
+	for(var/slot in list(ORGAN_SLOT_BRAIN, ORGAN_SLOT_EYES, ORGAN_SLOT_TONGUE, ORGAN_SLOT_EARS))
+		var/obj/item/organ/organ = body.getorganslot(slot)
+		TEST_ASSERT(organ?.owner == body && organ.zone == "abstract" && !organ.installed_limb_id(body) && !body.anatomy_limb_id(slot), "Абстрактный орган [slot] ушёл с головой или сохранил физическую привязку к ней.")
+	var/datum/component/neckfire/fire = body.AddComponent(/datum/component/neckfire, "FFAA00")
+	TEST_ASSERT(fire && fire.neck_act?.owner == body && !body.get_bodypart(BODY_ZONE_HEAD), "Безголовое тело не получило действие шейного огня.")
+	fire.neck_act.Trigger()
+	var/datum/action/neckfire/previous_action = fire.neck_act
+	var/obj/effect/dummy/luminescent_glow/previous_light = fire.glowth
+	TEST_ASSERT(fire.is_glowing && fire.glow_enabled && previous_light?.loc == body, "Не удалось включить свечение шейного огня.")
+	body.death()
+	TEST_ASSERT(QDELETED(previous_action) && QDELETED(previous_light) && !fire.neck_act && !fire.glowth && !fire.is_glowing, "Смерть оставила активные действие или источник света.")
+	brain.setOrganDamage(brain.maxHealth)
+	TEST_ASSERT(!body.revive() && body.stat == DEAD && !fire.neck_act && !fire.glowth, "Отказ оживления преждевременно вернул шейный огонь.")
+	brain.fully_heal_organ()
+	TEST_ASSERT(body.revive(full_heal = TRUE) && !body.get_bodypart(BODY_ZONE_HEAD), "Реанимация не восстановила безголовое тело.")
+	TEST_ASSERT(fire.neck_act?.owner == body && fire.is_glowing && fire.glowth?.loc == body && fire.glowth != previous_light, "Успешная реанимация не вернула действие и выбранное свечение.")
+	previous_action = fire.neck_act
+	previous_light = fire.glowth
+	fire.lit(fire.color)
+	TEST_ASSERT(fire.neck_act == previous_action && fire.glowth == previous_light && body.AddComponent(/datum/component/neckfire, "FFAA00") == fire, "Повторная активация создала второе действие, источник света или компонент.")
+	var/fire_overlay_count = 0
+	for(var/mutable_appearance/overlay as anything in body.overlays)
+		if(overlay.icon == fire.neck_fire.icon && overlay.icon_state == "neckfire")
+			fire_overlay_count++
+	TEST_ASSERT_EQUAL(fire_overlay_count, 1, "Повторное добавление компонента удалило или продублировало видимый шейный огонь.")
+	var/action_count = 0
+	for(var/datum/action/neckfire/action in body.actions)
+		action_count += (action.owner == body)
+	TEST_ASSERT_EQUAL(action_count, 1, "После реанимации появился дубль действия шейного огня.")
+	fire.neck_act.Trigger()
+	TEST_ASSERT(!fire.glow_enabled && !fire.is_glowing && !fire.glowth, "Не удалось отключить восстановленное свечение.")
+	body.death()
+	TEST_ASSERT(body.revive(full_heal = TRUE) && fire.neck_act?.owner == body && !fire.glowth && !fire.is_glowing, "Повторная реанимация потеряла действие или сбросила выключенное свечение.")
+
+/datum/unit_test/dullahan_neckfire_cleanup/Run()
+	for(var/removal in list("quirk", "anatomy", "trait", "effect", "body"))
+		var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+		body.dna.features["neckfire"] = TRUE
+		body.dna.features["neckfire_color"] = "FFAA00"
+		var/datum/quirk/dullahan/quirk = allocate(/datum/quirk/dullahan, body, FALSE)
+		quirk.post_add()
+		var/datum/component/dullahan/anatomy = body.GetComponent(/datum/component/dullahan)
+		var/datum/component/neckfire/fire = body.GetComponent(/datum/component/neckfire)
+		TEST_ASSERT(fire?.neck_act && anatomy, "Квирк не создал анатомию и шейный огонь.")
+		fire.neck_act.Trigger()
+		var/datum/action/neckfire/action = fire.neck_act
+		var/obj/effect/dummy/luminescent_glow/glow = fire.glowth
+		switch(removal)
+			if("quirk")
+				qdel(quirk)
+			if("anatomy")
+				qdel(anatomy)
+			if("trait")
+				REMOVE_TRAITS_IN(body, "dullahan_component")
+			if("effect")
+				qdel(fire)
+			if("body")
+				qdel(body)
+		TEST_ASSERT(QDELETED(fire) && QDELETED(action) && QDELETED(glow) && !fire.signal_procs?[body], "Удаление [removal] оставило шейный огонь, действие, свет или подписки.")
+		if(!QDELETED(body))
+			body.death()
+			body.revive(full_heal = TRUE)
+			TEST_ASSERT(!body.GetComponent(/datum/component/neckfire) && !(locate(/datum/action/neckfire) in body.actions), "Удалённый шейный огонь вернулся после реанимации.")
+
 /datum/unit_test/protean_folded_interfaces/Run()
 	var/mob/living/carbon/human/protean/human = allocate(/mob/living/carbon/human/protean)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
@@ -184,6 +257,113 @@
 	TEST_ASSERT(core.installed_in(recipient) && body.getBruteLoss() > damage && !recipient.getBruteLoss(), "Пересадка ядра при разрушении наномассы изменила получателя урона.")
 	TEST_ASSERT(COOLDOWN_FINISHED(core, refactory_cooldown), "Новому владельцу ядра достался отсчёт предупреждения о чужом рефактории.")
 	recipient = null
+
+/datum/unit_test/protean_module_failure/Run()
+	for(var/fault in list(ORGAN_FAILING, ORGAN_SYNTHETIC_EMP))
+		var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+		var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+		var/obj/item/organ/stomach/protean/factory = body.getorganslot(ORGAN_SLOT_STOMACH)
+		var/obj/item/organ/heart/protean/orchestrator = body.getorganslot(ORGAN_SLOT_HEART)
+		if(fault == ORGAN_FAILING)
+			factory.setOrganDamage(factory.maxHealth)
+			orchestrator.setOrganDamage(orchestrator.maxHealth)
+		else
+			factory.organ_flags |= ORGAN_SYNTHETIC_EMP
+			orchestrator.organ_flags |= ORGAN_SYNTHETIC_EMP
+		var/damage = body.getBruteLoss()
+		core.handle_refactory(factory)
+		TEST_ASSERT(body.getBruteLoss() > damage, "Отказавший рефакторий продолжил поддерживать целостность наномассы.")
+		core.handle_orchestrator(orchestrator)
+		var/datum/movespeed_modifier/protean_slowdown/slowdown = body.has_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown)
+		TEST_ASSERT(slowdown?.multiplicative_slowdown == PROTEAN_STARVATION_SLOWDOWN, "Отказавший оркестратор не ограничил движение.")
+		factory.fully_heal_organ()
+		orchestrator.fully_heal_organ()
+		damage = body.getBruteLoss()
+		core.handle_refactory(factory)
+		TEST_ASSERT_EQUAL(body.getBruteLoss(), damage, "После ремонта рефактория наномасса продолжила разрушаться.")
+		COOLDOWN_RESET(core, orchestrator_cooldown)
+		core.handle_orchestrator(orchestrator)
+		TEST_ASSERT(!body.has_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown), "Ремонт оркестратора не восстановил движение.")
+		core.transform_animation = 0
+		core.go_into_suit(TRUE)
+		sleep(world.tick_lag)
+		var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(body)
+		TEST_ASSERT(body.loc == suit, "Не удалось свернуться для проверки сохранённого режима покоя.")
+		factory.organ_flags |= fault
+		orchestrator.organ_flags |= fault
+		damage = body.getBruteLoss()
+		COOLDOWN_RESET(core, orchestrator_cooldown)
+		core.handle_refactory(factory)
+		core.handle_orchestrator(orchestrator)
+		TEST_ASSERT(body.getBruteLoss() == damage && !body.has_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown), "Отказы модулей нарушили покой внутри собственного MOD.")
+
+/datum/unit_test/protean_module_failure/transfer
+	var/mob/living/carbon/human/protean/recipient
+	var/module_slot = ORGAN_SLOT_HEART
+
+/datum/unit_test/protean_module_failure/transfer/proc/transfer_module(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	UnregisterSignal(body, list(COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_CARBON_UPDATEHEALTH))
+	var/obj/item/organ/module = body.getorganslot(module_slot)
+	module.Remove(TRUE)
+	module.Insert(recipient, special = TRUE)
+
+/datum/unit_test/protean_module_failure/transfer/Run()
+	var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+	recipient = allocate(/mob/living/carbon/human/protean)
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/organ/heart/protean/orchestrator = body.getorganslot(module_slot)
+	orchestrator.setOrganDamage(orchestrator.maxHealth)
+	RegisterSignal(body, COMSIG_LIVING_STATUS_KNOCKDOWN, PROC_REF(transfer_module))
+	core.handle_orchestrator(orchestrator)
+	TEST_ASSERT(orchestrator.installed_in(recipient), "Не удалось пересадить отказавший оркестратор во время падения.")
+	TEST_ASSERT(!body.has_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown) && !recipient.has_movespeed_modifier(/datum/movespeed_modifier/protean_slowdown), "Старая проверка модуля оставила замедление после пересадки.")
+	TEST_ASSERT(COOLDOWN_FINISHED(core, orchestrator_cooldown), "Пересадка модуля не отменила старый отсчёт проверки.")
+	recipient = null
+
+/datum/unit_test/protean_module_failure/transfer/refactory/Run()
+	var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+	recipient = allocate(/mob/living/carbon/human/protean)
+	module_slot = ORGAN_SLOT_STOMACH
+	var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/organ/stomach/protean/factory = body.getorganslot(module_slot)
+	factory.organ_flags |= ORGAN_SYNTHETIC_EMP
+	RegisterSignal(body, COMSIG_CARBON_UPDATEHEALTH, PROC_REF(transfer_module))
+	core.handle_refactory(factory)
+	TEST_ASSERT(factory.installed_in(recipient) && body.getBruteLoss() > 0 && !recipient.getBruteLoss(), "Пересадка отказавшего рефактория изменила получателя урона.")
+	TEST_ASSERT(COOLDOWN_FINISHED(core, refactory_cooldown), "После пересадки рефактория продолжилась старая проверка.")
+	recipient = null
+
+/datum/unit_test/protean_module_failure/revival/Run()
+	for(var/fault in list(ORGAN_FAILING, ORGAN_SYNTHETIC_EMP))
+		var/mob/living/carbon/human/protean/body = allocate(/mob/living/carbon/human/protean)
+		var/obj/item/organ/brain/protean/core = body.getorganslot(ORGAN_SLOT_BRAIN)
+		var/obj/item/organ/stomach/protean/factory = body.getorganslot(ORGAN_SLOT_STOMACH)
+		core.dead = TRUE
+		body.death()
+		if(fault == ORGAN_FAILING)
+			factory.setOrganDamage(factory.maxHealth)
+		else
+			factory.organ_flags |= ORGAN_SYNTHETIC_EMP
+		core.revive_timer()
+		TEST_ASSERT(!core.repair_task?.resolve(), "Неработоспособный рефакторий запустил восстановление тела.")
+		core.revive()
+		TEST_ASSERT(body.stat == DEAD && core.dead && (factory.organ_flags & fault), "Оживление бесплатно отремонтировало отказавший рефакторий.")
+		factory.fully_heal_organ()
+		core.revive_timer()
+		TEST_ASSERT(core.repair_task?.resolve(), "После ремонта рефакторий не принял новую задачу восстановления.")
+		var/datum/organ_task/task = core.repair_task.resolve()
+		if(fault == ORGAN_FAILING)
+			factory.setOrganDamage(factory.maxHealth)
+		else
+			factory.organ_flags |= ORGAN_SYNTHETIC_EMP
+		task.invoke_work()
+		sleep(world.tick_lag)
+		TEST_ASSERT(body.stat == DEAD && core.dead && !core.repair_task?.resolve(), "Отказ рефактория после начала ремонта не остановил оживление.")
+		factory.fully_heal_organ()
+		TEST_ASSERT(!factory.damage && !(factory.organ_flags & fault), "Ремонт не устранил причину отказа рефактория.")
+		core.revive()
+		TEST_ASSERT(body.stat != DEAD && !core.dead, "Исправный рефакторий не восстановил тело после устранения отказа.")
 
 /datum/unit_test/protean_trait_immunities/Run()
 	var/mob/living/carbon/human/protean/human = allocate(/mob/living/carbon/human/protean)
@@ -644,6 +824,61 @@
 	core.Remove(TRUE)
 	allocated += core
 	TEST_ASSERT(QDELETED(second) && !core.repair_task?.resolve(), "При извлечении ядра остался таймер восстановления.")
+	patient = null
+	other = null
+
+/datum/unit_test/protean_refactory_install/failed/Run()
+	patient = allocate(/mob/living/carbon/human/protean)
+	var/mob/living/carbon/human/installer = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/protean/core = patient.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(patient)
+	var/obj/item/organ/stomach/protean/failed = patient.getorganslot(ORGAN_SLOT_STOMACH)
+	core.transform_animation = 0
+	core.go_into_suit(TRUE)
+	sleep(world.tick_lag)
+	core.dead = TRUE
+	patient.death()
+	suit.toggle_state(MOD_OPEN)
+	failed.setOrganDamage(failed.maxHealth)
+	var/old_metal = failed.metal
+	var/obj/item/organ/stomach/protean/replacement = allocate(/obj/item/organ/stomach/protean)
+	var/new_metal = replacement.metal
+	TEST_ASSERT(patient.loc == suit && suit.is_open() && installer.put_in_active_hand(replacement), "Не удалось подготовить замену неисправного рефактория.")
+	suit.install_refactory(replacement, installer)
+	TEST_ASSERT(replacement.installed_in(patient) && core.repair_task?.resolve(), "Замена неисправного рефактория через панель MOD не запустила восстановление.")
+	allocated += failed
+	TEST_ASSERT(!QDELETED(failed) && !failed.owner && failed.loc && failed.metal == old_metal && replacement.metal == new_metal, "Замена потеряла старый рефакторий или изменила запас металла.")
+	core.cancel_repair()
+	replacement.organ_flags |= ORGAN_SYNTHETIC_EMP
+	TEST_ASSERT(installer.put_in_active_hand(failed), "Не удалось взять повреждённый модуль для проверки отказа.")
+	suit.install_refactory(failed, installer)
+	TEST_ASSERT(replacement.installed_in(patient) && !core.repair_task?.resolve() && installer.is_holding(failed), "Панель приняла неисправную замену или возобновила ремонт отключённого модуля.")
+	patient = null
+
+/datum/unit_test/protean_refactory_install/replaced_during_wait/proc/replace_slot()
+	other.Insert(patient, special = TRUE)
+
+/datum/unit_test/protean_refactory_install/replaced_during_wait/Run()
+	patient = allocate(/mob/living/carbon/human/protean)
+	var/mob/living/carbon/human/installer = allocate(/mob/living/carbon/human)
+	var/obj/item/organ/brain/protean/core = patient.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(patient)
+	var/obj/item/organ/stomach/protean/failed = patient.getorganslot(ORGAN_SLOT_STOMACH)
+	core.transform_animation = 0
+	core.go_into_suit(TRUE)
+	sleep(world.tick_lag)
+	core.dead = TRUE
+	patient.death()
+	suit.toggle_state(MOD_OPEN)
+	failed.organ_flags |= ORGAN_SYNTHETIC_EMP
+	allocated += failed
+	var/obj/item/organ/stomach/protean/replacement = allocate(/obj/item/organ/stomach/protean)
+	other = allocate(/obj/item/organ/stomach/protean)
+	TEST_ASSERT(patient.loc == suit && suit.is_open() && installer.put_in_active_hand(replacement), "Не удалось подготовить проверку устаревшей замены рефактория.")
+	addtimer(CALLBACK(src, PROC_REF(replace_slot)), 1 SECONDS)
+	suit.install_refactory(replacement, installer)
+	TEST_ASSERT(other.installed_in(patient) && installer.is_holding(replacement) && !core.repair_task?.resolve(), "Завершение старого ожидания вытеснило новый рефакторий или запустило чужой ремонт.")
+	TEST_ASSERT(!QDELETED(failed) && !failed.owner && failed.loc, "Прерванная замена потеряла исходный рефакторий.")
 	patient = null
 	other = null
 

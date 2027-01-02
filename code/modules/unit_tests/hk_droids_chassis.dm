@@ -207,7 +207,7 @@
 	eyes.Insert(droid, special = TRUE)
 	TEST_ASSERT(glow.light_on && drawn_eyes(droid) == 2, "Возврат глаз не восстановил свет и оверлей.")
 	var/list/body_overlays = droid.overlays_standing[BODY_LAYER]
-	species.spec_life(droid)
+	species.run_species_life(droid)
 	TEST_ASSERT(droid.overlays_standing[BODY_LAYER] == body_overlays, "healthy HK isn't redrawn every tick")
 
 	var/obj/item/bodypart/chest = droid.get_bodypart(BODY_ZONE_CHEST)
@@ -215,21 +215,21 @@
 	TEST_ASSERT(droid.InCritical(), "HK is in crit: health [droid.health], stat [droid.stat]")
 	body_overlays = droid.overlays_standing[BODY_LAYER]
 	for(var/tick in 1 to HK_EYE_BLINK_TICKS - 1)
-		species.spec_life(droid)
+		species.run_species_life(droid)
 		TEST_ASSERT(droid.overlays_standing[BODY_LAYER] == body_overlays, "no redraw before the blink, tick [tick]")
-	species.spec_life(droid)
+	species.run_species_life(droid)
 	TEST_ASSERT_EQUAL(drawn_eyes(droid), 0, "eyes blink off in crit")
 	TEST_ASSERT(!glow.light_on, "eye light blinks off in crit")
 	for(var/tick in 1 to HK_EYE_BLINK_TICKS)
-		species.spec_life(droid)
+		species.run_species_life(droid)
 	TEST_ASSERT_EQUAL(drawn_eyes(droid), 2, "eyes blink back on in crit")
 	for(var/tick in 1 to HK_EYE_BLINK_TICKS)
-		species.spec_life(droid)
+		species.run_species_life(droid)
 	TEST_ASSERT_EQUAL(drawn_eyes(droid), 0, "eyes blink off again")
 
 	chest.heal_damage(chest.brute_dam, 0, 0, only_organic = FALSE)
 	TEST_ASSERT(!droid.InCritical(), "HK left crit: health [droid.health], stat [droid.stat]")
-	species.spec_life(droid)
+	species.run_species_life(droid)
 	TEST_ASSERT_EQUAL(drawn_eyes(droid), 2, "eyes light up after leaving crit")
 
 	droid.death()

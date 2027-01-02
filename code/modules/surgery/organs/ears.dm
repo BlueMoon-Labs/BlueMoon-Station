@@ -85,6 +85,19 @@
 /obj/item/organ/ears/proc/minimumDeafTicks(value)
 	deaf = max(deaf, value)
 
+/obj/item/organ/ears/shrimp
+	name = "sensory antennae"
+	ru_name = "чувствительные антенны"
+	ru_name_capital = "Чувствительные антенны"
+	desc = "Чувствительные основания антенн и статоцисты креветки. Улавливают колебания; их повреждение или извлечение лишает владельца слуха."
+
+/datum/body_modification/organ_ears_shrimp
+	item_type = /obj/item/organ/ears/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/shrimp,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/regenerative),
+	)
+
 /obj/item/organ/ears/jelly
 	name = "core audiosomes"
 	ru_name = "слуховые тельца ядра"

@@ -446,6 +446,19 @@
 		"replacements" = list(/obj/item/organ/heart),
 	)
 
+/obj/item/organ/heart/shrimp
+	name = "crustacean heart"
+	desc = "Мускулистое сердце креветки, обеспечивающее циркуляцию гемолимфы."
+	ru_name = "сердце ракообразного"
+
+/datum/body_modification/organ_heart_shrimp
+	item_type = /obj/item/organ/heart/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/shrimp,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
 /obj/item/organ/heart/pod
 	name = "vascular node"
 	desc = "Узел проводящей ткани, обеспечивающий циркуляцию растительных соков."

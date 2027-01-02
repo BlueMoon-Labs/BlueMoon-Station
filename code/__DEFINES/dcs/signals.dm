@@ -367,6 +367,9 @@
 	#define COMPONENT_BLOCK_SWAP 1
 
 #define COMSIG_PROCESS_BORGCHARGER_OCCUPANT "living_charge"
+// (тело, внешняя доза). После порога кожи и радиммунности; обработчик заменяет накопление и ожоги целиком.
+#define COMSIG_LIVING_RAD_ACT "living_rad_act"
+	#define COMPONENT_LIVING_RADIATION_HANDLED (1<<0)
 // (тело, необязательное подключение). Запрос без расхода. Возможности складываются побитово.
 #define COMSIG_LIVING_POWER_CAPABILITIES "living_power_capabilities"
 	#define POWER_CAP_STATION_ACTIVE (1<<0)

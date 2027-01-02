@@ -903,6 +903,20 @@
 	blocker.appearance_flags = (blocker.appearance_flags & ~KEEP_APART) | KEEP_TOGETHER | TILE_BOUND | PIXEL_SCALE
 	overlays += blocker
 
+/obj/item/organ/eyes/shrimp
+	name = "compound eyes"
+	ru_name = "фасеточные глаза"
+	ru_name_capital = "Фасеточные глаза"
+	desc = "Фасеточные глаза креветки на коротких стебельках. Лишены век; повреждение светочувствительных тканей ухудшает зрение."
+	blink_animation = FALSE
+
+/datum/body_modification/organ_eyes_shrimp
+	item_type = /obj/item/organ/eyes/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/shrimp,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/eyes/jelly
 	name = "photosensitive eyespots"
 	ru_name = "фотосенсорные глазки"

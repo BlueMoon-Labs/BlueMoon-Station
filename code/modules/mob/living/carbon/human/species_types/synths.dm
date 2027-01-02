@@ -27,8 +27,7 @@
 		),
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
-			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
-			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/chemical_processor/synthetic),
 		),
 	)
 	var/list/initial_species_traits = list(NOTRANSSTING) //for getting these values back for assume_disguise()

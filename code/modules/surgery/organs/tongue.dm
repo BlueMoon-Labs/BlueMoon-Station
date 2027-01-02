@@ -132,6 +132,21 @@ GLOBAL_LIST_INIT(articulated_languages, typecacheof(list(
 		return initial(language.flags) & TONGUELESS_SPEECH
 	return is_type_in_typecache(language, languages_possible)
 
+/obj/item/organ/tongue/shrimp
+	name = "articulating mouthparts"
+	ru_name = "речевые ногочелюсти"
+	ru_name_capital = "Речевые ногочелюсти"
+	desc = "Подвижные ногочелюсти креветки с вкусовыми рецепторами. Формируют булькающую речь и позволяют оценивать вкус пищи."
+	say_mod = "burbles"
+	say_mod_ru = "булькает"
+
+/datum/body_modification/organ_tongue_shrimp
+	item_type = /obj/item/organ/tongue/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/tongue/shrimp,
+		"modifications" = list(/datum/organ_modification/regenerative, /datum/organ_modification/reinforced),
+	)
+
 /obj/item/organ/tongue/lizard
 	name = "forked tongue"
 	desc = "A thin and long muscle typically found in reptilian races, apparently moonlights as a nose."

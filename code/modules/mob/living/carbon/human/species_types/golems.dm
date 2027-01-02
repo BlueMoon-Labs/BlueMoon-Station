@@ -30,22 +30,19 @@
 	fixed_mut_color = "aaa"
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
-				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/golem),
 			),
 			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
 		),
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 	var/info_text = "As an <span class='danger'>Iron Golem</span>, you don't have any special traits."
@@ -101,13 +98,13 @@
 
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
-				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/golem),
 				ORGAN_SLOT_VOICE = new /datum/organ_socket/organ(/obj/item/organ/vocal_cords/adamantine, regenerates = FALSE),
 			),
 			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
@@ -115,9 +112,6 @@
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 //The suicide bombers of golemkind
@@ -151,7 +145,9 @@
 		return
 	if(H.fire_stacks < 2) //flammable
 		H.adjust_fire_stacks(1)
-	..()
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
+	return ..()
 
 /datum/species/golem/plasma/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	. = ..()
@@ -262,31 +258,24 @@
 
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
-				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/abductor),
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/abductor/golem),
 			),
 			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
 		),
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 //Regenerates because self-repairing super-advanced alien tech
 /datum/species/golem/alloy/spec_life(mob/living/carbon/human/H)
-	if(H.stat == DEAD)
-		return
-	H.heal_overall_damage(2,2)
-	H.adjustToxLoss(-2)
-	H.adjustOxyLoss(-2)
+	return apply_species_regeneration(H, brute = 2, burn = 2, toxin = 2, oxygen = 2)
 
 //Since this will usually be created from a collaboration between podpeople and free golems, wood golems are a mix between the two races
 /datum/species/golem/wood
@@ -329,7 +318,9 @@
 			radiation_pulse(H, 50)
 			last_event = world.time
 			active = null
-	..()
+			if(!is_active_on(H) || H.stat == DEAD)
+				return FALSE
+	return ..()
 
 //Immune to physical bullets and resistant to brute, but very vulnerable to burn damage. Dusts on death.
 /datum/species/golem/sand
@@ -690,13 +681,13 @@
 
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
-				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/golem),
 			),
 			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
 		),
@@ -734,7 +725,9 @@
 /datum/species/golem/cloth/spec_life(mob/living/carbon/human/H)
 	if(H.fire_stacks < 1)
 		H.adjust_fire_stacks(1) //always prone to burning
-	..()
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
+	return ..()
 
 /datum/species/golem/cloth/spec_death(gibbed, mob/living/carbon/human/H)
 	if(gibbed || H.stat != DEAD || istype(H.loc, /obj/structure/cloth_pile))
@@ -894,22 +887,19 @@
 	attack_verb = "bonk"
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/bronze),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/bronze/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
-				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/golem),
 			),
 			ORGAN_SLOT_ADAMANTINE_RESONATOR = new /datum/organ_socket/organ(/obj/item/organ/adamantine_resonator, regenerates = FALSE),
 		),
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 	var/last_gong_time = 0
@@ -1069,11 +1059,11 @@
 
 	organ_layout = list(
 		BODY_ZONE_HEAD = list(
-			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/golem),
 			BODY_ZONE_PRECISE_EYES = list(
-				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/golem),
 			),
-			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/golem),
 			BODY_ZONE_PRECISE_MOUTH = list(
 				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/bone),
 			),
@@ -1082,9 +1072,6 @@
 		BODY_ZONE_CHEST = list(
 			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/golem),
 			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/golem),
-			BODY_ZONE_PRECISE_GROIN = list(
-				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
-			),
 		),
 	)
 /datum/species/golem/bone/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
@@ -1126,6 +1113,97 @@
 		to_chat(L, "<span class='cultlarge'>A spine-chilling sound chills you to the bone!</span>")
 		L.apply_status_effect(/datum/status_effect/bonechill)
 		SEND_SIGNAL(L, COMSIG_ADD_MOOD_EVENT, "spooked", /datum/mood_event/spooked)
+
+// Материальные узлы сохраняют обычные последствия повреждения и извлечения, но не гниют.
+/obj/item/organ/brain/golem
+	name = "animating core"
+	desc = "Пробуждённое ядро голема. Хранит личность и управляет материальным телом; без него тело не оживить."
+	icon_state = "adamantine_resonator"
+	organ_flags = ORGAN_VITAL | ORGAN_NO_SPOIL
+	ru_name = "одушевляющее ядро"
+	ru_name_capital = "Одушевляющее ядро"
+
+/datum/body_modification/organ_brain_golem
+	item_type = /obj/item/organ/brain/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/brain/golem,
+	)
+
+/obj/item/organ/eyes/golem
+	name = "mineral optical lattice"
+	desc = "Светочувствительная решётка голема. Повреждение кристаллов нарушает зрение, а извлечение лишает тело визуального восприятия."
+	organ_flags = ORGAN_NO_SPOIL
+	blink_animation = FALSE
+	ru_name = "минеральная зрительная решётка"
+	ru_name_capital = "Минеральная зрительная решётка"
+
+/datum/body_modification/organ_eyes_golem
+	item_type = /obj/item/organ/eyes/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/golem,
+		"modifications" = list(/datum/organ_modification/light_filter, /datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/ears/golem
+	name = "mineral acoustic lattice"
+	desc = "Чувствительная к колебаниям решётка голема. Позволяет слышать звуки; перегрузка и разрушение нарушают слух."
+	organ_flags = ORGAN_NO_SPOIL
+	ru_name = "минеральная слуховая решётка"
+	ru_name_capital = "Минеральная слуховая решётка"
+
+/datum/body_modification/organ_ears_golem
+	item_type = /obj/item/organ/ears/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/golem,
+		"modifications" = list(/datum/organ_modification/hearing, /datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/ears/bronze/golem
+	desc = "Бронзовые слуховые резонаторы голема. Устойчивы к громкому звуку, но собственный гонг всё ещё способен перегрузить их."
+	organ_flags = ORGAN_NO_SPOIL
+	ru_name = "бронзовые слуховые резонаторы"
+	ru_name_capital = "Бронзовые слуховые резонаторы"
+
+/datum/body_modification/organ_ears_bronze_golem
+	item_type = /obj/item/organ/ears/bronze/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/ears/bronze/golem,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/tongue/golem
+	name = "mineral articulator"
+	desc = "Подвижная минеральная структура, превращающая резонанс тела в разборчивую речь. Без неё голем теряет обычную артикуляцию."
+	icon_state = "adamantine_cords"
+	organ_flags = ORGAN_NO_SPOIL
+	ru_name = "минеральный артикулятор"
+	ru_name_capital = "Минеральный артикулятор"
+
+/datum/body_modification/organ_tongue_golem
+	item_type = /obj/item/organ/tongue/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/tongue/golem,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/tongue/abductor/golem
+	desc = "Минеральная коммуникационная матрица сплавного голема. Сохраняет настройку закрытого канала при извлечении и пересадке."
+	organ_flags = ORGAN_NO_SPOIL
+	ru_name = "сплавная коммуникационная матрица"
+	ru_name_capital = "Сплавная коммуникационная матрица"
+
+/datum/body_modification/organ_tongue_alloy_golem
+	item_type = /obj/item/organ/tongue/abductor/golem
+	organ_policy = list(
+		"base" = /obj/item/organ/tongue/abductor/golem,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
+
+/obj/item/organ/liver/golem
+	organ_flags = ORGAN_NO_SPOIL
+
+/obj/item/organ/stomach/golem
+	organ_flags = ORGAN_NO_SPOIL
 
 #undef GOLEM_STANDARD_TRAITS
 #undef GOLEM_CLOCKWORK_TRAITS

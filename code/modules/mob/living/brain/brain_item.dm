@@ -40,6 +40,18 @@
 /obj/item/organ/brain/remove_for_transformation()
 	return Remove(TRUE, TRUE)
 
+/obj/item/organ/brain/shrimp
+	name = "cerebral ganglia"
+	ru_name = "надглоточные ганглии"
+	ru_name_capital = "Надглоточные ганглии"
+	desc = "Парные нервные узлы креветки. Объединяют сигналы органов чувств и хранят личность; их извлечение оставляет тело без сознания."
+
+/datum/body_modification/organ_brain_shrimp
+	item_type = /obj/item/organ/brain/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/brain/shrimp,
+	)
+
 // Один физический носитель в черепе: сохраняет личность, травмы и предел прочности обычного мозга.
 /obj/item/organ/brain/bone_marrow
 	name = "awakened bone marrow"
@@ -58,7 +70,6 @@
 /obj/item/organ/brain/bone_marrow/Insert(mob/living/carbon/C, special = 0, no_id_transfer = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(.)
-		name = initial(name)
 		C.update_tint()
 		C.update_sight()
 
@@ -140,7 +151,7 @@
 		apply_changeling_effects()
 
 	if(is_changeling && !no_id_transfer)	//congrats, you're trapped in a body you don't control
-		name = "brain"
+		name = initial(name)
 		if(brainmob && !(C.stat == DEAD || (HAS_TRAIT(C, TRAIT_DEATHCOMA))))
 			to_chat(brainmob, "<span class = danger>You can't feel your body! You're still just a brain!</span>")
 		forceMove(C)
@@ -179,7 +190,7 @@
 			return FALSE
 		QDEL_NULL(brainmob)
 
-	name = "brain"
+	name = initial(name)
 	apply_neural_effects(C)
 
 	//Update the body's icon so it doesnt appear debrained anymore
@@ -361,7 +372,7 @@
 	// Установленный носитель может подготовить перенос до извлечения. После сигналов связь должна остаться прежней.
 	var/mob/living/carbon/expected_owner = owner
 	var/atom/expected_location = loc
-	name = "[L.name]'s brain"
+	name = "[L.name]'s [initial(name)]"
 	// Во время завершающего сигнала установки прежний внутренний моб уже пуст, но ещё существует.
 	// При немедленном извлечении возвращаем личность в него, сохраняя тот же физический мозг.
 	if(brainmob && (QDELETED(brainmob) || brainmob.loc != src || brainmob.mind || brainmob.key || brainmob.client))

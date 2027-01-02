@@ -918,8 +918,16 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 
 /datum/species/proc/on_body_life(mob/living/carbon/human/body, delta_time, times_fired)
 	SIGNAL_HANDLER
-	if(is_active_on(body) && body.stat != DEAD)
-		spec_life(body)
+	run_species_life(body)
+
+// Внешний вход проверяет тело до любого видового обработчика, включая не вызывающие родителя.
+/datum/species/proc/run_species_life(mob/living/carbon/human/body)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(!is_active_on(body) || body.stat == DEAD)
+		return FALSE
+	spec_life(body)
+	return is_active_on(body) && body.stat != DEAD
 
 /datum/species/proc/on_body_death(mob/living/carbon/human/body, gibbed)
 	SIGNAL_HANDLER
@@ -929,13 +937,49 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 /datum/species/proc/spec_life(mob/living/carbon/human/H)
 	if(flying_species) //turns off flight automatically if they can't.
 		HandleFlight(H)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
 	if(HAS_TRAIT(H, TRAIT_NOBREATH))
 		H.setOxyLoss(0)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
 		H.losebreath = 0
 
 		if(H.health < H.crit_threshold && !HAS_TRAIT(H, TRAIT_NOCRITDAMAGE))
-			if(!H.dispatch_life_function(COMSIG_CARBON_CRITICAL_DECLINE, 0, 0) && !HAS_TRAIT(H, TRAIT_RESTORATIVE_METABOLISM))
+			var/decline_handled = H.dispatch_life_function(COMSIG_CARBON_CRITICAL_DECLINE, 0, 0)
+			if(!is_active_on(H) || H.stat == DEAD)
+				return FALSE
+			if(!decline_handled && !HAS_TRAIT(H, TRAIT_RESTORATIVE_METABOLISM))
 				H.adjustBruteLoss(1)
+				return is_active_on(H) && H.stat != DEAD
+	return TRUE
+
+// Сохраняем отдельные пересчёты здоровья; следующий канал не трогает уже сменившее форму тело.
+/datum/species/proc/apply_species_regeneration(mob/living/carbon/body, brute = 0, burn = 0, toxin = 0, oxygen = 0, clone = 0)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/phase = BRUTE
+	while(is_active_on(body) && body.stat != DEAD)
+		switch(phase)
+			if(BRUTE)
+				if(brute || burn)
+					body.heal_overall_damage(brute, burn)
+				phase = TOX
+			if(TOX)
+				if(toxin)
+					body.adjustToxLoss(-toxin)
+				phase = OXY
+			if(OXY)
+				if(oxygen)
+					body.adjustOxyLoss(-oxygen)
+				phase = CLONE
+			if(CLONE)
+				if(clone)
+					body.adjustCloneLoss(-clone)
+				phase = null
+			else
+				return TRUE
+	return FALSE
 
 /datum/species/proc/spec_death(gibbed, mob/living/carbon/human/H)
 	if(H)

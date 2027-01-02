@@ -117,9 +117,9 @@ jobs:
           tools/bootstrap/python -m mapmerge2.dmm_test
           tools/bootstrap/python -m unittest tools.maplint.source.test_baseline
           tools/bootstrap/python -m unittest tools.test_linux_build tools.midi2piano.test_settings tools.test_python_bootstrap
-      - name: Test DreamDaemon exit handling
+      - name: Test build tools and DreamDaemon exit handling
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: node --test tools/ci/dm_test_exit.test.mjs tools/ci/dm_gc_report.test.mjs tools/life_bench/run.test.mjs
+        run: node --test tools/ci/build_temp.test.mjs tools/ci/dm_test_exit.test.mjs tools/ci/dm_gc_report.test.mjs tools/life_bench/run.test.mjs
       - name: Test webhook processor security
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |

@@ -65,7 +65,7 @@
 	chimera.SetParalyzed(5 MINUTES)
 	chimera.set_stat(UNCONSCIOUS)
 
-	form.spec_life(chimera)
+	form.run_species_life(chimera)
 	TEST_ASSERT(QDELETED(regen) && !chimera.GetComponent(/datum/component/chimera_regeneration) && isnull(timeleft(timer)), "После оживления реконструкция не отменилась.")
 	TEST_ASSERT(!chimera.IsParalyzed(), "Медицински оживлённая химера осталась парализована")
 	TEST_ASSERT(form.begin_regeneration(chimera), "После оживления способность не вернулась в готовое состояние.")
@@ -82,7 +82,7 @@
 	chimera.SetParalyzed(5 MINUTES)
 	chimera.set_stat(CONSCIOUS)
 
-	form.spec_life(chimera)
+	form.run_species_life(chimera)
 	TEST_ASSERT(QDELETED(regen) && !chimera.GetComponent(/datum/component/chimera_regeneration) && isnull(timeleft(timer)), "После выхода из критического состояния реконструкция не отменилась.")
 	TEST_ASSERT(!chimera.IsParalyzed(), "Вышедшая из крита химера осталась парализована")
 	TEST_ASSERT(form.begin_regeneration(chimera), "После выхода из критического состояния способность не вернулась в готовое состояние.")

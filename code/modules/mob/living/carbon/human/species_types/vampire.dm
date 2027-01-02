@@ -51,17 +51,10 @@
 
 /datum/species/vampire/spec_life(mob/living/carbon/human/body)
 	. = ..()
-	if(!is_active_on(body) || body.stat == DEAD)
-		return
+	if(!.)
+		return FALSE
 	if(istype(body.loc, /obj/structure/closet/crate/coffin))
-		body.heal_overall_damage(4, 4)
-		if(is_active_on(body))
-			body.adjustToxLoss(-4)
-		if(is_active_on(body))
-			body.adjustOxyLoss(-4)
-		if(is_active_on(body))
-			body.adjustCloneLoss(-4)
-		return
+		return apply_species_regeneration(body, brute = 4, burn = 4, toxin = 4, oxygen = 4, clone = 4)
 	if(body.blood_volume > 0.5)
 		body.blood_volume -= 0.5
 	else
