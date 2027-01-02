@@ -245,11 +245,15 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 		prefs.hearted = TRUE
 		sync_hearted_pref(prefs)
 		prefs.save_pref_var("hearted_until")
+	if(QDELETED(src))
+		return
 	var/notification = "Вас поблагодарили за прошлый раунд!"
 	to_chat(src, span_nicegreen(notification))
 	for(var/heart_message in heart_messages)
-		notification += "\n\nПослание: «[heart_message]»"
 		to_chat(src, span_nicegreen("Послание: «[html_encode(heart_message)]»"))
+	// Полные тексты остаются в чате: размер окна не зависит от числа и длины посланий.
+	if(length(heart_messages))
+		notification += "\n\nПосланий: [length(heart_messages)]. Прочитать их можно в чате."
 	// Зовётся из declare_completion: алерт не должен ждать ответа игрока.
 	tgui_alert_async(src, notification, "<3!", list("Лан"))
 
@@ -290,7 +294,9 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 					return
 				var/client/sender_client = client
 				var/recipient_ckey = heart_contender.client.ckey
-				var/heart_message = tgui_input_text(src, "Хочешь оставить короткое анонимное послание? До [HEART_MESSAGE_MAX_LENGTH] символов. Пустое поле или отмена — отправить сердечко без послания.", "Послание к сердечку", max_length = HEART_MESSAGE_MAX_LENGTH)
+				var/heart_message
+				if(!(client.prefs.muted & MUTE_OOC) && !jobban_isbanned(src, "OOC"))
+					heart_message = tgui_input_text(src, "Хочешь оставить короткое анонимное послание? До [HEART_MESSAGE_MAX_LENGTH] символов. Пустое поле или отмена — отправить сердечко без послания.", "Послание к сердечку", max_length = HEART_MESSAGE_MAX_LENGTH)
 				if(QDELETED(src) || !client || client != sender_client)
 					return
 				// За время ввода получатель мог сменить тело или выйти из игры.
@@ -321,6 +327,10 @@ GLOBAL_LIST_INIT(ooc_profile_effects, list(
 /mob/proc/receive_heart(mob/heart_sender, duration = 24 HOURS, instant = FALSE, heart_message)
 	if(!client)
 		return
+	// Проверяем санкции повторно после ввода и при прямых вызовах этого прока.
+	if(istext(heart_message) && length(heart_message))
+		if(QDELETED(heart_sender) || !heart_sender.client || (heart_sender.client.prefs.muted & MUTE_OOC) || jobban_isbanned(heart_sender, "OOC"))
+			heart_message = ""
 	if(istext(heart_message))
 		heart_message = strip_control_chars(copytext_char(heart_message, 1, HEART_MESSAGE_MAX_LENGTH + 1))
 		heart_message = trimtext(sanitize_simple(heart_message, list("\n" = " ", "\t" = " ", ascii2text(13) = " ")))
