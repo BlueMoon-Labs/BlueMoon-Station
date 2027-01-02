@@ -66,7 +66,7 @@
 	item_state = "incupen"
 	reagent_flags = NO_REACT
 	volume = 90
-	amount_per_transfer_from_this = 90
+	amount_per_transfer_from_this = 120
 	list_reagents = list(
 		/datum/reagent/fermi/penis_enlarger = 60,
 		/datum/reagent/fermi/testicle_enlarger = 30,
