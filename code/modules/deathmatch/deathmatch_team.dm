@@ -385,7 +385,6 @@ GLOBAL_VAR_INIT(tdm_radio_next_frequency, 1501)
 		end_lobby(reason = "the first round could not be started")
 		return FALSE
 
-	announce_start()
 	addtimer(CALLBACK(src, PROC_REF(on_time_up)), game_time)
 	log_game("Deathmatch: [to_string()] started on [arena.to_string()].")
 	return TRUE

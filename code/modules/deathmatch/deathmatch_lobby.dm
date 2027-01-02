@@ -276,7 +276,6 @@
 			return FALSE
 		remove_player(player, "Your avatar could not be built.")
 
-	announce_start()
 	addtimer(CALLBACK(src, PROC_REF(on_time_up)), game_time)
 	log_game("Deathmatch: [to_string()] started on [arena.to_string()].")
 	return TRUE
@@ -793,10 +792,6 @@
 		if(!istype(M, /mob/dead))
 			continue
 		to_chat(M, "<span class='announcement'>[message]</span>")
-
-/// The game actually starting, as opposed to the lobby opening.
-/datum/deathmatch_lobby/proc/announce_start()
-	priority_announce("[template.display_name] has begun with [player_count()] player(s)!", "Deathmatch")
 
 /// A player's name for a public chat message: their picked character name or a
 /// marker. Ckeys are deliberately never broadcast here; a dead or disconnected
