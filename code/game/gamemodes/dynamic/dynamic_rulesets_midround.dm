@@ -664,6 +664,10 @@
 	return ..()
 
 /datum/dynamic_ruleset/midround/wizard/execute()
+	prune_stale_living_players()
+	if(!length(living_players))
+		execution_failure_reason = "кандидаты на роль волшебника выбыли перед выдачей роли"
+		return FALSE
 	var/mob/M = pick_n_take(living_players)
 	assigned += M.mind // mind, не моб: по assigned директор считает вклад в intensity
 	var/datum/antagonist/wizard/on_station/wiz = new

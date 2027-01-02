@@ -74,7 +74,9 @@
 	rule.mode = test_mode
 	var/datum/dynamic_ruleset/midround/crew_conversion/heretic/heretic_rule = allocate(/datum/dynamic_ruleset/midround/crew_conversion/heretic)
 	var/datum/dynamic_ruleset/midround/autotraitor/traitor_rule = allocate(/datum/dynamic_ruleset/midround/autotraitor)
+	var/datum/dynamic_ruleset/midround/wizard/wizard_rule = allocate(/datum/dynamic_ruleset/midround/wizard)
 	candidate.mock_client.prefs.set_antag_preference_for_stage(ROLE_TRAITOR, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
+	candidate.mock_client.prefs.set_antag_preference_for_stage(ROLE_WIZARD, ANTAG_STAGE_MIDROUND, ANTAG_PRIORITY_HIGH)
 	var/area/candidate_area = get_area(candidate)
 	var/saved_area_flags = candidate_area.area_flags
 	var/saved_role = candidate.mind.assigned_role
@@ -82,6 +84,9 @@
 	for(var/scenario in list(TRAIT_TEMPORARY_BODY, TRAIT_MIND_TEMPORARILY_GONE, VIRTUAL_AREA))
 		rule.trim_candidates()
 		var/picked_before = candidate in rule.living_players
+		wizard_rule.living_players = list(candidate)
+		wizard_rule.prune_stale_living_players()
+		var/wizard_candidate_before = candidate in wizard_rule.living_players
 		if(scenario == VIRTUAL_AREA)
 			candidate_area.area_flags |= VIRTUAL_AREA
 			candidate.mind.assigned_role = "Virtual Beach Bum"
@@ -92,6 +97,7 @@
 		var/pruned_inside
 		var/converted_inside
 		var/traitor_granted
+		var/wizard_granted
 		try
 			rule.trim_candidates()
 			picked_inside = candidate in rule.living_players
@@ -101,6 +107,8 @@
 			converted_inside = heretic_rule.can_convert(candidate)
 			traitor_rule.living_players = list(candidate)
 			traitor_granted = traitor_rule.execute()
+			wizard_rule.living_players = list(candidate)
+			wizard_granted = wizard_rule.execute()
 		catch(var/exception/error)
 			candidate_area.area_flags = saved_area_flags
 			candidate.mind.assigned_role = saved_role
@@ -121,10 +129,14 @@
 		var/converted_after = heretic_rule.can_convert(candidate)
 
 		TEST_ASSERT(picked_before, "[scenario]: до входа в битран игрок участвует в отборе")
+		TEST_ASSERT(wizard_candidate_before, "[scenario]: до входа в битран игрок подходит для выдачи волшебника")
 		TEST_ASSERT(!picked_inside, "[scenario]: битран исключён из первичного отбора")
 		TEST_ASSERT(!pruned_inside, "[scenario]: повторная проверка исключает битран, даже если игрок вошёл после отбора")
 		TEST_ASSERT(!converted_inside, "[scenario]: битран не подходит для пробуждения еретика")
 		TEST_ASSERT(!traitor_granted, "[scenario]: отложенная выдача предателя отменяется")
+		TEST_ASSERT(!wizard_granted, "[scenario]: выдача волшебника отменяется, если игрок вошёл в битран за время опроса")
+		TEST_ASSERT(!length(wizard_rule.assigned), "[scenario]: выбывший кандидат не учитывается как выданный волшебник")
+		TEST_ASSERT_NULL(wizard_rule.wizard, "[scenario]: отменённая выдача не сохраняет разум волшебника")
 		TEST_ASSERT_NULL(candidate.mind.special_role, "[scenario]: станционная антаг-роль не выдана")
 		TEST_ASSERT(picked_after && pruned_after && converted_after, "[scenario]: после выхода из битрана игрок снова участвует в отборе")
 	candidate.mock_client = null
