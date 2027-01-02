@@ -127,6 +127,66 @@
 	TEST_ASSERT_EQUAL(prefs.features["insect_fluff_color"], "112233", "Старый цвет пуха изменился")
 	TEST_ASSERT_EQUAL(prefs.features["insect_markings_color"], "112233", "Старый цвет отметин изменился")
 
+// Матричный мех использует те же цвета, которые редактируются в настройках шеи.
+/datum/unit_test/insect_fluff_matrix_colors/Run()
+	var/datum/preferences/prefs = allocate(/datum/preferences)
+	var/datum/character_setup/setup = allocate(/datum/character_setup, prefs)
+	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human)
+	human.set_species(/datum/species/mammal)
+	// Первые коэффициенты красного, зелёного и синего каналов в матрице оверлея.
+	var/list/styles = list(
+		"Neckfluff (Acradors 1)" = list("primary" = 1),
+		"Neckfluff (Acradors 2)" = list("primary" = 1),
+		"Neckfluff (Acradors 3)" = list("primary" = 1),
+		"Neckfluff (Acradors 4)" = list("primary" = 1),
+		"Neckfluff (Acradors 5)" = list("primary" = 1),
+		"Neckfluff (Acradors 6)" = list("primary" = 1),
+		"Hyena" = list("primary" = 1, "tertiary" = 9),
+		"Hyena (Stripes)" = list("primary" = 1, "tertiary" = 9),
+		"Soft" = list("primary" = 1, "tertiary" = 9),
+		"Flat" = list("primary" = 1, "tertiary" = 9),
+		"Renamon" = list("secondary" = 5),
+		"Mantis" = list("primary" = 1, "secondary" = 5),
+	)
+	for(var/scheme in list(OLD_CHARACTER_COLORING, ADVANCED_CHARACTER_COLORING))
+		var/advanced = scheme == ADVANCED_CHARACTER_COLORING
+		prefs.features["color_scheme"] = scheme
+		prefs.features["mcolor"] = "112233"
+		prefs.features["mcolor2"] = "445566"
+		prefs.features["mcolor3"] = "778899"
+		prefs.features["insect_fluff_color"] = "FF9933"
+		prefs.features["insect_fluff_primary"] = "33AAFF"
+		prefs.features["insect_fluff_secondary"] = "99FF33"
+		prefs.features["insect_fluff_tertiary"] = "FF33AA"
+		for(var/style in styles)
+			var/datum/sprite_accessory/accessory = GLOB.insect_fluffs_list[style]
+			TEST_ASSERT_NOTNULL(accessory, "Нет аксессуара [style]")
+			prefs.features["insect_fluff"] = style
+			var/list/channels = styles[style]
+			var/list/rows = setup.mutant_part_colors("insect_fluff")
+			TEST_ASSERT_EQUAL(length(rows), advanced ? length(channels) : 1, "Неверное число цветов у [style] в режиме [scheme]")
+			human.dna.features = prefs.features.Copy()
+			human.dna.species.mutant_bodyparts["insect_fluff"] = style
+			human.update_mutant_bodyparts()
+			var/mutable_appearance/fluff_overlay
+			for(var/mutable_appearance/overlay as anything in human.overlays_standing[BODY_FRONT_LAYER])
+				if(overlay.icon_state == "m_insect_fluff_[accessory.icon_state]_FRONT")
+					fluff_overlay = overlay
+					break
+			TEST_ASSERT_NOTNULL(fluff_overlay, "Не отрисован [style]")
+			TEST_ASSERT(islist(fluff_overlay.color), "У [style] отсутствует матрица цвета")
+			var/list/matrix_color = fluff_overlay.color
+			var/row_index = 0
+			for(var/channel in channels)
+				row_index++
+				var/key = advanced ? "insect_fluff_[channel]" : "insect_fluff_color"
+				var/list/row = rows[advanced ? row_index : 1]
+				TEST_ASSERT_EQUAL(row["key"], key, "Редактор меняет неверный цвет у [style]")
+				var/list/expected_rgb = rgb2num("#[prefs.features[key]]")
+				var/offset = channels[channel]
+				for(var/component in 1 to 3)
+					TEST_ASSERT_EQUAL(matrix_color[offset + component - 1], expected_rgb[component] / 255, "Цвет [channel] у [style] не совпадает с настройкой в режиме [scheme]")
+
 /// Часы выдают действия только из доступных слотов, включая смену привязок.
 /datum/unit_test/clockwork_slab_storage_actions/Run()
 	var/mob/living/carbon/human/holder = allocate(/mob/living/carbon/human)
