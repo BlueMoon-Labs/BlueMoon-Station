@@ -122,16 +122,16 @@
 	lose_text = "<span class='warning'>Вы больше не чувствуете себя идеально здоровым.</span>"
 
 /datum/brain_trauma/mild/healthy/on_gain()
-	owner.set_screwyhud(SCREWYHUD_HEALTHY)
+	owner.set_screwyhud(SCREWYHUD_HEALTHY, src)
 	..()
 
 /datum/brain_trauma/mild/healthy/on_life()
-	owner.set_screwyhud(SCREWYHUD_HEALTHY) //just in case of hallucinations
+	owner.set_screwyhud(SCREWYHUD_HEALTHY, src)
 	owner.adjustStaminaLoss(-5) //no pain, no fatigue
 	..()
 
 /datum/brain_trauma/mild/healthy/on_lose()
-	owner.set_screwyhud(SCREWYHUD_NONE)
+	owner.set_screwyhud(SCREWYHUD_NONE, src)
 	..()
 
 /datum/brain_trauma/mild/muscle_weakness

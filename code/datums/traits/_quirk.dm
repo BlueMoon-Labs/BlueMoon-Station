@@ -32,6 +32,12 @@
 	var/list/mail_goodies = list()
 	// Отвечает за то не пишется-ли данный квирк на медсканерах и худах (FALSE = пишется)
 	var/flavor_quirk = FALSE
+	// Основной слот → тип дополнительного органа. Работу в теле выполняет сам орган.
+	var/list/organ_grants
+	// Старые типы остаются доступны администраторам, но больше не предлагаются в редакторе.
+	var/character_setup_available = TRUE
+	// Условие для эффектов конкретного тела. Сам квирк сохраняется при потере признака.
+	var/body_effect_trait
 
 /datum/quirk/New(mob/living/quirk_mob, spawn_effects, give_spawn_items = TRUE)
 	if(!quirk_mob || (human_only && !ishuman(quirk_mob)) || quirk_mob.has_quirk(type))
@@ -47,6 +53,9 @@
 		ADD_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
 	if(processing_quirk)
 		START_PROCESSING(SSquirks, src)
+	if(length(organ_grants))
+		SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
+	bind_body(quirk_holder)
 	add()
 	if(spawn_effects)
 		if(on_spawn_immediate)
@@ -62,20 +71,75 @@
 		if(lose_text)
 			to_chat(quirk_holder, lose_text)
 		quirk_holder.roundstart_quirks -= src
+		if(length(organ_grants))
+			SEND_SIGNAL(quirk_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED)
 		if(mob_trait)
 			REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
+		unbind_body(quirk_holder)
 		remove()
 	SSquirks.quirk_objects -= src
 	return ..()
 
-/datum/quirk/proc/transfer_mob(mob/living/to_mob)
+/datum/quirk/proc/transfer_mob(mob/living/to_mob, defer_organs = FALSE)
+	if(to_mob == quirk_holder)
+		return
+	var/mob/living/previous_holder = quirk_holder
 	quirk_holder.roundstart_quirks -= src
 	to_mob.roundstart_quirks += src
 	if(mob_trait)
 		REMOVE_TRAIT(quirk_holder, mob_trait, ROUNDSTART_TRAIT)
 		ADD_TRAIT(to_mob, mob_trait, ROUNDSTART_TRAIT)
+	unbind_body(previous_holder)
 	quirk_holder = to_mob
+	if(length(organ_grants) && !defer_organs)
+		transfer_quirk_organs(previous_holder, to_mob)
+	bind_body(quirk_holder)
 	on_transfer()
+
+// Смена владельца не повторяет разовую выдачу из add() и on_spawn().
+/datum/quirk/proc/bind_body(mob/living/body)
+	if(QDELETED(src) || QDELETED(body) || body != quirk_holder)
+		return
+	if(body_effect_trait)
+		RegisterSignal(body, SIGNAL_TRAIT(body_effect_trait), PROC_REF(on_body_trait_changed))
+		if(!HAS_TRAIT(body, body_effect_trait))
+			return
+	on_body_gain(body)
+
+/datum/quirk/proc/unbind_body(mob/living/body)
+	if(body_effect_trait)
+		UnregisterSignal(body, SIGNAL_TRAIT(body_effect_trait))
+	on_body_loss(body)
+
+/datum/quirk/proc/on_body_trait_changed(mob/living/body)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || body != quirk_holder)
+		return
+	if(HAS_TRAIT(body, body_effect_trait))
+		on_body_gain(body)
+	else
+		on_body_loss(body)
+
+/datum/quirk/proc/on_body_gain(mob/living/body)
+
+/datum/quirk/proc/on_body_loss(mob/living/body)
+
+// Переносим орган только после ухода последнего источника. Новое тело может отклонить установку.
+/proc/transfer_quirk_organs(mob/living/previous_holder, mob/living/new_holder)
+	var/list/transferred_organs = list()
+	if(!QDELETED(previous_holder))
+		SEND_SIGNAL(previous_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED, null, transferred_organs)
+	if(!QDELETED(new_holder))
+		SEND_SIGNAL(new_holder, COMSIG_CARBON_QUIRK_ORGANS_CHANGED, transferred_organs)
+	for(var/slot in transferred_organs)
+		var/obj/item/organ/unused = transferred_organs[slot]
+		if(!QDELETED(unused))
+			unused.discard_unclaimed()
+
+// Условия выдачи проверяются также при переносе и при смене схемы тела.
+/datum/quirk/proc/can_grant_organs(mob/living/carbon/body)
+	SHOULD_NOT_SLEEP(TRUE)
+	return TRUE
 
 /datum/quirk/proc/add() //special "on add" effects
 /datum/quirk/proc/on_spawn() //these should only trigger when the character is being created for the first time, i.e. roundstart/latejoin
@@ -123,9 +187,16 @@
 //BLUEMOON CHANGE END
 
 /mob/living/proc/transfer_trait_datums(mob/living/to_mob)
-	for(var/V in roundstart_quirks)
-		var/datum/quirk/T = V
-		T.transfer_mob(to_mob)
+	if(to_mob == src || QDELETED(to_mob))
+		return
+	// Несколько квирков могут запрашивать один орган. Сверяем обе схемы один раз за перенос.
+	var/transfer_organs = FALSE
+	for(var/datum/quirk/quirk as anything in roundstart_quirks)
+		if(length(quirk.organ_grants))
+			transfer_organs = TRUE
+		quirk.transfer_mob(to_mob, TRUE)
+	if(transfer_organs)
+		transfer_quirk_organs(src, to_mob)
 
 /*
 

@@ -869,9 +869,11 @@
 *	Unless you are doing something very specific, these are the ones you want to use.
 */
 
-/// Gets or creates the relevant language holder. For mindless atoms, gets the local one. For atom with mind, gets the mind one.
-/atom/movable/proc/get_language_holder(get_minds = TRUE)
+// Возвращает хранилище языков; при create = FALSE отсутствие хранилища не создаёт его заново.
+/atom/movable/proc/get_language_holder(get_minds = TRUE, create = TRUE)
 	RETURN_TYPE(/datum/language_holder)
+	if(!language_holder && !create)
+		return null
 	if(QDELING(src))
 		// Destroy() can still hand its holder on (a bot ejecting its pAI moves the mind languages).
 		if(language_holder)
@@ -882,6 +884,21 @@
 	if(!language_holder)
 		language_holder = new initial_language_holder(src)
 	return language_holder
+
+// Меняем хранилище один раз, до уведомления подписчиков о получении вида.
+/atom/movable/proc/replace_species_languages(datum/species/form)
+	var/datum/language_holder/previous = language_holder
+	var/holder_type = form.species_language_holder
+	var/datum/language_holder/replacement = new holder_type(src)
+	if(!form.is_active_on(src) || language_holder != previous)
+		qdel(replacement)
+		return FALSE
+	replacement.mark_species_sources()
+	if(!QDELETED(previous))
+		replacement.copy_independent_languages(previous)
+	language_holder = replacement
+	qdel(previous)
+	return TRUE
 
 /// Grants the supplied language and sets omnitongue true.
 /atom/movable/proc/grant_language(language, language_flags = ALL, source = LANGUAGE_ATOM)

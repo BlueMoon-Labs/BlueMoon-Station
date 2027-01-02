@@ -492,14 +492,16 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /// Ядро возврата в тело. Вербы проверяют входные условия, здесь только сам перенос.
 /mob/dead/observer/proc/do_reenter_corpse()
-	// После transfer_ckey() Logout() призрака ставит spawn(0) qdel(src), который успевает
-	// сработать до возврата сюда: Destroy() зануляет mind. Поэтому тело кешируем заранее,
-	// tgui переносим до переноса ключа (как в tg), а src после переноса не трогаем.
-	var/mob/living/body = mind.current
-	SStgui.on_transfer(src, body) // Transfer NanoUIs.
-	transfer_ckey(body, FALSE)
+	// Logout может удалить призрака до возврата из transfer_ckey.
+	var/mob/living/body = mind?.current
+	var/old_key = key
+	if(QDELETED(body) || !old_key || body.mind != mind || (body.key && body.key[1] != "@"))
+		return FALSE
+	if(!transfer_ckey(body, FALSE, transfer_ui = TRUE) && (QDELETED(body) || body.key != old_key))
+		return FALSE
 	body.client?.init_verbs()
-	qdel(src) // Remove observer from dead_mob_list and all HUDs - prevents GC failures; no-op, если Logout уже удалил призрака
+	if(!QDELETED(src))
+		qdel(src)
 	return TRUE
 
 /mob/dead/observer/verb/stay_dead()

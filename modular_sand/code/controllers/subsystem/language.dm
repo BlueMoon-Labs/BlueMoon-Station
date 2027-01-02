@@ -7,10 +7,13 @@
 		var/list/invalid_languages
 		if(!length(languages))
 			return
+		// Для гост-ролей и временной замены вида учитываем тело, которому выдаём язык.
+		var/datum/dna/body_dna = user.has_dna()
+		var/datum/species/body_species = body_dna?.species || client.prefs.pref_species
 		for(var/language in languages)
 			var/datum/language/language_datum = LAZYACCESS(SSlanguage.languages_by_name, language)
 			if(language_datum)
-				if(!language_datum.restricted || (language_datum.name in client.prefs.pref_species.languagewhitelist))
+				if(!language_datum.restricted || (language_datum.name in body_species.languagewhitelist))
 					user.grant_language(language_datum.type)
 					LAZYADD(valid_languages, language)
 				else

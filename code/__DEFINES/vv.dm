@@ -82,6 +82,9 @@
 #define VV_HK_FIND_CLIENT_REFS "findclientrefs"
 #define VV_HK_REFCOUNT_MONITOR "refcountmonitor"
 
+// /datum/physiology
+#define VV_HK_PHYSIOLOGY_SOURCES "physiology_sources"
+
 // /datum/gas_mixture
 #define VV_HK_SET_MOLES "set_moles"
 #define VV_HK_EMPTY "empty"
@@ -121,6 +124,7 @@
 #define VV_HK_MAKE_AI "aiify"
 #define VV_HK_MODIFY_BODYPART "mod_bodypart"
 #define VV_HK_MODIFY_ORGANS "organs_modify"
+#define VV_HK_ANATOMY_SOCKETS "anatomy_sockets"
 #define VV_HK_HALLUCINATION "force_hallucinate"
 #define VV_HK_MARTIAL_ART "give_martial_art"
 #define VV_HK_GIVE_TRAUMA "give_trauma"

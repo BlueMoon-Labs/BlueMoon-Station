@@ -1,53 +1,51 @@
-//Zombies + Cumplus Fix\\
-
 /datum/quirk/undead
 	name = "Не-мёртвый"
 	desc = "Ваше тело, будь то аномальное или просто отказывающееся умирать, действительно стало нежитью. Из-за этого вы испытываете сильный голод."
 	value = 2
 	mob_trait = TRAIT_UNDEAD
-	processing_quirk = TRUE
-	// Note: The Undead cannot take advantage of healing viruses and genetic mutations, since they have no DNA.
-	var/list/zperks = list(
-		TRAIT_STABLEHEART, TRAIT_EASYDISMEMBER,
-		TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
-		TRAIT_FAKEDEATH, TRAIT_NOSOFTCRIT,
-		TRAIT_NOPULSE, TRAIT_NOBREATH
-		)
+	organ_grants = list(ORGAN_SLOT_UNDEAD_GLAND = /obj/item/organ/accessory/periodic/undead)
 
-/datum/quirk/undead/add()
-	. = ..()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(H.mob_biotypes == MOB_ROBOTIC)
-		return FALSE //Lol, lmao, even
-	H.mob_biotypes |= MOB_UNDEAD
-	for(var/A = 1, A <= zperks.len, A++)
-		ADD_TRAIT(H, zperks[A], ROUNDSTART_TRAIT)
-	if(H.physiology)
-		H.physiology.hunger_mod *= 1.8
-		H.physiology.thirst_mod *= 1.8
+/datum/quirk/undead/can_grant_organs(mob/living/carbon/body)
+	// Смешанные биотипы и раньше могли получить этот квирк.
+	return body.mob_biotypes != MOB_ROBOTIC
 
-/datum/quirk/undead/remove()
+/obj/item/organ/accessory/periodic/undead
+	name = "necrotic gland"
+	desc = "Поддерживает в теле признаки нежити и усиливает голод и жажду."
+	icon_state = "blacktumor"
+	slot = ORGAN_SLOT_UNDEAD_GLAND
+	granted_traits = list(
+		TRAIT_STABLEHEART, TRAIT_EASYDISMEMBER, TRAIT_VIRUSIMMUNE, TRAIT_RADIMMUNE,
+		TRAIT_FAKEDEATH, TRAIT_NOSOFTCRIT, TRAIT_NOPULSE, TRAIT_NOBREATH,
+	)
+	hunger_multiplier = 1.8
+	thirst_multiplier = 1.8
+	var/added_biotype = FALSE
+
+/obj/item/organ/accessory/periodic/undead/apply_effects(mob/living/carbon/body)
 	. = ..()
-	var/mob/living/carbon/human/H = quirk_holder
-	// BLUEMOON EDIT START - sanity check
-	if(!H)
+	if(!effects_applied || QDELETED(src) || owner != body)
 		return
-	// BLUEMOON EDIT END
-	H.mob_biotypes &= ~MOB_UNDEAD // Забытая тильда приведёт к тому, что игра инвертирует побитовую маску, сделав моба всеми биотипами, кроме undead
-	for(var/A = 1, A <= zperks.len, A++)
-		REMOVE_TRAIT(H, zperks[A], ROUNDSTART_TRAIT)
-	if(H.physiology)
-		H.physiology.hunger_mod /= 1.8
-		H.physiology.thirst_mod /= 1.8
-	// BLUEMOON ADD START - возвращаем обычный HUD здоровья, иначе после снятия квирка
-	// (например, ядром гиврлорда) персонаж до конца раунда видит себя полностью здоровым
-	if(H.hal_screwyhud == SCREWYHUD_HEALTHY)
-		H.set_screwyhud(SCREWYHUD_NONE)
-	// BLUEMOON ADD END
+	RegisterSignal(body, COMSIG_SPECIES_GAIN, PROC_REF(restore_biotype))
+	restore_biotype(body, body.dna?.species)
 
-/datum/quirk/undead/on_process()
-	. = ..()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(!H)
+/obj/item/organ/accessory/periodic/undead/proc/restore_biotype(mob/living/carbon/body, datum/species/form)
+	SIGNAL_HANDLER
+	if(owner != body || !effects_applied || QDELETED(body) || body.dna?.species != form)
 		return
-	H.set_screwyhud(SCREWYHUD_HEALTHY)
+	if(form?.inherent_biotypes & MOB_UNDEAD)
+		added_biotype = FALSE
+	else if(!(body.mob_biotypes & MOB_UNDEAD))
+		body.mob_biotypes |= MOB_UNDEAD
+		added_biotype = TRUE
+
+/obj/item/organ/accessory/periodic/undead/remove_effects(mob/living/carbon/body)
+	UnregisterSignal(body, COMSIG_SPECIES_GAIN)
+	if(added_biotype && !(body.dna?.species?.inherent_biotypes & MOB_UNDEAD))
+		body.mob_biotypes &= ~MOB_UNDEAD
+	added_biotype = FALSE
+	body.set_screwyhud(SCREWYHUD_NONE, src)
+	return ..()
+
+/obj/item/organ/accessory/periodic/undead/process_body(mob/living/carbon/body)
+	body.set_screwyhud(SCREWYHUD_HEALTHY, src)

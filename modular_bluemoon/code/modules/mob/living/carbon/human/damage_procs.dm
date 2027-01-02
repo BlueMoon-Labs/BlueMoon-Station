@@ -14,9 +14,8 @@
 		if(HAS_TRAIT(src, TRAIT_NOBREATH))
 			return
 		if(stat == CONSCIOUS)
-			// Oxy damage is not impressive, usually doesn't even exceeds 5. By default we need 300 lust to cum, futhermore lust constantly decreases.
-			// So we add fat multiplier to make it noticeable.
-			handle_post_sex(amount*5)
+			// Реакция может ожидать ввода. Не задерживаем обработчики урона и сигналов тела.
+			INVOKE_ASYNC(src, PROC_REF(handle_post_sex), amount * 5)
 		else // proc/handle_post_sex() won't work here if mob is not CONSCIOUS
 			add_lust(amount*5)
 			if(get_lust() >= get_climax_threshold()) // BLUEMOON EDIT

@@ -219,6 +219,9 @@
 	return return_yield
 
 
+/obj/item/seeds/proc/harvest_icon_state(obj/machinery/hydroponics/tray)
+	return icon_harvest || "[icon_grow][growthstages]"
+
 /obj/item/seeds/proc/harvest(mob/user)
 	///Reference to the tray/soil the seeds are planted in.
 	var/obj/machinery/hydroponics/parent = loc //for ease of access

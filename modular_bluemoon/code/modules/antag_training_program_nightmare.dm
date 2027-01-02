@@ -225,7 +225,7 @@
 /datum/antagonist/nightmare/training/proc/become_nightmare(mob/living/carbon/human/body)
 	body.delete_equipment()
 	var/datum/species/shadow/nightmare/form = new
-	form.mutant_organs = list(/obj/item/organ/heart/nightmare/training)
+	form.set_organ_socket(ORGAN_SLOT_HEART, new /datum/organ_socket/organ(/obj/item/organ/heart/nightmare/training))
 	body.set_species(form)
 	var/datum/action/cooldown/nightmare/darkness/darkness = locate() in body.actions
 	if(darkness)

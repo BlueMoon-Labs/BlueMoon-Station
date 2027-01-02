@@ -115,7 +115,7 @@
 			heretic_fizzle_fx(user)
 		return FALSE
 
-/obj/item/implant/mindshield/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/mindshield/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	if(!istype(target) || !(IS_HERETIC(target) || IS_HERETIC_MONSTER(target)))
 		return ..()
 	if(user == target)
@@ -123,7 +123,9 @@
 		return FALSE
 	if(user)
 		target.visible_message(span_warning("Имплант не приживается: под кожей [target] что-то бьётся против щита разума."), span_userdanger("Щит разума пытается сомкнуться над вашим сознанием, и Мансус сопротивляется!"))
-		if(!do_after(user, HERETIC_MINDSHIELD_RESIST_TIME, target = target) || QDELETED(src) || QDELETED(target))
+		var/atom/origin = loc
+		var/datum/limb_mount/plan = limb_mount
+		if(!do_after(user, HERETIC_MINDSHIELD_RESIST_TIME, target = target) || QDELETED(src) || QDELETED(target) || QDELETED(user) || loc != origin || imp_in || limb_mount != plan || (plan && !plan.matches(target)))
 			return FALSE
 	. = ..()
 	if(!. || silent)

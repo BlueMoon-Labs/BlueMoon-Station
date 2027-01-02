@@ -102,7 +102,7 @@
 	var/icon/custom_holoform_icon
 
 /mob/living/silicon/pai/Destroy()
-	UnregisterSignal(src, COMSIG_PROCESS_BORGCHARGER_OCCUPANT)
+	UnregisterSignal(src, list(COMSIG_LIVING_POWER_CAPABILITIES, COMSIG_PROCESS_BORGCHARGER_OCCUPANT))
 	QDEL_NULL(signaler)
 	QDEL_NULL(pda)
 	QDEL_NULL(internal_instrument)
@@ -160,6 +160,7 @@
 
 	. = ..()
 
+	RegisterSignal(src, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_station_power_query))
 	RegisterSignal(src, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, PROC_REF(on_recharge))
 
 	var/datum/action/innate/pai/software/SW = new

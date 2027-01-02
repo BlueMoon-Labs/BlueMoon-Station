@@ -42,17 +42,14 @@
 /datum/antag_training_program/creature/xeno/refill(mob/living/carbon/alien/body)
 	body.revive(full_heal = TRUE, admin_revive = TRUE)
 	fill_plasma(body)
-	var/obj/item/organ/alien/hivenode/node = body.getorgan(/obj/item/organ/alien/hivenode)
-	if(node?.recent_queen_death)
-		node.recent_queen_death = 0
-		body.clear_alert("alien_noqueen")
+	if(!QDELETED(body))
+		SEND_SIGNAL(body, COMSIG_CARBON_HIVE_RECOVERY)
 
 /datum/antag_training_program/creature/xeno/proc/fill_plasma(mob/living/carbon/alien/body)
-	var/obj/item/organ/alien/plasmavessel/vessel = body.getorgan(/obj/item/organ/alien/plasmavessel)
-	if(!vessel)
+	var/datum/body_store/plasma/storage = body.plasma_storage()
+	if(!storage || !storage.adjust(body, storage.capacity))
 		return 0
-	body.adjustPlasma(vessel.max_plasma)
-	return vessel.max_plasma
+	return storage.capacity
 
 /datum/antag_training_program/creature/xeno/handle_choice(datum/antag_training_session/session, mob/living/user, option)
 	if(..())
@@ -208,7 +205,7 @@
 
 /datum/antag_training_exercise/drill/xeno_hive/setup(datum/antag_training_session/session)
 	var/mob/living/carbon/alien/body = session.current_body
-	if(!isalien(body) || !body.getorgan(/obj/item/organ/alien/resinspinner))
+	if(!isalien(body) || !(SEND_SIGNAL(body, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_SPIN_RESIN))
 		return "траву и смолу выделяют дрон, преторианец и королева - смените касту в «Моей роли»"
 	// Цель и эмбрион в ней.
 	if(!session.arena.has_target_room(2, session))

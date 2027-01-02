@@ -47,7 +47,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 	RegisterSignal(parent, COMSIG_ITEM_ATTACK_SELF, PROC_REF(interact))
 	if(istype(parent, /obj/item/implant))
 		RegisterSignal(parent, COMSIG_IMPLANT_ACTIVATED, PROC_REF(implant_activation))
-		RegisterSignal(parent, COMSIG_IMPLANT_IMPLANTING, PROC_REF(implanting))
+		RegisterSignal(parent, COMSIG_IMPLANT_INSTALLED, PROC_REF(implanting))
+		RegisterSignal(parent, COMSIG_IMPLANT_MERGED, PROC_REF(merge_implant))
 		RegisterSignal(parent, COMSIG_IMPLANT_OTHER, PROC_REF(old_implant))
 		RegisterSignal(parent, COMSIG_IMPLANT_EXISTING_UPLINK, PROC_REF(new_implant))
 	else if(istype(parent, /obj/item/modular_computer/pda))
@@ -385,7 +386,9 @@ GLOBAL_LIST_EMPTY(uplinks)
 	SIGNAL_HANDLER
 
 	var/mob/user = arguments[2]
-	owner = user?.key
+	if(!user)
+		return
+	owner = user.key
 	if(owner && !purchase_log)
 		LAZYINITLIST(GLOB.uplink_purchase_logs_by_key)
 		if(GLOB.uplink_purchase_logs_by_key[owner])
@@ -402,8 +405,13 @@ GLOBAL_LIST_EMPTY(uplinks)
 /datum/component/uplink/proc/new_implant(datum/source, datum/component/uplink/uplink)
 	SIGNAL_HANDLER
 
-	uplink.telecrystals += telecrystals
 	return COMPONENT_DELETE_NEW_IMPLANT
+
+/datum/component/uplink/proc/merge_implant(datum/source, obj/item/implant/receiver)
+	SIGNAL_HANDLER
+	var/datum/component/uplink/uplink = receiver.GetComponent(/datum/component/uplink)
+	if(uplink)
+		uplink.telecrystals += telecrystals
 
 // PDA signal responses
 

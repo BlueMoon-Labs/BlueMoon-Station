@@ -397,68 +397,37 @@
 				to_chat(src, "<span class='notice'>Вы чувствуете, как ваше сердце забилось вновь!</span>")
 	electrocution_animation(40)
 
+// Один импульс проходит через органы, питание и фактически установленные протезы.
+/datum/emp_exposure
+	var/multiplier = 1
+	var/stun_per_limb = TRUE
+	var/overload_message = "Вы ощущаете острую боль от перегрузки вашей роботизированной конечности."
+
 /mob/living/carbon/human/emp_act(severity)
 	. = ..()
-	if(. & EMP_PROTECT_CONTENTS)
+	if(QDELETED(src) || (. & EMP_PROTECT_CONTENTS))
 		return
-	dna.species.spec_emp_act(src, severity)
+	SEND_SIGNAL(src, COMSIG_CARBON_POST_ORGAN_EMP, severity)
+	if(QDELETED(src))
+		return
+	var/datum/emp_exposure/exposure = new
+	SEND_SIGNAL(src, COMSIG_CARBON_EMP_EXPOSURE, severity, exposure)
+	var/limb_severity = severity * 0.5 * exposure.multiplier
+	if(!QDELETED(src))
+		SEND_SIGNAL(src, COMSIG_CARBON_POWER_EMP, limb_severity)
+	if(!QDELETED(src))
+		SEND_SIGNAL(src, COMSIG_CARBON_EMP_DISCHARGED, severity, exposure)
 	var/informed = FALSE
-	if(isrobotic(src))
-		apply_status_effect(/datum/status_effect/robotic_emp, severity / 20)
-	severity *= 0.5
-	var/do_not_stun = FALSE
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		hud_used?.coolant_display.jam(round(severity / 10, 1))	//Messes up the cooling system readout.
-		severity *= 0.5 //Robotpeople take less limb damage, but instead suffer system corruption (see carbon emp_act)
-		severity *= 0.5
-		do_not_stun = TRUE
-		if(synth_radio)
-			synth_radio.start_jamming()
-			to_chat(src, span_danger("ВНИМАНИЕ: радиопомехи! Встроенная радиосистема искажает сигнал."))
-		if(synth_battery)
-			synth_battery.use(synth_battery.charge * 0.4)
-			synth_battery.update_icon()
-			sync_synth_nutrition()
-		else
-			adjust_nutrition(-NUTRITION_LEVEL_FULL * 0.4)
-		refresh_synth_battery_state()
-		start_synth_emp_drain()
-		Stun(4 SECONDS, TRUE, TRUE)
-		emote("robotic_scream")
-		do_sparks(8, TRUE, src)
-		Jitter(200)
-		do_jitter_animation(jitteriness)
-		electrocution_animation(40)
-	for(var/obj/item/bodypart/L in src.bodyparts)
-		if(L.is_robotic_limb())
-			if(!informed)
-				// BLUEMOON ADD START
-				if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-					to_chat(src, "<span class='userdanger'>Alert: перегрузка конечностей.</span>")
-				else
-				// BLUEMOON ADD END
-					to_chat(src, "<span class='userdanger'>Вы ощущаете острую боль от перегрузки вашей роботизированной конечности.</span>")
-				informed = TRUE
-			L.receive_damage(0,severity/10)
-			if(!do_not_stun)	//Tiny bit better than checking for the trait another six times in succession
-				Stun(severity*2)
-
-/mob/living/carbon/human/proc/start_synth_emp_drain()
-	var/total_percent = rand(2, 20)
-	var/ticks = rand(2, 20)
-	synth_emp_drain_tick(total_percent / ticks, ticks)
-
-/mob/living/carbon/human/proc/synth_emp_drain_tick(percent, ticks_left)
-	if(QDELETED(src) || stat == DEAD || ticks_left <= 0)
-		return
-	if(synth_battery)
-		synth_battery.use(synth_battery.charge * percent / 100)
-		synth_battery.update_icon()
-		sync_synth_nutrition()
-	else
-		adjust_nutrition(-NUTRITION_LEVEL_FULL * percent / 100)
-	refresh_synth_battery_state()
-	addtimer(CALLBACK(src, PROC_REF(synth_emp_drain_tick), percent, ticks_left - 1), 1 SECONDS)
+	for(var/obj/item/bodypart/limb as anything in bodyparts?.Copy())
+		if(QDELETED(src) || QDELETED(limb) || limb.owner != src || !limb.is_robotic_limb())
+			continue
+		if(!informed)
+			to_chat(src, span_userdanger(exposure.overload_message))
+			informed = TRUE
+		limb.receive_damage(0, limb_severity / 10)
+		if(!QDELETED(src) && exposure.stun_per_limb)
+			Stun(limb_severity * 2)
+	qdel(exposure)
 
 /mob/living/carbon/human/acid_act(acidpwr, acid_volume, bodyzone_hit)
 	var/list/damaged = list()
@@ -764,7 +733,7 @@
 						if(20 to 39.99)
 							to_send += span_danger("Коррозия затронула глубины корпуса!\n")
 						if(40 to INFINITY)
-							to_send += span_danger("ВНИМАНИЕ: коррозия поразила позитронный мозг!\n")
+							to_send += span_danger("Коррозия угрожает работе жизненно важных систем!\n")
 
 			if(!robotic_user)
 				switch(nutrition)

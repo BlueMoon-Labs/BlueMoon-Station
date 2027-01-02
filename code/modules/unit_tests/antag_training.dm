@@ -19,6 +19,17 @@
 	allocated += session
 	return session
 
+// Снимок публикаций для полигона: экономика и отложенная сводка угроз работают независимо от учебных действий.
+/datum/unit_test/proc/antag_training_news_messages()
+	. = list()
+	for(var/datum/news/feed_channel/channel as anything in GLOB.news_network.network_channels)
+		if(channel.channel_name == MARKET_NEWS_CHANNEL)
+			continue
+		for(var/datum/news/feed_message/message as anything in channel.messages)
+			if(findtext(message.body, "Отдел ССО ПАКТа Синих Лун<br><br>Благодаря неустанным усилиям наших специальных оперативных подразделений") == 1)
+				continue
+			. += message
+
 /// Своя кукла сохраняет внешность при входе, смене роли и восстановлении, а выход возвращает прежнего призрака.
 /datum/unit_test/antag_training_character_appearance/Run()
 	var/datum/preferences/preferences = new

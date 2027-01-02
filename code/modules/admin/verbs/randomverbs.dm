@@ -317,6 +317,29 @@
 	admin_ticket_log(new_xeno, msg)
 	return TRUE
 
+// Возвращаем только того наблюдателя, для которого администратор открыл диалог.
+/client/proc/can_respawn_observer(mob/dead/observer/ghost, expected_ckey, datum/mind/person, mob/living/source)
+	if(!check_rights_for(src, R_ADMIN) || QDELETED(ghost) || !ghost.client || ghost.ckey != expected_ckey || ghost.mind != person)
+		return FALSE
+	if(!person)
+		return TRUE
+	return !QDELETED(person) && !person.active && person.current == source && ckey(person.key) == expected_ckey
+
+/client/proc/finish_observer_respawn(mob/dead/observer/ghost, expected_ckey, datum/mind/person, mob/living/source, mob/living/body)
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_respawn_observer), ghost, expected_ckey, person, source)
+	if(!QDELETED(body) && !body.mind && !body.key && !body.client && validate.Invoke())
+		if(person)
+			// Перенос ключа в той же операции исключает второй отказ после уже состоявшейся передачи разума.
+			. = person.try_transfer_from(source, body, force_key_move = TRUE, validate = validate, allow_detached = TRUE)
+		else
+			. = ghost.transfer_ckey(body, FALSE, validate)
+		if(. && !QDELETED(body) && body.ckey == expected_ckey && body.mind?.current == body)
+			return TRUE
+	if(!QDELETED(body) && !body.mind && !body.key && !body.client)
+		qdel(body)
+	to_chat(src, span_warning("Не удалось вернуть игрока в новое тело. Проверьте, кто сейчас управляет персонажем."))
+	return FALSE
+
 /*
 If a guy was gibbed and you want to revive him, this is a good way to do so.
 Works kind of like entering the game with a new character. Character receives a new mind if they didn't have one.
@@ -343,10 +366,17 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		to_chat(usr, "<font color='red'>There is no active key like that in the game or the person is not currently a ghost.</font>")
 		return
 
-	if(G_found.mind && !G_found.mind.active)	//mind isn't currently in use by someone/something
+	var/datum/mind/person = G_found.mind
+	var/mob/living/source = person?.current
+	if(!can_respawn_observer(G_found, input, person, source))
+		to_chat(src, span_warning("Игрок уже занял тело или его личность изменилась."))
+		return
+	if(person)
 		//Check if they were an alien
 		if(G_found.mind.assigned_role == ROLE_ALIEN)
 			if(tgui_alert(usr, "Похоже, этот персонаж был ксеноморфом. Возродить его в прежнем виде?", null, list("Да", "Нет")) == "Да")
+				if(!can_respawn_observer(G_found, input, person, source))
+					return
 				var/turf/T
 				if(GLOB.xeno_spawn.len)
 					T = pick(GLOB.xeno_spawn)
@@ -370,10 +400,9 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				if(!T)
 					SSjob.SendToLateJoin(new_xeno, FALSE)
 
-				//Now to give them their mind back.
-				G_found.mind.transfer_to(new_xeno)	//be careful when doing stuff like this! I've already checked the mind isn't in use
-				G_found.transfer_ckey(new_xeno, FALSE)
-				to_chat(new_xeno, "You have been fully respawned. Enjoy the game.")
+				if(!finish_observer_respawn(G_found, input, person, source, new_xeno))
+					return
+				to_chat(new_xeno, span_notice("Вы возрождены. Приятной игры!"))
 				var/msg = "<span class='adminnotice'>[key_name_admin(usr)] has respawned [new_xeno.key] as a filthy xeno.</span>"
 				message_admins(msg)
 				admin_ticket_log(new_xeno, msg)
@@ -384,50 +413,55 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			if(tgui_alert(usr, "Похоже, этот персонаж был обезьяной. Возродить его в прежнем виде?", null, list("Да", "Нет")) == "Да")
 				var/mob/living/carbon/monkey/new_monkey = new
 				SSjob.SendToLateJoin(new_monkey)
-				G_found.mind.transfer_to(new_monkey)	//be careful when doing stuff like this! I've already checked the mind isn't in use
-				G_found.transfer_ckey(new_monkey, FALSE)
-				to_chat(new_monkey, "You have been fully respawned. Enjoy the game.")
+				if(!finish_observer_respawn(G_found, input, person, source, new_monkey))
+					return
+				to_chat(new_monkey, span_notice("Вы возрождены. Приятной игры!"))
 				var/msg = "<span class='adminnotice'>[key_name_admin(usr)] has respawned [new_monkey.key] as a filthy xeno.</span>"
 				message_admins(msg)
 				admin_ticket_log(new_monkey, msg)
 				return	//all done. The ghost is auto-deleted
 
 
-	//Ok, it's not a xeno or a monkey. So, spawn a human.
+	if(!can_respawn_observer(G_found, input, person, source))
+		return
 	var/mob/living/carbon/human/new_character = new//The mob being spawned.
 	SSjob.SendToLateJoin(new_character)
 
-	var/datum/data/record/record_found			//Referenced to later to either randomize or not randomize the character.
-	if(G_found.mind && !G_found.mind.active)	//mind isn't currently in use by someone/something
-		/*Try and locate a record for the person being respawned through GLOB.data_core.
-		This isn't an exact science but it does the trick more often than not.*/
-		var/id = md5("[G_found.real_name][G_found.mind.assigned_role]")
-
+	var/datum/data/record/record_found
+	if(person)
+		var/id = md5("[G_found.real_name][person.assigned_role]")
 		record_found = GLOB.data_core.locked_by_id[id]
+		if(record_found?.fields["mindref"] != person)
+			record_found = null
 
-	if(record_found)//If they have a record we can determine a few things.
-		new_character.real_name = record_found.fields["name"]
-		new_character.gender = record_found.fields["gender"]
-		new_character.age = record_found.fields["age"]
-		new_character.hardset_dna(record_found.fields["identity"], record_found.fields["enzymes"], null, record_found.fields["name"], record_found.fields["blood_type"], new record_found.fields["species"], record_found.fields["features"])
+	if(record_found)
+		var/list/record = record_found.fields
+		new_character.gender = record["gender"]
+		new_character.age = record["age"]
+		if(!new_character.hardset_dna(ui = record["identity"], newreal_name = record["name"], newblood_type = record["blood_type"], mrace = record["species"], newfeatures = record["features"]))
+			if(!QDELETED(new_character) && !new_character.mind && !new_character.client && !new_character.key)
+				qdel(new_character)
+			to_chat(src, span_warning("Не удалось восстановить анатомию по записи персонажа."))
+			return
+		new_character.dna.unique_enzymes = record["b_dna"]
 	else
 		var/datum/preferences/A = G_found.client?.prefs || new()
-		A.copy_to(new_character)
-		new_character.real_name = G_found.real_name
-		new_character.name = new_character.real_name
-		new_character.dna.real_name = new_character.real_name
+		var/previous_name = G_found.real_name
+		if(!A.copy_to(new_character))
+			if(!QDELETED(new_character) && !new_character.mind && !new_character.client && !new_character.key)
+				qdel(new_character)
+			to_chat(src, span_warning("Не удалось применить настройки персонажа."))
+			return
+		new_character.real_name = previous_name
+		new_character.dna.real_name = previous_name
 		new_character.dna.update_dna_identity()
 
 	new_character.name = new_character.real_name
-
-	if(G_found.mind && !G_found.mind.active)
-		G_found.mind.transfer_to(new_character)	//be careful when doing stuff like this! I've already checked the mind isn't in use
-	else
-		new_character.mind_initialize()
+	if(!finish_observer_respawn(G_found, input, person, source, new_character))
+		return
 	if(!new_character.mind.assigned_role)
-		new_character.mind.assigned_role = "Assistant"//If they somehow got a null assigned role.
+		new_character.mind.assigned_role = "Assistant"
 
-	G_found.transfer_ckey(new_character, FALSE)
 	if(new_character.client?.prefs)
 		new_character.client.prefs.apply_prefs_modified_limbs(new_character)
 		new_character.client.prefs.apply_prefs_body_mods(new_character)
@@ -441,7 +475,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	//Two variables to properly announce later on.
 	var/admin = key_name_admin(src)
-	var/player_key = new_character.key // после transfer_ckey() ключ уже на новом персонаже, а призрак мог быть уничтожен
+	var/player_key = new_character.key
 
 	//Now for special roles and equipment.
 	var/datum/antagonist/traitor/traitordatum = new_character.mind.has_antag_datum(/datum/antagonist/traitor)
@@ -481,6 +515,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				else
 					SSjob.EquipRank(new_character, new_character.mind.assigned_role, 1)//Or we simply equip them.
 
+	if(QDELETED(new_character) || !new_character.mind || new_character.ckey != input)
+		return
 	//Announces the character on all the systems, based on the record.
 	if(!issilicon(new_character))//If they are not a cyborg/AI.
 		if(!record_found&&new_character.mind.assigned_role!=new_character.mind.special_role)//If there are no records for them. If they have a record, this info is already in there. MODE people are not announced anyway.
@@ -1332,14 +1368,14 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		return
 
 	var/confirm = tgui_alert(src, "Добавить скрытые зомби-органы всем людям?", "Подтверждение зомбификации", list("Yes", "No"))
-	if(confirm != "Yes")
+	if(confirm != "Yes" || !check_rights(R_ADMIN))
 		return
-
-	for(var/mob/living/carbon/human/H in GLOB.carbon_list)
-		new /obj/item/organ/zombie_infection/nodamage(H)
-
-	message_admins("[key_name_admin(usr)] added a latent zombie infection to all humans.")
-	log_admin("[key_name(usr)] added a latent zombie infection to all humans.")
+	var/infected = 0
+	for(var/mob/living/carbon/human/body in GLOB.carbon_list)
+		if(implant_infection(body, /obj/item/organ/infection/romerol/nodamage))
+			infected++
+	message_admins("[key_name_admin(usr)] применил скрытое заражение. Заражено тел — [infected].")
+	log_admin("[key_name(usr)] применил скрытое заражение. Заражено тел — [infected].")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Mass Zombie Infection")
 
 /client/proc/mass_zombie_cure()
@@ -1350,14 +1386,15 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		return
 
 	var/confirm = tgui_alert(src, "Вылечить всех зомби?", "Подтверждение лечения", list("Yes", "No"))
-	if(confirm != "Yes")
+	if(confirm != "Yes" || !check_rights(R_ADMIN))
 		return
-
-	for(var/obj/item/organ/zombie_infection/nodamage/I in GLOB.zombie_infection_list)
-		qdel(I)
-
-	message_admins("[key_name_admin(usr)] cured all zombies.")
-	log_admin("[key_name(usr)] cured all zombies.")
+	var/removed = 0
+	for(var/obj/item/organ/infection/romerol/nodamage/infection in GLOB.zombie_infection_list.Copy())
+		if(!QDELETED(infection))
+			qdel(infection)
+			removed++
+	message_admins("[key_name_admin(usr)] применил массовое лечение. Удалено очагов скрытого заражения — [removed].")
+	log_admin("[key_name(usr)] применил массовое лечение. Удалено очагов скрытого заражения — [removed].")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Mass Zombie Cure")
 
 /client/proc/polymorph_all()

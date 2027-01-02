@@ -81,7 +81,7 @@
 	if(incision_stage == new_stage)
 		return
 	incision_stage = new_stage
-	target.update_surgery_overlays()
+	operated_bodypart.owner.update_surgery_overlays()
 
 /// Слой между кровотечением и повязками. При отмене одной операции остальные остаются видны.
 /mob/living/carbon/proc/update_surgery_overlays()

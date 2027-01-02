@@ -227,33 +227,58 @@
 	if(ishuman(survivor))
 		distress_survivor_species_gear(survivor)
 
-/// Загруженный персонаж может дышать не кислородом: баллон и одежда под его вид.
+// Экипировка капсулы предшествует загрузке персонажа. Проверяем запрос уже в его форме.
 /proc/distress_survivor_species_gear(mob/living/carbon/human/survivor)
-	var/tank_type
-	switch(survivor.dna?.species?.breathid)
-		if("tox")
-			tank_type = /obj/item/tank/internals/plasmaman/full
-		if("n2")
-			tank_type = /obj/item/tank/internals/emergency_nitrogen/double
-	if(tank_type)
-		var/obj/item/old_tank = survivor.s_store
-		survivor.internal = null
-		qdel(old_tank)
-		var/obj/item/tank/new_tank = new tank_type(survivor)
-		if(!survivor.equip_to_slot_if_possible(new_tank, ITEM_SLOT_SUITSTORE, disable_warning = TRUE) && !survivor.put_in_hands(new_tank))
-			new_tank.forceMove(survivor.drop_location())
-		if(new_tank.loc == survivor)
-			survivor.internal = new_tank
-		survivor.update_action_buttons_icon()
-	if(!isplasmaman(survivor))
+	if(QDELETED(survivor))
 		return
-	var/obj/item/old_uniform = survivor.w_uniform
-	if(old_uniform && survivor.temporarilyRemoveItemFromInventory(old_uniform, TRUE, FALSE))
-		qdel(old_uniform)
-	survivor.equip_to_slot_or_del(new /obj/item/clothing/under/plasmaman(survivor), ITEM_SLOT_ICLOTHING)
-	var/obj/item/clothing/head/helmet/space/plasmaman/envirohelm = new(survivor)
-	if(!survivor.put_in_hands(envirohelm))
-		envirohelm.forceMove(survivor.drop_location())
+	var/datum/species/form = survivor.dna?.species
+	var/datum/outfit/distress_survivor/kit = /datum/outfit/distress_survivor
+	var/tank_type = survival_item_type(survivor, SURVIVAL_PRESSURE, /obj/item/tank/internals)
+	var/uniform_type = survival_item_type(survivor, SURVIVAL_PRESSURE, /obj/item/clothing/under)
+	var/helmet_type = survival_item_type(survivor, SURVIVAL_PRESSURE, /obj/item/clothing/head)
+	if(QDELETED(survivor) || survivor.dna?.species != form)
+		return
+	if(tank_type)
+		var/obj/item/tank/tank = replace_survivor_item(survivor, ITEM_SLOT_SUITSTORE, initial(kit.suit_store), tank_type)
+		if(QDELETED(survivor) || survivor.dna?.species != form)
+			return
+		if(!QDELETED(tank) && tank.loc == survivor && (survivor.s_store == tank || survivor.is_holding(tank)))
+			survivor.internal = tank
+			survivor.update_action_buttons_icon()
+	if(uniform_type)
+		replace_survivor_item(survivor, ITEM_SLOT_ICLOTHING, initial(kit.uniform), uniform_type)
+	if(helmet_type && !QDELETED(survivor) && survivor.dna?.species == form && !(locate(helmet_type) in survivor.contents))
+		survivor.put_in_hands(new helmet_type(survivor))
+
+// Чужое снаряжение остаётся на месте. Старый предмет убираем только после выдачи замены.
+/proc/replace_survivor_item(mob/living/carbon/human/survivor, slot, original_type, replacement_type)
+	if(QDELETED(survivor))
+		return null
+	var/datum/species/form = survivor.dna?.species
+	var/obj/item/previous = survivor.get_item_by_slot(slot)
+	if(previous?.type == replacement_type)
+		return previous
+	if(previous && previous.type != original_type)
+		return null
+	var/obj/item/replacement = new replacement_type(survivor)
+	if(QDELETED(survivor) || QDELETED(replacement) || replacement.loc != survivor)
+		return null
+	if(survivor.dna?.species != form || survivor.get_item_by_slot(slot) != previous || (previous && !survivor.temporarilyRemoveItemFromInventory(previous, TRUE, FALSE)))
+		if(!QDELETED(replacement) && replacement.loc == survivor && !(replacement.item_flags & IN_INVENTORY))
+			qdel(replacement)
+		return null
+	if(!QDELETED(survivor) && survivor.dna?.species == form && !survivor.get_item_by_slot(slot) && survivor.equip_to_slot_if_possible(replacement, slot, disable_warning = TRUE, bypass_equip_delay_self = TRUE))
+		if(!QDELETED(survivor) && !QDELETED(replacement) && survivor.get_item_by_slot(slot) == replacement)
+			if(!QDELETED(previous) && previous.loc == survivor && !(previous.item_flags & IN_INVENTORY))
+				qdel(previous)
+			return replacement
+	if(QDELETED(survivor))
+		return null
+	if(!QDELETED(previous) && previous.loc == survivor && !(previous.item_flags & IN_INVENTORY))
+		if(survivor.get_item_by_slot(slot) != previous && !survivor.equip_to_slot_if_possible(previous, slot, disable_warning = TRUE, bypass_equip_delay_self = TRUE))
+			survivor.put_in_hands(previous)
+	if(!QDELETED(replacement) && replacement.loc == survivor && (survivor.is_holding(replacement) || survivor.put_in_hands(replacement)))
+		return replacement
 
 /datum/outfit/distress_survivor
 	name = "Distress Capsule Survivor"

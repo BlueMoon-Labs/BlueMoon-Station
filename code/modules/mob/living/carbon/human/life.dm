@@ -18,22 +18,9 @@
 #define THERMAL_PROTECTION_HAND_LEFT	0.025
 #define THERMAL_PROTECTION_HAND_RIGHT	0.025
 
-/mob/living/carbon/human/BiologicalLife(delta_time, times_fired)
-	if(!(. = ..()))
-		return
-	handle_active_genes()
-	//heart attack stuff
-	handle_heart(delta_time, times_fired)
-
-	if(dna?.species)
-		dna.species.spec_life(src) // for mutantraces
-	return (stat != DEAD) && !QDELETED(src)
-
 /mob/living/carbon/human/PhysicalLife(seconds, times_fired)
 	if(!(. = ..()))
 		return
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM) && hud_used)
-		hud_used.coolant_display.update_counter(src)
 	//Update our name based on whether our face is obscured/disfigured (throttled to every 4th fire for performance)
 	var/name_phase = client ? times_fired : times_fired + life_periodic_phase
 	if(name_phase % 4 == 0)
@@ -62,70 +49,25 @@
 	else if(eye_blurry)			//blurry eyes heal slowly
 		adjust_blurriness(-1)
 
-	if (getOrganLoss(ORGAN_SLOT_BRAIN) >= 30) //Citadel change to make memes more often.
-		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "brain_damage", /datum/mood_event/brain_damage)
-		// BLUEMOON EDIT START - свой брейнрот для синтов
-		if(prob(3))
-			if(prob(25))
-				if(isrobotic(src))
-					emote("malf")
-				else
-					emote("drool")
-			else
-				var/braindamage_variant = isrobotic(src) ? "synth_brain_damage" : "brain_damage"
-				say(pick_list_replacements(BRAIN_DAMAGE_FILE, braindamage_variant), forced = "brain damage")
-				// BLUEMOON EDIT END
-	else
-		clear_mood_event_if_set("brain_damage")
-
 /mob/living/carbon/human/handle_mutations_and_radiation()
-	if(!dna || !dna.species.handle_mutations_and_radiation(src))
+	if(!(SEND_SIGNAL(src, COMSIG_CARBON_RADIATION) & COMPONENT_RADIATION_HANDLED) && !QDELETED(src))
 		..()
 
 /mob/living/carbon/human/breathe()
-	if(!dna || !dna.species.breathe(src))
+	if(!(SEND_SIGNAL(src, COMSIG_CARBON_PRE_BREATH) & COMPONENT_BLOCK_BREATH) && !QDELETED(src))
 		..()
 
 /mob/living/carbon/human/check_breath(datum/gas_mixture/breath)
 
-	if(breath && HAS_TRAIT(src, TRAIT_NOBREATH) && HAS_TRAIT(src, TRAIT_AUXILIARY_LUNGS))	//Something something bz and synth cooling systems interacting (in reality, this only exists to not make robot lings too strong)
-		var/total_moles = breath.total_moles()
-		var/pressure = breath.return_pressure()
-		#define PP_MOLES(X) ((X / total_moles) * pressure)
-		#define PP(air, gas) PP_MOLES(air.get_moles(gas))
-		var/bz_pp = PP(breath, GAS_BZ)
-		if(bz_pp > 1)
-			reagents.add_reagent(/datum/reagent/bz_metabolites,5)
-		else if(bz_pp > 0.1)
-			reagents.add_reagent(/datum/reagent/bz_metabolites,1)
-		#undef PP_MOLES
-		#undef PP
+	if(breath && comp_lookup?[COMSIG_CARBON_INHALED_GAS])
+		var/datum/species/current_species = dna?.species
+		SEND_SIGNAL(src, COMSIG_CARBON_INHALED_GAS, breath)
+		if(QDELETED(src) || dna?.species != current_species || QDELETED(breath))
+			return FALSE
 
 	var/L = getorganslot(ORGAN_SLOT_LUNGS)
 	if(!L)
-		if(HAS_TRAIT(src, TRAIT_NOBREATH))
-			return
-		if(health >= crit_threshold)
-			adjustOxyLoss(HUMAN_MAX_OXYLOSS + 1)
-		else if(!HAS_TRAIT(src, TRAIT_NOCRITDAMAGE))
-			adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
-
-		failed_last_breath = 1
-
-		var/datum/species/S = dna.species
-
-		if(S.breathid == "o2")
-			throw_alert("not_enough_oxy", /atom/movable/screen/alert/not_enough_oxy)
-		else if(S.breathid == "tox")
-			throw_alert("not_enough_tox", /atom/movable/screen/alert/not_enough_tox)
-		else if(S.breathid == "co2")
-			throw_alert("not_enough_co2", /atom/movable/screen/alert/not_enough_co2)
-		else if(S.breathid == "n2")
-			throw_alert("not_enough_nitro", /atom/movable/screen/alert/not_enough_nitro)
-		else if(S.breathid == "ch3br")
-			throw_alert("not_enough_ch3br", /atom/movable/screen/alert/not_enough_ch3br)
-
-		return FALSE
+		return call(/obj/item/organ/lungs/proc/process_absent_breath)(src)
 	else
 		if(istype(L, /obj/item/organ/lungs))
 			var/obj/item/organ/lungs/lun = L
@@ -135,9 +77,9 @@
 		return !failed_last_breath
 
 /mob/living/carbon/human/handle_environment(datum/gas_mixture/environment)
-	if(dna?.species)
-		dna.species.handle_environment(environment, src)
-	handle_plasma_clothing(environment)
+	SEND_SIGNAL(src, COMSIG_CARBON_ENVIRONMENT, environment)
+	if(!QDELETED(src))
+		handle_plasma_clothing(environment)
 
 /// Plasma can linger in permeable clothing after leaving a contaminated room.
 /// This piggybacks on the existing human environment tick and never registers
@@ -189,8 +131,8 @@
 		update_fire()
 
 	..()
-	if(dna)
-		dna.species.handle_fire(src)
+	if(!QDELETED(src))
+		SEND_SIGNAL(src, COMSIG_CARBON_FIRE)
 
 /mob/living/carbon/human/proc/easy_thermal_protection()
 	var/thermal_protection = 0 //Simple check to estimate how protected we are against multiple temperatures
@@ -212,14 +154,12 @@
 	return thermal_protection
 
 /mob/living/carbon/human/IgniteMob()
-	//If have no DNA or can be Ignited, call parent handling to light user
-	//If firestacks are high enough
-	if(!dna || dna.species.CanIgniteMob(src))
+	if(!(SEND_SIGNAL(src, COMSIG_CARBON_PRE_IGNITE) & COMPONENT_BLOCK_IGNITION) && !QDELETED(src))
 		return ..()
 	. = FALSE //No ignition
 
 /mob/living/carbon/human/ExtinguishMob()
-	if(!dna || !dna.species.ExtinguishMob(src))
+	if(!(SEND_SIGNAL(src, COMSIG_CARBON_PRE_EXTINGUISH) & COMPONENT_BLOCK_EXTINGUISH) && !QDELETED(src))
 		last_fire_update = null
 		..()
 //END FIRE CODE
@@ -357,14 +297,12 @@
 	return round(thermal_protection/max_protection, 0.001)
 
 /mob/living/carbon/human/handle_random_events()
-	//Puke if toxloss is too high and we aren't a robot, because those have advanced toxins (corruption) handling
-	if(!stat)
-		if(getToxLoss() >= 45 && nutrition > 20 && !HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-			lastpuke += prob(50)
-			if(lastpuke >= 50) // about 25 second delay I guess
-				vomit(20)
-				lastpuke = 0
-
+	if(stat || getToxLoss(TOX_DEFAULT) < 45 || nutrition <= 20)
+		return
+	lastpuke += prob(50)
+	if(lastpuke >= 50)
+		vomit(20)
+		lastpuke = 0
 
 /mob/living/carbon/human/has_smoke_protection()
 	if(wear_mask && isclothing(wear_mask))
@@ -382,25 +320,11 @@
 /mob/living/carbon/human/proc/handle_active_genes()
 	if(HAS_TRAIT(src, TRAIT_MUTATION_STASIS))
 		return
+	var/datum/species/current_species = dna?.species
 	for(var/datum/mutation/human/HM in dna.mutations)
 		HM.on_life(src)
-
-/mob/living/carbon/human/proc/handle_heart()
-	var/we_breath = !HAS_TRAIT_FROM(src, TRAIT_NOBREATH, SPECIES_TRAIT)
-
-	if(!undergoing_cardiac_arrest())
-		return
-
-	if(we_breath)
-		adjustOxyLoss(8)
-		Unconscious(80)
-	// BLUEMOON ADD START - системы синтетиков отказывают без "сердца", постепенно выходя из строя и выдавая ошибки
-	if(HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		adjustToxLoss(1, toxins_type = TOX_SYSCORRUPT)
-		return TRUE
-	// BLUEMOON ADD END
-	// Tissues die without blood circulation
-	adjustBruteLoss(2)
+		if(QDELETED(src) || stat == DEAD || dna?.species != current_species)
+			return
 
 #undef THERMAL_PROTECTION_HEAD
 #undef THERMAL_PROTECTION_CHEST

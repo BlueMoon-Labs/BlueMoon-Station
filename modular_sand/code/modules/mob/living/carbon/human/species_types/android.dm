@@ -1,6 +1,5 @@
 // BLUEMOON ADD START
 /datum/species/android/New()
 	. = ..()
-	var/modular_inherent_traits = list(TRAIT_NOTHIRST, CAN_BE_OPERATED_WITHOUT_PAIN)
-	LAZYADD(inherent_traits, modular_inherent_traits)
+	LAZYOR(inherent_traits, CAN_BE_OPERATED_WITHOUT_PAIN)
 // BLUEMOON ADD END

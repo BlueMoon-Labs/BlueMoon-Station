@@ -59,18 +59,31 @@
 	desc = "Twitching and disgusting."
 	var/datum/mind/origin
 	var/time
+	var/hatching = FALSE
 
 /obj/item/organ/body_egg/changeling_egg/egg_process()
-	// Changeling eggs grow in dead people
+	// Яйца генокрада продолжают развиваться в мёртвом теле.
+	if(hatching)
+		return
 	time++
 	if(time >= EGG_INCUBATION_TIME)
-		Pop()
-		Remove()
-		qdel(src)
+		hatching = TRUE
+		INVOKE_ASYNC(src, PROC_REF(hatch), owner)
 
-/obj/item/organ/body_egg/changeling_egg/proc/Pop()
-	var/mob/living/carbon/monkey/M = new(owner)
-	owner.add_to_stomach(M)
+/obj/item/organ/body_egg/changeling_egg/proc/hatch(mob/living/carbon/host)
+	if(QDELETED(src) || QDELETED(host) || owner != host)
+		return
+	Pop(host)
+	if(QDELETED(src) || (owner && owner != host))
+		return
+	Remove()
+	qdel(src)
+
+/obj/item/organ/body_egg/changeling_egg/proc/Pop(mob/living/carbon/host = owner)
+	if(QDELETED(src) || QDELETED(host) || owner != host)
+		return
+	var/mob/living/carbon/monkey/M = new(host)
+	host.add_to_stomach(M)
 
 	for(var/obj/item/organ/I in src)
 		I.Insert(M, 1)
@@ -80,13 +93,18 @@
 		var/datum/antagonist/changeling/C = origin.has_antag_datum(/datum/antagonist/changeling)
 		if(!C)
 			C = origin.add_antag_datum(/datum/antagonist/changeling/xenobio)
-		if(C.can_absorb_dna(owner))
-			C.add_new_profile(owner)
+		if(QDELETED(src) || QDELETED(host) || owner != host || QDELETED(M) || QDELETED(C))
+			return
+		if(C.can_absorb_dna(host))
+			C.add_new_profile(host)
 
 		var/datum/action/changeling/humanform/hf = new
 		C.purchasedpowers += hf
 		C.regain_powers()
+		if(QDELETED(src) || QDELETED(host) || owner != host || QDELETED(M) || QDELETED(origin))
+			return
 		M.key = origin.key
-	owner.gib()
+	if(!QDELETED(src) && !QDELETED(host) && owner == host)
+		host.gib()
 
 #undef EGG_INCUBATION_TIME

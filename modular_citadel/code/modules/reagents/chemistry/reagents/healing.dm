@@ -1,3 +1,5 @@
+#define YAMEROL_ORGAN_COST 10
+
 /datum/reagent/fermi/yamerol
 	name = "Yamerol"
 	description = "For when you've trouble speaking or breathing, just yell YAMEROL! A chem that helps soothe any congestion problems and at high concentrations restores damaged lungs and tongues!"
@@ -23,54 +25,39 @@
 	else
 		C.adjustOxyLoss(-10)
 
-	if(T)
-		if(T.name == "fluffy tongue")
-			var/obj/item/organ/tongue/nT
-			if(C.dna && C.dna.species && C.dna.species.mutanttongue)
-				nT = new C.dna.species.mutanttongue()
-			else
-				nT = new()
-			T.Remove()
-			qdel(T)
-			nT.Insert(C)
-			to_chat(C, "<span class='notice'>You feel your tongue.... unfluffify...?</span>")
-			holder.remove_reagent(type, 10)
+	if(istype(T, /obj/item/organ/tongue/fluffy))
+		restore_tongue(C, T)
 	..()
+
+/datum/reagent/fermi/yamerol/proc/restore_tongue(mob/living/carbon/patient, obj/item/organ/old_tongue)
+	var/datum/species/species = patient.dna?.species
+	var/tongue_type = species ? species.resolve_organ_type(ORGAN_SLOT_TONGUE) : /obj/item/organ/tongue
+	if(!tongue_type || old_tongue?.type == tongue_type)
+		return
+	var/message = old_tongue ? "Ваш язык перестаёт пушиться." : "Вы чувствуете, как у вас снова вырастает язык."
+	if(!patient.grow_organ_in_slot(ORGAN_SLOT_TONGUE, tongue_type, old_tongue))
+		return
+	to_chat(patient, span_notice(message))
+	holder.remove_reagent(type, YAMEROL_ORGAN_COST)
 
 /datum/reagent/fermi/yamerol/overdose_process(mob/living/carbon/C)
-	var/obj/item/organ/tongue/oT = C.getorganslot(ORGAN_SLOT_TONGUE)
 	if(current_cycle == 1)
-		to_chat(C, "<span class='notice'>You feel the Yamerol sooth your tongue and lungs.</span>")
+		to_chat(C, span_notice("Вы чувствуете, как ямерол успокаивает раздражение языка и лёгких."))
 	if(current_cycle > 10)
-		if(!C.getorganslot(ORGAN_SLOT_TONGUE))
-			var/obj/item/organ/tongue/T
-			if(C.dna && C.dna.species && C.dna.species.mutanttongue)
-				T = new C.dna.species.mutanttongue()
-			else
-				T = new()
-			T.Insert(C)
-			to_chat(C, "<span class='notice'>You feel your tongue reform in your mouth.</span>")
-			holder.remove_reagent(type, 10)
-		else
-			if((oT.name == "fluffy tongue") && (purity == 1))
-				var/obj/item/organ/tongue/T
-				if(C.dna && C.dna.species && C.dna.species.mutanttongue)
-					T = new C.dna.species.mutanttongue()
-				else
-					T = new()
-				oT.Remove()
-				qdel(oT)
-				T.Insert(C)
-				to_chat(C, "<span class='notice'>You feel your tongue.... unfluffify...?</span>")
-				holder.remove_reagent(type, 10)
+		var/obj/item/organ/old_tongue = C.getorganslot(ORGAN_SLOT_TONGUE)
+		if(!old_tongue || (istype(old_tongue, /obj/item/organ/tongue/fluffy) && purity == 1))
+			restore_tongue(C, old_tongue)
 
 		if(!C.getorganslot(ORGAN_SLOT_LUNGS))
-			var/obj/item/organ/lungs/yamerol/L = new()
-			L.Insert(C)
-			to_chat(C, "<span class='notice'>You feel the yamerol merge in your chest.</span>")
-			holder.remove_reagent(type, 10)
+			var/datum/species/species = C.dna?.species
+			var/lung_type = isnull(species?.organ_layout) ? /obj/item/organ/lungs/yamerol : species.resolve_organ_type(ORGAN_SLOT_LUNGS)
+			if(C.grow_organ_in_slot(ORGAN_SLOT_LUNGS, lung_type))
+				to_chat(C, span_notice("Вы чувствуете, как ямерол восстанавливает лёгкие."))
+				holder.remove_reagent(type, YAMEROL_ORGAN_COST)
 	C.adjustOxyLoss(-3)
 	..()
+
+#undef YAMEROL_ORGAN_COST
 
 /datum/reagent/impure/yamerol_tox
 	name = "Yamer oh no"
@@ -214,10 +201,10 @@
 	if(!iscarbon(M))
 		return
 	var/mob/living/carbon/C = M
+	// До исправления массового урона распад фактически давал только эти три штрафа.
 	C.adjustBruteLoss(borrowed_health*1.25)
 	C.adjustToxLoss(borrowed_health*1.25)
 	C.adjustCloneLoss(borrowed_health*1.25)
-	C.adjustAllOrganLoss(borrowed_health*0.25)
 	M.updatehealth()
 	if(C.stat != DEAD && borrowed_health && C.health < -20)
 		M.visible_message("The synthetic tissue degrades off [M]'s wounds as they collapse to the floor.")

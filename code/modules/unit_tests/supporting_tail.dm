@@ -133,7 +133,9 @@
 		var/list/available = get_available_surgeries(drapes, human, doctor, BODY_ZONE_PRECISE_GROIN)
 		var/datum/surgery/selected = available[prototype.name]
 		TEST_ASSERT_EQUAL(selected?.type, surgery_type, "В паху предлагается извлечение для материала хвоста, а не торса.")
-		var/datum/surgery/operation = new surgery_type(human, BODY_ZONE_PRECISE_GROIN, chest)
+		var/datum/surgery/stale = new surgery_type(human, BODY_ZONE_PRECISE_GROIN, chest)
+		TEST_ASSERT(QDELETED(stale), "Устаревший выбор торса принят для операции на хвосте.")
+		var/datum/surgery/operation = new surgery_type(human, BODY_ZONE_PRECISE_GROIN, tail)
 		allocated += operation
 		TEST_ASSERT_EQUAL(operation.operated_bodypart, tail, "Хирургический доступ из паха ведёт к хвосту.")
 		var/datum/surgery_step/remove_object/step = allocate(/datum/surgery_step/remove_object)
@@ -341,7 +343,7 @@
 	doctor.zone_selected = BODY_ZONE_PRECISE_GROIN
 	var/obj/item/surgical_drapes/drapes = allocate(/obj/item/surgical_drapes)
 	var/datum/surgery/naga_tail_replacement/replacement = surgery_prototype(/datum/surgery/naga_tail_replacement)
-	var/datum/surgery_step/add_prosthetic/regular_graft = allocate(/datum/surgery_step/add_prosthetic)
+	var/datum/surgery_step/replace_limb/add_prosthetic/regular_graft = allocate(/datum/surgery_step/replace_limb/add_prosthetic)
 	TEST_ASSERT_EQUAL(regular_graft.preop(doctor, recipient, BODY_ZONE_L_LEG, tail, replacement), -1, "Опорный хвост нельзя поставить обычной операцией на одной ноге.")
 	TEST_ASSERT(!replacement.can_start(doctor, recipient, drapes), "При наличии обеих ног пересадка хвоста не предлагается.")
 	var/obj/item/bodypart/left = recipient.get_bodypart(BODY_ZONE_L_LEG)
@@ -352,7 +354,7 @@
 	TEST_ASSERT(replacement.can_start(doctor, recipient, drapes), "После обычной ампутации обеих ног предлагается пересадка через пах.")
 	var/datum/surgery/operation = new /datum/surgery/naga_tail_replacement(recipient, BODY_ZONE_PRECISE_GROIN, recipient.get_bodypart(BODY_ZONE_CHEST))
 	allocated += operation
-	var/datum/surgery_step/attach_naga_tail/attach = allocate(/datum/surgery_step/attach_naga_tail)
+	var/datum/surgery_step/replace_limb/add_prosthetic/naga_tail/attach = allocate(/datum/surgery_step/replace_limb/add_prosthetic/naga_tail)
 	doctor.put_in_active_hand(tail)
 	TEST_ASSERT(attach.success(doctor, recipient, BODY_ZONE_PRECISE_GROIN, tail, operation), "В новое тело пришивается хвост без актуализатора.")
 	TEST_ASSERT_EQUAL(recipient.get_bodypart(BODY_ZONE_R_LEG), tail, "Пришит принесённый хвост, а не новая конечность.")
@@ -558,14 +560,14 @@
 	var/mob/living/carbon/human/human = patient()
 	human.set_species(/datum/species/jelly)
 	var/datum/species/jelly/species = human.dna.species
-	species.Cannibalize_Body(human)
+	species.consume_limb(human)
 	TEST_ASSERT_NULL(human.get_bodypart(BODY_ZONE_L_LEG), "При нехватке крови желейный вид сначала поглощает хвост.")
 	TEST_ASSERT(human.get_num_arms(FALSE) == 2, "Поглощение хвоста сохраняет обе руки.")
 	for(var/iteration in 1 to 2)
-		species.Cannibalize_Body(human)
+		species.consume_limb(human)
 	TEST_ASSERT_EQUAL(human.get_num_arms(FALSE), 0, "После хвоста поглощаются только существующие руки.")
 	var/previous_losebreath = human.losebreath
-	species.Cannibalize_Body(human)
+	species.consume_limb(human)
 	TEST_ASSERT_EQUAL(human.losebreath, previous_losebreath + 1, "Без конечностей начинается удушье, без обращения к несуществующей правой ноге.")
 
 /datum/unit_test/supporting_tail/vehicle/Run()
@@ -687,7 +689,7 @@
 	var/obj/item/bodypart/chest = human.get_bodypart(BODY_ZONE_CHEST)
 	var/datum/surgery/operation = new /datum/surgery/naga_tail_removal(human, BODY_ZONE_PRECISE_GROIN, chest)
 	allocated += operation
-	var/datum/surgery_step/sever_naga_tail/sever = allocate(/datum/surgery_step/sever_naga_tail)
+	var/datum/surgery_step/sever_limb/naga_tail/sever = allocate(/datum/surgery_step/sever_limb/naga_tail)
 	TEST_ASSERT(sever.success(surgeon, human, BODY_ZONE_PRECISE_GROIN, null, operation), "Хирург удаляет именно хвост.")
 	TEST_ASSERT_EQUAL(human.get_bodypart(BODY_ZONE_CHEST), chest, "Удаление хвоста не удаляет туловище.")
 	TEST_ASSERT(!QDELETED(operation), "Отсоединение хвоста не удаляет операцию на пахе.")
@@ -696,7 +698,7 @@
 	var/obj/item/bodypart/l_leg/naga_tail/detached = locate() in get_turf(human)
 	TEST_ASSERT_NOTNULL(detached, "Отделённый хвост появляется предметом на полу.")
 	surgeon.put_in_active_hand(detached)
-	var/datum/surgery_step/attach_naga_tail/attach = allocate(/datum/surgery_step/attach_naga_tail)
+	var/datum/surgery_step/replace_limb/add_prosthetic/naga_tail/attach = allocate(/datum/surgery_step/replace_limb/add_prosthetic/naga_tail)
 	TEST_ASSERT(attach.success(surgeon, human, BODY_ZONE_PRECISE_GROIN, detached, operation), "Хирург может пришить хвост из руки.")
 	TEST_ASSERT_EQUAL(human.get_bodypart(BODY_ZONE_L_LEG), detached, "Пришит тот же хвост.")
 
@@ -763,6 +765,8 @@
 	TEST_ASSERT_EQUAL(length(localization), 1, "Сканер не дублирует отсутствующий хвост.")
 	var/list/missing = localization[1]
 	TEST_ASSERT(missing["missing"], "Сканер сообщает о потере конечности.")
+	TEST_ASSERT_EQUAL(missing["name"], "Опорный хвост", "Сканер потерял имя опоры из схемы.")
+	TEST_ASSERT_EQUAL(missing["missingText"], "оторван", "Утраченный хвост описан как обычная нога.")
 	TEST_ASSERT_EQUAL(length(data["innateFeatures"]), 1, "Потеря хвоста не скрывает врождённую анатомию.")
 
 /datum/unit_test/supporting_tail/preferences_requirements/Run()
@@ -1095,3 +1099,30 @@
 	shibola.payload = allocate(/obj/item/clothing/shoes)
 	TEST_ASSERT(!shibola.can_apply_payload_to(human), "Обувь в шиболе по-прежнему не подходит наге.")
 	shibola.payload = null
+
+/datum/unit_test/supporting_tail/layout_veto/proc/reject_right_leg(mob/living/carbon/body, obj/item/bodypart/part, special, id)
+	SIGNAL_HANDLER
+	if(id == BODY_ZONE_R_LEG)
+		return COMPONENT_NO_ATTACH
+
+/datum/unit_test/supporting_tail/layout_veto/Run()
+	var/mob/living/carbon/human/body = patient()
+	var/obj/item/bodypart/tail = body.limbs_by_id[BODY_ZONE_L_LEG]
+	var/datum/action/innate/ability/coiling/action = locate() in body.actions
+	TEST_ASSERT_NOTNULL(action, "До изменения схемы нет действия обвивания.")
+	tail.receive_damage(brute = 9, wound_bonus = CANT_WOUND, can_dismember = FALSE)
+	var/list/previous = body.limb_slots
+	var/previous_health = body.health
+	body.dna.features["innate_features"] = list()
+	RegisterSignal(body, COMSIG_CARBON_ATTACH_LIMB, PROC_REF(reject_right_leg))
+	var/changed = body.sync_innate_features()
+	UnregisterSignal(body, COMSIG_CARBON_ATTACH_LIMB)
+	TEST_ASSERT(!changed && !body.pending_limb_layout && body.limb_slots == previous, "Запрет второй ноги опубликовал неполную схему.")
+	TEST_ASSERT(body.get_bodypart(BODY_ZONE_R_LEG) == tail && tail.owner == body && tail.brute_dam == 9 && body.health == previous_health, "При отказе изменились опора или здоровье.")
+	TEST_ASSERT(action.owner == body && (action in body.actions) && HAS_TRAIT(body, TRAIT_NAGA_ANATOMY) && HAS_TRAIT_FROM(body, TRAIT_HARD_SOLES, INNATE_NAGA_TAIL), "Запрет снял действие или эффекты хвоста.")
+	tail.drop_limb()
+	allocated += tail
+	TEST_ASSERT(body.sync_innate_features() && !body.limb_aliases && !body.get_num_legs(FALSE) && length(body.get_missing_limbs()) == 2, "Снятие особенности после ампутации отрастило ногу.")
+	body.dna.features["innate_features"] = list(INNATE_NAGA_TAIL)
+	TEST_ASSERT(body.sync_innate_features() && !body.get_bodypart(BODY_ZONE_R_LEG) && length(body.get_missing_limbs()) == 1, "Обратная смена схемы отрастила утраченную опору.")
+	TEST_ASSERT(tail.attach_limb(body) && body.get_bodypart(BODY_ZONE_R_LEG) == tail && tail.brute_dam == 9, "Реальный хвост не вернулся в своё место.")

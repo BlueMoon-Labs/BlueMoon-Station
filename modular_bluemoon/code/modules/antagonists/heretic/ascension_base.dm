@@ -28,9 +28,6 @@
 	owner.setMaxHealth(owner.maxHealth + added_max_health)
 	owner.updatehealth()
 	refresh_damage_mod()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/human = owner
-		human.physiology.heretic_stamina_mod *= HERETIC_ASCENDED_STAMINA_MOD
 	RegisterSignal(owner, COMSIG_LIVING_STATUS_STUN, PROC_REF(shorten_stun))
 	RegisterSignal(owner, COMSIG_LIVING_STATUS_KNOCKDOWN, PROC_REF(shorten_knockdown))
 	RegisterSignal(owner, COMSIG_LIVING_STATUS_PARALYZE, PROC_REF(shorten_paralyze))
@@ -44,8 +41,7 @@
 	UnregisterSignal(owner, list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE, COMSIG_LIVING_STATUS_IMMOBILIZE, COMSIG_LIVING_STATUS_UNCONSCIOUS, COMSIG_LIVING_STATUS_SLEEP, COMSIG_MOB_APPLY_DAMAGE))
 	var/mob/living/carbon/human/human = owner
 	if(ishuman(owner) && human.physiology)
-		human.physiology.heretic_stamina_mod /= HERETIC_ASCENDED_STAMINA_MOD
-		human.physiology.heretic_ascension_mod = 1
+		human.physiology.remove_modifier(src, "ascension")
 	// Снимаем только свою прибавку; предел, выставленный заново, ниже прежнего не опускаем.
 	var/base_max_health = HERETIC_ASCENDED_MAX_HEALTH - added_max_health
 	owner.setMaxHealth(max(owner.maxHealth - added_max_health, min(owner.maxHealth, base_max_health)))
@@ -66,7 +62,8 @@
 /datum/status_effect/heretic_ascended/proc/refresh_damage_mod()
 	var/mob/living/carbon/human/human = owner
 	if(ishuman(human) && human.physiology)
-		human.physiology.heretic_ascension_mod = HERETIC_ASCENDED_DAMAGE_MOD * (emerging ? HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD : 1)
+		var/damage_multiplier = HERETIC_ASCENDED_DAMAGE_MOD * (emerging ? HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD : 1)
+		human.physiology.set_modifier(src, "ascension", list("brute_mod" = damage_multiplier, "burn_mod" = damage_multiplier, "stamina_mod" = HERETIC_ASCENDED_STAMINA_MOD))
 
 /datum/status_effect/heretic_ascended/proc/on_damaged(datum/source, damage, damagetype)
 	SIGNAL_HANDLER
@@ -163,7 +160,7 @@
 	ascended.refresh_damage_mod()
 	var/mob/living/carbon/human/human = owner
 	if(ishuman(human))
-		human.physiology.heretic_stamina_mod *= HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD
+		human.physiology.set_modifier(src, "emergence", list("stamina_mod" = HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD))
 	owner.SetAllImmobility(0)
 	owner.SetUnconscious(0)
 	// Тонкий контур и дрожащее свечение под телом: ни то, ни другое не заливает просветы между руками и ногами.
@@ -188,7 +185,7 @@
 		ascended.refresh_damage_mod()
 	var/mob/living/carbon/human/human = owner
 	if(ishuman(human) && human.physiology)
-		human.physiology.heretic_stamina_mod /= HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD
+		human.physiology.remove_modifier(src, "emergence")
 	owner.remove_filter(list(HERETIC_EMERGENCE_FILTER, HERETIC_EMERGENCE_GLOW_FILTER))
 	heretic_vfx_release_particles(owner, motes)
 	motes = null

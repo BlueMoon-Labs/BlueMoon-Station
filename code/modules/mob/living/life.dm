@@ -117,6 +117,8 @@
 		PhysicalLife(seconds, times_fired)
 	if(!(. & COMPONENT_INTERRUPT_LIFE_BIOLOGICAL))
 		BiologicalLife(seconds, times_fired)
+	if(QDELETED(src))
+		return
 	if(!(. & COMPONET_INTERRUPT_STATUS_EFFECTS))
 		handle_status_effects() //all special effects, stun, knockdown, jitteryness, hallucination, sleeping, etc
 	// CODE BELOW SHOULD ONLY BE THINGS THAT SHOULD HAPPEN NO MATTER WHAT AND CAN NOT BE SUSPENDED!
@@ -161,47 +163,210 @@
 		return TRUE
 	return FALSE
 
-/**
-  * Handles biological life processes like chemical metabolism, breathing, etc
-  * Returns TRUE or FALSE based on if we were interrupted. This is used by overridden variants to check if they should stop.
-  */
+// Храним предложения только до конца синхронного запроса. Вложенная рассылка получает свой список.
+/datum/life_function
+	var/list/offers = list()
+	var/collecting = FALSE
+
+#define LIFE_OFFER_SIZE 5
+#define LIFE_OFFER_ID 1
+#define LIFE_OFFER_SOURCE 2
+#define LIFE_OFFER_PROC 3
+#define LIFE_OFFER_CHECK 4
+
+// При равном приоритете сравниваем постоянные идентификаторы мест. Совпавшие заявки неоднозначны.
+/datum/life_function/proc/offer(datum/provider, perform, id, priority = LIFE_PRIORITY_FALLBACK, check)
+	if(!collecting || QDELETED(provider) || !perform || !istext(id) || !length(id))
+		return
+	var/index = 1
+	while(index <= length(offers))
+		if(priority > offers[index])
+			break
+		if(priority == offers[index])
+			var/order = sorttextEx(id, offers[index + LIFE_OFFER_ID])
+			if(order == 1)
+				break
+			if(!order)
+				if(provider != offers[index + LIFE_OFFER_SOURCE] || perform != offers[index + LIFE_OFFER_PROC] || check != offers[index + LIFE_OFFER_CHECK])
+					offers[index + LIFE_OFFER_SOURCE] = null
+				return
+		index += LIFE_OFFER_SIZE
+	offers.Insert(index, priority, id, provider, perform, check)
+
+// Внутри dispatch эти условия проверяют снимок после каждого внешнего вызова.
+#define LIFE_REQUEST_INTERRUPTED (QDELETED(body) || (subject && QDELING(subject)) || (body.stat == DEAD) != was_dead \
+	|| LIFE_ANATOMY_CHANGED(carbon_body ? carbon_body.dna : body.has_dna(), original_dna, original_species, original_layout))
+#define LIFE_PROVIDER_AVAILABLE (!QDELETED(provider) && provider.signal_enabled && provider.signal_procs?[body]?[function_signal])
+
+/datum/life_function/proc/dispatch(mob/living/body, function_signal, delta_time, times_fired, flags, datum/subject)
+	SHOULD_NOT_SLEEP(TRUE)
+	var/interrupted_result = (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+	var/mob/living/carbon/carbon_body = astype(body, /mob/living/carbon)
+	var/datum/dna/original_dna = carbon_body ? carbon_body.dna : body.has_dna()
+	var/datum/species/original_species = original_dna?.species
+	var/list/original_layout = original_species?.organ_layout
+	var/was_dead = body.stat == DEAD
+	collecting = TRUE
+	// Для одного слушателя аргументы DCS передаются напрямую. Снимок нескольких получателей и диагностика остаются в _SendSignal.
+	var/datum/listener = body.comp_lookup?[function_signal]
+	var/handler = !islist(listener) && istype(listener) && listener.signal_enabled ? listener.signal_procs?[body]?[function_signal] : null
+	if(handler)
+		call(listener, handler)(body, delta_time, times_fired, function_signal, src, subject)
+	else
+		SEND_SIGNAL(body, function_signal, delta_time, times_fired, function_signal, src, subject)
+	collecting = FALSE
+	for(var/index in 1 to length(offers) step LIFE_OFFER_SIZE)
+		if(LIFE_REQUEST_INTERRUPTED)
+			return interrupted_result
+		var/datum/provider = offers[index + LIFE_OFFER_SOURCE]
+		if(!LIFE_PROVIDER_AVAILABLE)
+			continue
+		var/check = offers[index + LIFE_OFFER_CHECK]
+		if(check)
+			if(!call(provider, check)(body, function_signal, subject))
+				continue
+			if(LIFE_REQUEST_INTERRUPTED)
+				return interrupted_result
+			if(!LIFE_PROVIDER_AVAILABLE)
+				continue
+		if(flags & LIFE_FUNCTION_CHECK)
+			return TRUE
+		// Побочный эффект выполняется один раз. Исполнитель может явно разрешить продолжение.
+		var/result = call(provider, offers[index + LIFE_OFFER_PROC])(body, delta_time, times_fired, function_signal, subject)
+		if(flags & LIFE_FUNCTION_FILTER)
+			return result || LIFE_REQUEST_INTERRUPTED
+		if(flags & LIFE_FUNCTION_QUERY)
+			if(!LIFE_REQUEST_INTERRUPTED && LIFE_PROVIDER_AVAILABLE)
+				return result
+			return null
+		return TRUE
+	if(flags & LIFE_FUNCTION_CHECK)
+		return FALSE
+	if(flags & LIFE_FUNCTION_QUERY)
+		return null
+	return LIFE_REQUEST_INTERRUPTED
+
+#undef LIFE_OFFER_SIZE
+#undef LIFE_OFFER_ID
+#undef LIFE_OFFER_SOURCE
+#undef LIFE_OFFER_PROC
+#undef LIFE_OFFER_CHECK
+
+// Состав функций задаёт владелец при подключении. DCS остаётся источником актуальной подписки.
+// Декларации не удерживают исполнителя; изменённую таблицу целиком регистрируют заново.
+/datum/proc/register_life_functions(mob/living/body, list/functions, handler)
+	if(QDELETED(src) || QDELETED(body) || !length(functions))
+		return
+	RegisterSignal(body, functions, handler)
+	var/list/binding = list(handler, functions)
+	var/datum/weakref/provider_ref = WEAKREF(src)
+	for(var/function_signal in functions)
+		var/list/providers = body.life_function_bindings?[function_signal]
+		if(!providers)
+			providers = list()
+			LAZYSET(body.life_function_bindings, function_signal, providers)
+		providers[provider_ref] = binding
+
+/datum/proc/unregister_life_functions(mob/living/body, list/functions)
+	if(!body)
+		return
+	for(var/function_signal in functions)
+		var/list/providers = body.life_function_bindings?[function_signal]
+		if(!providers)
+			continue
+		providers -= weak_reference
+		if(!length(providers))
+			LAZYREMOVE(body.life_function_bindings, function_signal)
+	UnregisterSignal(body, functions)
+
+/datum/proc/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	SHOULD_NOT_SLEEP(TRUE)
+	return FALSE
+
+/mob/living/proc/dispatch_life_function(function_signal, delta_time, times_fired, flags = NONE, datum/subject)
+	SHOULD_CALL_PARENT(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || (stat == DEAD && !(flags & LIFE_FUNCTION_ALLOW_DEAD)))
+		return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+	if(!comp_lookup?[function_signal])
+		return (flags & LIFE_FUNCTION_QUERY) && !(flags & LIFE_FUNCTION_CHECK) ? null : FALSE
+	var/datum/provider = comp_lookup[function_signal]
+	if(!islist(provider) && istype(provider) && provider.signal_enabled)
+		var/list/providers = life_function_bindings?[function_signal]
+		var/list/binding = providers?[provider.weak_reference]
+		var/list/functions = binding?[LIFE_BINDING_FUNCTIONS]
+		var/perform = binding && binding[LIFE_BINDING_HANDLER] == provider.signal_procs?[src]?[function_signal] ? functions?[function_signal] : null
+		if(perform)
+			// Единственный исполнитель не требует заявки, списка предложений и повторной диспетчеризации.
+			var/mob/living/body = src
+			var/mob/living/carbon/carbon_body = astype(src, /mob/living/carbon)
+			var/datum/dna/original_dna = carbon_body ? carbon_body.dna : has_dna()
+			var/datum/species/original_species = original_dna?.species
+			var/list/original_layout = original_species?.organ_layout
+			var/was_dead = stat == DEAD
+			if(LIFE_REQUEST_INTERRUPTED)
+				return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+			var/ready = provider.can_perform_life_function(src, function_signal, subject)
+			if(LIFE_REQUEST_INTERRUPTED)
+				return (flags & LIFE_FUNCTION_CHECK) ? FALSE : ((flags & LIFE_FUNCTION_QUERY) ? null : TRUE)
+			if(!ready || !LIFE_PROVIDER_AVAILABLE)
+				return (flags & LIFE_FUNCTION_QUERY) && !(flags & LIFE_FUNCTION_CHECK) ? null : FALSE
+			if(flags & LIFE_FUNCTION_CHECK)
+				return TRUE
+			var/result = call(provider, perform)(src, delta_time, times_fired, function_signal, subject)
+			if(flags & LIFE_FUNCTION_FILTER)
+				return result || LIFE_REQUEST_INTERRUPTED
+			if(flags & LIFE_FUNCTION_QUERY)
+				return !LIFE_REQUEST_INTERRUPTED && LIFE_PROVIDER_AVAILABLE ? result : null
+			return TRUE
+	// Берём только свободную заявку. Вложенный запрос из проверки или исполнения не видит внешние предложения.
+	var/datum/life_function/request = life_request
+	if(request)
+		life_request = null
+	else if(nested_life_request)
+		request = nested_life_request
+		nested_life_request = null
+	else
+		request = new
+	. = request.dispatch(src, function_signal, delta_time, times_fired, flags, subject)
+	request.offers.Cut()
+	if(QDELETED(src))
+		qdel(request)
+	else if(!life_request)
+		life_request = request
+	else if(!nested_life_request)
+		nested_life_request = request
+	else
+		qdel(request)
+
+#undef LIFE_REQUEST_INTERRUPTED
+#undef LIFE_PROVIDER_AVAILABLE
+
+// Внешний виртуальный API сохраняется у мобов; последовательностью владеет физиология вида.
 /mob/living/proc/BiologicalLife(delta_time, times_fired)
-	SEND_SIGNAL(src,COMSIG_LIVING_BIOLOGICAL_LIFE, delta_time, times_fired)
-	handle_diseases()// DEAD check is in the proc itself; we want it to spread even if the mob is dead, but to handle its disease-y properties only if you're not.
+	var/datum/biological_tick/tick = new(src)
+	if(tick.species)
+		. = tick.species.run_biological_tick(src, delta_time, times_fired, tick)
+	else
+		var/datum/biology/biology = iscarbon(src) ? GLOB.default_carbon_biology : GLOB.default_living_biology
+		. = biology.run_biological_tick(src, delta_time, times_fired, tick)
+	qdel(tick)
 
-	handle_wounds()
-
-	// Everything after this shouldn't process while dead (as of the time of writing)
-	if(stat == DEAD)
-		return FALSE
-
-	//Mutations and radiation
-	handle_mutations_and_radiation()
-
-	if (QDELETED(src)) // diseases can qdel the mob via transformations
-		return FALSE
-
-	//Breathing, if applicable
-	handle_breathing(times_fired)
-
-	//Random events (vomiting etc)
-	handle_random_events()
-
-	//stuff in the stomach
-	handle_stomach()
-
-	handle_block_parry(delta_time)
-
-	handle_traits() // eye, ear, brain damages
-
-	return TRUE
+// Вызовы обработчиков могут заменить схему даже без смены экземпляра вида.
+#define LIFE_CONTEXT_CHANGED (QDELETED(src) || LIFE_ANATOMY_CHANGED(carbon_body ? carbon_body.dna : has_dna(), current_dna, current_species, current_layout))
 
 /**
   * Handles physical life processes like being on fire. Don't ask why this is considered "Life".
   * Returns TRUE or FALSE based on if we were interrupted. This is used by overridden variants to check if they should stop.
   */
 /mob/living/proc/PhysicalLife(seconds, times_fired)
-	SEND_SIGNAL(src,COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)
+	var/mob/living/carbon/carbon_body = astype(src, /mob/living/carbon)
+	var/datum/dna/current_dna = carbon_body ? carbon_body.dna : has_dna()
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	SEND_SIGNAL(src, COMSIG_LIVING_PHYSICAL_LIFE, seconds, times_fired)
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
 	if(digitalinvis)
 		handle_diginvis() //AI becomes unable to see mob
 
@@ -219,21 +384,27 @@
 			if(islist(clients_on_z) && T.z <= length(clients_on_z) && !length(clients_on_z[T.z]))
 				if(on_fire)
 					handle_fire()
-				return TRUE
+				return !LIFE_CONTEXT_CHANGED
 
 	//Handle temperature/pressure differences between body and environment
 	if(!environment_processing_immune)
 		var/datum/gas_mixture/environment = loc.return_air()
 		if(environment)
 			handle_environment(environment)
+			if(LIFE_CONTEXT_CHANGED)
+				return FALSE
 
 	handle_fire()
+	if(LIFE_CONTEXT_CHANGED)
+		return FALSE
 
 	handle_gravity()
 
-	if(machine)
+	if(machine && !LIFE_CONTEXT_CHANGED)
 		machine.check_eye(src)
-	return TRUE
+	return !LIFE_CONTEXT_CHANGED
+
+#undef LIFE_CONTEXT_CHANGED
 
 /mob/living/proc/handle_breathing(times_fired)
 	return

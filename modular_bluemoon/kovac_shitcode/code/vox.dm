@@ -17,6 +17,14 @@
 	breathing_class = BREATH_NITROGEN
 	safe_breath_max = 50 // Bluemoon EDIT: Station air has ~80 kPa nitrogen; regulated tank gas at 17 kPa is safe.
 	maxHealth = INFINITY
+	ru_name = "азотные лёгкие вокса"
+
+/datum/body_modification/organ_lungs_vox
+	item_type = /obj/item/organ/lungs/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/vox,
+		"modifications" = list(/datum/organ_modification/breathing),
+	)
 
 /obj/item/organ/tongue/vox
 	name = "vox tongue"
@@ -34,16 +42,40 @@
 	icon_state = "vox_heart"
 	vox_origin = TRUE // Bluemoon ADD
 	zone = BODY_ZONE_PRECISE_GROIN
+	ru_name = "сердце вокса"
+
+/datum/body_modification/organ_heart_vox
+	item_type = /obj/item/organ/heart/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/vox,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+	)
 
 /obj/item/organ/liver/vox
 	name = "vox liver"
 	icon_state = "vox_liver"
 	vox_origin = TRUE // Bluemoon ADD
+	ru_name = "печень вокса"
+
+/datum/body_modification/organ_liver_vox
+	item_type = /obj/item/organ/liver/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/liver/vox,
+		"modifications" = list(/datum/organ_modification/filtration, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/stomach/vox
 	name = "vox stomach"
 	icon_state = "vox_stomach"
 	vox_origin = TRUE // Bluemoon ADD
+	ru_name = "желудок вокса"
+
+/datum/body_modification/organ_stomach_vox
+	item_type = /obj/item/organ/stomach/vox
+	organ_policy = list(
+		"base" = /obj/item/organ/stomach/vox,
+		"modifications" = list(/datum/organ_modification/digestion, /datum/organ_modification/reinforced),
+	)
 
 /obj/item/organ/brain/vox
 	name = "cortical stack"
@@ -62,6 +94,7 @@
 	eye_type = "vox"
 	mutant_bodyparts = list("mcolor" = "F8F8F8", "mcolor2" = "F8F8F8", "mcolor3" = "F8F8F8", "mam_snouts" = "Vox",  "mam_tail" = "Vox", "deco_wings" = "None",
 						"horns" = "None", "legs" = "Digitigrade", "taur" = "None", "meat_type" = "Mammalian", "mam_body_markings" = list()) // Bluemoon EDIT: Enable taur bodies in the Vox editor.
+	limb_additions = list(BODY_ZONE_TAIL = new /datum/limb_slot(/obj/item/bodypart/vox_tail, allowed_type = /obj/item/bodypart/vox_tail, report_missing = FALSE))
 	allowed_limb_ids = null
 	allow_custom_body_size = TRUE // Bluemoon ADD
 
@@ -78,13 +111,6 @@
 	//sexes = 0
 	breathid = "n2"
 
-	mutant_heart = /obj/item/organ/heart/vox
-	mutantlungs = /obj/item/organ/lungs/vox
-	mutanttongue = /obj/item/organ/tongue/vox
-	mutant_brain = /obj/item/organ/brain/vox
-	mutantliver = /obj/item/organ/liver/vox
-	mutantstomach = /obj/item/organ/stomach/vox
-	mutantappendix = null // аппендикс? убран!
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/vox // Bluemoon ADD
 
 	disliked_food = null
@@ -94,6 +120,26 @@
 	icon_head = 'icons/mob/clothing/head_vox.dmi'
 	icon_mask = 'icons/mob/clothing/mask_vox.dmi'
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/vox),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/vox),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/vox),
+			),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/vox),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/vox),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/vox),
+		),
+	)
 //Вокс получает пиздюлей сильнее
 	burnmod = 1.1
 	heatmod = 1.1
@@ -105,10 +151,6 @@
 	punchwoundbonus = 3
 	punch_bare_wound_bonus = 5 // Bluemoon ADD: Let natural claws score a cut on a healthy, unprotected limb.
 
-	attack_verb = "claw"
-	attack_sound = 'sound/weapons/slash.ogg'
-	miss_sound = 'sound/weapons/slashmiss.ogg'
-
 	//languagewhitelist = list("Vox-Pidgin")
 	no_equip = list() // Bluemoon EDIT: Разрешаем перчатки и развёртывание рукавиц MOD.
 	species_language_holder = /datum/language_holder/vox // Воксы изначально знают свой язык
@@ -118,6 +160,37 @@
 ///25.08.2023 - убрана защита от космоса, но не баланса ради - воксов тупо невозможно содержать в местах навроде пермабрига. В компенсанцию снижены множителя урона по воксам.
 
 	ass_image = 'icons/ass/asslizard.png'
+
+	species_signals = list(
+		COMSIG_CARBON_SURVIVAL_ITEM = PROC_REF(survival_item),
+		COMSIG_CARBON_REMOVE_LIMB = PROC_REF(mark_limb_donor),
+		COMSIG_MOB_ORGAN_REMOVE = PROC_REF(mark_organ_donor),
+	)
+
+/datum/species/mammal/vox/proc/survival_item(mob/living/carbon/body, purpose, category, default_type, list/choices)
+	SIGNAL_HANDLER
+	if(!is_active_on(body))
+		return
+	switch(category)
+		if(/obj/item/clothing/mask)
+			if(default_type == /obj/item/clothing/mask/breath || (purpose == SURVIVAL_OUTFIT && !default_type))
+				choices |= /obj/item/clothing/mask/vox
+		if(/obj/item/tank/internals)
+			if(purpose == SURVIVAL_PRESSURE)
+				choices |= /obj/item/tank/internals/emergency_nitrogen/double
+			else if(purpose == SURVIVAL_BOX || purpose == SURVIVAL_SPARE || purpose == SURVIVAL_OUTFIT)
+				choices |= /obj/item/tank/internals/emergency_nitrogen
+
+// Фритюрница распознаёт и пересаженные части, у которых нет собственных спрайтов вокса.
+/datum/species/mammal/vox/proc/mark_limb_donor(mob/living/carbon/body, obj/item/bodypart/part)
+	SIGNAL_HANDLER
+	if(is_active_on(body) && !QDELETED(part) && part.owner == body)
+		part.vox_origin = TRUE
+
+/datum/species/mammal/vox/proc/mark_organ_donor(mob/living/carbon/body, obj/item/organ/organ)
+	SIGNAL_HANDLER
+	if(is_active_on(body) && !QDELETED(organ))
+		organ.vox_origin = TRUE
 
 //Форсим стандартные цвета, кривые ноги и морду.
 /datum/species/mammal/vox/on_species_gain(mob/living/carbon/human/C, datum/species/old_species)
@@ -133,16 +206,12 @@
 	C.dna.features["mcolor2"] = "F8F8F8"
 	C.dna.features["mcolor3"] = "F8F8F8"
 
-	if(ishuman(C) && !istype(old_species, /datum/species/mammal/vox)) // Bluemoon ADD: Reapplying the same race does not regrow an amputated tail.
-		C.grow_vox_tail()
 	C.update_body()
 
 	C.AddComponent(/datum/component/vox_junk_diet) // Bluemoon ADD
 	return ..()
 
 /datum/species/mammal/vox/on_species_loss(mob/living/carbon/C, datum/species/new_species, pref_load) // Bluemoon EDIT
-	if(!istype(new_species, /datum/species/mammal/vox)) // Bluemoon ADD
-		qdel(C.get_bodypart(BODY_ZONE_TAIL))
 	qdel(C.GetComponent(/datum/component/vox_junk_diet)) // Bluemoon ADD
 	return ..()
 
@@ -151,6 +220,16 @@
 		return SHARP_NONE
 	var/obj/item/bodypart/arm = user.get_active_hand()
 	return arm && !arm.disabled && arm.is_organic_limb() ? SHARP_EDGED : SHARP_NONE
+
+/datum/species/mammal/vox/visible_accessory(mob/living/carbon/human/body, part, tauric)
+	if((part == "mam_tail" || part == "tail_lizard" || part == "waggingtail_lizard" || part == wagging_type) && !body.get_bodypart(BODY_ZONE_TAIL))
+		return
+	return ..()
+
+/datum/species/mammal/vox/accessory_primary_color(mob/living/carbon/human/body, part, color_key, advanced)
+	if(part == "tail")
+		return get_vox_tail_color(body.dna.features, advanced)
+	return ..()
 
 /datum/species/mammal/vox/can_wag_tail(mob/living/carbon/human/H) // Bluemoon ADD
 	return H?.get_bodypart(BODY_ZONE_TAIL) && ..()

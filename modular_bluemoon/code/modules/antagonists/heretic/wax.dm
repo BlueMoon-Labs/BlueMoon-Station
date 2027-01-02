@@ -2428,7 +2428,13 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	var/datum/antagonist/heretic/heretic = IS_HERETIC(body)
 	if(!istype(body) || !wax || !finished || !heretic || heretic.role_removed || heretic.get_knowledge(type) != src || !COOLDOWN_FINISHED(src, phylactery_cooldown))
 		return FALSE
-	if(!isturf(body.loc) || body.suiciding || !has_vital_organs(body) || (body.stat != DEAD && !body.InFullCritical()))
+	if(!isturf(body.loc) || body.suiciding || !body.has_vital_organs() || (body.stat != DEAD && !body.InFullCritical()))
+		return FALSE
+	// Повреждённые органы ещё можно починить, отсутствующие обязательные органы не отрастают.
+	if(body.requires_heart_for_revival() && !body.getorganslot(ORGAN_SLOT_HEART))
+		return FALSE
+	var/datum/species/species = body.dna?.species
+	if(!HAS_TRAIT(body, TRAIT_NOBREATH) && (!species || species.resolve_organ_type(ORGAN_SLOT_LUNGS)) && !body.getorganslot(ORGAN_SLOT_LUNGS))
 		return FALSE
 	var/obj/item/candle/anchor = wax.nearest_anchor(body)
 	if(!anchor)
@@ -2461,11 +2467,6 @@ GLOBAL_LIST_INIT(heretic_wax_sounds, list(
 	log_game("[key_name(body)] returned to a wax candle at [AREACOORD(destination)].")
 	heretic_wax_rise_fx(body, fall_spot, destination, anchor_look)
 	return TRUE
-
-/datum/eldritch_knowledge/final_eldritch/wax_final/proc/has_vital_organs(mob/living/carbon/body)
-	if(!body.getorganslot(ORGAN_SLOT_BRAIN) || (body.needs_heart() && !body.getorganslot(ORGAN_SLOT_HEART)))
-		return FALSE
-	return HAS_TRAIT_FROM(body, TRAIT_NOBREATH, SPECIES_TRAIT) || body.getorganslot(ORGAN_SLOT_LUNGS)
 
 /datum/eldritch_knowledge/final_eldritch/wax_final/proc/mend_phylactery_body(mob/living/carbon/body)
 	body.setOxyLoss(0, FALSE)

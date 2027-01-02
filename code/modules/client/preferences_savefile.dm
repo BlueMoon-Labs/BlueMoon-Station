@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	97
+#define SAVEFILE_VERSION_MAX	100
 
 /datum/preferences
 	var/tmp/pending_savefile_version
@@ -598,6 +598,19 @@
 		// Старые слоты без поля получали FALSE; новое значение по умолчанию TRUE только для новых персонажей.
 		if((S || document) && isnull(PLAYER_SAVE_VALUE(S, document, "feature_slime_independent_hair")))
 			features["slime_independent_hair"] = FALSE
+	// У повреждённого пресета нет списка квирков, у допустимого он может быть пустым.
+	sanitize_character_presets()
+	if(current_version < 100)
+		organ_mods = SANITIZE_LIST(organ_mods)
+		implant_mods = SANITIZE_LIST(implant_mods)
+		// Старые органы переносим и без квирков. Отсутствующее поле заполнит load_character().
+		. = migrate_legacy_body_mods(SANITIZE_LIST(all_quirks), current_version = current_version)
+		// Каждый пресет хранит независимый набор органов и собственный остаток бюджета.
+		for(var/preset_name in character_presets)
+			var/list/preset = character_presets[preset_name]
+			var/list/rejected = migrate_legacy_body_mods(preset["all_quirks"], preset["organ_mods"], preset["implant_mods"], current_version)
+			for(var/reason in rejected)
+				LAZYADD(., "Пресет «[preset_name]»: [reason]")
 
 /datum/preferences/proc/load_path(ckey,filename="preferences.sav")
 	if(!ckey)
@@ -1893,23 +1906,11 @@ GLOBAL_VAR(player_save_migration_timer)
 	//Species
 	var/species_id
 	READ_PLAYER_SAVE(S, document, "species", species_id)
-	if(species_id)
-		if(species_id == "avian" || species_id == "aquatic")
-			species_id = "mammal"
-		else if(species_id == "moth")
-			species_id = "insect"
-
-		// Тот же тип - тот же экземпляр. Датум вида в prefs только читают (.type, .id,
-		// mutant_bodyparts), ни один прок его не правит, а mutant_bodyparts собирается из
-		// константного GLOB.unlocked_mutant_parts - значит новый экземпляр того же типа
-		// неотличим от старого. Инициализатор поля (preferences.dm) уже завёл
-		// /datum/species/human, и безусловный new заводил на каждый вход человеком второй
-		// экземпляр, который тут же становился мусором. Перепись раунда 10060: 15-21
-		// /datum/species/human за 30-минутный интервал при НУЛЕ игроков - ровно по числу
-		// попыток подключения.
-		var/newtype = GLOB.species_list[species_id]
-		if(newtype && (isnull(pref_species) || newtype != pref_species.type))
-			pref_species = new newtype
+	// Не наследуем вид предыдущего слота при пустом или неизвестном ID. Временно
+	// недоступный вид остаётся в настройках, а совпавший экземпляр переиспользуем.
+	var/saved_species_type = resolve_saved_species_type(species_id) || /datum/species/human
+	if(pref_species?.type != saved_species_type)
+		pref_species = new saved_species_type
 
 
 	scars_index = rand(1,5) // WHY
@@ -2021,10 +2022,7 @@ GLOBAL_VAR(player_save_migration_timer)
 	nif_persistent_data = istext(nif_data) ? nif_data : null
 	var/limbmodstr
 	READ_PLAYER_SAVE(S, document, "modified_limbs", limbmodstr)
-	if(length(limbmodstr))
-		modified_limbs = safe_json_decode(limbmodstr)
-	else
-		modified_limbs = list()
+	load_limb_modifications(istext(limbmodstr) ? safe_json_decode(limbmodstr) : null)
 
 	var/organmodstr
 	READ_PLAYER_SAVE(S, document, "organ_mods", organmodstr)
@@ -2033,15 +2031,16 @@ GLOBAL_VAR(player_save_migration_timer)
 	else
 		organ_mods = list()
 
+	var/placement_data
+	READ_PLAYER_SAVE(S, document, "organ_placements", placement_data)
+	organ_placements = istext(placement_data) ? safe_json_decode(placement_data) : list()
+
 	var/implantmodstr
 	READ_PLAYER_SAVE(S, document, "implant_mods", implantmodstr)
 	if(length(implantmodstr))
 		implant_mods = safe_json_decode(implantmodstr)
 	else
 		implant_mods = list()
-	sanitize_body_mods()
-	drop_locked_body_mods()
-
 	var/tcgcardstr
 	READ_PLAYER_SAVE(S, document, "tcg_cards", tcgcardstr)
 	if(length(tcgcardstr))
@@ -2394,10 +2393,13 @@ GLOBAL_VAR(player_save_migration_timer)
 	READ_PLAYER_SAVE(S, document, "loadout_enabled", loadout_enabled)
 	// BLUEMOON ADD END
 
-	//try to fix any outdated data if necessary
-	//preference updating will handle saving the updated data for us.
+	var/list/migration_notices
 	if(needs_update >= 0)
-		update_character(needs_update, S, document)		//needs_update == savefile_version if we need an update (positive integer)
+		migration_notices = update_character(needs_update, S, document)
+	else
+		sanitize_character_presets()
+	sanitize_body_mods()
+	drop_locked_body_mods()
 
 	//Sanitize
 
@@ -2701,6 +2703,10 @@ GLOBAL_VAR(player_save_migration_timer)
 			entry -= "group"
 
 	all_quirks = SANITIZE_LIST(all_quirks)
+	sanitize_character_quirks()
+	for(var/preset_name in character_presets)
+		var/list/preset = character_presets[preset_name]
+		sanitize_character_quirks(preset["all_quirks"], preset["implant_mods"])
 
 	language = SANITIZE_LIST(language)
 
@@ -2767,9 +2773,6 @@ GLOBAL_VAR(player_save_migration_timer)
 	splurt_character_pref_load(S, document)
 
 	bluemoon_character_pref_load(S, document)
-	// Вес и остальные настройки слота уже загружены; версия 87 обновляет все слоты при входе.
-	migrate_legacy_body_mods()
-	sanitize_character_presets()
 	loadout_slot = sanitize_num_clamp(loadout_slot, LOADOUT_PRESET_SLOT, MAXIMUM_LOADOUT_SAVES, active_character_preset ? LOADOUT_PRESET_SLOT : initial(loadout_slot), TRUE)
 	if(restore_preset_loadout && active_character_preset)
 		var/list/active_preset = character_presets[active_character_preset]
@@ -2780,6 +2783,8 @@ GLOBAL_VAR(player_save_migration_timer)
 	load_tattoo_prefs(S, document) // BLUEMOON ADD - загрузка татуировок
 	if(!provided)
 		character_setup_ui?.record_saved_state()
+		if(length(migration_notices) && parent && (!parent.prefs || parent.prefs == src))
+			to_chat(parent, span_warning("Слот [slot]. Не удалось перенести особенности в модули:<br>[html_encode(jointext(migration_notices, "; "))]"))
 
 	if(parent?.prefs == src)
 		parent.tgui_panel?.emotes_send_list()
@@ -3240,6 +3245,8 @@ GLOBAL_VAR(player_save_migration_timer)
 		WRITE_PLAYER_SAVE(S, document, "modified_limbs", safe_json_encode(modified_limbs))
 	if(islist(organ_mods))
 		WRITE_PLAYER_SAVE(S, document, "organ_mods", safe_json_encode(organ_mods))
+	if(islist(organ_placements))
+		WRITE_PLAYER_SAVE(S, document, "organ_placements", safe_json_encode(organ_placements))
 	if(islist(implant_mods))
 		WRITE_PLAYER_SAVE(S, document, "implant_mods", safe_json_encode(implant_mods))
 	WRITE_PLAYER_SAVE(S, document, "chosen_limb_id", chosen_limb_id)

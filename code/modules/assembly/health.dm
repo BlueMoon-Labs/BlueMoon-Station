@@ -9,6 +9,20 @@
 	var/health_scan
 	var/alarm_health = HEALTH_THRESHOLD_CRIT
 
+/obj/item/assembly/health/Initialize(mapload)
+	. = ..()
+	var/static/list/connections = list(COMSIG_CARBON_STATUS_TAB = PROC_REF(show_health))
+	AddElement(/datum/element/connect_loc, connections)
+
+/obj/item/assembly/health/proc/show_health(mob/living/carbon/body, list/lines)
+	SIGNAL_HANDLER
+	// Несколько датчиков в инвентаре показывают одну строку даже при выключенной тревоге.
+	if(QDELETED(src) || loc != body || (locate(/obj/item/assembly/health) in body) != src)
+		return
+	var/list/reading = request_medical_scan(null, body, MEDICAL_SCAN_SENSOR)
+	if(!QDELETED(src) && loc == body && isnum(reading?["absoluteHealth"]))
+		lines += "Здоровье: [reading["absoluteHealth"]]"
+
 /obj/item/assembly/health/examine(mob/user)
 	. = ..()
 	. += "Use it in hand to turn it off/on and Alt-click to swap between \"detect death\" mode and \"detect critical state\" mode."
@@ -37,26 +51,31 @@
 		alarm_health = HEALTH_THRESHOLD_CRIT
 		to_chat(user, "<span class='notice'>You toggle [src] to \"detect critical state\" mode.</span>")
 
+/obj/item/assembly/health/proc/monitored_body()
+	RETURN_TYPE(/mob/living)
+	var/atom/current = connected?.holder || src
+	while(current && !ismob(current))
+		current = current.loc
+	return isliving(current) ? current : null
+
 /obj/item/assembly/health/process()
 	if(!scanning || !secured)
 		return
-
-	var/atom/A = src
-	if(connected && connected.holder)
-		A = connected.holder
-	for(A, A && !ismob(A), A=A.loc);
-	// like get_turf(), but for mobs.
-	var/mob/living/M = A
-
-	if(M)
-		health_scan = M.health
-		if(health_scan <= alarm_health)
-			pulse()
-			audible_message("[icon2html(src, hearers(src))] *beep* *beep* *beep*")
-			playsound(src, 'sound/machines/triple_beep.ogg', ASSEMBLY_BEEP_VOLUME, TRUE)
-			toggle_scan()
+	var/mob/living/body = monitored_body()
+	var/list/reading = body ? request_medical_scan(null, body, MEDICAL_SCAN_SENSOR) : null
+	if(QDELETED(src) || !scanning || !secured || QDELETED(body) || monitored_body() != body || !isnum(reading?["absoluteHealth"]))
+		health_scan = null
 		return
-	return
+	health_scan = reading["absoluteHealth"]
+	if(health_scan > alarm_health)
+		return
+	pulse()
+	if(QDELETED(src))
+		return
+	audible_message("[icon2html(src, hearers(src))] *бип* *бип* *бип*")
+	playsound(src, 'sound/machines/triple_beep.ogg', ASSEMBLY_BEEP_VOLUME, TRUE)
+	if(scanning)
+		toggle_scan()
 
 /obj/item/assembly/health/proc/toggle_scan()
 	if(!secured)

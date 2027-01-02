@@ -8,7 +8,10 @@
 	icon_state = "brain-s"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ADDITIONAL
 
-/datum/surgery/core_removal/can_start(mob/user, mob/living/target, obj/item/tool)
+/datum/surgery/core_removal/has_current_target()
+	return ..() && target.stat == DEAD
+
+/datum/surgery/core_removal/can_start(mob/user, mob/living/target, obj/item/tool, limb_id)
 	if(target.stat == DEAD)
 		return TRUE
 	return FALSE

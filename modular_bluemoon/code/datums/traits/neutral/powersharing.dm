@@ -5,11 +5,17 @@
 	gain_text = span_danger("Я могу делиться энергией с другими!")
 	lose_text = span_notice("Я вам что, павербанк? Катитесь к чёрту!")
 	on_spawn_immediate = FALSE // иначе on_spawn из-за потенциального удаления квирка ломается
-	mob_trait = TRAIT_BLUEMOON_POWERSHARING
+	organ_grants = list(ORGAN_SLOT_POWER_SHARING = /obj/item/organ/accessory/power_module/power_sharing)
+	character_setup_available = FALSE
+
+/datum/quirk/powersharing/can_grant_organs(mob/living/carbon/body)
+	return ishuman(body) && isrobotic(body)
 
 /datum/quirk/powersharing/on_spawn()
 	. = ..()
-	if(!isrobotic(quirk_holder))
+	if(QDELETED(quirk_holder))
+		return
+	if(!can_grant_organs(quirk_holder))
 		to_chat(quirk_holder, span_warning("Все квирки были сброшены, т.к. квирк [src] не подходит виду персонажа."))
 		var/list/user_quirks = quirk_holder.roundstart_quirks
 		user_quirks -= src
@@ -17,16 +23,35 @@
 			qdel(Q)
 		qdel(src)
 
-/datum/quirk/powersharing/add()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(!istype(H) || !isrobotic(H))
-		return
-	H.physiology.hunger_mod *= 1.05
+// Модуль отвечает за отдачу энергии. Разъём и накопитель предоставляют другие части тела.
+/obj/item/organ/accessory/power_module/power_sharing
+	name = "bidirectional charging module"
+	desc = "Модуль обратной подачи энергии через зарядный кабель. Увеличивает постоянный расход энергии на 5%."
+	icon_state = "brain_implant"
+	zone = BODY_ZONE_CHEST
+	slot = ORGAN_SLOT_POWER_SHARING
+	status = ORGAN_ROBOTIC
+	organ_flags = ORGAN_SYNTHETIC
+	ru_name = "модуль двусторонней зарядки"
+	ru_name_capital = "Модуль двусторонней зарядки"
+	hunger_multiplier = 1.05
+	granted_traits = list(TRAIT_BLUEMOON_POWERSHARING)
 
-/datum/quirk/powersharing/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(!istype(H) || !isrobotic(H))
-		return
-	if(!H.physiology)
-		return
-	H.physiology.hunger_mod /= 1.05
+/datum/body_modification/organ_power_sharing
+	item_type = /obj/item/organ/accessory/power_module/power_sharing
+	placement_zones = ORGAN_PLACEMENT_COMPACT
+	implant = list("id" = "power_sharing", "label" = "Двусторонняя зарядка", "desc" = "Позволяет отдавать энергию через зарядный кабель; повышает расход на 5%.", "cost" = 1, "path" = /obj/item/organ/accessory/power_module/power_sharing, "requires" = list(ORGAN_SLOT_POWER_CELL = /datum/organ_socket/item/cell))
+
+/obj/item/organ/accessory/power_module/power_sharing/apply_effects(mob/living/carbon/body)
+	..()
+	if(effects_applied && installed_in(body))
+		RegisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES, PROC_REF(on_power_query))
+
+/obj/item/organ/accessory/power_module/power_sharing/remove_effects(mob/living/carbon/body)
+	UnregisterSignal(body, COMSIG_LIVING_POWER_CAPABILITIES)
+	return ..()
+
+/obj/item/organ/accessory/power_module/power_sharing/proc/on_power_query(mob/living/carbon/body, datum/power_connection/connection)
+	SIGNAL_HANDLER
+	if(effects_applied && installed_in(body) && !(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		return POWER_CAP_SHARING

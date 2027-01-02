@@ -108,19 +108,12 @@
 	name = "Открыть люк"
 	accept_hand = 1
 	time = 10
-	preop_sound = 'sound/items/ratchet.ogg'
 	preop_sound = 'sound/machines/doorclick.ogg'
 
 /datum/surgery_step/open_hatch/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, "<span class='notice'>You begin to open the hatch holders in [target]'s [parse_zone(target_zone)]...</span>",
 		"[user] begins to open the hatch holders in [target]'s [parse_zone(target_zone)].",
 		"[user] begins to open the hatch holders in [target]'s [parse_zone(target_zone)].")
-
-/datum/surgery_step/mechanic_unwrench/tool_check(mob/user, obj/item/tool)
-	if(tool.usesound)
-		preop_sound = tool.usesound
-
-	return TRUE
 
 //cut wires
 /datum/surgery_step/cut_wires
@@ -167,9 +160,10 @@
 	time = 24
 
 /datum/surgery_step/weld_plating/tool_check(mob/user, obj/item/tool)
-	if(implement_type == TOOL_WELDER && !tool.use_tool(user, user, 0, volume=50, amount=1))
-		return FALSE
-	return TRUE
+	return tool.tool_use_check(user, 1)
+
+/datum/surgery_step/weld_plating/consume_attempt(mob/user, mob/living/target, obj/item/tool, datum/surgery/surgery)
+	return tool.use_tool(target, user, 0, volume = 50, amount = 1)
 
 /datum/surgery_step/weld_plating/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, "<span class='notice'>You begin to weld [target]'s [parse_zone(target_zone)] plating...</span>",
@@ -197,16 +191,12 @@
 	var/obj/item/bodypart/limb = surgery.operated_bodypart
 	if(QDELETED(limb) || limb.owner != target || surgery.get_target_bodypart(target, target_zone) != limb || !limb.is_robotic_limb())
 		return FALSE
-	// За время операции ожог мог усилиться, и replace_wound() заменил исходную рану.
-	var/datum/wound/burn/wiring = limb.get_wound_type(/datum/wound/burn)
-	if(QDELETED(wiring) || !wiring.synthetic_mode || wiring.nanogel_active)
+	var/datum/wound/burn/wiring = surgery.operated_wound
+	if(!surgery.has_current_target() || QDELETED(wiring) || !wiring.synthetic_mode)
+		return FALSE
+	if(wiring.nanogel_active)
 		to_chat(user, span_notice("Замена проводки больше не требуется. Закройте панель."))
 		return TRUE
-	if(wiring != surgery.operated_wound)
-		if(surgery.operated_wound?.attached_surgery == surgery)
-			surgery.operated_wound.attached_surgery = null
-		surgery.operated_wound = wiring
-		wiring.attached_surgery = surgery
 	var/obj/item/stack/cable_coil/coil = tool
 	if(QDELETED(coil) || !istype(coil) || !coil.use(cableamount))
 		to_chat(user, span_warning("Для замены проводки нужно [cableamount] ед. кабеля."))
@@ -215,9 +205,7 @@
 		span_notice("[user] заменяет проводку у [target] ([limb.ru_name])."),
 		span_notice("[user] заканчивает замену проводки у [target]."))
 	limb.repair_burn_with_cable(cableamount, surgical = TRUE)
-	wiring.attached_surgery = null
-	QDEL_NULL(surgery.operated_wound)
-	return TRUE
+	return surgery.finish_wound()
 
 /datum/surgery_step/replace_wires/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, span_notice("Вы начинаете замену проводки. Потребуется [cableamount] ед. кабеля."),
@@ -234,15 +222,13 @@
 /datum/surgery_step/add_plating/tool_check(mob/user, obj/item/tool)
 	var/obj/item/stack/sheet/metal/plat = tool
 	if(plat.get_amount() < metalamount)
-		to_chat(user, "<span class='warning'>Not enough metal!</span>")
+		to_chat(user, span_warning("Для установки панелей нужно [metalamount] ед. металла."))
 		return FALSE
 	return TRUE
 
 /datum/surgery_step/add_plating/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	var/obj/item/stack/sheet/metal/plat = tool
-	if(plat && !(plat.get_amount()<metalamount)) //failproof
-		plat.use(metalamount)
-	return TRUE
+	return istype(plat) && !QDELETED(plat) && plat.use(metalamount)
 
 /datum/surgery_step/add_plating/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(user, target, "<span class='notice'>You begin to add plating to [target]'s [parse_zone(target_zone)]...</span>",

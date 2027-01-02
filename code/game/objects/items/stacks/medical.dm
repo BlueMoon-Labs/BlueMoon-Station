@@ -84,8 +84,8 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 			var/mob/living/carbon/carbon_patient = patient
 			var/list/damaged_limbs = list()
 			for(var/obj/item/bodypart/limb as anything in carbon_patient.bodyparts)
-				if(try_heal_checks(patient, user, limb.body_zone, silent = TRUE))
-					damaged_limbs += limb.body_zone
+				if(try_heal_checks(patient, user, limb.limb_slot_id, silent = TRUE))
+					damaged_limbs += limb.limb_slot_id
 
 			if(!length(damaged_limbs))
 				if(carbon_patient.getBruteLoss_nonProsthetic() > 0 || carbon_patient.getFireLoss_nonProsthetic() > 0)
@@ -99,9 +99,9 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 							var/obj/item/clothing/bl_cover = get_bodypart_protecting_clothing_by_coverage(H_bl, bl_limb)
 							if(bl_cover && (bl_cover.clothing_flags & THICKMATERIAL))
 								if(istype(bl_cover, /obj/item/clothing/suit/space))
-									blocked_suit_bl += get_heal_zone_name(patient, bl_limb.body_zone)
+									blocked_suit_bl += get_heal_zone_name(patient, bl_limb.limb_slot_id)
 								else
-									blocked_armor_bl += get_heal_zone_name(patient, bl_limb.body_zone)
+									blocked_armor_bl += get_heal_zone_name(patient, bl_limb.limb_slot_id)
 						if(length(blocked_suit_bl))
 							patient.balloon_alert(user, "[blocked_suit_bl.Join(", ")] закрыт[length(blocked_suit_bl) > 1 ? "ы" : "а"] скафандром!")
 						else if(length(blocked_armor_bl))
@@ -140,6 +140,8 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
  * * continuous - если установлено в TRUE, будет проигрываться непрерывный звук лечения
  */
 /obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/living/user, healed_zone, silent = FALSE, auto_change_zone = TRUE, continuous = FALSE)
+	var/original_zone = healed_zone
+	var/obj/item/bodypart/selected = iscarbon(patient) ? patient.get_bodypart(healed_zone) : null
 	if(patient == user)
 		if(!silent)
 			user.visible_message("<span class='notice'>[user] начинает наносить \the [src] на себя...</span>", "<span class='notice'>Вы начали наносить \the [src] на себя...</span>")
@@ -162,7 +164,11 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 		if(!silent)
 			user.visible_message("<span class='notice'>[user] наносит \the [src] на [patient].</span>", "<span class='notice'>Вы наносите \the [src] на [patient].</span>")
 
+	if(QDELETED(src) || QDELETED(user) || QDELETED(patient) || get_amount() < 1)
+		return
 	if(iscarbon(patient))
+		if(healed_zone == original_zone && (QDELETED(selected) || patient.get_bodypart(healed_zone) != selected))
+			return
 		if(!heal_carbon_new(patient, user, healed_zone))
 			return
 	else if(isanimal(patient))
@@ -198,9 +204,9 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 /obj/item/stack/medical/proc/try_heal_auto_change_zone(mob/living/carbon/patient, mob/living/user, preferred_target, last_zone)
 	var/list/other_affected_limbs = list()
 	for(var/obj/item/bodypart/limb as anything in patient.bodyparts)
-		if(!try_heal_checks(patient, user, limb.body_zone, silent = TRUE))
+		if(!try_heal_checks(patient, user, limb.limb_slot_id, silent = TRUE))
 			continue
-		other_affected_limbs += limb.body_zone
+		other_affected_limbs += limb.limb_slot_id
 
 	if(!length(other_affected_limbs))
 		if(patient.getBruteLoss_nonProsthetic() > 0 || patient.getFireLoss_nonProsthetic() > 0)
@@ -214,9 +220,9 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 					var/obj/item/clothing/covering = get_bodypart_protecting_clothing_by_coverage(H, limb)
 					if(covering && (covering.clothing_flags & THICKMATERIAL))
 						if(istype(covering, /obj/item/clothing/suit/space))
-							blocked_spacesuit += get_heal_zone_name(patient, limb.body_zone)
+							blocked_spacesuit += get_heal_zone_name(patient, limb.limb_slot_id)
 						else
-							blocked_armor += get_heal_zone_name(patient, limb.body_zone)
+							blocked_armor += get_heal_zone_name(patient, limb.limb_slot_id)
 				if(length(blocked_spacesuit))
 					patient.balloon_alert(user, "[blocked_spacesuit.Join(", ")] [length(blocked_spacesuit) > 1 ? "закрыты" : "закрыта"] скафандром!")
 				else if(length(blocked_armor))
@@ -234,7 +240,8 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 /obj/item/stack/medical/proc/get_heal_zone_name(mob/living/patient, zone)
 	if(HAS_TRAIT(patient, TRAIT_NAGA_ANATOMY) && (zone == BODY_ZONE_L_LEG || zone == BODY_ZONE_R_LEG))
 		return "опорный хвост"
-	return ru_parse_zone(zone)
+	var/obj/item/bodypart/part = patient.get_bodypart(zone)
+	return part?.ru_name || ru_parse_zone(part?.body_zone || zone)
 
 /obj/item/stack/medical/proc/try_heal_manual_target(mob/living/carbon/patient, mob/living/user)
 	patient.balloon_alert(user, "оцениваем состояние...")
@@ -383,9 +390,7 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 
 	if((affecting.brute_dam && heal_brute) || (affecting.burn_dam && heal_burn))
 		user.visible_message("<span class='green'>[user] наносит \the [src] на [ru_kogo_zone(affecting.name)] [C].</span>", "<span class='green'>Вы наносите \the [src] на [ru_kogo_zone(affecting.name)] [C].</span>")
-		if(affecting.heal_damage(heal_brute*efficiency, heal_burn*efficiency))
-			C.update_damage_overlays()
-		healed_something = TRUE
+		healed_something = C.heal_bodypart_damage(heal_brute * efficiency, heal_burn * efficiency, selected = affecting)
 
 	if(LAZYLEN(affecting.wounds))
 		for(var/datum/wound/iter_wound as anything in affecting.wounds)
@@ -541,6 +546,7 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 		M.balloon_alert(user, pick("уже перевязано!", "повязка чистая!"))
 		return
 
+	var/obj/item/stack/previous = limb.current_gauze
 	var/treatment_delay = (user == M ? self_delay : other_delay) * get_heal_delay_multiplier(M, healed_zone)
 	user.visible_message(
 		"<span class='warning'>[user] пытается перевязать рану на [limb.ru_name_v] персонажа [M] с помощью [src]...</span>",
@@ -552,18 +558,40 @@ GLOBAL_LIST_INIT(medical_armor_as_regular_list, typecacheof(list(
 
 	if(!do_after(user, treatment_delay, target = M))
 		return
+	if(QDELETED(src) || QDELETED(M) || QDELETED(user) || QDELETED(limb) || M.get_bodypart(healed_zone) != limb || previous != limb.current_gauze || user.get_active_held_item() != src)
+		return
+	if(!try_heal_checks(M, user, healed_zone, silent = TRUE) || !limb.apply_gauze(src))
+		return
 
-	if(heal_end_sound)
-		playsound(M, heal_end_sound, 75, TRUE)
-
+	// Последняя единица расходника уже может быть удалена. Эффект принадлежит закреплённой повязке.
+	var/obj/item/stack/medical/gauze/dressing = limb.current_gauze
+	if(!istype(dressing) || QDELETED(dressing) || QDELETED(M) || QDELETED(user) || limb.owner != M)
+		return
+	if(dressing.heal_end_sound)
+		playsound(M, dressing.heal_end_sound, 75, TRUE)
 	user.visible_message(
-		"<span class='green'>[user] наносит [src] на конечность персонажа [M]</span>",
-		"<span class='green'>Вы перевязали раны на [user == M ? "своей конечности" : "конечности персонажа [M]"].</span>",
+		span_green("[user] накладывает [dressing] на конечность персонажа [M]."),
+		span_green("Вы перевязали раны на [user == M ? "своей конечности" : "конечности персонажа [M]"]."),
 	)
-	limb.apply_gauze(src)
-	on_gauze_applied(M, user, limb)
-	if((heal_brute && limb.brute_dam > 0) || (heal_burn && limb.burn_dam > 0))
-		heal_carbon_new(M, user, healed_zone)
+	dressing.on_gauze_applied(M, user, limb)
+	if(QDELETED(dressing) || QDELETED(limb) || QDELETED(M) || QDELETED(user) || limb.current_gauze != dressing || M.get_bodypart(healed_zone) != limb)
+		return
+	if((dressing.heal_brute && limb.brute_dam > 0) || (dressing.heal_burn && limb.burn_dam > 0))
+		dressing.heal_carbon_new(M, user, healed_zone)
+
+/obj/item/stack/medical/gauze/make_dressing(obj/item/bodypart/part)
+	var/obj/item/stack/medical/gauze/dressing = ..()
+	if(!istype(dressing) || QDELETED(dressing))
+		return null
+	dressing.heal_brute = heal_brute
+	dressing.heal_burn = heal_burn
+	dressing.heal_dead_multiplier = heal_dead_multiplier
+	dressing.stop_bleeding = stop_bleeding
+	dressing.sanitization = sanitization
+	dressing.flesh_regeneration = flesh_regeneration
+	dressing.burn_cleanliness_bonus = burn_cleanliness_bonus
+	dressing.heal_end_sound = heal_end_sound
+	return dressing
 
 /obj/item/stack/medical/gauze/proc/on_gauze_applied(mob/living/patient, mob/living/user, obj/item/bodypart/limb)
 	if(limb.get_bleed_rate())

@@ -9,7 +9,7 @@
 /datum/species/jelly/skull_type = null
 /datum/species/nucleation/skull_type = null
 /datum/species/pod/skull_type = null
-/datum/species/protean/skull_type = null
+/datum/species/mammal/protean/skull_type = null
 /datum/species/xeno/skull_type = null
 /datum/species/diona/skull_type = null
 /datum/species/ethereal/skull_type = null

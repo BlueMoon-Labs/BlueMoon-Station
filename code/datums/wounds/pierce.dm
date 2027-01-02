@@ -30,29 +30,30 @@
 	/// How long do we wait for the next lung stroke?
 	var/trauma_cycle_cooldown = 1.3 MINUTES
 
+/datum/wound/pierce/proc/affects_lungs()
+	if(!victim || !limb || (severity != WOUND_SEVERITY_SEVERE && severity != WOUND_SEVERITY_CRITICAL))
+		return FALSE
+	// Прицельный прокол глаза не задевает лёгкие, даже если они в одной части тела.
+	if(istype(src, /datum/wound/pierce/severe/eye) || HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM))
+		return FALSE
+	return !!victim.get_organ_in_bodypart(ORGAN_SLOT_LUNGS, limb.limb_slot_id)
+
 /datum/wound/pierce/apply_wound(obj/item/bodypart/L, silent, datum/wound/old_wound, smited)
 	. = ..()
-	if(!victim)
-		return
-	if(L.body_zone == BODY_ZONE_CHEST && (severity == WOUND_SEVERITY_SEVERE || severity == WOUND_SEVERITY_CRITICAL))
-		if(!HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD
-			ru_name = "Пробитие лёгкого"
-			ru_name_r = "пробития лёгкого"
-			occur_text = "раскалывается, приводя к обильному кашлю"
-			examine_desc = "имеет углубленную выемку, из которой выходит воздух"
+	if(affects_lungs())
+		ru_name = "Пробитие лёгкого"
+		ru_name_r = "пробития лёгкого"
+		occur_text = "раскалывается, приводя к обильному кашлю"
+		examine_desc = "имеет углубленную выемку, из которой выходит воздух"
 
 /datum/wound/pierce/wound_injury(datum/wound/old_wound)
-	if(limb.body_zone == BODY_ZONE_CHEST && (severity == WOUND_SEVERITY_SEVERE || severity == WOUND_SEVERITY_CRITICAL))
-		if(!HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD
-			processes = TRUE
-			victim.adjustOrganLoss(ORGAN_SLOT_LUNGS,15)
-			next_trauma_cycle = world.time + (rand(100-20, 100+20) * 0.01 * trauma_cycle_cooldown)
-			// Лёгкое пробито у любого тела, а вот задыхаться и кашлять от этого может
-			// только живое: труп не дышит, и лишняя кислородная нехватка ему только
-			// портит шансы на дефибрилляцию.
-			if(!victim_appears_dead())
-				victim.adjustOxyLoss(15)
-				victim.emote("cough")
+	if(affects_lungs())
+		victim.adjustOrganLoss(ORGAN_SLOT_LUNGS, 15)
+		next_trauma_cycle = world.time + (rand(100-20, 100+20) * 0.01 * trauma_cycle_cooldown)
+		// Прокол повреждает орган и у трупа, а кашель и удушье бывают только у живых.
+		if(!victim_appears_dead())
+			victim.adjustOxyLoss(15)
+			victim.emote("cough")
 
 	blood_flow = initial_flow
 
@@ -75,7 +76,7 @@
 				victim.visible_message("<span class='smalldanger'>Небольшая струя [HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM) ? "чёрной жидкости" : "крови"] стекает по [limb.ru_name_v] - персонажа [victim]!</span>", "<span class='danger'>Вы откашливаете сгусток [HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM) ? "чёрной жидкости" : "крови"]!</span>", vision_distance=COMBAT_MESSAGE_RANGE)
 				if(ishuman(victim))
 					var/mob/living/carbon/human/H = victim
-					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.dna.species.exotic_blood_color)
+					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.get_wound_color())
 				else
 					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir)
 				victim.bleed(blood_bled)
@@ -84,19 +85,19 @@
 				victim.bleed(blood_bled)
 				if(ishuman(victim))
 					var/mob/living/carbon/human/H = victim
-					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.dna.species.exotic_blood_color)
+					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir, H.get_wound_color())
 				else
 					new /obj/effect/temp_visual/dir_setting/bloodsplatter(victim.loc, victim.dir)
 				victim.add_splatter_floor(get_step(victim.loc, victim.dir))
 
 /datum/wound/pierce/handle_process()
 	. = ..()
-	if(limb.body_zone == BODY_ZONE_CHEST && (severity == WOUND_SEVERITY_SEVERE || severity == WOUND_SEVERITY_CRITICAL) && world.time > next_trauma_cycle)
+	if(!isnull(next_trauma_cycle) && world.time > next_trauma_cycle)
 		next_trauma_cycle = world.time + (rand(100-20, 100+20) * 0.01 * trauma_cycle_cooldown)
 		// handle_wounds() в /mob/living/BiologicalLife() зовётся ДО выхода по stat == DEAD,
 		// так что без этого гейта пробитое лёгкое трупа продолжало "хватать воздух" и
 		// накапливать OxyLoss до конца раунда.
-		if(!victim_appears_dead() && !HAS_TRAIT(victim, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON ADD
+		if(!victim_appears_dead() && affects_lungs())
 			victim.adjustOxyLoss(20)
 			victim.emote("gasp")
 
@@ -334,7 +335,6 @@
 	treat_text = "Перекрыть кровотечение бинтом или прижиганием, затем оказать офтальмологическую помощь."
 	examine_desc = "имеет проколотый глаз, из глазницы хлещет кровь"
 	occur_text = "выплёскивает струю крови, обнажая раздавленный глаз"
-	viable_zones = list(BODY_ZONE_HEAD)
 	/// TRUE = right eye overlay, FALSE = left
 	var/right_side = FALSE
 
@@ -342,7 +342,7 @@
 	if(!istype(L) || !L.owner)
 		qdel(src)
 		return FALSE
-	var/obj/item/organ/eyes/eyes = L.owner.getorganslot(ORGAN_SLOT_EYES)
+	var/obj/item/organ/eyes/eyes = L.owner.get_organ_in_bodypart(ORGAN_SLOT_EYES, L.limb_slot_id)
 	if(!istype(eyes))
 		qdel(src)
 		return FALSE
@@ -354,12 +354,13 @@
 	. = ..()
 	if(QDELETED(src) || !limb)
 		return FALSE
-	RegisterSignal(limb, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY, PROC_REF(wound_overlay))
-	limb.update_part_wound_overlay()
+	if(limb.body_zone == BODY_ZONE_HEAD)
+		RegisterSignal(limb, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY, PROC_REF(wound_overlay))
+		limb.update_part_wound_overlay()
 	return TRUE
 
 /datum/wound/pierce/severe/eye/remove_wound(ignore_limb, replaced)
-	if(!isnull(limb))
+	if(limb?.body_zone == BODY_ZONE_HEAD)
 		UnregisterSignal(limb, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY)
 	return ..()
 

@@ -49,6 +49,8 @@
 
 	wound_resistance = 10
 	scars_covered_by_clothes = FALSE
+	// После отделения головы владельца уже нет, а вид мог хранить мозг в другом месте.
+	var/expects_brain = TRUE
 
 /// Отрезанная голова хранит мозг, мозгомоба и глаза жёсткими ссылками. Своего
 /// Destroy у неё не было, поэтому qdel головы уводил содержимое в qdel штатным
@@ -66,6 +68,16 @@
 		return FALSE
 	return ..()
 
+// Вернуть разум в мозг перед извлечением или пересадкой, даже если его отвергнет реципиент.
+/obj/item/bodypart/head/proc/restore_brainmob()
+	if(!brainmob)
+		return
+	brainmob.container = null
+	if(brainmob.loc != brain)
+		brainmob.doMove(brain)
+	brain.brainmob = brainmob
+	brainmob = null
+
 /obj/item/bodypart/head/drop_organs(mob/user)
 	var/turf/T = get_turf(src)
 	if(!is_robotic_limb())
@@ -74,11 +86,7 @@
 		if(I == brain)
 			if(user)
 				user.visible_message("<span class='warning'>[user] saws [src] open and pulls out a brain!</span>", "<span class='notice'>You saw [src] open and pull out a brain.</span>")
-			if(brainmob)
-				brainmob.container = null
-				brainmob.forceMove(brain)
-				brain.brainmob = brainmob
-				brainmob = null
+			restore_brainmob()
 			brain.forceMove(T)
 			brain = null
 			update_icon_dropped()
@@ -104,6 +112,7 @@
 
 	if(dropping_limb)
 		detached_hair_paint = null
+		expects_brain = C.brain_in_head()
 
 	real_name = C.real_name
 	if(HAS_TRAIT(C, TRAIT_HUSK))
@@ -196,8 +205,7 @@
 						facial_overlay.pixel_z += facial_overlay.pixel_y - paint["offset_y"]
 					. += facial_overlay
 
-			//Applies the debrained overlay if there is no brain
-			if(!brain && !ignore_brain)
+			if(expects_brain && !brain && !ignore_brain)
 				var/image/debrain_overlay = image(layer = -HAIR_LAYER, dir = SOUTH)
 				if(animal_origin == ALIEN_BODYPART)
 					debrain_overlay.icon = 'icons/mob/animal_parts.dmi'

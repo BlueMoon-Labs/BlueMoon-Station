@@ -305,7 +305,6 @@
 #define COMSIG_MOVABLE_PRE_IMPACT "movable_pre_impact"
 #define COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON "atom_after_successful_initialized_on"
 #define COMSIG_MULTITOOL_REMOVE_BUFFER "multitool_remove_buffer"
-#define COMSIG_LIVING_HANDLE_BREATHING "living_handle_breathing"
 #define COMSIG_ITEM_FRIED "item_fried"
 #define COMSIG_ITEM_BARBEQUE_GRILLED "item_barbeque_grilled"
 #define COMSIG_ATOM_ON_LAZARUS_INJECTOR "atom_on_lazarus_injector"

@@ -36,15 +36,12 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 						  list(/datum/quirk/thirsty::name,				/datum/quirk/bloodfledge::name),
 						  list(/datum/quirk/thirsty::name,				/datum/quirk/incubus::name),
 						  list(/datum/quirk/thirsty::name,				/datum/quirk/succubus::name),
-						  list(/datum/quirk/thirsty::name, 				/datum/quirk/powersaving::name),
-						  list(/datum/quirk/thirsty::name, 				/datum/quirk/coolant_generator::name),
 						  list(/datum/quirk/jiggly_ass::name,			/datum/quirk/steel_ass::name),
 						  list(/datum/quirk/beastspirit::name, 			/datum/quirk/dullahan::name),
 						  list(/datum/quirk/clearly_audible::name, 		/datum/quirk/mute::name),
 						  /*list(/datum/quirk/no_smell::name, 			/datum/quirk/breathless::name),*/
 						  list(/datum/quirk/shriek::name, 				/datum/quirk/mute::name),
 						  list(/datum/quirk/nt_employee::name, 			/datum/quirk/syndi_employee::name),
-						  list(/datum/quirk/powersaving::name, 			/datum/quirk/hungry::name),
 						  list(/datum/quirk/syscleaner::name, 			/datum/quirk/restorative_metabolism::name),
 						  list(/datum/quirk/restorative_nanobots::name, /datum/quirk/restorative_metabolism::name),
 						  list(/datum/quirk/water_vulnerability::name, 	/datum/quirk/bluemoon_shower_need::name),
@@ -63,10 +60,13 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		quirk_points[initial(T.name)] = initial(T.value)
 		quirk_names_by_path[T] = initial(T.name)
 
-/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects, roundstart = FALSE, datum/job/job, silent = FALSE, mob/to_chat_target, spawn_items = TRUE, datum/preferences/preferences_source)
+/datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects, roundstart = FALSE, datum/job/job, silent = FALSE, mob/to_chat_target, spawn_items = TRUE, datum/preferences/preferences_source, creating_character = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
 	var/datum/preferences/prefs = preferences_source || cli?.prefs
 	if(!prefs)
 		return
+	// Проверяем только сохранённый выбор игрока; прямые add_quirk() сохраняют ролевые возможности.
+	prefs.sanitize_character_quirks()
 	var/badquirk = FALSE
 	var/list/my_quirks = prefs.all_quirks.Copy()
 	var/list/conflicts
@@ -89,6 +89,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 			my_quirks -= conflicts
 			my_quirks -= compensation
 			log_admin("Quirks cut from [key_name(user)] due to job blacklist: [english_list(conflicts)]; balance: [english_list(compensation)]")
+	// Не распространяем стартовый эффект на квирки, полученные до этой выдачи.
+	var/list/previous_quirks = (spawn_effects && creating_character) ? user.roundstart_quirks.Copy() : null
 	for(var/V in my_quirks)
 		if(V in quirks)
 			var/datum/quirk/Q = quirks[V]
@@ -112,6 +114,10 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 			to_chat(to_chat_target || user, "<span class='boldwarning'>Some quirks have been cut from your character due to them conflicting with your species: [english_list(S.removed_quirks)]</span>")
 			if(LAZYLEN(S.removed_quirks))
 				log_admin("Quirks cut from [key_name(user)] due to species blacklist: [english_list(S.removed_quirks)]")
+		if(previous_quirks && !QDELETED(H))
+			var/list/added_quirks = H.roundstart_quirks - previous_quirks
+			if(length(added_quirks))
+				SEND_SIGNAL(H, COMSIG_CARBON_INITIAL_QUIRKS, added_quirks)
 
 /datum/controller/subsystem/processing/quirks/proc/quirk_path_by_name(name)
 	return quirks[name]

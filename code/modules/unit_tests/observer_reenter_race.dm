@@ -16,6 +16,7 @@
 	SIGNAL_HANDLER
 	// В проде к моменту спавна qdel ключ уже уехал с призрака - повторяем это,
 	// иначе qdel моба с ключом уйдёт в ghostize() и наплодит новых обсерверов
+	new_mob.key = old_mob.key
 	old_mob.key = null
 	qdel(old_mob)
 
@@ -60,3 +61,23 @@
 	TEST_ASSERT(QDELETED(ghost), "Призрак не был удалён после возврата в тело")
 
 	body.key = null // иначе qdel тела в teardown уйдёт в ghostize()
+
+/datum/unit_test/reenter_corpse_rejected/proc/reject_transfer()
+	SIGNAL_HANDLER
+	return COMPONENT_STOP_MIND_TRANSFER
+
+/datum/unit_test/reenter_corpse_rejected/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.mind_initialize()
+	allocated += body.mind
+	var/mob/dead/observer/ghost = new(run_loc_floor_bottom_left)
+	allocated += ghost
+	ghost.mind = body.mind
+	ghost.can_reenter_corpse = TRUE
+	ghost.key = "unit_test_reenter"
+	RegisterSignal(body, COMSIG_MOB_PRE_PLAYER_CHANGE, PROC_REF(reject_transfer))
+	var/accepted = ghost.do_reenter_corpse()
+	UnregisterSignal(body, COMSIG_MOB_PRE_PLAYER_CHANGE)
+	TEST_ASSERT(!accepted && !QDELETED(ghost) && ghost.key == "unit_test_reenter" && !body.key, "Отказ возврата удалил призрака или передал его ключ.")
+	TEST_ASSERT(ghost.mind == body.mind && body.mind.current == body, "Отказ повредил связь с исходным телом.")
+	ghost.key = null

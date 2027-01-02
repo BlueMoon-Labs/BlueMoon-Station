@@ -113,7 +113,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	var/mob/living/carbon/human/body = hammer_body
 	if(!body.physiology)
 		return
-	body.physiology.heat_mod *= 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100
+	body.physiology.set_modifier(src, "forge_heat", list("heat_mod" = 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100))
 	fire_guarded = TRUE
 
 /datum/eldritch_knowledge/base_hammer/proc/drop_forge_passives()
@@ -122,7 +122,7 @@ GLOBAL_LIST_INIT(heretic_hammer_forges, list(
 	fire_guarded = FALSE
 	var/mob/living/carbon/human/body = hammer_body
 	if(ishuman(body) && body.physiology)
-		body.physiology.heat_mod /= 1 - HERETIC_HAMMER_FORGE_FIRE_CUT / 100
+		body.physiology.remove_modifier(src, "forge_heat")
 
 /// Еретик горит или рядом огонь: пламя, живой горящий, горячая наковальня вознесения.
 /proc/heretic_hammer_fire_near(mob/living/user)

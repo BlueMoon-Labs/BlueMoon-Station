@@ -87,27 +87,32 @@
 
 /mob/living/carbon/human/set_hud_used(datum/hud/new_hud)
 	. = ..()
-	update_robotic_screenhud()
-	update_hunger_and_thirst_hud(TRUE, TRUE)
+	refresh_physiology_hud(src)
 
-/mob/living/carbon/human/proc/update_robotic_screenhud()
-	if(!istype(hud_used, /datum/hud/human))
+// Состав показателей меняется при подключении источника, смене вида или замене самого HUD.
+/proc/refresh_physiology_hud(mob/living/carbon/body)
+	if(QDELETED(body) || !istype(body.hud_used, /datum/hud/human))
 		return
-	var/datum/hud/human/H = hud_used
-	H.set_robotic_screenhud(src)
-
-/// В этот прок нужно вписывать регенерацию и скрытие HUD, если мы имеем дело с human-синтетами
-/datum/hud/human/proc/set_robotic_screenhud(mob/living/carbon/human/H)
-	var/robotic = isrobotic(H)
-	// Проверяем или юзер синтет - если да, то скрываем HUD органиков
-	hunger.invisibility = robotic ? INVISIBILITY_ABSTRACT : 0
-	thirst.invisibility = robotic ? INVISIBILITY_ABSTRACT : 0
-	healths.invisibility = robotic ? INVISIBILITY_ABSTRACT : 0
-
-	// Аналогичная проверка в отношении HUD синтетов
-	coolant_display.invisibility = robotic ? 0 : INVISIBILITY_ABSTRACT
-	charge.invisibility = robotic ? 0 : INVISIBILITY_ABSTRACT
-	healths_synth.invisibility = robotic ? 0 : INVISIBILITY_ABSTRACT
+	var/datum/hud/human/display = body.hud_used
+	var/indicators = SEND_SIGNAL(body, COMSIG_CARBON_PHYSIOLOGY_HUD)
+	if(QDELETED(display) || QDELETED(body) || display != body.hud_used)
+		return
+	var/synth_health = (indicators & PHYSIOLOGY_HUD_SYNTH_HEALTH) && !(indicators & PHYSIOLOGY_HUD_HIDE_SYNTH_HEALTH)
+	var/charge = (indicators & PHYSIOLOGY_HUD_CHARGE) && !(indicators & PHYSIOLOGY_HUD_HIDE_CHARGE)
+	var/coolant = (indicators & PHYSIOLOGY_HUD_COOLANT) && !(indicators & PHYSIOLOGY_HUD_HIDE_COOLANT)
+	if(display.hunger)
+		display.hunger.invisibility = (indicators & PHYSIOLOGY_HUD_HIDE_HUNGER) ? INVISIBILITY_ABSTRACT : 0
+	if(display.thirst)
+		display.thirst.invisibility = (indicators & PHYSIOLOGY_HUD_HIDE_THIRST) ? INVISIBILITY_ABSTRACT : 0
+	if(display.healths)
+		display.healths.invisibility = synth_health ? INVISIBILITY_ABSTRACT : 0
+	if(display.healths_synth)
+		display.healths_synth.invisibility = synth_health ? 0 : INVISIBILITY_ABSTRACT
+	if(display.charge)
+		display.charge.invisibility = charge ? 0 : INVISIBILITY_ABSTRACT
+	if(display.coolant_display)
+		display.coolant_display.invisibility = coolant ? 0 : INVISIBILITY_ABSTRACT
+	body.update_hunger_and_thirst_hud(TRUE, TRUE)
 
 /datum/hud/human/New(mob/living/carbon/human/owner)
 	..()

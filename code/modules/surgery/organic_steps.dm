@@ -23,7 +23,7 @@
 			display_results(user, target, "<span class='notice'>Blood pools around the incision in [H]'s [parse_zone(target_zone)].</span>",
 				"Blood pools around the incision in [H]'s [parse_zone(target_zone)].",
 				"")
-			var/obj/item/bodypart/BP = target.get_bodypart(check_zone(target_zone))
+			var/obj/item/bodypart/BP = surgery.operated_bodypart
 			if(BP)
 				BP.generic_bleedstacks += 10
 	return TRUE
@@ -54,8 +54,7 @@
 	if(locate(/datum/surgery_step/saw) in surgery.steps)
 		target.heal_bodypart_damage(20,0)
 	if (ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/obj/item/bodypart/BP = H.get_bodypart(check_zone(target_zone))
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		if(BP)
 			BP.generic_bleedstacks -= 3
 	return ..()
@@ -96,8 +95,7 @@
 	if(locate(/datum/surgery_step/saw) in surgery.steps)
 		target.heal_bodypart_damage(45,0)
 	if (ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/obj/item/bodypart/BP = H.get_bodypart(check_zone(target_zone))
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		if(BP)
 			BP.generic_bleedstacks -= 3
 	return ..()
@@ -105,8 +103,7 @@
 /datum/surgery_step/close/failure(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
 	if (ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/obj/item/bodypart/BP = H.get_bodypart(check_zone(target_zone))
+		var/obj/item/bodypart/BP = surgery.operated_bodypart
 		if(BP)
 			BP.take_damage(5, BURN)
 
@@ -124,7 +121,7 @@
 		"[user] begins to saw through the bone in [target]'s [parse_zone(target_zone)].")
 
 /datum/surgery_step/saw/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	target.apply_damage(50, BRUTE, "[target_zone]", wound_bonus=CANT_WOUND)
+	target.apply_damage(50, BRUTE, surgery.operated_bodypart, wound_bonus = CANT_WOUND)
 	display_results(user, target, "<span class='notice'>You saw [target]'s [parse_zone(target_zone)] open.</span>",
 		"[user] saws [target]'s [parse_zone(target_zone)] open!",
 		"[user] saws [target]'s [parse_zone(target_zone)] open!")

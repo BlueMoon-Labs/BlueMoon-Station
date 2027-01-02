@@ -3,13 +3,13 @@
 /datum/surgery/robot_eye_surgery
 	name = "Camera Repair"
 	desc = "The operation allows the robot's cameras to be repaired and its vision to be restored."
-	possible_locs = list(BODY_ZONE_PRECISE_EYES)
-	requires_bodypart_type = BODYPART_ROBOTIC	//If you are a Synth with a organic head (somehow), this won't work.
+	target_organ_slot = ORGAN_SLOT_EYES
+	requires_bodypart_type = BODYPART_ROBOTIC
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/fix_cameras, /datum/surgery_step/mechanic_close)
 	icon_state = "cybernetic_eyeballs"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/robot_eye_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/robot_eye_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	var/obj/item/organ/eyes/E = target.getorganslot(ORGAN_SLOT_EYES)
@@ -41,12 +41,4 @@
 
 /datum/surgery_step/fix_cameras/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
-	if(target.getorgan(/obj/item/organ/brain))
-		display_results(user, target, "<span class='warning'>You accidentally stab [target] right in the brain!</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>")
-		target.adjustOrganLoss(ORGAN_SLOT_BRAIN, 70)
-	else
-		display_results(user, target, "<span class='warning'>You accidentally stab [target] right in the brain! Or would have, if [target] had a brain.</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain! Or would have, if [target] had a brain.</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>")
+	damage_nearby_brain(user, target, target_zone)

@@ -299,7 +299,7 @@
 	if(!enzymes)
 		return null
 	for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
-		if(QDELETED(H) || H.mind || H.getorganslot(ORGAN_SLOT_BRAIN))
+		if(QDELETED(H) || H.mind || H.get_anatomy_item(ORGAN_SLOT_BRAIN))
 			continue
 		var/turf/T = get_turf(H)
 		if(T?.z != objective_z_level || H.dna?.unique_enzymes != enzymes)

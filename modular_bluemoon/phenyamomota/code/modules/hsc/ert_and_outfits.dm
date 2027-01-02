@@ -78,7 +78,7 @@
 		/obj/item/organ/cyberimp/chest/chem_implant,
 		/obj/item/organ/cyberimp/arm/shield,
 	)
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /obj/item/defibrillator/compact/loaded_ert/hsc
 	name = "upgraded compact defibrillator"

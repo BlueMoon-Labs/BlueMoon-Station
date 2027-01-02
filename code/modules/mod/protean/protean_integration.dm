@@ -1,17 +1,10 @@
 /obj/item/mod/control/pre_equipped/protean/canStrip(mob/stripper, mob/owner)
 	return TRUE
 
-/mob/living/carbon/human/update_robotic_screenhud()
-	. = ..()
-	if(!isprotean(src) || !hud_used)
-		return
-	// Protean использует обычный индикатор здоровья вместо синтетических показателей батареи и охлаждения.
-	hud_used.hunger.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.thirst.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.healths.invisibility = 0
-	hud_used.charge.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.healths_synth.invisibility = INVISIBILITY_ABSTRACT
-	hud_used.coolant_display.invisibility = INVISIBILITY_ABSTRACT
+/datum/species/mammal/protean/proc/on_physiology_hud(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	if(is_active_on(body))
+		return PHYSIOLOGY_HUD_HIDE_HUNGER | PHYSIOLOGY_HUD_HIDE_THIRST | PHYSIOLOGY_HUD_HIDE_SYNTH_HEALTH | PHYSIOLOGY_HUD_HIDE_CHARGE | PHYSIOLOGY_HUD_HIDE_COOLANT
 
 /obj/item/mod/control/pre_equipped/protean/doStrip(mob/living/stripper, mob/owner)
 	if(owner != get_protean())
@@ -66,47 +59,48 @@
 		item.forceMove(suit)
 	return TRUE
 
-/datum/species/protean/proc/prepare_outfit(mob/living/carbon/human/human)
+/datum/species/mammal/protean/proc/prepare_outfit(mob/living/carbon/human/human)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
-	suit?.drop_suit()
+	if(QDELETED(suit) || suit.wearer != human || !suit.drop_suit())
+		return null
 	return suit
 
-/datum/species/protean/proc/finish_outfit(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
-	if(QDELETED(suit) || human.dna.species != src)
+/datum/species/mammal/protean/proc/finish_outfit(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
+	if(QDELETED(suit) || !is_active_on(human) || get_protean_modsuit(human) != suit || suit.wearer || human.back == suit)
 		return
 	var/obj/item/backpack = human.back
-	var/list/saved_contents = backpack?.contents.Copy()
-	for(var/atom/movable/item in saved_contents)
-		item.moveToNullspace()
 	var/obj/item/mod/control/job_suit = istype(backpack, /obj/item/mod/control) ? backpack : null
 	if(job_suit)
 		job_suit.finish_activation(FALSE)
 		for(var/obj/item/clothing/mod_part/part in job_suit.get_mod_parts(include_cell = FALSE))
 			if(part.loc == human)
 				job_suit.conceal(human, part, TRUE)
-	if(backpack)
-		human.temporarilyRemoveItemFromInventory(backpack, force = TRUE)
-	equip_modsuit(human)
-	if(human.back != suit && !QDELETED(suit))
-		suit.forceMove(human)
-		human.equip_to_slot_if_possible(suit, ITEM_SLOT_BACK, disable_warning = TRUE)
-	ADD_TRAIT(suit, TRAIT_NODROP, PROTEAN_TRAIT)
+	if(backpack && !human.temporarilyRemoveItemFromInventory(backpack, force = TRUE))
+		return
+	if(is_active_on(human) && !QDELETED(suit) && get_protean_modsuit(human) == suit && !suit.wearer && !human.back)
+		equip_modsuit(human)
+	if(!is_active_on(human) || QDELETED(suit) || human.back != suit)
+		if(!QDELETED(human) && backpack?.is_unclaimed_in(human) && !human.try_put_in_hands(backpack))
+			backpack.forceMove(human.drop_location())
+		return
 	if(job_suit)
-		job_suit.forceMove(human)
-		if(!suit.assimilate_modsuit(human, job_suit, TRUE) && !QDELETED(job_suit))
-			// Поглощение не удалось — прячем чужой МОД внутрь своего костюма,
-			// а не оставляем его невидимо болтаться в содержимом тела.
+		// Должностной MOD уже снят. Его содержимое переносится вместе с модулями.
+		if(!suit.assimilate_modsuit(human, job_suit, TRUE) && !QDELETED(suit) && job_suit.is_unclaimed_in(human))
 			job_suit.forceMove(suit)
-	else if(backpack)
-		qdel(backpack)
-	if(!job_suit && !QDELETED(suit))
+		return
+	if(backpack?.is_unclaimed_in(human))
+		var/list/saved_contents = list()
+		var/atom/fallback = human.drop_location()
+		suit.collect_cargo(backpack, saved_contents)
+		suit.restore_cargo(saved_contents, fallback)
+		if(backpack.is_unclaimed_in(human))
+			qdel(backpack)
+	if(!QDELETED(suit) && is_active_on(human))
 		apply_job_skin(human, suit)
-	for(var/atom/movable/item in saved_contents)
-		item.forceMove(suit)
 
 // Чисто косметика: красим встроенный МОД в скин профессии, тему/характеристики не трогаем.
 // Вызывается только когда профессия не выдала настоящий МОД для ассимиляции.
-/datum/species/protean/proc/apply_job_skin(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
+/datum/species/mammal/protean/proc/apply_job_skin(mob/living/carbon/human/human, obj/item/mod/control/pre_equipped/protean/suit)
 	if(QDELETED(suit) || suit.is_active() || suit.stored_modsuit)
 		return
 	var/skin = job_skins[human.mind?.assigned_role]

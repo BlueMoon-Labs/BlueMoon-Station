@@ -390,9 +390,8 @@
 	cooldown_end = world.time + cooldown_time
 	var/mob/living/carbon/human/H = owner
 	if(ishuman(H))
-		H.physiology.armor.melee += (1 - armor_mult) * 100
-		H.physiology.armor.bullet += (1 - armor_mult) * 100
-		H.physiology.armor.laser += (1 - armor_mult) * 100
+		var/armor_bonus = (1 - armor_mult) * 100
+		H.physiology.set_modifier(src, "berserker_armor", armor = list("melee" = armor_bonus, "bullet" = armor_bonus, "laser" = armor_bonus))
 		// Красное свечение по контуру на время действия берсерка.
 		H.add_filter("berserker", 2, list("type" = "outline", "color" = "#FF2222", "alpha" = 90, "size" = 1))
 		// Запрещаем стрельбу из дальнобойного оружия
@@ -458,9 +457,7 @@
 	if(ishuman(H))
 		H.remove_filter("berserker")
 		REMOVE_TRAIT(H, TRAIT_NOGUNS, "berserker")
-		H.physiology.armor.melee -= (1 - armor_mult) * 100
-		H.physiology.armor.bullet -= (1 - armor_mult) * 100
-		H.physiology.armor.laser -= (1 - armor_mult) * 100
+		H.physiology.remove_modifier(src, "berserker_armor")
 		// Восстанавливаем скорость удара
 		if(istype(src, /obj/item/organ/cyberimp/brain/berserker/syndie))
 			H.action_cooldown_mod *= 2

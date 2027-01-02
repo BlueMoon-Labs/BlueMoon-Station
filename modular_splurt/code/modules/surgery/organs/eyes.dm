@@ -4,6 +4,10 @@
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "cybernetic_eyeballs"
 
+/datum/body_modification/organ_eyes_spectre
+	item_type = /obj/item/organ/eyes/spectre
+	organ_policy = list("base" = /obj/item/organ/eyes/spectre, "replacements" = list(/obj/item/organ/eyes))
+
 /obj/item/organ/eyes/ipc
 	name = "IPC eyes"
 
@@ -75,4 +79,3 @@
 /obj/item/organ/eyes/robotic/hypno/proc/examine_user(atom/examine_target, mob/living/carbon/human/examiner, list/examine_list)
 	// Add examine text
 	examine_list += "[usr.p_their(TRUE)] глаза необычайно сверкают."
-

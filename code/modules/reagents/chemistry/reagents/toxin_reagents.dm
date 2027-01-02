@@ -467,7 +467,7 @@
 	value = REAGENT_VALUE_VERY_RARE
 
 /datum/reagent/toxin/polonium/on_mob_life(mob/living/carbon/M)
-	M.radiation += 4
+	M.radiation += 8
 	..()
 
 /datum/reagent/toxin/histamine

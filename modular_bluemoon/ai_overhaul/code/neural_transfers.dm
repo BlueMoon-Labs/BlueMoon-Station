@@ -148,30 +148,41 @@
 		return FALSE
 	return !!core.create_ai_from_mmi(user, brain, CALLBACK(src, PROC_REF(mmi_upload_valid), user, brain, core, network))
 
+/obj/machinery/ai/data_core/proc/can_finish_mmi(obj/item/mmi/device, datum/ai_network/original_network)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && !QDELETED(device) && device.loc?.loc == src && device.brain_check() && ai_network == original_network && can_transfer_ai()
+
+/obj/machinery/ai/data_core/proc/can_start_mmi(obj/item/mmi/device, mob/living/brain/resident)
+	return !QDELETED(src) && !QDELETED(device) && device.has_resident(resident, src) && device.brain_check() && can_transfer_ai()
+
 /** Создаёт ИИ в готовом ядре после проверки ММИ, физического доступа и callback разрешения. */
 /obj/machinery/ai/data_core/proc/create_ai_from_mmi(mob/living/user, obj/item/mmi/brain, datum/callback/authorize)
 	RETURN_TYPE(/mob/living/silicon/ai)
 	if(QDELETED(user) || QDELETED(brain) || !CONFIG_GET(flag/allow_ai) || !brain.brain_check(user))
 		return null
 	var/mob/living/brain/occupant = brain.brainmob
-	var/occupant_ckey = occupant.ckey
+	var/datum/callback/contents_check = brain.snapshot_contents()
+	var/datum/mind/person = occupant.mind
 	if(jobban_isbanned(occupant, "AI"))
 		balloon_alert(user, "мозг не может стать ИИ!")
 		return null
-	if(QDELETED(src) || QDELETED(user) || QDELETED(brain) || QDELETED(occupant) || brain.brainmob != occupant || occupant.ckey != occupant_ckey || !CONFIG_GET(flag/allow_ai) || !brain.brain_check(user) || !can_transfer_ai() || !authorize?.Invoke() || !user.is_holding(brain) || brain.loc != user)
+	if(QDELETED(src) || QDELETED(user) || QDELETED(brain) || QDELETED(occupant) || !brain.has_resident(occupant, user) || occupant.mind != person || !contents_check.Invoke() || !CONFIG_GET(flag/allow_ai) || !brain.brain_check(user) || !can_transfer_ai() || !authorize?.Invoke() || !user.is_holding(brain) || brain.loc != user)
 		return null
 	if(!user.transferItemToLoc(brain, src))
 		return null
-	occupant.mind.remove_antags_for_borging()
-	if(!occupant.mind.has_ever_been_ai)
-		SSblackbox.record_feedback("amount", "ais_created", 1)
-	var/datum/ai_laws/installed_laws = brain.laws
-	brain.laws = null
-	var/mob/living/silicon/ai/ai = new(src, installed_laws, occupant)
+	var/mob/living/silicon/ai/ai
+	if(!QDELETED(brain) && contents_check.Invoke() && can_start_mmi(brain, occupant))
+		ai = brain.create_ai(src, brain.laws, CALLBACK(src, PROC_REF(can_finish_mmi), brain, ai_network))
+	if(QDELETED(ai))
+		if(!QDELETED(brain) && brain.loc == src)
+			if(!QDELETED(user))
+				user.put_in_hands(brain)
+			else if(!QDELETED(src))
+				brain.forceMove(drop_location())
+		return null
 	ai.initialize_decentralized_ai()
-	ai.posibrain_inside = brain.braintype == "Android"
 	log_ai_network("[key_name(user)] commissioned [key_name(ai)] from an MMI in [src].", list(src, ai))
 	deadchat_broadcast(" включён в <b>[get_area_name(ai, format_text = TRUE)]</b>.", span_name("[ai]"), follow_target = ai, message_type = DEADCHAT_ANNOUNCEMENT)
-	qdel(brain)
-	balloon_alert(user, "ИИ создан")
+	if(!QDELETED(user))
+		user.balloon_alert(user, "ИИ создан")
 	return ai

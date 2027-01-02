@@ -19,6 +19,8 @@
 /datum/brain_trauma/Destroy()
 	if(brain && brain.traumas)
 		brain.traumas -= src
+		if(!length(brain.traumas))
+			brain.update_trauma_subscription()
 	if(owner)
 		on_lose()
 	brain = null

@@ -77,3 +77,19 @@
 #define SPECIES_WINGS_MOTH			list("Megamoth","Mothra")
 #define SPECIES_WINGS_JELLY			list("Angel") //no actual slime wings present right now, but I'm making this in the event someone wants to sprite slime wings.
 #define SPECIES_WINGS_ALL			list("Angel","Dragon","Robotic","Fly","Skeleton","Megamoth","Mothra") //keep this updated
+
+// У IPC, синтетических ящеров и антропоморфов разные родители. Каждый экземпляр получает свои списки.
+#define SPECIES_IPC_TRAITS list( \
+	TRAIT_EASYDISMEMBER, TRAIT_LIMBATTACHMENT, TRAIT_NO_PROCESS_FOOD, TRAIT_ROBOTIC_ORGANISM, \
+	TRAIT_RESISTLOWPRESSURE, TRAIT_NOBREATH, TRAIT_AUXILIARY_LUNGS, TRAIT_VIRUSIMMUNE, \
+	TRAIT_RESISTCOLD, TRAIT_NOTHIRST, CAN_BE_OPERATED_WITHOUT_PAIN)
+#define SPECIES_IPC_BLACKLISTED_QUIRKS list(/datum/quirk/coldblooded, /datum/quirk/bloodfledge)
+#define SPECIES_IPC_GIB_TYPES list(/obj/effect/gibspawner/ipc, /obj/effect/gibspawner/ipc/bodypartless)
+
+#define POWER_RESERVE_AUXILIARY 1
+#define POWER_RESERVE_PRIMARY 2
+#define POWER_SOURCE_BACKUP 1
+#define POWER_SOURCE_CELL 2
+#define POWER_SOURCE_MAIN 3
+
+#define IPC_POSIBRAIN_NAME "позитронный мозг"

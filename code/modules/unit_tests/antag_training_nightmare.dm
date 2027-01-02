@@ -52,7 +52,9 @@
 	var/beats = 0
 	while(body.stat == DEAD && beats < 200)
 		beats++
-		body.handle_organs(SSmobs.wait / (1 SECONDS), beats)
+		var/datum/biological_tick/tick = new(body)
+		GLOB.default_carbon_biology.process_organs(body, SSmobs.wait / (1 SECONDS), beats, tick)
+		qdel(tick)
 	TEST_ASSERT(body.stat != DEAD, "Сердце тьмы поднимает тело в темноте за фазы органов Life.")
 	TEST_ASSERT(beats * SSmobs.wait * 2 <= antag_training_nightmare_heart_wait(), "Сеанс ждёт сердце дольше, чем оно бьётся у тела без клиента: [beats] ударов.")
 	TEST_ASSERT_NULL(program.heart_timer, "Подъём тела снимает ожидание сердца.")

@@ -31,11 +31,11 @@
 	zone = BODY_ZONE_CHEST
 	var/list/possible_reagents = list(/datum/reagent/drug/labebium, /datum/reagent/drug/krokodil, /datum/reagent/drug/heroin, /datum/reagent/drug/happiness, /datum/reagent/drug/methamphetamine, /datum/reagent/drug/space_drugs,  /datum/reagent/drug/skooma, /datum/reagent/medicine/damagedcompound)
 
-/obj/item/organ/neuralderanger/Insert(mob/living/carbon/M, drop_if_replaced = TRUE)
+/obj/item/organ/neuralderanger/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(!.)
 		return
-	ADD_TRAIT(owner, TRAIT_FREESPRINT, GENETIC_MUTATION)
+	ADD_TRAIT(owner, TRAIT_FREESPRINT, REF(src))
 
 /obj/item/organ/neuralderanger/on_life()
 	. = ..()
@@ -52,7 +52,7 @@
 	var/mob/living/carbon/organ_mob = .
 	if(!istype(organ_mob))
 		return
-	REMOVE_TRAIT(organ_mob, TRAIT_FREESPRINT, GENETIC_MUTATION)
+	REMOVE_TRAIT(organ_mob, TRAIT_FREESPRINT, REF(src))
 
 /datum/reagent/medicine/damagedcompound
 	name = "Artificial Compound"

@@ -10,7 +10,7 @@
 				<b>Implant Details:</b> Teaches the host the arts of CQC.<BR>"}
 	return dat
 
-/obj/item/implant/cqc/implant(mob/living/target, mob/user, silent = FALSE)
+/obj/item/implant/cqc/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	if(..())
 		if(target.mind && !target.mind.has_martialart(MARTIALART_CQC))
 			style.teach(target, TRUE)

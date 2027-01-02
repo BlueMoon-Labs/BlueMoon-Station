@@ -8,7 +8,7 @@
 	if(!..() || !isprotean(owner))
 		return FALSE
 	var/mob/living/carbon/human/human = owner
-	var/datum/species/protean/species = human.dna.species
+	var/datum/species/mammal/protean/species = human.dna.species
 	var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
 	if(species != target || species.busy_action || human.stat == DEAD || !istype(brain) || brain.dead || brain.transform_user || brain.rebuilding || !suit)
@@ -18,7 +18,7 @@
 /datum/action/protean/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
-	var/datum/species/protean/species = target
+	var/datum/species/mammal/protean/species = target
 	species.busy_action = src
 	species.update_buttons()
 	call(owner, ability_proc)()
@@ -59,9 +59,12 @@
 
 /datum/action/protean/heal
 	name = "Восстановить органы и конечности"
-	desc = "Восстановить органы и конечности внутри MOD за 6 единиц металла."
 	button_icon_state = "health"
 	ability_proc = TYPE_PROC_REF(/mob/living/carbon, do_protean_heal)
+
+/datum/action/protean/heal/New(Target)
+	. = ..()
+	desc = "Восстановить органы и конечности внутри MOD за [PROTEAN_REBUILD_COST] ед. металла."
 
 /datum/action/protean/lock
 	name = "Блокировка MOD"
@@ -113,7 +116,7 @@
 		return FALSE
 	var/mob/living/carbon/human/human = owner
 	var/obj/item/mod/control/pre_equipped/protean/suit = get_protean_modsuit(human)
-	var/datum/species/protean/species = human.dna.species
+	var/datum/species/mammal/protean/species = human.dna.species
 	if(species.is_puddle())
 		return FALSE
 	return human.loc == suit ? !!get_turf(suit) : (isturf(human.loc) && human.back == suit)
@@ -304,13 +307,13 @@
 	. = ..()
 	var/mob/living/carbon/human/human = owner
 	if(istype(human))
-		human.physiology.damage_resistance -= PROTEAN_REFORM_VULNERABILITY
+		human.physiology.set_modifier(src, "protean_reform", additions = list("damage_resistance" = -PROTEAN_REFORM_VULNERABILITY))
 
 /datum/status_effect/protean_low_power_mode/reform/on_remove()
 	. = ..()
 	var/mob/living/carbon/human/human = owner
 	if(istype(human))
-		human.physiology.damage_resistance += PROTEAN_REFORM_VULNERABILITY
+		human.physiology?.remove_modifier(src, "protean_reform")
 
 /datum/status_effect/protean_low_power_mode/low_power
 	var/datum/weakref/stomach_ref

@@ -53,6 +53,7 @@
 	RegisterSignals(current, list(SIGNAL_TRAIT(TRAIT_MINDSHIELD), SIGNAL_REMOVETRAIT(TRAIT_MINDSHIELD)), PROC_REF(on_mindshield_trait))
 	RegisterSignal(current, COMSIG_MOB_STATCHANGE, PROC_REF(on_stat_change))
 	RegisterSignal(current, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(current, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 	RegisterSignal(current, COMSIG_PARENT_QDELETING, PROC_REF(on_body_deleted))
 	refresh_bond_actions(current)
 	on_mute_changed()
@@ -61,7 +62,7 @@
 	var/mob/living/current = mob_override || owner.current
 	remove_antag_hud(antag_hud_type, current)
 	REMOVE_TRAIT(current, TRAIT_BLOOD_OATH_SCAR, BLOOD_OATH_TRAIT)
-	UnregisterSignal(current, list(SIGNAL_TRAIT(TRAIT_MINDSHIELD), SIGNAL_REMOVETRAIT(TRAIT_MINDSHIELD), COMSIG_MOB_STATCHANGE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_QDELETING))
+	UnregisterSignal(current, list(SIGNAL_TRAIT(TRAIT_MINDSHIELD), SIGNAL_REMOVETRAIT(TRAIT_MINDSHIELD), COMSIG_MOB_STATCHANGE, COMSIG_PARENT_EXAMINE, COMSIG_PARENT_QDELETING, COMSIG_LIVING_MEDICAL_SCAN))
 	for(var/action_type in bond_actions)
 		var/datum/action/bond_action = bond_actions[action_type]
 		bond_action.Remove(current)
@@ -71,6 +72,15 @@
 		clear_grief(current)
 	end_bond_effects(current)
 	team?.close_stash(current)
+
+/datum/antagonist/brother/proc/on_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if((scan.mode & MEDICAL_SCAN_HEALTH) && HAS_TRAIT(patient, TRAIT_BLOOD_OATH_SCAR))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/datum/antagonist/brother/proc/read_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	if(blood_oath_palm_organic(patient))
+		scan.add_section("Особые признаки", span_info("Рубец на ладони: след глубокого пореза."))
 
 /datum/antagonist/brother/greet()
 	var/mob/living/current = owner.current

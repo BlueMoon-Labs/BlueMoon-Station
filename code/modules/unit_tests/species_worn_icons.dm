@@ -167,3 +167,145 @@
 			wearer.update_inv_belt()
 			. = wearer.overlays_standing[BELT_LAYER]
 			wearer.belt = null
+
+/datum/unit_test/species_body_form
+	abstract_type = /datum/unit_test/species_body_form
+
+/datum/unit_test/species_body_form/proc/mammal(legs = "Plantigrade", taur = "None")
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	body.dna.features["legs"] = legs
+	body.dna.features["taur"] = taur
+	body.dna.features["innate_features"] = list()
+	body.set_species(/datum/species/mammal)
+	return body
+
+// При создании персонажа одежду выдают до первой полной отрисовки.
+/datum/unit_test/species_body_form/clothing/Run()
+	var/mob/living/carbon/human/body = mammal()
+	var/obj/item/bodypart/left = body.get_bodypart(BODY_ZONE_L_LEG)
+	var/obj/item/bodypart/right = body.get_bodypart(BODY_ZONE_R_LEG)
+	ADD_TRAIT(body, TRAIT_HUMAN_NO_RENDER, REF(src))
+	body.dna.features["legs"] = "Digitigrade"
+	body.sync_innate_features()
+	TEST_ASSERT(DIGITIGRADE in body.dna.species.species_traits, "Без отрисовки вид не получил признак пальцеходящих ног.")
+	TEST_ASSERT(left.use_digitigrade == FULL_DIGITIGRADE && right.use_digitigrade == FULL_DIGITIGRADE, "Не применена форма обеих ног.")
+
+	var/obj/item/clothing/under/pants/jeans/uniform = allocate(/obj/item/clothing/under/pants/jeans)
+	uniform.mutantrace_variation = NONE
+	TEST_ASSERT(body.equip_to_slot_if_possible(uniform, ITEM_SLOT_ICLOTHING, disable_warning = TRUE), "Не удалось надеть несовместимый с пальцеходящими ногами комбинезон.")
+	TEST_ASSERT(left.use_digitigrade == SQUISHED_DIGITIGRADE && right.use_digitigrade == SQUISHED_DIGITIGRADE, "Неподходящая одежда не прижала ноги.")
+	var/obj/item/clothing/suit/armor/vest/suit = allocate(/obj/item/clothing/suit/armor/vest)
+	suit.mutantrace_variation = STYLE_DIGITIGRADE
+	TEST_ASSERT(body.equip_to_slot_if_possible(suit, ITEM_SLOT_OCLOTHING, disable_warning = TRUE), "Не удалось надеть верхний слой.")
+	TEST_ASSERT_EQUAL(left.use_digitigrade, FULL_DIGITIGRADE, "Не учтён приоритет совместимого верхнего слоя.")
+	body.dropItemToGround(suit, TRUE)
+	TEST_ASSERT_EQUAL(left.use_digitigrade, SQUISHED_DIGITIGRADE, "После снятия верхнего слоя не учтена оставшаяся одежда.")
+	body.dropItemToGround(uniform, TRUE)
+	TEST_ASSERT(left.use_digitigrade == FULL_DIGITIGRADE && right.use_digitigrade == FULL_DIGITIGRADE, "После снятия одежды ноги остались прижатыми.")
+	REMOVE_TRAIT(body, TRAIT_HUMAN_NO_RENDER, REF(src))
+	body.regenerate_icons()
+	TEST_ASSERT_EQUAL(body.get_bodypart(BODY_ZONE_L_LEG), left, "После отрисовки подменена левая нога.")
+	TEST_ASSERT_EQUAL(right.digitigrade_type, "digitigrade", "Отрисовка изменила форму правой ноги.")
+
+/datum/unit_test/species_body_form/donor_leg/Run()
+	var/mob/living/carbon/human/body = mammal()
+	var/obj/item/bodypart/native = body.get_bodypart(BODY_ZONE_L_LEG)
+	var/obj/item/bodypart/other = body.get_bodypart(BODY_ZONE_R_LEG)
+	allocated += native
+	native.drop_limb(special = TRUE)
+	var/obj/item/bodypart/l_leg/digitigrade/donor = allocate(/obj/item/bodypart/l_leg/digitigrade)
+	TEST_ASSERT(donor.attach_limb(body, special = TRUE), "Не удалось пришить пальцеходящую ногу.")
+	TEST_ASSERT(DIGITIGRADE in body.dna.species.species_traits, "Установка единственной пальцеходящей ноги не обновила признак.")
+	body.dna.features["legs"] = "Avian"
+	body.sync_innate_features()
+	body.update_body()
+	body.update_mutant_bodyparts()
+	TEST_ASSERT_EQUAL(other.digitigrade_type, "avian", "Выбранная форма не применилась к собственной ноге.")
+	TEST_ASSERT_EQUAL(donor.digitigrade_type, "digitigrade", "Пересаженная нога потеряла исходную форму при смене внешности.")
+	body.dna.features["legs"] = "Plantigrade"
+	body.sync_innate_features()
+	TEST_ASSERT_EQUAL(other.use_digitigrade, NOT_DIGITIGRADE, "Собственная нога осталась пальцеходящей.")
+	donor.drop_limb(special = TRUE)
+	TEST_ASSERT(!(DIGITIGRADE in body.dna.species.species_traits), "После удаления последней пальцеходящей ноги остался признак.")
+	TEST_ASSERT(donor.attach_limb(body, special = TRUE), "Не удалось вернуть пересаженную ногу.")
+	TEST_ASSERT(body.get_bodypart(BODY_ZONE_L_LEG) == donor && (DIGITIGRADE in body.dna.species.species_traits), "Возврат того же предмета не восстановил признак ног.")
+
+/datum/unit_test/species_body_form/taur/Run()
+	var/mob/living/carbon/human/body = mammal("Plantigrade", /datum/sprite_accessory/taur/horse::name)
+	TEST_ASSERT_EQUAL(body.physiology.footstep_type, FOOTSTEP_MOB_SHOE, "У копытного тавра неверный звук шага.")
+	// ДНК уже изменена, но механическое событие ещё не отправлено. Отрисовка не должна его заменять.
+	body.dna.features["taur"] = /datum/sprite_accessory/taur/naga::name
+	body.update_body()
+	body.update_mutant_bodyparts()
+	TEST_ASSERT_EQUAL(body.physiology.footstep_type, FOOTSTEP_MOB_SHOE, "Перерисовка сама сменила тип шагов.")
+	TEST_ASSERT_NULL(locate(/datum/action/innate/ability/coiling) in body.actions, "Перерисовка сама выдала действие обвивания.")
+	body.sync_innate_features()
+	TEST_ASSERT_EQUAL(body.physiology.footstep_type, FOOTSTEP_MOB_CRAWL, "Не применён тип перемещения змеи.")
+	var/datum/action/innate/ability/coiling/coil = locate() in body.actions
+	TEST_ASSERT_NOTNULL(coil, "Змеиная форма не получила обвивание.")
+	body.sync_innate_features()
+	body.regenerate_icons()
+	TEST_ASSERT_EQUAL(locate(/datum/action/innate/ability/coiling) in body.actions, coil, "Повторная синхронизация заменила действие обвивания.")
+	body.dna.features["taur"] = /datum/sprite_accessory/taur/none::name
+	body.sync_innate_features()
+	TEST_ASSERT(QDELETED(coil) && !(locate(/datum/action/innate/ability/coiling) in body.actions), "После смены формы осталось действие обвивания.")
+	TEST_ASSERT_NULL(body.physiology.footstep_type, "У тела без таврической формы остался звук шагов тавра.")
+
+/datum/unit_test/species_body_form/naga/Run()
+	var/mob/living/carbon/human/body = mammal("Plantigrade", /datum/sprite_accessory/taur/naga::name)
+	body.dna.features["innate_features"] = list(INNATE_NAGA_TAIL)
+	body.sync_innate_features()
+	var/obj/item/bodypart/l_leg/naga_tail/tail = body.get_bodypart(BODY_ZONE_L_LEG)
+	TEST_ASSERT(istype(tail), "Не создан опорный хвост наги.")
+	allocated += tail
+	var/datum/action/innate/ability/coiling/coil = locate() in body.actions
+	TEST_ASSERT_NOTNULL(coil, "Нага с хвостом не получила обвивание.")
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)
+	body.start_pulling(victim, GRAB_PASSIVE, MOVE_FORCE_OVERPOWERING, TRUE)
+	TEST_ASSERT_EQUAL(body.pulling, victim, "Не удалось начать захват.")
+	coil.coil_mob(victim)
+	TEST_ASSERT(HAS_TRAIT(body, TRAIT_TAIL_COILED), "Хвост не обвил цель.")
+	body.update_body()
+	body.update_mutant_bodyparts()
+	TEST_ASSERT_EQUAL(body.dna.features["taur"], /datum/sprite_accessory/taur/naga::name, "Поза обвивания перезаписала форму в ДНК.")
+	TEST_ASSERT_EQUAL(coil.currently_coiled, victim, "Отрисовка прервала захват.")
+	tail.drop_limb(special = TRUE)
+	TEST_ASSERT(QDELETED(coil) && !HAS_TRAIT(body, TRAIT_TAIL_COILED), "Потеря опоры не прервала обвивание.")
+	body.update_body()
+	TEST_ASSERT_NULL(locate(/datum/action/innate/ability/coiling) in body.actions, "Отрисовка вернула действие без хвоста.")
+	TEST_ASSERT(tail.attach_limb(body, special = TRUE), "Не удалось вернуть опорный хвост.")
+	var/datum/action/innate/ability/coiling/restored = locate() in body.actions
+	TEST_ASSERT(restored && !restored.currently_coiled && restored.owner == body, "Пришивание не вернуло свободное действие обвивания.")
+	TEST_ASSERT_EQUAL(body.get_bodypart(BODY_ZONE_R_LEG), tail, "Пришивание потеряло общую опору обеих ног.")
+
+/datum/unit_test/species_body_form/redraw/Run()
+	var/mob/living/carbon/human/body = mammal()
+	var/datum/species/form = body.dna.species
+	var/obj/item/bodypart/l_leg/robot/prosthesis = allocate(/obj/item/bodypart/l_leg/robot)
+	var/obj/item/bodypart/original = body.get_bodypart(BODY_ZONE_L_LEG)
+	allocated += original
+	TEST_ASSERT(prosthesis.replace_limb(body, TRUE), "Не удалось установить механическую ногу.")
+	var/obj/item/bodypart/native = body.get_bodypart(BODY_ZONE_R_LEG)
+	var/list/organs = body.internal_organs.Copy()
+	var/datum/action/innate/ability/coiling/external = new
+	allocated += external
+	external.Grant(body)
+	body.dna.features["legs"] = "Avian"
+	body.dna.features["taur"] = /datum/sprite_accessory/taur/naga::name
+	var/features = json_encode(body.dna.features)
+	for(var/i in 1 to 3)
+		body.update_body()
+		form.handle_mutant_bodyparts(body)
+		body.update_body_parts()
+	TEST_ASSERT_EQUAL(json_encode(body.dna.features), features, "Обычная перерисовка изменила ДНК.")
+	TEST_ASSERT(!length(organs ^ body.internal_organs) && body.get_bodypart(BODY_ZONE_R_LEG) == native && body.get_bodypart(BODY_ZONE_L_LEG) == prosthesis, "Отрисовка заменила орган или конечность.")
+	TEST_ASSERT(!(DIGITIGRADE in form.species_traits) && !native.use_digitigrade && !prosthesis.use_digitigrade && prosthesis.status == BODYPART_ROBOTIC, "Перерисовка сама изменила форму или статус ног.")
+	TEST_ASSERT(external.owner == body && !(locate(/datum/action/innate/ability/coiling) in form.species_actions), "Перерисовка подменила источник действия.")
+	SEND_SIGNAL(body, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
+	var/datum/action/innate/ability/coiling/owned = locate() in form.species_actions
+	TEST_ASSERT(owned && owned != external && owned.owner == body && external.owner == body, "Один источник обвивания присвоил действие другого.")
+	TEST_ASSERT(native.digitigrade_type == "avian" && native.use_digitigrade == FULL_DIGITIGRADE && (DIGITIGRADE in form.species_traits) && !prosthesis.use_digitigrade && prosthesis.status == BODYPART_ROBOTIC, "Событие формы не отделило собственную ногу от протеза.")
+	body.dna.features["taur"] = /datum/sprite_accessory/taur/none::name
+	body.dna.features["legs"] = "Plantigrade"
+	SEND_SIGNAL(body, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
+	TEST_ASSERT(QDELETED(owned) && !QDELETED(external) && external.owner == body && !(DIGITIGRADE in form.species_traits), "Снятие формы затронуло независимый источник или оставило признак ног.")

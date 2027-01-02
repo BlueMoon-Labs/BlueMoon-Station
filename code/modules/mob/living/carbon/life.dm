@@ -1,50 +1,11 @@
-/mob/living/carbon/BiologicalLife(delta_time, times_fired)
-	//Reagent processing needs to come before breathing, to prevent edge cases.
-	// BLUEMOON OPTIMIZATION: stagger organ processing for clientless mobs (every other fire)
-	if(client || ((times_fired + life_periodic_phase) % 2 == 0))
-		handle_organs(client ? delta_time : delta_time * 2, times_fired)
-	if(QDELETED(src)) // reagents can transform the mob, e.g. mutadone on a monkey
-		return FALSE
-	. = ..()		// if . is false, we are dead.
-	if(stat == DEAD)
-		stop_sound_channel(CHANNEL_HEARTBEAT)
-		handle_death()
-		rot()
-		. = FALSE
-	if(!.)
-		return
-	handle_blood(delta_time, times_fired)
-	// handle_blood *could* kill us.
-	// we should probably have a better system for if we need to check for death or something in the future hmw
-	if(stat != DEAD)
-		var/bprv = handle_bodyparts()
-		if(bprv & BODYPART_LIFE_UPDATE_HEALTH)
-			updatehealth()
-	update_stamina()
-	// Catch-all: update_stat() only refreshes mobility on a stat transition, so
-	// anything that changes a mobility input without calling update_mobility
-	// itself gets picked up here. Полный пересчёт (~70мкс: incapacitated,
-	// restrained, шесть Is*-процов, счёт конечностей) идёт только когда подпись
-	// входов изменилась - плюс принудительно раз в 4 тика на всякий случай.
-	update_mobility_if_dirty(times_fired)
-	doSprintBufferRegen()
-
-	if(stat != DEAD)
-		handle_brain_damage()
-
-	if(stat != DEAD)
-		handle_liver(delta_time, times_fired)
-
-	if(stat != DEAD)
-		handle_corruption(delta_time)
-
-
 /mob/living/carbon/PhysicalLife(seconds, times_fired)
 	if(!(. = ..()))
 		return
 	if(damageoverlaytemp)
 		damageoverlaytemp = 0
 		update_damage_hud()
+	if(!QDELETED(src))
+		SEND_SIGNAL(src, COMSIG_CARBON_POST_PHYSICAL_LIFE, seconds, times_fired)
 
 ///COMSIG_CLEAR_MOOD_EVENT, но только если снимать есть что. Life снимает одни и те же
 ///мудлеты каждый тик, а пустой сигнал платит полную диспетчеризацию в clear_event().
@@ -64,42 +25,12 @@
 // BREATHING //
 ///////////////
 
-//Start of a breath chain, calls breathe()
+// Совместимая виртуальная точка входа; частотой вдохов управляют лёгкие.
 /mob/living/carbon/handle_breathing(times_fired)
-	var/next_breath = 4
-	var/obj/item/organ/lungs/L = getorganslot(ORGAN_SLOT_LUNGS)
-	var/obj/item/organ/heart/H = getorganslot(ORGAN_SLOT_HEART)
-	if(L)
-		if(L.damage > L.high_threshold)
-			next_breath--
-	if(H)
-		if(H.damage > H.high_threshold)
-			next_breath--
-
-	// Lever 2: a healthy clientless mob breathes half as often - its air is
-	// stable and no client is there to notice, while real distress still forces a
-	// breath via failed_last_breath. Failing organs (next_breath < 4) keep their
-	// faster cadence.
-	if(!client && next_breath >= 4)
-		next_breath *= 2
-
-	var/breath_phase = client ? times_fired : times_fired + life_periodic_phase
-	if((breath_phase % next_breath) == 0 || failed_last_breath)
-		breathe() //Breathe per 4 ticks if healthy, down to 2 if our lungs or heart are damaged, unless suffocating
-		if(failed_last_breath)
-			//SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
-
-			// HYPER CHANGE
-			if(!HAS_TRAIT(src, TRAIT_CHOKE_SLUT))
-				SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
-			// HYPER CHANGE END
-
-		else
-			clear_mood_event_if_set("suffocation")
-	else
-		if(istype(loc, /obj/))
-			var/obj/location_as_object = loc
-			location_as_object.handle_internal_lifeform(src,0)
+	var/obj/item/organ/lungs/lungs = getorganslot(ORGAN_SLOT_LUNGS)
+	if(istype(lungs))
+		return lungs.process_breathing_cycle(src, times_fired)
+	return call(/obj/item/organ/lungs/proc/process_breathing_cycle)(src, times_fired)
 
 //Second link in a breath chain, calls check_breath()
 /mob/living/carbon/proc/breathe()
@@ -462,38 +393,6 @@
 		if(BP.needs_processing)
 			. |= BP.on_life(seconds, times_fired)
 
-///Пересобирает кэш органов, которым нужен on_life. processes_on_life - свойство
-///типа, а не состояния, поэтому кэш живёт до ближайшей смены состава органов.
-/mob/living/carbon/proc/rebuild_life_processing_organs()
-	var/list/processing = list()
-	for(var/obj/item/organ/organ as anything in internal_organs)
-		if(organ?.processes_on_life)
-			processing += organ
-	life_processing_organs = processing
-	life_processing_organs_source_count = length(internal_organs)
-	return processing
-
-///Сбрасывает кэш процессящихся органов. Зовётся из Insert()/Remove() органа.
-/mob/living/carbon/proc/invalidate_life_processing_organs()
-	life_processing_organs = null
-
-/mob/living/carbon/proc/handle_organs(seconds, times_fired)
-	if(stat != DEAD)
-		//сверка длины ловит прямые правки internal_organs мимо Insert()/Remove()
-		var/list/processing = life_processing_organs
-		if(isnull(processing) || life_processing_organs_source_count != length(internal_organs))
-			processing = rebuild_life_processing_organs()
-		for(var/obj/item/organ/organ as anything in processing)
-			if(organ)
-				organ.on_life(seconds, times_fired)
-	else if(!QDELETED(src))
-		if(reagents?.has_reagent(/datum/reagent/toxin/formaldehyde, 1) || reagents?.has_reagent(/datum/reagent/preservahyde, 1)) // No organ decay if the body contains formaldehyde. Or preservahyde.
-			return
-		for(var/V in internal_organs)
-			var/obj/item/organ/O = V
-			if(O)
-				O.on_death(seconds, times_fired) //Needed so organs decay while inside the body.
-
 /mob/living/carbon/handle_diseases()
 	if(!length(diseases))
 		return
@@ -550,13 +449,8 @@
 				dna.remove_mutation(HM.type)
 
 	radiation -= min(radiation, RAD_LOSS_PER_TICK)
-	if(radiation > RAD_MOB_SAFE)
-		if(!HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-			adjustToxLoss(log(radiation-RAD_MOB_SAFE)*RAD_TOX_COEFFICIENT)
-		else
-			var/rad_threshold = HAS_TRAIT(src, TRAIT_ROBOT_RADSHIELDING) ? RAD_UPGRADED_ROBOT_SAFE : RAD_DEFAULT_ROBOT_SAFE
-			if(radiation > rad_threshold)
-				adjustToxLoss(log(radiation-rad_threshold)*RAD_TOX_COEFFICIENT, toxins_type = TOX_SYSCORRUPT) //Robots are less resistant to rads, unless upgraded in which case they are fine at higher levels than organics.
+	if(radiation > RAD_MOB_SAFE && !LIFE_FUNCTION_HANDLED(src, COMSIG_CARBON_RADIATION_DAMAGE, 0, 0))
+		adjustToxLoss(log(radiation - RAD_MOB_SAFE) * RAD_TOX_COEFFICIENT)
 
 /mob/living/carbon/handle_stomach()
 	set waitfor = 0
@@ -695,286 +589,93 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Йоу, а что, если мы 
 	if(hallucination)
 		handle_hallucinations()
 
-	if(drunkenness && !isrobotic(src))
-		drunkenness *= 0.96 // Опьянение для органиков
-		if(drunkenness >= 6)
-			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "drunk", /datum/mood_event/drunk)
-			if(prob(25))
-				slurring += 2
-			jitteriness = max(jitteriness - 3, 0)
-			// throw_alert("drunk", /atom/movable/screen/alert/drunk)
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
-				adjustBruteLoss(-0.12, FALSE)
-				adjustFireLoss(-0.06, FALSE)
-			sound_environment_override = SOUND_ENVIRONMENT_PSYCHOTIC
-		else
-			clear_mood_event_if_set("drunk")
-			clear_alert("drunk")
-			sound_environment_override = SOUND_ENVIRONMENT_NONE
-			drunkenness = max(drunkenness - 0.2, 0)
+	if(drunkenness && !dispatch_life_function(COMSIG_CARBON_INTOXICATION, 0, 0, LIFE_FUNCTION_ALLOW_DEAD))
+		process_intoxication(/datum/mood_event/drunk)
+		apply_alcohol_effects()
 
-		if(mind && (mind.assigned_role == "Scientist" || mind.assigned_role == "Research Director"))
-			if(SSresearch.science_tech)
-				if(drunkenness >= 12.9 && drunkenness <= 13.8)
-					drunkenness = round(drunkenness, 0.01)
-					var/ballmer_percent = 0
-					if(drunkenness == 13.35) // why run math if I dont have to
-						ballmer_percent = 1
-					else
-						ballmer_percent = (-abs(drunkenness - 13.35) / 0.9) + 1
-					if(prob(5))
-						say(pick(GLOB.ballmer_good_msg), forced = "ballmer")
-					SSresearch.science_tech.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS * ballmer_percent))
-				if(drunkenness > 26) // by this point you're into windows ME territory
-					if(prob(5))
-						SSresearch.science_tech.remove_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS))
-						say(pick(GLOB.ballmer_windows_me_msg), forced = "ballmer")
+// Угасание опьянения, начальное лечение и эффект Балмера общие для разных видов.
+/mob/living/carbon/proc/process_intoxication(mood_type, healing_message, research_message)
+	drunkenness *= 0.96
+	if(drunkenness >= 6)
+		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "drunk", mood_type)
+		if(prob(25))
+			slurring += 2
+		jitteriness = max(jitteriness - 3, 0)
+		if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
+			if(healing_message && prob(2.5))
+				to_chat(src, healing_message)
+			adjustBruteLoss(-0.12, FALSE)
+			adjustFireLoss(-0.06, FALSE)
+		sound_environment_override = SOUND_ENVIRONMENT_PSYCHOTIC
+	else
+		clear_mood_event_if_set("drunk")
+		clear_alert("drunk")
+		sound_environment_override = SOUND_ENVIRONMENT_NONE
+		drunkenness = max(drunkenness - 0.2, 0)
 
-		if(drunkenness >= 41)
-			if(prob(25))
-				confused += 2
-			Dizzy(10)
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING)) // effects stack with lower tiers
-				adjustBruteLoss(-0.3, FALSE)
-				adjustFireLoss(-0.15, FALSE)
+	if(mind?.assigned_role != "Scientist" && mind?.assigned_role != "Research Director")
+		return
+	if(research_message && prob(3))
+		to_chat(src, research_message)
+	if(!SSresearch.science_tech)
+		return
+	if(drunkenness >= 12.9 && drunkenness <= 13.8)
+		drunkenness = round(drunkenness, 0.01)
+		var/ballmer_percent = 1 - abs(drunkenness - 13.35) / 0.9
+		if(prob(5))
+			say(pick(GLOB.ballmer_good_msg), forced = "ballmer")
+		SSresearch.science_tech.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS * ballmer_percent))
+	if(drunkenness > 26 && prob(5))
+		SSresearch.science_tech.remove_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS))
+		say(pick(GLOB.ballmer_windows_me_msg), forced = "ballmer")
 
-		if(drunkenness >= 51)
-			if(prob(5))
-				confused += 10
-				vomit()
-			Dizzy(25)
+#undef BALLMER_POINTS
 
-		if(drunkenness >= 61)
-			if(prob(50))
-				blur_eyes(5)
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
-				adjustBruteLoss(-0.4, FALSE)
-				adjustFireLoss(-0.2, FALSE)
+/mob/living/carbon/proc/apply_alcohol_effects()
+	if(drunkenness >= 41)
+		if(prob(25))
+			confused += 2
+		Dizzy(10)
+		if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING)) // effects stack with lower tiers
+			adjustBruteLoss(-0.3, FALSE)
+			adjustFireLoss(-0.15, FALSE)
 
-		if(drunkenness >= 71)
+	if(drunkenness >= 51)
+		if(prob(5))
+			confused += 10
+			vomit()
+		Dizzy(25)
+
+	if(drunkenness >= 61)
+		if(prob(50))
 			blur_eyes(5)
+		if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
+			adjustBruteLoss(-0.4, FALSE)
+			adjustFireLoss(-0.2, FALSE)
 
-		if(drunkenness >= 81)
-			adjustToxLoss(0.2)
-			if(prob(5) && !stat)
-				to_chat(src, "<span class='warning'>Maybe you should lie down for a bit...</span>")
+	if(drunkenness >= 71)
+		blur_eyes(5)
 
-		if(drunkenness >= 91)
-			adjustOrganLoss(ORGAN_SLOT_BRAIN, 0.4, 60)
-			if(prob(20) && !stat)
-				if(SSshuttle.emergency.mode == SHUTTLE_DOCKED && is_station_level(z)) //QoL mainly
-					to_chat(src, "<span class='warning'>You're so tired... but you can't miss that shuttle...</span>")
-				else
-					to_chat(src, "<span class='warning'>Just a quick nap...</span>")
-					Sleeping(900)
+	if(drunkenness >= 81)
+		adjustToxLoss(0.2)
+		if(prob(5) && !stat)
+			to_chat(src, span_warning("Пожалуй, стоит немного прилечь..."))
 
-		if(drunkenness >= 101)
-			adjustToxLoss(4) //Let's be honest you shouldn't be alive by now
+	if(drunkenness >= 91)
+		adjustOrganLoss(ORGAN_SLOT_BRAIN, 0.4, 60)
+		if(prob(20) && !stat)
+			if(SSshuttle.emergency.mode == SHUTTLE_DOCKED && is_station_level(z)) //QoL mainly
+				to_chat(src, span_warning("Как же вы устали... Но на шаттл нужно успеть..."))
+			else
+				to_chat(src, span_warning("Только немного вздремнуть..."))
+				Sleeping(90 SECONDS)
 
-	// BLUEMOON ADD START - опьянение для синтетиков
-	else if (drunkenness)
-		drunkenness *= 0.96
-		if(drunkenness >= 6)
-			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "drunk", /datum/mood_event/drunk_synth)
-			if(prob(25))
-				slurring += 2
-			jitteriness = max(jitteriness - 3, 0)
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
-				if(prob(2.5))
-					to_chat(src, "<span class='synth'>Вы фиксируете лёгкое уменьшение повреждений вашего корпуса под действием употреблённой жидкости...</span>")
-				adjustBruteLoss(-0.12, FALSE)
-				adjustFireLoss(-0.06, FALSE)
-			sound_environment_override = SOUND_ENVIRONMENT_PSYCHOTIC
-		else
-			clear_mood_event_if_set("drunk")
-			clear_alert("drunk")
-			sound_environment_override = SOUND_ENVIRONMENT_NONE
-			drunkenness = max(drunkenness - 0.2, 0)
+	if(drunkenness >= 101)
+		adjustToxLoss(4) //Let's be honest you shouldn't be alive by now
 
-		if(mind?.assigned_role == "Scientist" || mind?.assigned_role == "Research Director")
-			if (prob(3))
-				to_chat(src, "<span class='synth'>Вы ощущаете разгон своих аналитических процессоров...</span>")
-			if(SSresearch.science_tech)
-				if(drunkenness >= 12.9 && drunkenness <= 13.8)
-					drunkenness = round(drunkenness, 0.01)
-					var/ballmer_percent = 0
-					if(drunkenness == 13.35)
-						ballmer_percent = 1
-					else
-						ballmer_percent = (-abs(drunkenness - 13.35) / 0.9) + 1
-					if(prob(5))
-						say(pick(GLOB.ballmer_good_msg), forced = "ballmer")
-					SSresearch.science_tech.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS * ballmer_percent))
-				if(drunkenness > 26)
-					if(prob(5))
-						SSresearch.science_tech.remove_point_list(list(TECHWEB_POINT_TYPE_GENERIC = BALLMER_POINTS))
-						say(pick(GLOB.ballmer_windows_me_msg), forced = "ballmer")
-
-		if(mind?.assigned_role == "Roboticist" && prob(3))
-			to_chat(src, "<span class='synth'>Ваши манипуляторы подрагивают, а в вашем позитронном мозге роятся невероятные идеи о превосходстве синтетической расы... Нужно построить больше роботов!</span>")
-
-		if(drunkenness >= 41)
-			Dizzy(5)
-			if(prob(5))
-				emote(
-					pick("ping", "beep", "buzz", "buzz2")
-				)
-			if(prob(10))
-				do_fake_sparks(2, TRUE, src)
-			if(prob(15))
-				jitteriness += 3
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
-				if(prob(5))
-					to_chat(src, "<span class='synth'>Перегрузка системы, вызванная выпитой жидкостью, ещё сильнее ускоряет процессы саморемонта...</span>")
-				adjustBruteLoss(-0.3, FALSE)
-				adjustFireLoss(-0.15, FALSE)
-
-		if(drunkenness >= 51)
-			if(prob(5))
-				to_chat(src, "<span class='warning'>Зафиксирована перегрузка сенсоров!</span>")
-				blur_eyes(10)
-			if(HAS_TRAIT(src, TRAIT_DRUNK_HEALING))
-				adjustBruteLoss(-0.4, FALSE)
-				adjustFireLoss(-0.2, FALSE)
-			if (prob(25))
-				slurring += 5
-			if(prob(5))
-				to_chat(src, "<span class='warning'>Вы испускаете сноп искр, теряя заряд!</span>")
-				do_sparks(4, TRUE, src)
-				adjust_nutrition(-40)
-
-		if(drunkenness >= 81)
-			if (prob(5))
-				to_chat(src, "<span class='warning'>Употреблённая жидкость вызывает критические ошибки в вашей системе...</span>")
-			adjustToxLoss(1, TRUE, FALSE, TOX_SYSCORRUPT)
-			if(prob(5) && !stat)
-				to_chat(src, "<span class='userdanger'>ОШИБ%!№...</span>")
-				emote("malf")
-				drowsyness += 2
-				Dizzy(10)
-				AdjustUnconscious(60)
-
-		if(drunkenness >= 91)
-			if (prob(5))
-				to_chat(src, "<span class='warning'>Вы фиксируете каскадные повреждения своего позитронного мозга!</span>")
-			adjustOrganLoss(ORGAN_SLOT_BRAIN, 0.8, 60)
-			adjustToxLoss(1.2, TRUE, FALSE, TOX_SYSCORRUPT)
-			if(prob(20) && !stat)
-				if(SSshuttle.emergency.mode == SHUTTLE_DOCKED && is_station_level(z))
-					if(prob(10))
-						to_chat(src, "<span class='warning'>Ваша система фиксирует прибытие шаттла и переходит в режим овердрайва, чтобы не отключиться от перегрузки синтанолом...</span>")
-				else
-					playsound(src, 'modular_splurt/sound/misc/connection_terminated.ogg', 40, FALSE)
-					emote("me", EMOTE_VISIBLE, "с громким щелчком выключается, падая на пол!")
-					to_chat(src, "<span class='userdanger'>Обновление операционной системы, пожалуйста, ожи%@#$$!</span>")
-					AdjustUnconscious(900)
-					if(isipcperson(src))
-						dna.features["ipc_screen"] = "BSOD"
-						update_body()
-	// BLUEMOON ADD END
-
-//used in human and monkey handle_environment()
+// У обезьян и вендиго есть отдельные обработчики среды, но выбор терморегуляции общий.
 /mob/living/carbon/proc/natural_bodytemperature_stabilization()
-	if(HAS_TRAIT(src, TRAIT_COLDBLOODED) || HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		return FALSE //return FALSE as your natural temperature. Species proc handle_environment() will adjust your temperature based on this.
-
-	var/body_temperature_difference = BODYTEMP_NORMAL - bodytemperature
-	switch(bodytemperature)
-		if(-INFINITY to BODYTEMP_COLD_DAMAGE_LIMIT) //Cold damage limit is 50 below the default, the temperature where you start to feel effects.
-			return max((body_temperature_difference * metabolism_efficiency / BODYTEMP_AUTORECOVERY_DIVISOR), BODYTEMP_AUTORECOVERY_MINIMUM)
-		if(BODYTEMP_COLD_DAMAGE_LIMIT to BODYTEMP_NORMAL)
-			return max(body_temperature_difference * metabolism_efficiency / BODYTEMP_AUTORECOVERY_DIVISOR, min(body_temperature_difference, BODYTEMP_AUTORECOVERY_MINIMUM/4))
-		if(BODYTEMP_NORMAL to BODYTEMP_HEAT_DAMAGE_LIMIT) // Heat damage limit is 50 above the default, the temperature where you start to feel effects.
-			return min(body_temperature_difference * metabolism_efficiency / BODYTEMP_AUTORECOVERY_DIVISOR, max(body_temperature_difference, -BODYTEMP_AUTORECOVERY_MINIMUM/4))
-		if(BODYTEMP_HEAT_DAMAGE_LIMIT to INFINITY)
-			return min((body_temperature_difference / BODYTEMP_AUTORECOVERY_DIVISOR), -BODYTEMP_AUTORECOVERY_MINIMUM)	//We're dealing with negative numbers
-
-/mob/living/carbon/proc/get_cooling_efficiency()
-	if(!HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM))
-		return TRUE
-
-	var/integration_bonus = min(blood_volume * SYNTH_INTEGRATION_COOLANT_CAP, integrating_blood * SYNTH_INTEGRATION_COOLANT_PENALTY)	//Integration blood somewhat helps, though only at 40% impact and to a cap of 25% of current blood level.
-	var/blood_effective_volume = blood_volume + integration_bonus
-	var/coolant_efficiency = min(blood_effective_volume / BLOOD_VOLUME_SAFE, 1)	//Low coolant is only a negative, adding more than needed will not help you.
-	var/environment_efficiency = get_environment_cooling_efficiency()
-
-	return min(coolant_efficiency * environment_efficiency, SYNTH_MAX_COOLING_EFFICIENCY)
-
-
-/mob/living/carbon/proc/get_environment_cooling_efficiency()
-/* BLUEMOON REMOVAL START - для защиты от космоса, у синтетиков теперь есть portable cooling unit. Скафандры не должны работать
-	var/suitlink = check_suitlinking()
-	if(suitlink)
-		return suitlink //If you are wearing full EVA or lavaland hazard gear (on lavaland), assume it has been made to accomodate your cooling needs.
-BLUEMOON REMOVAL END */
-	var/datum/gas_mixture/environment = loc.return_air()
-	if(!environment)
-		return FALSE
-
-	var/pressure = environment.return_pressure()
-	var/heat = environment.return_temperature()
-
-	var/heat_efficiency = clamp(1 + ((bodytemperature - heat) * SYNTH_HEAT_EFFICIENCY_COEFF), 0, SYNTH_SINGLE_INFLUENCE_COOLING_EFFECT_CAP)
-	var/pressure_efficiency = clamp(pressure / ONE_ATMOSPHERE, 0, SYNTH_SINGLE_INFLUENCE_COOLING_EFFECT_CAP)
-
-	if(HAS_TRAIT(src, TRAIT_LOWPRESSURECOOLING))
-		pressure_efficiency = max(pressure_efficiency, 1)	//Space adaptation nulls drawbacks of low-pressure cooling.
-
-	var/total_environment_efficiency = min(heat_efficiency * pressure_efficiency, SYNTH_TOTAL_ENVIRONMENT_EFFECT_CAP)	//At best, you can get 200% total
-	return total_environment_efficiency
-
-/mob/living/carbon/proc/check_suitlinking()
-	var/suit_item = get_item_by_slot(ITEM_SLOT_OCLOTHING)
-	var/head_item = get_item_by_slot(ITEM_SLOT_HEAD)
-	var/turf/T = get_turf(src)
-
-	if(istype(head_item, /obj/item/clothing/head/helmet/space) && istype(suit_item, /obj/item/clothing/suit/space))
-		return TRUE
-
-	if(istype(head_item, /obj/item/clothing/mod_part/head) && istype(suit_item, /obj/item/clothing/mod_part/suit))
-		var/obj/item/clothing/mod_part/suit/modsuit = suit_item
-		var/obj/item/mod/control/mod_control = modsuit.mod
-		if(mod_control && mod_control.is_active())
-			return TRUE
-
-	if(T && is_mining_level(T.z) && istype(head_item, /obj/item/clothing/head/hooded/explorer) && istype(suit_item, /obj/item/clothing/suit/hooded/explorer))
-		return TRUE
-
-	return FALSE
-
-/////////
-//LIVER//
-/////////
-
-/mob/living/carbon/proc/handle_liver(seconds, times_fired)
-	var/obj/item/organ/liver/liver = getorganslot(ORGAN_SLOT_LIVER)
-	if((!dna && !liver) || (NOLIVER in dna?.species.species_traits))
-		return
-	if(!liver || liver.organ_flags & ORGAN_FAILING)
-		liver_failure(seconds, times_fired)
-
-/mob/living/carbon/proc/liver_failure(seconds, times_fired)
-	if(reagents)
-		reagents.end_metabolization(src, keep_liverless = TRUE) //Stops trait-based effects on reagents, to prevent permanent buffs
-		reagents.metabolize(src, seconds, times_fired, can_overdose=FALSE, liverless = TRUE)
-	if(HAS_TRAIT(src, TRAIT_STABLELIVER))
-		return
-	adjustToxLoss(4, TRUE,  TRUE)
-	if(prob(15))
-		to_chat(src, "<span class='danger'>You feel a stabbing pain in your abdomen!</span>")
-
-
-////////////////
-//BRAIN DAMAGE//
-////////////////
-
-/mob/living/carbon/proc/handle_brain_damage()
-	var/obj/item/organ/brain/brain = getorganslot(ORGAN_SLOT_BRAIN)
-	if(!length(brain?.traumas))
-		return
-	for(var/T in get_traumas())
-		var/datum/brain_trauma/BT = T
-		BT.on_life()
+	return thermal_regulation_for(src).natural_adjustment(src)
 
 /////////////////////////////////////
 //MONKEYS WITH TOO MUCH CHOLOESTROL//
@@ -989,9 +690,9 @@ BLUEMOON REMOVAL END */
 	return TRUE
 
 /mob/living/carbon/proc/needs_heart()
-	if(HAS_TRAIT(src, TRAIT_STABLEHEART))
+	if(HAS_TRAIT(src, TRAIT_STABLEHEART) || (NOBLOOD in dna?.species?.species_traits))
 		return FALSE
-	if(dna?.species && (!dna.species.mutant_heart || (NOBLOOD in dna.species.species_traits)))
+	if(dna?.species && !dna.species.resolve_organ_type(ORGAN_SLOT_HEART))
 		return FALSE
 	return TRUE
 

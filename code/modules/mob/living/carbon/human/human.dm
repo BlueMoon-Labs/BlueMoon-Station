@@ -1071,6 +1071,9 @@
 /mob/living/carbon/human/vv_get_dropdown()
 	. = ..()
 	VV_DROPDOWN_OPTION("", "---------")
+	if(!QDELETED(physiology))
+		var/report_url = VV_HREF_TARGET_INTERNAL(physiology, VV_HK_PHYSIOLOGY_SOURCES)
+		. += "<option value='[report_url]'>Источники физиологии</option>"
 	VV_DROPDOWN_OPTION(VV_HK_COPY_OUTFIT, "Copy Outfit")
 	VV_DROPDOWN_OPTION(VV_HK_MOD_QUIRKS, "Add/Remove Quirks")
 	VV_DROPDOWN_OPTION(VV_HK_MAKE_MONKEY, "Make Monkey")
@@ -1466,18 +1469,6 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 	. = ..()
 	set_species(race)
 
-/**
- * # `spec_trait_examine_font()`
- *
- * This gets a humanoid's special examine font, which is used to color their species name during examine / health analyzing.
- * The first of these that applies is returned.
- * Returns:
- * * Metallic font if robotic
- * * Cyan if a toxinlover
- * * Purple if plasmaperson
- * * Rock / Brownish if a golem
- * * Green if none of the others apply (aka, generic organic)
-*/
 /mob/living/carbon/human/proc/spec_trait_examine_font()
 	return "<font color='[spec_trait_examine_color()]'>"
 
@@ -1487,11 +1478,7 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		return "#aaa9ad"
 	if(HAS_TRAIT(src, TRAIT_TOXINLOVER))
 		return "#00ffff"
-	if(isplasmaman(src))
-		return "#800080"
-	if(isgolem(src))
-		return "#8b4513"
-	return "#18d855"
+	return dna?.species?.examine_color || initial(/datum/species::examine_color)
 
 
 /mob/living/carbon/human/get_tooltip_data()
@@ -1704,204 +1691,3 @@ Mark this mob, then navigate to the preferences of the client you desire and cal
 		AddComponent(/datum/component/jump, _jump_duration = duration, _jump_cooldown = cooldown, _stamina_cost = 32, _jump_height = height, _jump_sound = sound, _jump_flags = flags, _jumper_allow_pass_flags = flags_pass)
 	else
 		AddComponent(/datum/component/jump, _jump_duration = duration, _jump_cooldown = cooldown, _stamina_cost = cost, _jump_height = height, _jump_sound = sound, _jump_flags = flags, _jumper_allow_pass_flags = flags_pass)
-
-
-/mob/living/carbon/human/proc/handle_synth_battery_interaction(obj/item/I, mob/user)
-	if((!isrobotic(src) && !synth_radio) || !I)
-		return FALSE
-	if(lying && surgeries.len)
-		return FALSE
-
-	if(I.tool_behaviour == TOOL_SCREWDRIVER)
-		var/open_head = user.zone_selected == BODY_ZONE_HEAD
-		if(!open_head && !isrobotic(src))
-			return FALSE
-		var/panel_zone = open_head ? BODY_ZONE_HEAD : BODY_ZONE_CHEST
-		var/target_open = open_head ? synth_head_panel_open : battery_panel_open
-		if(!target_open && open_head && !synth_radio)
-			to_chat(user, span_warning("Встроенное радио не установлено - панели ключей нет."))
-			return TRUE
-		if(!target_open && !get_location_accessible(src, panel_zone))
-			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
-			return TRUE
-		if(!I.use_tool(src, user, 2 SECONDS, volume = 50))
-			return TRUE
-		if(QDELETED(src) || QDELETED(user) || ((!isrobotic(src) && !synth_radio)) || (lying && surgeries.len))
-			return TRUE
-		if(target_open != (open_head ? synth_head_panel_open : battery_panel_open))
-			return TRUE
-		if(!open_head && !isrobotic(src))
-			return TRUE
-		if(!target_open && open_head && !synth_radio)
-			return TRUE
-		if(!target_open && !get_location_accessible(src, panel_zone))
-			to_chat(user, span_warning("Экипировка закрывает доступ к панели."))
-			return TRUE
-		if(open_head)
-			synth_head_panel_open = !synth_head_panel_open
-			// Панели взаимоисключающи: открытие одной закрывает другую.
-			if(synth_head_panel_open)
-				battery_panel_open = FALSE
-			visible_message(
-				span_notice("[user] [synth_head_panel_open ? "открывает" : "закрывает"] панель ключей на голове [src]."),
-				span_notice("Вы [synth_head_panel_open ? "открываете" : "закрываете"] панель ключей в голове."),
-			)
-		else
-			battery_panel_open = !battery_panel_open
-			if(battery_panel_open)
-				synth_head_panel_open = FALSE
-			visible_message(
-				span_notice("[user] [battery_panel_open ? "открывает" : "закрывает"] панель батареи на [src]."),
-				span_notice("Вы [battery_panel_open ? "открываете" : "закрываете"] панель батареи."),
-			)
-		return TRUE
-
-	if(istype(I, /obj/item/encryptionkey))
-		if(!synth_radio)
-			to_chat(user, span_warning("Встроенное радио не установлено."))
-			return TRUE
-		if(!synth_head_panel_open && !battery_panel_open)
-			to_chat(user, span_warning("Сначала откройте панель синтетика отвёрткой."))
-			return TRUE
-		install_synth_head_key(I, user)
-		return TRUE
-
-	if(istype(I, /obj/item/stock_parts/cell) && battery_panel_open && isrobotic(src))
-		if(user == src)
-			to_chat(user, span_warning("Вы не можете заменить батарею в себе - нужна помощь другого персонажа."))
-			return TRUE
-		install_synth_battery(I, user)
-		return TRUE
-	return FALSE
-
-/mob/living/carbon/human/proc/install_synth_head_key(obj/item/encryptionkey/new_key, mob/user)
-	if(!synth_radio || !new_key || QDELETED(new_key))
-		return FALSE
-	for(var/obj/item/encryptionkey/existing in synth_radio.keyslots)
-		if(existing.type == new_key.type)
-			to_chat(user, span_warning("Ключ [new_key.name] уже установлен в голове [src]."))
-			return FALSE
-	if(user && !user.transferItemToLoc(new_key, src))
-		return FALSE
-	synth_radio.keyslots += new_key
-	synth_radio.recalculateChannels()
-	if(user)
-		visible_message(
-			span_notice("[user] вставляет [new_key] в панель на голове [src]."),
-			span_notice("Вы вставляете [new_key] в панель на голове [src]."),
-		)
-	return TRUE
-
-/mob/living/carbon/human/AltClick(mob/user)
-	if(!user.canUseTopic(src, BE_CLOSE))
-		return ..()
-	if(handle_synth_alt_extraction(user))
-		return
-	return ..()
-
-/mob/living/carbon/human/proc/handle_synth_alt_extraction(mob/user)
-	if((!isrobotic(src) && !synth_radio) || !user)
-		return FALSE
-	if(isrobotic(src) && battery_panel_open && synth_battery)
-		if(user == src)
-			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
-			return TRUE
-		remove_synth_battery(user)
-		return TRUE
-	if(synth_head_panel_open && synth_radio && length(synth_radio.keyslots))
-		remove_synth_head_keys(user)
-		return TRUE
-	return FALSE
-
-/mob/living/carbon/human/proc/remove_synth_head_keys(mob/user)
-	if(!synth_radio)
-		return
-	while(length(synth_radio.keyslots))
-		var/obj/item/encryptionkey/key = synth_radio.keyslots[length(synth_radio.keyslots)]
-		synth_radio.keyslots -= key
-		if(user && !user.put_in_active_hand(key))
-			key.forceMove(get_turf(src))
-	synth_radio.recalculateChannels()
-	visible_message(
-		span_notice("[user] извлекает ключи шифрования из панели на голове [src]."),
-		span_notice("Вы извлекаете ключи шифрования из панели на голове [src]."),
-	)
-
-/// Энергия синтетика хранится в установленной ячейке, а nutrition лишь зеркало её процента.
-/mob/living/carbon/human/proc/sync_synth_nutrition()
-	if(synth_battery && !QDELETED(synth_battery))
-		nutrition = clamp(round(synth_battery.percent() / 100 * NUTRITION_LEVEL_FULL, 1), 0, NUTRITION_LEVEL_FULL)
-	else
-		nutrition = 0
-
-/mob/living/carbon/human/adjust_nutrition(change, max = INFINITY)
-	if(!isrobotic(src) || !synth_battery || QDELETED(synth_battery))
-		return ..()
-
-	var/old_level = get_nutrition_hud_level(nutrition)
-	var/cell_change = change * SYNTH_GQ_PER_NUTRITION
-	if(change > 0)
-		var/obj/item/organ/stomach/stomach = getorganslot(ORGAN_SLOT_STOMACH)
-		if(istype(stomach, /obj/item/organ/stomach/ipc/biogenerator))
-			var/obj/item/organ/stomach/ipc/biogenerator/generator = stomach
-			cell_change *= generator.charge_multiplier
-		synth_battery.give(cell_change)
-	else if(change < 0)
-		synth_battery.use(-cell_change)
-	synth_battery.update_icon()
-	sync_synth_nutrition()
-	var/new_level = get_nutrition_hud_level(nutrition)
-	if(new_level != old_level)
-		update_hunger_and_thirst_hud(update_hunger = TRUE, nutrition_level = new_level)
-	return change
-
-/mob/living/carbon/human/proc/install_synth_battery(obj/item/stock_parts/cell/new_cell, mob/user, silent = FALSE)
-	if(!new_cell || QDELETED(new_cell))
-		return FALSE
-	if(synth_battery)
-		if(!silent)
-			to_chat(user, span_warning("В [src] уже установлена батарея. Сначала извлеките её Альт+ПКМ."))
-		return FALSE
-	if(user)
-		if(!user.transferItemToLoc(new_cell, src))
-			return FALSE
-	else
-		new_cell.forceMove(src)
-	synth_battery = new_cell
-	sync_synth_nutrition()
-	new_cell.update_icon()
-	refresh_synth_battery_state()
-	if(!silent)
-		visible_message(
-			span_notice("[user] вставляет [new_cell] в панель [src]."),
-			span_notice("Вы вставляете [new_cell] в панель [src]."),
-		)
-	return TRUE
-
-/mob/living/carbon/human/proc/remove_synth_battery(mob/user, silent = FALSE)
-	if(user == src)
-		if(!silent)
-			to_chat(user, span_warning("Вы не можете вытащить батарею из себя - нужна помощь другого персонажа."))
-		return FALSE
-	var/obj/item/stock_parts/cell/cell = synth_battery
-	if(!cell)
-		if(!silent)
-			to_chat(user, span_warning("В панели [src] нет батареи."))
-		return FALSE
-
-	set_nutrition(0)
-	synth_battery = null
-	cell.update_icon()
-	refresh_synth_battery_state()
-	if(user && !user.put_in_active_hand(cell))
-		cell.forceMove(drop_location())
-	if(!silent)
-		visible_message(
-			span_notice("[user] извлекает [cell] из панели [src]."),
-			span_notice("Вы извлекаете [cell] из панели [src]."),
-		)
-	return TRUE
-
-/mob/living/carbon/human/proc/refresh_synth_battery_state()
-	for(var/obj/item/organ/stomach/ipc/cell_organ in internal_organs)
-		cell_organ.update_battery_state()

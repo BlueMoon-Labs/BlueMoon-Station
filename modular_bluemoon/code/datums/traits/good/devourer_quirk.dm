@@ -8,58 +8,49 @@
 	gain_text = span_notice("Вы чувствуете неумалимый голод.")
 	lose_text = span_notice("Ваш голод проходит.")
 	processing_quirk = TRUE
+	var/datum/action/innate/vomit/vomit_action
+	var/datum/action/innate/secrete_chemicals/secrete_action
+	var/previous_weight
 
-/datum/quirk/bluemoon_devourer/add()
-	// да, кушать можно всё, но нужно сильно больше
-	var/mob/living/carbon/human/H = quirk_holder
-	var/datum/species/species = H.dna.species
-	species.disliked_food = null
-	H.physiology.hunger_mod *= 2
-	if(H.mob_weight != MOB_WEIGHT_NORMAL)
-		H.mob_weight = MOB_WEIGHT_NORMAL
-		H.update_weight(H.mob_weight)
-	H.maxHealth *= 0.75 // -50% от доп хп.
-	// Действие на сборс сытости
-	var/datum/action/innate/vomit/act_vomit = new
-	act_vomit.Grant(H)
+#define DEVOURER_HEALTH_MULTIPLIER 0.75
 
-	var/datum/action/innate/secrete_chemicals/act_secrete_chemicals = new
-	act_secrete_chemicals.Grant(H)
-	// Add examine text
-	RegisterSignal(quirk_holder, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine_holder))
-	ADD_TRAIT(H,TRAIT_BLUEMOON_ANTI_NORMALIZER, ROUNDSTART_TRAIT)
+/datum/quirk/bluemoon_devourer/on_body_gain(mob/living/body)
+	var/mob/living/carbon/human/human = body
+	if(!istype(human))
+		return
+	human.physiology?.set_modifier(src, "devourer", list("hunger_mod" = 2))
+	if(human.mob_weight != MOB_WEIGHT_NORMAL)
+		previous_weight = human.mob_weight
+		human.mob_weight = MOB_WEIGHT_NORMAL
+		human.update_weight(human.mob_weight)
+	human.maxHealth *= DEVOURER_HEALTH_MULTIPLIER
+	vomit_action = new
+	vomit_action.Grant(human)
+	secrete_action = new
+	secrete_action.Grant(human)
+	RegisterSignal(human, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine_holder))
+	ADD_TRAIT(human, TRAIT_BLUEMOON_ANTI_NORMALIZER, REF(src))
 
+/datum/quirk/bluemoon_devourer/on_body_loss(mob/living/body)
+	var/mob/living/carbon/human/human = body
+	if(!istype(human))
+		return
+	UnregisterSignal(human, COMSIG_PARENT_EXAMINE)
+	QDEL_NULL(vomit_action)
+	QDEL_NULL(secrete_action)
+	human.physiology?.remove_modifier(src, "devourer")
+	human.maxHealth /= DEVOURER_HEALTH_MULTIPLIER
+	if(!isnull(previous_weight) && human.mob_weight == MOB_WEIGHT_NORMAL)
+		human.mob_weight = previous_weight
+	previous_weight = null
+	if(!QDELETED(human))
+		human.update_weight(human.mob_weight)
+	REMOVE_TRAIT(human, TRAIT_BLUEMOON_ANTI_NORMALIZER, REF(src))
 
-/datum/quirk/bluemoon_devourer/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(H)
-		var/datum/species/species = H.dna.species
+#undef DEVOURER_HEALTH_MULTIPLIER
 
-		species.liked_food = initial(species.liked_food)
-		species.disliked_food = initial(species.disliked_food)
-
-		//удаляем все модификаторы урона и скорости
-		H.remove_movespeed_modifier(/datum/movespeed_modifier/devourer_quirk_boost)
-
-		var/datum/physiology/P = H.physiology
-		if(P)
-			P.hunger_mod /= 2
-
-		H.maxHealth *= 1.34
-
-		var/datum/action/innate/vomit/act_vomit = locate() in H.actions
-		if(act_vomit)
-			act_vomit.Remove(H)
-
-		var/datum/action/innate/secrete_chemicals/act_secrete_chemicals = locate() in H.actions
-		if(act_secrete_chemicals)
-			act_secrete_chemicals.Remove(H)
-
-		UnregisterSignal(quirk_holder, COMSIG_PARENT_EXAMINE)
-		REMOVE_TRAIT(H,TRAIT_BLUEMOON_ANTI_NORMALIZER, ROUNDSTART_TRAIT)
-
-// Quirk examine text
 /datum/quirk/bluemoon_devourer/proc/on_examine_holder(atom/examine_target, mob/living/carbon/human/examiner, list/examine_list, anonymous = FALSE)
+	SIGNAL_HANDLER
 	examine_list += "[anonymous ? "Его" : quirk_holder.ru_ego(TRUE)] явно мучает голод."
 
 /datum/quirk/bluemoon_devourer/proc/check_mob_size()

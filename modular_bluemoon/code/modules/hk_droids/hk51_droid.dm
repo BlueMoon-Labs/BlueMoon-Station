@@ -11,14 +11,19 @@
 	/// Запись дроида в базе СБ.
 	var/record_id
 	COOLDOWN_DECLARE(voice_cooldown)
+	var/tmp/boot_voice_timer
 
 /datum/species/ipc/hk/hk51/on_species_gain(mob/living/carbon/human/droid, datum/species/old_species, pref_load)
 	. = ..()
+	if(!is_active_on(droid))
+		return
 	RegisterSignals(droid, list(COMSIG_LIVING_SET_AS_ATTACKER, COMSIG_LIVING_ATTACKER_SET, COMSIG_LIVING_GUN_PROCESS_FIRE), PROC_REF(on_combat))
 	RegisterSignal(droid, COMSIG_MOB_STATCHANGE, PROC_REF(on_stat_change))
 
 /datum/species/ipc/hk/hk51/on_species_loss(mob/living/carbon/human/droid, datum/species/new_species, pref_load)
 	UnregisterSignal(droid, list(COMSIG_LIVING_SET_AS_ATTACKER, COMSIG_LIVING_ATTACKER_SET, COMSIG_LIVING_GUN_PROCESS_FIRE, COMSIG_MOB_STATCHANGE))
+	deltimer(boot_voice_timer)
+	boot_voice_timer = null
 	return ..()
 
 /// Голосовая строка с кулдауном на дроида; forced - для активации и смены хозяина.
@@ -32,14 +37,22 @@
 	return TRUE
 
 /datum/species/ipc/hk/hk51/proc/boot_voice(mob/living/droid)
+	if(!is_active_on(droid))
+		return
 	hk51_voice(droid, "hk51_diagnostic", forced = TRUE)
-	addtimer(CALLBACK(src, PROC_REF(delayed_voice), WEAKREF(droid), "hk51_loyalty"), HK51_LOYALTY_LINE_DELAY)
+	deltimer(boot_voice_timer)
+	boot_voice_timer = addtimer(CALLBACK(src, PROC_REF(delayed_voice), WEAKREF(droid), "hk51_loyalty"), HK51_LOYALTY_LINE_DELAY, TIMER_STOPPABLE)
 
 /datum/species/ipc/hk/hk51/proc/delayed_voice(datum/weakref/droid_ref, sound_key)
-	hk51_voice(droid_ref.resolve(), sound_key, forced = TRUE)
+	boot_voice_timer = null
+	var/mob/living/carbon/human/droid = droid_ref.resolve()
+	if(is_active_on(droid))
+		hk51_voice(droid, sound_key, forced = TRUE)
 
 /datum/species/ipc/hk/hk51/on_master_changed(mob/living/carbon/human/source, datum/mind/new_master, datum/mind/old_master)
 	. = ..()
+	if(!is_active_on(source))
+		return
 	if(new_master)
 		hk51_voice(source, "hk51_loyalty", forced = TRUE)
 	if(!new_master)
@@ -49,6 +62,8 @@
 
 /datum/species/ipc/hk/hk51/proc/on_combat(mob/living/source)
 	SIGNAL_HANDLER
+	if(!is_active_on(source))
+		return
 	note_combat(source)
 
 /// Реплика об «удалениях» - только когда бой начинается после затишья, а не на каждый удар.
@@ -61,7 +76,7 @@
 
 /datum/species/ipc/hk/hk51/proc/on_stat_change(mob/living/source, new_stat, old_stat)
 	SIGNAL_HANDLER
-	if(old_stat == CONSCIOUS && new_stat != DEAD && source.InCritical())
+	if(is_active_on(source) && old_stat == CONSCIOUS && new_stat != DEAD && source.InCritical())
 		hk51_voice(source, "hk51_efficiency_down")
 
 /// HK-51 в базе СБ: собран экипажем, при хозяине-экипаже - не преступник. Хозяина-антагониста СБ не узнаёт, как и у HK-47.

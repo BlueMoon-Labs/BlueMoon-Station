@@ -299,7 +299,8 @@ DONATE_ITEM_TOOLTIP_PARENT(/obj/item/clothing/shoes/jackboots/cbrn/mopp/formal_c
 	if(use_paws)
 		step_state = next_step_state == "fire_step_left" ? "fire_paw_left" : "fire_paw_right"
 	for(var/i = length(trail_footprints) to 1 step -1)
-		if(QDELETED(trail_footprints[i]))
+		var/obj/effect/decal/cleanable/fire_racer_footprint/previous = trail_footprints[i]
+		if(QDELETED(previous))
 			trail_footprints.Cut(i, i + 1)
 	var/obj/effect/decal/cleanable/fire_racer_footprint/footprint = new(floor, step_dir, step_state)
 	trail_footprints += footprint

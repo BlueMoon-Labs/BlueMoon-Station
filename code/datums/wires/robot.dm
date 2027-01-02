@@ -34,19 +34,17 @@
 	switch(wire)
 		if(WIRE_AI) // Pulse to pick a new AI.
 			if(!R.emagged)
-				var/new_ai
+				var/mob/living/silicon/ai/new_ai
 				if(user)
 					new_ai = select_active_ai(user)
 				else
 					new_ai = select_active_ai(R)
-				R.notify_ai(DISCONNECT)
-				if(new_ai && (new_ai != R.connected_ai))
+				if(!QDELETED(new_ai) && new_ai != R.connected_ai)
+					if(R.deployed && !R.undeploy())
+						return
+					R.notify_ai(DISCONNECT)
 					R.set_connected_ai(new_ai)
-					if(R.shell)
-						R.undeploy() //If this borg is an AI shell, disconnect the controlling AI and assign ti to a new AI
-						R.notify_ai(AI_SHELL)
-					else
-						R.notify_ai(TRUE)
+					R.notify_ai(R.shell ? AI_SHELL : TRUE)
 		if(WIRE_CAMERA)
 			if(!QDELETED(R.builtInCamera) && !R.scrambledcodes)
 				if(R.builtInCamera.status || !(R.disabled_modules & BORG_MODULE_ALL_DISABLED))
@@ -68,9 +66,9 @@
 	switch(wire)
 		if(WIRE_AI) // Cut the AI wire to reset AI control.
 			if(!mend)
+				if(R.deployed && !R.undeploy())
+					return
 				R.notify_ai(DISCONNECT)
-				if(R.shell)
-					R.undeploy()
 				R.set_connected_ai(null)
 		if(WIRE_LAWSYNC) // Cut the law wire, and the borg will no longer receive law updates from its AI. Repair and it will re-sync.
 			if(mend)

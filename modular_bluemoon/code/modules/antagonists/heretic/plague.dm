@@ -513,7 +513,7 @@ GLOBAL_LIST_INIT(heretic_plague_sounds, list(
 	RegisterSignal(body, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
 	var/mob/living/carbon/human/human_body = body
 	if(ishuman(human_body) && human_body.physiology)
-		human_body.physiology.tox_mod *= 0.5
+		human_body.physiology.set_modifier(src, "plague_resistance", list("tox_mod" = 0.5))
 		tox_cut_applied = TRUE
 
 /datum/heretic_innate/plague/unbind()
@@ -522,7 +522,7 @@ GLOBAL_LIST_INIT(heretic_plague_sounds, list(
 		UnregisterSignal(body, COMSIG_PARENT_EXAMINE)
 		var/mob/living/carbon/human/human_body = body
 		if(tox_cut_applied && ishuman(human_body) && human_body.physiology)
-			human_body.physiology.tox_mod /= 0.5
+			human_body.physiology.remove_modifier(src, "plague_resistance")
 	tox_cut_applied = FALSE
 	return ..()
 

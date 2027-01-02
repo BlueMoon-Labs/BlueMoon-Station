@@ -762,12 +762,8 @@
 		if(removed_paint)
 			player_transfer_notices += "раскраска не перенесена: [paint_blocked_reason]"
 	if("species" in fields)
-		var/available = FALSE
-		for(var/name in GLOB.roundstart_race_names)
-			if(GLOB.roundstart_race_names[name] == staged.pref_species.id)
-				available = TRUE
-				break
-		if(!available)
+		// Не превращаем неизвестный ID из файла в разрешённого человека через резервный выбор загрузчика.
+		if(resolve_saved_species_type(fields["species"]) != staged.pref_species.type || !can_select_species(staged.pref_species.id, parent))
 			throw EXCEPTION("Этот вид недоступен в редакторе персонажа")
 	if("bark_id" in fields)
 		var/datum/bark/bark = GLOB.bark_list[staged.bark_id]
@@ -788,14 +784,12 @@
 		if(CONFIG_GET(number/max_languages) >= 0 && length(staged.language) > CONFIG_GET(number/max_languages))
 			throw EXCEPTION("Превышен лимит языков")
 	if(("all_quirks" in fields) || ("body_weight" in fields) || ("modified_limbs" in fields))
-		var/list/known = list()
-		for(var/quirk in staged.all_quirks)
-			if(istext(quirk) && SSquirks.quirks[quirk] && !(quirk in known))
-				known += quirk
-		if(length(known) != length(staged.all_quirks))
-			player_transfer_notices += "убраны неизвестные квирки"
-			fields["all_quirks"] = known
-		staged.all_quirks = known
+		var/list/submitted = ("all_quirks" in fields) ? fields["all_quirks"] : all_quirks
+		submitted = SANITIZE_LIST(submitted)
+		staged.sanitize_character_quirks()
+		if(length(submitted) != length(staged.all_quirks) || length(submitted - staged.all_quirks))
+			player_transfer_notices += "убраны неизвестные или недоступные в редакторе квирки"
+			fields["all_quirks"] = staged.all_quirks.Copy()
 		// Баланс считается так же, как в редакторе; файл с другим балансом не отклоняется, квирки сбрасываются, как при входе.
 		if(staged.quirk_balance() < 0 || staged.GetPositiveQuirkCount() > MAX_QUIRKS || SSquirks.check_blacklist_conflicts(staged.all_quirks))
 			staged.all_quirks = list()

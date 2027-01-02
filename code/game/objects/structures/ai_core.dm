@@ -62,10 +62,19 @@ GLOBAL_LIST_EMPTY(ai_cores)
 		core_mmi = null
 	return ..()
 
+/obj/structure/ai_core/Exited(atom/movable/gone, atom/newloc)
+	if(gone == core_mmi)
+		core_mmi = null
+	if(gone == circuit)
+		circuit = null
+	return ..()
+
 /obj/structure/ai_core/Destroy()
 	GLOB.ai_cores -= src
-	QDEL_NULL(circuit)
-	QDEL_NULL(core_mmi)
+	if(!QDELETED(circuit) && circuit.loc == src)
+		qdel(circuit)
+	circuit = null
+	core_mmi = null
 	QDEL_NULL(laws)
 	return ..()
 
@@ -75,11 +84,13 @@ GLOBAL_LIST_EMPTY(ai_cores)
 	anchored = TRUE
 	state = AI_READY_CORE
 
-/obj/structure/ai_core/deactivated/Initialize(mapload, posibrain = FALSE)
+/obj/structure/ai_core/deactivated/Initialize(mapload, obj/item/mmi/device)
 	. = ..()
 	circuit = new(src)
-	if(posibrain)
-		core_mmi = new/obj/item/mmi/posibrain(src)
+	if(device)
+		device.forceMove(src)
+		if(!QDELETED(device) && device.loc == src)
+			core_mmi = device
 	else
 		core_mmi = new(src)
 		core_mmi.brain = new(core_mmi)
@@ -150,12 +161,16 @@ GLOBAL_LIST_EMPTY(ai_cores)
 			balloon_alert(user, "brain is inactive!")
 			return TRUE
 		else
-			balloon_alert(user, "connecting neural network...")
-			if(!tool.use_tool(src, user, 10 SECONDS))
+			var/obj/item/mmi/selected = core_mmi
+			var/mob/living/brain/resident = selected.brainmob
+			var/datum/callback/contents_check = selected.snapshot_contents()
+			var/obj/item/circuitboard/aicore/board = circuit
+			balloon_alert(user, "подключение нейросети...")
+			if(!tool.use_tool(src, user, 10 SECONDS) || QDELETED(src) || state != AI_READY_CORE || !can_start_ai(selected, resident) || circuit != board || !contents_check.Invoke() || QDELETED(user) || user.incapacitated() || !Adjacent(user) || QDELETED(tool) || user.get_active_held_item() != tool)
 				return TRUE
-			if(!ai_structure_to_mob())
-				return TRUE
-			balloon_alert(user, "connected neural network")
+			var/success = ai_structure_to_mob()
+			if(!QDELETED(user))
+				user.balloon_alert(user, success ? "нейросеть подключена" : "не удалось перенести сознание!")
 			return TRUE
 
 /obj/structure/ai_core/attackby(obj/item/P, mob/user, params)
@@ -204,7 +219,6 @@ GLOBAL_LIST_EMPTY(ai_cores)
 					state = EMPTY_CORE
 					update_icon()
 					circuit.forceMove(loc)
-					circuit = null
 					return
 			if(SCREWED_CORE)
 				if(P.tool_behaviour == TOOL_SCREWDRIVER && circuit)
@@ -268,43 +282,13 @@ GLOBAL_LIST_EMPTY(ai_cores)
 					return
 
 				if(istype(P, /obj/item/mmi) && !core_mmi)
-					var/obj/item/mmi/M = P
-					if(!M.brain_check(user))
-						var/install = tgui_alert(user, "This [AI_CORE_BRAIN(M)] is inactive, would you like to make an inactive AI?", "Installing AI [AI_CORE_BRAIN(M)]", list("Yes", "No"))
-						if(install != "Yes")
-							return
-						if(M.brainmob?.suiciding)
-							to_chat(user, span_warning("[M.name] is completely useless!"))
-							return
-						if(!user.transferItemToLoc(M, src))
-							return
-						core_mmi = M
-						balloon_alert(user, "added [AI_CORE_BRAIN(core_mmi)] to frame")
-						update_appearance()
-
-					var/mob/living/brain/B = M.brainmob
-					if(!CONFIG_GET(flag/allow_ai) || (jobban_isbanned(B, "AI") && !QDELETED(src) && !QDELETED(user) && !QDELETED(M) && !QDELETED(user) && Adjacent(user)))
-						if(!QDELETED(M))
-							to_chat(user, "<span class='warning'>This [M.name] does not seem to fit!</span>")
-						return
-
-					if(!M.brainmob.mind)
-						to_chat(user, "<span class='warning'>This [M.name] is mindless!</span>")
-						return
-
-					if(!user.transferItemToLoc(M,src))
-						return
-
-					core_mmi = M
-					balloon_alert(user, "added [AI_CORE_BRAIN(core_mmi)] to frame")
-					update_icon()
+					place_mmi(user, P)
 					return
 
 				if(P.tool_behaviour == TOOL_CROWBAR && core_mmi)
 					P.play_tool_sound(src)
 					balloon_alert(user, "removed [AI_CORE_BRAIN(core_mmi)]")
 					core_mmi.forceMove(loc)
-					core_mmi = null
 					update_icon()
 					return
 
@@ -322,10 +306,12 @@ GLOBAL_LIST_EMPTY(ai_cores)
 						to_chat(user, span_warning("The brain installed is completely useless."))
 						return
 					P.play_tool_sound(src)
-					balloon_alert(user, "connected monitor[core_mmi?.brainmob?.mind ? " and neural network" : ""]")
-					if(core_mmi.brainmob?.mind)
-						ai_structure_to_mob()
+					if(core_mmi?.brainmob?.mind)
+						var/success = ai_structure_to_mob()
+						if(!QDELETED(user))
+							user.balloon_alert(user, success ? "монитор и нейросеть подключены" : "не удалось перенести сознание!")
 					else
+						balloon_alert(user, "монитор подключён")
 						state = AI_READY_CORE
 						update_icon()
 					return
@@ -343,28 +329,60 @@ GLOBAL_LIST_EMPTY(ai_cores)
 					return
 	return ..()
 
-/obj/structure/ai_core/proc/ai_structure_to_mob()
-	var/mob/living/brain/the_brainmob = core_mmi.brainmob
-	if(!the_brainmob.mind || the_brainmob.suiciding)
+/obj/structure/ai_core/proc/can_place_mmi(mob/user, obj/item/mmi/device, datum/callback/contents_check)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && anchored && state == CABLED_CORE && !core_mmi && !QDELETED(user) && !user.incapacitated() && Adjacent(user) \
+		&& !QDELETED(device) && user.get_active_held_item() == device && device.loc == user && contents_check.Invoke()
+
+/obj/structure/ai_core/proc/place_mmi(mob/user, obj/item/mmi/device)
+	var/datum/callback/contents_check = device.snapshot_contents()
+	if(!can_place_mmi(user, device, contents_check))
 		return FALSE
-	the_brainmob.mind.remove_antags_for_borging()
-	if(!the_brainmob.mind.has_ever_been_ai)
-		SSblackbox.record_feedback("amount", "ais_created", 1)
-	var/mob/living/silicon/ai/ai_mob = null
+	var/active = device.brain_check(user)
+	if(!active && tgui_alert(user, "Носитель неактивен. Установить его в выключенное ядро?", "Установка носителя ИИ", list("Да", "Нет")) != "Да")
+		return FALSE
+	if(!can_place_mmi(user, device, contents_check) || device.brainmob?.suiciding)
+		return FALSE
+	if(device.brainmob?.mind && (!CONFIG_GET(flag/allow_ai) || jobban_isbanned(device.brainmob, "AI")))
+		to_chat(user, span_warning("Этот носитель нельзя подключить к ядру ИИ."))
+		return FALSE
+	if(!can_place_mmi(user, device, contents_check) || (active && !device.brain_check()) || !user.transferItemToLoc(device, src))
+		return FALSE
+	if(QDELETED(src) || !anchored || state != CABLED_CORE || core_mmi || QDELETED(device) || device.loc != src || !contents_check.Invoke())
+		if(!QDELETED(device) && device.loc == src && core_mmi != device)
+			device.forceMove(drop_location())
+		return FALSE
+	core_mmi = device
+	balloon_alert(user, "носитель установлен")
+	update_appearance()
+	return TRUE
 
-	if(core_mmi.overrides_aicore_laws)
-		ai_mob = new /mob/living/silicon/ai(loc, core_mmi.laws, the_brainmob)
-		core_mmi.laws = null //MMI's law datum is being donated, so we need the MMI to let it go or the GC will eat it
-	else
-		ai_mob = new /mob/living/silicon/ai(loc, laws, the_brainmob)
-		laws = null //we're giving the new AI this datum, so let's not delete it when we qdel(src) 5 lines from now
+/obj/structure/ai_core/proc/can_start_ai(obj/item/mmi/selected, mob/living/brain/resident)
+	return !QDELETED(src) && !QDELETED(selected) && core_mmi == selected && selected.has_resident(resident, src) && selected.brain_check(require_client = FALSE) \
+		&& !QDELETED(circuit) && circuit.loc == src && (state == GLASS_CORE || state == AI_READY_CORE)
 
-	if(core_mmi.force_replace_ai_name)
-		ai_mob.fully_replace_character_name(ai_mob.name, core_mmi.replacement_ai_name())
-	if(core_mmi.braintype == "Android")
-		ai_mob.posibrain_inside = TRUE
+// Во время переноса устройство уже находится в будущем ИИ. Место в каркасе должно оставаться свободным.
+/obj/structure/ai_core/proc/can_finish_startup(atom/position, previous_state, obj/item/circuitboard/aicore/board, datum/ai_laws/program)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && loc == position && anchored && state == previous_state && !core_mmi && !QDELETED(board) && circuit == board && board.loc == src && !QDELETED(program) && laws == program
+
+/obj/structure/ai_core/proc/ai_structure_to_mob()
+	var/obj/item/mmi/selected = core_mmi
+	var/mob/living/brain/resident = selected?.brainmob
+	if(!can_start_ai(selected, resident))
+		return FALSE
+	var/datum/ai_laws/chosen = selected.overrides_aicore_laws ? selected.laws : laws
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_finish_startup), loc, state, circuit, laws)
+	var/mob/living/silicon/ai/ai_mob = selected.create_ai(loc, chosen, check)
+	if(QDELETED(ai_mob))
+		if(!QDELETED(src) && !QDELETED(selected) && selected.loc == src && !core_mmi)
+			core_mmi = selected
+		return FALSE
+	if(selected.force_replace_ai_name)
+		ai_mob.fully_replace_character_name(ai_mob.name, selected.replacement_ai_name())
 	deadchat_broadcast(" has been brought online at <b>[get_area_name(ai_mob, format_text = TRUE)]</b>.", span_name("[ai_mob]"), follow_target = ai_mob, message_type = DEADCHAT_ANNOUNCEMENT)
-	qdel(src)
+	if(!QDELETED(src) && !core_mmi)
+		qdel(src)
 	return TRUE
 
 /obj/structure/ai_core/update_icon_state()
@@ -411,35 +429,54 @@ That prevents a few funky behaviors.
 			return FALSE
 	return TRUE
 
+/obj/structure/ai_core/proc/can_upload_ai(mob/user, obj/item/aicard/card, mob/living/silicon/ai/pilot, obj/item/circuitboard/aicore/board, turf/position)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && anchored && state == AI_READY_CORE && !QDELETED(position) && loc == position && !QDELETED(board) && circuit == board && board.loc == src \
+		&& !QDELETED(card) && !card.flush && !QDELETED(pilot) && card.AI == pilot && pilot.loc == card && !pilot.mob_transforming \
+		&& !QDELETED(user) && !user.incapacitated() && user.Adjacent(src) && user.is_holding(card) && card.loc == user
+
 /obj/structure/ai_core/transfer_ai(interaction, mob/user, mob/living/silicon/ai/AI, obj/item/aicard/card)
-	if(state != AI_READY_CORE || !..())
-		return
-	if(core_mmi && core_mmi.brainmob)
-		if(core_mmi.brainmob.mind)
-			to_chat(user, span_warning("[src] already contains an active mind!"))
-			return
-		else if(core_mmi.brainmob.suiciding)
-			to_chat(user, span_warning("[AI_CORE_BRAIN(core_mmi)] installed in [src] is completely useless!"))
-			return
-	//Transferring a carded AI to a core.
-	if(interaction == AI_TRANS_FROM_CARD)
-		if(QDELETED(AI) || card?.AI != AI || AI.loc != card)
-			return
-		AI.set_control_disabled(FALSE)
-		AI.radio_enabled = TRUE
-		AI.forceMove(loc) // to replace the terminal.
-		to_chat(AI, build_ai_upload_notice(TRUE))
-		to_chat(user, "[span_boldnotice("Transfer successful")]: [AI.name] ([rand(1000,9999)].exe) installed and executed successfully. Local copy has been removed.")
+	if(!..() || state != AI_READY_CORE || QDELETED(user))
+		return FALSE
+	if(interaction != AI_TRANS_FROM_CARD)
+		to_chat(user, span_alert("В этом терминале нет загруженного ИИ."))
+		return FALSE
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_upload_ai), user, card, AI, circuit, loc)
+	if(!check.Invoke())
+		return FALSE
+	var/obj/item/mmi/device = core_mmi
+	if(QDELETED(device) || device.loc != src || device.is_occupied() || device.brainmob?.suiciding || !device.is_core_intact() || AI.mmi)
+		to_chat(user, span_warning("Для подключения нужен свободный исправный носитель сознания."))
+		return FALSE
+	var/datum/callback/contents_check = device.snapshot_contents()
+	if(!AI.disconnect_shell() || !check.Invoke() || QDELETED(device) || device != core_mmi || device.loc != src || !contents_check.Invoke() || !device.is_core_intact())
+		return FALSE
+	if(!device.dock_in_silicon(AI, validate = check))
+		if(!QDELETED(src) && !core_mmi && !QDELETED(device) && device.loc == src)
+			core_mmi = device
+		return FALSE
+	if(!check.Invoke() || core_mmi || !device.is_core_intact())
+		if(!QDELETED(src) && !QDELETED(device) && device.loc == AI && AI.mmi == device && !core_mmi)
+			device.forceMove(src)
+			if(!QDELETED(device) && device.loc == src && !core_mmi)
+				core_mmi = device
+		return FALSE
+	var/turf/destination = loc
+	var/charge = circuit.battery
+	AI.forceMove(destination)
+	if(QDELETED(AI) || AI.loc != destination || QDELETED(device) || device.loc != AI || AI.mmi != device)
+		return FALSE
+	if(!QDELETED(card) && card.AI == AI)
 		card.AI = null
-		AI.battery = circuit.battery
-		if(core_mmi.braintype == "Android")
-			AI.posibrain_inside = TRUE
-		else
-			AI.posibrain_inside = FALSE
-		AI.initialize_decentralized_ai()
+	AI.battery = charge
+	AI.set_control_disabled(FALSE)
+	AI.radio_enabled = TRUE
+	to_chat(AI, build_ai_upload_notice(TRUE))
+	to_chat(user, span_boldnotice("ИИ [AI.name] загружен в терминал. Карта освобождена."))
+	AI.initialize_decentralized_ai()
+	if(!QDELETED(src) && !core_mmi)
 		qdel(src)
-	else //If for some reason you use an empty card on an empty AI terminal.
-		to_chat(user, span_alert("There is no AI loaded on this terminal."))
+	return TRUE
 
 /obj/item/circuitboard/aicore
 	name = "AI core (AI Core Board)" //Well, duh, but best to be consistent

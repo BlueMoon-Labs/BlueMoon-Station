@@ -398,6 +398,13 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 		if(QDELETED(src) || !(input in possible_a_intents))
 			return
 
+	apply_a_intent(input)
+
+// Игровые события передают готовое намерение и не открывают меню в обработчике сигнала.
+/mob/proc/apply_a_intent(input)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(!length(possible_a_intents) || isnull(input))
+		return
 	if(input in possible_a_intents)
 		a_intent = input
 	else
@@ -816,7 +823,7 @@ GLOBAL_LIST(unit_test_ghost_notifications)
 /mob/living/carbon/human/proc/load_client_quirks(client/client)
 	if(!client)
 		client = src.client
-	SSquirks.AssignQuirks(src, client, TRUE, FALSE, job, FALSE)
+	SSquirks.AssignQuirks(src, client, TRUE, FALSE, job, FALSE, creating_character = TRUE)
 
 ///Returns a mob's real name between brackets. Useful when you want to display a mob's name alongside their real name
 /mob/proc/get_realname_string()

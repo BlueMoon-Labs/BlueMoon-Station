@@ -184,10 +184,7 @@ GLOBAL_LIST_EMPTY(family_heirlooms)
 	gain_text = "<span class='danger'>Вы чувствуете, как ваши извилины разглаживаются.</span>"
 	lose_text = "<span class='notice'>Извилины снова появляются на вашем мозгу.</span>"
 	medical_record_text = "У пациента опухоль, которая постепенно разрушает его мозг."
-	processing_quirk = TRUE
-
-/datum/quirk/brainproblems/on_process()
-	quirk_holder.adjustOrganLoss(ORGAN_SLOT_BRAIN, 0.2)
+	organ_grants = list(ORGAN_SLOT_BRAIN_TUMOR = /obj/item/organ/accessory/periodic/brain_tumor)
 
 /datum/quirk/nearsighted //t. errorage
 	name = "Близорукость"
@@ -587,7 +584,7 @@ GLOBAL_LIST_EMPTY(family_heirlooms)
 
 /datum/quirk/less_nightmare/add()
 	var/mob/living/carbon/human/C = quirk_holder
-	C.AddElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
+	C.AddElement(/datum/element/stackable/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
 	give_item(/obj/item/flashlight/flashdark, quirk_holder)
 	give_item(/obj/item/clothing/accessory/permit/special/lessnightmareish, quirk_holder)
 
@@ -597,4 +594,4 @@ GLOBAL_LIST_EMPTY(family_heirlooms)
 	if(!C)
 		return
 	// BLUEMOON EDIT END
-	C.RemoveElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
+	C.RemoveElement(/datum/element/stackable/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)

@@ -111,6 +111,7 @@
 #define MODIFICATIONS_CHAR_TAB	7
 #define INNATE_CHAR_TAB 8
 #define INNATE_NAGA_TAIL "naga_tail"
+#define TRAIT_TAIL_COILED "tail_coiled"
 #define TRAIT_NAGA_ANATOMY "naga_anatomy"
 #define TRAIT_NAGA_LOCOMOTION "naga_locomotion"
 #define NAGA_TAIL_COVERAGE (CHEST | GROIN)

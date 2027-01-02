@@ -48,18 +48,46 @@
 	wagging_type = "mam_waggingtail"
 	override_bp_icon = 'modular_bluemoon/diona/icons/mob/human_parts_diona.dmi'
 	limbs_id = SPECIES_DIONA
-	mutant_brain = /obj/item/organ/brain/diona
-	mutant_heart = /obj/item/organ/heart/diona
-	mutantlungs = /obj/item/organ/lungs/diona
-	mutantliver = /obj/item/organ/liver/diona
-	mutantappendix = /obj/item/organ/appendix/diona
-	mutanteyes = /obj/item/organ/eyes/diona
 	species_language_holder = /datum/language_holder/diona
 	languagewhitelist = list("Rootsong")
 	species_category = SPECIES_CATEGORY_PLANT
 	speedmod = 1.25
 	inherent_traits = list(CAN_BE_OPERATED_WITHOUT_PAIN, TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTHIGHPRESSURE, TRAIT_NOBREATH)
 
+	inherent_factions = list("plants", "vines")
+	inherent_elements = list(
+		list(/datum/element/stackable/photosynthesis, -1, -1, -1, -1, 10, 0.5, 0.2, -1000),
+		list(/datum/element/stackable/diona_regrowth, DIONA_REGROW_DELAY),
+	)
+	species_signals = list(COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_diona_life))
+	reagent_reactions = list(
+		/datum/reagent/nitrogen = PROC_REF(metabolize_nutrients),
+		/datum/reagent/phosphorus = PROC_REF(metabolize_nutrients),
+		/datum/reagent/diethylamine = PROC_REF(metabolize_nutrients),
+		/datum/reagent/water = PROC_REF(metabolize_nutrients),
+		/datum/reagent/blood = PROC_REF(metabolize_nutrients),
+	)
+	reagent_family_reactions = list(
+		/datum/reagent/toxin/plantbgone = PROC_REF(metabolize_pesticide),
+		/datum/reagent/medicine = PROC_REF(metabolize_medicine),
+	)
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/diona),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/diona),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/diona),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/diona),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/pod),
+		),
+	)
 	var/pod_grown = FALSE
 
 /datum/species/diona/random_name(gender, unique, lastname)
@@ -67,28 +95,32 @@
 	new_name += " [pick(list("the Void", "the Sky", "Encroaching Night", "Planetsong", "Starsong", "the Wandering Star", "the Empty Day", "Daybreak", "Nightfall", "the Rain"))]"
 	return new_name
 
-/datum/species/diona/on_species_gain(mob/living/carbon/C, datum/species/old_species)
+/datum/species/diona/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	. = ..()
-	C.faction |= "plants"
-	C.faction |= "vines"
-	C.AddElement(/datum/element/photosynthesis, -1, -1, -1, -1, 10, 0.5, 0.2, -1000)
-	var/datum/language_holder/LH = C.get_language_holder()
-	LH.grant_language(/datum/language/rootsong, SPOKEN_LANGUAGE|UNDERSTOOD_LANGUAGE, LANGUAGE_ATOM)
-	C.AddElement(/datum/element/diona_regrowth, DIONA_REGROW_DELAY)
+	if(!is_active_on(C) || !ishuman(C))
+		return
+	sync_shoe_slowdown(C)
 	C.grant_ability_from_source(list(INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
 
-/datum/species/diona/on_species_loss(mob/living/carbon/C)
+/datum/species/diona/on_species_loss(mob/living/carbon/C, datum/species/new_species, pref_load)
+	if(!istype(new_species, /datum/species/diona))
+		for(var/mob/living/simple_animal/diona_nymph/inner in C.contents)
+			inner.split(forced = TRUE)
 	. = ..()
-	if(QDELETED(C) || QDELING(C))
-		return .
-	C.faction -= "plants"
-	C.faction -= "vines"
-	C.RemoveElement(/datum/element/photosynthesis, -1, -1, -1, -1, 10, 0.5, 0.2, -1000)
-	var/datum/language_holder/LH = C.get_language_holder()
-	if(LH)
-		LH.remove_language(/datum/language/rootsong, ALL, LANGUAGE_ATOM)
-	C.RemoveElement(/datum/element/diona_regrowth, DIONA_REGROW_DELAY)
-	C.remove_ability_from_source(list(INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
+	if(!QDELETED(C))
+		C.remove_movespeed_modifier(/datum/movespeed_modifier/diona_shoes)
+		C.remove_ability_from_source(list(INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
+
+/datum/species/diona/on_clothing_changed(mob/living/carbon/human/body, obj/item/item, slot)
+	. = ..()
+	if(slot == ITEM_SLOT_FEET && is_active_on(body))
+		sync_shoe_slowdown(body)
+
+/datum/species/diona/proc/sync_shoe_slowdown(mob/living/carbon/human/body)
+	if(body.shoes)
+		body.add_movespeed_modifier(/datum/movespeed_modifier/diona_shoes)
+	else
+		body.remove_movespeed_modifier(/datum/movespeed_modifier/diona_shoes)
 
 /datum/species/diona/on_hit(obj/item/projectile/P, mob/living/carbon/human/H)
 	switch(P.type)
@@ -107,46 +139,34 @@
 			H.visible_message(span_notice("[H] словно наполняется силой, когда [P] попадает в его тело."), span_notice("Твоё тело жадно впитывает [P]."))
 	return ..()
 
-/datum/species/diona/spec_life(mob/living/carbon/human/H)
-	if(H.stat == DEAD)
+/datum/species/diona/proc/on_diona_life(mob/living/carbon/human/body, delta_time, times_fired)
+	SIGNAL_HANDLER
+	if(!is_active_on(body) || body.stat == DEAD)
 		return
-	if(H.GetComponent(/datum/component/nanites))
-		H.adjustToxLoss(0.17)
-		if(prob(5))
-			to_chat(H, span_noticealien("Инородные организмы в моем теле воспринимаются как паразиты, мне нужно их уничтожить.. Они мне вредят"))
-	if(H.nutrition < NUTRITION_LEVEL_STARVING + 50)
-		H.take_overall_damage(2, 0)
-	if(H.shoes)
-		H.add_movespeed_modifier(/datum/movespeed_modifier/diona_shoes)
-	else
-		H.remove_movespeed_modifier(/datum/movespeed_modifier/diona_shoes)
+	if(body.GetComponent(/datum/component/nanites))
+		body.adjustToxLoss(0.17)
+		if(is_active_on(body) && prob(5))
+			to_chat(body, span_noticealien("Мы чувствуем внутри паразитов. Они вредят нам, нужно от них избавиться."))
+	on_plant_life(body, delta_time, times_fired)
 
-/datum/species/diona/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
-	if(istype(chem, /datum/reagent/toxin/plantbgone))
-		H.adjustToxLoss(PESTICIDE_TOX_DAMAGE)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-		return TRUE
-	if(istype(chem, /datum/reagent/medicine))
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-		return TRUE
+/datum/species/diona/metabolize_pesticide(mob/living/carbon/human/body, delta_time, times_fired, function_signal, datum/reagent/chem)
+	body.adjustToxLoss(PESTICIDE_TOX_DAMAGE)
+	return consume_reagent_dose(body, chem)
+
+/datum/species/diona/proc/metabolize_medicine(mob/living/carbon/human/body, delta_time, times_fired, function_signal, datum/reagent/chem)
+	return consume_reagent_dose(body, chem)
+
+/datum/species/diona/proc/metabolize_nutrients(mob/living/carbon/human/body, delta_time, times_fired, function_signal, datum/reagent/chem)
 	switch(chem.type)
 		if(/datum/reagent/nitrogen)
-			H.adjustFireLoss(-2 * REM)
-			H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-			return TRUE
+			body.adjustFireLoss(-2 * REM)
 		if(/datum/reagent/phosphorus)
-			H.adjustBruteLoss(-2 * REM)
-			H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-			return TRUE
+			body.adjustBruteLoss(-2 * REM)
 		if(/datum/reagent/diethylamine, /datum/reagent/water)
-			H.adjust_nutrition(2 * REM, NUTRITION_LEVEL_WELL_FED)
-			H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-			return TRUE
+			body.adjust_nutrition(2 * REM, NUTRITION_LEVEL_WELL_FED)
 		if(/datum/reagent/blood)
-			H.adjustCloneLoss(-2 * REM)
-			H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-			return TRUE
-	return ..()
+			body.adjustCloneLoss(-2 * REM)
+	return consume_reagent_dose(body, chem)
 
 /datum/species/diona/handle_mutations_and_radiation(mob/living/carbon/human/H)
 	var/radiation = H.radiation
@@ -160,19 +180,19 @@
 		to_chat(H, span_notice("Ты чувствуешь разливающееся по коре тепло, впитывая радиацию."))
 	return TRUE
 
+/datum/species/diona/proc/can_split_on_death(mob/living/carbon/human/body, mob/living/simple_animal/diona_nymph/heir, turf/position)
+	return is_active_on(body) && body.mob_transforming && body.stat == DEAD && get_turf(body) == position && !QDELETED(heir) && heir.loc == position && heir.stat != DEAD
+
 /datum/species/diona/spec_death(gibbed, mob/living/carbon/human/H)
-	if(gibbed)
+	if(gibbed || H.stat != DEAD || H.mob_transforming)
 		return ..()
-	var/turf/T = get_turf(H)
-	H.visible_message(span_danger("[H] распадается с тихим скрипом, обнажая клубок извивающихся дионных нимф!"))
-	playsound(T, 'modular_bluemoon/diona/sound/diona_crunch.ogg', 60, TRUE)
-	for(var/mob/living/simple_animal/diona_nymph/inner in H.contents)
-		inner.split(forced = TRUE)
-	var/list/spawned = list()
-	for(var/i in 1 to rand(NYMPH_DEATH_MIN, NYMPH_DEATH_MAX))
-		spawned += new /mob/living/simple_animal/diona_nymph(T)
-	if(H.mind)
-		var/mob/living/simple_animal/diona_nymph/heir = pick(spawned)
+	var/turf/position = get_turf(H)
+	if(!position)
+		return ..()
+	H.mob_transforming = TRUE
+	var/inhabited = H.mind || H.key
+	var/mob/living/simple_animal/diona_nymph/heir = new(position)
+	if(inhabited)
 		heir.name = "diona nymph ([H.real_name])"
 		heir.real_name = heir.name
 		if(H.vocal_bark_id)
@@ -180,12 +200,27 @@
 		heir.vocal_speed = H.vocal_speed
 		heir.vocal_pitch = H.vocal_pitch
 		heir.vocal_pitch_range = H.vocal_pitch_range
-		H.mind.transfer_to(heir)
-		log_game("Разум [key_name(H)] переселился в нимфу-наследника при смерти в [AREACOORD(T)].")
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_split_on_death), H, heir, position)
+	if(!H.try_transformation_transfer(heir, force_key_move = !!H.key, validate = validate) || !validate.Invoke() || H.mind || H.key)
+		if(!QDELETED(H))
+			H.mob_transforming = FALSE
+		return FALSE
+	H.visible_message(span_danger("[H] распадается с тихим скрипом, обнажая клубок извивающихся дионных нимф!"))
+	playsound(position, 'modular_bluemoon/diona/sound/diona_crunch.ogg', 60, TRUE)
+	for(var/mob/living/simple_animal/diona_nymph/inner in H.contents)
+		inner.split(forced = TRUE)
+	var/count = rand(NYMPH_DEATH_MIN, NYMPH_DEATH_MAX)
+	for(var/i in 2 to count)
+		new /mob/living/simple_animal/diona_nymph(position)
+	if(inhabited)
+		log_game("Разум [key_name(heir)] переселился в нимфу-наследника при смерти в [AREACOORD(position)].")
 		to_chat(heir, span_noticealien("Отголоски твоего расщепившегося сознания собираются в одном маленьком теле. Ты выжил — в каком-то смысле."))
 	else
-		poll_ghost_for_nymph(pick(spawned))
-	H.dust(TRUE, TRUE)
+		poll_ghost_for_nymph(heir)
+	if(is_active_on(H) && H.stat == DEAD && !H.mind && !H.key)
+		H.dust(TRUE, TRUE)
+	else if(!QDELETED(H))
+		H.mob_transforming = FALSE
 	return TRUE
 
 /datum/species/diona/pod
@@ -196,94 +231,119 @@
 /datum/movespeed_modifier/diona_shoes
 	multiplicative_slowdown = DIONA_SHOE_SLOWDOWN
 
-/datum/element/diona_regrowth
-	element_flags = ELEMENT_BESPOKE|ELEMENT_DETACH
+/datum/element/stackable/diona_regrowth
+	element_flags = ELEMENT_BESPOKE | ELEMENT_DETACH
 	id_arg_index = 2
 	var/regrow_delay = DIONA_REGROW_DELAY
-	var/list/next_regrowth
-	var/list/regen_started
-	/// Моб -> ассоц-лист (рана -> накопленные тики срастания перелома)
+	var/list/growth
+
+/datum/element/stackable/diona_regrowth/Attach(datum/target, delay)
+	if(!iscarbon(target))
+		return ELEMENT_INCOMPATIBLE
+	. = ..()
+	if(. == ELEMENT_INCOMPATIBLE || QDELETED(target) || !ishuman(target) || growth?[target])
+		return
+	regrow_delay = delay
+	if(!growth)
+		growth = list()
+		START_PROCESSING(SSobj, src)
+	growth[target] = new /datum/diona_growth(target)
+
+/datum/element/stackable/diona_regrowth/Detach(datum/target)
+	. = ..()
+	if(!growth?[target] || LAZYACCESS(attached_atoms, target))
+		return
+	var/datum/diona_growth/state = growth[target]
+	LAZYREMOVE(growth, target)
+	if(!growth)
+		STOP_PROCESSING(SSobj, src)
+	qdel(state)
+
+/datum/element/stackable/diona_regrowth/process()
+	for(var/mob/living/carbon/human/body as anything in growth)
+		var/datum/diona_growth/state = growth?[body]
+		if(QDELETED(body) || QDELETED(state) || body.stat == DEAD)
+			continue
+		var/turf/floor = body.loc
+		var/light_ok = isturf(floor) && floor.get_lumcount() >= DIONA_REGROW_LIGHT
+		var/nourished = body.nutrition >= NUTRITION_LEVEL_WELL_FED || body.reagents?.has_reagent(/datum/reagent/water)
+		state.recover(body, light_ok && nourished, regrow_delay)
+
+// Экземпляр на одно тело. При смене формы прекращаются и рост, и накопление прогресса переломов.
+/datum/diona_growth
+	var/next_regrowth = 0
+	var/growing_id
+	var/datum/limb_slot/growing_place
 	var/list/mend_progress
 
-/datum/element/diona_regrowth/Attach(datum/target, delay)
+/datum/diona_growth/New(mob/living/carbon/human/body)
 	. = ..()
-	if(. == ELEMENT_INCOMPATIBLE || !isliving(target))
-		return ELEMENT_INCOMPATIBLE
-	regrow_delay = delay
-	if(!next_regrowth)
-		next_regrowth = list()
-	if(!regen_started)
-		regen_started = list()
-	if(!mend_progress)
-		mend_progress = list()
-	START_PROCESSING(SSobj, src)
-	next_regrowth[target] = 0
-	regen_started[target] = FALSE
+	RegisterSignal(body, COMSIG_CARBON_LOSE_WOUND, PROC_REF(forget_wound))
+	RegisterSignal(body, COMSIG_CARBON_POST_ATTACH_LIMB, PROC_REF(on_attached))
 
-/datum/element/diona_regrowth/Detach(datum/target)
-	if(next_regrowth)
-		next_regrowth -= target
-	if(regen_started)
-		regen_started -= target
-	if(mend_progress)
-		mend_progress -= target
-	if(next_regrowth && !length(next_regrowth))
-		STOP_PROCESSING(SSobj, src)
-		next_regrowth = null
-		regen_started = null
-		mend_progress = null
+/datum/diona_growth/Destroy()
+	growing_place = null
+	mend_progress = null
 	return ..()
 
-/datum/element/diona_regrowth/process()
-	if(!next_regrowth || !regen_started)
+/datum/diona_growth/proc/forget_wound(mob/living/carbon/body, datum/wound/wound)
+	SIGNAL_HANDLER
+	LAZYREMOVE(mend_progress, wound)
+
+/datum/diona_growth/proc/on_attached(mob/living/carbon/body, obj/item/bodypart/part, special, id)
+	SIGNAL_HANDLER
+	if(id == growing_id)
+		growing_id = null
+		growing_place = null
+
+// Сначала кисти, затем опоры и голова. Псевдонимы одной опоры в список мест не входят.
+/datum/diona_growth/proc/missing_limb(mob/living/carbon/human/body)
+	var/support_id
+	var/head_id
+	for(var/id in body.limb_slots)
+		var/datum/limb_slot/place = body.limb_slots[id]
+		if(!place.regenerates || body.limbs_by_id[id])
+			continue
+		if(place.hand_index)
+			return id
+		if(place.support && !support_id)
+			support_id = id
+		else if(place.zone == BODY_ZONE_HEAD && !head_id)
+			head_id = id
+	return support_id || head_id
+
+/datum/diona_growth/proc/recover(mob/living/carbon/human/body, can_grow, delay)
+	if(QDELETED(src) || QDELETED(body) || body.stat == DEAD)
 		return
-	for(var/atom/movable/AM as anything in next_regrowth)
-		if(!next_regrowth)
-			break
-		if(QDELETED(AM) || !isliving(AM))
-			next_regrowth -= AM
-			regen_started -= AM
-			mend_progress -= AM
-			continue
-		var/mob/living/carbon/human/H = AM
-		if(H.stat == DEAD)
-			continue
-		var/light_amount = 0
-		if(isturf(H.loc))
-			var/turf/T = H.loc
-			light_amount = T.get_lumcount()
-		var/light_ok = light_amount >= DIONA_REGROW_LIGHT
-		var/nourished = H.nutrition >= NUTRITION_LEVEL_WELL_FED || H.reagents?.has_reagent(/datum/reagent/water)
-		if(light_ok && nourished)
-			mend_wounds(H)
-			mend_organs(H)
-		if(!next_regrowth || !(AM in next_regrowth))
-			continue
-		if(world.time < next_regrowth[AM])
-			continue
-		// Для роста конечности нужны ВСЕ условия сразу: и свет, и питание/вода.
-		if(!light_ok || !nourished)
-			if(regen_started[AM])
-				to_chat(H, span_warning("Соки отливают от раны — рост конечности приостановлен."))
-				regen_started[AM] = FALSE
-			continue
-		var/missing_zone = null
-		for(var/zone in list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, BODY_ZONE_HEAD))
-			if(!H.get_bodypart(zone))
-				missing_zone = zone
-				break
-		if(!missing_zone)
-			regen_started[AM] = FALSE
-			continue
-		if(!regen_started[AM])
-			regen_started[AM] = TRUE
-			next_regrowth[AM] = world.time + regrow_delay
-			to_chat(H, span_notice("Ты чувствуешь, как соки стекают к ране — утраченная конечность начала медленно расти заново."))
-			continue
-		H.regenerate_limb(missing_zone)
-		H.visible_message(span_notice("На месте утраченной конечности [H] проклёвывается свежий побег."), span_notice("Новая конечность полностью сформировалась."))
-		regen_started[AM] = FALSE
-		next_regrowth[AM] = world.time + regrow_delay
+	if(can_grow)
+		mend_wounds(body)
+		if(QDELETED(src) || QDELETED(body) || body.stat == DEAD)
+			return
+		mend_organs(body)
+	if(QDELETED(src) || QDELETED(body) || body.stat == DEAD || world.time < next_regrowth)
+		return
+	if(!can_grow)
+		if(growing_id)
+			to_chat(body, span_warning("Соки отливают от раны — рост конечности приостановлен."))
+			growing_id = null
+			growing_place = null
+		return
+	if(!growing_id || body.limb_slots[growing_id] != growing_place || !growing_place.regenerates || body.limbs_by_id[growing_id])
+		growing_id = missing_limb(body)
+		growing_place = growing_id ? body.limb_slots[growing_id] : null
+		if(growing_id)
+			next_regrowth = world.time + delay
+			to_chat(body, span_notice("Вы чувствуете, как соки стекают к ране. Утраченная конечность начала медленно расти заново."))
+		return
+	var/id = growing_id
+	growing_id = null
+	growing_place = null
+	next_regrowth = world.time + delay
+	if(!body.grow_limb_in_slot(id, add_scar = TRUE) || QDELETED(src) || QDELETED(body))
+		return
+	var/obj/item/bodypart/regrown = body.limbs_by_id[id]
+	if(!QDELETED(regrown) && regrown.owner == body)
+		body.visible_message(span_notice("На месте утраченной конечности [body] проклёвывается свежий побег."), span_notice("Новая конечность полностью сформировалась."))
 
 /**
  * Медленное заживление ран соками: требуется и свет (DIONA_REGROW_LIGHT), и питание
@@ -292,12 +352,18 @@
  * повреждения плоти и заражение. Переломы копят прогресс и срастаются сами,
  * по тем же правилам неспешности, что и отращивание конечностей.
  */
-/datum/element/diona_regrowth/proc/mend_wounds(mob/living/carbon/human/H)
+/datum/diona_growth/proc/mend_wounds(mob/living/carbon/human/H)
 	var/list/finished_mends
 	for(var/obj/item/bodypart/BP as anything in H.bodyparts)
-		if(BP.is_robotic_limb())
+		if(QDELETED(src) || QDELETED(H) || H.stat == DEAD)
+			return
+		if(QDELETED(BP) || BP.owner != H || BP.is_robotic_limb())
 			continue
 		for(var/datum/wound/W as anything in BP.wounds)
+			if(QDELETED(src) || QDELETED(H) || H.stat == DEAD)
+				return
+			if(QDELETED(W) || W.victim != H || W.limb != BP)
+				continue
 			if(istype(W, /datum/wound/slash))
 				var/datum/wound/slash/cut = W
 				if(cut.blood_flow <= 0)
@@ -329,6 +395,10 @@
 				if(mend_bone(H, W, BP))
 					LAZYADD(finished_mends, W)
 	for(var/datum/wound/W as anything in finished_mends)
+		if(QDELETED(src) || QDELETED(H) || H.stat == DEAD)
+			return
+		if(QDELETED(W) || W.victim != H)
+			continue
 		log_wound(H, W)
 		W.remove_wound()
 
@@ -337,9 +407,11 @@
  * что и для ран - свет и питание. Лечит и отказавшие органы: отрицательный
  * applyOrganDamage() сам снимает флаг ORGAN_FAILING.
  */
-/datum/element/diona_regrowth/proc/mend_organs(mob/living/carbon/human/H)
+/datum/diona_growth/proc/mend_organs(mob/living/carbon/human/H)
 	for(var/obj/item/organ/O in H.internal_organs)
-		if(O.organ_flags & ORGAN_SYNTHETIC)
+		if(QDELETED(src) || QDELETED(H) || H.stat == DEAD)
+			return
+		if(O.owner != H || O.organ_flags & ORGAN_SYNTHETIC)
 			continue
 		if(O.damage <= 0)
 			continue
@@ -354,13 +426,9 @@
  * открытый ~8 минут при свете и сытости. Возвращает TRUE, когда рана полностью
  * срослась и её можно снять (снятие - вне цикла по списку ран).
  */
-/datum/element/diona_regrowth/proc/mend_bone(mob/living/carbon/human/H, datum/wound/blunt/W, obj/item/bodypart/BP)
-	var/list/my_mends = mend_progress[H]
-	if(!my_mends)
-		my_mends = list()
-		mend_progress[H] = my_mends
-	var/progress = my_mends[W] + 1
-	my_mends[W] = progress
+/datum/diona_growth/proc/mend_bone(mob/living/carbon/human/H, datum/wound/blunt/W, obj/item/bodypart/BP)
+	LAZYINITLIST(mend_progress)
+	var/progress = ++mend_progress[W]
 	if(progress == 1)
 		to_chat(H, span_notice("Нимфы в глубине твоей [BP.ru_name] принимаются стягивать разошедшиеся волокна, заполняя трещины свежей древесиной."))
 		return FALSE
@@ -368,9 +436,7 @@
 		if(prob(5))
 			to_chat(H, span_notice("Повреждение в твоей [BP.ru_name] потрескивает, срастаясь под напором соков..."))
 		return FALSE
-	my_mends -= W
-	if(!length(my_mends))
-		mend_progress -= H
+	LAZYREMOVE(mend_progress, W)
 	to_chat(H, span_green("Волокна твоей [BP.ru_name] сплелись заново — повреждение больше не грозит тебе!"))
 	return TRUE
 

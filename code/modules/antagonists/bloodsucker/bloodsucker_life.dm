@@ -10,8 +10,8 @@
 //
 // Show as dead when...
 
-/datum/antagonist/bloodsucker/proc/LifeTick()  //Runs from BiologicalLife, handles all the bloodsucker constant proccesses
-	if(!owner || AmFinalDeath())
+/datum/antagonist/bloodsucker/proc/LifeTick(mob/living/source)
+	if(!is_active_on(source) || AmFinalDeath())
 		return
 	if(owner.current.stat == CONSCIOUS && !poweron_feed && !HAS_TRAIT(owner.current, TRAIT_FAKEDEATH)) // Deduct Blood
 		AddBloodVolume(passive_blood_drain) // -.1 currently
@@ -23,6 +23,8 @@
 		notice_healing = FALSE 	// Apply Low Blood Effects
 	HandleStarving()  // Death
 	HandleDeath() // Standard Update
+	if(!is_active_on(source))
+		return
 	update_hud()// Daytime Sleep in Coffin
 	if(SSticker.mode.is_daylight() && !HAS_TRAIT_FROM(owner.current, TRAIT_FAKEDEATH, "bloodsucker"))
 		if(istype(owner.current.loc, /obj/structure/closet/crate/coffin))
@@ -264,10 +266,11 @@
 	var/total_damage = total_brute + total_burn + total_toxloss
 	// Died? Convert to Torpor (fake death)
 	if(owner.current.stat >= DEAD)
+		var/mob/living/torpid_body = owner.current
 		Torpor_Begin()
 		to_chat(owner, "<span class='cult'>Ваше бессмертное тело еще не отпускает вашу душу бездне. Вы впадаете в Торпор.</span>")
-		sleep(30) //To avoid spam
-		if(poweron_masquerade)
+		sleep(3 SECONDS)
+		if(is_active_on(torpid_body) && poweron_masquerade)
 			to_chat(owner, "<span class='cult'>Ваши раны не начнут исцеляться пока <span class='boldnotice'>Маскарад</span> активен.</span>")
 	// End Torpor:
 	else	// No damage, OR toxin healed AND brute healed and NOT in coffin (since you cannot heal burn)
@@ -342,8 +345,12 @@
 		owner.current.visible_message("<span class='warning'>Кожа [owner.current] сохнет и трескается, плоть и кости увядают в пыль. Пустой крик вырывается из того, что теперь всего лишь горстка песчаных останков.</span>", \
 			 "<span class='cult'>Ваша душа покидает увядающее тело, бездна зовёт вас к Окончательной Смерти.</span>", \
 			 "<span class='italics'>Вы слышите сухой, трескающийся звук.</span>")
-		sleep(50)
-		owner.current.dust()
+		sleep(5 SECONDS)
+		if(!is_active_on(C))
+			if(!QDELETED(src))
+				FinalDeath = FALSE
+			return
+		C.dust()
 	// Fledglings get Gibbed
 	else
 		owner.current.visible_message("<span class='warning'> Кожа [owner.current] разрывается каскадом крови и внутренностей. Ужасающий крик доносится из того, что теперь всего лишь влажная горстка разлагающейся плоти.</span>", \

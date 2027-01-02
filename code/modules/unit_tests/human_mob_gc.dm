@@ -85,40 +85,35 @@
 
 /datum/unit_test/gc_human_destroy_no_runtimes/Run()
 	configure_immediate_gc()
+	// Кадр создания должен завершиться до проверки GC: временные операнды VM тоже держат тело.
+	create_and_delete_human()
+	run_gc_fire_cycles(2, yield_for_gc = TRUE)
+	assert_no_gc_failures(/mob/living/carbon/human, "Тело без разума")
 
-	// Basic human — no mind, no equipment
+	create_and_delete_human(with_mind = TRUE)
+	run_gc_fire_cycles(2, yield_for_gc = TRUE)
+	assert_no_gc_failures(/mob/living/carbon/human, "Тело с разумом")
+	assert_no_gc_failures(/datum/mind, "Разум удалённого тела")
+
+	create_and_delete_human(with_mind = TRUE, dead = TRUE)
+	// Как в общем teardown, освобождаем внутренний результат view() после предсмертной эмоции.
+	pass(view(0, run_loc_floor_bottom_left))
+	run_gc_fire_cycles(2, yield_for_gc = TRUE)
+	assert_no_gc_failures(/mob/living/carbon/human, "Мёртвое тело с разумом")
+	assert_no_gc_failures(/datum/mind, "Разум мёртвого тела")
+
+/datum/unit_test/gc_human_destroy_no_runtimes/proc/create_and_delete_human(with_mind = FALSE, dead = FALSE)
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/datum/mind/test_mind
+	if(with_mind)
+		test_mind = new()
+		test_mind.transfer_to(human)
+	if(dead)
+		human.death()
+		TEST_ASSERT_EQUAL(human.stat, DEAD, "Тело не умерло перед проверкой удаления")
 	allocated -= human
 	qdel(human)
-	human = null
-	run_gc_fire_cycles(2, yield_for_gc = TRUE)
-
-	// Human with mind — simulates player mob
-	var/mob/living/carbon/human/human_with_mind = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	var/datum/mind/test_mind = new()
-	test_mind.transfer_to(human_with_mind)
-	allocated -= human_with_mind
-	qdel(human_with_mind)
-	human_with_mind = null
 	qdel(test_mind)
-	test_mind = null
-	run_gc_fire_cycles(2, yield_for_gc = TRUE)
-
-	// Dead human with mind — explosion death scenario
-	var/mob/living/carbon/human/dead_human = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	var/datum/mind/dead_mind = new()
-	dead_mind.transfer_to(dead_human)
-	dead_human.death()
-	TEST_ASSERT_EQUAL(dead_human.stat, DEAD, "Human did not die")
-	allocated -= dead_human
-	qdel(dead_human)
-	dead_human = null
-	qdel(dead_mind)
-	dead_mind = null
-	run_gc_fire_cycles(2, yield_for_gc = TRUE)
-
-	// If we got here without runtimes, the Destroy chain is clean
-	// (runtimes during fire cycles would cause test failure)
 
 /// Test: human mob with wounds Destroy() chain runs without runtimes
 /datum/unit_test/gc_human_wound_cleanup
@@ -126,29 +121,26 @@
 
 /datum/unit_test/gc_human_wound_cleanup/Run()
 	configure_immediate_gc()
+	create_and_delete_wounded_human()
+	// Болевая эмоция тоже оставляет внутренний результат view() до следующего вызова.
+	pass(view(0, run_loc_floor_bottom_left))
+	run_gc_fire_cycles(2, yield_for_gc = TRUE)
+	assert_no_gc_failures(/mob/living/carbon/human, "Тело с раной")
 
+/datum/unit_test/gc_human_wound_cleanup/proc/create_and_delete_wounded_human()
 	var/mob/living/carbon/human/human = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/obj/item/bodypart/l_arm/arm = human.get_bodypart(BODY_ZONE_L_ARM)
 	TEST_ASSERT_NOTNULL(arm, "Human has no left arm bodypart")
 
-	// A disabling arm wound runs set_disabled() when removed. During carbon
-	// teardown that used to read held_items after mob/Destroy() had nulled it.
+	// Снятие раны вызывает set_disabled() уже после очистки held_items родительским Destroy().
 	var/datum/wound/blunt/severe/wound = new()
 	wound.apply_wound(arm, silent = TRUE)
 
 	TEST_ASSERT(LAZYLEN(human.all_wounds) > 0, "Wound was not applied to human")
 	TEST_ASSERT(LAZYLEN(arm.wounds) > 0, "Wound was not applied to arm bodypart")
 
-	arm = null
-	wound = null
 	allocated -= human
 	qdel(human)
-	human = null
-
-	run_gc_fire_cycles(2, yield_for_gc = TRUE)
-
-	// Verify the Destroy chain ran without runtimes
-	// (runtimes during fire cycles would cause test failure)
 
 /// Удаление разума отвязывает даже тело, назначенное без set_current().
 /datum/unit_test/mind_destroy_detaches_body/Run()

@@ -290,36 +290,89 @@
 	return swap_class(old_swarmer, swarmer_path)
 
 /obj/structure/swarmer/core/proc/swap_class(mob/living/simple_animal/hostile/swarmer/old_swarmer, swarmer_path)
+	if(QDELETED(src) || QDELETED(old_swarmer) || old_swarmer.mob_transforming || QDELETED(team) || team.swarmer_core != src)
+		return FALSE
 	var/mob/living/simple_animal/hostile/swarmer/new_swarmer = swarmer_path
 	var/turf/spawn_turf = get_turf(old_swarmer)
-	if(!ispath(swarmer_path, /mob/living/simple_animal/hostile/swarmer) || !new_swarmer::can_swap_to || !spawn_turf || old_swarmer.team != team || !old_swarmer.mind || old_swarmer.type == swarmer_path)
+	if(!ispath(swarmer_path, /mob/living/simple_animal/hostile/swarmer) || !new_swarmer::can_swap_to || !spawn_turf || old_swarmer.loc != spawn_turf || old_swarmer.team != team || !old_swarmer.mind || old_swarmer.type == swarmer_path)
 		return FALSE
-	var/swap_cost = is_basicswarmer(old_swarmer) ? new_swarmer::swap_resource_cost : round(new_swarmer::swap_resource_cost / 2)// swarmer classes cost less on non-basic swap
-	if(!team?.adjust_metal(-swap_cost))
+	var/datum/team/swarmer_team/swap_team = team
+	var/atom/core_position = loc
+	var/datum/mind/person = old_swarmer.mind
+	var/obj/item/mmi/carrier = old_swarmer.mmi
+	if(carrier && (QDELETED(carrier) || carrier.loc != old_swarmer))
+		return FALSE
+	var/datum/callback/contents_check = carrier?.snapshot_contents()
+	// Повторный вход запрещён до резервирования ресурсов и создания нового тела.
+	old_swarmer.mob_transforming = TRUE
+	var/swap_cost = is_basicswarmer(old_swarmer) ? new_swarmer::swap_resource_cost : round(new_swarmer::swap_resource_cost / 2) // Для смены небазового корпуса действует прежняя скидка.
+	if(!swap_team.adjust_metal(-swap_cost))
+		old_swarmer.mob_transforming = FALSE
 		old_swarmer.balloon_alert(old_swarmer, "недостаточно ресурсов!")
 		return
 
-	new_swarmer = new swarmer_path(spawn_turf, team)
+	new_swarmer = new swarmer_path(spawn_turf, swap_team)
 	new_swarmer.training_origin = old_swarmer.training_origin
-	if(old_swarmer.mmi)
-		old_swarmer.mmi.forceMove(new_swarmer)
-		new_swarmer.mmi = old_swarmer.mmi
-		old_swarmer.mmi = null
 
 	new_swarmer.health *= old_swarmer.health / old_swarmer.maxHealth
-	if(team.training)
+	var/datum/antag_training_program/creature/swarmer/program
+	if(swap_team.training)
 		var/datum/antag_training_arena/arena = old_swarmer.training_origin?.resolve()
 		var/datum/antag_training_session/session = arena?.session_of(old_swarmer)
-		var/datum/antag_training_program/creature/swarmer/program = session?.program
-		if(istype(program))
-			program.body_ref = WEAKREF(new_swarmer)
-	SStgui.close_user_uis(old_swarmer, src)
-	old_swarmer.mind.transfer_to(new_swarmer)
+		if(istype(session?.program, /datum/antag_training_program/creature/swarmer))
+			program = session.program
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(prepare_class_swap), old_swarmer, swap_team, spawn_turf, core_position, person, carrier, contents_check)
+	if(!old_swarmer.try_transfer_identity(new_swarmer, validate = validate))
+		// Заготовку, занятую обработчиком сигнала, нельзя удалять вместе с чужой личностью.
+		if(!QDELETED(new_swarmer) && !new_swarmer.mind && !new_swarmer.key && !new_swarmer.client)
+			if(!QDELETED(carrier) && carrier.loc == new_swarmer && (!new_swarmer.mmi || new_swarmer.mmi == carrier))
+				new_swarmer.mmi = null
+				if(!QDELETED(old_swarmer) && !old_swarmer.mmi)
+					carrier.forceMove(old_swarmer)
+					if(!QDELETED(old_swarmer) && !QDELETED(carrier) && carrier.loc == old_swarmer && !old_swarmer.mmi)
+						old_swarmer.mmi = carrier
+				else
+					carrier.forceMove(spawn_turf)
+			qdel(new_swarmer)
+		if(!QDELETED(old_swarmer))
+			old_swarmer.mob_transforming = FALSE
+			if(old_swarmer.mmi == carrier && (QDELETED(carrier) || carrier.loc != old_swarmer))
+				old_swarmer.mmi = null
+		if(!QDELETED(src) && !QDELETED(swap_team) && team == swap_team && swap_team.swarmer_core == src)
+			swap_team.adjust_metal(swap_cost)
+		return FALSE
+	if(!QDELETED(program) && program.body_ref?.resolve() == old_swarmer)
+		program.body_ref = WEAKREF(new_swarmer)
+	SStgui.close_user_uis(new_swarmer, src)
 	new_swarmer.balloon_alert(new_swarmer, "успех!")
 	log_game("[key_name(new_swarmer)] сменил корпус на [new_swarmer.name].")
-	spark_system.start()
+	spark_system?.start()
 	qdel(old_swarmer)
 	return TRUE
+
+/obj/structure/swarmer/core/proc/prepare_class_swap(mob/living/simple_animal/hostile/swarmer/old_swarmer, datum/team/swarmer_team/swap_team, turf/spawn_turf, atom/core_position, datum/mind/person, obj/item/mmi/carrier, datum/callback/contents_check, mob/living/simple_animal/hostile/swarmer/new_swarmer)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(!class_swap_ready(old_swarmer, new_swarmer, swap_team, spawn_turf, core_position, person, carrier, contents_check))
+		return FALSE
+	if(carrier)
+		// Сигналы переноса уже отработали; движение предмета также требует повторной проверки.
+		old_swarmer.mmi = null
+		carrier.forceMove(new_swarmer)
+		if(!QDELETED(new_swarmer) && !new_swarmer.mmi && !QDELETED(carrier) && carrier.loc == new_swarmer)
+			new_swarmer.mmi = carrier
+	return class_swap_ready(old_swarmer, new_swarmer, swap_team, spawn_turf, core_position, person, carrier, contents_check, moved = TRUE)
+
+/obj/structure/swarmer/core/proc/class_swap_ready(mob/living/simple_animal/hostile/swarmer/old_swarmer, mob/living/simple_animal/hostile/swarmer/new_swarmer, datum/team/swarmer_team/swap_team, turf/spawn_turf, atom/core_position, datum/mind/person, obj/item/mmi/carrier, datum/callback/contents_check, moved = FALSE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(old_swarmer) || QDELETED(new_swarmer) || QDELETED(swap_team) || QDELETED(person))
+		return FALSE
+	if(team != swap_team || swap_team.swarmer_core != src || loc != core_position || old_swarmer.team != swap_team || new_swarmer.team != swap_team || old_swarmer.loc != spawn_turf || new_swarmer.loc != spawn_turf)
+		return FALSE
+	if(!old_swarmer.mob_transforming || old_swarmer.mind != person || person.current != old_swarmer || new_swarmer.mind || new_swarmer.key || new_swarmer.client || old_swarmer.training_origin != new_swarmer.training_origin)
+		return FALSE
+	if(old_swarmer.mmi != (moved ? null : carrier) || new_swarmer.mmi != (moved ? carrier : null))
+		return FALSE
+	return !carrier || (!QDELETED(carrier) && carrier.loc == (moved ? new_swarmer : old_swarmer) && contents_check.Invoke())
 
 /obj/structure/swarmer/core/proc/generate_class_selection()
 	selection_classes = list()

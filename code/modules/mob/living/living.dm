@@ -84,6 +84,9 @@
 	med_hud_set_status()
 
 /mob/living/Destroy()
+	life_function_bindings = null
+	QDEL_NULL(life_request)
+	QDEL_NULL(nested_life_request)
 	end_parry_sequence()
 	stop_active_blocking()
 	if(LAZYLEN(status_effects))
@@ -99,7 +102,10 @@
 		buckled.unbuckle_mob(src,force=1)
 	QDEL_LIST_ASSOC_VAL(ability_actions)
 	QDEL_LIST(abilities)
-	QDEL_LIST(implants)
+	// Снятие последнего импланта обнуляет список владельца через LAZYREMOVE.
+	var/list/owned_implants = implants
+	implants = null
+	QDEL_LIST(owned_implants)
 	QDEL_NULL(vorePanel)
 	QDEL_LIST(roundstart_quirks)
 	QDEL_LIST(surgeries)
@@ -777,14 +783,19 @@
 /mob/living/proc/revive(full_heal = FALSE, admin_revive = FALSE, excess_healing = 0, post_revive_effects = FALSE, medical_revive = FALSE)
 	if(stat == DEAD && medical_revive && !can_be_medically_revived())
 		return FALSE
+	var/datum/mind/patient_mind = mind
 	SEND_SIGNAL(src, COMSIG_LIVING_REVIVE, full_heal, admin_revive)
+	if(QDELETED(src) || (medical_revive && stat == DEAD && (mind != patient_mind || !can_be_medically_revived())))
+		return FALSE
 	if(excess_healing)
 		adjustOxyLoss(-excess_healing, updating_health = FALSE)
 		adjustToxLoss(-excess_healing, updating_health = FALSE, forced = TRUE) //slime friendly
 		updatehealth()
 	if(full_heal)
 		fully_heal(admin_revive)
-	if(stat == DEAD && can_be_revived()) //in some cases you can't revive (e.g. no brain)
+	if(QDELETED(src) || (medical_revive && stat == DEAD && (mind != patient_mind || !can_be_medically_revived())))
+		return FALSE
+	if(stat == DEAD && can_be_revived())
 		REMOVE_TRAIT(src, TRAIT_VITALITY_MATRIX_CONSUMED, "vitality_matrix")
 		remove_from_dead_mob_list()
 		add_to_alive_mob_list()
@@ -850,14 +861,6 @@
 	fire_stacks = 0
 	confused = 0
 	update_mobility()
-	//Heal all organs
-	if(iscarbon(src))
-		var/mob/living/carbon/C = src
-		if(C.internal_organs)
-			for(var/organ in C.internal_organs)
-				var/obj/item/organ/O = organ
-				O.organ_flags &= ~ORGAN_SYNTHETIC_EMP // BLUEMOON ADD
-				O.setOrganDamage(0)
 	// Пересчёт обязателен и без повреждений конечностей: OXY, TOX и CLONE обнулены без обновления.
 	updatehealth()
 
@@ -1354,16 +1357,15 @@
 	stop_pulling()
 	. = ..()
 
-// Called when we are hit by a bolt of polymorph and changed
-// Generally the mob we are currently in is about to be deleted
+/mob/living/proc/can_finish_polymorph(mob/living/destination)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && stat != DEAD && mob_transforming && !(status_flags & GODMODE) && !QDELETED(destination) && loc && destination.loc == loc
+
+// Вызывается только после подтверждённого переноса личности.
 /mob/living/proc/wabbajack_act(mob/living/new_mob)
+	SHOULD_CALL_PARENT(TRUE)
 	new_mob.name = real_name
 	new_mob.real_name = real_name
-
-	if(mind)
-		mind.transfer_to(new_mob)
-	else
-		transfer_ckey(new_mob)
 
 	for(var/para in hasparasites())
 		var/mob/living/simple_animal/hostile/guardian/G = para
@@ -1372,9 +1374,12 @@
 		to_chat(G, "<span class='holoparasite'>Your summoner has changed form!</span>")
 
 /mob/living/rad_act(amount)
+	SHOULD_CALL_PARENT(TRUE)
 	. = ..()
 
-	if(!amount || (amount < RAD_MOB_SKIN_PROTECTION) || HAS_TRAIT(src, TRAIT_RADIMMUNE))
+	if(QDELETED(src) || !amount || (amount < RAD_MOB_SKIN_PROTECTION) || HAS_TRAIT(src, TRAIT_RADIMMUNE))
+		return
+	if((SEND_SIGNAL(src, COMSIG_LIVING_RAD_ACT, amount) & COMPONENT_LIVING_RADIATION_HANDLED) || QDELETED(src))
 		return
 
 	amount -= RAD_BACKGROUND_RADIATION // This will always be at least 1 because of how skin protection is calculated

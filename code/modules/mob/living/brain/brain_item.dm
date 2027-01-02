@@ -1,3 +1,7 @@
+#define BRAIN_DAMAGE_SYMPTOM_THRESHOLD 30
+#define BRAIN_DAMAGE_SYMPTOM_CHANCE 3
+#define BRAIN_DAMAGE_DROOL_CHANCE 25
+
 /obj/item/organ/brain
 	name = "brain"
 	ru_name = "мозг"
@@ -9,6 +13,8 @@
 	layer = ABOVE_MOB_LAYER
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_BRAIN
+	nanite_overflow_stage = NANITE_OVERFLOW_CRITICAL
+	supported_operations = BRAIN_OP_SURGERY | BRAIN_OP_NECROSIS
 	organ_flags = ORGAN_VITAL
 	attack_verb = list("attacked", "slapped", "whacked")
 	///The brain's organ variables are significantly more different than the other organs, with half the decay rate for balance reasons, and twice the maxHealth
@@ -18,6 +24,7 @@
 	maxHealth	= BRAIN_DAMAGE_DEATH
 	low_threshold = 45
 	high_threshold = 120
+	installed_signals = list(COMSIG_CARBON_BRAIN_EFFECTS = PROC_REF(on_brain_effects))
 	var/mob/living/brain/brainmob = null
 	var/brain_death = FALSE //if the brainmob was intentionally killed by attacking the brain after removal, or by severe braindamage
 	var/decoy_override = FALSE	//I apologize to the security players, and myself, who abused this, but this is going to go.
@@ -27,8 +34,108 @@
 	var/damage_delta = 0
 
 	var/list/datum/brain_trauma/traumas = list()
+	// В интерфейсе орган остаётся внутри предмета и не занимает второй слот в теле.
+	var/mob/living/carbon/linked_body
+
+/obj/item/organ/brain/remove_for_transformation()
+	return Remove(TRUE, TRUE)
+
+/obj/item/organ/brain/shrimp
+	name = "cerebral ganglia"
+	ru_name = "надглоточные ганглии"
+	ru_name_capital = "Надглоточные ганглии"
+	desc = "Парные нервные узлы креветки. Объединяют сигналы органов чувств и хранят личность; их извлечение оставляет тело без сознания."
+
+/datum/body_modification/organ_brain_shrimp
+	item_type = /obj/item/organ/brain/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/brain/shrimp,
+	)
+
+// Один физический носитель в черепе: сохраняет личность, травмы и предел прочности обычного мозга.
+/obj/item/organ/brain/bone_marrow
+	name = "awakened bone marrow"
+	desc = "Пробуждённый костный мозг. Поддерживает сознание скелета, восприятие мира и речь через резонанс костей."
+	icon_state = "tonguebone"
+	ru_name = "пробуждённый костный мозг"
+	ru_name_capital = "Пробуждённый костный мозг"
+	life_functions = list(COMSIG_CARBON_METABOLISM = PROC_REF(metabolize_reagents))
+	installed_signals = list(
+		COMSIG_CARBON_BRAIN_EFFECTS = PROC_REF(on_brain_effects),
+		COMSIG_CARBON_QUERY_SENSE = PROC_REF(offer_sense),
+		COMSIG_CARBON_SENSE_IMPACT = PROC_REF(on_sense_impact),
+	)
+	var/deaf_until = 0
+
+/obj/item/organ/brain/bone_marrow/Insert(mob/living/carbon/C, special = 0, no_id_transfer = FALSE, drop_if_replaced = TRUE)
+	. = ..()
+	if(.)
+		C.update_tint()
+		C.update_sight()
+
+/obj/item/organ/brain/bone_marrow/Remove(special = FALSE, no_id_transfer = FALSE)
+	. = ..()
+	var/mob/living/carbon/body = .
+	if(!QDELETED(body))
+		body.update_tint()
+		body.update_sight()
+
+/obj/item/organ/brain/bone_marrow/applyOrganDamage(d, maximum = maxHealth)
+	. = ..()
+	if(!QDELETED(owner))
+		owner.update_tint()
+
+/obj/item/organ/brain/bone_marrow/proc/offer_sense(mob/living/carbon/body, role, datum/language/language)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || (role != ORGAN_SLOT_EYES && role != ORGAN_SLOT_EARS && role != ORGAN_SLOT_TONGUE))
+		return
+	. = COMPONENT_SENSE_PRESENT
+	if(brain_death || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		return
+	switch(role)
+		if(ORGAN_SLOT_EYES)
+			return . | COMPONENT_SENSE_AVAILABLE
+		if(ORGAN_SLOT_EARS)
+			if(world.time >= deaf_until && !HAS_TRAIT(body, TRAIT_DEAF))
+				return . | COMPONENT_SENSE_AVAILABLE
+		if(ORGAN_SLOT_TONGUE)
+			if(!language || is_type_in_typecache(language, GLOB.articulated_languages))
+				return . | COMPONENT_SENSE_AVAILABLE
+
+/obj/item/organ/brain/bone_marrow/proc/on_sense_impact(mob/living/carbon/body, role, strength, duration)
+	SIGNAL_HANDLER
+	if(owner != body || QDELETED(src) || (organ_flags & ORGAN_FAILING))
+		return
+	if(role == ORGAN_SLOT_EYES && strength > 0)
+		body.blind_eyes(strength)
+		body.blur_eyes(strength * 3)
+	else if(role == ORGAN_SLOT_EARS)
+		deaf_until = max(deaf_until, world.time + max(0, duration))
+
+/obj/item/organ/brain/bone_marrow/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	return ..() && (function_signal != COMSIG_CARBON_METABOLISM || !body.getorganslot(ORGAN_SLOT_LIVER))
+
+/obj/item/organ/brain/bone_marrow/fully_heal_organ(admin_revive)
+	deaf_until = 0
+	. = ..()
+	if(!QDELETED(owner))
+		owner.update_tint()
+
+// Реагенты действуют и выводятся без отдельной печени; бесплатной фильтрации токсинов нет.
+/obj/item/organ/brain/bone_marrow/proc/metabolize_reagents(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	body.reagents?.metabolize(body, delta_time, times_fired, can_overdose = TRUE)
+
+/obj/item/organ/brain/contains_identity()
+	return !!(brainmob?.mind || brainmob?.key)
 
 /obj/item/organ/brain/Insert(mob/living/carbon/C, special = 0, no_id_transfer = FALSE, drop_if_replaced = TRUE)
+	if(linked_body)
+		return FALSE
+	var/obj/item/organ/brain/previous = iscarbon(C) ? C.getorganslot(ORGAN_SLOT_BRAIN) : null
+	var/datum/mind/previous_person = istype(previous) && !previous.decoy_override ? C.mind : null
+	var/previous_origin = previous?.organ_origin
+	if(previous_person || previous?.contains_identity())
+		drop_if_replaced = TRUE
 	// Аргументы родителю пересобираются, а не пробрасываются как есть: третий позиционный
 	// у него - drop_if_replaced, а у мозга - no_id_transfer, поэтому голый ..() отдавал ему
 	// FALSE, и старый мозг не выпадал на пол, а удалялся вместе с brainmob, унося разум
@@ -39,16 +146,12 @@
 	if(!.)
 		return
 
-	name = "brain"
-
 	var/is_changeling = C.mind?.has_antag_datum(/datum/antagonist/changeling)
 	if(is_changeling)
-		changeling_original_vital = organ_flags & ORGAN_VITAL
-		changeling_original_decoy = decoy_override
-		organ_flags &= ~ORGAN_VITAL
-		decoy_override = TRUE
+		apply_changeling_effects()
 
 	if(is_changeling && !no_id_transfer)	//congrats, you're trapped in a body you don't control
+		name = initial(name)
 		if(brainmob && !(C.stat == DEAD || (HAS_TRAIT(C, TRAIT_DEATHCOMA))))
 			to_chat(brainmob, "<span class = danger>You can't feel your body! You're still just a brain!</span>")
 		forceMove(C)
@@ -59,68 +162,227 @@
 		return
 
 	if(brainmob)
-		if(C.key)
-			C.ghostize()
+		var/mob/living/brain/resident = brainmob
+		var/datum/callback/validate = CALLBACK(src, PROC_REF(can_transfer_identity_to_body), C, resident)
+		// При запрете извлечения личность остаётся в теле даже с пустым слотом.
+		var/blocked_removal = previous_person && C.mind == previous_person
+		var/transferred = TRUE
+		if((C.mind || C.key || C.client) && (brainmob.mind || brainmob.key))
+			transferred = FALSE
+		else if(resident.mind)
+			transferred = resident.mind.try_transfer_from(resident, C, validate = validate)
+		else if(resident.key)
+			var/resident_key = resident.key
+			transferred = resident.transfer_ckey(C, validate = validate) && !QDELETED(C) && C.key == resident_key
+		if(!transferred)
+			if(!QDELETED(src) && owner == C)
+				Remove(TRUE, TRUE)
+				if(!QDELETED(src) && !owner && !QDELETED(C))
+					forceMove(C.drop_location())
+			// Возвращаем снятый при замене орган, если запрет сохранил в теле его владельца.
+			if(blocked_removal && !QDELETED(C) && C.mind == previous_person && !C.getorganslot(ORGAN_SLOT_BRAIN))
+				if(!QDELETED(previous) && !previous.owner && !previous.brainmob && previous.loc == get_turf(C) && previous.Insert(C, special = TRUE))
+					previous.organ_origin = previous_origin
+			return FALSE
 
-		if(brainmob.mind)
-			brainmob.mind.transfer_to(C)
-		else
-			brainmob.transfer_ckey(C)
-
+		// Перенос вызывает и завершающие сигналы: они также могли заменить физический носитель.
+		if(QDELETED(src) || !installed_in(C) || brainmob != resident || QDELETED(resident) || resident.loc != src)
+			return FALSE
 		QDEL_NULL(brainmob)
 
-	reattach_traumas()
-	if(damage > BRAIN_DAMAGE_MILD)
-		var/datum/skill_modifier/S
-		ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, C, S)
-	if(damage > BRAIN_DAMAGE_SEVERE)
-		var/datum/skill_modifier/S
-		ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, C, S)
+	name = initial(name)
+	apply_neural_effects(C)
 
 	//Update the body's icon so it doesnt appear debrained anymore
 	C.update_hair()
 
+// Проверяем тот же мозг и его содержимое после сигналов непосредственно перед переносом личности.
+/obj/item/organ/brain/proc/can_transfer_identity_to_body(mob/living/carbon/body, mob/living/brain/resident)
+	return !QDELETED(src) && installed_in(body) && body.getorganslot(ORGAN_SLOT_BRAIN) == src && !linked_body \
+		&& !QDELETED(resident) && brainmob == resident && resident.loc == src && !body.mind && !body.key && !body.client
+
 /obj/item/organ/brain/Remove(special = FALSE, no_id_transfer = FALSE)
+	// Снимаем подписку до сигналов извлечения, пока новая установка ещё невозможна.
+	if(owner && signal_procs?[owner]?[COMSIG_CARBON_BRAIN_TRAUMAS] && (src in owner.internal_organs))
+		UnregisterSignal(owner, COMSIG_CARBON_BRAIN_TRAUMAS)
 	. = ..()
 	var/mob/living/carbon/C = .
-	for(var/X in traumas)
-		var/datum/brain_trauma/BT = X
-		BT.on_lose(TRUE)
-		BT.owner = null
+	if(C && owner != C && linked_body != C)
+		remove_neural_effects(C)
 
-	if((!QDELETED(src) || C) && !no_id_transfer)
+	if(C && !no_id_transfer)
 		transfer_identity(C)
 	// До transfer_identity() мозг должен оставаться рудиментарным для прежнего владельца.
+	restore_changeling_effects()
+	if(C)
+		C.update_hair()
+
+/obj/item/organ/brain/proc/apply_changeling_effects()
+	if(isnull(changeling_original_vital))
+		changeling_original_vital = organ_flags & ORGAN_VITAL
+		changeling_original_decoy = decoy_override
+	organ_flags &= ~ORGAN_VITAL
+	decoy_override = TRUE
+
+/obj/item/organ/brain/proc/restore_changeling_effects()
 	if(!isnull(changeling_original_vital))
 		organ_flags = (organ_flags & ~ORGAN_VITAL) | changeling_original_vital
 		decoy_override = changeling_original_decoy
 		changeling_original_vital = null
 		changeling_original_decoy = null
-	if(C)
-		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, C)
-		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, C)
-		C.update_hair()
 
-///Возвращает траумам владельца после вставки мозга: Remove() всегда обнуляет их owner
-/obj/item/organ/brain/proc/reattach_traumas()
-	for(var/X in traumas)
-		var/datum/brain_trauma/BT = X
-		if(BT.owner == owner)
+/obj/item/organ/brain/proc/connect_neural_interface(mob/living/carbon/body)
+	if(owner || linked_body || QDELETED(body) || !loc || loc != body.consciousness_carrier)
+		return FALSE
+	linked_body = body
+	RegisterSignal(body, COMSIG_CARBON_QUERY_TRAUMA_BRAIN, PROC_REF(offer_trauma_brain))
+	RegisterSignal(body, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_neural_scan))
+	apply_neural_effects(body)
+	return linked_body == body
+
+/obj/item/organ/brain/proc/disconnect_neural_interface(mob/living/carbon/body)
+	if(!body || linked_body != body)
+		return
+	UnregisterSignal(body, list(COMSIG_CARBON_QUERY_TRAUMA_BRAIN, COMSIG_LIVING_MEDICAL_SCAN, COMSIG_CARBON_BRAIN_TRAUMAS))
+	linked_body = null
+	remove_neural_effects(body)
+
+/obj/item/organ/brain/proc/offer_trauma_brain(mob/living/carbon/body, list/response)
+	SIGNAL_HANDLER
+	if(!QDELETED(src) && !QDELETED(body) && body == linked_body && loc == body.consciousness_carrier && body.get_consciousness_component())
+		response += src
+
+// В отличие от постоянных функций органа, тик травм нужен только при непустом списке.
+/obj/item/organ/brain/proc/update_trauma_subscription()
+	var/mob/living/carbon/body = owner || linked_body
+	if(QDELETED(src) || QDELETED(body) || (owner && !installed_in(body)))
+		return
+	if(!length(traumas))
+		UnregisterSignal(body, COMSIG_CARBON_BRAIN_TRAUMAS)
+	else if(!signal_procs?[body]?[COMSIG_CARBON_BRAIN_TRAUMAS])
+		RegisterSignal(body, COMSIG_CARBON_BRAIN_TRAUMAS, PROC_REF(offer_trauma_tick))
+
+/obj/item/organ/brain/proc/offer_trauma_tick(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/life_function/request, datum/subject)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(body) || !length(traumas) || (owner != body && linked_body != body))
+		return
+	var/role = limb_mount ? "[limb_mount.primary_id]/[limb_mount.socket_id]" : slot
+	// Штатная обработка травм уступает органу, явно замещающему эту функцию.
+	request.offer(src, PROC_REF(process_brain_traumas), role, LIFE_PRIORITY_FALLBACK, TYPE_PROC_REF(/datum, can_perform_life_function))
+
+/obj/item/organ/brain/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_CARBON_BRAIN_TRAUMAS)
+		// Повреждение и ЭМИ не останавливают уже приобретённые травмы мозга.
+		return !QDELETED(src) && !QDELETED(body) && body.get_trauma_brain() == src
+	return ..()
+
+/obj/item/organ/brain/proc/process_brain_traumas(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	if(!length(traumas) || !can_perform_life_function(body, function_signal, subject))
+		return
+	var/datum/dna/current_dna = body.dna
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	var/datum/biological_tick/tick = astype(subject, /datum/biological_tick)
+	for(var/datum/brain_trauma/trauma as anything in traumas)
+		if(QDELETED(src) || QDELETED(body) || body.stat == DEAD || LIFE_ANATOMY_CHANGED(body.dna, current_dna, current_species, current_layout) || (tick && (tick.body != body || !BIOLOGICAL_TICK_VALID(tick, FALSE))) || (owner != body && linked_body != body))
+			return
+		if(!QDELETED(trauma) && trauma.owner == body)
+			trauma.on_life()
+
+/obj/item/organ/brain/proc/on_brain_effects(mob/living/carbon/body, delta_time, times_fired, datum/biological_tick/tick)
+	SIGNAL_HANDLER
+	if(ishuman(body) && ORGAN_INSTALLED_IN(src, body))
+		process_brain_effects(body, tick, src, damage)
+
+// Для ММИ источник — само устройство в разъёме, а урон оно читает со своего ядра.
+/obj/item/organ/brain/proc/process_brain_effects(mob/living/carbon/body, datum/biological_tick/tick, obj/item/source, brain_damage)
+	SHOULD_CALL_PARENT(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(tick?.body != body || !BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(brain_damage < BRAIN_DAMAGE_SYMPTOM_THRESHOLD)
+		body.clear_mood_event_if_set("brain_damage")
+		return
+	SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "brain_damage", /datum/mood_event/brain_damage)
+	if(!BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(!prob(BRAIN_DAMAGE_SYMPTOM_CHANCE) || body.dispatch_life_function(COMSIG_CARBON_BRAIN_SYMPTOM, 0, 0))
+		return
+	if(!BIOLOGICAL_TICK_VALID(tick, FALSE) || QDELETED(source) || body.get_anatomy_item(ORGAN_SLOT_BRAIN) != source)
+		return
+	if(prob(BRAIN_DAMAGE_DROOL_CHANCE))
+		body.emote("drool")
+	else
+		body.say(pick_list_replacements(BRAIN_DAMAGE_FILE, "brain_damage"), forced = "brain damage")
+
+/obj/item/organ/brain/proc/on_neural_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(body == linked_body && (scan.mode & MEDICAL_SCAN_HEALTH))
+		scan.offer(src, PROC_REF(read_neural_scan))
+
+/obj/item/organ/brain/proc/read_neural_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(body != linked_body || loc != body.consciousness_carrier || !body.get_consciousness_component())
+		return
+	var/description = trim("[scan_damage(scan)] [scan_notes(scan)]")
+	if(length(description))
+		scan.add_diagnosis("[span_info("[capitalize(ru_name || name)]:")] [description]")
+
+/obj/item/organ/brain/proc/apply_neural_effects(mob/living/carbon/body)
+	reattach_traumas()
+	if(QDELETED(body) || (body != owner && body != linked_body))
+		return
+	if(damage > BRAIN_DAMAGE_MILD)
+		var/datum/skill_modifier/S
+		ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, body, S)
+	if(damage > BRAIN_DAMAGE_SEVERE)
+		var/datum/skill_modifier/S
+		ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, body, S)
+
+/obj/item/organ/brain/proc/remove_neural_effects(mob/living/carbon/body)
+	for(var/datum/brain_trauma/trauma as anything in traumas.Copy())
+		if(QDELETED(trauma) || trauma.owner != body)
 			continue
-		BT.owner = owner
-		BT.on_gain()
+		trauma.on_lose(TRUE)
+		if(!QDELETED(trauma) && trauma.owner == body)
+			trauma.owner = null
+	if(!QDELETED(body))
+		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, body)
+		REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, body)
+		if(ishuman(body) && !body.get_anatomy_item(ORGAN_SLOT_BRAIN))
+			body.clear_mood_event_if_set("brain_damage")
+
+/obj/item/organ/brain/proc/reattach_traumas()
+	if(!length(traumas))
+		return
+	update_trauma_subscription()
+	var/mob/living/carbon/body = owner || linked_body
+	for(var/datum/brain_trauma/trauma as anything in traumas.Copy())
+		if(QDELETED(body) || (body != owner && body != linked_body))
+			return
+		if(QDELETED(trauma) || trauma.owner == body)
+			continue
+		trauma.owner = body
+		trauma.on_gain()
 
 /obj/item/organ/brain/proc/transfer_identity(mob/living/L)
 	// organ/Destroy зовёт Remove(TRUE): без этого удаляемый мозг заводил себе новый brainmob
-	if(QDELETED(src))
+	if(QDELETED(src) || QDELETED(L) || linked_body || (owner && (owner != L || (loc && loc != L) || owner.getorganslot(slot) != src)))
 		return
-	name = "[L.name]'s brain"
-	if(brainmob)
+	// Установленный носитель может подготовить перенос до извлечения. После сигналов связь должна остаться прежней.
+	var/mob/living/carbon/expected_owner = owner
+	var/atom/expected_location = loc
+	name = "[L.name]'s [initial(name)]"
+	// Во время завершающего сигнала установки прежний внутренний моб уже пуст, но ещё существует.
+	// При немедленном извлечении возвращаем личность в него, сохраняя тот же физический мозг.
+	if(brainmob && (QDELETED(brainmob) || brainmob.loc != src || brainmob.mind || brainmob.key || brainmob.client))
 		return
 
-	if(!L.mind)
+	var/datum/mind/original = L.mind
+	if(QDELETED(original))
 		return
-	brainmob = new(src)
+	var/mob/living/brain/recipient = brainmob || new /mob/living/brain(src)
+	brainmob = recipient
 	// Мозг из тела лежит в nullspace: метку полигона brainmob берёт у владельца.
 	brainmob.training_origin = L.training_origin
 	brainmob.name = L.real_name
@@ -139,12 +401,22 @@
 		if(HAS_TRAIT(L, TRAIT_DNC_ORDER))
 			LAZYSET(brainmob.status_traits, TRAIT_DNC_ORDER, L.status_traits[TRAIT_DNC_ORDER])
 		// End Sandstorm edit
-		var/obj/item/organ/zombie_infection/ZI = L.getorganslot(ORGAN_SLOT_ZOMBIE)
-		if(ZI)
-			brainmob.set_species(ZI.old_species)	//For if the brain is cloned
-	if(!decoy_override && L.mind && L.mind.current)
-		L.mind.transfer_to(brainmob)
-	to_chat(brainmob, "<span class='notice'>You feel slightly disoriented. That's normal when you're just a brain.</span>")
+		SEND_SIGNAL(C, COMSIG_CARBON_BRAIN_SNAPSHOT, src, recipient)
+	// Снимок не даёт обработчику права перенести нового владельца либо заменить получателя.
+	if(QDELETED(L) || QDELETED(original) || L.mind != original || !can_receive_identity(recipient, expected_owner, expected_location) \
+		|| (!decoy_override && !original.try_transfer_from(L, recipient, validate = CALLBACK(src, PROC_REF(can_receive_identity), recipient, expected_owner, expected_location))))
+		var/free_recipient = !QDELETED(recipient) && !recipient.mind && !recipient.key && !recipient.client
+		if(brainmob == recipient && (QDELETED(recipient) || recipient.loc != src || free_recipient))
+			brainmob = null
+		if(free_recipient && recipient.loc == src)
+			qdel(recipient)
+		return
+	if(!QDELETED(recipient))
+		to_chat(recipient, span_notice("Вы немного дезориентированы. Для мозга без тела это нормально."))
+
+/obj/item/organ/brain/proc/can_receive_identity(mob/living/brain/recipient, mob/living/carbon/expected_owner, atom/expected_location)
+	return !QDELETED(src) && owner == expected_owner && loc == expected_location && (!expected_owner || (!QDELETED(expected_owner) && expected_owner.getorganslot(slot) == src)) \
+		&& !linked_body && !QDELETED(recipient) && brainmob == recipient && recipient.loc == src && !recipient.mind && !recipient.key && !recipient.client
 
 /obj/item/organ/brain/attackby(obj/item/O, mob/user, params)
 	user.DelayNextAction(CLICK_CD_MELEE)
@@ -244,79 +516,87 @@
 
 	add_fingerprint(user)
 
-	if(user.zone_selected != BODY_ZONE_HEAD)
+	var/target_zone = zone_for_body(C)
+	if(user.zone_selected != target_zone || !can_insert_into_zone(target_zone, C))
 		return ..()
 
-	if((C.head && (C.head.flags_cover & HEADCOVERSEYES)) || (C.wear_mask && (C.wear_mask.flags_cover & MASKCOVERSEYES)) || (C.glasses && (C.glasses.flags_1 & GLASSESCOVERSEYES)))
-		to_chat(user, "<span class='warning'>You're going to need to remove [C.ru_ego()] head cover first!</span>")
+	if(target_zone == BODY_ZONE_HEAD)
+		if((C.head && (C.head.flags_cover & HEADCOVERSEYES)) || (C.wear_mask && (C.wear_mask.flags_cover & MASKCOVERSEYES)) || (C.glasses && (C.glasses.flags_1 & GLASSESCOVERSEYES)))
+			to_chat(user, span_warning("Сначала освободите голову пациента от мешающей экипировки!"))
+			return
+	else if(!get_location_accessible(C, target_zone))
+		to_chat(user, span_warning("Одежда мешает установке мозга!"))
 		return
 
-//since these people will be dead M != usr
+	if(C.getorganslot(ORGAN_SLOT_BRAIN))
+		return ..()
+	if(owner || !C.get_bodypart(check_zone(target_zone)) || !user.temporarilyRemoveItemFromInventory(src))
+		return
 
-	if(!C.getorgan(/obj/item/organ/brain))
-		if(!C.get_bodypart(BODY_ZONE_HEAD) || !user.temporarilyRemoveItemFromInventory(src))
-			return
-		var/msg = "[C] has [src] inserted into [C.ru_ego()] head by [user]."
-		if(C == user)
-			msg = "[user] inserts [src] into [user.ru_ego()] head!"
-
-		C.visible_message("<span class='danger'>[msg]</span>",
-						"<span class='userdanger'>[msg]</span>")
-
-		if(C != user)
-			to_chat(C, "<span class='notice'>[user] inserts [src] into your head.</span>")
-			to_chat(user, "<span class='notice'>You insert [src] into [C]'s head.</span>")
-		else
-			to_chat(user, "<span class='notice'>You insert [src] into your head.</span>"	)
-
-		Insert(C)
+	if(!Insert(C))
+		if(!QDELETED(user) && !QDELETED(src) && loc == user && !owner)
+			user.put_in_hands(src)
+		return
+	var/body_zone_name = ru_kogo_zone(target_zone)
+	if(C == user)
+		C.visible_message(span_danger("[user] вставляет [src] себе в [body_zone_name]!"), span_userdanger("Вы вставляете [src] себе в [body_zone_name]!"))
 	else
-		..()
+		C.visible_message(span_danger("[user] вставляет [src] в [body_zone_name] [C]!"), span_userdanger("[user] вставляет вам [src] в [body_zone_name]!"))
+		to_chat(user, span_notice("Вы вставляете [src] в [body_zone_name] [C]."))
+
+/obj/item/organ/brain/fully_heal_organ(admin_revive)
+	// При нулевом уроне applyOrganDamage() не пересчитывает этот признак.
+	brain_death = FALSE
+	return ..()
 
 /obj/item/organ/brain/applyOrganDamage(var/d, var/maximum = maxHealth)
+	var/mob/living/carbon/patient = owner || linked_body
+	if(d > 0 && linked_body && (linked_body.status_flags & GODMODE))
+		return FALSE
 	. = ..()
-	if(!. || !owner)
+	if(!. || QDELETED(patient) || (patient != owner && patient != linked_body))
 		return
 	if(damage >= BRAIN_DAMAGE_DEATH) //rip
-		if(owner.stat != DEAD)
-			to_chat(owner, "<span class='userdanger'>The last spark of life in your brain fizzles out...</span>")
-			owner.death()
+		if(patient.stat != DEAD)
+			to_chat(patient, span_userdanger("В вашем мозгу гаснет последняя искра жизни..."))
+			patient.death()
 		brain_death = TRUE
 	else
 		brain_death = FALSE
 
 /obj/item/organ/brain/check_damage_thresholds(mob/M)
+	var/mob/living/carbon/patient = owner || linked_body
 	. = ..()
-	if(ishuman(owner) && prev_damage < BRAIN_DAMAGE_ASYNC_BLINKING && damage >= BRAIN_DAMAGE_ASYNC_BLINKING)
-		var/obj/item/organ/eyes/eyes = owner.getorganslot(ORGAN_SLOT_EYES)
+	if(ishuman(patient) && prev_damage < BRAIN_DAMAGE_ASYNC_BLINKING && damage >= BRAIN_DAMAGE_ASYNC_BLINKING)
+		var/obj/item/organ/eyes/eyes = patient.getorganslot(ORGAN_SLOT_EYES)
 		if(eyes && !eyes.blink_enabled)
-			eyes.ensure_blinking(owner)
+			eyes.ensure_blinking(patient)
 	//if we're not more injured than before, return without gambling for a trauma
 	if(damage <= prev_damage)
-		if(damage < prev_damage && owner)
+		if(damage < prev_damage && patient)
 			if(prev_damage > BRAIN_DAMAGE_MILD && damage <= BRAIN_DAMAGE_MILD)
-				REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, owner)
+				REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, patient)
 			if(prev_damage > BRAIN_DAMAGE_SEVERE && damage <= BRAIN_DAMAGE_SEVERE)
-				REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, owner)
+				REMOVE_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, patient)
 		return
 	damage_delta = damage - prev_damage
 	if(damage > BRAIN_DAMAGE_MILD)
 		if(prob(damage_delta * (1 + max(0, (damage - BRAIN_DAMAGE_MILD)/100)))) //Base chance is the hit damage; for every point of damage past the threshold the chance is increased by 1% //learn how to do your bloody math properly goddamnit
 			gain_trauma_type(BRAIN_TRAUMA_MILD, natural_gain = TRUE)
-			if(prev_damage <= BRAIN_DAMAGE_MILD && owner)
+			if(prev_damage <= BRAIN_DAMAGE_MILD && patient)
 				var/datum/skill_modifier/S
-				ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, owner, S)
+				ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/brain_damage, null, patient, S)
 	if(damage > BRAIN_DAMAGE_SEVERE)
 		if(prob(damage_delta * (1 + max(0, (damage - BRAIN_DAMAGE_SEVERE)/100)))) //Base chance is the hit damage; for every point of damage past the threshold the chance is increased by 1%
 			if(prob(20))
 				gain_trauma_type(BRAIN_TRAUMA_SPECIAL, natural_gain = TRUE)
 			else
 				gain_trauma_type(BRAIN_TRAUMA_SEVERE, natural_gain = TRUE)
-			if(prev_damage <= BRAIN_DAMAGE_SEVERE && owner)
+			if(prev_damage <= BRAIN_DAMAGE_SEVERE && patient)
 				var/datum/skill_modifier/S
-				ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, owner, S)
-	if (owner)
-		if(owner.stat < UNCONSCIOUS) //conscious or soft-crit
+				ADD_SKILL_MODIFIER_BODY(/datum/skill_modifier/heavy_brain_damage, null, patient, S)
+	if (patient)
+		if(patient.stat < UNCONSCIOUS) //conscious or soft-crit
 			var/brain_message
 			if(prev_damage < BRAIN_DAMAGE_MILD && damage >= BRAIN_DAMAGE_MILD)
 				brain_message = "<span class='warning'>You feel lightheaded.</span>"
@@ -330,9 +610,10 @@
 			else
 				return brain_message
 
-/obj/item/organ/brain/Destroy() //copypasted from MMIs.
-	if(brainmob)
-		QDEL_NULL(brainmob)
+/obj/item/organ/brain/Destroy()
+	// Удалением вложенного моба занимается контейнер, если моб всё ещё находится в нём.
+	brainmob = null
+	disconnect_neural_interface(linked_body)
 	QDEL_LIST(traumas)
 	if(owner?.mind)
 		owner.mind.set_current(null)
@@ -347,9 +628,12 @@
 
 /obj/item/organ/brain/ipc
 	name = "positronic brain"
+	ru_name = IPC_POSIBRAIN_NAME
+	ru_name_capital = "Позитронный мозг"
 	desc = "A cube of shining metal, four inches to a side and covered in shallow grooves. It has an IPC serial number engraved on the top. It is usually slotted into the head of synthetic crewmembers."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "posibrain-ipc"
+	supported_operations = BRAIN_OP_REPAIR | BRAIN_OP_REBOOT
 	organ_flags = ORGAN_NO_SPOIL // BLUEMOON ADD - мозг синтетиков не должен гнить, но если сделать его синтетическим, то он может полностью сломаться от ЭМИ (а там только замена). Так что такой флаг
 
 /obj/item/organ/brain/slime
@@ -377,15 +661,14 @@
 			. += BT
 
 /obj/item/organ/brain/proc/can_gain_trauma(datum/brain_trauma/trauma, resilience, natural_gain = FALSE)
+	var/mob/living/carbon/patient = owner || linked_body
 	if(!ispath(trauma))
 		trauma = trauma.type
 	if(!initial(trauma.can_gain))
 		return FALSE
 	if(!resilience)
 		resilience = initial(trauma.resilience)
-	if(!owner)
-		return FALSE
-	if(owner.stat == DEAD)
+	if(QDELETED(patient) || patient.stat == DEAD)
 		return FALSE
 
 	var/resilience_tier_count = 0
@@ -424,6 +707,7 @@
 
 //Direct trauma gaining proc. Necessary to assign a trauma to its brain. Avoid using directly.
 /obj/item/organ/brain/proc/brain_gain_trauma(datum/brain_trauma/trauma, resilience, list/arguments)
+	var/mob/living/carbon/patient = owner || linked_body
 	if(!can_gain_trauma(trauma, resilience))
 		return
 
@@ -442,8 +726,10 @@
 
 	traumas += actual_trauma
 	actual_trauma.brain = src
-	if(owner)
-		actual_trauma.owner = owner
+	if(length(traumas) == 1)
+		update_trauma_subscription()
+	if(patient)
+		actual_trauma.owner = patient
 		actual_trauma.on_gain()
 	if(resilience)
 		actual_trauma.resilience = resilience
@@ -474,3 +760,53 @@
 	var/list/traumas = get_traumas_type(resilience = resilience)
 	for(var/X in traumas)
 		qdel(X)
+
+/obj/item/organ/brain/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Нейронная активность отсутствует. Рекомендован нейрин.")
+	if(damage > BRAIN_DAMAGE_SEVERE)
+		return span_alert("Высокий риск тяжёлых неврологических нарушений.")
+	if(damage > BRAIN_DAMAGE_MILD)
+		return span_alert("Риск неврологических нарушений.")
+	return ..()
+
+/obj/item/organ/brain/scan_failure(diagnosis)
+	if(organ_flags & ORGAN_FAILING)
+		return diagnosis
+	return ..()
+
+/obj/item/organ/brain/scan_notes(datum/medical_scan/scan)
+	var/mob/living/carbon/patient = owner || linked_body
+	// Учитываем маскировку травм у владельца.
+	var/list/visible_traumas = patient.get_traumas()
+	if(scan.advanced && damage > 0 && maxHealth > 0)
+		. += " " + span_info("Активность: [round((1 - damage / maxHealth) * 100, 1)]%.")
+
+	if(LAZYLEN(visible_traumas))
+		var/list/trauma_text = list()
+		for(var/datum/brain_trauma/B in visible_traumas)
+			var/trauma_desc = ""
+			switch(B.resilience)
+				if(TRAUMA_RESILIENCE_SURGERY)
+					trauma_desc += "серьёзной "
+				if(TRAUMA_RESILIENCE_LOBOTOMY)
+					trauma_desc += "глубоко укоренившейся "
+				if(TRAUMA_RESILIENCE_MAGIC, TRAUMA_RESILIENCE_ABSOLUTE)
+					trauma_desc += "неизлечимой "
+			trauma_desc += B.scan_desc
+			trauma_text += trauma_desc
+		. += " " + span_alert("Церебральные травмы: [english_list(trauma_text)].")
+	if(ishuman(patient) && scan.advanced)
+		if(patient.hallucinating())
+			. += " " + span_info("Галлюцинации.")
+		if(patient.has_status_effect(/datum/status_effect/chem/enthrall))
+			. += " " + span_info("Аномальная активность.")
+		if(patient.reagents?.has_reagent(/datum/reagent/fermi/astral))
+			if(patient.mind)
+				. += " " + span_danger("Возможна одержимость.")
+			else
+				. += " " + span_notice("Астральная проекция.")
+
+#undef BRAIN_DAMAGE_SYMPTOM_THRESHOLD
+#undef BRAIN_DAMAGE_SYMPTOM_CHANCE
+#undef BRAIN_DAMAGE_DROOL_CHANCE

@@ -19,6 +19,7 @@
 /obj/item/implant/fake_mindshield/Initialize(mapload)
 	. = ..()
 	RegisterSignal(src, COMSIG_IMPLANT_OTHER, PROC_REF(on_other_implant))
+	RegisterSignal(src, COMSIG_IMPLANT_REPLACED, PROC_REF(on_replaced))
 
 /obj/item/implant/fake_mindshield/get_data()
 	var/dat = {"<b>Технические характеристики Импланта:</b><BR>
@@ -32,7 +33,7 @@
 				<b>Целостность:</b> Передатчик уязвим к электромагнитным импульсам и перегорает при контакте с настоящим имплантом защиты разума."}
 	return dat
 
-/obj/item/implant/fake_mindshield/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/fake_mindshield/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	if(HAS_TRAIT(target, TRAIT_MINDSHIELD))
 		if(!silent && user)
 			to_chat(user, "<span class='warning'>Имплантер отказывается срабатывать: передатчик не может перекрыть сигнатуру настоящего импланта защиты разума!</span>")
@@ -46,6 +47,7 @@
 	emp_disabled = FALSE
 	update_fake_signature()
 	RegisterSignal(target, COMSIG_ATOM_EMP_ACT, PROC_REF(on_carrier_emp))
+	RegisterSignal(target, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 	if(!silent)
 		to_chat(target, "<span class='notice'>Под кожей едва ощутимо завибрировал передатчик: сканеры безопасности теперь считают вас привитым от промывания мозгов.</span>")
 	return TRUE
@@ -54,11 +56,19 @@
 	. = ..()
 	if(!.)
 		return FALSE
-	UnregisterSignal(source, COMSIG_ATOM_EMP_ACT)
+	UnregisterSignal(source, list(COMSIG_ATOM_EMP_ACT, COMSIG_LIVING_MEDICAL_SCAN))
 	if(isliving(source))
 		REMOVE_TRAIT(source, TRAIT_FAKE_MINDSHIELD, "implant")
 		source.sec_hud_set_implants()
 	return TRUE
+
+/obj/item/implant/fake_mindshield/proc/on_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(imp_in == patient && scan.advanced && (scan.mode & MEDICAL_SCAN_HEALTH))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/obj/item/implant/fake_mindshield/proc/read_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	scan.add_diagnosis(span_alert("Внимание: сигнатура импланта защиты разума не проходит верификацию Nanotrasen. Вероятна подделка."))
 
 /obj/item/implant/fake_mindshield/activate()
 	. = ..()
@@ -102,13 +112,15 @@
 /// Настоящий имплант защиты разума сжигает фальшивку при вживлении - с искрами и дымом на всю комнату.
 /obj/item/implant/fake_mindshield/proc/on_other_implant(datum/source, list/implant_args, obj/item/implant/new_implant)
 	SIGNAL_HANDLER
-	if(!istype(new_implant, /obj/item/implant/mindshield))
-		return
+	if(istype(new_implant, /obj/item/implant/mindshield))
+		return COMPONENT_DELETE_OLD_IMPLANT
+
+/obj/item/implant/fake_mindshield/proc/on_replaced()
+	SIGNAL_HANDLER
 	if(imp_in)
 		do_sparks(2, TRUE, imp_in)
 		imp_in.visible_message("<span class='warning'>Под кожей [imp_in] что-то громко трещит и искрит, пуская струйку дыма!</span>", \
 			"<span class='userdanger'>Настоящий имплант защиты разума сжигает ваш поддельный передатчик!</span>")
-	return COMPONENT_DELETE_OLD_IMPLANT
 
 /obj/item/implanter/fake_mindshield
 	name = "Implanter (Mindshield)"

@@ -10,7 +10,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 
-/obj/item/organ/darkveil/Insert(mob/living/carbon/M, drop_if_replaced = TRUE)
+/obj/item/organ/darkveil/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(!.)
 		return
@@ -37,7 +37,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	zone = BODY_ZONE_CHEST
 
-/obj/item/organ/optisia/Insert(mob/living/carbon/M, drop_if_replaced = TRUE)
+/obj/item/organ/optisia/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(!.)
 		return
@@ -116,7 +116,7 @@
 	decay_factor = 0
 	var/datum/language_holder/last_language
 
-/obj/item/organ/vocal_cords/babyloncords/Insert(mob/living/carbon/M, drop_if_replaced = TRUE)
+/obj/item/organ/vocal_cords/babyloncords/Insert(mob/living/carbon/M, special = FALSE, drop_if_replaced = TRUE)
 	. = ..()
 	if(!.)
 		return

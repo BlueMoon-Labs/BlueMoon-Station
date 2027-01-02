@@ -491,7 +491,7 @@
 	if(ishuman(L))
 		var/mob/living/carbon/human/H = L
 		if(H.physiology)
-			H.physiology.stamina_mod *= 0.5
+			H.physiology.set_modifier(src, "skooma", list("stamina_mod" = 0.5))
 		if(H.dna && H.dna.species)
 			H.dna.species.punchdamagehigh += 4
 			H.dna.species.punchdamagelow  += 4
@@ -504,7 +504,7 @@
 	if(ishuman(L))
 		var/mob/living/carbon/human/H = L
 		if(H.physiology)
-			H.physiology.stamina_mod *= 2
+			H.physiology.remove_modifier(src, "skooma")
 		if(H.dna && H.dna.species)
 			H.dna.species.punchdamagehigh -= 4
 			H.dna.species.punchdamagelow -= 4

@@ -56,32 +56,36 @@
 /// A medically revived xenochimera should be released without waiting for its old timer.
 /datum/unit_test/xenochimera_medical_revive_cancels_regeneration/Run()
 	var/mob/living/carbon/human/chimera = allocate(/mob/living/carbon/human)
-	var/ready_state = initial(chimera.revive_ready)
-	chimera.revive_ready = -1
-	chimera.revive_started_stat = DEAD
-	chimera.revive_finished = world.time + 5 MINUTES
+	chimera.set_species(/datum/species/mammal/xenochimera)
+	var/datum/species/mammal/xenochimera/form = chimera.dna.species
+	chimera.set_stat(DEAD)
+	var/datum/component/chimera_regeneration/regen = form.begin_regeneration(chimera)
+	var/timer = regen.regen_timer
+	TEST_ASSERT(timer && regen.started_stat == DEAD, "Не запущена реконструкция для проверки оживления.")
 	chimera.SetParalyzed(5 MINUTES)
 	chimera.set_stat(UNCONSCIOUS)
 
-	TEST_ASSERT(chimera.cancel_chimera_regeneration(), "Регенерация трупа не отменилась после лечения")
-	TEST_ASSERT_EQUAL(chimera.revive_ready, ready_state, "Способность не вернулась в готовое состояние")
-	TEST_ASSERT_NULL(chimera.revive_started_stat, "Осталось исходное состояние регенерации трупа")
+	form.run_species_life(chimera)
+	TEST_ASSERT(QDELETED(regen) && !chimera.GetComponent(/datum/component/chimera_regeneration) && isnull(timeleft(timer)), "После оживления реконструкция не отменилась.")
 	TEST_ASSERT(!chimera.IsParalyzed(), "Медицински оживлённая химера осталась парализована")
+	TEST_ASSERT(form.begin_regeneration(chimera), "После оживления способность не вернулась в готовое состояние.")
 
 /// A xenochimera that naturally heals out of critical condition should also be released.
 /datum/unit_test/xenochimera_critical_recovery_cancels_regeneration/Run()
 	var/mob/living/carbon/human/chimera = allocate(/mob/living/carbon/human)
-	var/ready_state = initial(chimera.revive_ready)
-	chimera.revive_ready = -1
-	chimera.revive_started_stat = SOFT_CRIT
-	chimera.revive_finished = world.time + 5 MINUTES
+	chimera.set_species(/datum/species/mammal/xenochimera)
+	var/datum/species/mammal/xenochimera/form = chimera.dna.species
+	chimera.set_stat(SOFT_CRIT)
+	var/datum/component/chimera_regeneration/regen = form.begin_regeneration(chimera)
+	var/timer = regen.regen_timer
+	TEST_ASSERT(timer && regen.started_stat == SOFT_CRIT, "Не запущена реконструкция для проверки выхода из критического состояния.")
 	chimera.SetParalyzed(5 MINUTES)
 	chimera.set_stat(CONSCIOUS)
 
-	TEST_ASSERT(chimera.cancel_chimera_regeneration(), "Выход из критического состояния не отменил регенерацию")
-	TEST_ASSERT_EQUAL(chimera.revive_ready, ready_state, "После выхода из крита способность не вернулась в готовое состояние")
-	TEST_ASSERT_NULL(chimera.revive_started_stat, "После выхода из крита осталось исходное состояние регенерации")
+	form.run_species_life(chimera)
+	TEST_ASSERT(QDELETED(regen) && !chimera.GetComponent(/datum/component/chimera_regeneration) && isnull(timeleft(timer)), "После выхода из критического состояния реконструкция не отменилась.")
 	TEST_ASSERT(!chimera.IsParalyzed(), "Вышедшая из крита химера осталась парализована")
+	TEST_ASSERT(form.begin_regeneration(chimera), "После выхода из критического состояния способность не вернулась в готовое состояние.")
 
 /// Stone form is a restraint, and breaking the statue must reset both quirk/action state.
 /datum/unit_test/gargoyle_statue_releases_all_state/Run()

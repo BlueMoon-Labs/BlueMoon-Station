@@ -187,7 +187,7 @@
 	hammer_test_heal(crew)
 	hammer_test_hit(user, hammer, crew)
 	TEST_ASSERT(abs(user.getBruteLoss() + user.getFireLoss() - (20 - HERETIC_HAMMER_FORGE_HEAL)) < 0.1, "Одной рукой удар не лечит.")
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - 1) < 0.001, "Отпущенный Молот возвращает прежний урон выносливости: [user.physiology.heretic_stamina_mod].")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - 1) < 0.001, "Отпущенный Молот возвращает прежний урон выносливости: [user.physiology.stamina_mod].")
 
 /// Стойка укорачивает падение и оглушение, Несокрушимый - сильнее; одной рукой срок полный.
 /datum/unit_test/heretic_hammer_stance_stun/Run()
@@ -652,7 +652,7 @@
 	hammer.attack_self(user)
 	TEST_ASSERT(HAS_TRAIT(user, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED), "С Молотом в двух руках толчок не валит.")
 	TEST_ASSERT(HAS_TRAIT(hammer, TRAIT_NODROP), "Молот в двух руках не выбить.")
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, 1 - HERETIC_HAMMER_STAMINA_CUT / 100, "Урон выносливости слабее на [HERETIC_HAMMER_STAMINA_CUT]%.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, 1 - HERETIC_HAMMER_STAMINA_CUT / 100, "Урон выносливости слабее на [HERETIC_HAMMER_STAMINA_CUT]%.")
 	user.Knockdown(5 SECONDS)
 	TEST_ASSERT(user.AmountKnockdown() <= HERETIC_HAMMER_RAGE_LIMIT, "Ярость кузни сокращает падение до секунды: [user.AmountKnockdown()].")
 	TEST_ASSERT_EQUAL(hammer_k.combat_resource, HERETIC_HAMMER_START + HERETIC_HAMMER_RAGE_HEAT, "Ярость даёт Накал.")
@@ -664,7 +664,7 @@
 	TEST_ASSERT_EQUAL(unbroken.rage_cooldown(), unbroken.passive_values[length(unbroken.passive_values)], "Ступени улучшения ускоряют Ярость.")
 	hammer.attack_self(user)
 	TEST_ASSERT(!HAS_TRAIT(user, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED) && !HAS_TRAIT(hammer, TRAIT_NODROP), "Отпустив Молот, Несокрушимого лишаются.")
-	TEST_ASSERT_EQUAL(user.physiology.heretic_stamina_mod, 1, "Выносливость снова тратится как обычно.")
+	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, 1, "Выносливость снова тратится как обычно.")
 
 /// Клеймо кузни: Молот в «Помощи» выбивает его в стене, прохожий экипаж засчитывает отдел один раз, держится шесть клейм, нулевой жезл, сварка и снос стены стирают их.
 /datum/unit_test/heretic_hammer_brand/Run()

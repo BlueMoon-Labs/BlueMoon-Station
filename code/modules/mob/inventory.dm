@@ -56,9 +56,7 @@
 /mob/proc/has_active_hand()
 	return has_hand_for_held_index(active_hand_index)
 
-//Finds the first available (null) index OR all available (null) indexes in held_items based on a side.
-//Lefts: 1, 3, 5, 7...
-//Rights:2, 4, 6, 8...
+// Возвращает только свободные рабочие руки. Нечётные индексы слева, чётные справа.
 /mob/proc/get_empty_held_index_for_side(side = "left", all = FALSE)
 	var/start = 0
 	var/static/list/lefts = list("l" = TRUE,"L" = TRUE,"LEFT" = TRUE,"left" = TRUE, BODY_ZONE_L_ARM = TRUE)
@@ -70,8 +68,8 @@
 	if(!start)
 		return FALSE
 	var/list/empty_indexes
-	for(var/i in start to held_items.len step 2)
-		if(!held_items[i])
+	for(var/i in start to length(held_items) step 2)
+		if(!held_items[i] && has_hand_for_held_index(i))
 			if(!all)
 				return i
 			if(!empty_indexes)
@@ -105,8 +103,8 @@
 
 /mob/proc/get_empty_held_indexes()
 	var/list/L
-	for(var/i in 1 to held_items.len)
-		if(!held_items[i])
+	for(var/i in 1 to length(held_items))
+		if(!held_items[i] && has_hand_for_held_index(i))
 			if(!L)
 				L = list()
 			L += i
@@ -254,8 +252,8 @@
 
 /mob/proc/calculate_emply_hand_slots()
 	var/empty_hand_count
-	for(var/item in held_items)
-		if(!item)
+	for(var/i in 1 to length(held_items))
+		if(!held_items[i] && has_hand_for_held_index(i))
 			empty_hand_count++
 	return empty_hand_count
 
@@ -274,6 +272,15 @@
 //Puts the item into our inactive hand if possible, returns TRUE on success
 /mob/proc/put_in_inactive_hand(obj/item/I)
 	return put_in_hand(I, get_inactive_hand_index())
+
+// Только размещение: без объединения стопок, повторного dropped() и удаления при отказе.
+/mob/proc/try_put_in_hands(obj/item/item, forced = FALSE)
+	if(put_in_active_hand(item))
+		return TRUE
+	var/hand = get_empty_held_index_for_side("l") || get_empty_held_index_for_side("r")
+	if(hand && put_in_hand(item, hand, forced))
+		return TRUE
+	return forced && put_in_active_hand(item, TRUE)
 
 
 //Puts the item our active hand if possible. Failing that it tries other hands. Returns TRUE on success.
@@ -306,15 +313,7 @@
 						to_chat(usr, "<span class='notice'>Your [inactive_stack.name] stack now contains [inactive_stack.get_amount()] [inactive_stack.singular_name]\s.</span>")
 						return TRUE
 
-	if(put_in_active_hand(I)) // Пробуем поместить без forced
-		return TRUE
-
-	var/hand = get_empty_held_index_for_side("l")
-	if(!hand)
-		hand =  get_empty_held_index_for_side("r")
-	if(hand && put_in_hand(I, hand, forced))
-		return TRUE
-	else if(forced && put_in_active_hand(I, forced))
+	if(try_put_in_hands(I, forced))
 		return TRUE
 
 	if(del_on_fail)
@@ -574,27 +573,38 @@
 
 
 /mob/living/carbon/human/change_number_of_hands(amt)
-	var/old_limbs = held_items.len
+	if(!isnum(amt) || amt < 0 || amt != round(amt) || amt == length(held_items))
+		return FALSE
+	var/old_limbs = length(held_items)
+	if(limb_slots == native_limb_slots)
+		limb_slots = limb_slots.Copy()
 	if(amt < old_limbs)
-		for(var/i in hand_bodyparts.len to (amt + 1) step -1)
-			var/obj/item/bodypart/BP = hand_bodyparts[i]
-			BP.dismember()
-			hand_bodyparts[i] = null
-		hand_bodyparts.len = amt
-	else if(amt > old_limbs)
-		hand_bodyparts.len = amt
-		for(var/i in (old_limbs + 1) to amt)
-			var/path = /obj/item/bodypart/l_arm
-			if(!(i % 2))
-				path = /obj/item/bodypart/r_arm
-
-			var/obj/item/bodypart/BP = new path ()
-			BP.owner = src
-			BP.held_index = i
-			bodyparts += BP
-			hand_bodyparts[i] = BP
-	..() //Don't redraw hands until we have organs for them
-
+		for(var/id in limb_slots.Copy())
+			var/datum/limb_slot/place = limb_slots[id]
+			if(place.hand_index <= amt)
+				continue
+			var/obj/item/bodypart/part = limbs_by_id[id]
+			if(part && !part.dismember())
+				return FALSE
+			limb_slots -= id
+			LAZYREMOVE(extra_limb_slots, id)
+		resize_hand_inventory(amt)
+		return TRUE
+	for(var/index in (old_limbs + 1) to amt)
+		var/part_type = (index % 2) ? /obj/item/bodypart/l_arm : /obj/item/bodypart/r_arm
+		var/id = "hand_[index]"
+		var/datum/limb_slot/place = new(part_type, index, "hand_[index % 2 ? index + 1 : index - 1]", report_missing = FALSE, regenerates = FALSE, allow_modules = FALSE)
+		if(limb_slots[id])
+			return FALSE
+		limb_slots[id] = place
+		LAZYSET(extra_limb_slots, id, place)
+		resize_hand_inventory(index)
+		if(!grow_limb_in_slot(id))
+			limb_slots -= id
+			LAZYREMOVE(extra_limb_slots, id)
+			resize_hand_inventory(index - 1)
+			return FALSE
+	return TRUE
 
 //GetAllContents that is reasonable and not stupid
 /mob/living/carbon/proc/get_all_gear()

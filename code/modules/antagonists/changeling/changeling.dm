@@ -95,16 +95,8 @@
 		remove_onelife_source(C, "<span class='notice'>Ваше новое естество умеет перерождаться - хрупкость одной жизни более вам не грозит.</span>")
 
 /datum/antagonist/changeling/on_removal()
-	//We'll be using this from now on
-	var/mob/living/carbon/C = owner.current
-	if(istype(C))
-		var/obj/item/organ/brain/B = C.getorganslot(ORGAN_SLOT_BRAIN)
-		if(B && (B.decoy_override != initial(B.decoy_override)))
-			B.organ_flags |= ORGAN_VITAL
-			B.decoy_override = FALSE
 	remove_changeling_powers()
 	owner.special_role = null
-	owner.current?.hud_used?.lingchemdisplay?.invisibility = INVISIBILITY_ABSTRACT
 	. = ..()
 
 /datum/antagonist/changeling/proc/remove_clownmut()
@@ -372,22 +364,27 @@
 	if(ishuman(C))
 		add_new_profile(C)
 
-/datum/antagonist/changeling/apply_innate_effects()
-	//Brains optional.
-	var/mob/living/carbon/C = owner.current
-	if(istype(C))
-		var/obj/item/organ/brain/B = C.getorganslot(ORGAN_SLOT_BRAIN)
-		if(B)
-			B.organ_flags &= ~ORGAN_VITAL
-			B.decoy_override = TRUE
-	update_changeling_icons_added()
-	RegisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(regenerate))
-	return
+/datum/antagonist/changeling/apply_innate_effects(mob/living/mob_override)
+	var/mob/living/body = mob_override || owner.current
+	if(iscarbon(body))
+		var/mob/living/carbon/patient = body
+		var/obj/item/organ/brain/brain = patient.getorganslot(ORGAN_SLOT_BRAIN)
+		if(istype(brain))
+			brain.apply_changeling_effects()
+	update_changeling_icons_added(body)
+	RegisterSignal(body, COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(regenerate))
 
-/datum/antagonist/changeling/remove_innate_effects()
-	update_changeling_icons_removed()
-	UnregisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE)
-	return
+/datum/antagonist/changeling/remove_innate_effects(mob/living/mob_override)
+	// При переносе owner.current уже указывает на следующее тело.
+	var/mob/living/body = mob_override || owner.current
+	if(iscarbon(body))
+		var/mob/living/carbon/patient = body
+		var/obj/item/organ/brain/brain = patient.getorganslot(ORGAN_SLOT_BRAIN)
+		if(istype(brain))
+			brain.restore_changeling_effects()
+	body.hud_used?.lingchemdisplay?.invisibility = INVISIBILITY_ABSTRACT
+	update_changeling_icons_removed(body)
+	UnregisterSignal(body, COMSIG_LIVING_BIOLOGICAL_LIFE)
 
 
 /datum/antagonist/changeling/greet()
@@ -536,15 +533,15 @@
 	objectives += frame_objective
 	return TRUE
 
-/datum/antagonist/changeling/proc/update_changeling_icons_added()
+/datum/antagonist/changeling/proc/update_changeling_icons_added(mob/living/body)
 	var/datum/atom_hud/antag/hud = GLOB.huds[ANTAG_HUD_CHANGELING]
-	hud.join_hud(owner.current)
-	set_antag_hud(owner.current, "changeling")
+	hud.join_hud(body)
+	set_antag_hud(body, "changeling")
 
-/datum/antagonist/changeling/proc/update_changeling_icons_removed()
+/datum/antagonist/changeling/proc/update_changeling_icons_removed(mob/living/body)
 	var/datum/atom_hud/antag/hud = GLOB.huds[ANTAG_HUD_CHANGELING]
-	hud.leave_hud(owner.current)
-	set_antag_hud(owner.current, null)
+	hud.leave_hud(body)
+	set_antag_hud(body, null)
 
 /datum/antagonist/changeling/admin_add(datum/mind/new_owner,mob/admin)
 	. = ..()

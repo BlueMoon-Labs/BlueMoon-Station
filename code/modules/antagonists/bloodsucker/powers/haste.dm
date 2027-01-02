@@ -50,6 +50,7 @@
 	hit = list()
 	RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
 	var/mob/living/user = owner
+	var/activation_revision = owner_revision
 	var/turf/T = isturf(A) ? A : get_turf(A)
 	// Pulled? Not anymore.
 	user.pulledby?.stop_pulling()
@@ -59,7 +60,7 @@
 	var/safety = get_dist(user, T) * 3 + 1
 	var/consequetive_failures = 0
 	var/speed = isnull(speed_override)? world.tick_lag : speed_override
-	while(--safety && (get_turf(user) != T) && owner == user)
+	while(--safety && activation_revision == owner_revision && !QDELETED(user) && get_turf(user) != T)
 		var/success = step_towards(user, T)		//This does not try to go around obstacles.
 		if(!success)
 			success = step_to(user, T)			//this does
@@ -74,15 +75,29 @@
 			break
 		if(success)		//don't sleep if we failed to move.
 			sleep(speed)
+	if(activation_revision != owner_revision || QDELETED(user))
+		return
 	UnregisterSignal(user, COMSIG_MOVABLE_MOVED)
 	hit = null
 	user.update_mobility()
+
+/datum/action/cooldown/bloodsucker/targeted/haste/Remove(mob/remove_from)
+	if(hit)
+		UnregisterSignal(remove_from, COMSIG_MOVABLE_MOVED)
+		hit = null
+		var/mob/living/user = remove_from
+		if(!QDELETED(user))
+			user.update_mobility()
+	return ..()
 
 /datum/action/cooldown/bloodsucker/targeted/haste/DeactivatePower(mob/living/user = owner, mob/living/target)
 	..() // activate = FALSE
 	user.update_mobility()
 
-/datum/action/cooldown/bloodsucker/targeted/haste/proc/on_move()
+/datum/action/cooldown/bloodsucker/targeted/haste/proc/on_move(mob/living/source)
+	SIGNAL_HANDLER
+	if(source != owner || !hit)
+		return
 	for(var/mob/living/L in dview(1, get_turf(owner)))
 		if(!hit[L] && (L != owner))
 			hit[L] = TRUE

@@ -8,18 +8,24 @@
 	mind_control_duration = 2400
 
 /obj/item/organ/heart/gland/slime/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
-	..()
-	owner.faction |= "slime"
-	owner.grant_language(/datum/language/slime, source = LANGUAGE_GLAND)
+	. = ..()
+	if(!.)
+		return
+	M.grant_factions(src, "slime")
+	if(owner == M && !QDELETED(M))
+		M.grant_language(/datum/language/slime, source = REF(src))
 
-/obj/item/organ/heart/gland/slime/Remove(mob/living/carbon/M, special = 0)
-	..()
-	owner.faction -= "slime"
-	owner.remove_language(/datum/language/slime, source = LANGUAGE_GLAND)
+/obj/item/organ/heart/gland/slime/Remove(special = FALSE)
+	if(!QDELETED(owner))
+		owner.remove_language(/datum/language/slime, source = REF(src))
+	return ..()
 
 /obj/item/organ/heart/gland/slime/activate()
-	to_chat(owner, "<span class='warning'>You feel nauseated!</span>")
-	owner.vomit(20)
+	var/mob/living/carbon/body = owner
+	to_chat(body, span_warning("Вас тошнит!"))
+	body.vomit(20)
+	if(owner != body || !ownerCheck())
+		return
 
 	var/mob/living/simple_animal/slime/Slime = new(get_turf(owner), "grey")
 	Slime.add_friend(owner)

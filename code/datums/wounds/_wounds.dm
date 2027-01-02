@@ -101,6 +101,9 @@
 	var/scanner_icon
 
 /datum/wound/Destroy()
+	if(!QDELETED(attached_surgery) && attached_surgery.operated_wound == src)
+		qdel(attached_surgery)
+	attached_surgery = null
 	// A carbon destroys its wounds after the parent mob Destroy() has already
 	// cleared hands/HUD state. Gameplay removal side effects at that point both
 	// waste work and can runtime while trying to update the deleted victim.
@@ -257,6 +260,8 @@
 	already_scarred = TRUE
 	remove_wound(replaced=TRUE)
 	new_wound.apply_wound(limb, old_wound = src, smited = smited)
+	if(!QDELETED(attached_surgery))
+		attached_surgery.replace_target_wound(src, new_wound)
 	qdel(src)
 	return new_wound
 

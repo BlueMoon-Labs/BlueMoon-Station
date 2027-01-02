@@ -1026,8 +1026,14 @@
 	update(FALSE)
 	return
 
-// attack with hand - remove tube/bulb
-// if hands aren't protected and the light is on, burn the player
+/obj/machinery/light/proc/prepare_contact(mob/living/carbon/user)
+	RETURN_TYPE(/datum/bioelectric_channel)
+	return new /datum/bioelectric_channel(user, src, PROC_REF(check_contact), 2)
+
+/obj/machinery/light/proc/check_contact(datum/bioelectric_channel/channel)
+	return on && status == LIGHT_OK && !channel.body.get_active_held_item()
+
+// При извлечении горящей лампы ожог получает действующая рука.
 
 /obj/machinery/light/on_attack_hand(mob/living/carbon/human/user)
 	. = ..()
@@ -1044,16 +1050,12 @@
 		var/mob/living/carbon/human/H = user
 
 		if(istype(H))
-			var/datum/species/ethereal/eth_species = H.dna?.species
-			if(istype(eth_species))
-				to_chat(H, "<span class='notice'>You start channeling some power through the [fitting] into your body.</span>")
-				if(do_after(user, 50, target = src))
-					var/obj/item/organ/stomach/ethereal/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
-					if(istype(stomach))
-						to_chat(H, "<span class='notice'>You receive some charge from the [fitting].</span>")
-						stomach.adjust_charge(2)
-					else
-						to_chat(H, "<span class='warning'>You can't receive charge from the [fitting]!</span>")
+			if(power_contact_flags(H) & POWER_CAP_CHANNEL)
+				var/datum/bioelectric_channel/channel = prepare_contact(H)
+				channel.perform_exchange(5 SECONDS)
+				qdel(channel)
+				return
+			if(QDELETED(src) || QDELETED(H))
 				return
 
 			if(H.gloves)
@@ -1070,7 +1072,7 @@
 		else
 			to_chat(user, "<span class='warning'>You try to remove the light [fitting], but you burn your hand on it!</span>")
 
-			var/obj/item/bodypart/affecting = H.get_bodypart("[(user.active_hand_index % 2 == 0) ? "r" : "l" ]_arm")
+			var/obj/item/bodypart/affecting = H.get_active_hand()
 			if(affecting && affecting.receive_damage( 0, 5 ))		// 5 burn damage
 				H.update_damage_overlays()
 			return				// if burned, don't remove the light

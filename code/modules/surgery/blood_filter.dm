@@ -12,24 +12,22 @@
 		/datum/surgery_step/close,
 	)
 
-/datum/surgery/blood_filter/can_start(mob/user, mob/living/carbon/target)
+/datum/surgery/blood_filter/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(HAS_TRAIT(target, TRAIT_HUSK)) //You can filter the blood of a dead person just not husked
 		return FALSE
 	return ..()
 
-/datum/surgery_step/filter_blood/initiate(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
+/datum/surgery_step/filter_blood/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	display_results(
 		user,
 		target,
 		span_notice("Вы начинаете фильтровать кровь [target]..."),
-		span_notice("[user] использует [tool] дли фильтрации крови [target]."),
+		span_notice("[user] использует [tool] для фильтрации крови [target]."),
 		span_notice("[user] что-то делает [tool] в груди [target]."),
 	)
-	if(!..())
-		return
-	while(has_filterable_chems(target, tool))
-		if(!..())
-			break
+
+/datum/surgery_step/filter_blood/should_repeat(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
+	return has_filterable_chems(target, tool)
 
 /**
  * Checks if the mob contains chems we can filter

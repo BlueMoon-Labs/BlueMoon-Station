@@ -1,4 +1,3 @@
-//You are a CIA agent.
 /datum/quirk/cosglow
 	name = "Косметическая подсветка"
 	desc = "Ваше тело слегка светится! Что бы это не значило - излучение от радиации или люминисцентных грибов вдоль кожного покрова.."
@@ -7,107 +6,78 @@
 	flavor_quirk = TRUE
 	gain_text = span_notice("Вы ощущаете приток света вокруг себя!")
 	lose_text = span_notice("Вы осознаете, что косплеить космическое ЦРУ совсем не для вас!")
+	var/datum/action/body_glow/cosmetic/glow
 
 /datum/quirk/cosglow/add()
-	// Define quirk holder mob
-	var/mob/living/carbon/human/quirk_mob = quirk_holder
-	// Add glow control action
-	var/datum/action/cosglow/update_glow/quirk_action = new
-	quirk_action.Grant(quirk_mob)
+	glow = new(src)
+	glow.Grant(quirk_holder)
+
+/datum/quirk/cosglow/on_transfer()
+	if(!QDELETED(glow))
+		glow.Grant(quirk_holder)
 
 /datum/quirk/cosglow/remove()
-	// Define quirk holder mob
-	var/mob/living/carbon/human/quirk_mob = quirk_holder
-	// BLUEMOON EDIT START - sanity check
-	if(!quirk_mob)
-		return
-	// BLUEMOON EDIT END
-	// Remove glow control action
-	var/datum/action/cosglow/update_glow/quirk_action = locate() in quirk_mob.actions
-	quirk_action?.Remove(quirk_mob)
+	QDEL_NULL(glow)
 
-	// Remove glow effect
-	quirk_mob.remove_filter("rad_fiend_glow")
-
-//Quirk: Cosmetic Glow
-//Copy and pasted. Cry about it.
-/datum/action/cosglow
-	name = "Broken Glow Action"
-	desc = "Report this to a coder."
-	icon_icon = 'icons/effects/effects.dmi'
-	button_icon_state = "static"
-
-/datum/action/cosglow/update_glow
+// Каждое действие владеет своим фильтром. Настройки переезжают вместе с источником.
+/datum/action/body_glow
 	name = "Modify Glow"
-	desc = "Change your glow color."
+	desc = "Настроить цвет свечения."
+	icon_icon = 'icons/effects/effects.dmi'
 	button_icon_state = "blank"
-
-	// Glow color to use
 	var/glow_color
+	var/glow_range = 0
+	var/glow_intensity = 48
+	var/min_range = 0
+	var/selection_id = 0
 
-	// Thickness of glow outline
-	var/glow_range
-
-	// Прозрачность контура; начальная яркость — 48 из 255.
-	var/glow_intensity = "30"
-
-/datum/action/cosglow/update_glow/Grant()
+/datum/action/body_glow/Grant(mob/grant_to)
 	. = ..()
+	if(!QDELETED(src) && owner == grant_to && !QDELETED(owner))
+		refresh_glow()
 
-	// Define user mob
-	var/mob/living/carbon/human/action_mob = owner
+/datum/action/body_glow/Remove(mob/remove_from)
+	if(owner && owner == remove_from)
+		selection_id++
+		owner.remove_filter("glow-[REF(src)]")
+	return ..()
 
-	// Add outline effect
-	if(action_mob && glow_color && glow_range)
-		action_mob.add_filter("rad_fiend_glow", 1, list("type" = "outline", "color" = glow_color + glow_intensity, "size" = glow_range))
-
-/datum/action/cosglow/update_glow/Remove()
-	// Родитель очищает owner, поэтому сохраняем владельца заранее.
-	var/mob/living/carbon/human/action_mob = owner
-	. = ..()
-
-	// BLUEMOON EDIT START - sanity check
-	if(!action_mob)
+/datum/action/body_glow/proc/refresh_glow()
+	if(QDELETED(owner))
 		return
-	// BLUEMOON EDIT END
+	var/filter_id = "glow-[REF(src)]"
+	if(!glow_color || !glow_range || !glow_intensity)
+		owner.remove_filter(filter_id)
+		return
+	owner.add_filter(filter_id, 1, list("type" = "outline", "color" = glow_color + num2hex(glow_intensity, 2), "size" = glow_range))
 
-	// Remove glow
-	action_mob.remove_filter("rad_fiend_glow")
+/datum/action/body_glow/proc/can_configure(mob/body, client/player, selection)
+	return !QDELETED(src) && !QDELETED(target) && !QDELETED(body) && owner == body && player && body.client == player && selection == selection_id && IsAvailable(TRUE)
 
-/datum/action/cosglow/update_glow/Trigger()
-	. = ..()
+/datum/action/body_glow/Trigger(trigger_flags)
+	if(!..() || QDELETED(src) || !owner?.client)
+		return FALSE
+	var/mob/body = owner
+	var/client/player = body.client
+	var/selection = ++selection_id
+	var/new_color = tgui_input_color(body, "Выберите цвет свечения.", "Цвет свечения", glow_color)
+	if(!new_color || !can_configure(body, player, selection))
+		return FALSE
+	var/prompt = min_range ? "Укажите радиус свечения от [min_range] до 4." : "Укажите радиус свечения от 0 до 4. Ноль отключает свечение."
+	var/new_range = tgui_input_number(body, prompt, "Радиус свечения", glow_range, 4, min_range)
+	if(!isnum(new_range) || !can_configure(body, player, selection))
+		return FALSE
+	var/new_intensity = choose_intensity(body)
+	if(!isnum(new_intensity) || !can_configure(body, player, selection))
+		return FALSE
+	glow_color = new_color
+	glow_range = clamp(new_range, min_range, 4)
+	glow_intensity = clamp(round(new_intensity), 0, 255)
+	refresh_glow()
+	return TRUE
 
-	// Define user mob
-	var/mob/living/carbon/human/action_mob = owner
+/datum/action/body_glow/proc/choose_intensity(mob/body)
+	return glow_intensity
 
-	// Ask user for color input
-	var/input_color = tgui_input_color(action_mob, "Select a color to use for your glow outline.", "Select Glow Color", glow_color)
-
-	// Check if color input was given
-	// Reset to stored color when not given input
-	glow_color = (input_color ? input_color : glow_color)
-
-	// Ask user for range input
-	var/input_range = tgui_input_number(action_mob, "Укажите радиус свечения от 0 до 4. Значение 0 отключает свечение.", "Радиус свечения", glow_range)
-
-	// Check if range input was given
-	// Disable glow if input is 0.
-	// Reset to stored range when input is null.
-	// Input is clamped in the 0-4 range
-	glow_range = isnull(input_range) ? glow_range : clamp(input_range, 0, 4) //More customisable, so you know when you're looking at someone with Radfiend (doom) or a normal player.
-
-	// Ask user for intensity input
-	var/input_intensity = tgui_input_number(action_mob, "Укажите яркость свечения от 0 до 255. Значение 0 отключает свечение.", "Яркость свечения", hex2num(glow_intensity))
-
-	// Check if intensity input was given and clamp it
-	// If no input is given, reset to stored intensity
-	var/intensity_clamped = isnull(input_intensity) ? hex2num(glow_intensity) : clamp(input_intensity, 0, 255)
-
-	// Update glow intensity
-	glow_intensity = num2hex(intensity_clamped)
-
-	// Update outline effect
-	if(glow_range && glow_color)
-		action_mob.add_filter("rad_fiend_glow", 1, list("type" = "outline", "color" = glow_color + glow_intensity, "size" = glow_range))
-	else
-		action_mob.remove_filter("rad_fiend_glow")
+/datum/action/body_glow/cosmetic/choose_intensity(mob/body)
+	return tgui_input_number(body, "Укажите яркость свечения от 0 до 255. Ноль отключает свечение.", "Яркость свечения", glow_intensity, 255, 0)

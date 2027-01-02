@@ -13,6 +13,10 @@
 
 	var/inflamed
 
+/datum/body_modification/organ_appendix
+	item_type = /obj/item/organ/appendix
+	placement_zones = ORGAN_PLACEMENT_TORSO
+
 /obj/item/organ/appendix/on_life()
 	. = ..()
 	if(. || !owner)

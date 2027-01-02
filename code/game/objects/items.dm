@@ -712,7 +712,7 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	var/is_human_victim = 0
 	var/obj/item/bodypart/affecting = M.get_bodypart(BODY_ZONE_HEAD)
 	if(ishuman(M))
-		if(!affecting) //no head!
+		if(!affecting || !istype(M.get_organ_in_bodypart(ORGAN_SLOT_EYES, BODY_ZONE_HEAD), /obj/item/organ/eyes))
 			return
 		is_human_victim = 1
 		var/mob/living/carbon/human/H = M
@@ -768,8 +768,10 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	log_combat(user, M, "attacked", "[src.name]", "(INTENT: [uppertext(user.a_intent)])")
 	SEND_SIGNAL(src, COMSIG_ITEM_MELEE_IMPACT, M, user)
 
-	var/obj/item/organ/eyes/eyes = M.getorganslot(ORGAN_SLOT_EYES)
-	if (!eyes)
+	if(!iscarbon(M) || QDELETED(M))
+		return
+	var/obj/item/organ/eyes/eyes = M.get_organ_in_bodypart(ORGAN_SLOT_EYES, BODY_ZONE_HEAD)
+	if(!istype(eyes))
 		return
 	M.adjust_blurriness(3)
 	eyes.applyOrganDamage(rand(2,4))
@@ -1697,3 +1699,22 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/command, 27)
 	new /obj/item/clothing/glasses/sunglasses/reagent(src)
 	new /obj/item/clothing/suit/toggle/jacket/hawaiian(src)
 	new /obj/item/clothing/shoes/sandal(src)
+
+// При вложенной установке новый разъём ещё не входит в снимок получателей текущего сигнала.
+/obj/item/proc/is_in_organ_socket()
+	if(!comp_lookup?[COMSIG_ITEM_CHECK_SOCKET])
+		return FALSE
+	if(SEND_SIGNAL(src, COMSIG_ITEM_CHECK_SOCKET) & COMPONENT_ITEM_INSTALLED)
+		return TRUE
+	var/mob/living/carbon/body = loc
+	if(istype(body))
+		for(var/slot in body.anatomy_devices)
+			if(body.get_organ_socket(slot)?.item == src)
+				return TRUE
+	return FALSE
+
+// После ответа разъёма заново проверяем место, руки, экипировку и носитель личности.
+/obj/item/proc/is_unclaimed_in(mob/living/carbon/body)
+	if(QDELETED(src) || !body || loc != body || is_in_organ_socket())
+		return FALSE
+	return !QDELETED(src) && loc == body && !(item_flags & IN_INVENTORY) && !body.is_holding(src) && body.consciousness_carrier != src

@@ -598,7 +598,7 @@
 	value = REAGENT_VALUE_COMMON
 
 /datum/reagent/medicine/mine_salve/on_mob_life(mob/living/carbon/C)
-	C.hal_screwyhud = SCREWYHUD_HEALTHY
+	C.set_screwyhud(SCREWYHUD_HEALTHY, src)
 	C.adjustBruteLoss(-0.25*REM, 0)
 	C.adjustFireLoss(-0.25*REM, 0)
 	C.adjustStaminaLoss(-0.5*REM, 0)
@@ -626,7 +626,7 @@
 /datum/reagent/medicine/mine_salve/on_mob_end_metabolize(mob/living/M)
 	if(iscarbon(M))
 		var/mob/living/carbon/N = M
-		N.hal_screwyhud = SCREWYHUD_NONE
+		N.set_screwyhud(SCREWYHUD_NONE, src)
 		REMOVE_TRAIT(M, TRAIT_PAINKILLER, PAINKILLER_MINERSSALVE) //SKYRAT EDIT, Painkiller.
 	..()
 

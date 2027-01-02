@@ -154,13 +154,18 @@
 /obj/item/bodypart/Destroy()
 	QDEL_LAZYLIST(wounds)
 	QDEL_LAZYLIST(scars)
-	if(owner)
-		owner.bodyparts -= src
-		//qdel присоединённой руки мимо drop_limb оставлял протухшую ссылку:
-		//put_in_hand дальше рантаймил на is_disabled с owner=null
-		if(held_index && length(owner.hand_bodyparts) >= held_index && owner.hand_bodyparts[held_index] == src)
-			owner.hand_bodyparts[held_index] = null
+	var/mob/living/carbon/previous = owner
+	if(!QDELETED(previous))
+		detach_modules(previous)
+		for(var/datum/surgery/procedure as anything in previous.surgeries?.Copy())
+			if(procedure.operated_bodypart == src)
+				qdel(procedure)
+	if(previous && owner == previous)
+		previous.unindex_limb(src)
 		owner = null
+		if(!QDELETED(previous))
+			SEND_SIGNAL(previous, COMSIG_CARBON_LIMB_DESTROYED, src, limb_slot_id)
+	stored_sockets = null
 	return ..()
 
 /obj/item/bodypart/attack(mob/living/carbon/C, mob/user)
@@ -205,25 +210,39 @@
 
 //empties the bodypart from its organs and other things inside it
 /obj/item/bodypart/proc/drop_organs(mob/user)
-	var/turf/T = get_turf(src)
+	var/turf/T = get_turf(owner || src) || get_turf(user)
 	if(!is_robotic_limb())
 		playsound(T, 'sound/misc/splort.ogg', 50, 1, -1)
 	if(current_gauze)
 		QDEL_NULL(current_gauze)
 		if(owner)
 			owner.update_bandage_overlays()
+	if(owner?.consciousness_carrier && owner.has_brain_in_bodypart(limb_slot_id))
+		owner.remove_consciousness_carrier()
+	if(owner)
+		detach_modules(owner)
 	for(var/obj/item/organ/drop_organ in get_organs())
 		drop_organ.transfer_to_limb(src, owner)
+	// После отделения get_organs() пуст, а извлечённые органы лежат в самой конечности.
+	if(T)
+		for(var/obj/item/implant/implant in contents)
+			if(!implant.imp_in && stored_sockets?[implant])
+				implant.forceMove(T)
+		for(var/obj/item/organ/organ in contents)
+			if(!organ.owner)
+				organ.forceMove(T)
+		for(var/obj/item/carrier in contents)
+			if(carrier.GetComponent(/datum/component/consciousness_carrier))
+				carrier.forceMove(T)
 
-///since organs aren't actually stored in the bodypart themselves while attached to a person, we have to query the owner for what we should have
+// У парного модуля только одно основное место, в которое он уходит при ампутации.
 /obj/item/bodypart/proc/get_organs()
 	if(!owner)
 		return
 	. = list()
-	for(var/i in owner.internal_organs) //internal organs inside the dismembered limb are dropped.
-		var/obj/item/organ/organ_check = i
-		if(check_zone(organ_check.zone) == body_zone)
-			. += organ_check
+	for(var/obj/item/organ/organ as anything in owner.internal_organs)
+		if(!QDELETED(organ) && organ.owner == owner && organ.installed_limb_id(owner) == limb_slot_id)
+			. += organ
 
 // Зона одежды может отличаться от анатомической зоны конечности.
 /obj/item/bodypart/proc/get_clothing_zone()
@@ -252,6 +271,13 @@
 	var/dmg_mlt = CONFIG_GET(number/damage_multiplier)
 	brute = round(max(brute * dmg_mlt, 0),DAMAGE_PRECISION)
 	burn = round(max(burn * dmg_mlt, 0),DAMAGE_PRECISION)
+	if(stamina > 0 && owner && owner.comp_lookup?[COMSIG_CARBON_CHECK_LIMB_STAMINA])
+		var/mob/living/carbon/body = owner
+		var/response = SEND_SIGNAL(body, COMSIG_CARBON_CHECK_LIMB_STAMINA, src, stamina)
+		if(QDELETED(src) || QDELETED(body) || owner != body)
+			return FALSE
+		if(response & COMPONENT_BLOCK_LIMB_STAMINA)
+			stamina = 0
 	stamina = round(max((stamina * dmg_mlt) * incoming_stam_mult, 0),DAMAGE_PRECISION)
 	brute = max(0, brute - brute_reduction)
 	burn = max(0, burn - burn_reduction)
@@ -377,7 +403,7 @@
 	consider_processing()
 	update_disabled(silent = !physical_hit)
 	update_threshhold_state()
-	SEND_SIGNAL(src, COMSIG_PROTEAN_LIMB_DAMAGE)
+	SEND_SIGNAL(src, COMSIG_BODYPART_DAMAGED)
 	return update_bodypart_damage_state()
 
 /// Allows us to roll for and apply a wound without actually dealing damage. Used for aggregate wounding power with pellet clouds
@@ -541,20 +567,26 @@
 
 	return injury_mod
 
-//Heals brute and burn damage for the organ. Returns 1 if the damage-icon states changed at all.
-//Damage cannot go below zero.
-//Cannot remove negative damage (i.e. apply damage)
+// Один допуск для выбора цели, повторения операции и самого лечения.
+/obj/item/bodypart/proc/can_heal_damage(brute, burn, stamina, only_robotic = FALSE, only_organic = TRUE, forced = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src))
+		return FALSE
+	var/mob/living/carbon/body = owner
+	var/response = SEND_SIGNAL(src, COMSIG_BODYPART_CHECK_HEALING, brute, burn, stamina, only_robotic, only_organic, forced)
+	if((response & COMPONENT_LIMB_HEAL_BLOCKED) || QDELETED(src) || owner != body || (body && QDELETED(body)))
+		return FALSE
+	if(body && !forced && (brute || burn) && HAS_TRAIT_NOT_FROM(body, TRAIT_NONATURALHEAL, BLOODSUCKER_TRAIT))
+		return FALSE
+	if(only_robotic && !is_robotic_limb() && !(response & COMPONENT_LIMB_HEAL_ROBOTIC))
+		return FALSE
+	return !only_organic || is_organic_limb(FALSE) || (response & COMPONENT_LIMB_HEAL_ORGANIC)
+
+// Результат показывает изменение оверлея. Для фактического лечения сравнивают урон до и после.
 /obj/item/bodypart/proc/heal_damage(brute, burn, stamina, only_robotic = FALSE, only_organic = TRUE, updating_health = TRUE, forced = FALSE)
-	// Bloodsucker antags have TRAIT_NONATURALHEAL but they use this proc to heal themselves despite the clear decription of this trait.
-	// Not wise. But I don't want to ruin their mechanics. So let them have this proc.
-	if((brute || burn) && HAS_TRAIT_NOT_FROM(owner, TRAIT_NONATURALHEAL, BLOODSUCKER_TRAIT) && !forced)
-		return
-
-	if(only_robotic && !is_robotic_limb()) //This makes organic limbs not heal when the proc is in Robotic mode.
-		return
-
-	if(only_organic && !is_organic_limb(FALSE) && !GetComponent(/datum/component/protean_limb)) //This makes robolimbs and hybridlimbs not healable by chems. // BLUEMOON EDIT: конечности Protean лечат химией вместе с органикой
-		return
+	if(!can_heal_damage(brute, burn, stamina, only_robotic, only_organic, forced))
+		return FALSE
 
 	var/brute_was = brute_dam
 	var/burn_was = burn_dam
@@ -800,13 +832,6 @@
 					species_color = H.dna.features["mcolor"]
 			else
 				species_color = ""
-
-			if(S.mutant_bodyparts["legs"])
-				if(body_zone == BODY_ZONE_L_LEG || body_zone == BODY_ZONE_R_LEG)
-					if(DIGITIGRADE in S.species_traits)
-						digitigrade_type = lowertext(H.dna.features["legs"])
-				else
-					digitigrade_type = null
 
 			if(S.mutant_bodyparts["mam_body_markings"]) // checks if the species can actually have body markings
 				// get all markings for this bodypart type
@@ -1339,21 +1364,35 @@
   * * gauze- Just the gauze stack we're taking a sheet from to apply here
   */
 /obj/item/bodypart/proc/apply_gauze(obj/item/stack/gauze)
-	if(!gauze || (!istype(gauze, /obj/item/stack/medical/gauze) && !istype(gauze, /obj/item/stack/sticky_tape)) || !gauze.absorption_capacity)
-		return
-	// Киборгский стак умеет существовать только внутри /obj/item/robot_module: его
-	// Initialize() отказывается стартовать где угодно ещё и самоудаляется, а
-	// current_gauze оставался ссылкой на qdel-нутый предмет (прод-раунд 10150,
-	// "Cyborg stack created outside of a robot module"). На конечность кладём
-	// обычный аналог того же типа.
-	var/gauze_type = gauze.is_cyborg ? type2parent(gauze.type) : gauze.type
-	if(!ispath(gauze_type, /obj/item/stack/medical) && !ispath(gauze_type, /obj/item/stack/sticky_tape))
-		return
-	QDEL_NULL(current_gauze)
-	current_gauze = new gauze_type(src, 1)
-	gauze.use(1)
-	if(owner)
-		owner.update_bandage_overlays()
+	if(QDELETED(gauze) || gauze.get_amount() < 1 || (!istype(gauze, /obj/item/stack/medical/gauze) && !istype(gauze, /obj/item/stack/sticky_tape)) || !gauze.absorption_capacity)
+		return FALSE
+	var/obj/item/stack/previous = current_gauze
+	var/obj/item/stack/dressing = gauze.make_dressing(src)
+	if(QDELETED(dressing))
+		return FALSE
+	if(QDELETED(src) || QDELETED(gauze) || current_gauze != previous || !gauze.use(1) || QDELETED(src) || current_gauze != previous || QDELETED(dressing) || dressing.loc != src)
+		if(!QDELETED(dressing) && dressing.loc == src)
+			qdel(dressing)
+		return FALSE
+	current_gauze = dressing
+	qdel(previous)
+	if(QDELETED(src) || QDELETED(dressing) || current_gauze != dressing)
+		return FALSE
+	owner?.update_bandage_overlays()
+	return TRUE
+
+// Стак киборга не существует вне модуля робота. На конечности нужен обычный аналог.
+/obj/item/stack/proc/make_dressing(obj/item/bodypart/part)
+	var/dressing_type = is_cyborg ? type2parent(type) : type
+	if(!ispath(dressing_type, /obj/item/stack/medical/gauze) && !ispath(dressing_type, /obj/item/stack/sticky_tape))
+		return null
+	var/obj/item/stack/dressing = new dressing_type(part, 1, FALSE)
+	if(QDELETED(dressing))
+		return null
+	dressing.absorption_capacity = absorption_capacity
+	dressing.absorption_rate = absorption_rate
+	dressing.splint_factor = splint_factor
+	return dressing
 
 /**
   * seep_gauze() is for when a gauze wrapping absorbs blood or pus from wounds, lowering its absorption capacity.

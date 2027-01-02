@@ -10,7 +10,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.stun_mod *= 0.5
+		H.physiology.set_modifier(src, "nerve_support", list("stun_mod" = 0.5))
 
 /datum/nanite_program/nervous/disable_passive_effect()
 	. = ..()
@@ -20,7 +20,7 @@
 		//где умирают наниты - возвращать модификаторы некому
 		if(isnull(H.physiology))
 			return
-		H.physiology.stun_mod *= 2
+		H.physiology.remove_modifier(src, "nerve_support")
 
 /datum/nanite_program/adrenaline
 	name = "Adrenaline Burst"
@@ -45,7 +45,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.armor = H.physiology.armor.modifyRating(melee = 35, bullet = 35)
+		H.physiology.set_modifier(src, "dermal_hardening", armor = list("melee" = 35, "bullet" = 35))
 
 /datum/nanite_program/hardening/disable_passive_effect()
 	. = ..()
@@ -53,7 +53,7 @@
 		var/mob/living/carbon/human/H = host_mob
 		if(isnull(H.physiology)) //см. nervous - "Cannot read null.armor" при смерти носителя
 			return
-		H.physiology.armor = H.physiology.armor.modifyRating(melee = -35, bullet = -35)
+		H.physiology.remove_modifier(src, "dermal_hardening")
 
 /datum/nanite_program/refractive
 	name = "Dermal Refractive Surface"
@@ -65,7 +65,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.armor = H.physiology.armor.modifyRating(laser = 35, energy = 35)
+		H.physiology.set_modifier(src, "dermal_refraction", armor = list("laser" = 35, "energy" = 35))
 
 /datum/nanite_program/refractive/disable_passive_effect()
 	. = ..()
@@ -73,7 +73,7 @@
 		var/mob/living/carbon/human/H = host_mob
 		if(isnull(H.physiology)) //см. nervous - тот же путь смерти носителя
 			return
-		H.physiology.armor = H.physiology.armor.modifyRating(laser = -35, energy = -35)
+		H.physiology.remove_modifier(src, "dermal_refraction")
 
 /datum/nanite_program/coagulating
 	name = "Rapid Coagulation"
@@ -85,7 +85,7 @@
 	. = ..()
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/H = host_mob
-		H.physiology.bleed_mod *= 0.1
+		H.physiology.set_modifier(src, "rapid_coagulation", list("bleed_mod" = 0.1))
 
 /datum/nanite_program/coagulating/disable_passive_effect()
 	. = ..()
@@ -93,7 +93,7 @@
 		var/mob/living/carbon/human/H = host_mob
 		if(isnull(H.physiology)) //см. nervous - тот же путь смерти носителя
 			return
-		H.physiology.bleed_mod *= 10
+		H.physiology.remove_modifier(src, "rapid_coagulation")
 
 /datum/nanite_program/conductive
 	name = "Electric Conduction"

@@ -38,11 +38,10 @@
 			var/obj/item/organ/brain/protean/brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 			if(istype(brain))
 				brain.set_transform_traits(FALSE)
-			human.forceMove(drop_location())
-			human.SetStun(0)
+			release_folded_body(human, drop_location())
 			// Свёрнутый Protean не переживает уничтожение своего корпуса:
 			// наниты внутри разлетаются вместе с костюмом, а не выбрасываются живыми.
-			if(istype(brain) && !brain.dead)
+			if(istype(brain) && brain.installed_in(human) && !brain.dead)
 				brain.dead = TRUE
 				qdel(human.getorganslot(ORGAN_SLOT_STOMACH))
 				human.visible_message(span_warning("[human] разлетается облаком нанитов вместе с уничтоженным корпусом!"))
@@ -52,10 +51,15 @@
 		// МОД нельзя навсегда потерять уничтожением слота сумки.
 		var/obj/item/organ/brain/protean/live_brain = human.getorganslot(ORGAN_SLOT_BRAIN)
 		if(!QDELING(human) && human.stat != DEAD && isprotean(human) && istype(live_brain) && !live_brain.dead)
-			var/datum/species/protean/species = human.dna?.species
+			var/datum/species/mammal/protean/species = human.dna?.species
 			species?.equip_modsuit(human)
 	var/obj/item/mod/control/other = release_stored_modsuit()
-	other?.forceMove(drop_location())
+	if(!QDELETED(other))
+		// Родитель уничтожит всё, что осталось в списке установленных модулей.
+		var/atom/fallback = drop_location()
+		return_borrowed_modules(other, fallback)
+		if(!QDELETED(other) && !other.loc)
+			other.forceMove(fallback)
 	for(var/obj/item/mod/module/module in take_cached_modules())
 		module.forceMove(drop_location())
 	cached_modules = null
@@ -63,6 +67,17 @@
 	stored_theme = null
 	stored_skin = null
 	return ..()
+
+// При уничтожении корпуса тело должно покинуть contents даже вне карты, где forceMove(null) ничего не делает.
+/obj/item/mod/control/pre_equipped/protean/proc/release_folded_body(mob/living/carbon/human/body, atom/destination)
+	if(QDELETED(body) || body.loc != src)
+		return
+	if(!QDELETED(destination))
+		body.forceMove(destination)
+	if(!QDELETED(body) && body.loc == src)
+		body.moveToNullspace()
+	if(!QDELETED(body))
+		body.SetStun(0)
 
 /obj/item/mod/control/pre_equipped/protean/proc/get_protean() as /mob/living/carbon/human
 	var/obj/item/mod/core/protean/protean_core = core
@@ -99,9 +114,13 @@
 		REMOVE_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
 
 /obj/item/mod/control/pre_equipped/protean/proc/drop_suit()
+	// Принудительное снятие обходит NODROP, но его всё ещё может отменить сигнал инвентаря.
+	if(wearer && !wearer.dropItemToGround(src, TRUE))
+		return FALSE
+	if(QDELETED(src) || wearer)
+		return FALSE
 	REMOVE_TRAIT(src, TRAIT_NODROP, PROTEAN_TRAIT)
-	if(wearer)
-		wearer.dropItemToGround(src, TRUE)
+	return TRUE
 
 /obj/item/mod/control/pre_equipped/protean/proc/toggle_lock()
 	modlocked = !modlocked
@@ -173,17 +192,33 @@
 /obj/item/mod/control/pre_equipped/protean/proc/install_refactory(obj/item/organ/stomach/protean/stomach, mob/living/user)
 	var/mob/living/carbon/human/human = get_protean()
 	var/obj/item/organ/brain/protean/brain = human?.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!istype(brain) || !brain.dead || !is_open() || human.getorganslot(ORGAN_SLOT_STOMACH) || !brain.can_repair())
+	if(!istype(brain) || QDELETED(user) || QDELETED(stomach) || stomach.owner || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !user.is_holding(stomach))
 		return TRUE
-	if(!do_after(user, PROTEAN_REPAIR_INSTALL_TIME, src))
+	var/cycle = brain.transform_cycle
+	var/obj/item/organ/previous = human.getorganslot(ORGAN_SLOT_STOMACH)
+	var/datum/species/form = human.dna?.species
+	var/datum/mind/person = human.mind
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || !do_after(user, PROTEAN_REPAIR_INSTALL_TIME, src))
 		return TRUE
-	if(QDELETED(human) || QDELETED(stomach) || QDELETED(brain) || get_protean() != human || human.getorganslot(ORGAN_SLOT_BRAIN) != brain || !brain.dead || human.loc != src || !is_open() || human.getorganslot(ORGAN_SLOT_STOMACH) || !brain.can_repair())
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || QDELETED(user) || QDELETED(stomach) || stomach.owner || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !user.is_holding(stomach) || !user.temporarilyRemoveItemFromInventory(stomach))
 		return TRUE
-	if(!user.temporarilyRemoveItemFromInventory(stomach))
+	// Сигналы инвентаря могут передать деталь другому получателю или уже занять гнездо.
+	if(QDELETED(user) || QDELETED(stomach) || stomach.owner || stomach.loc != user || (stomach.item_flags & IN_INVENTORY))
 		return TRUE
-	stomach.Insert(human, special = TRUE)
-	brain.revive_timer()
+	if(!can_install_refactory(human, brain, cycle, previous, form, person) || (stomach.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || !stomach.Insert(human, special = TRUE))
+		if(!QDELETED(user) && !QDELETED(stomach) && !stomach.owner && stomach.loc == user && !(stomach.item_flags & IN_INVENTORY))
+			user.put_in_hands(stomach)
+		return TRUE
+	if(!QDELETED(src) && get_protean() == human && human.loc == src && human.dna?.species == form && human.mind == person && brain.installed_in(human) && brain.transform_cycle == cycle && stomach.installed_in(human))
+		brain.revive_timer()
 	return TRUE
+
+/obj/item/mod/control/pre_equipped/protean/proc/can_install_refactory(mob/living/carbon/human/human, obj/item/organ/brain/protean/brain, cycle, obj/item/organ/previous, datum/species/form, datum/mind/person)
+	if(QDELETED(src) || QDELETED(brain) || brain.transform_cycle != cycle || !brain.dead || !brain.installed_in(human) || !brain.can_repair())
+		return FALSE
+	if(!is_open() || get_protean() != human || human.loc != src || human.dna?.species != form || human.mind != person || human.getorganslot(ORGAN_SLOT_STOMACH) != previous)
+		return FALSE
+	return !previous || (istype(previous, /obj/item/organ/stomach/protean) && previous.installed_in(human) && (previous.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
 
 /obj/item/mod/control/pre_equipped/protean/proc/retract_parts()
 	if(is_active())
@@ -226,7 +261,19 @@
 	SStgui.update_uis(src)
 	return TRUE
 
-/obj/item/mod/control/pre_equipped/protean/proc/assimilate_modsuit(mob/living/user, obj/item/mod/control/other, forced = FALSE)
+// При снятии хранилище выгружает предметы. Свёрнутое тело внутри MOD к грузу не относится.
+/obj/item/mod/control/pre_equipped/protean/proc/collect_cargo(obj/item/container, list/cargo)
+	for(var/obj/item/item in container.contents.Copy())
+		if(!QDELETED(item) && item.loc == container && item.moveToNullspace())
+			cargo += item
+
+/obj/item/mod/control/pre_equipped/protean/proc/restore_cargo(list/cargo, atom/fallback)
+	var/atom/destination = !QDELETED(src) && GetComponent(/datum/component/storage) ? src : fallback
+	for(var/obj/item/item as anything in cargo)
+		if(!QDELETED(item) && !item.loc && !QDELETED(destination))
+			item.forceMove(destination)
+
+/obj/item/mod/control/pre_equipped/protean/proc/assimilate_modsuit(mob/living/user, obj/item/mod/control/other, already_removed = FALSE)
 	if(QDELETED(user) || stored_modsuit || !can_assimilate_modsuit(other) || is_active() || is_activating())
 		return FALSE
 	if(other.is_active() || other.is_activating() || other.one_of_parts_deployed())
@@ -234,7 +281,13 @@
 	if(other.ai && !ispAI(other.ai))
 		balloon_alert(user, "remove the AI first!")
 		return FALSE
-	if(!user.temporarilyRemoveItemFromInventory(other, force = forced))
+	if(!already_removed && (!user.is_holding(other) || !user.temporarilyRemoveItemFromInventory(other)))
+		return FALSE
+	if(QDELETED(user) || QDELETED(other) || other.loc != user || (other.item_flags & IN_INVENTORY) || other.wearer)
+		return FALSE
+	if(QDELETED(src) || stored_modsuit || is_active() || is_activating() || other.is_active() || other.is_activating() || other.one_of_parts_deployed() || (other.ai && !ispAI(other.ai)))
+		if(!already_removed && !user.try_put_in_hands(other))
+			other.forceMove(user.drop_location())
 		return FALSE
 	native_modules = list()
 	for(var/obj/item/mod/module/module in modules)
@@ -244,16 +297,14 @@
 	stored_theme = theme
 	stored_skin = skin
 	other.remove_pai()
-	var/list/incoming_contents = other.contents.Copy()
-	for(var/atom/movable/stored in incoming_contents)
-		stored.moveToNullspace()
+	var/atom/fallback = user.drop_location()
+	var/list/cargo = list()
+	collect_cargo(other, cargo)
 	other.moveToNullspace()
 	change_theme(other.theme, other.skin)
-	var/list/saved_contents = contents.Copy()
-	for(var/atom/movable/stored in saved_contents)
-		stored.moveToNullspace()
 	var/obj/item/mod/module/storage/new_storage = locate() in other.modules
 	if(new_storage)
+		collect_cargo(src, cargo)
 		var/obj/item/mod/module/storage/old_storage = locate() in modules
 		if(old_storage)
 			cached_modules += old_storage
@@ -264,8 +315,7 @@
 		install(module)
 		if(module.mod != src)
 			module.forceMove(user.drop_location())
-	for(var/atom/movable/stored in saved_contents + incoming_contents)
-		stored.forceMove(src)
+	restore_cargo(cargo, fallback)
 	enforce_complexity_limit(user)
 	return TRUE
 
@@ -273,44 +323,64 @@
 	return !QDELETED(other) && other != src && !istype(other, /obj/item/mod/control/pre_equipped/protean) && (other.slot_flags & ITEM_SLOT_BACK)
 
 /obj/item/mod/control/pre_equipped/protean/proc/unassimilate_modsuit(mob/living/user, forced = FALSE)
-	if(QDELETED(stored_modsuit) || (!forced && (is_active() || is_activating() || QDELETED(user))))
-		return FALSE
 	var/obj/item/mod/control/other = stored_modsuit
-	if(!forced && (!user.has_active_hand() || !do_after(user, PROTEAN_ASSIMILATE_TIME, src)))
+	if(QDELETED(other))
 		return FALSE
-	if(QDELETED(src) || QDELETED(other) || stored_modsuit != other || (!forced && (is_active() || is_activating())))
+	if(!forced)
+		if(!can_remove_modsuit(user) || !do_after(user, PROTEAN_ASSIMILATE_TIME, src) || !can_remove_modsuit(user))
+			return FALSE
+	if(QDELETED(src) || QDELETED(other) || stored_modsuit != other)
 		return FALSE
 	retract_parts()
-	var/list/saved_contents = contents.Copy()
-	for(var/atom/movable/stored in saved_contents)
-		stored.moveToNullspace()
-	var/list/retained_modules = list()
-	for(var/datum/weakref/module_ref in native_modules)
-		var/obj/item/mod/module/module = module_ref.resolve()
-		if(module)
-			retained_modules += module
-	for(var/obj/item/mod/module/module in modules.Copy())
-		if(module in retained_modules)
-			continue
-		uninstall(module, deleting = istype(module, /obj/item/mod/module/armor/prebuild))
-		stored_modsuit.install(module)
-		if(module.mod != stored_modsuit)
-			module.forceMove(drop_location())
+	if(QDELETED(src) || QDELETED(other) || stored_modsuit != other || (!forced && !can_remove_modsuit(user)))
+		return FALSE
+	var/atom/fallback = drop_location()
+	var/list/cargo = list()
+	if(length(cached_modules))
+		collect_cargo(src, cargo)
+	if(QDELETED(src) || QDELETED(other) || stored_modsuit != other)
+		restore_cargo(cargo, fallback)
+		return FALSE
+	return_borrowed_modules(other, fallback)
+	if(QDELETED(src) || QDELETED(other) || stored_modsuit != other)
+		restore_cargo(cargo, fallback)
+		return FALSE
 	change_theme(stored_theme, stored_skin)
 	stored_theme = null
 	stored_skin = null
 	for(var/obj/item/mod/module/module in take_cached_modules())
 		install(module)
-		if(module.mod != src)
-			module.forceMove(drop_location())
+		if(!QDELETED(module) && !module.mod)
+			module.forceMove(fallback)
 	native_modules.Cut()
-	for(var/atom/movable/stored in saved_contents)
-		stored.forceMove(src)
-	stored_modsuit.forceMove(drop_location())
-	if(user)
-		user.put_in_hands(stored_modsuit)
+	restore_cargo(cargo, fallback)
+	if(stored_modsuit != other || QDELETED(other))
+		return FALSE
 	release_stored_modsuit()
+	if(!other.loc)
+		other.forceMove(fallback)
+	if(!QDELETED(user) && !QDELETED(other) && other.loc == fallback)
+		user.put_in_hands(other)
 	return TRUE
+
+/obj/item/mod/control/pre_equipped/protean/proc/can_remove_modsuit(mob/living/carbon/human/user)
+	return !QDELETED(src) && !QDELETED(user) && user == get_protean() && user.back == src && wearer == user && get_protean_modsuit(user) == src \
+		&& user.has_active_hand() && !user.incapacitated() && !is_active() && !is_activating()
+
+/obj/item/mod/control/pre_equipped/protean/proc/return_borrowed_modules(obj/item/mod/control/other, atom/fallback)
+	var/list/retained_modules = list()
+	for(var/datum/weakref/module_ref as anything in native_modules)
+		var/obj/item/mod/module/module = module_ref.resolve()
+		if(module)
+			retained_modules += module
+	for(var/obj/item/mod/module/module as anything in modules.Copy())
+		if(QDELETED(module) || module.mod != src || (module in retained_modules))
+			continue
+		uninstall(module, deleting = istype(module, /obj/item/mod/module/armor/prebuild))
+		if(!QDELETED(other))
+			other.install(module)
+		if(!QDELETED(module) && !module.mod && !module.loc)
+			module.forceMove(fallback)
 
 /obj/item/mod/control/pre_equipped/protean/proc/release_stored_modsuit()
 	var/obj/item/mod/control/other = stored_modsuit
@@ -388,8 +458,7 @@
 			return FALSE
 		if(QDELETED(src) || QDELETED(protean) || get_protean() != protean || protean.loc != src || is_active() || is_activating() || wearer?.stat != DEAD)
 			return FALSE
-		drop_suit()
-		return TRUE
+		return drop_suit()
 	if(wearer || !isturf(loc))
 		return FALSE
 	var/mob/living/carbon/human/corpse

@@ -56,6 +56,7 @@
 	mob_trait = TRAIT_BLUEMOON_RESTORATIVE_NANOBOTS
 	on_spawn_immediate = FALSE // иначе on_spawn из-за потенциального удаления квирка ломается
 	processing_quirk = TRUE
+	body_effect_trait = TRAIT_ROBOTIC_ORGANISM
 	var/healing_in_progress = FALSE
 
 /datum/quirk/restorative_nanobots/on_spawn()
@@ -70,26 +71,22 @@
 
 /datum/quirk/restorative_nanobots/on_process()
 	. = ..()
-	//Works only for synthetics #silicon_power
 	var/mob/living/carbon/human/H = quirk_holder
-	if (!istype(H))
+	if(!istype(H) || !isrobotic(H))
 		return
 
 	var/consumed_damage = H.getFireLoss() + H.getBruteLoss()
 	if (!consumed_damage)
-		if(healing_in_progress)
-			REMOVE_TRAIT(H, TRAIT_NANOBOT_REPAIR_IN_PROGRESS, QUIRK_TRAIT)
-			if(H.physiology)
-				H.physiology.hunger_mod /= 1.8
-			healing_in_progress = FALSE
+		stop_repair(H)
 		return
 
 	if(!healing_in_progress)
-		if(!H.physiology)
+		if(!H.physiology?.set_modifier(src, "nanobot_repair", list("hunger_mod" = 1.8)))
 			return
-		ADD_TRAIT(H, TRAIT_NANOBOT_REPAIR_IN_PROGRESS, QUIRK_TRAIT)
-		H.physiology.hunger_mod *= 1.8
 		healing_in_progress = TRUE
+		ADD_TRAIT(H, TRAIT_NANOBOT_REPAIR_IN_PROGRESS, REF(src))
+		if(!healing_in_progress || H != quirk_holder || QDELETED(H))
+			return
 
 	var/heal_multiplier = H.getMaxHealth() / 100
 	var/bruteheal = -0.6
@@ -99,10 +96,13 @@
 	H.adjustBruteLoss(bruteheal * heal_multiplier, TRUE, TRUE, TRUE, FALSE)
 	H.adjustFireLoss(burnheal * heal_multiplier, TRUE, TRUE, TRUE, FALSE)
 
-/datum/quirk/restorative_nanobots/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if (!istype(H) || !healing_in_progress)
+/datum/quirk/restorative_nanobots/on_body_loss(mob/living/body)
+	if(ishuman(body))
+		stop_repair(body)
+
+/datum/quirk/restorative_nanobots/proc/stop_repair(mob/living/carbon/human/body)
+	if(!healing_in_progress)
 		return
-	REMOVE_TRAIT(H, TRAIT_NANOBOT_REPAIR_IN_PROGRESS, QUIRK_TRAIT)
-	if(H.physiology)
-		H.physiology.hunger_mod /= 1.8
+	healing_in_progress = FALSE
+	body.physiology?.remove_modifier(src, "nanobot_repair")
+	REMOVE_TRAIT(body, TRAIT_NANOBOT_REPAIR_IN_PROGRESS, REF(src))

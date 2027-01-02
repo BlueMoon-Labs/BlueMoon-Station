@@ -10,7 +10,7 @@
 	var/requires_bodypart_type = BODYPART_ORGANIC			//Prevents you from performing an operation on incorrect limbs. 0 for any limb type
 	var/list/possible_locs = list() 						//Multiple locations
 	var/ignore_clothes = 0									//This surgery ignores clothes
-	var/mob/living/carbon/target							//Operation target mob
+	var/mob/living/target
 	var/obj/item/bodypart/operated_bodypart					//Operable body part
 	var/requires_bodypart = TRUE							//Surgery available only when a bodypart is present, or only when it is missing.
 	var/success_multiplier = 0								//Step success propability multiplier
@@ -26,40 +26,218 @@
 	var/radial_priority = SURGERY_RADIAL_PRIORITY			//BLUEMOON ADD || icon state for radial menu
 
 	var/list/special_surgery_traits = list() // BLUEMOON ADD - наши особые трейты для операции
+	// У специализированных операций доступ определяется установленным органом или его заменителем.
+	var/target_organ_slot
+	var/datum/weakref/operated_organ
+	// Если задано, установленный орган или его заменитель должен подтвердить поддержку операции.
+	var/required_organ_operation = NONE
+	// Зона на кукле, место в схеме и конкретная конечность могут различаться.
+	var/operated_limb_id
+	var/list/access_steps
+	var/list/closing_steps
+	var/committing_step = FALSE
+	// Вмешательство может затрагивать другую часть через разрез на туловище.
+	var/datum/weakref/intervention_target
 
-/datum/surgery/New(surgery_target, surgery_location, surgery_bodypart)
+/datum/surgery/New(mob/living/surgery_target, surgery_location, obj/item/bodypart/surgery_bodypart, surgery_limb_id, datum/surgery_site/selection, mob/user, obj/item/tool)
 	..()
-	if(surgery_target)
-		target = surgery_target
-		target.surgeries += src
-		if(surgery_location)
-			location = get_surgery_zone(target, surgery_location)
-		if(surgery_bodypart)
-			operated_bodypart = surgery_bodypart
-			if(targetable_wound)
-				operated_wound = operated_bodypart.get_wound_type(targetable_wound)
-				operated_wound.attached_surgery = src
+	steps = build_steps()
+	if(!surgery_target)
+		return
+	if(QDELETED(surgery_target))
+		qdel(src)
+		return
+	target = surgery_target
+	location = get_surgery_zone(target, surgery_location || location)
+	var/datum/surgery_site/site = selection || new /datum/surgery_site(src, target, location, surgery_limb_id || surgery_bodypart?.limb_slot_id)
+	operated_limb_id = site.limb_id
+	operated_bodypart = site.part
+	operated_wound = site.wound
+	if(site.organ_item)
+		operated_organ = WEAKREF(site.organ_item)
+	if(site.intervention_target)
+		intervention_target = WEAKREF(site.intervention_target)
+	var/started = (!surgery_bodypart || surgery_bodypart == site.part) && register_operation(site, user, tool)
+	if(!selection)
+		qdel(site)
+	if(!started && !QDELETED(src))
+		qdel(src)
+
+// План можно менять только до регистрации. Проверяем снимок и после каждого вызова подписчиков.
+/datum/surgery/proc/register_operation(datum/surgery_site/site, mob/user, obj/item/tool)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!site.matches(src, target, location) || (SEND_SIGNAL(target, COMSIG_MOB_SURGERY_PLAN, src, steps) & COMPONENT_CANCEL_SURGERY))
+		return FALSE
+	if(QDELETED(src) || !matches_selection(site, user, tool) || !valid_steps() || status != 1)
+		return FALSE
+	if(operated_wound)
+		if(!QDELETED(operated_wound.attached_surgery))
+			return FALSE
+		operated_wound.attached_surgery = src
+	var/mob/living/patient = target
+	patient.surgeries += src
+	SEND_SIGNAL(patient, COMSIG_MOB_SURGERY_STARTED, src, location, operated_bodypart, operated_limb_id)
+	if(QDELETED(src) || QDELETED(patient))
+		return FALSE
+	if(!(src in patient.surgeries) || !matches_selection(site, user, tool) || !valid_steps() || status != 1)
+		patient.surgeries -= src
+		return FALSE
+	return TRUE
+
+/datum/surgery/proc/matches_selection(datum/surgery_site/site, mob/user, obj/item/tool)
+	if(!site.matches(src, target, location) || operated_limb_id != site.limb_id || operated_bodypart != site.part)
+		return FALSE
+	if(operated_organ?.resolve() != site.organ_item || operated_wound != site.wound || intervention_target?.resolve() != site.intervention_target)
+		return FALSE
+	if(!user)
+		return TRUE
+	if(!surgery_access_valid(user, target, tool, location) || (lying_required && !target.lying) || (!ignore_clothes && !get_location_accessible(target, location, operated_bodypart)))
+		return FALSE
+	for(var/datum/surgery/other as anything in target.surgeries)
+		if(other != src && other.location == location && other.operated_limb_id == operated_limb_id)
+			return FALSE
+	return TRUE
+
+/datum/surgery/proc/get_intervention_target(mob/living/patient)
+	return null
+
+/datum/surgery/proc/build_steps()
+	if(!access_steps && !closing_steps)
+		return steps.Copy()
+	return (access_steps || list()) + steps + (closing_steps || list())
+
+/datum/surgery/proc/valid_steps()
+	if(!islist(steps) || !length(steps))
+		return FALSE
+	for(var/step_type in steps)
+		if(!ispath(step_type, /datum/surgery_step))
+			return FALSE
+	return TRUE
 
 /datum/surgery/Destroy()
 	if(operated_wound?.attached_surgery == src)
 		operated_wound.attached_surgery = null
 	operated_wound = null
-	if(target)
+	operated_organ = null
+	intervention_target = null
+	committing_step = FALSE
+	step_in_progress = FALSE
+	if(!QDELETED(target))
 		target.surgeries -= src
-		if(incision_stage && !QDELETED(target))
-			target.update_surgery_overlays()
+		if(incision_stage && iscarbon(target))
+			var/mob/living/carbon/body = target
+			body.update_surgery_overlays()
 	target = null
 	operated_bodypart = null
 	return ..()
 
 
-// Хирургический доступ может вести к иной части тела, например из паха к опорному хвосту.
-/datum/surgery/proc/get_target_bodypart(mob/living/patient, zone)
-	return patient.get_bodypart(check_zone(zone))
+// Идентификатор места нужен и при пустом гнезде конечности, например перед протезированием.
+/datum/surgery/proc/resolve_limb_id(mob/living/carbon/body, zone, limb_id)
+	if(target_organ_slot)
+		var/organ_id = body.anatomy_limb_id(target_organ_slot)
+		if(limb_id && limb_id != organ_id)
+			return null
+		limb_id = organ_id
+	var/part_zone = get_surgery_zone(body, check_zone(zone))
+	if(!limb_id)
+		limb_id = body.limb_slots?[part_zone] ? part_zone : body.get_bodypart(part_zone)?.limb_slot_id
+	var/datum/limb_slot/place = body.limb_slots?[limb_id]
+	return place?.zone == part_zone ? limb_id : null
 
-/datum/surgery/proc/can_start(mob/user, mob/living/patient, obj/item/tool) //FALSE to not show in list
+/datum/surgery/proc/get_target_bodypart(mob/living/patient, zone, limb_id = operated_limb_id)
+	RETURN_TYPE(/obj/item/bodypart)
+	if(!iscarbon(patient))
+		return null
+	var/mob/living/carbon/body = patient
+	var/id = resolve_limb_id(body, zone, limb_id)
+	return id ? body.limbs_by_id[id] : null
+
+/datum/surgery/proc/accepts_bodypart(obj/item/bodypart/part)
+	if(!part)
+		return !requires_bodypart
+	if(QDELETED(part) || !requires_bodypart || (requires_real_bodypart && part.is_pseudopart))
+		return FALSE
+	switch(requires_bodypart_type)
+		if(BODYPART_ORGANIC)
+			return part.is_organic_limb(FALSE)
+		if(BODYPART_ROBOTIC)
+			return part.is_robotic_limb()
+		if(BODYPART_HYBRID)
+			return part.is_organic_limb() && part.is_robotic_limb()
+	return TRUE
+
+/datum/surgery/proc/can_operate_at(mob/living/patient, target_zone)
+	target_zone = get_surgery_zone(patient, target_zone)
+	if(!target_organ_slot)
+		return !!possible_locs.Find(target_zone)
+	if(!iscarbon(patient))
+		return FALSE
+	var/mob/living/carbon/body = patient
+	var/organ_zone = body.get_anatomy_zone(target_organ_slot)
+	// Сохраняем точный доступ к глазам, рту и паху даже при общей части тела.
+	return organ_zone && organ_zone != "abstract" && get_surgery_zone(body, organ_zone) == target_zone
+
+// Меню и запуск проходят через can_start(), а после ожидания проверяем только допуск органа.
+// Условия начала могут перестать выполняться из-за успешного шага самой операции.
+/datum/surgery/proc/check_organ_operation(mob/living/carbon/patient, operation = required_organ_operation)
+	SHOULD_CALL_PARENT(TRUE)
+	var/organ_zone = get_surgery_zone(patient, patient.get_anatomy_zone(target_organ_slot))
+	return patient.supports_organ_operation(target_organ_slot, operation, src, organ_zone)
+
+// Условия старта могут измениться после лечения. Повторяем только проверки доступа и идентичности цели.
+/datum/surgery/proc/has_current_target()
+	if(QDELETED(src) || QDELETED(target) || !(src in target.surgeries) || !can_operate_at(target, location))
+		return FALSE
+	if(intervention_target && (!intervention_target.resolve() || intervention_target.resolve() != get_intervention_target(target)))
+		return FALSE
+	if(!iscarbon(target))
+		return !target_organ_slot && !operated_limb_id
+	var/mob/living/carbon/body = target
+	if(!operated_limb_id || resolve_limb_id(body, location, operated_limb_id) != operated_limb_id)
+		return FALSE
+	if(body.limbs_by_id?[operated_limb_id] != operated_bodypart || !accepts_bodypart(operated_bodypart))
+		return FALSE
+	if(operated_bodypart && (operated_bodypart.owner != target || operated_bodypart.detaching))
+		return FALSE
+	if(targetable_wound && (QDELETED(operated_wound) || operated_wound.attached_surgery != src || operated_bodypart?.get_wound_type(targetable_wound) != operated_wound))
+		return FALSE
+	if(!target_organ_slot)
+		return TRUE
+	var/obj/item/original = operated_organ?.resolve()
+	return original && original == body.get_anatomy_item(target_organ_slot)
+
+// После лечения остаётся доступ к разрезу, но новая травма не становится целью старой операции.
+/datum/surgery/proc/finish_wound()
+	var/datum/wound/treated = operated_wound
+	if(QDELETED(treated) || treated.attached_surgery != src)
+		return FALSE
+	treated.attached_surgery = null
+	operated_wound = null
+	targetable_wound = null
+	qdel(treated)
+	return TRUE
+
+/datum/surgery/proc/replace_target_wound(datum/wound/previous, datum/wound/replacement)
+	return FALSE
+
+/datum/surgery/proc/validate_target(mob/user, obj/item/tool)
+	var/mob/living/patient = target
+	if(has_current_target() && (!target_organ_slot || check_organ_operation(patient)) && !QDELETED(src) && target == patient && has_current_target())
+		var/response = SEND_SIGNAL(target, COMSIG_MOB_CHECK_SURGERY, src, user, tool, location, operated_limb_id, operated_bodypart)
+		if(!(response & COMPONENT_CANCEL_SURGERY) && !QDELETED(src) && target == patient && has_current_target())
+			return TRUE
+	if(!QDELETED(user))
+		to_chat(user, span_warning("Операция прервана. Прежняя цель больше недоступна через этот разрез."))
+	if(!QDELETED(src))
+		qdel(src)
+	return FALSE
+
+/datum/surgery/proc/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id) //FALSE to not show in list
 	. = TRUE
 	if(replaced_by == /datum/surgery)
+		return FALSE
+	if(target_organ_slot && (!iscarbon(patient) || QDELETED(patient) || !check_organ_operation(patient) || QDELETED(patient) || QDELETED(user) || QDELETED(src)))
 		return FALSE
 
 	if(HAS_TRAIT(user, TRAIT_SURGEON) || (user.mind && HAS_TRAIT(user.mind, TRAIT_SURGEON)))
@@ -109,44 +287,40 @@
 		return TRUE
 
 /datum/surgery/proc/next_step(mob/user, intent)
-	// Операция на другой зоне тела не должна перехватывать это действие,
-	// даже если её текущий этап уже выполняется.
+	if(QDELETED(user) || QDELETED(target) || QDELETED(src))
+		return TRUE
 	var/selected_zone = get_surgery_zone(target, user.zone_selected)
 	if(selected_zone != location)
 		return FALSE
-	if(step_in_progress)
+	var/obj/item/tool = user.get_active_held_item()
+	var/expected_status = status
+	if(step_in_progress || !validate_target(user, tool) || !can_work(user, tool, selected_zone, expected_status))
 		return TRUE
-
-	var/try_to_fail = FALSE
-	if(intent == INTENT_DISARM)
-		try_to_fail = TRUE
-
-	var/datum/surgery_step/S = get_surgery_step()
-	if(S)
-		var/obj/item/tool = user.get_active_held_item()
-		if(istype(tool, /obj/item/stack/medical/mesh))
-			var/obj/item/stack/medical/mesh/T = tool
-			if(!T.is_open)
-				//to_chat(user, span_warning("Вам нужно вскрыть упаковку, прежде чем приступать к операции!"))
-				return
-		if(S.try_op(user, target, selected_zone, tool, src, try_to_fail))
+	if(istype(tool, /obj/item/stack/medical/mesh))
+		var/obj/item/stack/medical/mesh/mesh = tool
+		if(!mesh.is_open)
 			return TRUE
-		if((tool && tool.item_flags & SURGICAL_TOOL) || (S.stop_implements && (S.implement_type in S.implements))) //Just because you used the wrong tool it doesn't mean you meant to whack the patient with it
-			/* BLUERMOON REMOVAL START - перенесено в try_op
-			to_chat(user, "<span class='warning'>This step requires a different tool!</span>")
-			/ BLUEMOON REMOVAL END */
-			return TRUE
+	var/datum/surgery_step/step = get_surgery_step()
+	if(!step)
+		return FALSE
+	. = step.try_op(user, target, selected_zone, tool, src, intent == INTENT_DISARM)
+	if(!. && !QDELETED(tool) && (tool.item_flags & SURGICAL_TOOL))
+		. = TRUE
+	qdel(step)
 
-/datum/surgery/proc/get_surgery_step()
-	var/step_type = steps[status]
-	return new step_type
+/datum/surgery/proc/can_work(mob/user, obj/item/tool, zone, expected_status)
+	return !QDELETED(src) && location == zone && status == expected_status && surgery_access_valid(user, target, tool, zone) \
+		&& (src in target.surgeries) && (!lying_required || target.lying)
+
+/datum/surgery/proc/get_surgery_step(step_index = status)
+	if(step_index < 1 || step_index > length(steps))
+		return null
+	var/step_type = steps[step_index]
+	if(ispath(step_type, /datum/surgery_step))
+		return new step_type
 
 /datum/surgery/proc/get_surgery_next_step()
-	if(status < steps.len)
-		var/step_type = steps[status + 1]
-		return new step_type
-	else
-		return null
+	return get_surgery_step(status + 1)
 
 /// user - хирург, если последний шаг удался; лечебная операция платит медицине.
 /datum/surgery/proc/complete(mob/user)

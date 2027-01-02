@@ -727,6 +727,7 @@ GLOBAL_LIST_EMPTY(species_datums)
 	H.vocal_pitch_range = BARK_VARIANCE_RAND
 
 	SEND_SIGNAL(H, COMSIG_HUMAN_ON_RANDOMIZE)
+	SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
 
 	H.update_body(TRUE)
 	H.update_hair()

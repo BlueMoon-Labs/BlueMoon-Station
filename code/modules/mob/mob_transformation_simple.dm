@@ -8,13 +8,16 @@
 		to_chat(usr, "<span class='danger'>Cannot convert players who have not entered yet.</span>")
 		return
 
+	var/datum/mind/person = mind
 	if(!new_type)
 		new_type = tgui_input_text(usr, "Путь типа моба:", "Тип моба", trim_input = FALSE)
 
 	if(istext(new_type))
 		new_type = text2path(new_type)
 
-	if(!ispath(new_type) )
+	if(QDELETED(src) || mob_transforming || mind != person)
+		return
+	if(!ispath(new_type, /mob))
 		to_chat(usr, "Invalid type path (new_type = [new_type]) in change_mob_type(). Contact a coder.")
 		return
 
@@ -52,18 +55,23 @@
 	if(has_dna() && M.has_dna())
 		var/mob/living/carbon/C = src
 		var/mob/living/carbon/D = M
-		C.dna.transfer_identity(D)
+		if(!C.dna.transfer_identity(D))
+			if(!QDELETED(D) && !D.mind && !D.key && !D.client)
+				qdel(D)
+			return
 		D.updateappearance(mutcolor_update=1, mutations_overlay_update=1)
 	else if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		client?.prefs.copy_to(H)
 		H.dna.update_dna_identity()
 
-	if(mind && isliving(M))
-		mind.transfer_to(M, 1) // second argument to force key move to new mob
-	else
-		transfer_ckey(M)
+	if(!try_transformation_transfer(M, isliving(M), force_key_move = TRUE))
+		return
 
-	if(delete_old_mob)
-		QDEL_IN(src, 1)
+	if(delete_old_mob && !QDELETED(src))
+		addtimer(CALLBACK(src, PROC_REF(discard_replaced_mob), isliving(M) ? null : person), 1)
 	return M
+
+/mob/proc/discard_replaced_mob(datum/mind/previous)
+	if(!QDELETED(src) && !key && !client && mind == previous)
+		qdel(src)

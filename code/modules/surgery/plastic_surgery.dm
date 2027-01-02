@@ -33,10 +33,12 @@
 			for(var/_i in 1 to 9)
 				names += "Subject [target.gender == MALE ? "i" : "o"]-[pick("a", "b", "c", "d", "e")]-[rand(10000, 99999)]"
 			names += target.dna.species.random_name(target.gender, TRUE) //give one normal name in case they want to do regular plastic surgery
-		var/chosen_name = tgui_input_list(user, "Выберите новое имя.", "Пластическая хирургия", names)
-		if(!chosen_name)
-			return
+		var/expected_status = surgery.status
 		var/oldname = target.real_name
+		var/datum/dna/original_dna = target.dna
+		var/chosen_name = tgui_input_list(user, "Выберите новое имя.", "Пластическая хирургия", names)
+		if(!(chosen_name in names) || !can_resume(user, target, target_zone, tool, surgery, expected_status) || target.real_name != oldname || target.dna != original_dna)
+			return FALSE
 		target.real_name = chosen_name
 		var/newname = target.real_name	//something about how the code handles names required that I use this instead of target.real_name
 		display_results(user, target, "<span class='notice'>You alter [oldname]'s appearance completely, [target.ru_who()] is now [newname].</span>",

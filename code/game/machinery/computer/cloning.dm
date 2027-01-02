@@ -439,8 +439,7 @@
 		dna.delete_species = FALSE
 		R.fields["mrace"] = dna.species
 	else
-		var/datum/species/rando_race = pick(GLOB.roundstart_races)
-		R.fields["mrace"] = rando_race.type
+		R.fields["mrace"] = new_roundstart_species()
 
 	R.fields["ckey"] = mob_occupant.ckey
 	R.fields["name"] = mob_occupant.real_name
@@ -448,10 +447,10 @@
 	R.fields["nameless"] = dna.nameless
 	R.fields["UE"] = dna.unique_enzymes
 	R.fields["UI"] = dna.uni_identity
-	R.fields["SE"] = dna.mutation_index
+	R.fields["SE"] = dna.mutation_index?.Copy()
 	R.fields["blood_type"] = dna.blood_type
-	R.fields["features"] = dna.features
-	R.fields["factions"] = mob_occupant.faction
+	R.fields["features"] = dna.features?.Copy()
+	R.fields["factions"] = mob_occupant.copy_permanent_factions()
 	R.fields["quirks"] = list()
 	for(var/V in mob_occupant.roundstart_quirks)
 		var/datum/quirk/T = V
@@ -501,8 +500,7 @@
 	if(dna.species)
 		clone_species = dna.species
 	else
-		var/datum/species/rando_race = pick(GLOB.roundstart_races)
-		clone_species = rando_race.type
+		clone_species = new_roundstart_species()
 
 	var/obj/machinery/clonepod/pod = GetAvailablePod()
 	//Can't clone without someone to clone.  Or a pod.  Or if the pod is busy. Or full of gibs.
@@ -516,9 +514,13 @@
 		SetCloningMessage("Цикл клонирования уже в процессе.","info")
 		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
 	else
-		pod.growclone(null, mob_occupant.real_name, dna.uni_identity, dna.mutation_index, null, dna.blood_type, clone_species, dna.features, mob_occupant.faction, unique_enzymes = dna.unique_enzymes, nameless = dna.nameless)
-		SetCloningMessage("[mob_occupant.real_name] => данные клонирования отправлена к капсуле.","success")
-		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, 0)
+		var/subject = mob_occupant.real_name
+		if(!pod.growclone(null, subject, dna.uni_identity, dna.mutation_index, null, dna.blood_type, clone_species, dna.features, mob_occupant.copy_permanent_factions(), unique_enzymes = dna.unique_enzymes, nameless = dna.nameless))
+			SetCloningMessage("Капсула отклонила данные клонирования.", "danger")
+			playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+			return
+		SetCloningMessage("Данные клонирования [subject] отправлены в капсулу.", "success")
+		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/can_scan(datum/dna/dna, mob/living/mob_occupant, experimental = FALSE, datum/bank_account/account)
 	var/error_message = ""
@@ -532,7 +534,7 @@
 	else if(HAS_TRAIT(mob_occupant, TRAIT_ROBOTIC_ORGANISM))
 		error_message = "ОШИБКА. Поместите живого пациента."
 	// BLUEMOON ADD END
-	else if((HAS_TRAIT(mob_occupant, TRAIT_NOCLONE)) && (src.scanner.scan_level < 2))
+	else if(HAS_TRAIT(mob_occupant, TRAIT_NOCLONE) && (!scanner || scanner.scan_level < 2))
 		error_message = "Субъект не содержит материала, нужного для создания функционального клона."
 		error_sound = 'sound/machines/terminal_alert.ogg'
 	else if(!experimental)

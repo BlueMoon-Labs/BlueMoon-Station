@@ -22,7 +22,7 @@
 	icon_state = "multitool_yellow"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ADDITIONAL
 
-/datum/surgery/robot_purge_reagents/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/robot_purge_reagents/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return

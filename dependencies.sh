@@ -5,8 +5,8 @@
 
 # byond version
 export BYOND_MAJOR=516
-export BYOND_MINOR=1693
-export BYOND_LINUX_SHA256=29923ebc88029666d30eda1f8b09eb1ee25b0734aa958b1c0a96c78444772cb9
+export BYOND_MINOR=1694
+export BYOND_LINUX_SHA256=e2bf06aaa040decfa74fa777611cda94557c5b357ecbe37fb90a00c1ff19bf67
 
 #rust_g git tag
 export RUST_G_VERSION=7.1.0

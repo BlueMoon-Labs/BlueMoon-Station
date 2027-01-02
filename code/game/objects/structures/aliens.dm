@@ -345,7 +345,7 @@ GLOBAL_VAR_INIT(alien_weeds_revision, 0)
 	. = ..()
 	if(.)
 		return
-	if(user.getorgan(/obj/item/organ/alien/plasmavessel))
+	if(SEND_SIGNAL(user, COMSIG_LIVING_XENO_CAPABILITIES) & XENO_OPEN_EGGS)
 		switch(status)
 			if(BURST)
 				to_chat(user, "<span class='notice'>You clear the hatched egg.</span>")

@@ -57,7 +57,7 @@
 	TEST_ASSERT_NULL(dummy.implants, "разброс содержимого не должен заводить список имплантов на пустом месте")
 
 	var/obj/item/implant/freedom/implant = allocate(/obj/item/implant/freedom)
-	LAZYADD(dummy.implants, implant)
+	TEST_ASSERT(implant.implant(dummy), "Не удалось установить имплант перед распылением тела.")
 	dummy.dust_spill_everything()
 
 	TEST_ASSERT_EQUAL(LAZYLEN(dummy.implants), 0, "имплант обязан быть снят со списка")

@@ -42,25 +42,15 @@
 	action_icon_state = "alien_evolve_drone"
 
 /obj/effect/proc_holder/alien/evolve/fire(mob/living/carbon/alien/humanoid/user)
-	var/obj/item/organ/alien/hivenode/node = user.getorgan(/obj/item/organ/alien/hivenode)
-	if(!node) //Players are Murphy's Law. We may not expect there to ever be a living xeno with no hivenode, but they _WILL_ make it happen.
-		to_chat(user, "<span class='danger'>Without the hivemind, you can't possibly hold the responsibility of leadership!</span>")
+	if(!can_lead_hive(user))
 		return FALSE
-	if(node.recent_queen_death)
-		to_chat(user, "<span class='danger'>Your thoughts are still too scattered to take up the position of leadership.</span>")
-		return FALSE
-
 	if(!isturf(user.loc))
-		to_chat(user, "<span class='notice'>You can't evolve here!</span>")
+		to_chat(user, span_notice("Здесь эволюция невозможна!"))
 		return FALSE
-	if(!get_alien_type(/mob/living/carbon/alien/humanoid/royal, user))
-		if(istype(user, /mob/living/carbon/alien/humanoid/drone/maid) && IS_XENO_MAID_ROUND)
-			var/mob/living/carbon/alien/humanoid/royal/queen/maid/new_maid_queen = new (user.loc)
-			user.alien_evolve(new_maid_queen)
-			return TRUE
-		var/mob/living/carbon/alien/humanoid/royal/praetorian/new_xeno = new (user.loc)
-		user.alien_evolve(new_xeno)
-		return TRUE
-	else
-		to_chat(user, "<span class='notice'>We already have a living royal!</span>")
+	if(get_alien_type(/mob/living/carbon/alien/humanoid/royal, user))
+		to_chat(user, span_notice("В улье уже есть королева или преторианец!"))
 		return FALSE
+	var/caste = /mob/living/carbon/alien/humanoid/royal/praetorian
+	if(istype(user, /mob/living/carbon/alien/humanoid/drone/maid) && IS_XENO_MAID_ROUND)
+		caste = /mob/living/carbon/alien/humanoid/royal/queen/maid
+	return !!user.alien_evolve(caste, CALLBACK(src, PROC_REF(can_lead_hive), user, TRUE))

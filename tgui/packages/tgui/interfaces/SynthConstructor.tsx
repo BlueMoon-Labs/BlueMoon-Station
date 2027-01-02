@@ -35,6 +35,7 @@ type Slot = {
   id: string;
   label: string;
   occupied: BooleanLike;
+  optional: BooleanLike;
   name: string;
   type?: string;
   style?: string | null;
@@ -113,7 +114,7 @@ const HELP = [
     title: 'Как собрать синтетика',
     icon: 'clipboard-list',
     lines: [
-      'Загрузите шасси, органы и когнитивное ядро в конструктор вручную.',
+      'Загрузите шасси и обязательные модули в конструктор вручную.',
       'Заполните имя и фамилию, настройте монитор, размер, причёску и бороду.',
       'Нажмите «Собрать синтетика» - конструктор заблокируется до конца сборки.',
     ],
@@ -122,17 +123,18 @@ const HELP = [
     title: 'Когнитивное ядро',
     icon: 'brain',
     lines: [
-      'MMI с сознанием переносит игрока в нового синтетика; ядро при этом утилизируется.',
-      'Пустой позитронный мозг или отсутствие ядра создаёт оболочку, в которую может вселиться призрак.',
-      'Ядро необязательно: можно собрать синтетика и без него.',
+      'Конструктор установит загруженный позитронный мозг в торс синтетика.',
+      'Вместо позитронного мозга можно установить ММИ с живым мозгом. При извлечении мозг останется внутри ММИ.',
+      'Если позитронный мозг пуст или ядро не загружено, синтетика сможет активировать призрак.',
     ],
   },
   {
     title: 'Дополнительно',
     icon: 'cog',
     lines: [
-      'Батарея опциональна: если её загрузить, она заменит стандартную ячейку синтетика.',
-      'Импланты и кибернетические органы установятся во время сборки.',
+      'Загруженная батарея заменит стандартную. Биогенератор для переработки пищи можно установить дополнительно.',
+      'Шасси получит только загруженные руки и ноги. Для встроенного кабеля нужна левая рука.',
+      'При сборке конструктор установит совместимые импланты. Остальные останутся в лотке.',
       'Количество и качество компонентов конструктора ускоряют сборку и снижают расход материалов.',
     ],
   },
@@ -177,7 +179,7 @@ const SlotRow = (props: { slot: Slot; busy: boolean; limbStyles: string[] }) => 
   return (
     <Table.Row>
       <Table.Cell>{slot.label}</Table.Cell>
-      <Table.Cell>{slot.occupied ? slot.name : 'Не установлено'}</Table.Cell>
+      <Table.Cell>{slot.occupied ? slot.name : slot.optional ? 'Необязательно' : 'Не установлено'}</Table.Cell>
       <Table.Cell>
         {!!slot.occupied && !!slot.style_changeable && (
           <Dropdown
@@ -404,11 +406,14 @@ const ChassisTab = () => {
     <>
       <NtFrame title="Шасси и конечности" help={<NtHelpTopics topics={HELP} />}>
         {missing.length > 0 && (
-          <NoticeBox warning>Не установлены: {missing.join(', ')}. Синтетик будет собран без них.</NoticeBox>
+          <NoticeBox warning>Синтетик будет собран без следующих частей тела — {missing.join(', ')}.</NoticeBox>
         )}
         <PartTable slots={bodyparts} busy={busy} limbStyles={toArray(data.limb_styles)} />
       </NtFrame>
       <NtFrame title="Импланты" minor>
+        {implants.length > 0 && (
+          <NoticeBox info>Импланты без подходящего свободного места останутся в лотке.</NoticeBox>
+        )}
         {implants.length === 0 ? (
           <NtEmpty>Импланты не загружены. Просто приложите имплант или имплантер к конструктору.</NtEmpty>
         ) : (
@@ -442,7 +447,10 @@ const ModulesTab = () => {
     <>
       <NtFrame title="Внутренние модули" help={<NtHelpTopics topics={HELP} />}>
         <PartTable slots={organs} busy={busy} limbStyles={[]} />
-        <NoticeBox info>Источник сознания: {data.mind_source}. Без ядра синтетик станет оболочкой для призрака.</NoticeBox>
+        <NoticeBox info>
+          {data.mind_source}. В торс можно установить позитронный мозг или ММИ вместе с мозгом. Если ничего не загрузить,
+          конструктор установит пустой позитронный мозг.
+        </NoticeBox>
       </NtFrame>
       <NtFrame title="Батарея (необязательно)" minor>
         <NtLine label="Состояние" tone={data.cell_occupied ? 'good' : 'dim'}>
@@ -665,7 +673,7 @@ export const SynthConstructor = (props) => {
   const [tab, setTab] = useState<Tab>('build');
   const issues: string[] = toArray(data.issues);
   const modules: Slot[] = toArray(data.organs);
-  const missing = modules.filter((slot) => !slot.occupied).length;
+  const missing = modules.filter((slot) => !slot.optional && !slot.occupied).length;
   const tabs: NtMenuItem<Tab>[] = [
     { key: 'build', label: 'Сборка', count: issues.length },
     { key: 'chassis', label: 'Шасси' },

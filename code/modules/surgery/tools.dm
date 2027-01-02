@@ -500,17 +500,21 @@
 	I.forceMove(src)
 	w_class = I.w_class
 
-/obj/item/organ_storage/attack_self(mob/user)
-	if(contents.len)
-		var/obj/item/I = contents[1]
-		user.visible_message("[user] dumps [I] from [src].", span_notice("You dump [I] from [src]."))
+/obj/item/organ_storage/Exited(atom/movable/gone, atom/newLoc)
+	. = ..()
+	if(!length(contents))
 		cut_overlays()
-		I.forceMove(get_turf(src))
-		icon_state = "evidenceobj"
-		desc = "A container for holding body parts."
-	else
-		to_chat(user, "[src] is empty.")
-	return
+		icon_state = initial(icon_state)
+		desc = initial(desc)
+		w_class = initial(w_class)
+
+/obj/item/organ_storage/attack_self(mob/user)
+	if(!length(contents))
+		to_chat(user, span_notice("В [src] ничего нет."))
+		return
+	var/obj/item/part = contents[1]
+	user.visible_message("[user] достаёт [part] из [src].", span_notice("Вы достаёте [part] из [src]."))
+	part.forceMove(get_turf(src))
 
 /obj/item/surgical_processor //allows medical cyborgs to scan and initiate advanced surgeries
 	name = "\improper Surgical Processor"

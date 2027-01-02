@@ -6,9 +6,6 @@
 
 	mutant_bodyparts = list("mcolor" = "FFFFFF", "mcolor2" = "FFFFFF","mcolor3" = "FFFFFF","mam_tail" = "Cat", "mam_ears" = "Cat", "deco_wings" = "None", "mam_body_markings" = list())
 
-	mutanttongue = /obj/item/organ/tongue/feline
-	mutantears = /obj/item/organ/ears/cat
-	mutanttail = /obj/item/organ/tail/cat
 
 	liked_food = JUNKFOOD | MEAT | SEAFOOD
 	disliked_food = GROSS | RAW
@@ -20,53 +17,42 @@
 	family_heirlooms = list(/obj/item/toy/cattoy)
 	species_language_holder = /datum/language_holder/felinid
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/cat),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/feline),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+				ORGAN_SLOT_TAIL = new /datum/organ_socket/organ(/obj/item/organ/tail/cat),
+			),
+		),
+	)
 /datum/species/human/felinid/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	if(ishuman(C))
-		var/mob/living/carbon/human/H = C
-		if(!pref_load)			//Hah! They got forcefully purrbation'd. Force default felinid parts on them if they have no mutant parts in those areas!
-			if(H.dna.features["mam_tail"] == "None")
-				H.dna.features["mam_tail"] = "Cat"
-			if(H.dna.features["mam_ears"] == "None")
-				H.dna.features["mam_ears"] = "Cat"
-		if(H.dna.features["mam_ears"] == "Cat")
-			var/obj/item/organ/ears/cat/ears = new
-			ears.Insert(H, drop_if_replaced = FALSE)
+		if(!pref_load)
+			if(C.dna.features["mam_tail"] == "None")
+				C.dna.features["mam_tail"] = "Cat"
+			if(C.dna.features["mam_ears"] == "None")
+				C.dna.features["mam_ears"] = "Cat"
+		// Конкретный набор определяем до общей выдачи, включая повторное применение того же экземпляра.
+		set_organ_socket(ORGAN_SLOT_EARS, new /datum/organ_socket/organ(C.dna.features["mam_ears"] == "Cat" ? /obj/item/organ/ears/cat : /obj/item/organ/ears))
+		if(C.dna.features["mam_tail"] == "Cat")
+			set_organ_socket(ORGAN_SLOT_TAIL, new /datum/organ_socket/organ(/obj/item/organ/tail/cat))
 		else
-			mutantears = /obj/item/organ/ears
-		if(H.dna.features["mam_tail"] == "Cat")
-			var/obj/item/organ/tail/cat/tail = new
-			tail.Insert(H, drop_if_replaced = FALSE)
-		else
-			mutanttail = null
+			set_organ_socket(ORGAN_SLOT_TAIL, null)
 	return ..()
-
-/datum/species/human/felinid/on_species_loss(mob/living/carbon/H, datum/species/new_species, pref_load)
-	var/obj/item/organ/ears/cat/ears = H.getorgan(/obj/item/organ/ears/cat)
-	var/obj/item/organ/tail/cat/tail = H.getorgan(/obj/item/organ/tail/cat)
-
-	if(ears && !istype(new_species, src.type))
-		var/obj/item/organ/ears/NE
-		if(new_species && new_species.mutantears)
-			// Roundstart cat ears override new_species.mutantears, reset it here.
-			new_species.mutantears = initial(new_species.mutantears)
-			if(new_species.mutantears)
-				NE = new new_species.mutantears
-		if(!NE)
-			// Go with default ears
-			NE = new /obj/item/organ/ears
-		NE.Insert(H, drop_if_replaced = FALSE)
-
-	if(tail && !istype(new_species, src.type))
-		var/obj/item/organ/tail/NT
-		if(new_species && new_species.mutanttail)
-			// Roundstart cat tail overrides new_species.mutanttail, reset it here.
-			new_species.mutanttail = initial(new_species.mutanttail)
-			if(new_species.mutanttail)
-				NT = new new_species.mutanttail
-		if(NT)
-			NT.Insert(H, drop_if_replaced = FALSE)
-		else
-			tail.Remove()
 
 /proc/mass_purrbation()
 	for(var/M in GLOB.mob_list)

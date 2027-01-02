@@ -1,5 +1,5 @@
-/datum/element/photosynthesis
-	element_flags = ELEMENT_BESPOKE|ELEMENT_DETACH
+/datum/element/stackable/photosynthesis
+	element_flags = ELEMENT_BESPOKE | ELEMENT_DETACH
 	id_arg_index = 2
 	///how much brute damage (or integrity, for objects) is healed (taken if positive) at maximum luminosity. (if lum_minus were 0)
 	var/light_bruteheal = -1
@@ -17,13 +17,13 @@
 	var/bonus_lum = 0.2
 	///the maximum lum count under which the target damage is inversely adjusted.
 	var/malus_lum = 0
-	///List of atoms this element is attached to. Doubles as a multiplier if the same element is attached multiple times to a target multiple times.
-	var/list/attached_atoms
 
-/datum/element/photosynthesis/Attach(datum/target, brute = -1, burn = -1, tox = -1, oxy = -1, nutri = 4, minus = 0.2, bonus = 0.3, malus = -0.1)
-	. = ..()
-	if(. == ELEMENT_INCOMPATIBLE || !(isliving(target) || (isobj(target) && light_bruteheal)))
+/datum/element/stackable/photosynthesis/Attach(datum/target, brute = -1, burn = -1, tox = -1, oxy = -1, nutri = 4, minus = 0.2, bonus = 0.3, malus = -0.1)
+	if(!(isliving(target) || (isobj(target) && brute)))
 		return ELEMENT_INCOMPATIBLE
+	. = ..()
+	if(. == ELEMENT_INCOMPATIBLE || QDELETED(target))
+		return
 	light_bruteheal = brute
 	light_burnheal = burn
 	light_toxheal = tox
@@ -33,24 +33,17 @@
 	bonus_lum = bonus
 	malus_lum = malus
 
-	if(!attached_atoms)
-		attached_atoms = list()
+	if(length(attached_atoms) == 1 && attached_atoms[target] == 1)
 		START_PROCESSING(SSobj, src)
-	attached_atoms[target]++
 
-/datum/element/photosynthesis/Detach(datum/target)
-	if(attached_atoms && LAZYLEN(attached_atoms))
-		attached_atoms[target]--
-		if(!attached_atoms[target])
-			attached_atoms -= target
-			if(!length(attached_atoms))
-				STOP_PROCESSING(SSobj, src)
-				attached_atoms = null
-	return ..()
+/datum/element/stackable/photosynthesis/Detach(datum/target)
+	. = ..()
+	if(!length(attached_atoms))
+		STOP_PROCESSING(SSobj, src)
 
-/datum/element/photosynthesis/process()
+/datum/element/stackable/photosynthesis/process()
 	for(var/atom/movable/AM as anything in attached_atoms)
-		if(isnull(AM))
+		if(QDELETED(AM) || !LAZYACCESS(attached_atoms, AM))
 			continue
 		var/light_amount = 0 //how much light there is in the place, affects receiving nutrition and healing
 		if(isturf(AM.loc)) //else, there's considered to be no light

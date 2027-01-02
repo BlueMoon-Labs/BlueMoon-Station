@@ -24,16 +24,24 @@
 	. = ..()
 	if(!. || !restricted_species)
 		return .
-	if(!user.client || !user.client.prefs)
+	if(!user?.client?.prefs)
 		return .
-	var/datum/species/user_species = user.client.prefs.pref_species
-	if(!user_species)
-		return .
-	if(!species_is_allowed(user_species))
+	var/datum/preferences/prefs = user.client.prefs
+	var/datum/species/conflict = incompatible_species(prefs)
+	if(QDELETED(src) || QDELETED(user) || user.client?.prefs != prefs)
+		return FALSE
+	if(conflict)
 		if(!silent)
-			to_chat(user, span_warning("Этот гост-роль разрешает только расу: [restricted_species]. Ваша текущая раса: [initial(user_species.name)]."))
+			to_chat(user, span_warning("Для этой гостевой роли разрешён только вид [restricted_species]. При входе у вас будет вид [initial(conflict.name)]."))
 		return FALSE
 	return TRUE
+
+// Сравниваем с ограничением роли тот вид, который получит тело при загрузке персонажа.
+/obj/effect/mob_spawn/human/black_mesa/proc/incompatible_species(datum/preferences/prefs)
+	if(!restricted_species)
+		return null
+	var/datum/species/body_species = prefs.resolve_roundstart_species()
+	return species_is_allowed(body_species) ? null : body_species
 
 // Раса допускается, если совпадает id вида или его категория (SPECIES_CATEGORY_BASIC = "human",
 // поэтому дварфы и прочие человекоподобные раунтстарт-виды тоже проходят).
@@ -42,14 +50,16 @@
 		return FALSE
 	return initial(S.id) == restricted_species || S.species_category == restricted_species
 
-// Общие проверки допуска из /obj/effect/mob_spawn/attack_ghost. Ветка
-// случайного персонажа обходит allow_spawn (там стоит проверка расы),
-// но раунд, ghost_usable, джоббан и право повторного входа - нет.
-/obj/effect/mob_spawn/human/black_mesa/proc/ghost_role_allowed(mob/user)
-	if(!SSticker.HasRoundStarted() || !loc || !ghost_usable)
+// При согласии на смену вида проверяем остальные условия входа как в обычной гостевой роли.
+/obj/effect/mob_spawn/human/black_mesa/proc/ghost_role_allowed(mob/user, datum/preferences/prefs, selected_slot, datum/species/selected_species)
+	if(QDELETED(src) || QDELETED(user) || !user.client || !SSticker.HasRoundStarted() || !loc || !ghost_usable)
 		return FALSE
 	if(jobban_isbanned(user, banType))
-		to_chat(user, "<span class='warning'>You are jobanned!</span>")
+		to_chat(user, span_warning("Вам запрещён вход за эту роль."))
+		return FALSE
+	if(QDELETED(src) || QDELETED(user) || !loc || !ghost_usable || user.client?.prefs != prefs)
+		return FALSE
+	if(prefs.default_slot != selected_slot || prefs.pref_species != selected_species)
 		return FALSE
 	if(isobserver(user) && !skip_reentry_check)
 		var/mob/dead/observer/O = user
@@ -60,34 +70,30 @@
 /obj/effect/mob_spawn/human/black_mesa/attack_ghost(mob/user, latejoinercalling)
 	if(!user || !user.client || !user.client.prefs || !restricted_species)
 		return ..()
-	var/datum/species/user_species = user.client.prefs.pref_species
-	if(!user_species)
-		return ..()
-	if(!species_is_allowed(user_species))
-		if(!ghost_role_allowed(user))
-			return
-		var/warning = tgui_alert(user, "Этот гост-роль разрешает только расу: [restricted_species]. Ваша текущая раса: [initial(user_species.name)].\n\nВы хотите зайти за своего персонажа в облике расы [restricted_species]?", "Ограничение расы", list("Да", "Нет"))
-		if(warning != "Да")
-			return
-		if(!uses)
-			to_chat(user, "<span class='warning'>This spawner is out of charges!</span>")
-			return
-		if(QDELETED(src) || QDELETED(user))
-			return
-		if(latejoinercalling)
-			var/mob/dead/new_player/NP = user
-			if(istype(NP))
-				NP.close_spawn_windows()
-				NP.stop_sound_channel(CHANNEL_LOBBYMUSIC)
-		log_game("[key_name(user)] становится [name]!")
-		// Спавним ИХ персонажа (load_character = TRUE): иначе create_dna()
-		// оставляет случайный раундстарт-вид, а не его облик. Если вид из
-		// префов не проходит restricted_species - в human переведёт
-		// special_post_appearance ниже.
-		create(ckey = user.ckey, load_character = TRUE)
+	var/datum/preferences/prefs = user.client.prefs
+	var/selected_slot = prefs.default_slot
+	var/datum/species/selected_species = prefs.pref_species
+	var/datum/species/conflict = incompatible_species(prefs)
+	if(QDELETED(src) || QDELETED(user) || user.client?.prefs != prefs)
 		return
-	// Если раса совпадает - просто вызываем родительский метод без изменений (позволяет загрузить своего персонажа)
-	return ..()
+	if(!conflict)
+		return ..()
+	if(!ghost_role_allowed(user, prefs, selected_slot, selected_species))
+		return
+	var/warning = tgui_alert(user, "Вид [initial(conflict.name)] не подходит для этой гостевой роли. Войти за своего персонажа в облике [restricted_species]?", "Ограничение расы", list("Да", "Нет"))
+	if(warning != "Да" || !ghost_role_allowed(user, prefs, selected_slot, selected_species))
+		return
+	if(!uses)
+		to_chat(user, span_warning("За эту роль больше нельзя войти."))
+		return
+	if(latejoinercalling)
+		var/mob/dead/new_player/NP = user
+		if(istype(NP))
+			NP.close_spawn_windows()
+			NP.stop_sound_channel(CHANNEL_LOBBYMUSIC)
+	log_game("[key_name(user)] становится [name]!")
+	// Загружаем выбранного персонажа. Ограничение роли применяется к телу после загрузки.
+	create(ckey = user.ckey, load_character = TRUE)
 
 /obj/effect/mob_spawn/human/black_mesa/special(mob/living/carbon/human/spawned_human)
 	. = ..()
@@ -96,11 +102,7 @@
 	spawned_human.grant_language(/datum/language/modular_sand/solcommon, source = LANGUAGE_MIND)
 	spawned_human.remove_language(/datum/language/common)
 
-// Все обитатели Чёрной Мезы - люди. Моб спавнится со случайным раундстарт-видом
-// (create_dna берёт pick(GLOB.roundstart_races)), а load_client_appearance при
-// load_character возвращает вид из префов игрока - оба случая могут дать
-// не-human расу с хвостом/крыльями. Переводим в человеческий облик после
-// загрузки префов и квирков, но только если вид не проходит restricted_species.
+// После загрузки внешности и квирков проверяем фактическое тело, в том числе у случайного персонажа.
 /obj/effect/mob_spawn/human/black_mesa/special_post_appearance(mob/H)
 	if(ishuman(H) && restricted_species)
 		var/mob/living/carbon/human/Human = H

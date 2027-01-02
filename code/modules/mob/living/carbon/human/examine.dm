@@ -231,8 +231,8 @@
 			else
 				body_lines += span_deadsay("[t_on] ни на что не реагирует; нет никаких признаков жизни...")
 
-	if(get_bodypart(BODY_ZONE_HEAD) && !getorgan(/obj/item/organ/brain))
-		body_lines += "<span class='deadsay'>Похоже, что у [t_nego] нет мозга...</span>\n"
+	if(!get_anatomy_item(ORGAN_SLOT_BRAIN) && brain_in_head() && get_bodypart(BODY_ZONE_HEAD))
+		body_lines += span_deadsay("Похоже, что у [t_nego] отсутствует [html_encode(get_brain_name(include_missing = TRUE))]...\n")
 
 	var/list/msg = list()
 
@@ -399,36 +399,14 @@ BLUEMOON - mechanical_erp_verbs_examine - REMOVAL END*/
 	if(nutrition < NUTRITION_LEVEL_STARVING - 50)
 		msg += "[t_on] выглядит смертельно истощённо.\n"
 	else if(nutrition >= NUTRITION_LEVEL_FAT)
-		if(!HAS_TRAIT(src, TRAIT_SUCCUBUS) || !HAS_TRAIT(src, TRAIT_INCUBUS))	//Imagine getting fat from hot load - Gardelin0
+		if(!(SEND_SIGNAL(src, COMSIG_CARBON_NUTRITION_RULES) & NUTRITION_HIDE_FULLNESS))
 			if(user.nutrition < NUTRITION_LEVEL_STARVING - 50)
 				msg += "[t_on] выглядит довольно толстенько, словно какой-то поросёнок. Очень вкусный поросёнок.\n"
 			else
 				msg += "[t_on] выглядит довольно плотно.\n"
 
-	if(isrobotic(src))
-		msg += "Техническая панель батареи [battery_panel_open ? span_warning("открыта") : "закрыта"].\n"
-		if(synth_radio)
-			msg += "Техническая панель связи на голове [synth_head_panel_open ? span_warning("открыта") : "закрыта"].\n"
-		if(battery_panel_open)
-			if(synth_battery)
-				msg += span_info("Батарея: [synth_battery.name], [round(synth_battery.percent())]% заряда.\n")
-			else
-				msg += span_danger("Батарея не установлена!\n")
-		if(synth_head_panel_open && synth_radio)
-			if(length(synth_radio.keyslots))
-				var/list/key_names = list()
-				for(var/obj/item/encryptionkey/K in synth_radio.keyslots)
-					var/list/tokens = list()
-					for(var/ch in K.channels)
-						var/token = GLOB.channel_tokens[ch]
-						if(token)
-							tokens += token
-					if(K.translate_binary && GLOB.channel_tokens[MODE_BINARY])
-						tokens += GLOB.channel_tokens[MODE_BINARY]
-					key_names += "[K.name][length(tokens) ? " ([tokens.Join(", ")])" : ""]"
-				msg += span_info("Ключи шифрования ([length(synth_radio.keyslots)]): [key_names.Join(", ")].\n")
-			else
-				msg += span_info("Ключи шифрования не установлены.\n")
+	if(SEND_SIGNAL(src, COMSIG_LIVING_POWER_CAPABILITIES) & POWER_CAP_SOCKET)
+		SEND_SIGNAL(src, COMSIG_CARBON_EXAMINE_PANELS, msg)
 
 	switch(disgust)
 		if(DISGUST_LEVEL_GROSS to DISGUST_LEVEL_VERYGROSS)	//Не он отвратительный, а ему отвратительно.
@@ -587,7 +565,7 @@ BLUEMOON - mechanical_erp_verbs_examine - REMOVAL END*/
 			if(CONSCIOUS)
 				if(HAS_TRAIT(src, TRAIT_DUMB) && !HAS_TRAIT(src, TRAIT_ROBOTIC_ORGANISM)) // BLUEMOON EDIT - добавлена проверка на роботов
 					msg += "[t_on] имеет глупое выражение лица.\n"
-		if(getorgan(/obj/item/organ/brain))
+		if(has_vital_organs())
 			if(ai_controller?.ai_status == AI_STATUS_ON)
 				msg += "<span class='deadsay'>[t_on] выглядит не очень разумно.</span>\n"
 			if(!key)

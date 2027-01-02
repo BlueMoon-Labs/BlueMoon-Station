@@ -21,16 +21,58 @@
 		return FALSE
 	return ..()
 
+// Содержимое полости находится в теле, а после отделения остаётся в самой части.
+/obj/item/bodypart/chest/proc/bind_cavity_item(obj/item/item)
+	if(cavity_item || QDELETED(item) || item.loc != (owner || src) || (item.item_flags & IN_INVENTORY))
+		return FALSE
+	cavity_item = item
+	RegisterSignal(item, list(COMSIG_MOVABLE_MOVED, COMSIG_ITEM_EQUIPPED, COMSIG_PARENT_QDELETING), PROC_REF(release_cavity_item))
+	return TRUE
+
+/obj/item/bodypart/chest/proc/release_cavity_item(obj/item/item)
+	SIGNAL_HANDLER
+	if(item != cavity_item || !item)
+		return
+	UnregisterSignal(item, list(COMSIG_MOVABLE_MOVED, COMSIG_ITEM_EQUIPPED, COMSIG_PARENT_QDELETING))
+	cavity_item = null
+
+/obj/item/bodypart/chest/proc/transfer_cavity_item(mob/living/carbon/destination)
+	var/obj/item/item = cavity_item
+	if(QDELETED(item) || QDELETED(owner) || item.loc != owner || QDELETED(destination))
+		return
+	var/obj/item/bodypart/chest/target = destination.limbs_by_id?[limb_slot_id]
+	var/atom/fallback = destination.drop_location() || owner.drop_location()
+	release_cavity_item(item)
+	if(!istype(target) || target.cavity_item)
+		item.forceMove(fallback)
+		return
+	item.forceMove(destination)
+	if(QDELETED(item) || item.loc != destination || (item.item_flags & IN_INVENTORY))
+		return
+	if(!QDELETED(target) && target.owner == destination && (target.cavity_item == item || target.bind_cavity_item(item)))
+		return
+	item.forceMove(fallback)
+
 /obj/item/bodypart/chest/Destroy()
-	if(cavity_item)
-		qdel(cavity_item)
+	var/obj/item/item = cavity_item
+	if(item)
+		release_cavity_item(item)
+		if(item.loc == (owner || src))
+			qdel(item)
 	return ..()
 
 /obj/item/bodypart/chest/drop_organs(mob/user)
 	if(cavity_item)
-		cavity_item.forceMove(user.loc)
-		cavity_item = null
+		cavity_item.forceMove(user.drop_location())
+	return ..()
+
+/obj/item/bodypart/chest/on_limb_attached(mob/living/carbon/body, special)
 	..()
+	var/obj/item/item = cavity_item
+	if(!QDELETED(item) && item.loc == src)
+		item.forceMove(body)
+		if(!QDELETED(src) && !QDELETED(item) && item.loc == body && !bind_cavity_item(item) && !(item.item_flags & IN_INVENTORY))
+			item.forceMove(body.drop_location())
 
 /obj/item/bodypart/chest/monkey
 	icon = 'icons/mob/animal_parts.dmi'
@@ -72,6 +114,7 @@
 	disable_threshold = 75
 	max_stamina_damage = 50
 	body_zone = BODY_ZONE_L_ARM
+	module_sockets = list(LIMB_SOCKET_AUGMENT = /obj/item/organ/cyberimp/arm)
 	body_part = ARM_LEFT
 	as_mob_layer = ARMS_PART_LAYER
 	aux_icons = list(BODY_ZONE_PRECISE_L_HAND = HANDS_PART_LAYER, "l_hand_behind" = BODY_BEHIND_LAYER)
@@ -140,6 +183,7 @@
 	max_damage = 50
 	disable_threshold = 75
 	body_zone = BODY_ZONE_R_ARM
+	module_sockets = list(LIMB_SOCKET_AUGMENT = /obj/item/organ/cyberimp/arm)
 	body_part = ARM_RIGHT
 	as_mob_layer = ARMS_PART_LAYER
 	aux_icons = list(BODY_ZONE_PRECISE_R_HAND = HANDS_PART_LAYER, "r_hand_behind" = BODY_BEHIND_LAYER)
@@ -209,6 +253,7 @@
 	max_damage = 50
 	disable_threshold = 75
 	body_zone = BODY_ZONE_L_LEG
+	module_sockets = list(LIMB_SOCKET_AUGMENT = /obj/item/organ/cyberimp/leg)
 	body_part = LEG_LEFT
 	as_mob_layer = LEGS_FRONT_PART_LAYER
 	behind_mob_layer = LEGS_PART_LAYER
@@ -239,6 +284,7 @@
 /obj/item/bodypart/l_leg/digitigrade
 	name = "left digitigrade leg"
 	use_digitigrade = FULL_DIGITIGRADE
+	digitigrade_type = "digitigrade"
 
 /obj/item/bodypart/l_leg/monkey
 	icon = 'icons/mob/animal_parts.dmi'
@@ -274,6 +320,7 @@
 	attack_verb = list("kicked", "stomped")
 	max_damage = 50
 	body_zone = BODY_ZONE_R_LEG
+	module_sockets = list(LIMB_SOCKET_AUGMENT = /obj/item/organ/cyberimp/leg)
 	body_part = LEG_RIGHT
 	as_mob_layer = LEGS_FRONT_PART_LAYER
 	behind_mob_layer = LEGS_PART_LAYER
@@ -304,6 +351,7 @@
 /obj/item/bodypart/r_leg/digitigrade
 	name = "right digitigrade leg"
 	use_digitigrade = FULL_DIGITIGRADE
+	digitigrade_type = "digitigrade"
 
 /obj/item/bodypart/r_leg/monkey
 	icon = 'icons/mob/animal_parts.dmi'

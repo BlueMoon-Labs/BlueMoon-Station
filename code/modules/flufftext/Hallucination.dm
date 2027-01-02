@@ -46,9 +46,62 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 
 	next_hallucination = world.time + rand(100, 600)
 
-/mob/living/carbon/proc/set_screwyhud(hud_type)
-	hal_screwyhud = hud_type
-	update_health_hud()
+// Эффекты перекрывают друг друга по времени применения. Снятие возвращает предыдущий активный эффект.
+/mob/living/carbon/proc/set_screwyhud(hud_type, datum/source)
+	if(QDELETED(src))
+		return
+	var/datum/component/sourced_effect/health_display/display = GetComponent(/datum/component/sourced_effect/health_display)
+	if(!source)
+		if(display)
+			display.original = hud_type
+		else if(hal_screwyhud != hud_type)
+			hal_screwyhud = hud_type
+			update_health_hud()
+		return
+	if(hud_type == SCREWYHUD_NONE)
+		display?.revoke(source)
+	else if(!QDELETED(source))
+		if(display)
+			display.grant(source, hud_type)
+		else
+			AddComponent(/datum/component/sourced_effect/health_display, source, hud_type)
+
+/datum/component/sourced_effect/health_display
+	var/original
+
+/datum/component/sourced_effect/health_display/Initialize(datum/source, value)
+	if(!iscarbon(parent))
+		return COMPONENT_INCOMPATIBLE
+	var/mob/living/carbon/body = parent
+	original = body.hal_screwyhud
+	return ..()
+
+/datum/component/sourced_effect/health_display/accepts_value(value)
+	return value == SCREWYHUD_HEALTHY || value == SCREWYHUD_CRIT || value == SCREWYHUD_DEAD
+
+/datum/component/sourced_effect/health_display/grant(datum/source, value)
+	var/mob/living/carbon/body = parent
+	if(grants[source] == value && body.hal_screwyhud == value && grants[length(grants)] == source)
+		return
+	if(source in grants)
+		grants -= source
+		grants[source] = value
+	else
+		..()
+	show_effect(value)
+
+/datum/component/sourced_effect/health_display/withdraw(old_value)
+	show_effect(grants[grants[length(grants)]])
+
+/datum/component/sourced_effect/health_display/UnregisterFromParent()
+	show_effect(original)
+	return ..()
+
+/datum/component/sourced_effect/health_display/proc/show_effect(value)
+	var/mob/living/carbon/body = parent
+	if(!QDELETED(body) && body.hal_screwyhud != value)
+		body.hal_screwyhud = value
+		body.update_health_hud()
 
 /datum/hallucination
 	var/natural = TRUE
@@ -98,7 +151,7 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 		owner_client = null
 
 /datum/hallucination/proc/wake_and_restore()
-	target.set_screwyhud(SCREWYHUD_NONE)
+	target.set_screwyhud(SCREWYHUD_NONE, src)
 	target.SetSleeping(0)
 
 /datum/hallucination/Destroy()
@@ -1147,10 +1200,9 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 	var/chosen_screwyhud = screwyhud_type
 	if(!chosen_screwyhud)
 		chosen_screwyhud = pick(SCREWYHUD_CRIT,SCREWYHUD_DEAD,SCREWYHUD_HEALTHY)
-	target.set_screwyhud(chosen_screwyhud)
+	target.set_screwyhud(chosen_screwyhud, src)
 	feedback_details += "Type: [target.hal_screwyhud]"
 	sleep(rand(100,250))
-	target.set_screwyhud(SCREWYHUD_NONE)
 	qdel(src)
 
 /datum/hallucination/fake_alert
@@ -1417,7 +1469,7 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 	..()
 	if(QDELETED(src)) // Родитель отменил галлюцинацию: показывать её некому
 		return
-	target.set_screwyhud(SCREWYHUD_DEAD)
+	target.set_screwyhud(SCREWYHUD_DEAD, src)
 	target.Knockdown(300)
 	target.silent += 10
 	if(!(target.client?.prefs.toggles & DISABLE_DEATHRATTLE))
@@ -1439,7 +1491,10 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 			to_chat(target, hallucination_deadchat_say(fakemob, pick("rip","why did i just drop dead?","hey [target.first_name()]","git gud","you too?","is the AI rogue?",\
 			 "i[prob(50)?" fucking":""] hate [pick("blood cult", "clock cult", "revenants", "this round","this","myself","admins","you")]")), avoid_highlighting = fakemob == target)
 	sleep(rand(70,90))
-	target.set_screwyhud(SCREWYHUD_NONE)
+	if(QDELETED(src) || QDELETED(target))
+		qdel(src)
+		return
+	target.set_screwyhud(SCREWYHUD_NONE, src)
 	target.SetKnockdown(0)
 	target.silent = FALSE
 	qdel(src)

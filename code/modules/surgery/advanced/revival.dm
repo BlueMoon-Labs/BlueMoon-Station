@@ -10,23 +10,20 @@
 				/datum/surgery_step/close)
 
 	target_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
-	possible_locs = list(BODY_ZONE_HEAD)
+	target_organ_slot = ORGAN_SLOT_BRAIN
 	requires_bodypart_type = 0
 	icon = 'icons/obj/defibrillators.dmi'
 	icon_state = "defibpaddles0"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_EMERGENCY
 
-/datum/surgery/advanced/revival/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/advanced/revival/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	if(target.stat != DEAD)
 		return FALSE
 	if(!target.can_be_medically_revived())
 		return FALSE
-	var/obj/item/organ/brain/B = target.getorganslot(ORGAN_SLOT_BRAIN)
-	if(!B)
-		return FALSE
-	return TRUE
+	return !!target.get_anatomy_item(ORGAN_SLOT_BRAIN)
 
 /datum/surgery_step/revive
 	name = "Провести Электрическую Стимуляцию Мозга"
@@ -38,10 +35,8 @@
 /datum/surgery_step/revive/tool_check(mob/user, obj/item/tool)
 	. = TRUE
 	if(istype(tool, /obj/item/shockpaddles))
-		var/obj/item/shockpaddles/S = tool
-		if((S.req_defib && !S.defib.powered) || !S.wielded || S.cooldown || S.busy)
-			to_chat(user, "<span class='warning'>You need to wield both paddles, and [S.defib] must be powered!</span>")
-			return FALSE
+		var/obj/item/shockpaddles/paddles = tool
+		return paddles.ready_for_use(user)
 	if(istype(tool, /obj/item/melee/baton))
 		var/obj/item/melee/baton/B = tool
 		if(!B.turned_on)
@@ -68,7 +63,7 @@
 		..()
 
 /datum/surgery_step/revive/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(!target.can_be_medically_revived())
+	if(target.stat != DEAD || !target.can_be_medically_revived())
 		to_chat(user, span_warning("Мозг пациента не реагирует: медицинская реанимация невозможна."))
 		return FALSE
 	display_results(user, target, "<span class='notice'>You successfully shock [target]'s brain with [tool]...</span>",
@@ -85,9 +80,9 @@
 		else
 			target.emote("gasp")
 		target.adjustOrganLoss(ORGAN_SLOT_BRAIN, 50, 199) //MAD SCIENCE
-		for(var/obj/item/organ/O in target.internal_organs)//zap those buggers back to life!
-			if(O.organ_flags & ORGAN_FAILING)
-				O.applyOrganDamage(-5)
+		SEND_SIGNAL(target, COMSIG_CARBON_STIMULATE_ORGANS, 5)
+		if(QDELETED(target))
+			return FALSE
 		// BLUEMOON EDIT START - изменение памяти после смерти
 		target.mind?.revival_handle_memory("surgical revival")
 		// BLUEMOON EDIT END

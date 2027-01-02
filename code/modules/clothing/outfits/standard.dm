@@ -8,7 +8,7 @@
 	back = /obj/item/tank/jetpack/oxygen
 	mask = /obj/item/clothing/mask/breath
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/tournament
 	name = "tournament standard red"
@@ -95,7 +95,7 @@
 	id = /obj/item/card/id/pirate
 	r_hand = /obj/item/gun/energy/plasma/light
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/pirate/space/captain
 	head = /obj/item/clothing/head/helmet/space/pirate
@@ -469,7 +469,7 @@
 		/obj/item/organ/lungs/bioaegis/t3/antag,
 	)
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/death_commando/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	if(visualsOnly)
@@ -529,7 +529,7 @@
 		/obj/item/debug/human_spawner=1,\
 		)
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/debug/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	var/obj/item/card/id/death/W = H.wear_id

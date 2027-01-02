@@ -52,7 +52,7 @@
 	TEST_ASSERT_EQUAL(saved.brain, new_brain, "У траумы не проставлен новый мозг")
 
 	// on_life на живом владельце обязан пройти без "Cannot read null.status_traits"
-	patient.handle_brain_damage()
+	patient.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
 
 /// Дубль того же типа (квирк завёл трауму заново) возвращать нельзя.
 /datum/unit_test/self_actualization_keeps_traumas_alive/proc/restore_drops_duplicates()
@@ -77,6 +77,21 @@
 	var/list/duplicate = restore_drops_duplicates()
 	run_gc_fire_cycles(2, yield_for_gc = TRUE)
 	assert_soft_collected(duplicate)
+
+/datum/unit_test/self_actualization_brain_damage/Run()
+	var/obj/machinery/self_actualization_device/device = allocate(/obj/machinery/self_actualization_device)
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human)
+	patient.setOrganLoss(ORGAN_SLOT_BRAIN, 8)
+	TEST_ASSERT_EQUAL(device.check_organ(patient, /obj/item/organ/brain), 8, "Устройство потеряло урон обычного мозга.")
+	patient.set_species(/datum/species/ipc)
+	patient.setOrganLoss(ORGAN_SLOT_BRAIN, 0)
+	TEST_ASSERT_EQUAL(device.check_organ(patient, /obj/item/organ/brain), 0, "Устройство приняло исправное ядро IPC за пустой слот.")
+	patient.setOrganLoss(ORGAN_SLOT_BRAIN, 12.5)
+	TEST_ASSERT_EQUAL(device.check_organ(patient, /obj/item/organ/brain), 12.5, "Устройство потеряло урон позитронного мозга.")
+	var/obj/item/core = patient.remove_consciousness_carrier()
+	TEST_ASSERT_NOTNULL(core, "Не удалось извлечь ядро IPC.")
+	allocated += core
+	TEST_ASSERT_EQUAL(device.check_organ(patient, /obj/item/organ/brain), 100, "Устройство изменило штраф за отсутствующий мозг.")
 
 /// cure_trauma_type ждёт ТИП; квирки фобии и немоты отдавали ему экземпляр, поэтому
 /// istype(BT, экземпляр) всегда был FALSE - траума переживала снятие квирка, а поле

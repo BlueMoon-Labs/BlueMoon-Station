@@ -81,7 +81,7 @@
 	station_queen.death()
 	TEST_ASSERT(station_node.recent_queen_death, "Смерть королевы станции оглушает ксеноморфов станции.")
 	TEST_ASSERT(!arena_node.recent_queen_death, "Смерть королевы станции не трогает улей полигона.")
-	station_node.recent_queen_death = 0
+	SEND_SIGNAL(station_drone, COMSIG_CARBON_HIVE_RECOVERY)
 
 	program.fill_plasma(praetorian)
 	var/obj/effect/proc_holder/alien/royal/praetorian/evolve/royal_evolve = antag_training_xeno_ability(praetorian, /obj/effect/proc_holder/alien/royal/praetorian/evolve)

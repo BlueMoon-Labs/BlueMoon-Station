@@ -8,62 +8,90 @@
 	icon_state = "implantcase-0"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_FIRST
 
-//extract implant
+// Вне стандартного доступа операция доступна только при наличии съёмного модуля.
+/datum/surgery/implant_removal/can_operate_at(mob/living/patient, target_zone)
+	return ..() || (iscarbon(patient) && target_zone == check_zone(target_zone))
+
+/datum/surgery/implant_removal/can_start(mob/user, mob/living/carbon/patient, obj/item/tool, limb_id)
+	if(!..())
+		return FALSE
+	var/obj/item/bodypart/part = patient.limbs_by_id?[limb_id]
+	if(!part)
+		part = get_target_bodypart(patient, user.zone_selected)
+	if(part?.limb_slot_id == BODY_ZONE_CHEST)
+		return TRUE
+	for(var/obj/item/implant/implant as anything in patient.implants)
+		if(implant.can_extract_from(patient, part))
+			return TRUE
+	return FALSE
+
+/obj/item/implant/proc/can_extract_from(mob/living/carbon/patient, obj/item/bodypart/part)
+	if(!removable || QDELETED(src) || imp_in != patient || QDELETED(part) || part.owner != patient || !(src in patient.implants))
+		return FALSE
+	if(!limb_mount)
+		return part.limb_slot_id == BODY_ZONE_CHEST
+	return part.module_at(limb_mount.socket_id) == src
+
 /datum/surgery_step/extract_implant
 	name = "Изъять Импланты"
 	implements = list(TOOL_HEMOSTAT = 100, TOOL_CROWBAR = 65)
 	repeatable = TRUE
 	time = 64
 	success_sound = 'sound/surgery/hemostat1.ogg'
-	var/obj/item/implant/I = null
+	var/obj/item/implant/selected_implant
+	var/list/selected_anchors
 
 /datum/surgery_step/extract_implant/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/implants = list()
-	for(var/obj/item/implant/O in target.implants)
-		if(!O.removable)
-			continue
-		implants[O.name] = O
-	I = show_radial_menu(user, target, implants, require_near = TRUE, tooltips = TRUE)
-	if(I && user && target && user.Adjacent(target) && user.get_active_held_item() == tool)
-		I = implants[I]
-		if(!I)
-			return -1
-		display_results(user, target, "<span class='notice'>You begin to extract [I] from [target]'s [target_zone]...</span>",
-			"[user] begins to extract [I] from [target]'s [target_zone].",
-			"[user] begins to extract something from [target]'s [target_zone].")
-	else
-		I = null
+	selected_implant = null
+	selected_anchors = null
+	var/list/implants = list()
+	var/list/mounts = list()
+	var/list/counts = list()
+	for(var/obj/item/implant/implant as anything in target.implants)
+		if(implant.can_extract_from(target, surgery.operated_bodypart))
+			implants[avoid_assoc_duplicate_keys(implant.name, counts)] = implant
+			mounts[implant] = implant.limb_mount?.capture_anchors(target)
+	if(!length(implants))
+		to_chat(user, span_warning("Здесь нет доступных для извлечения имплантов."))
 		return -1
+	var/choice = show_radial_menu(user, target, implants, require_near = TRUE, tooltips = TRUE)
+	selected_implant = implants[choice]
+	if(QDELETED(selected_implant) || QDELETED(surgery) || !surgery_access_valid(user, target, tool, target_zone))
+		return -1
+	selected_anchors = mounts[selected_implant]
+	if(!selection_valid(user, target, target_zone, tool, surgery))
+		return -1
+	display_results(user, target, span_notice("Вы готовитесь извлечь [selected_implant] у [target]."),
+		"[user] готовится извлечь [selected_implant] у [target].", "[user] оперирует [target].")
+
+/datum/surgery_step/extract_implant/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(QDELETED(surgery) || QDELETED(selected_implant) || !selected_implant.can_extract_from(target, surgery.operated_bodypart))
+		return FALSE
+	if(!selected_anchors)
+		return !selected_implant.limb_mount
+	return selected_implant.limb_mount?.matches_anchors(target, selected_anchors)
 
 /datum/surgery_step/extract_implant/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	if(I)
-		if(I.removable)
-			display_results(user, target, "<span class='notice'>You successfully remove [I] from [target]'s [target_zone].</span>",
-				"[user] successfully removes [I] from [target]'s [target_zone]!",
-				"[user] successfully removes something from [target]'s [target_zone]!")
-			I.removed(target)
-
-			var/obj/item/implantcase/case
-			for(var/obj/item/implantcase/ic in user.held_items)
-				case = ic
-				break
-			if(!case)
-				case = locate(/obj/item/implantcase) in get_turf(target)
-			if(case && !case.imp)
-				case.imp = I
-				I.forceMove(case)
-				case.update_icon()
-				display_results(user, target, "<span class='notice'>You place [I] into [case].</span>",
-					"[user] places [I] into [case]!",
-					"[user] places it into [case]!")
-			else
-				qdel(I)
-		else // BLUEMOON add
-			to_chat(user, span_warning("[I]`s protective systems prevent removing from [target]'s [target_zone]."))
-
-
-	else
-		to_chat(user, "<span class='warning'>You can't find anything in [target]'s [target_zone]!</span>")
+	if(!selection_valid(user, target, target_zone, tool, surgery))
+		return FALSE
+	selected_implant.removed(target)
+	if(!QDELETED(selected_implant) && selected_implant.imp_in)
+		return FALSE
+	display_results(user, target, span_notice("Вы извлекаете имплант у [target]."),
+		"[user] извлекает имплант у [target].", "[user] извлекает что-то у [target].")
+	if(QDELETED(selected_implant) || selected_implant.loc)
+		return TRUE
+	var/obj/item/implantcase/container = locate() in user.held_items
+	if(!container)
+		container = locate() in get_turf(target)
+	if(!container || container.imp)
+		qdel(selected_implant)
+		return TRUE
+	container.imp = selected_implant
+	selected_implant.forceMove(container)
+	container.update_icon()
+	display_results(user, target, span_notice("Вы помещаете [selected_implant] в [container]."),
+		"[user] помещает [selected_implant] в [container].", "[user] убирает имплант в [container].")
 	return TRUE
 
 /datum/surgery/implant_removal/mechanic

@@ -17,12 +17,14 @@ Doesn't work on other aliens/AI.*/
 	action_icon_state = "spell_default"
 	action_background_icon_state = "bg_alien"
 
+/obj/effect/proc_holder/alien/proc/granted_to(mob/living/carbon/user)
+	return !QDELETED(src) && !QDELETED(user) && (src in user.abilities) && (!has_action || action?.owner == user)
+
 /obj/effect/proc_holder/alien/Trigger(mob/living/carbon/user, skip_cost_check = FALSE)
-	if(!istype(user))
-		return TRUE
-	if(skip_cost_check || cost_check(check_turf,user))
-		if(fire(user) && user) // Second check to prevent runtimes when evolving
-			user.adjustPlasma(-plasma_cost)
+	if(!istype(user) || !granted_to(user))
+		return FALSE
+	if(skip_cost_check || cost_check(check_turf, user))
+		fire(user)
 	return TRUE
 
 /obj/effect/proc_holder/alien/on_gain(mob/living/carbon/user)
@@ -40,13 +42,13 @@ Doesn't work on other aliens/AI.*/
 		return "[plasma_cost]"
 
 /obj/effect/proc_holder/alien/proc/cost_check(check_turf = FALSE, mob/living/carbon/user, silent = FALSE)
-	if(!user || QDELETED(user))
+	if(!granted_to(user))
 		return FALSE
 	if(user.stat)
 		if(!silent)
 			to_chat(user, "<span class='noticealien'>You must be conscious to do this.</span>")
 		return FALSE
-	if(user.getPlasma() < plasma_cost)
+	if(plasma_cost && user.getPlasma() < plasma_cost)
 		if(!silent)
 			to_chat(user, "<span class='noticealien'>Not enough plasma stored.</span>")
 		return FALSE
@@ -54,7 +56,30 @@ Doesn't work on other aliens/AI.*/
 		if(!silent)
 			to_chat(user, "<span class='noticealien'>Bad place for a garden!</span>")
 		return FALSE
-	return TRUE
+	return granted_to(user)
+
+// Списываем непосредственно перед эффектом, после всех меню и согласований.
+/obj/effect/proc_holder/alien/proc/pay_cost(mob/living/carbon/user)
+	if(!granted_to(user) || user.stat != CONSCIOUS)
+		return FALSE
+	if(!plasma_cost)
+		return TRUE
+	var/datum/body_store/plasma/storage = user.plasma_storage()
+	return storage && granted_to(user) && storage.adjust(user, -plasma_cost, TRUE)
+
+/obj/effect/proc_holder/alien/proc/can_lead_hive(mob/living/carbon/alien/user, silent = FALSE)
+	if(!granted_to(user))
+		return FALSE
+	var/capabilities = SEND_SIGNAL(user, COMSIG_LIVING_XENO_CAPABILITIES)
+	if(!(capabilities & XENO_HIVE_NODE))
+		if(!silent)
+			to_chat(user, span_danger("Без связи с ульем вы не сможете его возглавить!"))
+		return FALSE
+	if(capabilities & XENO_HIVE_DISCONNECTED)
+		if(!silent)
+			to_chat(user, span_danger("Вы ещё не оправились после гибели королевы."))
+		return FALSE
+	return cost_check(check_turf, user, silent)
 
 /obj/effect/proc_holder/alien/proc/check_vent_block(mob/living/user)
 	var/obj/machinery/atmospherics/components/unary/atmos_thing = locate() in user.loc
@@ -75,7 +100,9 @@ Doesn't work on other aliens/AI.*/
 	if(locate(/obj/structure/alien/weeds/node) in get_turf(user))
 		to_chat(user, "There's already a weed node here.")
 		return FALSE
-	user.visible_message("<span class='alertalien'>[user] has planted some alien weeds!</span>")
+	if(!pay_cost(user))
+		return FALSE
+	user.visible_message(span_alertalien("[user] сажает инопланетную поросль!"))
 	new/obj/structure/alien/weeds/node(user.loc)
 	return TRUE
 
@@ -86,23 +113,23 @@ Doesn't work on other aliens/AI.*/
 	action_icon_state = "alien_whisper"
 
 /obj/effect/proc_holder/alien/whisper/fire(mob/living/carbon/user)
-	var/list/options = list()
-	for(var/mob/living/Ms in oview(user))
-		options += Ms
 	var/list/mob_options = list()
-	for(var/mob/option in options)
-		mob_options += option
-	var/mob/living/M = tgui_input_list(usr, "Выберите, кому шепнуть:", "Получатель шёпота", mob_options, null)
-	if(!M)
+	for(var/mob/living/recipient in oview(user))
+		if(recipient.training_origin == user.training_origin)
+			mob_options += recipient
+	var/mob/living/M = tgui_input_list(user, "Выберите получателя шёпота.", "Получатель шёпота", mob_options, null)
+	if(QDELETED(M) || !(M in mob_options) || !cost_check(check_turf, user) || M.training_origin != user.training_origin)
 		return FALSE
 	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 		to_chat(user, "<span class='noticealien'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
 		return FALSE
-	var/msg = sanitize(tgui_input_text(usr, "Сообщение:", "Шёпот ксеноморфа", trim_input = FALSE))
-	if(msg)
+	var/msg = sanitize(tgui_input_text(user, "Сообщение", "Шёпот ксеноморфа", trim_input = FALSE))
+	if(msg && !QDELETED(M) && cost_check(check_turf, user) && M.training_origin == user.training_origin)
 		if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
 			to_chat(user, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
 			return
+		if(QDELETED(M) || !granted_to(user) || M.training_origin != user.training_origin || !pay_cost(user))
+			return FALSE
 		log_directed_talk(user, M, msg, LOG_SAY, tag="alien whisper")
 		to_chat(M, "<span class='noticealien'>You hear a strange, alien voice in your head...</span>[msg]")
 		to_chat(user, "<span class='noticealien'>You said: \"[msg]\" to [M]</span>")
@@ -123,27 +150,34 @@ Doesn't work on other aliens/AI.*/
 	action_icon_state = "alien_transfer"
 
 /obj/effect/proc_holder/alien/transfer/fire(mob/living/carbon/user)
-	var/list/mob/living/carbon/aliens_around = list()
-	for(var/mob/living/carbon/A  in oview(user))
-		if(A.getorgan(/obj/item/organ/alien/plasmavessel))
-			aliens_around.Add(A)
-	var/list/mob_options = list()
-	for(var/mob/option in aliens_around)
-		mob_options += option
-	var/mob/living/carbon/M = tgui_input_list(usr, "Выберите получателя плазмы:", "Передача плазмы", mob_options, null)
-	if(!M)
+	var/datum/body_store/plasma/source = user.plasma_storage()
+	if(!source || !granted_to(user))
 		return FALSE
-	var/amount = tgui_input_number(usr, "Количество:", "Передача плазмы: [M]")
-	if (amount)
-		amount = min(abs(round(amount)), user.getPlasma())
-		if (get_dist(user,M) <= 1)
-			M.adjustPlasma(amount)
-			user.adjustPlasma(-amount)
-			to_chat(M, "<span class='noticealien'>[user] has transferred [amount] plasma to you.</span>")
-			to_chat(user, "<span class='noticealien'>You transfer [amount] plasma to [M]</span>")
-		else
-			to_chat(user, "<span class='noticealien'>You need to be closer!</span>")
-	return
+	var/list/targets = list()
+	for(var/mob/living/carbon/candidate in oview(user))
+		if(candidate.training_origin != user.training_origin)
+			continue
+		var/datum/body_store/plasma/storage = candidate.plasma_storage()
+		if(storage)
+			targets[candidate] = storage
+	var/mob/living/carbon/recipient = tgui_input_list(user, "Выберите получателя плазмы.", "Передача плазмы", targets)
+	if(QDELETED(recipient) || !targets[recipient] || !granted_to(user) || !source.connected_to(user))
+		return FALSE
+	var/requested = tgui_input_number(user, "Сколько плазмы передать?", "Передача плазмы для [recipient]")
+	if(!isnum(requested) || !requested || QDELETED(recipient) || !granted_to(user) || !cost_check(check_turf, user))
+		return FALSE
+	var/datum/body_store/plasma/destination = targets[recipient]
+	if(user.plasma_storage() != source || recipient.plasma_storage() != destination || !granted_to(user) || QDELETED(recipient))
+		return FALSE
+	if(user.training_origin != recipient.training_origin || !user.Adjacent(recipient))
+		to_chat(user, span_noticealien("Подойдите ближе к получателю."))
+		return FALSE
+	var/moved = source.transfer(user, recipient, destination, abs(round(requested)))
+	if(!moved)
+		return FALSE
+	to_chat(recipient, span_noticealien("[user] передаёт вам [moved] ед. плазмы."))
+	to_chat(user, span_noticealien("Вы передаёте [moved] ед. плазмы [recipient]."))
+	return TRUE
 
 /obj/effect/proc_holder/alien/acid
 	name = "Corrosive Acid"
@@ -157,28 +191,30 @@ Doesn't work on other aliens/AI.*/
 /obj/effect/proc_holder/alien/acid/on_lose(mob/living/carbon/user)
 	remove_verb(user, /mob/living/carbon/proc/corrosive_acid)
 
-/obj/effect/proc_holder/alien/acid/proc/corrode(atom/target,mob/living/carbon/user = usr)
-	if(target in oview(1,user))
-		if(target.acid_act(200, 100))
-			user.visible_message("<span class='alertalien'>[user] vomits globs of vile stuff all over [target]. It begins to sizzle and melt under the bubbling mess of acid!</span>")
-			return TRUE
-		else
-			to_chat(user, "<span class='noticealien'>You cannot dissolve this object.</span>")
-
-
-			return FALSE
-	else
-		to_chat(src, "<span class='noticealien'>[target] is too far away.</span>")
+/obj/effect/proc_holder/alien/acid/proc/corrode(atom/target, mob/living/carbon/user)
+	if(!granted_to(user) || QDELETED(target) || !(target in oview(1, user)))
 		return FALSE
+	var/datum/body_store/plasma/payment = user.plasma_storage()
+	var/cost = plasma_cost
+	if(!payment || !granted_to(user) || QDELETED(target) || !payment.reserve(user, cost))
+		return FALSE
+	. = target.acid_act(200, 100)
+	if(!QDELETED(payment))
+		payment.settle(cost, .)
+	if(QDELETED(user))
+		return
+	if(.)
+		user.visible_message(span_alertalien("[user] извергает едкую кислоту. Раздаётся шипение!"))
+	else
+		to_chat(user, span_noticealien("Растворить эту цель не получится."))
 
-
-/obj/effect/proc_holder/alien/acid/fire(mob/living/carbon/alien/user)
+/obj/effect/proc_holder/alien/acid/fire(mob/living/carbon/user)
 	var/list/dissolve_options = list()
 	for(var/atom/option in oview(1, user))
 		if(isobj(option) || isturf(option))
 			dissolve_options += option
-	var/O = tgui_input_list(usr, "Выберите, что растворить:", "Растворение", dissolve_options, null)
-	if(!O || user.incapacitated())
+	var/atom/O = tgui_input_list(user, "Выберите, что растворить.", "Растворение", dissolve_options, null)
+	if(QDELETED(O) || !(O in dissolve_options) || !cost_check(check_turf, user) || user.incapacitated())
 		return FALSE
 	else
 		return corrode(O,user)
@@ -192,8 +228,8 @@ Doesn't work on other aliens/AI.*/
 	var/obj/effect/proc_holder/alien/acid/A = locate() in user.abilities
 	if(!A)
 		return
-	if(user.getPlasma() > A.plasma_cost && A.corrode(O))
-		user.adjustPlasma(-A.plasma_cost)
+	if(user.getPlasma() > A.plasma_cost)
+		A.corrode(O, user)
 
 //BLUEMOON EDIT START
 /obj/effect/proc_holder/alien/set_genital
@@ -286,7 +322,7 @@ Doesn't work on other aliens/AI.*/
 
 	var/turf/T = user.loc
 	var/turf/U = get_step(user, user.dir) // Get the tile infront of the move, based on their direction
-	if(!isturf(U) || !isturf(T))
+	if(!isturf(U) || !isturf(T) || !granted_to(user) || !user.usePlasma(p_cost))
 		return FALSE
 	user.DelayNextAction(CLICK_CD_CLICK_ABILITY)// BLUEMOON ADD - задержка перед новым плевком
 	user.visible_message("<span class='danger'>[user] spits neurotoxin!", "<span class='alertalien'>You spit neurotoxin.</span>")
@@ -294,7 +330,6 @@ Doesn't work on other aliens/AI.*/
 	A.preparePixelProjectile(target, user, params)
 	A.fire()
 	user.newtonian_move(get_dir(U, T))
-	user.adjustPlasma(-p_cost)
 
 	return TRUE
 
@@ -320,6 +355,9 @@ Doesn't work on other aliens/AI.*/
 	desc = "Secrete tough malleable resin. Costs 55 Plasma."
 	plasma_cost = 55
 	check_turf = TRUE
+	var/busy = FALSE
+	var/build_time = 0
+	var/build_prompt = "Выберите, что слепить."
 	var/list/structures = list(
 		"resin wall" = /obj/structure/alien/resin/wall,
 		"resin membrane" = /obj/structure/alien/resin/membrane,
@@ -329,23 +367,29 @@ Doesn't work on other aliens/AI.*/
 
 /obj/effect/proc_holder/alien/resin/fire(mob/living/carbon/user)
 	if(locate(/obj/structure/alien/resin) in user.loc)
-		to_chat(user, "<span class='danger'>There is already a resin structure there.</span>")
+		to_chat(user, span_danger("Здесь уже есть постройка из смолы."))
 		return FALSE
-
-	if(!check_vent_block(user))
+	var/turf/site = user.loc
+	if(!istype(site) || busy || !check_vent_block(user) || !can_shape(user, site))
 		return FALSE
-
-	var/choice = tgui_input_list(usr, "Выберите, что слепить.", "Постройки из смолы", structures)
-	if(!choice)
+	var/choice = tgui_input_list(user, build_prompt, "Постройки из смолы", structures)
+	if(!choice || QDELETED(src) || busy || !structures[choice] || !can_shape(user, site))
 		return FALSE
-	if (!cost_check(check_turf,user))
+	if(build_time)
+		busy = TRUE
+		var/finished = do_after(user, build_time, target = site, extra_checks = CALLBACK(src, PROC_REF(can_shape), user, site))
+		busy = FALSE
+		if(!finished || !can_shape(user, site))
+			return FALSE
+	var/structure_type = structures[choice]
+	if(!ispath(structure_type, /obj/structure) || !pay_cost(user))
 		return FALSE
-	to_chat(user, "<span class='notice'>You shape a [choice].</span>")
-	user.visible_message("<span class='notice'>[user] vomits up a thick purple substance and begins to shape it.</span>")
-
-	choice = structures[choice]
-	new choice(user.loc)
+	user.visible_message(span_notice("[user] выделяет густую фиолетовую смолу и придаёт ей форму."), span_notice("Вы создаёте постройку из смолы."))
+	new structure_type(site)
 	return TRUE
+
+/obj/effect/proc_holder/alien/resin/proc/can_shape(mob/living/carbon/user, turf/site)
+	return granted_to(user) && !QDELETED(site) && user.loc == site && !(locate(/obj/structure/alien/resin) in site) && cost_check(check_turf, user, TRUE)
 
 /obj/effect/proc_holder/alien/regurgitate
 	name = "Regurgitate"
@@ -384,34 +428,41 @@ Doesn't work on other aliens/AI.*/
 		to_chat(user, "<span class='noticealien'>You reveal yourself!</span>")
 
 
-/mob/living/carbon/proc/getPlasma()
-	var/obj/item/organ/alien/plasmavessel/vessel = getorgan(/obj/item/organ/alien/plasmavessel)
-	if(!vessel)
-		return FALSE
-	return vessel.storedPlasma
+/datum/body_store/plasma
+	storage_signal = COMSIG_CARBON_PLASMA_STORAGE
 
+/datum/body_store/plasma/changed(mob/living/carbon/body, requested, applied)
+	body.plasma_changed(requested, applied)
+
+/mob/living/carbon/proc/plasma_storage()
+	RETURN_TYPE(/datum/body_store/plasma)
+	return find_body_store(src, COMSIG_CARBON_PLASMA_STORAGE)
+
+/mob/living/carbon/proc/getPlasma()
+	var/datum/body_store/plasma/storage = plasma_storage()
+	return storage?.amount || 0
 
 /mob/living/carbon/proc/adjustPlasma(amount)
-	var/obj/item/organ/alien/plasmavessel/vessel = getorgan(/obj/item/organ/alien/plasmavessel)
-	if(!vessel)
-		return FALSE
-	vessel.storedPlasma = max(vessel.storedPlasma + amount,0)
-	vessel.storedPlasma = min(vessel.storedPlasma, vessel.max_plasma) //upper limit of max_plasma, lower limit of 0
-	for(var/X in abilities)
-		var/obj/effect/proc_holder/alien/APH = X
-		if(!APH)
-			continue
-		if(APH.has_action && APH.action)
-			APH.action.UpdateButtons()
-	return TRUE
-
-/mob/living/carbon/alien/adjustPlasma(amount)
-	. = ..()
-	updatePlasmaDisplay()
+	var/datum/body_store/plasma/storage = plasma_storage()
+	return storage && storage.adjust(src, amount)
 
 /mob/living/carbon/proc/usePlasma(amount)
-	if(getPlasma() >= amount)
-		adjustPlasma(-amount)
+	if(!isnum(amount) || amount < 0)
+		return FALSE
+	if(!amount)
 		return TRUE
+	var/datum/body_store/plasma/storage = plasma_storage()
+	return storage && storage.adjust(src, -amount, TRUE)
 
-	return FALSE
+/mob/living/carbon/proc/plasma_changed(requested, applied)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!applied)
+		return
+	for(var/obj/effect/proc_holder/ability as anything in abilities)
+		if(!QDELETED(ability) && ability.has_action && !QDELETED(ability.action))
+			ability.action.UpdateButtons()
+
+/mob/living/carbon/alien/plasma_changed(requested, applied)
+	. = ..()
+	if(applied && !QDELETED(src))
+		updatePlasmaDisplay()

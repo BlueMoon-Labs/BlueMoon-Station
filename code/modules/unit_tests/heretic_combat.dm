@@ -1090,7 +1090,7 @@
 	var/datum/antagonist/heretic/heretic = allocate_heretic()
 	var/mob/living/carbon/human/human = heretic.owner.current
 	var/original_max_health = human.maxHealth
-	var/original_stamina_mod = human.physiology.heretic_stamina_mod
+	var/original_stamina_mod = human.physiology.stamina_mod
 	heretic.selected_path = PATH_FLESH
 	heretic.apply_innate_effects(human)
 	heretic.gain_knowledge(/datum/eldritch_knowledge/final_eldritch/flesh_final)
@@ -1110,7 +1110,7 @@
 		TEST_ASSERT(heretic.flesh_ascension_active(), "Сила вознесения остаётся в форме червя.")
 		TEST_ASSERT_EQUAL(length(human.has_status_effect_list(/datum/status_effect/heretic_ascended)), 0, "Спрятанное в черве тело без базы.")
 		TEST_ASSERT_EQUAL(human.maxHealth, original_max_health, "Спрятанное тело возвращает прежний предел здоровья.")
-		TEST_ASSERT(abs(human.physiology.heretic_stamina_mod - original_stamina_mod) < 0.001, "Спрятанное тело возвращает прежний урон выносливости.")
+		TEST_ASSERT(abs(human.physiology.stamina_mod - original_stamina_mod) < 0.001, "Спрятанное тело возвращает прежний урон выносливости.")
 		if(cycle == 3)
 			break
 		spell = knowledge.ascension_spell_instances[1]
@@ -1118,7 +1118,7 @@
 		TEST_ASSERT_EQUAL(heretic.owner.current, human, "Обратная смена [cycle] возвращает человека.")
 		TEST_ASSERT_EQUAL(length(human.has_status_effect_list(/datum/status_effect/heretic_ascended)), 1, "Человек снова несёт ровно одну базу.")
 		TEST_ASSERT_EQUAL(human.maxHealth, HERETIC_ASCENDED_MAX_HEALTH, "Человек снова получает 150 здоровья.")
-		TEST_ASSERT(abs(human.physiology.heretic_stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "Урон выносливости снижен ровно один раз.")
+		TEST_ASSERT(abs(human.physiology.stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "Урон выносливости снижен ровно один раз.")
 		var/obj/effect/proc_holder/spell/targeted/shed_human_form/returned = knowledge.ascension_spell_instances[1]
 		TEST_ASSERT(returned.charge_counter >= 0, "Добровольный возврат не даёт долгого отката.")
 	worm.adjustBruteLoss(worm.maxHealth)
@@ -1129,7 +1129,7 @@
 	TEST_ASSERT_EQUAL(knowledge.applied_body, human, "Вознесение возвращается на человека.")
 	TEST_ASSERT_EQUAL(length(human.has_status_effect_list(/datum/status_effect/heretic_ascended)), 1, "Человек после гибели червя несёт одну базу.")
 	TEST_ASSERT_EQUAL(human.maxHealth, HERETIC_ASCENDED_MAX_HEALTH, "Человек после гибели червя держит 150 здоровья.")
-	TEST_ASSERT(abs(human.physiology.heretic_stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "После гибели червя выносливость снижена один раз.")
+	TEST_ASSERT(abs(human.physiology.stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "После гибели червя выносливость снижена один раз.")
 	TEST_ASSERT(heretic.flesh_ascension_active(), "Гибель червя не снимает вознесение с живого еретика.")
 	TEST_ASSERT_EQUAL(length(knowledge.ascension_spell_instances), 1, "Сброс облика снова выдан человеку.")
 	var/obj/effect/proc_holder/spell/targeted/shed_human_form/reshed = knowledge.ascension_spell_instances[1]
@@ -1141,7 +1141,7 @@
 	TEST_ASSERT_EQUAL(heretic.flesh_kind_limit(), 2, "Смерть возвращает обычный предел слуг.")
 	TEST_ASSERT_EQUAL(length(human.has_status_effect_list(/datum/status_effect/heretic_ascended)), 0, "Смерть снимает базу.")
 	TEST_ASSERT_EQUAL(human.maxHealth, original_max_health, "Смерть возвращает прежний предел здоровья.")
-	TEST_ASSERT(abs(human.physiology.heretic_stamina_mod - original_stamina_mod) < 0.001, "Смерть возвращает прежний урон выносливости.")
+	TEST_ASSERT(abs(human.physiology.stamina_mod - original_stamina_mod) < 0.001, "Смерть возвращает прежний урон выносливости.")
 
 /// Зимний предел в тёмном тоннеле охватывает весь радиус, а стены по-прежнему его ограничивают.
 /datum/unit_test/heretic_darkness

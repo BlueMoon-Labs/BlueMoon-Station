@@ -20,22 +20,6 @@
 		// Remove reset timer
 		quirk_target.uncrave(FALSE) //diluted, so no "wow effect".
 
-//incubus and succubus additions below
-/datum/reagent/consumable/semen/on_mob_life(mob/living/carbon/M)
-	. = ..()
-	if(HAS_TRAIT(M,TRAIT_SUCCUBUS))
-		M.adjust_nutrition(1)
-
-/datum/reagent/consumable/ethanol/cum_in_a_hot_tub/semen/on_mob_life(mob/living/carbon/M)
-	. = ..()
-	if(HAS_TRAIT(M,TRAIT_SUCCUBUS))
-		M.adjust_nutrition(0.5)
-
-/datum/reagent/consumable/milk/on_mob_life(mob/living/carbon/M)
-	. = ..()
-	if(HAS_TRAIT(M,TRAIT_INCUBUS))
-		M.adjust_nutrition(1.5)
-
 /datum/reagent/blood/reaction_mob(mob/living/carbon/M, method=TOUCH, reac_volume, affected_bodypart)
 	. = ..()
 	// Check if ingested

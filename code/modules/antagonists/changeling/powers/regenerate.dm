@@ -27,14 +27,10 @@
 		for(var/i in C.all_wounds)
 			var/datum/wound/iter_wound = i
 			iter_wound.remove_wound()
-		if(!user.getorganslot(ORGAN_SLOT_BRAIN))
-			var/obj/item/organ/brain/B
-			if(C.has_dna() && C.dna.species.mutant_brain)
-				B = new C.dna.species.mutant_brain()
-			else
-				B = new()
-			B.organ_flags &= ~ORGAN_VITAL
-			B.decoy_override = TRUE
+		var/datum/species/species = C.dna?.species
+		var/brain_type = species ? species.resolve_organ_type(ORGAN_SLOT_BRAIN) : /obj/item/organ/brain
+		if(!C.get_anatomy_item(ORGAN_SLOT_BRAIN) && brain_type && (!species || species.can_grow_organ(C, ORGAN_SLOT_BRAIN, brain_type)))
+			var/obj/item/organ/brain/B = new brain_type()
 			B.Insert(C)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user

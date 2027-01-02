@@ -16,18 +16,24 @@
 	var/healing_step_type
 	var/antispam = FALSE
 
-/datum/surgery/healing/New(surgery_target, surgery_location, surgery_bodypart)
-	..()
-	if(healing_step_type)
-		steps = list(/datum/surgery_step/incise/nobleed,
-					healing_step_type, //hehe cheeky
+/datum/surgery/healing/build_steps()
+	if(!healing_step_type)
+		return ..()
+	return list(/datum/surgery_step/incise/nobleed,
+					healing_step_type,
 					/datum/surgery_step/close)
 
-/datum/surgery/healing/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/healing/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	for(var/obj/item/bodypart/B in target.bodyparts)
 		if(B.is_organic_limb(FALSE))
 			return ..()
 
+
+// Сохраняем бонус от суммарного урона, включая вторую категорию повреждений.
+/proc/surgical_healing(base, damage, divisor, patient_stat, covered)
+	if(divisor)
+		base += round(damage / (patient_stat == DEAD ? divisor * 5 : divisor), 0.1)
+	return covered ? base * 0.55 : base
 
 /datum/surgery_step/heal
 	name = "Лечить Повреждения"
@@ -55,39 +61,29 @@
 		"<span class='notice'>[user] attempts to patch some of [target]'s [woundtype].</span>",
 		"<span class='notice'>[user] attempts to patch some of [target]'s [woundtype].</span>")
 
-/datum/surgery_step/heal/initiate(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
-	if(..())
-		while((brutehealing && target.getBruteLoss_nonProsthetic()) || (burnhealing && target.getFireLoss_nonProsthetic()))
-			if(!..())
-				break
+/datum/surgery_step/heal/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	return !!target.pick_healing_target(brutehealing, burnhealing, first_only = TRUE)
+
+/datum/surgery_step/heal/should_repeat(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
+	return selection_valid(user, target, surgery.location, tool, surgery)
 
 /datum/surgery_step/heal/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/umsg = "You succeed in fixing some of [target]'s wounds" //no period, add initial space to "addons"
-	var/tmsg = "[user] fixes some of [target]'s wounds" //see above
-	var/urhealedamt_brute = brutehealing
-	var/urhealedamt_burn = burnhealing
-	if(missinghpbonus)
-		if(target.stat != DEAD)
-			urhealedamt_brute += round((target.getBruteLoss()/ missinghpbonus),0.1)
-			urhealedamt_burn += round((target.getFireLoss()/ missinghpbonus),0.1)
-		else //less healing bonus for the dead since they're expected to have lots of damage to begin with (to make TW into defib not TOO simple)
-			urhealedamt_brute += round((target.getBruteLoss()/ (missinghpbonus*5)),0.1)
-			urhealedamt_burn += round((target.getFireLoss()/ (missinghpbonus*5)),0.1)
-	if(!get_location_accessible(target, target_zone))
-		urhealedamt_brute *= 0.55
-		urhealedamt_burn *= 0.55
-		umsg += " as best as you can while they have clothing on"
-		tmsg += " as best as they can while [target] has clothing on"
-	target.heal_bodypart_damage(urhealedamt_brute,urhealedamt_burn)
+	var/obj/item/bodypart/part = target.pick_healing_target(brutehealing, burnhealing)
+	if(!part)
+		return FALSE
+	var/covered = !get_location_accessible(target, target_zone, surgery?.operated_bodypart)
+	var/brute = surgical_healing(brutehealing, target.getBruteLoss(), missinghpbonus, target.stat, covered)
+	var/burn = surgical_healing(burnhealing, target.getFireLoss(), missinghpbonus, target.stat, covered)
+	if(!target.heal_bodypart_damage(brute, burn, selected = part))
+		return FALSE
 	if(brutehealing && burnhealing)
 		user.balloon_alert(user, "<span style='color:#ff4444'>[round(target.getBruteLoss_nonProsthetic())]</span> | <span style='color:#ff9900'>[round(target.getFireLoss_nonProsthetic())]</span>")
 	else if(brutehealing)
 		user.balloon_alert(user, "<span style='color:#ff4444'>[round(target.getBruteLoss_nonProsthetic())]</span>")
 	else if(burnhealing)
 		user.balloon_alert(user, "<span style='color:#ff9900'>[round(target.getFireLoss_nonProsthetic())]</span>")
-	display_results(user, target, "<span class='notice'>[umsg].</span>",
-		"[tmsg].",
-		"[tmsg].")
+	display_results(user, target, span_notice("Вы обработали раны [target][covered ? ". Одежда мешает лечению" : ""]."),
+		"[user] обрабатывает раны [target].", "[user] обрабатывает раны [target].")
 	if(istype(surgery, /datum/surgery/healing))
 		var/datum/surgery/healing/the_surgery = surgery
 		the_surgery.antispam = TRUE

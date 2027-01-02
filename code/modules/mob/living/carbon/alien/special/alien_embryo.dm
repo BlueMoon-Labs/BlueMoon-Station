@@ -55,68 +55,91 @@
 
 	if(stage == 5 && prob(50))
 		for(var/datum/surgery/S in owner.surgeries)
-			if(S.location == BODY_ZONE_CHEST && istype(S.get_surgery_step(), /datum/surgery_step/manipulate_organs))
-				AttemptGrow(0)
+			if(S.location == zone && S.operated_limb_id == installed_limb_id(owner) && S.has_current_target() && S.status >= 1 && S.status <= length(S.steps) && ispath(S.steps[S.status], /datum/surgery_step/manipulate_organs))
+				INVOKE_ASYNC(src, PROC_REF(AttemptGrow), 0)
 				return
-		AttemptGrow()
+		INVOKE_ASYNC(src, PROC_REF(AttemptGrow))
 
 
 
 /obj/item/organ/body_egg/alien_embryo/proc/AttemptGrow(var/kill_on_sucess=TRUE)
-	if(!owner || bursting)
+	var/mob/living/carbon/host = owner
+	if(!installed_in(host) || bursting)
 		return
 
 	bursting = TRUE
-	if(owner.training_origin)
+	if(host.training_origin)
 		antag_training_burst(kill_on_sucess)
 		return
 
-	var/list/candidates = pollGhostCandidates("Do you want to play as an alien larva that will burst out of [owner]?", ROLE_ALIEN, null, ROLE_ALIEN, 100, POLL_IGNORE_ALIEN_LARVA)
+	var/list/candidates = pollGhostCandidates("Хотите сыграть за личинку ксеноморфа, которая вырвется из [host]?", ROLE_ALIEN, null, ROLE_ALIEN, 100, POLL_IGNORE_ALIEN_LARVA)
 
-	if(QDELETED(src) || QDELETED(owner))
+	if(QDELETED(src))
+		return
+	if(!installed_in(host))
+		bursting = FALSE
 		return
 
-	if(!candidates.len || !owner)
+	if(!length(candidates))
 		bursting = FALSE
 		stage = 4
 		return
 
-	var/mob/dead/observer/ghost = pick(candidates)
+	return burst_from_host(host, pick(candidates), kill_on_sucess)
 
-	var/mutable_appearance/overlay = mutable_appearance('icons/mob/alien.dmi', "burst_lie")
-	owner.add_overlay(overlay)
-
-	var/atom/xeno_loc = get_turf(owner)
-	var/mob/living/carbon/alien/larva/new_xeno = new(xeno_loc)
-	ghost.transfer_ckey(new_xeno, FALSE)
-	SEND_SOUND(new_xeno, sound('sound/voice/hiss5.ogg',0,0,0,100))	//To get the player's attention
-	new_xeno.Paralyze(6)
-	new_xeno.mob_transforming = TRUE
-	new_xeno.invisibility = INVISIBILITY_MAXIMUM
-
-	sleep(6)
-
-	if(QDELETED(src) || QDELETED(owner))
+// После выбора игрока личинка появляется один раз; пересадка яйца отменяет вред прежнему носителю.
+/obj/item/organ/body_egg/alien_embryo/proc/burst_from_host(mob/living/carbon/host, mob/dead/observer/ghost, kill_on_success)
+	if(!installed_in(host) || QDELETED(ghost))
+		if(!QDELETED(src))
+			bursting = FALSE
 		return
+	var/turf/xeno_location = get_turf(host)
+	if(!xeno_location)
+		bursting = FALSE
+		return
+	bursting = TRUE
+	var/mutable_appearance/overlay = mutable_appearance('icons/mob/alien.dmi', "burst_lie")
+	host.add_overlay(overlay)
+	var/mob/living/carbon/alien/larva/new_xeno = new(xeno_location)
+	if(!QDELETED(new_xeno))
+		ghost.transfer_ckey(new_xeno, FALSE)
+		if(!QDELETED(new_xeno))
+			SEND_SOUND(new_xeno, sound('sound/voice/hiss5.ogg', 0, 0, 0, 100))
+			new_xeno.Paralyze(6)
+			if(!QDELETED(new_xeno))
+				new_xeno.mob_transforming = TRUE
+				new_xeno.invisibility = INVISIBILITY_MAXIMUM
+				sleep(6)
 
-	if(new_xeno)
-		new_xeno.SetParalyzed(0)
+	// Очистка анимации обязательна и после удаления яйца либо исходного тела.
+	if(!QDELETED(host))
+		host.cut_overlay(overlay)
+	if(!QDELETED(new_xeno))
 		new_xeno.mob_transforming = FALSE
 		new_xeno.invisibility = 0
+		new_xeno.SetParalyzed(0)
+	if(QDELETED(src))
+		return new_xeno
+	if(QDELETED(new_xeno) || !installed_in(host))
+		// Уже созданная личинка расходует яйцо, даже если за время анимации его пересадили.
+		qdel(src)
+		return new_xeno
 
-	if(kill_on_sucess) //ITS TOO LATE
-		new_xeno.visible_message("<span class='danger'>[new_xeno] bursts out of [owner]!</span>", "<span class='userdanger'>You exit [owner], your previous host.</span>", "<span class='italics'>You hear organic matter ripping and tearing!</span>")
-		var/mob/living/carbon/host = owner
-		host.apply_damage(rand(100,300),BRUTE,zone,FALSE) //Random high damage to torso so health sensors don't metagame.
-		var/obj/item/bodypart/B = host.get_bodypart(zone)
-		host.cut_overlay(overlay)
-		B?.drop_organs(host) //Lets still make the death gruesome and impossible to just simply defib someone.
-		host.death(FALSE) //Just in case some freak occurance occurs where you somehow survive all your organs being removed from you and the 100-300 brute damage.
-	else //When it is removed via surgery at a late stage, rather than forced.
-		new_xeno.visible_message("<span class='danger'>[new_xeno] wriggles out of [owner]!</span>", "<span class='userdanger'>You exit [owner], your previous host.</span>")
-		owner.adjustBruteLoss(40)
-		owner.cut_overlay(overlay)
+	if(kill_on_success)
+		new_xeno.visible_message(span_danger("[new_xeno] вырывается из [host]!"), span_userdanger("Вы вырываетесь из тела своего прежнего носителя, [host]."), span_italics("Вы слышите треск разрываемой плоти!"))
+		if(installed_in(host))
+			host.apply_damage(rand(100, 300), BRUTE, zone, FALSE)
+			if(installed_in(host))
+				var/obj/item/bodypart/chest = host.get_bodypart(zone)
+				chest?.drop_organs(host)
+				if(!QDELETED(host))
+					host.death(FALSE)
+	else
+		new_xeno.visible_message(span_danger("[new_xeno] выползает из [host]!"), span_userdanger("Вы покидаете тело своего прежнего носителя, [host]."))
+		if(installed_in(host))
+			host.adjustBruteLoss(40)
 	qdel(src)
+	return new_xeno
 
 
 /*----------------------------------------

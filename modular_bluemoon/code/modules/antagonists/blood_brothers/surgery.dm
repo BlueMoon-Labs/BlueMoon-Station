@@ -7,7 +7,7 @@
 	is_healing = FALSE
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_FIRST
 
-/datum/surgery/blood_oath_scar/can_start(mob/user, mob/living/patient, obj/item/tool)
+/datum/surgery/blood_oath_scar/can_start(mob/user, mob/living/patient, obj/item/tool, limb_id)
 	return HAS_TRAIT(patient, TRAIT_BLOOD_OATH_SCAR) && ..()
 
 /datum/surgery/blood_oath_scar/mechanic

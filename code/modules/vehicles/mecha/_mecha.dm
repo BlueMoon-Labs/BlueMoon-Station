@@ -1034,10 +1034,11 @@
 			if(!(AI in occupants) || !user.Adjacent(src))
 				return //User sat on the selection window and things changed.
 
-			AI.ai_restore_power()//So the AI initially has power.
+			if(!AI.disconnect_shell() || QDELETED(AI) || !(AI in occupants) || QDELETED(card) || card.AI)
+				return
+			AI.ai_restore_power()
 			AI.control_disabled = TRUE
 			AI.radio_enabled = FALSE
-			AI.disconnect_shell()
 			remove_occupant(AI)
 			mecha_flags  &= ~SILICON_PILOT
 			AI.forceMove(card)
@@ -1067,9 +1068,7 @@
 			if(!AI)
 				to_chat(user, span_warning("На этом устройстве нет ИИ."))
 				return
-			if(AI.deployed_shell) //Recall AI if shelled so it can be checked for a client
-				AI.disconnect_shell()
-			if(AI.stat || !AI.client)
+			if(!AI.disconnect_shell() || QDELETED(AI) || AI.stat || !AI.client || QDELETED(card) || card.AI != AI)
 				to_chat(user, span_warning("[AI.name] не отвечает, загрузка невозможна."))
 				return
 			if((LAZYLEN(occupants) >= max_occupants) || dna_lock) //Normal AIs cannot steal mechs!

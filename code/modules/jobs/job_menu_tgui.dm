@@ -295,8 +295,9 @@ GLOBAL_LIST_INIT(job_menu_antag_spawners, list(
 	if(!job_datum.player_old_enough(user.client))
 		return "ЧЕРЕЗ [job_datum.available_in_days(user.client)] ДН."
 
-	if(!prefs.pref_species.qualifies_for_rank(rank, prefs.features))
-		if(prefs.pref_species.id == SPECIES_HUMAN)
+	var/datum/species/selected = prefs.resolve_roundstart_species()
+	if(!selected.qualifies_for_rank(rank, prefs.features))
+		if(selected.id == SPECIES_HUMAN)
 			return "МУТАНТ"
 		return "НЕ ЧЕЛОВЕК"
 

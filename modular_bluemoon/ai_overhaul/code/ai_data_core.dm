@@ -79,7 +79,12 @@ GLOBAL_VAR_INIT(primary_data_core, null)
 
 /obj/effect/ai_failover/Exited(atom/movable/gone, direction)
 	. = ..()
-	if(isAI(gone))
+	if(isAI(gone) && !QDELETED(src))
+		// При уходе в nullspace Exited вызывается до исключения ИИ из contents.
+		addtimer(CALLBACK(src, PROC_REF(delete_if_empty)), 0, TIMER_UNIQUE)
+
+/obj/effect/ai_failover/proc/delete_if_empty()
+	if(!length(contents))
 		qdel(src)
 
 /obj/machinery/ai/data_core/on_deconstruction()

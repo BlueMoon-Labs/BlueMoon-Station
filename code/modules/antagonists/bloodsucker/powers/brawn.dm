@@ -88,8 +88,9 @@
 		var/obj/machinery/door/D = target
 		playsound(get_turf(usr), 'sound/machines/airlock_alien_prying.ogg', 40, 1, -1)
 		to_chat(user, "<span class='notice'>Вы готовитесь разорвать [D].</span>")
+		var/activation_revision = owner_revision
 		if(do_mob(usr,target,25))
-			if (D.Adjacent(user))
+			if(activation_revision == owner_revision && !QDELETED(user) && !QDELETED(D) && D.Adjacent(user))
 				to_chat(user, "<span class='notice'>Вы разрываете [D], открывая шлюз.</span>")
 				user.Stun(10)
 				user.do_attack_animation(D, ATTACK_EFFECT_SMASH)

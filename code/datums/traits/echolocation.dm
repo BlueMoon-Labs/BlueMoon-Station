@@ -71,7 +71,7 @@
 	QDEL_NULL(eye_action)
 	QDEL_NULL(snap_action)
 
-/datum/quirk/echolocation/transfer_mob(mob/living/to_mob)
+/datum/quirk/echolocation/transfer_mob(mob/living/to_mob, defer_organs = FALSE)
 	// The base transfer only changes quirk_holder; detach while the old body is known.
 	remove()
 	. = ..()

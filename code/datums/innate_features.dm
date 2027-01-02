@@ -24,6 +24,8 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	var/list/incompatible_features
 	var/medical_tooltip
 	var/required_taur_display_name
+	// Заменяемые части не могут одновременно служить местом для переносимых органов.
+	var/replaces_required_bodyparts = FALSE
 
 /datum/innate_feature/proc/requirements(datum/preferences/prefs)
 	var/list/result = list()
@@ -59,6 +61,16 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 			return FALSE
 	return TRUE
 
+/datum/innate_feature/proc/read_medical_scan(mob/living/carbon/human/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	scan.add_feature(id, display_name || name, medical_tooltip)
+
+// Меняем только записи предлагаемой схемы. Сами описания мест общие и доступны только для чтения.
+// FALSE отменяет подготовку до смены вида, снятия конечностей и применения эффектов.
+/datum/innate_feature/proc/modify_limb_layout(mob/living/carbon/human/body, datum/species/species, list/proposed)
+	SHOULD_NOT_SLEEP(TRUE)
+	return TRUE
+
 /datum/innate_feature/proc/apply_to_human(mob/living/carbon/human/character)
 	return
 
@@ -72,15 +84,27 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	display_name = "Опорный хвост"
 	required_taur_type = /datum/sprite_accessory/taur/naga
 	required_bodyparts = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
+	replaces_required_bodyparts = TRUE
 	incompatible_quirks = list(/datum/quirk/hard_soles::name)
 	medical_tooltip = "У пациента отсутствуют ноги. Хирургические операции на опорном хвосте необходимо начинать в области паха. Пересадка хвоста в тело с ногами возможна после ампутации обеих ног."
 	required_taur_display_name = "Змеиный хвост-туловище"
 
-/datum/innate_feature/naga_tail/apply_to_human(mob/living/carbon/human/character)
-	character.sync_naga_anatomy()
-
-/datum/innate_feature/naga_tail/remove_from_human(mob/living/carbon/human/character)
-	character.sync_naga_anatomy()
+/datum/innate_feature/naga_tail/modify_limb_layout(mob/living/carbon/human/body, datum/species/species, list/proposed)
+	if(!species.mutant_bodyparts["taur"])
+		return TRUE
+	// При загрузке настроек ДНК может быть временно пустой. До применения выбора сохраняем старую опору.
+	if(!body.dna.losing_species || !HAS_TRAIT(body, TRAIT_NAGA_ANATOMY))
+		var/datum/sprite_accessory/taur/taur = GLOB.taur_list[body.dna.features["taur"]]
+		if(!istype(taur, required_taur_type))
+			return TRUE
+	var/datum/limb_slot/left = proposed[BODY_ZONE_L_LEG]
+	var/datum/limb_slot/right = proposed[BODY_ZONE_R_LEG]
+	if(!istype(left) || !istype(right) || left.zone != BODY_ZONE_L_LEG || right.zone != BODY_ZONE_R_LEG)
+		return FALSE
+	var/static/datum/limb_slot/naga_tail/tail = new
+	proposed[BODY_ZONE_L_LEG] = tail
+	proposed -= BODY_ZONE_R_LEG
+	return TRUE
 
 // Навык принадлежит личности; изменение анатомии тела само по себе его не переписывает.
 /datum/mind/proc/set_naga_locomotion(enabled, update_mobility = TRUE)
@@ -93,26 +117,46 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	if(update_mobility && isliving(current) && .)
 		current?.update_mobility()
 
+/datum/mind/proc/on_medical_scan(mob/living/carbon/human/body, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(current == body && body.mind == src && (scan.mode & MEDICAL_SCAN_HEALTH))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/datum/mind/proc/read_medical_scan(mob/living/carbon/human/body, datum/medical_scan/scan)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(current != body || body.mind != src)
+		return
+	if(HAS_TRAIT(src, TRAIT_NAGA_LOCOMOTION) && !HAS_TRAIT(body, TRAIT_NAGA_ANATOMY))
+		scan.add_feature(TRAIT_NAGA_LOCOMOTION, "Хвостовая моторика", "Пациент умеет передвигаться только опорным хвостом. Ноги этого тела не дают ему возможности ходить. Для восстановления ходьбы ампутируйте обе ноги, затем пересадите опорный хвост через доступ в паху.")
+	else if(HAS_TRAIT(body, TRAIT_NAGA_ANATOMY) && !HAS_TRAIT(src, TRAIT_NAGA_LOCOMOTION))
+		scan.add_feature(TRAIT_NAGA_LOCOMOTION, "Ножная моторика", "Пациент умеет ходить только на ногах и не умеет пользоваться опорным хвостом этого тела. Возможно лишь ползание на руках. Для привычного передвижения требуется тело с ногами.")
+
 /mob/living/carbon/human
 	var/list/applied_innate_features
 
 /mob/living/carbon/human/proc/sync_innate_features()
-	if(!dna?.species)
-		return
+	SHOULD_CALL_PARENT(TRUE)
+	if(!dna?.species || pending_limb_layout)
+		return FALSE
 	var/list/selected = dna.features["innate_features"]
+	var/list/next_features = list()
+	if(islist(selected))
+		for(var/feature_id in selected)
+			if(istext(feature_id) && GLOB.innate_features[feature_id])
+				next_features |= feature_id
+	if((length(next_features) || length(applied_innate_features)) && !dna.species.sync_limb_layout(src, dna.species, next_features))
+		return FALSE
 	for(var/feature_id in applied_innate_features)
-		if(islist(selected) && (feature_id in selected))
+		if(feature_id in next_features)
 			continue
 		var/datum/innate_feature/feature = GLOB.innate_features[feature_id]
 		feature?.remove_from_human(src)
-	applied_innate_features = list()
-	if(islist(selected))
-		for(var/feature_id in selected)
-			var/datum/innate_feature/feature = GLOB.innate_features[feature_id]
-			if(!feature)
-				continue
-			feature.apply_to_human(src)
-			applied_innate_features |= feature_id
+	applied_innate_features = next_features
+	for(var/feature_id in next_features)
+		var/datum/innate_feature/feature = GLOB.innate_features[feature_id]
+		feature.apply_to_human(src)
+	SEND_SIGNAL(src, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
+	return TRUE
 
 /datum/preferences
 	var/list/innate_features = list()
@@ -148,12 +192,24 @@ GLOBAL_LIST_INIT(innate_features, init_innate_features())
 	return selected
 
 /datum/preferences/proc/apply_innate_features(mob/living/carbon/human/character)
-	character.dna.features["innate_features"] = valid_innate_features()
+	var/datum/dna/original_dna = character.dna
+	var/list/previous = original_dna.features["innate_features"]
+	var/list/selected = valid_innate_features()
+	original_dna.features["innate_features"] = selected
 	// Настройки меняют навык и тело вместе, без промежуточного падения из-за несовпадения моторики.
-	var/motor_changed = character.mind?.set_naga_locomotion(INNATE_NAGA_TAIL in character.dna.features["innate_features"], update_mobility = FALSE)
-	character.sync_innate_features()
-	if(motor_changed)
+	var/datum/mind/person = character.mind
+	var/was_trained = person && HAS_TRAIT_FROM(person, TRAIT_NAGA_LOCOMOTION, INNATE_NAGA_TAIL)
+	var/motor_changed = person?.set_naga_locomotion(INNATE_NAGA_TAIL in selected, update_mobility = FALSE)
+	if(!character.sync_innate_features())
+		if(!QDELETED(original_dna) && original_dna.features["innate_features"] == selected)
+			original_dna.features["innate_features"] = previous
+		// Внешний источник может сохранять навык при смене собственного источника.
+		if(!QDELETED(person))
+			person.set_naga_locomotion(was_trained)
+		return FALSE
+	if(motor_changed && !QDELETED(character))
 		character.update_mobility()
+	return TRUE
 
 /datum/character_setup/proc/build_innate_data()
 	var/list/items = list()

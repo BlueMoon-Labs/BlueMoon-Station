@@ -452,14 +452,11 @@
 	desc = "Уникальный полевой дефибриллятор Чёрной Мезы. Полностью реанимирует пациента: восстанавливает отсутствующие и разрушенные органы, включая сердце и мозг. Работает только в пределах Сектора H."
 	icon_state = "defibcombat"
 	item_state = "defibcombat"
-	mesa_defib = TRUE
 	cell_removable = FALSE
 	var/mesa_used = FALSE
 
 /obj/item/defibrillator/compact/combat/mesa/make_paddles()
-	var/obj/item/shockpaddles/mesa/P = new /obj/item/shockpaddles/mesa(src)
-	P.mesa_defib = src
-	return P
+	return new /obj/item/shockpaddles/mesa(src)
 
 /obj/item/defibrillator/compact/combat/mesa/update_power()
 	if(mesa_used)
@@ -468,7 +465,7 @@
 		return
 	..()
 
-/obj/item/defibrillator/proc/mesa_zone_active(atom/A)
+/obj/item/defibrillator/compact/combat/mesa/proc/mesa_zone_active(atom/A)
 	if(!A || QDELETED(A))
 		return FALSE
 	if(SSblackmesa_events && SSblackmesa_events.mesa_actor_in_zone(A))
@@ -479,10 +476,10 @@
 // но без требования живого клиента - реанимируются только тела с mind
 // (игроки, ставшие призраками). Полностью пустые тела без mind - нет.
 // DNR (can_reenter_corpse = FALSE) по-прежнему блокирует.
-/obj/item/defibrillator/proc/mesa_can_revive(mob/living/carbon/H)
+/obj/item/defibrillator/compact/combat/mesa/proc/mesa_can_revive(mob/living/carbon/H)
 	if(!H || QDELETED(H))
 		return FALSE
-	if(!H.mind || H.suiciding || H.hellbound || !H.owns_soul())
+	if(!H.mind || H.mind.current != H || H.suiciding || H.hellbound || !H.owns_soul())
 		return FALSE
 	if(HAS_TRAIT_NOT_FROM(H, TRAIT_NOCLONE, CHANGELING_DRAIN))
 		return FALSE
@@ -491,24 +488,42 @@
 		return FALSE
 	return TRUE
 
-/obj/item/defibrillator/proc/mesa_restore_patient(mob/living/carbon/H)
+/obj/item/defibrillator/compact/combat/mesa/proc/mesa_restore_patient(mob/living/carbon/H)
 	if(!H || QDELETED(H))
 		return
-	// Отсутствующие жизненно важные органы ставим на место.
-	if(!H.getorganslot(ORGAN_SLOT_HEART))
-		var/obj/item/organ/heart/Ht = new /obj/item/organ/heart()
-		Ht.Insert(H)
-	if(!H.getorganslot(ORGAN_SLOT_BRAIN))
-		var/obj/item/organ/brain/BR = new /obj/item/organ/brain()
-		BR.Insert(H)
+	var/datum/species/species = H.dna?.species
+	// Учитываем в том числе виды, у которых роль мозга выполняет устройство.
+	var/static/list/vital_organs = list(ORGAN_SLOT_HEART = /obj/item/organ/heart, ORGAN_SLOT_BRAIN = /obj/item/organ/brain)
+	for(var/slot in vital_organs)
+		if(H.get_anatomy_item(slot))
+			continue
+		if(species)
+			if(species.resolve_organ_type(slot) && species.resolve_organ_socket(slot).socket.regenerates)
+				species.grant_species_organ(H, slot)
+		else
+			var/organ_type = vital_organs[slot]
+			var/obj/item/organ/organ = new organ_type()
+			if(organ.can_install_automatically(H))
+				organ.Insert(H)
+			if(!QDELETED(organ))
+				organ.discard_unclaimed(H?.drop_location())
+		if(QDELETED(H) || H.dna?.species != species)
+			return FALSE
 	// Доставляем остальные недостающие органы. fully_heal снимает повреждения
 	// органов, травмы мозга, раны/кровотечения и восстанавливает кровь.
 	H.regenerate_organs()
+	if(QDELETED(H) || H.dna?.species != species)
+		return FALSE
+	// В отличие от обычного лечения этот дефибриллятор может вернуть и уникальное ядро.
+	for(var/slot in species?.get_vital_organ_slots())
+		if(!H.getorganslot(slot))
+			species.grant_species_organ(H, slot)
+			if(QDELETED(H) || H.dna?.species != species)
+				return FALSE
 	H.fully_heal(admin_revive = FALSE)
+	return !QDELETED(H) && H.dna?.species == species
 
-// Лопатки особого дефибриллятора Сектора H. Полностью переопределяют do_help:
-// реанимация не зависит от состояния органов, давности смерти и повреждений,
-// но блокируется DNR/адскими контрактами. Одноразовость обеспечивает mesa_used.
+// Сектор H использует общую подготовку электродов, но допускает воссоздание утраченных органов.
 /obj/item/shockpaddles/mesa
 	name = "paddles of the Sector H defibrillator"
 	desc = "A pair of paddles wired into the unique Sector H combat defibrillator. Delivers a full medical reboot to the patient."
@@ -517,85 +532,44 @@
 	icon_state = "syndiepaddles0"
 	item_state = "syndiepaddles0"
 	base_icon_state = "syndiepaddles"
-	var/obj/item/defibrillator/compact/combat/mesa/mesa_defib
 
-/obj/item/shockpaddles/mesa/do_help(mob/living/carbon/H, mob/living/user)
-	if(!mesa_defib || QDELETED(mesa_defib))
-		return ..()
-	user.visible_message("<span class='warning'>[user] begins to place [src] on [H]'s chest.</span>", "<span class='warning'>You begin to place [src] on [H]'s chest...</span>")
-	busy = TRUE
-	update_icon()
+/obj/item/shockpaddles/mesa/notify_patient(mob/living/carbon/patient)
+	var/obj/item/defibrillator/compact/combat/mesa/unit = defib
+	if(!istype(unit) || unit.mesa_used || !unit.mesa_zone_active(patient))
+		return
+	if(patient.stat == DEAD && unit.mesa_can_revive(patient) && !unit.grab_ghost && !patient.can_revive())
+		patient.notify_ghost_cloning("Вас пытаются оживить дефибриллятором. Вернитесь в тело, если хотите ожить!", source = src)
+		return
+	return ..()
 
-	// Базовый attack() шлёт призраку notify_ghost_cloning только если
-	// defib.grab_ghost или H.can_revive() - но mesa-реанимация работает
-	// именно на тех, кого can_revive() отклоняет, поэтому алерт терялся.
-	// Условие !can_revive() не даёт продублировать алерт обычному пациенту.
-	if(H.stat == DEAD && mesa_defib && mesa_defib.mesa_can_revive(H) && !(defib && defib.grab_ghost) && !H.can_revive())
-		H.notify_ghost_cloning("Your heart is being defibrillated. Re-enter your corpse if you want to be revived!", source = src)
+/obj/item/shockpaddles/mesa/correct_rhythm(mob/living/carbon/patient, mob/living/user)
+	. = ..()
+	if(!QDELETED(src))
+		finish_discharge(user)
 
-	var/primetimer = 30 - defib.primetime
-	var/primetimer2 = 20 - defib.primetime
-
-	if(do_after(user, primetimer, H))
-		user.visible_message("<span class='notice'>[user] places [src] on [H]'s chest.</span>", "<span class='warning'>You place [src] on [H]'s chest.</span>")
-		playsound(src, 'sound/machines/defib_charge.ogg', 75, 0)
-		if(do_after(user, primetimer2, H))
-			if(H.stat == DEAD)
-				var/failed
-				if(H.hellbound || !H.owns_soul())
-					failed = span_warning("[defib] жужжит: Реанимация не удалась - кажется, душа пациента находится на другом плане существования. Дальнейшие попытки бесполезны.")
-				else if(!defib.mesa_can_revive(H))
-					failed = span_warning("[defib] жужжит: Реанимация не удалась - возвращение пациента к жизни невозможно. Дальнейшие попытки бесполезны.")
-				else if(!mesa_defib.mesa_zone_active(H))
-					failed = "<span class='warning'>[defib] жужжит: Устройство работает только в пределах Сектора H. Операция прервана.</span>"
-				if(failed)
-					user.visible_message(failed)
-					playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-				else
-					user.visible_message("<span class='notice'>[defib] пищит: Реанимация прошла успешно.</span>")
-					playsound(src, 'sound/machines/defib_success.ogg', 50, 0)
-					H.set_heartattack(FALSE)
-					mesa_defib.mesa_restore_patient(H)
-					var/revived = H.revive(post_revive_effects = TRUE, medical_revive = FALSE)
-					if(revived)
-						mesa_defib.mesa_used = TRUE
-						mesa_defib.update_power()
-						H.notify_ghost_cloning("Your heart is being defibrillated!")
-						H.grab_ghost()
-					H.emote("gasp")
-					H.Jitter(100)
-					SEND_SIGNAL(H, COMSIG_LIVING_MINOR_SHOCK)
-					log_combat(user, H, "revived", defib)
-					econ_record_revive(user, H)
-					H.mind?.revival_handle_memory("defibrillator")
-			else if(H.undergoing_cardiac_arrest())
-				var/obj/item/organ/heart = H.getorgan(/obj/item/organ/heart)
-				if(heart && !(heart.organ_flags & ORGAN_FAILING))
-					H.set_heartattack(FALSE)
-					user.visible_message("<span class='notice'>[defib] pings: Patient's heart is now beating again.</span>")
-				else
-					user.visible_message("<span class='warning'>[defib] buzzes: Resuscitation failed, heart damage detected.</span>")
-				playsound(src, 'sound/machines/defib_zap.ogg', 50, 1, -1)
-			else if(H.has_status_effect(/datum/status_effect/heretic_dance_earworm))
-				H.remove_status_effect(/datum/status_effect/heretic_dance_earworm)
-				user.visible_message("<span class='notice'>[defib] pings: Arrhythmia corrected.</span>")
-				playsound(src, 'sound/machines/defib_zap.ogg', 50, 1, -1)
-			else
-				user.visible_message("<span class='warning'>[defib] buzzes: Patient is not in a valid state. Operation aborted.</span>")
-				playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-
-			if(req_defib)
-				defib.deductcharge(revivecost)
-				cooldown = 1
-			update_icon()
-			if(SEND_SIGNAL(src, COMSIG_DEFIBRILLATOR_SUCCESS) & COMPONENT_DEFIB_STOP)
-				return
-			if(req_defib)
-				defib.cooldowncheck(user)
-			else
-				recharge(60)
-	busy = FALSE
-	update_icon()
+/obj/item/shockpaddles/mesa/resuscitate(datum/resuscitation/attempt, mob/living/user, elapsed)
+	var/obj/item/defibrillator/compact/combat/mesa/unit = defib
+	var/mob/living/carbon/patient = attempt.patient
+	if(!istype(unit) || QDELETED(unit) || unit.mesa_used || !attempt.current() || !unit.mesa_can_revive(patient))
+		user.visible_message(span_warning("Возвращение сознания пациента невозможно."))
+	else if(!unit.mesa_zone_active(patient))
+		user.visible_message(span_warning("Устройство работает только в пределах Сектора H. Операция прервана."))
+	else
+		patient.set_heartattack(FALSE)
+		// Отсутствующие органы могут появиться. Личность, вид и место должны остаться прежними.
+		if(unit.mesa_restore_patient(patient) && !QDELETED(unit) && patient.mind == attempt.identity && patient.timeofdeath == attempt.death_time && unit.mesa_can_revive(patient) && unit.mesa_zone_active(patient))
+			if(patient.revive(post_revive_effects = TRUE, medical_revive = FALSE) && !QDELETED(patient) && patient.stat != DEAD && patient.mind == attempt.identity)
+				unit.mesa_used = TRUE
+				unit.update_power()
+				patient.notify_ghost_cloning("Ваше сердце запущено дефибриллятором!")
+				patient.grab_ghost()
+				patient.emote("gasp")
+				patient.Jitter(100)
+				SEND_SIGNAL(patient, COMSIG_LIVING_MINOR_SHOCK)
+				return report_revival(patient, user)
+		user.visible_message(span_warning("Тело не удалось реанимировать."))
+	playsound(src, 'sound/machines/defib_failed.ogg', 50, FALSE)
+	return FALSE
 
 /obj/item/reagent_containers/hypospray/medipen/mesa_robot/update_icon_state()
 	if(reagents.total_volume > 0)

@@ -3,12 +3,12 @@
 	desc = "Хирургическая процедура, направленная на восстановление повреждений или коррекцию глаз пациента."
 	steps = list(/datum/surgery_step/incise, /datum/surgery_step/retract_skin, /datum/surgery_step/clamp_bleeders, /datum/surgery_step/fix_eyes, /datum/surgery_step/close)
 	target_mobtypes = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
-	possible_locs = list(BODY_ZONE_PRECISE_EYES)
+	target_organ_slot = ORGAN_SLOT_EYES
 	requires_bodypart_type = BODYPART_ORGANIC
 	icon_state = "eyeballs"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/eye_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/eye_surgery/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	. = ..()
 	if(!.)
 		return .
@@ -43,12 +43,16 @@
 
 /datum/surgery_step/fix_eyes/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	. = ..()
-	if(target.getorgan(/obj/item/organ/brain))
-		display_results(user, target, "<span class='warning'>You accidentally stab [target] right in the brain!</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>")
-		target.adjustOrganLoss(ORGAN_SLOT_BRAIN, 70)
-	else
-		display_results(user, target, "<span class='warning'>You accidentally stab [target] right in the brain! Or would have, if [target] had a brain.</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain! Or would have, if [target] had a brain.</span>",
-			"<span class='warning'>[user] accidentally stabs [target] right in the brain!</span>")
+	damage_nearby_brain(user, target, target_zone)
+
+// Соскользнувший инструмент может задеть только мозг в той же части тела, что и глаза.
+/datum/surgery_step/proc/damage_nearby_brain(mob/user, mob/living/carbon/target, target_zone)
+	if(!target.has_brain_in_bodypart(target_zone))
+		display_results(user, target, span_warning("Инструмент соскальзывает с цели!"),
+			span_warning("У [user] соскальзывает инструмент!"),
+			span_warning("У [user] соскальзывает инструмент!"))
+		return
+	display_results(user, target, span_warning("Вы случайно задеваете мозг [target]!"),
+		span_warning("[user] случайно задевает мозг [target]!"),
+		span_warning("[user] случайно задевает мозг [target]!"))
+	target.adjustOrganLoss(ORGAN_SLOT_BRAIN, 70)

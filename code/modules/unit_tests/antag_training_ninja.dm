@@ -120,15 +120,18 @@
 	added_players = list(body) - GLOB.player_list
 	GLOB.player_list += added_players
 	GLOB.unit_test_chat_capture = list()
-	var/news_before = GLOB.news_network.lastAction
+	var/list/news_before = antag_training_news_messages()
 
 	var/obj/machinery/computer/antag_training_mockup/records = antag_training_ninja_find(station, /obj/machinery/computer/antag_training_mockup/records)
 	var/obj/machinery/computer/antag_training_mockup/comms = antag_training_ninja_find(station, /obj/machinery/computer/antag_training_mockup/comms)
 	TEST_ASSERT(records && comms, "В макете стоят учебные консоли записей и связи.")
 	antag_training_ninja_touch(body, gloves, records, 30 SECONDS)
 	TEST_ASSERT_EQUAL(security_record.fields["criminal"], SEC_RECORD_STATUS_NONE, "Учебный взлом записей не трогает записи охраны станции.")
+	TEST_ASSERT(!gloves.security_console_hack_success, "Учебный взлом не выполняет операцию настоящей консоли записей.")
 	antag_training_ninja_touch(body, gloves, comms, 30 SECONDS)
-	TEST_ASSERT_EQUAL(GLOB.news_network.lastAction, news_before, "Учебный взлом связи не публикует объявлений.")
+	var/list/fresh_news = antag_training_news_messages() - news_before
+	TEST_ASSERT(!length(fresh_news), "Учебный взлом связи не публикует объявлений: новых сообщений [length(fresh_news)].")
+	TEST_ASSERT(!gloves.communication_console_hack_success, "Учебный взлом не выполняет операцию настоящей консоли связи.")
 	TEST_ASSERT(antag_training_heard(body, "Учебный взлом выполнен"), "Взлом сообщает, что он учебный.")
 	TEST_ASSERT(!antag_training_heard(body, "Макет консоли"), "Взлом перчатками не показывает отказ макета.")
 	TEST_ASSERT(!antag_training_heard(body, "Зарегистрирован сигнал коммуникаций"), "Учебный взлом связи не объявляет угрозу.")

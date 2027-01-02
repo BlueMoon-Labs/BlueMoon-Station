@@ -237,29 +237,8 @@
 	AddComponent(/datum/component/two_handed, force_unwielded=5, force_wielded=30, icon_wielded="crucible1", wieldsound = 'sound/weapons/saberon.ogg', unwieldsound = 'sound/weapons/saberoff.ogg')
 
 /obj/item/crucible/suicide_act(mob/living/carbon/user)
-	if(wielded)
-		user.visible_message("<span class='suicide'>[user] DOOMs themselves with the [src]!</span>")
-
-		var/obj/item/bodypart/head/myhead = user.get_bodypart(BODY_ZONE_HEAD)//stole from chainsaw code
-		var/obj/item/organ/brain/B = user.getorganslot(ORGAN_SLOT_BRAIN)
-		B.organ_flags &= ~ORGAN_VITAL	//this cant possibly be a good idea
-		var/randdir
-		for(var/i in 1 to 24)//like a headless chicken!
-			if(user.is_holding(src))
-				randdir = pick(GLOB.alldirs)
-				user.Move(get_step(user, randdir),randdir)
-				user.emote("spin")
-				if (i == 3 && myhead)
-					myhead.drop_limb()
-				sleep(3)
-			else
-				user.visible_message("<span class='suicide'>[user] panics and starts choking to death!</span>")
-				return OXYLOSS
-
-
-	else
-		user.visible_message("<span class='suicide'>[user] begins beating themself to death with \the [src]'s handle! It probably would've been cooler if [user.ru_who()] turned it on first!</span>")
-	return BRUTELOSS
+	var/datum/component/two_handed/grip = GetComponent(/datum/component/two_handed)
+	return grip?.spinning_blade_suicide(user, "[user] обрекает себя на гибель взмахом [src]!") || BRUTELOSS
 
 /obj/item/crucible/update_icon_state()
 	if(wielded)

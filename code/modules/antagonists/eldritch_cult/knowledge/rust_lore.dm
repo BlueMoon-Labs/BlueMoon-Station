@@ -168,11 +168,11 @@
 	if(current == body)
 		return
 	if(current?.physiology)
-		current.physiology.heretic_stamina_mod /= HERETIC_RUST_FOOTING_STAMINA_MOD
+		current.physiology.remove_modifier(src, "rust_footing")
 	footing_body = null
 	if(!ishuman(body) || !body.physiology)
 		return
-	body.physiology.heretic_stamina_mod *= HERETIC_RUST_FOOTING_STAMINA_MOD
+	body.physiology.set_modifier(src, "rust_footing", list("stamina_mod" = HERETIC_RUST_FOOTING_STAMINA_MOD))
 	footing_body = WEAKREF(body)
 
 /datum/eldritch_knowledge/rust_regen/on_life(mob/user)

@@ -10,26 +10,37 @@
 	. = ..()
 	SEND_SIGNAL(pocket, COMSIG_TRY_STORAGE_SHOW, imp_in, TRUE)
 
-/obj/item/implant/storage/removed(source, silent = FALSE, special = 0)
-	if(!special)
-		QDEL_NULL(pocket)
+/obj/item/implant/storage/removed(mob/living/source, silent = FALSE, special = 0)
+	. = ..()
+	if(!. || QDELETED(pocket))
+		return
+	if(pocket.loc != source)
+		pocket = null
+	else if(special)
+		pocket.forceMove(src)
 	else
-		pocket?.moveToNullspace()
+		// Компонент хранилища уже выгружает содержимое на пол при удалении.
+		QDEL_NULL(pocket)
+
+/obj/item/implant/storage/Destroy()
+	if(pocket?.loc == src || pocket?.loc == imp_in)
+		QDEL_NULL(pocket)
+	pocket = null
 	return ..()
 
-/obj/item/implant/storage/implant(mob/living/target, mob/user, silent = FALSE)
-	for(var/X in target.implants)
-		if(istype(X, type))
-			var/obj/item/implant/storage/imp_e = X
-			var/datum/component/storage/STR = imp_e.pocket.GetComponent(/datum/component/storage)
-			if(!STR || (STR && STR.max_items < max_slot_stacking))
-				imp_e.pocket.AddComponent(/datum/component/storage/concrete/implant)
-				qdel(src)
-				return TRUE
-			return FALSE
+/obj/item/implant/storage/merge_into(obj/item/implant/storage/existing)
+	if(pocket || QDELETED(existing.pocket) || existing.pocket.loc != existing.imp_in)
+		return FALSE
+	var/datum/component/storage/storage = existing.pocket.GetComponent(/datum/component/storage)
+	if(storage && storage.max_items >= max_slot_stacking)
+		return FALSE
+	existing.pocket.AddComponent(/datum/component/storage/concrete/implant)
+	return TRUE
+
+/obj/item/implant/storage/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
-	if(.)
-		if(!QDELETED(pocket))
+	if(. && !QDELETED(src) && imp_in == target)
+		if(!QDELETED(pocket) && pocket.loc == src)
 			pocket.forceMove(target)
 		else
 			pocket = new(target)

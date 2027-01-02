@@ -390,17 +390,17 @@
 /datum/unit_test/heretic_rust_regen_behaviors/Run()
 	var/datum/antagonist/heretic/heretic = allocate_deed_heretic(PATH_RUST)
 	var/mob/living/carbon/human/user = heretic.owner.current
-	var/original_mod = user.physiology.heretic_stamina_mod
+	var/original_mod = user.physiology.stamina_mod
 	heretic.gain_knowledge(/datum/eldritch_knowledge/rust_regen)
 	var/datum/eldritch_knowledge/rust_regen/regen = heretic.get_knowledge(/datum/eldritch_knowledge/rust_regen)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod) < 0.001, "Вне ржавчины урон выносливости прежний.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod) < 0.001, "Вне ржавчины урон выносливости прежний.")
 	var/turf/rust = get_step(user, EAST)
 	rust = rust.ChangeTurf(/turf/open/floor/plating/rust)
 	var/turf/plain = get_turf(user)
 	user.forceMove(rust)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "На ржавчине урон выносливости слабее.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "На ржавчине урон выносливости слабее.")
 	user.forceMove(plain)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod) < 0.001, "Сход с ржавчины возвращает урон выносливости.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod) < 0.001, "Сход с ржавчины возвращает урон выносливости.")
 	user.forceMove(rust)
 	regen.passive_level = 2
 	var/obj/item/bodypart/arm = user.get_bodypart(BODY_ZONE_L_ARM)
@@ -420,7 +420,7 @@
 	TEST_ASSERT(liver.damage < 10, "Третий уровень заживляет органы.")
 	TEST_ASSERT_NOTNULL(user.get_bodypart(BODY_ZONE_R_LEG), "Третий уровень отращивает конечность.")
 	regen.on_body_lose(user)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod) < 0.001, "Покинутое тело не сохраняет защиту выносливости.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod) < 0.001, "Покинутое тело не сохраняет защиту выносливости.")
 
 /// Очаг без медальона: в центре свой нарост, новые клетки проедает ржавчина, а метка, хватка и звуки пути - свои.
 /datum/unit_test/heretic_rust_own_assets/Run()
@@ -962,14 +962,14 @@
 	var/mob/living/carbon/human/user = heretic.owner.current
 	heretic.gain_knowledge(/datum/eldritch_knowledge/rust_regen)
 	var/datum/eldritch_knowledge/rust_regen/regen = heretic.get_knowledge(/datum/eldritch_knowledge/rust_regen)
-	var/original_mod = user.physiology.heretic_stamina_mod
+	var/original_mod = user.physiology.stamina_mod
 	var/turf/plain_floor = heretic_lead_test_spot(0, 0)
 	var/turf/rust = heretic_lead_test_spot(1, 0)
 	rust = rust.ChangeTurf(/turf/open/floor/plating/rust)
 	user.forceMove(rust)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "На ржавчине урон выносливости слабее.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "На ржавчине урон выносливости слабее.")
 	user.forceMove(plain_floor)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "С Подковой стойкость держится после схода.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod * HERETIC_RUST_FOOTING_STAMINA_MOD) < 0.001, "С Подковой стойкость держится после схода.")
 	TEST_ASSERT(abs(timeleft(regen.grace_timer) - HERETIC_RUST_SHOE_GRACE) < 1, "Запас Подковы - 4 секунды.")
 	user.adjustBruteLoss(20)
 	regen.on_life(user)
@@ -978,7 +978,7 @@
 	regen.grace_timer = null
 	regen.grace_until = world.time
 	regen.update_footing(user)
-	TEST_ASSERT(abs(user.physiology.heretic_stamina_mod - original_mod) < 0.001, "После запаса стойкость уходит.")
+	TEST_ASSERT(abs(user.physiology.stamina_mod - original_mod) < 0.001, "После запаса стойкость уходит.")
 
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human, heretic_lead_test_spot(4, 0))
 	TEST_ASSERT(!findtext(heretic_rust_chain_block_reason(user, victim), "ржавого пола"), "С Подковой цепь бросается вплотную к ржавчине.")

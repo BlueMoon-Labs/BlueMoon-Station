@@ -975,50 +975,47 @@
 		update_appearance()
 	return TRUE
 
-// attack with hand - remove cell (if cover open) or interact with the APC
+#define APC_CONTACT_CHARGE 10
+#define APC_CONTACT_LIMIT 145
+
+// Обычное взаимодействие открывает панель до on_attack_hand. У контакта свой исход, включая отмену.
+/obj/machinery/power/apc/proc/uses_contact(mob/user)
+	return !QDELETED(user) && (user.a_intent == INTENT_HARM || user.a_intent == INTENT_GRAB) && (power_contact_flags(user) & POWER_CAP_CHANNEL)
+
+/obj/machinery/power/apc/_try_interact(mob/user)
+	if(uses_contact(user) || QDELETED(src) || QDELETED(user))
+		return TRUE
+	return ..()
+
+/obj/machinery/power/apc/proc/prepare_contact(mob/living/carbon/user)
+	RETURN_TYPE(/datum/bioelectric_channel)
+	var/drain = user.a_intent == INTENT_HARM
+	var/amount = drain ? APC_CONTACT_CHARGE : -APC_CONTACT_CHARGE
+	return new /datum/bioelectric_channel(user, src, PROC_REF(check_contact), amount, cell, amount, drain ? APC_CONTACT_LIMIT : INFINITY)
+
+/obj/machinery/power/apc/proc/check_contact(datum/bioelectric_channel/channel)
+	if(!cell || cell != channel.cell || cell.loc != src || channel.body.get_active_held_item())
+		return FALSE
+	if(channel.energy > 0)
+		return channel.body.a_intent == INTENT_HARM && cell.charge > cell.maxcharge / 2
+	return channel.body.a_intent == INTENT_GRAB
 
 /obj/machinery/power/apc/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)
-	apc_unpark() // pulling the cell or ethereal-draining it changes charge without touching the area draw
-	if(isethereal(user))
-		var/mob/living/carbon/human/H = user
-		if(H.a_intent == INTENT_HARM)
-			if(cell.charge <= (cell.maxcharge / 2)) // if charge is under 50% you shouldnt drain it
-				to_chat(H, "<span class='warning'>The APC doesn't have much power, you probably shouldn't drain any.</span>")
-				return
-			var/obj/item/organ/stomach/ethereal/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
-			if(stomach.crystal_charge > 145)
-				to_chat(H, "<span class='warning'>Your charge is full!</span>")
-				return
-			to_chat(H, "<span class='notice'>You start channeling some power through the APC into your body.</span>")
-			if(do_after(user, 75, target = src))
-				if(cell.charge <= (cell.maxcharge / 2) || (stomach.crystal_charge > 145))
-					return
-				if(istype(stomach))
-					to_chat(H, "<span class='notice'>You receive some charge from the APC.</span>")
-					stomach.adjust_charge(10)
-					cell.charge -= 10
-				else
-					to_chat(H, "<span class='warning'>You can't receive charge from the APC!</span>")
+	apc_unpark()
+	if(uses_contact(user))
+		if(QDELETED(src) || QDELETED(user))
 			return
-		if(H.a_intent == INTENT_GRAB)
-			if(cell.charge == cell.maxcharge)
-				to_chat(H, "<span class='warning'>The APC is full!</span>")
-				return
-			var/obj/item/organ/stomach/ethereal/stomach = H.getorganslot(ORGAN_SLOT_STOMACH)
-			if(stomach.crystal_charge < 10)
-				to_chat(H, "<span class='warning'>Your charge is too low!</span>")
-				return
-			to_chat(H, "<span class='notice'>You start channeling power through your body into the APC.</span>")
-			if(do_after(user, 75, target = src))
-				if(cell.charge == cell.maxcharge || (stomach.crystal_charge < 10))
-					return
-				if(istype(stomach))
-					to_chat(H, "<span class='notice'>You transfer some power to the APC.</span>")
-					stomach.adjust_charge(-10)
-					cell.charge += 10
-				else
-					to_chat(H, "<span class='warning'>You can't transfer power to the APC!</span>")
+		if(QDELETED(cell) || cell.loc != src)
+			to_chat(user, span_warning("В контроллере нет батареи."))
 			return
+		var/datum/bioelectric_channel/channel = prepare_contact(user)
+		if(channel.perform_exchange(7.5 SECONDS) && !QDELETED(src))
+			apc_unpark()
+			update_appearance()
+		qdel(channel)
+		return
+	if(QDELETED(src) || QDELETED(user))
+		return
 	if(opened && (!issilicon(user)))
 		if(cell)
 			user.visible_message("[user] removes \the [cell] from [src]!","<span class='notice'>You remove \the [cell].</span>")
@@ -1030,6 +1027,9 @@
 		return
 	if((machine_stat & MAINT) && !opened) //no board; no interface
 		return
+
+#undef APC_CONTACT_CHARGE
+#undef APC_CONTACT_LIMIT
 
 /obj/machinery/power/apc/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -1321,106 +1321,144 @@
 	A = malf.throw_alert("hackingapc", /atom/movable/screen/alert/hackingapc)
 	A.target = src
 
+/obj/machinery/power/apc/proc/can_occupy_shunt(mob/living/silicon/ai/malf, mob/living/silicon/ai/core, atom/source_location, atom/controller_location, obj/item/mmi/carrier, mob/living/silicon/ai/hacker, mob/living/silicon/ai/copy)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(malf) || QDELETED(core) || QDELETED(copy))
+		return FALSE
+	if(!transfer_in_progress || occupier || loc != controller_location || !is_station_level(z) || malfai != hacker || copy.loc != src)
+		return FALSE
+	if(malf.loc != source_location || (malf.parent || malf) != core || !malf.can_shunt || malf.shunted || malf.stat == DEAD || core.stat == DEAD)
+		return FALSE
+	return core.mmi == carrier && (!carrier || (!QDELETED(carrier) && carrier.loc == core))
+
 /obj/machinery/power/apc/proc/malfoccupy(mob/living/silicon/ai/malf)
-	if(!istype(malf))
-		return
-	if(istype(malf.loc, /obj/machinery/power/apc)) // Already in an APC
-		to_chat(malf, "<span class='warning'>You must evacuate your current APC first!</span>")
-		return
+	if(QDELETED(src) || !istype(malf) || QDELETED(malf) || transfer_in_progress || occupier || malf.shunted || malf.stat == DEAD)
+		return FALSE
+	if(istype(malf.loc, /obj/machinery/power/apc))
+		to_chat(malf, span_warning("Сначала покиньте текущий ЛКП!"))
+		return FALSE
 	if(!malf.can_shunt)
-		to_chat(malf, "<span class='warning'>You cannot shunt!</span>")
-		return
+		to_chat(malf, span_warning("Перенос процессов недоступен!"))
+		return FALSE
 	if(!is_station_level(z))
-		return
+		return FALSE
+	var/datum/mind/person = malf.mind
+	var/mob/living/silicon/ai/core = malf.parent || malf
+	if(QDELETED(person) || person.current != malf || QDELETED(core) || core.stat == DEAD)
+		return FALSE
+	// Сигналы переноса могут занять ЛКП, сменить владельца или переместить участников.
+	transfer_in_progress = TRUE
+	var/mob/living/silicon/ai/copy = new(src, malf.laws, malf, CALLBACK(src, PROC_REF(can_occupy_shunt), malf, core, malf.loc, loc, core.mmi, malfai))
+	if(!QDELETED(src))
+		transfer_in_progress = FALSE
+	if(QDELETED(copy) || QDELETED(malf) || copy.mind != person || person.current != copy)
+		return FALSE
 	malf.ShutOffDoomsdayDevice()
-	occupier = new /mob/living/silicon/ai(src, malf.laws, malf) //DEAR GOD WHY?	//IKR????
+	occupier = copy
 	occupier.adjustOxyLoss(malf.getOxyLoss())
 	if(!findtext(occupier.name, "APC Copy"))
 		occupier.name = "[malf.name] APC Copy"
-	if(malf.parent)
-		occupier.parent = malf.parent
-	else
-		occupier.parent = malf
-	malf.shunted = 1
+	occupier.parent = core
+	core.shunted = TRUE
 	occupier.eyeobj.name = "[occupier.name] (AI Eye)"
-	if(malf.parent)
+	if(malf != core)
 		qdel(malf)
 	add_verb(occupier, /mob/living/silicon/ai/proc/corereturn)
 	occupier.cancel_camera()
+	return TRUE
+
+// Перенос подтверждается до удаления временного тела и изменения состояния основного ядра.
+/obj/machinery/power/apc/proc/can_return_shunt(mob/living/silicon/ai/copy, mob/living/silicon/ai/core)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(copy) && !QDELETED(core) && occupier == copy && copy.loc == src && copy.parent == core && core.stat != DEAD
 
 /obj/machinery/power/apc/proc/malfvacate(forced)
-	if(!occupier)
-		return
-	if(occupier.parent && occupier.parent.stat != DEAD)
-		remove_verb(occupier, /mob/living/silicon/ai/proc/corereturn)
-		occupier.mind.transfer_to(occupier.parent)
-		occupier.parent.shunted = 0
-		occupier.parent.setOxyLoss(occupier.getOxyLoss())
-		occupier.parent.cancel_camera()
-		qdel(occupier)
-	else
-		to_chat(occupier, "<span class='danger'>Primary core damaged, unable to return core processes.</span>")
-		if(forced)
-			occupier.forceMove(drop_location())
-			occupier.death()
-			occupier.gib()
-			for(var/obj/item/pinpointer/nuke/P in GLOB.pinpointer_list)
-				P.switch_mode_to(TRACK_NUKE_DISK) //Pinpointers go back to tracking the nuke disk
-				P.alert = FALSE
+	var/mob/living/silicon/ai/copy = occupier
+	if(QDELETED(copy))
+		return FALSE
+	var/mob/living/silicon/ai/core = copy.parent
+	if(!QDELETED(core) && core.stat != DEAD)
+		if(!copy.try_transfer_identity(core, validate = CALLBACK(src, PROC_REF(can_return_shunt), copy, core)))
+			if(!QDELETED(copy))
+				to_chat(copy, span_warning("Возврат в основное ядро прерван."))
+				// При разрушении APC содержимое не должно удалить занятую копию после отказа.
+				if(forced && copy.loc == src)
+					copy.forceMove(drop_location())
+					if(!QDELETED(copy) && copy.loc != src && occupier == copy)
+						occupier = null
+			return FALSE
+		if(QDELETED(copy) || QDELETED(core))
+			return FALSE
+		remove_verb(copy, /mob/living/silicon/ai/proc/corereturn)
+		core.shunted = FALSE
+		core.setOxyLoss(copy.getOxyLoss())
+		core.cancel_camera()
+		if(occupier == copy)
+			occupier = null
+		if(!QDELETED(copy) && !copy.mind && !copy.client && !copy.key)
+			qdel(copy)
+		return TRUE
+	to_chat(copy, span_danger("Основное ядро повреждено. Возврат процессов невозможен."))
+	if(forced)
+		copy.forceMove(drop_location())
+		if(!QDELETED(copy))
+			copy.death()
+			copy.gib()
+		if(occupier == copy)
+			occupier = null
+		for(var/obj/item/pinpointer/nuke/pointer in GLOB.pinpointer_list)
+			pointer.switch_mode_to(TRACK_NUKE_DISK)
+			pointer.alert = FALSE
+	return FALSE
+
+/obj/machinery/power/apc/proc/can_card_shunt(mob/user, mob/living/silicon/ai/copy, datum/mind/person, mob/living/silicon/ai/core, obj/item/aicard/card, atom/card_location, turf/origin)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(user) || QDELETED(copy) || QDELETED(person) || QDELETED(core) || QDELETED(card) || QDELETED(card_location))
+		return FALSE
+	return occupier == copy && copy.loc == src && copy.mind == person && person.current == copy && copy.parent == core && copy.client && copy.stat == CONSCIOUS && core.stat != CONSCIOUS && !card.AI && !card.flush && card.loc == card_location && user.loc == origin && user.Adjacent(src)
 
 /obj/machinery/power/apc/transfer_ai(interaction, mob/user, mob/living/silicon/ai/AI, obj/item/aicard/card)
-	if(card.AI)
-		to_chat(user, "<span class='warning'>[card] is already occupied!</span>")
-		return
-	if(!occupier)
-		to_chat(user, "<span class='warning'>There's nothing in [src] to transfer!</span>")
-		return
-	if(!occupier.mind || !occupier.client)
-		to_chat(user, "<span class='warning'>[occupier] is either inactive or destroyed!</span>")
-		return
-	if(!occupier.parent.stat)
-		to_chat(user, "<span class='warning'>[occupier] is refusing all attempts at transfer!</span>" )
-		return
-	if(transfer_in_progress)
-		to_chat(user, "<span class='warning'>There's already a transfer in progress!</span>")
-		return
-	if(interaction != AI_TRANS_TO_CARD || occupier.stat)
-		return
-	var/turf/T = get_turf(user)
-	if(!T)
-		return
+	if(interaction != AI_TRANS_TO_CARD || transfer_in_progress || QDELETED(user) || QDELETED(card))
+		return FALSE
+	var/mob/living/silicon/ai/copy = occupier
+	var/datum/mind/person = copy?.mind
+	var/mob/living/silicon/ai/core = copy?.parent
+	var/turf/origin = get_turf(user)
+	var/atom/card_location = card.loc
+	if(!can_card_shunt(user, copy, person, core, card, card_location, origin))
+		to_chat(user, span_warning("Перенос ИИ из этого контроллера сейчас невозможен."))
+		return FALSE
 	transfer_in_progress = TRUE
-	user.visible_message("<span class='notice'>[user] slots [card] into [src]...</span>", "<span class='notice'>Transfer process initiated. Sending request for AI approval...</span>")
+	user.visible_message(span_notice("[user] подключает [card] к [src]..."), span_notice("Запрос согласия отправлен ИИ."))
 	playsound(src, 'sound/machines/click.ogg', 50, TRUE)
-	SEND_SOUND(occupier, sound('sound/misc/notice2.ogg')) //To alert the AI that someone's trying to card them if they're tabbed out
-	if(tgui_alert(occupier, "[user] пытается перенести вас в [card.name]. Вы согласны?", "Перенос из ЛКП", list("Да, перенести", "Нет, остаться здесь")) != "Да, перенести")
-		to_chat(user, "<span class='danger'>AI denied transfer request. Process terminated.</span>")
-		playsound(src, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
+	SEND_SOUND(copy, sound('sound/misc/notice2.ogg'))
+	var/answer = tgui_alert(copy, "[user] пытается перенести вас в [card.name]. Вы согласны?", "Перенос из ЛКП", list("Да, перенести", "Нет, остаться здесь"))
+	if(answer != "Да, перенести" || !can_card_shunt(user, copy, person, core, card, card_location, origin))
 		transfer_in_progress = FALSE
-		return
-	if(user.loc != T)
-		to_chat(user, "<span class='danger'>Location changed. Process terminated.</span>")
-		to_chat(occupier, "<span class='warning'>[user] moved away! Transfer canceled.</span>")
+		if(!QDELETED(user))
+			to_chat(user, span_warning("Перенос отменён."))
+		return FALSE
+	to_chat(copy, span_notice("Начинается перенос на [card]."))
+	if(!do_after(user, 5 SECONDS, target = src) || !can_card_shunt(user, copy, person, core, card, card_location, origin))
 		transfer_in_progress = FALSE
-		return
-	to_chat(user, "<span class='notice'>AI accepted request. Transferring stored intelligence to [card]...</span>")
-	to_chat(occupier, "<span class='notice'>Transfer starting. You will be moved to [card] shortly.</span>")
-	if(!do_after(user, 50, target = src))
-		to_chat(occupier, "<span class='warning'>[user] was interrupted! Transfer canceled.</span>")
-		transfer_in_progress = FALSE
-		return
-	if(!occupier || !card)
-		transfer_in_progress = FALSE
-		return
-	user.visible_message("<span class='notice'>[user] transfers [occupier] to [card]!</span>", "<span class='notice'>Transfer complete! [occupier] is now stored in [card].</span>")
-	to_chat(occupier, "<span class='notice'>Transfer complete! You've been stored in [user]'s [card.name].</span>")
-	occupier.forceMove(card)
-	card.AI = occupier
-	occupier.parent.shunted = FALSE
-	occupier.cancel_camera()
-	occupier = null
+		return FALSE
+	copy.forceMove(card)
 	transfer_in_progress = FALSE
-	return
+	if(QDELETED(copy) || QDELETED(card) || card.AI || copy.loc != card || copy.mind != person || person.current != copy)
+		if(!QDELETED(src) && !QDELETED(copy) && copy.loc == card && occupier == copy && !QDELETED(card) && card.AI != copy)
+			copy.forceMove(src)
+		return FALSE
+	card.AI = copy
+	if(!QDELETED(core))
+		core.shunted = FALSE
+	copy.cancel_camera()
+	if(occupier == copy)
+		occupier = null
+	card.update_icon()
+	if(!QDELETED(user))
+		to_chat(user, span_notice("Перенос завершён. [copy] находится на [card]."))
+	to_chat(copy, span_notice("Перенос завершён. Вы находитесь на [card]."))
+	return TRUE
 
 /obj/machinery/power/apc/surplus()
 	if(terminal)

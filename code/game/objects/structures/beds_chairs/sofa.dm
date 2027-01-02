@@ -23,7 +23,7 @@ path/corner/color_name {\
 	var/mutable_appearance/armrest
 
 /obj/structure/chair/sofa/Initialize(mapload)
-	AddElement(/datum/element/soft_landing)
+	AddElement(/datum/element/stackable/soft_landing)
 	armrest = gen_armrest()
 	armrest.layer = ABOVE_MOB_LAYER
 	return ..()

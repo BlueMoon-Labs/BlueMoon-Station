@@ -31,13 +31,8 @@
 #define PROTEAN_LOW_POWER_FACTOR 16
 #define PROTEAN_REFORM_VULNERABILITY 100
 #define PROTEAN_EFFECT_VOLUME 30
-#define COMSIG_PROTEAN_LIMB_DAMAGE "protean_limb_damage"
-#define COMSIG_PROTEAN_LIMB_OWNER "protean_limb_owner"
-#define COMSIG_PROTEAN_LIMB_REMOVED "protean_limb_removed"
-#define COMSIG_PROTEAN_ORGAN_INSERTED "protean_organ_inserted"
-#define isprotean(target) (is_species(target, /datum/species/protean))
+#define isprotean(target) (is_species(target, /datum/species/mammal/protean))
 #define ORGAN_UNREMOVABLE (1<<10)
-#define COMSIG_PROTEAN_LIMB_ATTACHED "protean_limb_attached"
 #define PROTEAN_SERVO_SURGERY_FACTOR 4
 #define TRAIT_PROTEAN_SURGERY "protean_surgery"
 #define PROTEAN_EMP_THRESHOLD 50

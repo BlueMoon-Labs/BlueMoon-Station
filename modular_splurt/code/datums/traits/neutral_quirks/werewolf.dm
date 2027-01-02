@@ -161,7 +161,6 @@
 		action_owner.dna.custom_species = "[custom_species_prefix][werewolf_gender]wulf"
 		action_owner.dna.species.mutant_bodyparts["mam_tail"] = "Otusian"
 		action_owner.dna.species.mutant_bodyparts["legs"] = "Digitigrade"
-		action_owner.Digitigrade_Leg_Swap(FALSE)
 		action_owner.dna.species.mutant_bodyparts["mam_snouts"] = "Sergal"
 		action_owner.dna.features["mam_ears"] = "Jackal"
 		action_owner.dna.features["mam_tail"] = HAS_TRAIT(action_owner, TRAIT_NAGA_ANATOMY) ? "None" : "Otusian"
@@ -172,8 +171,7 @@
 		action_owner.set_bark("bark")
 		if(old_features["taur"] != "None" && !HAS_TRAIT(action_owner, TRAIT_NAGA_ANATOMY))
 			action_owner.dna.features["taur"] = "Canine"
-		if(!(action_owner.dna.species.species_traits.Find(DIGITIGRADE)))
-			action_owner.dna.species.species_traits += DIGITIGRADE
+		SEND_SIGNAL(action_owner, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
 		action_owner.update_body()
 		action_owner.update_body_parts()
 
@@ -216,10 +214,8 @@
 		action_owner.dna.species.eye_type = old_features["eye_type"]
 		if(old_features["taur"] != "None")
 			action_owner.dna.features["taur"] = old_features["taur"]
-		if(old_features["legs"] == "Plantigrade")
-			action_owner.dna.species.species_traits -= DIGITIGRADE
-			action_owner.Digitigrade_Leg_Swap(TRUE)
-			action_owner.dna.species.mutant_bodyparts["legs"] = old_features["legs"]
+		action_owner.dna.species.mutant_bodyparts["legs"] = old_features["legs"]
+		SEND_SIGNAL(action_owner, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
 		action_owner.update_body()
 		action_owner.update_body_parts()
 		action_owner.update_size(clamp(get_size(action_owner) - 0.5, RESIZE_MICRO, RESIZE_MACRO))

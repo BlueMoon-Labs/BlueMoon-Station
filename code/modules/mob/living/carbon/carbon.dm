@@ -3,6 +3,22 @@
 	deathsound = list ('sound/voice/deathgasp1.ogg', 'sound/voice/deathgasp2.ogg')
 	/// Reused breath sample to avoid per-breath gas_mixture churn.
 	var/datum/gas_mixture/breath_buffer
+	// Дополнения к схеме вида принадлежат телу и не копируются вместе с ДНК.
+	var/tmp/list/quirk_organ_grants
+	// У тел без установленного вида исходную схему задаёт конструктор самого тела.
+	var/tmp/list/native_organ_layout
+	// Индекс физических предметных разъёмов этого тела.
+	var/tmp/list/anatomy_devices
+	// Синхронный обработчик установки не может начать второй комплект на том же теле.
+	var/tmp/applying_body_mods = FALSE
+	// Фактическое время между органными стадиями; внешний Life уже учитывает пропущенные запуски.
+	var/tmp/organ_life_time_debt = 0
+
+/mob/living/carbon/proc/get_organ_socket(slot)
+	RETURN_TYPE(/datum/component/organ_socket)
+	var/datum/component/organ_socket/socket = anatomy_devices?[slot]
+	if(!QDELETED(socket) && socket.parent == src && socket.slot == slot)
+		return socket
 
 /mob/living/carbon/Initialize(mapload)
 	. = ..()
@@ -25,6 +41,7 @@
 
 /mob/living/carbon/ComponentInitialize()
 	. = ..()
+	AddElement(/datum/element/trait_component, TRAIT_ROBOTIC_ORGANISM, /datum/component/synthetic_physiology)
 	RegisterSignal(src, SIGNAL_TRAIT(TRAIT_NEVER_WOUNDED), PROC_REF(on_wound_immunity_change))
 
 /mob/living/carbon/proc/on_wound_immunity_change(datum/source, change)
@@ -39,11 +56,22 @@
 	. =  ..()
 
 	QDEL_NULL(small_sprite)
+	// Физические предметы уже обработаны родителем. Внешнее перемещение сохраняет предмет.
+	consciousness_carrier = null
+	quirk_organ_grants = null
+	native_organ_layout = null
 	QDEL_LIST(internal_organs)
 	QDEL_LIST(stomach_contents)
 	QDEL_LAZYLIST(all_wounds)
 	QDEL_LAZYLIST(all_scars)
 	QDEL_LIST(bodyparts)
+	limb_modules = null
+	limbs_by_id = null
+	limb_slots = null
+	limb_aliases = null
+	pending_limb_layout = null
+	native_limb_slots = null
+	extra_limb_slots = null
 	hand_bodyparts = null		//Just references out bodyparts, don't need to delete twice.
 	QDEL_NULL(breath_buffer)
 	QDEL_NULL(dna)
@@ -68,7 +96,8 @@
 		return
 
 	// Активация имплантов в руке
-	var/obj/item/organ/cyberimp/arm/implant = getorganslot((active_hand_index % 2 == 0) ? ORGAN_SLOT_RIGHT_ARM_AUG : ORGAN_SLOT_LEFT_ARM_AUG)
+	var/obj/item/bodypart/hand = get_active_hand()
+	var/obj/item/organ/cyberimp/arm/implant = hand?.arm_module_for_action()
 	if(!implant)
 		return
 	if(!implant.activate_allowed(user = src, silent = FALSE))
@@ -159,7 +188,14 @@
 	else
 		mode() // Activate held item
 
+/mob/living/carbon/AltClick(mob/user)
+	if(user.canUseTopic(src, BE_CLOSE) && try_body_service(src, null, user))
+		return
+	return ..()
+
 /mob/living/carbon/attackby(obj/item/I, mob/user, params)
+	if(try_body_service(src, I, user))
+		return STOP_ATTACK_PROC_CHAIN
 	if(lying && surgeries.len)
 		// Вправление вывиха остаётся лечением травмы даже при начатой операции
 		// на той же конечности. Иначе хирургический инструмент перехватит клик.
@@ -168,9 +204,8 @@
 				if(dislocation.try_treating(I, user))
 					return STOP_ATTACK_PROC_CHAIN
 		if(user.a_intent == INTENT_HELP || user.a_intent == INTENT_DISARM)
-			for(var/datum/surgery/S in surgeries)
-				if(S.next_step(user,user.a_intent))
-					return STOP_ATTACK_PROC_CHAIN
+			if(continue_surgery(src, user, user.a_intent))
+				return STOP_ATTACK_PROC_CHAIN
 
 	if(!all_wounds || !(user.a_intent == INTENT_HELP || user == src))
 		return ..()
@@ -618,12 +653,9 @@
 			I.safe_throw_at(target,I.throw_range,I.throw_speed,src, force = move_force)
 
 /mob/living/carbon/get_status_tab_items()
+	SHOULD_CALL_PARENT(TRUE)
 	. = ..()
-	var/obj/item/organ/alien/plasmavessel/vessel = getorgan(/obj/item/organ/alien/plasmavessel)
-	if(vessel)
-		. += "Plasma Stored: [vessel.storedPlasma]/[vessel.max_plasma]"
-	if(locate(/obj/item/assembly/health) in src)
-		. += "Health: [health]"
+	SEND_SIGNAL(src, COMSIG_CARBON_STATUS_TAB, .)
 
 /mob/living/carbon/get_proc_holders()
 	. = ..()
@@ -640,6 +672,14 @@
 
 // Голод
 /mob/living/carbon/adjust_nutrition(change, max = INFINITY)
+	SHOULD_CALL_PARENT(TRUE)
+	if((SEND_SIGNAL(src, COMSIG_CARBON_CHECK_NUTRITION, change, max) & COMPONENT_NUTRITION_BLOCKED) || QDELETED(src))
+		return 0
+	var/handled = SEND_SIGNAL(src, COMSIG_CARBON_ADJUST_NUTRITION, change, max)
+	if(handled & COMPONENT_NUTRITION_BLOCKED)
+		return 0
+	if(handled & COMPONENT_NUTRITION_APPLIED)
+		return change
 	var/old_nutrition = get_nutrition_hud_level(nutrition)
 	. = ..()
 	var/new_nutrition = get_nutrition_hud_level(nutrition)
@@ -647,6 +687,9 @@
 		update_hunger_and_thirst_hud(update_hunger = TRUE, nutrition_level = new_nutrition)
 
 /mob/living/carbon/set_nutrition(change)
+	SHOULD_CALL_PARENT(TRUE)
+	if(SEND_SIGNAL(src, COMSIG_CARBON_SET_NUTRITION, change) & COMPONENT_NUTRITION_BLOCKED)
+		return 0
 	var/old_nutrition = get_nutrition_hud_level(nutrition)
 	. = ..()
 	var/new_nutrition = get_nutrition_hud_level(nutrition)
@@ -705,20 +748,16 @@
 	if(!client || !hud_used)
 		return
 
-	var/robotic_user = isrobotic(src)
-	if(update_hunger && (hud_used.hunger || hud_used.charge))
-		var/nutrition_prefix = robotic_user ? "charge" : "nutrition" // Тип стейта
-		var/nutrition_status = isnull(nutrition_level) ? get_nutrition_hud_level(nutrition) : nutrition_level
-		var/nutrition_state = "[nutrition_prefix][nutrition_status]"
+	if(update_hunger)
+		var/shows_charge = hud_used.charge && !hud_used.charge.invisibility
+		var/atom/movable/screen/gauge = shows_charge ? hud_used.charge : hud_used.hunger
+		if(gauge && !gauge.invisibility)
+			var/nutrition_status = isnull(nutrition_level) ? get_nutrition_hud_level(nutrition) : nutrition_level
+			var/nutrition_state = "[shows_charge ? "charge" : "nutrition"][nutrition_status]"
+			if(gauge.icon_state != nutrition_state)
+				gauge.icon_state = nutrition_state
 
-		if(robotic_user)
-			if(hud_used.charge.icon_state != nutrition_state)
-				hud_used.charge.icon_state = nutrition_state
-		else
-			if(hud_used.hunger.icon_state != nutrition_state)
-				hud_used.hunger.icon_state = nutrition_state
-
-	if(!robotic_user && update_thirst && hud_used.thirst)
+	if(update_thirst && hud_used.thirst && !hud_used.thirst.invisibility)
 		var/thirst_status = isnull(thirst_level) ? get_thirst_hud_level(thirst) : thirst_level
 		var/thirst_state = "hydration[thirst_status]"
 		if(hud_used.thirst.icon_state != thirst_state)
@@ -860,6 +899,8 @@
 	var/list/color_cutoffs_accumulator
 	var/obj/item/organ/eyes/E = getorganslot(ORGAN_SLOT_EYES)
 	if(!E)
+		see_invisible = initial(see_invisible)
+		see_in_dark = initial(see_in_dark)
 		update_tint()
 	else
 		see_invisible = E.see_invisible
@@ -979,7 +1020,7 @@
 	if(E)
 		. += E.tint
 
-	else
+	else if(!(SEND_SIGNAL(src, COMSIG_CARBON_QUERY_SENSE, ORGAN_SLOT_EYES) & COMPONENT_SENSE_AVAILABLE))
 		. += INFINITY
 
 /mob/living/carbon/get_permeability_protection(list/target_zones = list(HANDS,CHEST,GROIN,LEGS,FEET,ARMS,HEAD))
@@ -1212,31 +1253,69 @@
 	update_inv_handcuffed()
 	update_hud_handcuffed()
 
+// Временная стабилизация сердца не заменяет сам орган при реанимации.
+/mob/living/carbon/proc/requires_heart_for_revival()
+	var/datum/species/species = dna?.species
+	return !species || !!species.resolve_organ_type(ORGAN_SLOT_HEART)
+
+/mob/living/carbon/proc/has_vital_organs(require_functional = FALSE, life_tick = FALSE)
+	var/datum/species/species = dna?.species
+	if(species?.resolve_consciousness_socket())
+		var/datum/component/consciousness_carrier/component = get_consciousness_component()
+		if(!component || (require_functional && !component.is_functional()))
+			return FALSE
+	var/list/vital_slots = species?.get_vital_organ_slots()
+	if(!species)
+		// У карбонов без вида извлечение и отказ обрабатывает сам орган.
+		if(life_tick)
+			return TRUE
+		// Раньше генокрад мог ожить без мозга, но медицинская реанимация требовала исправный мозг.
+		var/obj/item/organ/brain/brain = getorgan(/obj/item/organ/brain)
+		if(!require_functional)
+			return !!brain || !!mind?.has_antag_datum(/datum/antagonist/changeling)
+		return !QDELETED(brain) && !brain.brain_death && !brain.brainmob?.suiciding && !(brain.organ_flags & ORGAN_FAILING)
+
+	for(var/slot in vital_slots)
+		var/obj/item/organ/organ_type = vital_slots[slot]
+		var/obj/item/organ/organ = getorganslot(slot)
+		// При пересадке мозг донора может принадлежать другому виду.
+		if(slot == ORGAN_SLOT_BRAIN && ispath(organ_type, /obj/item/organ/brain))
+			if(QDELETED(organ) && (life_tick || !require_functional) && mind?.has_antag_datum(/datum/antagonist/changeling))
+				continue
+			organ_type = /obj/item/organ/brain
+		if(QDELETED(organ) || !istype(organ, organ_type))
+			return FALSE
+		if(!require_functional)
+			continue
+		if(organ.organ_flags & ORGAN_FAILING)
+			return FALSE
+		if(istype(organ, /obj/item/organ/brain))
+			var/obj/item/organ/brain/brain = organ
+			if(brain.brain_death || brain.brainmob?.suiciding)
+				return FALSE
+	return TRUE
+
 /mob/living/carbon/proc/can_revive(ignore_timelimit = FALSE, maximum_brute_dam = MAX_REVIVE_BRUTE_DAMAGE, maximum_fire_dam = MAX_REVIVE_FIRE_DAMAGE, ignore_heart = FALSE)
 	var/tlimit = DEFIB_TIME_LIMIT * 10
-	var/obj/item/organ/heart = getorgan(/obj/item/organ/heart)
+	var/obj/item/organ/heart = getorganslot(ORGAN_SLOT_HEART)
 	if(!can_be_medically_revived() || HAS_TRAIT_NOT_FROM(src, TRAIT_HUSK, CHANGELING_DRAIN) || AmBloodsucker(src))
 		return
 	if(!ignore_timelimit && (world.time - timeofdeath) > tlimit)
 		return
 	if((getBruteLoss() >= maximum_brute_dam) || (getFireLoss() >= maximum_fire_dam))
 		return
-	if(!ignore_heart && (!dna?.species || dna.species.mutant_heart) && (!heart || (heart.organ_flags & ORGAN_FAILING)))
+	if(!ignore_heart && requires_heart_for_revival() && (!heart || (heart.organ_flags & ORGAN_FAILING)))
 		return
-	var/obj/item/organ/brain/BR = getorgan(/obj/item/organ/brain)
-	if(QDELETED(BR) || BR.brain_death || (BR.organ_flags & ORGAN_FAILING) || suiciding)
+	if(suiciding || !has_vital_organs(require_functional = TRUE))
 		return
 	return TRUE
 
 /mob/living/carbon/fully_heal(admin_revive = FALSE)
 	if(reagents)
 		reagents.clear_reagents()
-	var/obj/item/organ/brain/B = getorgan(/obj/item/organ/brain)
-	if(B)
-		B.brain_death = FALSE
-	for(var/O in internal_organs)
-		var/obj/item/organ/organ = O
-		organ.setOrganDamage(0)
+	SEND_SIGNAL(src, COMSIG_CARBON_HEAL_ORGANS, admin_revive)
+	if(QDELETED(src))
+		return
 	for(var/thing in diseases)
 		var/datum/disease/D = thing
 		if(D.severity != DISEASE_SEVERITY_POSITIVE)
@@ -1261,9 +1340,9 @@
 	restoreEars()
 
 /mob/living/carbon/can_be_revived()
-	. = ..()
-	if(!getorgan(/obj/item/organ/brain) && (!mind || !mind.has_antag_datum(/datum/antagonist/changeling)))
+	if(!..())
 		return FALSE
+	return has_vital_organs(require_functional = !!dna?.species)
 
 /mob/living/carbon/harvest(mob/living/user)
 	if(QDELETED(src))
@@ -1344,31 +1423,57 @@
 			stomach_contents -= content
 
 /mob/living/carbon/proc/create_bodyparts()
-	var/l_arm_index_next = -1
-	var/r_arm_index_next = 0
-	for(var/X in bodyparts)
-		var/obj/item/bodypart/O = new X()
-		O.owner = src
-		bodyparts.Remove(X)
-		bodyparts.Add(O)
-		if(O.body_part == ARM_LEFT)
-			l_arm_index_next += 2
-			O.held_index = l_arm_index_next //1, 3, 5, 7...
-			hand_bodyparts += O
-		else if(O.body_part == ARM_RIGHT)
-			r_arm_index_next += 2
-			O.held_index = r_arm_index_next //2, 4, 6, 8...
-			hand_bodyparts += O
+	var/list/part_types = bodyparts
+	bodyparts = list()
+	limbs_by_id = list()
+	native_limb_slots = list()
+	limb_slots = native_limb_slots
+	for(var/obj/item/bodypart/part_type as anything in part_types)
+		var/datum/limb_slot/place = native_limb_slot(part_type)
+		var/id = place.zone
+		if(native_limb_slots[id])
+			var/index = place.hand_index
+			if(!index)
+				CRASH("Для повторяющейся зоны [id] требуется явная схема конечностей.")
+			while(index <= length(hand_bodyparts) && hand_bodyparts[index])
+				index += 2
+			id = "hand_[index]"
+			place = new(part_type, index, "hand_[index % 2 ? index + 1 : index - 1]")
+		native_limb_slots[id] = place
+		if(place.hand_index > length(hand_bodyparts))
+			hand_bodyparts.len = place.hand_index
+		var/obj/item/bodypart/part = new part_type()
+		part.native_limb = TRUE
+		if(!index_limb(part, id))
+			qdel(part)
+			CRASH("Не удалось зарегистрировать [part_type] в месте [id] тела [type].")
+	if(length(hand_bodyparts) > length(held_items))
+		held_items.len = length(hand_bodyparts)
 
 /mob/living/carbon/proc/create_internal_organs()
-	for(var/X in internal_organs)
-		var/obj/item/organ/I = X
-		I.Insert(src)
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(!dna?.species && organ.slot)
+			LAZYSET(native_organ_layout, organ.slot, organ.type)
+		organ.Insert(src)
 
 /mob/living/carbon/proc/update_disabled_bodyparts(silent = FALSE)
 	for(var/B in bodyparts)
 		var/obj/item/bodypart/BP = B
 		BP.update_disabled(silent)
+
+// В VV нужны и органы, и сами разъёмы: пустая батарейная панель тоже существует физически.
+/mob/living/carbon/proc/anatomy_debug_options()
+	var/list/options = list()
+	var/list/anatomy = installed_anatomy()
+	for(var/slot in anatomy)
+		var/obj/item/device = anatomy[slot]
+		if(!QDELETED(device) && !get_organ_socket(slot))
+			options["[slot] — [anatomy_location(slot, device)]: [device.name]"] = device
+	for(var/slot in anatomy_devices)
+		var/datum/component/organ_socket/socket = get_organ_socket(slot)
+		if(!QDELETED(socket))
+			options["[slot] — [anatomy_location(slot)]: [socket.item ? socket.item.name : "пустой разъём"]"] = socket
+	return options
 
 /mob/living/carbon/vv_get_dropdown()
 	. = ..()
@@ -1376,6 +1481,7 @@
 	VV_DROPDOWN_OPTION(VV_HK_MAKE_AI, "Make AI")
 	VV_DROPDOWN_OPTION(VV_HK_MODIFY_BODYPART, "Modify bodypart")
 	VV_DROPDOWN_OPTION(VV_HK_MODIFY_ORGANS, "Modify organs")
+	VV_DROPDOWN_OPTION(VV_HK_ANATOMY_SOCKETS, "Анатомия и разъёмы")
 	VV_DROPDOWN_OPTION(VV_HK_HALLUCINATION, "Hallucinate")
 	VV_DROPDOWN_OPTION(VV_HK_MARTIAL_ART, "Give Martial Arts")
 	VV_DROPDOWN_OPTION(VV_HK_GIVE_TRAUMA, "Give Brain Trauma")
@@ -1383,6 +1489,20 @@
 
 /mob/living/carbon/vv_do_topic(list/href_list)
 	. = ..()
+	if(href_list[VV_HK_ANATOMY_SOCKETS])
+		if(!check_rights(NONE))
+			return
+		var/client/viewer = usr.client
+		var/datum/admins/viewer_holder = viewer.holder
+		var/list/options = anatomy_debug_options()
+		var/choice = tgui_input_list(viewer, "Выберите орган или разъём. У разъёма поле item содержит установленную деталь.", "Анатомия и разъёмы", options)
+		if(!choice || QDELETED(src) || !viewer_holder?.can_continue_admin_action(viewer, NONE))
+			return
+		var/list/current = anatomy_debug_options()
+		var/datum/selected = options[choice]
+		if(!QDELETED(selected) && current[choice] == selected)
+			viewer.debug_variables(selected)
+		return
 	if(href_list[VV_HK_MODIFY_BODYPART])
 		if(!check_rights(R_SPAWN))
 			return

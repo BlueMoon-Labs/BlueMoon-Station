@@ -154,8 +154,7 @@
 #define NOZOMBIE		9
 #define DIGITIGRADE		10	//Uses weird leg sprites. Optional for Lizards, required for ashwalkers. Don't give it to other races unless you make sprites for this (see human_parts_greyscale.dmi)
 #define NO_UNDERWEAR	11
-#define NOLIVER			12
-#define NOSTOMACH		13
+// Значения 12–13 не переиспользуем: наличие печени и желудка задаёт organ_layout.
 #define NO_DNA_COPY     14
 #define DRINKSBLOOD		15
 #define NOEYES			16
@@ -175,8 +174,22 @@
 #define HAS_FLESH	29 /// if we have flesh (can suffer slash/piercing/burn wounds, requires they don't have NOBLOOD)
 #define HAS_BONE	30 /// if we have bones (can suffer bone wounds)
 
+// Происхождение действует до извлечения. Перенос вместе с телом сохраняет его явно.
+#define ORGAN_ORIGIN_TRANSPLANT "transplant"
+#define ORGAN_ORIGIN_SPECIES "species"
+#define ORGAN_ORIGIN_QUIRK "quirk"
+#define ORGAN_ORIGIN_PREFERENCES "preferences"
+
 //organ slots
 #define ORGAN_SLOT_BRAIN "brain"
+#define ORGAN_SLOT_POWER_CELL "power_cell"
+#define ORGAN_SLOT_SLIME_EXTRACT "slime_extract"
+#define ORGAN_SLOT_SPINNERET "spinneret"
+#define ORGAN_SLOT_BIOGENERATOR "biogenerator"
+#define ORGAN_SLOT_POWER_SHARING "power_sharing"
+#define ORGAN_SLOT_POWER_SAVING "power_saving"
+#define ORGAN_SLOT_COOLANT_GENERATOR "coolant_generator"
+#define ORGAN_SLOT_BACKUP_POWER "backup_power"
 #define ORGAN_SLOT_APPENDIX "appendix"
 #define ORGAN_SLOT_RIGHT_ARM_AUG "r_arm_device"
 #define ORGAN_SLOT_LEFT_ARM_AUG "l_arm_device"
@@ -190,6 +203,15 @@
 #define ORGAN_SLOT_LUNGS "lungs"
 #define ORGAN_SLOT_HEART "heart"
 #define ORGAN_SLOT_ZOMBIE "zombie_infection"
+#define ORGAN_SLOT_BRAIN_TUMOR "brain_tumor"
+#define ORGAN_SLOT_RESTORATIVE_GLAND "restorative_gland"
+#define ORGAN_SLOT_RESPIRATORY_GLAND "respiratory_gland"
+#define ORGAN_SLOT_HUNGER_GLAND "hunger_gland"
+#define ORGAN_SLOT_THIRST_GLAND "thirst_gland"
+#define ORGAN_SLOT_UNDEAD_GLAND "undead_gland"
+#define ORGAN_SLOT_INCUBUS_GLAND "incubus_gland"
+#define ORGAN_SLOT_SUCCUBUS_GLAND "succubus_gland"
+#define ORGAN_SLOT_RADIOPROTECTIVE_GLAND "radioprotective_gland"
 #define ORGAN_SLOT_THRUSTERS "thrusters"
 #define ORGAN_SLOT_OSSMODULA "ossmodula"
 #define ORGAN_SLOT_ANALYZER "analyzer"
@@ -217,6 +239,13 @@
 #define ORGAN_SLOT_ANUS "anus"
 #define ORGAN_SLOT_ORGANIC_IMPLANT "osmodula" //bluemoon add
 #define ORGAN_SLOT_SYNTH_RADIO "synth_radio"
+#define ORGAN_SLOT_DWARF_GLAND "dwarf_gland"
+#define ORGAN_SLOT_RESIN_SPINNER "resinspinner"
+#define ORGAN_SLOT_PLASMA_VESSEL "plasmavessel"
+#define ORGAN_SLOT_HIVE_NODE "hivenode"
+#define ORGAN_SLOT_ACID_GLAND "acidgland"
+#define ORGAN_SLOT_NEUROTOXIN_GLAND "neurotoxingland"
+#define ORGAN_SLOT_EGG_SAC "eggsac"
 
 ////organ defines
 #define STANDARD_ORGAN_THRESHOLD 	100

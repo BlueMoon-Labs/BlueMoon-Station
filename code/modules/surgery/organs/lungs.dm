@@ -9,6 +9,8 @@
 	icon_state = "lungs"
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_LUNGS
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_CENTRAL
 	gender = PLURAL
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -28,6 +30,10 @@
 	high_threshold_cleared = "<span class='info'>The constriction around your chest loosens as your breathing calms down.</span>"
 
 	food_reagents = list(/datum/reagent/consumable/nutriment = 5, /datum/reagent/medicine/salbutamol = 5)
+	life_functions = list(COMSIG_LIVING_HANDLE_BREATHING = PROC_REF(process_breathing))
+	life_function_priority = LIFE_PRIORITY_FALLBACK
+	absence_stage = COMSIG_LIVING_HANDLE_BREATHING
+	absence_handler = /obj/item/organ/lungs/proc/process_breathing
 
 	//Breath damage
 	var/breathing_class = BREATH_OXY // can be a gas instead of a breathing class
@@ -89,9 +95,101 @@
 
 	var/crit_stabilizing_reagent = /datum/reagent/medicine/epinephrine
 
+/datum/body_modification/organ_lungs
+	item_type = /obj/item/organ/lungs
+	group = list(
+		"base" = /obj/item/organ/lungs,
+		"label" = "Лёгкие",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычные",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
 /obj/item/organ/lungs/New()
 	. = ..()
 	populate_gas_info()
+
+/obj/item/organ/lungs/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_LIVING_HANDLE_BREATHING)
+		// Отказ лёгких не отменяет попытки вдоха и удушье.
+		return ORGAN_INSTALLED_IN(src, body)
+	return ..()
+
+// При утрате предусмотренных схемой лёгких этот же proc вызывается без экземпляра органа.
+/obj/item/organ/lungs/proc/process_breathing(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/biological_tick/tick)
+	if(tick?.body != body || !tick.valid_organ_context(src, ORGAN_SLOT_LUNGS))
+		return
+	// Виртуальная точка входа сохраняет исключения отдельных типов тел.
+	body.handle_breathing(times_fired)
+
+// Прямой API тела и биологическая стадия используют одну последовательность вдохов.
+/obj/item/organ/lungs/proc/process_breathing_cycle(mob/living/carbon/body, times_fired)
+	if(QDELETED(body) || body.stat == DEAD || (src && (QDELETED(src) || !ORGAN_PLACEMENT_MATCHES(src, body))))
+		return
+	var/datum/dna/current_dna = body.dna
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	if(current_dna?.losing_species || (current_species && !current_species.resolve_organ_type(ORGAN_SLOT_LUNGS)))
+		return
+	var/next_breath = 4
+	var/obj/item/organ/lungs = body.getorganslot(ORGAN_SLOT_LUNGS)
+	var/obj/item/organ/heart = body.getorganslot(ORGAN_SLOT_HEART)
+	if(lungs && lungs.damage > lungs.high_threshold)
+		next_breath--
+	if(heart && heart.damage > heart.high_threshold)
+		next_breath--
+	if(!body.client && next_breath >= 4)
+		next_breath *= 2
+	var/breath_phase = body.client ? times_fired : times_fired + body.life_periodic_phase
+	if((breath_phase % next_breath) != 0 && !body.failed_last_breath)
+		if(istype(body.loc, /obj/))
+			var/obj/container = body.loc
+			container.handle_internal_lifeform(body, 0)
+		return
+	body.breathe()
+	if(QDELETED(body) || body.stat == DEAD || LIFE_ANATOMY_CHANGED(body.dna, current_dna, current_species, current_layout) || body.getorganslot(ORGAN_SLOT_LUNGS) != lungs || (src && QDELETED(src)))
+		return
+	if(body.failed_last_breath)
+		if(!HAS_TRAIT(body, TRAIT_CHOKE_SLUT))
+			SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "suffocation", /datum/mood_event/suffocation)
+	else
+		body.clear_mood_event_if_set("suffocation")
+
+// Проверка отдельного вдоха сохраняет прежний урон и вызывается только при фактической утрате лёгких.
+/obj/item/organ/lungs/proc/process_absent_breath(mob/living/carbon/human/body)
+	if(QDELETED(body) || body.stat == DEAD || body.getorganslot(ORGAN_SLOT_LUNGS) || HAS_TRAIT(body, TRAIT_NOBREATH))
+		return
+	var/datum/dna/current_dna = body.has_dna()
+	var/datum/species/current_species = current_dna?.species
+	var/list/current_layout = current_species?.organ_layout
+	if(current_dna?.losing_species || (current_species && !current_species.resolve_organ_type(ORGAN_SLOT_LUNGS)))
+		return
+	if(body.health >= body.crit_threshold)
+		body.adjustOxyLoss(HUMAN_MAX_OXYLOSS + 1)
+	else if(!HAS_TRAIT(body, TRAIT_NOCRITDAMAGE))
+		body.adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
+	if(QDELETED(body) || body.stat == DEAD || body.has_dna() != current_dna || current_dna?.losing_species || current_dna?.species != current_species || current_species?.organ_layout != current_layout || body.getorganslot(ORGAN_SLOT_LUNGS))
+		return FALSE
+	body.failed_last_breath = TRUE
+	switch(current_species?.breathid)
+		if("o2")
+			body.throw_alert("not_enough_oxy", /atom/movable/screen/alert/not_enough_oxy)
+		if("tox")
+			body.throw_alert("not_enough_tox", /atom/movable/screen/alert/not_enough_tox)
+		if("co2")
+			body.throw_alert("not_enough_co2", /atom/movable/screen/alert/not_enough_co2)
+		if("n2")
+			body.throw_alert("not_enough_nitro", /atom/movable/screen/alert/not_enough_nitro)
+		if("ch3br")
+			body.throw_alert("not_enough_ch3br", /atom/movable/screen/alert/not_enough_ch3br)
+	return FALSE
 
 /obj/item/organ/lungs/proc/populate_gas_info()
 	gas_min[breathing_class] = safe_breath_min
@@ -533,83 +631,107 @@
 /obj/item/organ/lungs/ipc
 	name = "ipc cooling system"
 	icon_state = "lungs-c"
-	var/is_cooling = 0
-	var/cooling_coolant_drain = 5	//Coolant (blood) use per tick of active cooling.
+	organ_flags = ORGAN_SYNTHETIC
+	installed_signals = list(COMSIG_CARBON_COOLING_STATUS = PROC_REF(on_cooling_status))
+	ru_name = "система охлаждения"
+	var/is_cooling = FALSE
+	var/cooling_coolant_drain = 5
 	var/next_warn = BLOOD_VOLUME_NORMAL
-//	actions_types = list(/datum/action/item_action/organ_action/toggle) (BLUEMOON REMOVAL - заменено на portable coolant unit)
-	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
+	var/cooling_rate = 1
 
-/obj/item/organ/lungs/ipc/emp_act(severity) //Should probably put it somewhere else later
+/datum/body_modification/organ_lungs_ipc
+	item_type = /obj/item/organ/lungs/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ipc,
+		"modifications" = list(/datum/organ_modification/cooling/economical, /datum/organ_modification/cooling/intensive),
+	)
+
+/obj/item/organ/lungs/ipc/Remove(special = FALSE)
 	. = ..()
-	if(. & EMP_PROTECT_SELF)
+	if(. && !owner)
+		is_cooling = FALSE
+		next_warn = BLOOD_VOLUME_NORMAL
+
+/obj/item/organ/lungs/ipc/proc/on_cooling_status(mob/living/carbon/body, obj/item/device)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || owner != body || (device && device != src))
+		return NONE
+	if(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+		return COOLING_INSTALLED | COOLING_FAILED
+	return COOLING_INSTALLED | (is_cooling ? COOLING_ACTIVE : NONE)
+
+/obj/item/organ/lungs/ipc/emp_act(severity)
+	var/mob/living/carbon/body = owner
+	. = ..()
+	if((. & EMP_PROTECT_SELF) || QDELETED(body) || QDELETED(src) || owner != body)
 		return
-	to_chat(owner, "<span class='warning'>Alert: Moderate cooling system failure!</span>")
+	to_chat(body, span_warning("Обнаружена неисправность системы охлаждения!"))
 	switch(severity)
 		if(1 to 50)
-			owner.adjust_bodytemperature(30*TEMPERATURE_DAMAGE_COEFFICIENT)
+			body.adjust_bodytemperature(30 * TEMPERATURE_DAMAGE_COEFFICIENT)
 		if(50 to INFINITY)
-			owner.adjust_bodytemperature(100*TEMPERATURE_DAMAGE_COEFFICIENT)
-
-	// BLUEMOON ADD START - шанс на перманентный выход из строя
-	if(prob(10)) //Chance of permanent effects
-		organ_flags |= ORGAN_SYNTHETIC_EMP //Starts organ faliure - gonna need replacing soon.
-		if(HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
-			to_chat(owner, span_userdanger("Fatal failure detected in the cooling system - Seek for replace immediately."))
-	// BLUEMOON ADD END
+			body.adjust_bodytemperature(100 * TEMPERATURE_DAMAGE_COEFFICIENT)
+	if(prob(10))
+		organ_flags |= ORGAN_SYNTHETIC_EMP
+		is_cooling = FALSE
+		if(!isnull(thermal_regulation_for(body).coolant_level(body)))
+			to_chat(body, span_userdanger("Система охлаждения выходит из строя. Срочно замените её!"))
 
 /obj/item/organ/lungs/ipc/ui_action_click(mob/user, actiontype)
-	if(!owner)
+	var/mob/living/carbon/body = owner
+	if(user != body || QDELETED(body))
 		return
-	if(!HAS_TRAIT(user, TRAIT_ROBOTIC_ORGANISM))
-		to_chat(user, "<span class='notice'>Biotype incompatible with cooling system. Activation signal suppressed.</span>")
+	var/datum/thermal_regulation/model = thermal_regulation_for(body)
+	if(owner != body || QDELETED(body) || QDELETED(src))
 		return
-	if(!is_cooling && owner.blood_volume < cooling_coolant_drain)
-		to_chat(user, "<span class='warning'>Hydraulic fluid level is insufficient to enable active cooling - Replenish immediately.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
+	var/volume = model.coolant_level(body)
+	if(isnull(volume) || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		is_cooling = FALSE
+		to_chat(user, span_notice("Система активного охлаждения недоступна."))
 		return
-
+	if(!is_cooling && volume < cooling_coolant_drain)
+		to_chat(user, span_warning("Для запуска охлаждения не хватает гидравлической жидкости."))
+		return
 	is_cooling = !is_cooling
-	to_chat(user, "<span class='notice'>Active cooling [is_cooling ? "enabled" : "disabled"] - current hydraulic fluid level: [round(owner.blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1)] percent.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-	var/possible_next_warn = owner.blood_volume - (BLOOD_VOLUME_NORMAL * 0.1)
-	if(possible_next_warn > next_warn)
-		next_warn = possible_next_warn	//If we recovered blood inbetween activations, update warning
+	to_chat(user, span_notice("Активное охлаждение [is_cooling ? "включено" : "выключено"]. Уровень гидравлической жидкости — [round(volume / BLOOD_VOLUME_NORMAL * 100, 0.1)]%."))
+	next_warn = max(next_warn, volume - BLOOD_VOLUME_NORMAL * 0.1)
 
 /obj/item/organ/lungs/ipc/on_life(seconds, times_fired)
+	var/mob/living/carbon/body = owner
 	. = ..()
-	if(!.)
-		if(is_cooling)
-			to_chat(owner, "<span class='warning'>Cooling system safeguards triggered - active cooling aborted.</span>")
-			is_cooling = 0
+	if(!is_cooling || QDELETED(body) || QDELETED(src) || owner != body)
 		return
-	if(!is_cooling)
+	if(!. || (organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)) || body.stat >= SOFT_CRIT)
+		is_cooling = FALSE
+		to_chat(body, span_warning("Защита отключила активное охлаждение."))
 		return
-	if(!HAS_TRAIT(owner, TRAIT_ROBOTIC_ORGANISM))
-		to_chat(owner, "<span class='warning'>Biotype incompatible with cooling system. Commencing emergency shutdown.</span>")
-		is_cooling = 0
+	var/datum/thermal_regulation/model = thermal_regulation_for(body)
+	if(owner != body || QDELETED(body) || QDELETED(src) || !is_cooling)
 		return
-	if(owner.stat >= SOFT_CRIT)
-		to_chat(owner, "<span class='warning'>Operating system ping returned null response - Shutting down active cooling to avoid component damage.</span>")
-		is_cooling = 0
+	var/volume = model.coolant_level(body)
+	if(isnull(volume) || volume < cooling_coolant_drain)
+		is_cooling = FALSE
+		to_chat(body, span_warning("Активное охлаждение отключено. Проверьте контур и запас гидравлической жидкости."))
 		return
-	if(owner.blood_volume < cooling_coolant_drain)
-		to_chat(owner, "<span class='warning'>Hydraulic fluid levels insufficient to maintain active cooling - Replenish immediately.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-		is_cooling = 0
+	var/difference = body.bodytemperature - T20C
+	if(abs(difference) < SYNTH_ACTIVE_COOLING_TEMP_BOUNDARY)
 		return
-	if(abs(owner.bodytemperature - T20C) < SYNTH_ACTIVE_COOLING_TEMP_BOUNDARY)
-		return	//Does not drain coolant (blood) nor do anything if we are close enough to room temp.
-	var/cooling_efficiency =  owner.get_cooling_efficiency()
-	var/actual_drain = cooling_coolant_drain * max(1 - cooling_efficiency, 0.2)	//Being in a suitable environment reduces drain by up to 80%
-	var/temp_diff = owner.bodytemperature - T20C
-	if(temp_diff > 0)
-		owner.adjust_bodytemperature(clamp(((T0C - owner.bodytemperature) * max(cooling_efficiency, 0.5) / BODYTEMP_COLD_DIVISOR), BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
-	else
-		owner.adjust_bodytemperature(clamp(((T20C - owner.bodytemperature) * max(cooling_efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR), SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
-	var/datum/gas_mixture/air = owner.loc.return_air()
+	var/datum/gas_mixture/air = body.loc?.return_air()
+	var/efficiency = model.cooling_efficiency(body, model.ambient_efficiency(body, air))
+	var/actual_drain = cooling_coolant_drain * max(1 - efficiency, 0.2)
 	if(!air || air.return_pressure() < ONE_ATMOSPHERE * SYNTH_ACTIVE_COOLING_LOW_PRESSURE_THRESHOLD)
-		actual_drain *= SYNTH_ACTIVE_COOLING_LOW_PRESSURE_PENALTY	//Our cooling system can handle hot places okayish, but starts to cry at low pressures (reads: Effectively vents hot coolant thats been warmed up via internal heat-exchange as emergency measure and with very low efficiency)
-	owner.blood_volume = max(owner.blood_volume - actual_drain, 0)
-	if(owner.blood_volume <= next_warn)
-		to_chat(owner, "[owner.blood_volume > BLOOD_VOLUME_BAD ? "<span class='notice'>" : "<span class='warning'>"]Hydraulic fluid level passed threshold - now [round(owner.blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1)] percent.</span>") // BLUEMOON EDIT - написал "гидравлическая жидкость"
-		next_warn -= (BLOOD_VOLUME_NORMAL * 0.1)
+		actual_drain *= SYNTH_ACTIVE_COOLING_LOW_PRESSURE_PENALTY
+	volume = model.draw_coolant(body, actual_drain)
+	if(isnull(volume) || QDELETED(body) || QDELETED(src) || owner != body)
+		return
+	if(difference > 0)
+		body.adjust_bodytemperature(cooling_rate * clamp((T0C - body.bodytemperature) * max(efficiency, 0.5) / BODYTEMP_COLD_DIVISOR, BODYTEMP_COOLING_MAX, -SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT))
+	else
+		body.adjust_bodytemperature(cooling_rate * clamp(-difference * max(efficiency, 0.5) / BODYTEMP_HEAT_DIVISOR, SYNTH_ACTIVE_COOLING_MIN_ADJUSTMENT, BODYTEMP_HEATING_MAX))
+	if(volume <= next_warn)
+		var/message = "Уровень гидравлической жидкости снизился до [round(volume / BLOOD_VOLUME_NORMAL * 100, 0.1)]%."
+		to_chat(body, volume > BLOOD_VOLUME_BAD ? span_notice(message) : span_warning(message))
+		next_warn -= BLOOD_VOLUME_NORMAL * 0.1
 
 /obj/item/organ/lungs/plasmaman
 	name = "plasma filter"
@@ -617,6 +739,14 @@
 	icon_state = "lungs-plasma"
 	breathing_class = BREATH_PLASMA
 	maxHealth = INFINITY//I don't understand how plamamen work, so I'm not going to try t give them special lungs atm
+	ru_name = "плазменный фильтр"
+
+/datum/body_modification/organ_lungs_plasmaman
+	item_type = /obj/item/organ/lungs/plasmaman
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/plasmaman,
+		"modifications" = list(/datum/organ_modification/breathing),
+	)
 
 /obj/item/organ/lungs/plasmaman/populate_gas_info()
 	..()
@@ -631,6 +761,10 @@
 
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_lungs_cybernetic
+	item_type = /obj/item/organ/lungs/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетические", "cost" = 0, "path" = /obj/item/organ/lungs/cybernetic)
+
 /obj/item/organ/lungs/cybernetic/tier2
 	name = "cybernetic lungs"
 	desc = "A cybernetic version of the lungs found in traditional humanoid entities. Allows for greater intakes of oxygen than organic lungs, requiring slightly less pressure."
@@ -640,6 +774,10 @@
 	safe_breath_max = 100
 	emp_vulnerability = 2
 	smell_sensitivity = 1.5
+
+/datum/body_modification/organ_lungs_cybernetic_tier2
+	item_type = /obj/item/organ/lungs/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетические II", "cost" = 1, "path" = /obj/item/organ/lungs/cybernetic/tier2)
 
 /obj/item/organ/lungs/cybernetic/tier3
 	name = "upgraded cybernetic lungs"
@@ -663,6 +801,10 @@
 	cold_level_2_threshold = 140
 	cold_level_3_threshold = 100
 	maxHealth = 550
+
+/datum/body_modification/organ_lungs_cybernetic_tier3
+	item_type = /obj/item/organ/lungs/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетические III", "cost" = 2, "path" = /obj/item/organ/lungs/cybernetic/tier3)
 
 /obj/item/organ/lungs/cybernetic/emp_act(severity)
 	. = ..()
@@ -689,6 +831,13 @@
 
 	heat_level_1_threshold = 400 // better adapted for heat, obv. Lavaland standard is 300
 	heat_level_2_threshold = 600 // up 200 from level 1, 1000 is silly but w/e for level 3
+
+/datum/body_modification/organ_lungs_ashwalker
+	item_type = /obj/item/organ/lungs/ashwalker
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ashwalker,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+	)
 
 /obj/item/organ/lungs/ashwalker/populate_gas_info()
 	// humans usually breathe 21 but require 16/17, so 80% - 1, which is more lenient but it's fine
@@ -737,6 +886,14 @@
 	cold_level_3_threshold = 230
 
 	maxHealth = 250
+	var/plasma_absorption_multiplier = 1
+
+/datum/body_modification/organ_lungs_slime
+	item_type = /obj/item/organ/lungs/slime
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/slime,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/plasma_absorption),
+	)
 
 /obj/item/organ/lungs/slime/populate_gas_info()
 	. = ..()
@@ -751,7 +908,7 @@
 		return
 	var/pressure = breath.return_pressure()
 	var/plasma_pp = PP(breath, GAS_PLASMA)
-	absorb_plasma(0.2 * plasma_pp)
+	absorb_plasma(0.2 * plasma_pp * plasma_absorption_multiplier)
 
 /obj/item/organ/lungs/slime/proc/absorb_plasma(amount)
 	if(!owner || owner.stat == DEAD)
@@ -780,3 +937,111 @@
 #undef PP
 #undef PP_MOLES
 #undef NITROUS_SLEEP_DURATION
+
+/obj/item/organ/lungs/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Лёгкие не обеспечивают дыхание. Угроза удушья.")
+	if(damage > high_threshold)
+		return span_alert("Газообмен значительно затруднён. Риск дыхательной недостаточности.")
+	if(damage > low_threshold && scan.advanced)
+		return span_alert("Газообмен затруднён. Дыхательный резерв снижен.")
+	if(damage && scan.advanced)
+		return span_info("Газообмен сохранён. Дыхательный резерв снижен.")
+	return ..()
+
+/obj/item/organ/lungs/ipc/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP))
+		return span_alert("Контур охлаждения неисправен. Активное охлаждение недоступно.")
+	if(damage > high_threshold || (damage && scan.advanced))
+		return span_info("Активное охлаждение [is_cooling ? "включено" : "выключено"].")
+
+/obj/item/organ/lungs/lizard
+	name = "reptilian lungs"
+	desc = "Дыхательный орган рептилии. Сохраняет потребность в кислороде."
+	ru_name = "лёгкие рептилии"
+
+/datum/body_modification/organ_lungs_lizard
+	item_type = /obj/item/organ/lungs/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/lizard,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/tracheal
+	name = "tracheal network"
+	desc = "Разветвлённый дыхательный орган насекомого, усваивающий кислород."
+	ru_name = "трахейная сеть"
+
+/datum/body_modification/organ_lungs_tracheal
+	item_type = /obj/item/organ/lungs/tracheal
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/tracheal,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/arachnid
+	name = "book lungs"
+	desc = "Пластинчатый дыхательный орган паукообразного, усваивающий кислород."
+	ru_name = "лёгочные мешки"
+
+/datum/body_modification/organ_lungs_arachnid
+	item_type = /obj/item/organ/lungs/arachnid
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/arachnid,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/teshari
+	name = "teshari air sacs"
+	desc = "Компактный дыхательный орган тешари с кислородным газообменом."
+	ru_name = "воздушные мешки тешари"
+
+/datum/body_modification/organ_lungs_teshari
+	item_type = /obj/item/organ/lungs/teshari
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/teshari,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/shrimp
+	name = "branchial chambers"
+	desc = "Жаберные камеры креветки, приспособленные к газообмену с воздухом. Для дыхания им нужен кислород."
+	ru_name = "жаберные камеры"
+
+/datum/body_modification/organ_lungs_shrimp
+	item_type = /obj/item/organ/lungs/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/shrimp,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/gas_filter),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/pod
+	name = "respiratory nodules"
+	desc = "Газообменные ткани растения. Фотосинтез не отменяет потребность этого организма в дыхании."
+	ru_name = "дыхательные клубеньки"
+
+/datum/body_modification/organ_lungs_pod
+	item_type = /obj/item/organ/lungs/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/pod,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)
+
+/obj/item/organ/lungs/ethereal
+	name = "electrolytic lungs"
+	desc = "Газообменный орган эфириала. Электрическое питание не заменяет дыхание."
+	ru_name = "электролитические лёгкие"
+
+/datum/body_modification/organ_lungs_ethereal
+	item_type = /obj/item/organ/lungs/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/lungs/ethereal,
+		"modifications" = list(/datum/organ_modification/breathing, /datum/organ_modification/heat_exchange),
+		"replacements" = list(/obj/item/organ/lungs),
+	)

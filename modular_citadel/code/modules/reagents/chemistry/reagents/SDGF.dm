@@ -104,13 +104,11 @@ IMPORTANT FACTORS TO CONSIDER WHILE BALANCING
 				SM.mind.enslave_mind_to_creator(M)
 				SM.mind.store_memory(M.mind.memory)
 
-				//If they're a zombie, they can try to negate it with this.
-				//I seriously wonder if anyone will ever use this function.
-				if(M.getorganslot(ORGAN_SLOT_ZOMBIE))//sure, it "treats" it, but "you've" still got it. Doesn't always work as well; needs a ghost.
-					var/obj/item/organ/zombie_infection/ZI = M.getorganslot(ORGAN_SLOT_ZOMBIE)
-					ZI.Remove()
-					ZI.Insert(SM)
+				var/obj/item/organ/infection/infection = M.getorganslot(ORGAN_SLOT_ZOMBIE)
+				if(istype(infection) && infection.transfer_to_clone(M, SM))
 					log_reagent("FERMICHEM: [M] ckey: [M.key]'s zombie_infection has been transferred to their clone")
+				if(QDELETED(SM) || QDELETED(M))
+					return ..()
 
 				var/list/policies = CONFIG_GET(keyed_list/policy)
 				var/policy = policies[POLICYCONFIG_SDGF]

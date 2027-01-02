@@ -23,7 +23,7 @@
 	. = ..()
 	pump_nanites = AddComponent(/datum/component/nanites/nanite_pump)
 
-/obj/item/implant/nanite_pump/implant(mob/living/target, mob/user, silent, force)
+/obj/item/implant/nanite_pump/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -43,6 +43,8 @@
 
 /obj/item/implant/nanite_pump/removed(mob/living/source, silent, special)
 	. = ..()
+	if(!.)
+		return FALSE
 	STOP_PROCESSING(SSobj, src)
 	var/volume = SEND_SIGNAL(source, COMSIG_NANITE_GET_VOLUME)
 	SEND_SIGNAL(source, COMSIG_NANITE_DELETE)

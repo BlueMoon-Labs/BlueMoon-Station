@@ -217,7 +217,7 @@
 
 // "Flashdark не спасает от смерти" - фонарик обязан давать пузырь темноты вокруг
 // носителя. С унаследованным от обычного фонарика конусом затемнялось всё, кроме
-// собственного турфа, а именно по нему считает /datum/element/photosynthesis.
+// собственного турфа, а именно по нему считает /datum/element/stackable/photosynthesis.
 /datum/unit_test/flashdark_darkens_its_holder/Run()
 	var/obj/item/flashlight/flashdark/lamp = allocate(/obj/item/flashlight/flashdark, run_loc_floor_bottom_left)
 

@@ -58,7 +58,7 @@ OpenCode объединяет инструкции без автоматичес
 
 ## Команды проверки
 
-Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1693 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. На Linux Node-обёртка по умолчанию использует системный `node` без проверки версии; проверь её самостоятельно или задай `TG_BOOTSTRAP_NODE_LINUX=1` для закреплённого Linux x64 Node. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
+Все команды ниже, кроме явно отмеченных, выполняются **из корня репозитория**. Требуемые версии берите из `dependencies.sh`; на момент подготовки это BYOND 516.1694 (минимум компилятора 516.1688), Node 24.23.0, Python 3.14.10, SpacemanDMM suite-1.12 и rust-g 7.1.0. Yarn 4.18.1 поставляется в `tgui/.yarn/releases/`. На Linux Node-обёртка по умолчанию использует системный `node` без проверки версии; проверь её самостоятельно или задай `TG_BOOTSTRAP_NODE_LINUX=1` для закреплённого Linux x64 Node. Системный Python допустим для простого скрипта при совместимой версии и доступных зависимостях; для набора инструментов предусмотрен bootstrap.
 
 | Цель | Windows PowerShell/CMD | Bash/Linux |
 | --- | --- | --- |
@@ -72,6 +72,12 @@ OpenCode объединяет инструкции без автоматичес
 | Тесты станции на готовой сборке | `tools\build\build.bat dm-test-run --prebuilt --unit-test-profile=full-map --maps=metastation` | `tools/build/build dm-test-run --prebuilt --unit-test-profile=full-map --maps=metastation` |
 | NanoMap | `tools\build\build.bat nanomaps` | `tools/build/build nanomaps` |
 | Bootstrap Python | `tools\bootstrap\python.bat <args>` | `tools/bootstrap/python <args>` |
+
+На Windows [штатные цели TGUI](../tools/build/README.md#временные-файлы-tgui-на-windows)
+передают дочерним процессам отдельный `TEMP`/`TMP` в пользовательском `LocalLow`.
+Это устраняет отказ удаления временного файла при разных уровнях целостности
+системного Node и esbuild из checkout. Глобальное окружение и права файлов
+не изменяются; прямой вызов Yarn из `tgui/` обёртку не использует.
 
 ### Проверка изменений DM
 

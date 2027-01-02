@@ -1,5 +1,4 @@
 #define HEART_RESPAWN_THRESHHOLD 40
-#define HEART_SPECIAL_SHADOWIFY 2
 
 /datum/species/shadow
 	// Humans cursed to stay in the darkness, lest their life forces drain. They regain health in shadow and die in light.
@@ -13,20 +12,31 @@
 	inherent_traits = list(TRAIT_RADIMMUNE,TRAIT_VIRUSIMMUNE,TRAIT_NOBREATH)
 
 	dangerous_existence = 1
-	mutanteyes = /obj/item/organ/eyes/night_vision
 	languagewhitelist = list("Shadowtongue") //Skyrat change - species language whitelist
 
 	species_category = SPECIES_CATEGORY_SHADOW
 	wings_icons = SPECIES_WINGS_SKELETAL //not sure what's more spooky for these guys - skeleton or dragon?
+	inherent_elements = list(list(/datum/element/stackable/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD))
 
-/datum/species/shadow/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	C.AddElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
-
-/datum/species/shadow/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	C.RemoveElement(/datum/element/photosynthesis, 1, 1, 0, 0, 0, 0, SHADOW_SPECIES_LIGHT_THRESHOLD, SHADOW_SPECIES_LIGHT_THRESHOLD)
-
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/night_vision),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
 /datum/species/shadow/check_roundstart_eligible()
 	if(SSholidays.holidays && SSholidays.holidays[HALLOWEEN])
 		return TRUE
@@ -42,16 +52,32 @@
 	nojumpsuit = TRUE
 	no_equip = list(ITEM_SLOT_MASK, ITEM_SLOT_OCLOTHING, ITEM_SLOT_GLOVES, ITEM_SLOT_FEET, ITEM_SLOT_ICLOTHING, ITEM_SLOT_SUITSTORE)
 	species_traits = list(NOBLOOD,NO_UNDERWEAR,NO_DNA_COPY,NOTRANSSTING,NOEYES,HAIR)
-	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_NOBREATH,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_VIRUSIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER,TRAIT_NOHUNGER,TRAIT_NOTHIRST,CAN_BE_OPERATED_WITHOUT_PAIN,TRAIT_NODISMEMBER)
-	mutanteyes = /obj/item/organ/eyes/night_vision/nightmare
-	mutant_organs = list(/obj/item/organ/heart/nightmare)
-	mutant_brain = /obj/item/organ/brain/nightmare
+	inherent_traits = list(TRAIT_RESISTCOLD,TRAIT_NOBREATH,TRAIT_RESISTHIGHPRESSURE,TRAIT_RESISTLOWPRESSURE,TRAIT_CHUNKYFINGERS,TRAIT_RADIMMUNE,TRAIT_VIRUSIMMUNE,TRAIT_PIERCEIMMUNE,TRAIT_NODISMEMBER,TRAIT_NOHUNGER,TRAIT_NOTHIRST,CAN_BE_OPERATED_WITHOUT_PAIN)
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/nightmare),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/night_vision/nightmare),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/nightmare, regenerates = FALSE),
+		),
+	)
 	var/info_text = "You are a <span class='danger'><b>Nightmare</b></span>. The ability <span class='warning'>shadow walk</span> allows unlimited, unrestricted movement in the dark while activated. \
 					Your <span class='warning'>light eater</span> will destroy any light producing objects you attack, as well as destroy any lights a living creature may be holding. You will automatically dodge gunfire and melee attacks when on a dark tile. If killed, you will eventually revive if left in darkness."
 
-/datum/species/shadow/nightmare/on_species_gain(mob/living/carbon/C, datum/species/old_species)
+/datum/species/shadow/nightmare/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
 	. = ..()
+	if(!is_active_on(C) || (locate(/datum/action/cooldown/nightmare) in species_actions))
+		return
 	to_chat(C, examine_block(info_text))
 
 	C.fully_replace_character_name("[pick(GLOB.nightmare_names)]")
@@ -63,14 +89,7 @@
 	H.grad_style = NONE
 // BLUEMOON ADD END
 	for(var/spell_type in subtypesof(/datum/action/cooldown/nightmare))
-		var/datum/action/cooldown/spell = new spell_type(C)
-		spell.Grant(C)
-
-/datum/species/shadow/nightmare/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	var/list/temp = LAZYCOPY(C.actions)
-	for(var/datum/action/cooldown/nightmare/spell in temp)
-		qdel(spell)
+		grant_species_action(C, spell_type, C)
 
 /datum/species/shadow/nightmare/bullet_act(obj/item/projectile/P, mob/living/carbon/human/H)
 	var/turf/T = H.loc
@@ -95,17 +114,31 @@
 
 /obj/item/organ/brain/nightmare/Insert(mob/living/carbon/M, special = 0, no_id_transfer = FALSE, drop_if_replaced = TRUE)
 	. = ..()
-	if(M.dna.species.id != "nightmare")
+	if(!. || QDELETED(src) || QDELETED(M) || owner != M || !M.dna?.species)
+		return
+	if(M.dna.species.id != SPECIES_NIGHTMARE)
 		M.set_species(/datum/species/shadow/nightmare)
-		visible_message("<span class='warning'>[M] thrashes as [src] takes root in [M.ru_ego()] body!</span>")
-	var/obj/effect/proc_holder/spell/targeted/shadowwalk/SW = new
-	M.AddSpell(SW)
-	shadowwalk = SW
+		if(QDELETED(M) || M.dna?.species?.id != SPECIES_NIGHTMARE)
+			return
+		M.visible_message(span_warning("[M] бьётся в конвульсиях, пока в теле укореняется мозг кошмара!"))
+		// При смене вида орган мог быть заменён новым мозгом, уже выдавшим заклинание.
+		if(QDELETED(src) || owner != M)
+			return
+	shadowwalk = new
+	RegisterSignal(shadowwalk, COMSIG_PARENT_QDELETING, PROC_REF(on_shadowwalk_deleted))
+	if(!M.AddSpell(shadowwalk))
+		QDEL_NULL(shadowwalk)
 
-/obj/item/organ/brain/nightmare/Remove(special = FALSE)
-	if(shadowwalk && owner)
-		owner.RemoveSpell(shadowwalk)
-	return ..()
+/obj/item/organ/brain/nightmare/Remove(special = FALSE, no_id_transfer = FALSE)
+	var/obj/effect/proc_holder/spell/targeted/shadowwalk/granted = shadowwalk
+	. = ..()
+	if(. && !QDELETED(granted))
+		granted.revoke()
+
+/obj/item/organ/brain/nightmare/proc/on_shadowwalk_deleted(obj/effect/proc_holder/spell/targeted/shadowwalk/source)
+	SIGNAL_HANDLER
+	if(source == shadowwalk)
+		shadowwalk = null
 
 /obj/item/organ/heart/nightmare
 	name = "heart of darkness"
@@ -137,8 +170,9 @@
 
 /obj/item/organ/heart/nightmare/Remove(special = FALSE)
 	respawn_progress = 0
-	if(!QDELETED(owner) && blade && special != HEART_SPECIAL_SHADOWIFY)
-		owner.visible_message("<span class='warning'>\The [blade] disintegrates!</span>")
+	if(blade)
+		if(!QDELETED(owner))
+			owner.visible_message(span_warning("[blade] рассыпается в прах!"))
 		QDEL_NULL(blade)
 	return ..()
 
@@ -146,26 +180,28 @@
 	return FALSE
 
 /obj/item/organ/heart/nightmare/on_death()
-	if(!owner)
+	var/mob/living/carbon/body = installed_owner()
+	if(!body || body.stat != DEAD)
 		return
-	var/turf/T = get_turf(owner)
-	if(istype(T))
-		var/light_amount = T.get_lumcount()
-		if(light_amount < SHADOW_SPECIES_LIGHT_THRESHOLD)
-			respawn_progress++
-			playsound(owner,'sound/effects/singlebeat.ogg',40,1)
-	if(respawn_progress >= HEART_RESPAWN_THRESHHOLD)
-		owner.revive(full_heal = TRUE)
-		if(!(owner.dna.species.id == SPECIES_SHADOW || owner.dna.species.id == SPECIES_NIGHTMARE))
-			var/mob/living/carbon/old_owner = owner
-			Remove(HEART_SPECIAL_SHADOWIFY)
-			old_owner.set_species(/datum/species/shadow)
-			Insert(old_owner, HEART_SPECIAL_SHADOWIFY)
-			to_chat(owner, "<span class='userdanger'>You feel the shadows invade your skin, leaping into the center of your chest! You're alive!</span>")
-			SEND_SOUND(owner, sound('sound/effects/ghost.ogg'))
-		owner.visible_message("<span class='warning'>[owner] staggers to [owner.ru_ego()] feet!</span>")
-		playsound(owner, 'sound/hallucinations/far_noise.ogg', 50, 1)
-		respawn_progress = 0
+	var/turf/spot = get_turf(body)
+	if(spot && spot.get_lumcount() < SHADOW_SPECIES_LIGHT_THRESHOLD)
+		respawn_progress++
+		playsound(body, 'sound/effects/singlebeat.ogg', 40, TRUE)
+	if(respawn_progress < HEART_RESPAWN_THRESHHOLD)
+		return
+	respawn_progress = 0
+	var/datum/species/original = body.dna?.species
+	// Обработчик оживления может пересадить сердце или сменить вид прежнего владельца.
+	if(!original?.is_active_on(body) || !body.revive(full_heal = TRUE) || !installed_in(body) || !original.is_active_on(body) || body.stat == DEAD)
+		return
+	if(original.id != SPECIES_SHADOW && original.id != SPECIES_NIGHTMARE)
+		// У тени нет штатного сердца. Смена вида сохраняет трансплантат вместе с клинком.
+		if(!body.set_species(/datum/species/shadow) || !installed_in(body) || body.dna?.species?.id != SPECIES_SHADOW || body.stat == DEAD)
+			return
+		to_chat(body, span_userdanger("Тени проникают под кожу и устремляются к сердцу. Вы снова живы!"))
+		SEND_SOUND(body, sound('sound/effects/ghost.ogg'))
+	body.visible_message(span_warning("[body], пошатываясь, поднимается на ноги!"))
+	playsound(body, 'sound/hallucinations/far_noise.ogg', 50, TRUE)
 
 /obj/item/organ/heart/nightmare/ui_action_click(mob/living/carbon/M, action)
 	if(QDELETED(blade))
@@ -218,8 +254,11 @@
 			disintegrate(E)
 	else if(isliving(AM))
 		var/mob/living/L = AM
-		if(isethereal(AM))
-			AM.emp_act(50)
+		var/response = SEND_SIGNAL(L, COMSIG_LIVING_LIGHT_DISRUPTION, src)
+		if((response & COMPONENT_LIGHT_TRIGGERS_EMP) && !QDELETED(L))
+			L.emp_act(50)
+		if(QDELETED(L) || QDELETED(src))
+			return
 		if(iscyborg(AM))
 			var/mob/living/silicon/robot/borg = AM
 			if(borg.lamp_enabled)
@@ -291,6 +330,11 @@
 	name = "Some nightmare action (You shouldn't see this)"
 	icon_icon = 'icons/mob/actions/actions.dmi'
 
+/datum/action/cooldown/nightmare/Destroy()
+	if(datum_flags & DF_ISPROCESSING)
+		STOP_PROCESSING(SSfastprocess, src)
+	return ..()
+
 /datum/action/cooldown/nightmare/darkness
 	name = "Great Darkness"
 	desc = "Восславь Тьму и уничтожь извечного врага её."
@@ -337,6 +381,5 @@
 		)
 		playsound(get_turf(owner), pick(temp_sounds), 100, FALSE)
 
-#undef HEART_SPECIAL_SHADOWIFY
 #undef HEART_RESPAWN_THRESHHOLD
 #undef NIGHTMARE_LIGHT_OFF_PROC

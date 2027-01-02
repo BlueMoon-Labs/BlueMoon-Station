@@ -102,6 +102,27 @@
 	assert_no_gc_failures(/atom/movable/screen/storage/close, "Storage close during mob destruction")
 	assert_no_gc_failures(/atom/movable/screen/storage/item_holder, "Storage item_holder during mob destruction")
 
+/datum/unit_test/gc_screen_fullscreen_mob_destroy/Run()
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/atom/movable/screen/fullscreen/overlay = body.overlay_fullscreen("test_damage", /atom/movable/screen/fullscreen/scaled/brute, 1)
+	TEST_ASSERT_NOTNULL(overlay, "Не создан полноэкранный эффект урона.")
+
+	allocated -= body
+	qdel(body)
+
+	// Таймер, созданный во время Destroy(), не попадает в active_timers удаляемого моба.
+	var/held_by_timer = FALSE
+	for(var/datum/timedevent/timer as anything in SStimer.clienttime_timers)
+		if(timer.callBack?.object == body && (overlay in timer.callBack.arguments))
+			held_by_timer = TRUE
+			qdel(timer)
+			break
+	var/overlay_deleted = QDELETED(overlay)
+	if(!overlay_deleted)
+		qdel(overlay)
+	TEST_ASSERT(!held_by_timer, "Таймер снятия полноэкранного эффекта удерживает удалённого моба.")
+	TEST_ASSERT(overlay_deleted, "При удалении моба активный полноэкранный эффект должен удаляться сразу.")
+
 /// Test: Multiple alerts (timed and untimed) on mob destroy all GC cleanly
 /datum/unit_test/gc_screen_multi_alert_mob_destroy
 	parent_type = /datum/unit_test/gc_rewrite_base

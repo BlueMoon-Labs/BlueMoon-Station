@@ -45,7 +45,7 @@
 	owner.color = "#3070CC"
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.damage_resistance += 10
+		H.physiology.set_modifier(src, "slimeskin", additions = list("damage_resistance" = 10))
 	owner.visible_message("<span class='warning'>[owner] is suddenly covered in a strange, blue-ish gel!</span>",
 		"<span class='notice'>You are covered in a thick, rubbery gel.</span>")
 	return ..()
@@ -54,7 +54,7 @@
 	owner.color = originalcolor
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.damage_resistance -= 10
+		H.physiology?.remove_modifier(src, "slimeskin")
 	owner.visible_message("<span class='warning'>[owner]'s gel coating liquefies and dissolves away.</span>",
 		"<span class='notice'>Your gel second-skin dissolves!</span>")
 	return ..()
@@ -303,13 +303,13 @@
 /datum/status_effect/metalcookie/on_apply()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.brute_mod *= 0.9
+		H.physiology.set_modifier(src, "metal_cookie", list("brute_mod" = 0.9))
 	return ..()
 
 /datum/status_effect/metalcookie/on_remove()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.brute_mod /= 0.9
+		H.physiology?.remove_modifier(src, "metal_cookie")
 	return ..()
 
 /datum/status_effect/sparkcookie
@@ -317,19 +317,17 @@
 	status_type = STATUS_EFFECT_REPLACE
 	alert_type = null
 	duration = 300
-	var/original_coeff
 
 /datum/status_effect/sparkcookie/on_apply()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		original_coeff = H.physiology.siemens_coeff
-		H.physiology.siemens_coeff = 0
+		H.physiology.set_modifier(src, "spark_cookie", list("siemens_coeff" = 0))
 	return ..()
 
 /datum/status_effect/sparkcookie/on_remove()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.siemens_coeff = original_coeff
+		H.physiology?.remove_modifier(src, "spark_cookie")
 	return ..()
 
 /datum/status_effect/toxincookie
@@ -455,13 +453,13 @@
 /datum/status_effect/adamantinecookie/on_apply()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.burn_mod *= 0.9
+		H.physiology.set_modifier(src, "adamantine_cookie", list("burn_mod" = 0.9))
 	return ..()
 
 /datum/status_effect/adamantinecookie/on_remove()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.burn_mod /= 0.9
+		H.physiology?.remove_modifier(src, "adamantine_cookie")
 	return ..()
 
 ///////////////////////////////////////////////////////
@@ -682,15 +680,13 @@
 /datum/status_effect/stabilized/silver/on_apply()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.hunger_mod *= 0.5 //50% имба бафф. было 20%
-		H.physiology.thirst_mod *= 0.5
+		H.physiology.set_modifier(src, "stabilized_silver", list("hunger_mod" = 0.5, "thirst_mod" = 0.5))
 	return ..()
 
 /datum/status_effect/stabilized/silver/on_remove()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.hunger_mod /= 0.5
-		H.physiology.thirst_mod /= 0.5
+		H.physiology?.remove_modifier(src, "stabilized_silver")
 	return ..()
 
 //Bluespace has an icon because it's kinda active.
@@ -1059,13 +1055,13 @@
 /datum/status_effect/stabilized/adamantine/on_apply()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.damage_resistance += 5
+		H.physiology.set_modifier(src, "stabilized_adamantine", additions = list("damage_resistance" = 5))
 	return ..()
 
 /datum/status_effect/stabilized/adamantine/on_remove()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		H.physiology.damage_resistance -= 5
+		H.physiology?.remove_modifier(src, "stabilized_adamantine")
 	return ..()
 
 /datum/status_effect/stabilized/rainbow

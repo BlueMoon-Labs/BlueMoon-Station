@@ -267,11 +267,10 @@
 /mob/living/carbon/proc/update_dull_claws_mood()
 	if(QDELETED(src))
 		return
-	var/obj/item/organ/cyberimp/arm/claws/left = getorganslot(ORGAN_SLOT_LEFT_ARM_AUG)
-	var/obj/item/organ/cyberimp/arm/claws/right = getorganslot(ORGAN_SLOT_RIGHT_ARM_AUG)
-	if((istype(left) && left.has_dull_claws()) || (istype(right) && right.has_dull_claws()))
-		SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
-		return
+	for(var/obj/item/organ/cyberimp/arm/claws/module in internal_organs)
+		if(!QDELETED(module) && module.has_dull_claws())
+			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
+			return
 	for(var/obj/item/kitchen/knife/claws/natural/claws in held_items)
 		if(!QDELETED(claws) && claws.is_fully_dull())
 			SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "dull_claws", /datum/mood_event/dull_claws)
@@ -393,6 +392,10 @@
 	// Однорукий имплант: сам по себе не забирает оба слота рук.
 	// Редактор персонажа ставит пару — /razor_claws и /razor_claws/left.
 	occupies_both_arms = FALSE
+
+/datum/body_modification/organ_cyberimp_arm_razor_claws
+	item_type = /obj/item/organ/cyberimp/arm/razor_claws
+	implant = list("id" = "razor_claws", "label" = "Выдвижные когти", "desc" = "Пара выдвижных когтей из лёгкого сплава: при выборе в редакторе имплант получают обе руки.", "cost" = 3, "path" = /obj/item/organ/cyberimp/arm/razor_claws, "additional_items" = list(/obj/item/organ/cyberimp/arm/razor_claws/left), "slots" = list(ORGAN_SLOT_LEFT_ARM_AUG = BODY_ZONE_L_ARM, ORGAN_SLOT_RIGHT_ARM_AUG = BODY_ZONE_R_ARM))
 
 /obj/item/organ/cyberimp/arm/razor_claws/ExtendPlaySound(obj/item/I)
 	. = ..()

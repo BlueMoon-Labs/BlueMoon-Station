@@ -95,7 +95,7 @@
 		"blink_enabled", "blink_style", "blink_speed", "eyelid_color",
 		"hair_style", "hair_color", "facial_hair_style", "facial_hair_color", "grad_style", "grad_color",
 		"hair_paint", "facial_hair_paint",
-		"modified_limbs", "organ_mods", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
+		"modified_limbs", "organ_mods", "organ_placements", "implant_mods", "chosen_limb_id", "body_weight", "scars_list", "bgstate",
 		"custom_speech_verb", "custom_speech_verb_ru", "custom_tongue", "custom_laugh", "language",
 		"bark_id", "bark_speed", "bark_pitch", "bark_variance", "enable_personal_chat_color", "personal_chat_color",
 		"loadout_slot", "loadout_enabled", "loadout_data", "all_quirks", "innate_features", "antag_opt_in_level",
@@ -121,7 +121,7 @@
 	var/static/list/fields = list(
 		"job_preferences", "joblessrole", "alt_titles_preferences", "prefered_security_department",
 		"all_quirks", "phobia_type", "shriek_type", "onelife_death_type", "summon_nickname", "loadout_enabled",
-		"organ_mods", "implant_mods", "distant_start_enabled",
+		"organ_mods", "organ_placements", "implant_mods", "distant_start_enabled",
 	)
 	return fields
 
@@ -141,11 +141,10 @@
 				snapshot[field] = deepCopyList(preset[field])
 			snapshot["alt_titles_preferences"] = SANITIZE_LIST(snapshot["alt_titles_preferences"])
 			snapshot["loadout"] = deepCopyList(preset["loadout"])
-			// Старые пресеты хранят эти модификации в квирках; переносим каждый набор независимо.
 			snapshot["organ_mods"] = SANITIZE_LIST(snapshot["organ_mods"])
+			snapshot["organ_placements"] = SANITIZE_LIST(snapshot["organ_placements"])
 			snapshot["implant_mods"] = SANITIZE_LIST(snapshot["implant_mods"])
 			snapshot["distant_start_enabled"] = sanitize_integer(snapshot["distant_start_enabled"], FALSE, TRUE, TRUE)
-			migrate_legacy_body_mods(snapshot["all_quirks"], snapshot["organ_mods"], snapshot["implant_mods"])
 			sanitized[preset_name] = snapshot
 	character_presets = sanitized
 	if(!istext(active_character_preset) || !islist(character_presets[active_character_preset]))
@@ -170,7 +169,7 @@
 		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
 		if(!quirk_datum)
 			return "В пресете есть квирк, которого больше нет: [quirk_name]."
-		var/reason = quirk_lock_reason(quirk_name, quirk_datum, quirks)
+		var/reason = quirk_lock_reason(quirk_name, quirk_datum, quirks, preset["implant_mods"])
 		if(reason)
 			return "Квирк «[quirk_name]» недоступен: [reason]."
 		if(initial(quirk_datum.value) > 0)
@@ -229,7 +228,7 @@
 	var/positive_count = 0
 	for(var/quirk_name in quirks.Copy())
 		var/datum/quirk/quirk_datum = istext(quirk_name) ? SSquirks.quirks[quirk_name] : null
-		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum, quirks))
+		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum, quirks, preset["implant_mods"]))
 			quirks -= list(quirk_name)
 			removed += "[quirk_name]"
 			continue
@@ -332,6 +331,8 @@
 				save_notice += " Отключены недоступные записи: [jointext(removed, ", ")]."
 			if(quirk_balance() < 0)
 				save_notice += " Не хватает очков особенностей: скорректируйте их набор или модификации перед входом в раунд."
+			if(prefs.organ_modification_balance() < 0)
+				save_notice += " Превышен бюджет органов: скорректируйте модификации перед входом в раунд."
 
 /datum/character_setup/proc/activate_character_preset_loadout(preset_name, list/preset)
 	prefs.loadout_data["SAVE_[LOADOUT_PRESET_SLOT]"] = deepCopyList(preset["loadout"])
@@ -813,10 +814,14 @@
 	data["bodyModelOptions"] = list(MALE = "Маскулинное", FEMALE = "Фемининное")
 	data["speciesSexes"] = !!species.sexes
 	data["species"] = species.name
-	var/list/species_names = list()
+	data["speciesId"] = can_select_species(species.id, prefs.parent) ? species.id : null
+	var/list/species_options = list()
 	for(var/species_name in GLOB.roundstart_race_names)
-		species_names += species_name
-	data["speciesList"] = species_names
+		var/species_id = GLOB.roundstart_race_names[species_name]
+		var/datum/species/option = GLOB.species_datums[species_id]
+		if(option.has_species_access(prefs.parent))
+			species_options += list(list("value" = species_id, "label" = species_name))
+	data["speciesList"] = species_options
 	data["customSpecies"] = prefs.custom_species
 	data["advancedColors"] = (prefs.features["color_scheme"] == ADVANCED_CHARACTER_COLORING)
 
@@ -2915,12 +2920,11 @@
 /datum/character_setup/proc/bg_state_options()
 	return list("000", "midgrey", "FFF", "white", "steel", "techmaint", "dark", "plating", "reinforced")
 
-/datum/character_setup/proc/apply_species_change(species_name)
-	if(!istext(species_name))
+/datum/character_setup/proc/apply_species_change(species_id)
+	if(!can_select_species(species_id, prefs.parent))
 		return
-	var/species_id = GLOB.roundstart_race_names[species_name]
-	var/newtype = species_id ? GLOB.species_list[species_id] : null
-	if(!newtype)
+	var/newtype = GLOB.species_list[species_id]
+	if(!newtype || prefs.pref_species?.type == newtype)
 		return
 
 	prefs.pref_species = new newtype()
@@ -2932,7 +2936,7 @@
 		prefs.features["mam_body_markings"] = list()
 	if(prefs.parent?.can_have_part("tail_lizard"))
 		prefs.features["tail_lizard"] = "Smooth"
-	if(prefs.pref_species.id == "felinid")
+	if(prefs.pref_species.id == SPECIES_FELINID)
 		prefs.features["mam_tail"] = "Cat"
 		prefs.features["mam_ears"] = "Cat"
 
@@ -3047,9 +3051,7 @@
 		return
 	if(kind == LOADOUT_LIMB_NORMAL)
 		prefs.modified_limbs -= zone
-		preview_dirty = TRUE
-		return
-	if(kind == LOADOUT_LIMB_PROSTHETIC)
+	else if(kind == LOADOUT_LIMB_PROSTHETIC)
 		if(!brand)
 			var/list/previous = prefs.modified_limbs[zone]
 			if(islist(previous) && length(previous) > 1)
@@ -3066,6 +3068,23 @@
 		prefs.modified_limbs[zone] = list(kind, brand)
 	else
 		prefs.modified_limbs[zone] = list(kind)
+	prefs.organ_placements = prefs.valid_organ_placements()
+	preview_dirty = TRUE
+
+/datum/character_setup/proc/set_organ_placement(list/params)
+	var/slot = params["slot"]
+	var/zone = params["zone"]
+	if(!istext(slot) || !istext(zone))
+		return
+	var/list/selected = prefs.valid_organ_placements()
+	var/list/zones = prefs.organ_placement_options(slot, selected)
+	if(!(zone in zones))
+		return
+	if(zone == zones[1])
+		selected -= slot
+	else
+		selected[slot] = zone
+	prefs.organ_placements = selected
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/set_organ_modification(list/params)
@@ -3083,34 +3102,27 @@
 	var/list/old_option = prefs.body_mod_organ_option(slot, prefs.organ_mods[slot])
 	if(old_option)
 		old_cost = old_option["cost"]
-	if(isnull(option["path"]))
-		prefs.organ_mods -= slot
-		// Возврат к обычному органу снимает имплант, занимавший этот слот (например, оптику Кироши).
-		var/list/slot_implants = list()
-		for(var/implant_id in prefs.implant_mods)
-			var/list/implant_option = prefs.body_mod_implant_option(implant_id)
-			if(implant_option && implant_option["organ_slot"] == slot)
-				slot_implants += implant_id
-		for(var/implant_id in slot_implants)
-			prefs.implant_mods -= implant_id
-		preview_dirty = TRUE
-		return
-	// Импланты вроде оптики Кироши занимают тот же слот: выбор органа снимает их и возвращает очки.
+	// Замена одного места снимает весь конфликтующий комплект; очки возвращаются в его бюджет.
 	var/implant_refund = 0
 	var/list/conflicting_implants = list()
 	for(var/implant_id in prefs.implant_mods)
 		var/list/implant_option = prefs.body_mod_implant_option(implant_id)
-		if(implant_option && implant_option["organ_slot"] == slot)
-			if(!prefs.body_mod_implant_locked(implant_option))
+		var/list/implant_slots = implant_option?["slots"]
+		if(slot in implant_slots)
+			if(implant_option["organ"] && !prefs.body_mod_implant_locked(implant_option))
 				implant_refund += implant_option["cost"]
 			conflicting_implants += implant_id
-	var/balance = quirk_balance()
+	var/balance = prefs.organ_modification_balance()
 	if(balance + old_cost + implant_refund - option["cost"] < min(0, balance))
-		to_chat(user, span_warning("Недостаточно баланса: нужно ещё [option["cost"] - quirk_balance() - old_cost - implant_refund] очков квирков."))
+		to_chat(user, span_warning("Не хватает [option["cost"] - balance - old_cost - implant_refund] очков органов."))
 		return
 	for(var/implant_id in conflicting_implants)
 		prefs.implant_mods -= implant_id
-	prefs.organ_mods[slot] = option["id"]
+	if(isnull(option["path"]) && !option["remove"])
+		prefs.organ_mods -= slot
+	else
+		prefs.organ_mods[slot] = option["id"]
+	prefs.organ_placements = prefs.valid_organ_placements()
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/toggle_body_implant(list/params)
@@ -3121,32 +3133,34 @@
 	var/list/option = prefs.body_mod_implant_option(implant_id)
 	if(!option)
 		return
-	var/balance = quirk_balance()
+	var/balance = option["organ"] ? prefs.organ_modification_balance() : quirk_balance()
 	if(prefs.implant_mods[implant_id])
 		if(balance + option["cost"] < min(0, balance))
 			to_chat(user, span_warning("Возврат этого импланта увёл бы баланс в минус!"))
 			return
 		prefs.implant_mods -= implant_id
+		prefs.organ_placements = prefs.valid_organ_placements()
 		preview_dirty = TRUE
 		return
 	if(prefs.body_mod_implant_locked(option))
 		to_chat(user, span_warning(prefs.body_mod_implant_lock_reason(option) || "Вид этого персонажа не позволяет заменить этот орган."))
 		return
-	// Снятые конфликтующие импланты (другая рука/нога/глаза) возвращают свои очки.
+	// Возврат учитывает каждое место парного комплекта и только соответствующий бюджет.
 	var/refund = prefs.body_mod_implant_swap_refund(implant_id)
-	var/organ_slot = option["organ_slot"]
-	if(organ_slot)
-		var/list/organ_option = prefs.body_mod_organ_option(organ_slot, prefs.organ_mods[organ_slot])
-		if(organ_option)
+	var/list/slots = option["slots"]
+	for(var/slot in slots)
+		var/list/organ_option = prefs.body_mod_organ_option(slot, prefs.organ_mods[slot])
+		if(option["organ"] && organ_option)
 			refund += organ_option["cost"]
 	if(balance + refund - option["cost"] < min(0, balance))
 		to_chat(user, span_warning("Недостаточно баланса для этого импланта!"))
 		return
 	for(var/conflicting_id in prefs.body_mod_implant_conflicts(implant_id))
 		prefs.implant_mods -= conflicting_id
-	if(organ_slot)
-		prefs.organ_mods -= organ_slot
+	for(var/slot in slots)
+		prefs.organ_mods -= slot
 	prefs.implant_mods[implant_id] = TRUE
+	prefs.organ_placements = prefs.valid_organ_placements()
 	preview_dirty = TRUE
 
 /datum/character_setup/proc/build_options_static()
@@ -3367,30 +3381,13 @@
 		selected_quirks = prefs.all_quirks
 	return prefs.quirk_balance(selected_quirks)
 
-/datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks)
+/datum/character_setup/proc/quirk_lock_reason(quirk_name, datum/quirk/quirk_datum, list/selected_quirks, list/selected_implants = prefs.implant_mods)
 	if(isnull(selected_quirks))
 		selected_quirks = prefs.all_quirks
-	if(!SSquirks)
-		return "Подсистема особенностей не готова."
-	if(initial(quirk_datum.mood_quirk) && CONFIG_GET(flag/disable_human_mood))
-		return "Настроение отключено."
-	for(var/list/blacklist in SSquirks.quirk_blacklist)
-		if(!(quirk_name in blacklist))
-			continue
-		for(var/other in selected_quirks)
-			if(other == quirk_name)
-				continue
-			if(other in blacklist)
-				return "Несовместимо с: [other]"
-	return null
+	return prefs.character_quirk_lock_reason(quirk_name, quirk_datum, selected_quirks, selected_implants)
 
 /datum/character_setup/proc/sanitize_quirks()
-	if(!SSquirks || !length(prefs.all_quirks))
-		return
-	for(var/quirk_name in prefs.all_quirks.Copy())
-		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
-		if(!quirk_datum || quirk_lock_reason(quirk_name, quirk_datum))
-			prefs.all_quirks -= quirk_name
+	return prefs.sanitize_character_quirks()
 
 /datum/character_setup/proc/quirk_matches_category(value, category)
 	if(value > 0)
@@ -3459,6 +3456,8 @@
 	var/list/other_rows = list()
 	for(var/quirk_name in SSquirks.quirks)
 		var/datum/quirk/quirk_datum = SSquirks.quirks[quirk_name]
+		if(!initial(quirk_datum.character_setup_available))
+			continue
 		var/value = initial(quirk_datum.value)
 		if(!quirk_matches_category(value, prefs.quirk_category))
 			continue
@@ -3479,6 +3478,10 @@
 /datum/character_setup/proc/build_modifications_data()
 	var/list/data = list()
 	data["balance"] = quirk_balance()
+	data["organBalance"] = prefs.organ_modification_balance()
+	data["organBudget"] = ORGAN_MODIFICATION_BUDGET
+	data["relocationLimit"] = MAX_ORGAN_RELOCATIONS
+	data["anatomy"] = prefs.build_anatomy_preview()
 
 	var/list/limbs = list()
 	var/prosthetic_count = 0
@@ -3510,9 +3513,11 @@
 	data["prostheticMaxDamage"] = /obj/item/bodypart/l_arm/robot/surplus::max_damage
 
 	var/list/groups = list()
-	for(var/list/group in GLOB.body_mod_organ_groups)
-		var/slot = group["slot"]
+	for(var/slot in GLOB.body_modifications.groups)
+		var/list/group = prefs.body_mod_organ_group(slot)
 		var/locked = prefs.body_mod_organ_locked(slot)
+		if(locked)
+			continue
 		var/selected = null
 		var/stored = prefs.organ_mods[slot]
 		if(stored && prefs.body_mod_organ_option(slot, stored))
@@ -3531,7 +3536,11 @@
 		for(var/list/option in group["options"])
 			if(!prefs.body_mod_organ_option_available(slot, option))
 				continue
-			options += list(list("id" = option["id"], "label" = option["label"], "cost" = option["cost"]))
+			var/obj/item/organ/option_type = option["path"]
+			var/label = option["label"]
+			if(group["socket_type"] && option["id"] == "stock" && !prefs.pref_species.resolve_organ_socket(slot)?.socket.item_type)
+				label = "Пустой разъём"
+			options += list(list("id" = option["id"], "label" = label, "cost" = option["cost"], "desc" = option["desc"] || (option_type ? initial(option_type.desc) : null)))
 		var/list/group_row = list(
 			"slot" = slot,
 			"label" = group["label"],
@@ -3545,14 +3554,18 @@
 	data["organs"] = groups
 
 	var/list/implants = list()
-	for(var/list/option in GLOB.body_mod_implants)
+	for(var/implant_id in GLOB.body_modifications.implants)
+		var/list/option = GLOB.body_modifications.implants[implant_id]
 		var/locked = prefs.body_mod_implant_locked(option)
+		if(locked)
+			continue
 		var/list/implant_row = list(
 			"id" = option["id"],
 			"label" = option["label"],
 			"desc" = option["desc"],
 			"cost" = option["cost"],
 			"selected" = !!prefs.implant_mods[option["id"]],
+			"organ" = !!option["organ"],
 			"locked" = locked,
 		)
 		if(locked)
@@ -3607,8 +3620,8 @@
 		prefs.body_weight = NAME_WEIGHT_NORMAL
 		preview_dirty = TRUE
 		if(quirk_balance() < 0)
-			prefs.organ_mods = list()
-			prefs.implant_mods = list()
+			prefs.remove_paid_quirk_implants()
+	prefs.organ_placements = prefs.valid_organ_placements()
 
 /datum/character_setup/proc/quirk_set_phobia(list/params)
 	var/next = "[params["value"]]"
@@ -4717,6 +4730,7 @@
 			return TRUE
 		if("innate_toggle")
 			toggle_innate_feature(params["id"])
+			prefs.organ_placements = prefs.valid_organ_placements()
 			prefs.parent?.refresh_job_menus()
 			return TRUE
 
@@ -4958,6 +4972,10 @@
 		if("set_organ")
 			set_organ_modification(params)
 			prefs.parent?.refresh_job_menus()
+			return TRUE
+
+		if("set_organ_placement")
+			set_organ_placement(params)
 			return TRUE
 
 		if("toggle_implant")

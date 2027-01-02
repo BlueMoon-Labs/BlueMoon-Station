@@ -11,11 +11,36 @@
 	mutant_bodyparts = list()
 	nojumpsuit = TRUE
 	no_equip = list(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING, ITEM_SLOT_HEAD)
-	mutanteyes = /obj/item/organ/eyes/ipc/hk
-	mutanttongue = /obj/item/organ/tongue/robot/ipc/hk
 	limbs_id = "ipc"
+	has_ipc_controls = FALSE
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/ipc/hk),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/ipc),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/robot/ipc/hk),
+			),
+			ORGAN_SLOT_SYNTH_RADIO = new /datum/organ_socket/organ(/obj/item/organ/synthetic_radio, regenerates = FALSE),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/ipc),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/ipc),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/ipc),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
+			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell/equipped/main,
+		),
+		BODY_ZONE_L_ARM = list(
+			ORGAN_SLOT_LEFT_ARM_AUG = new /datum/organ_socket/organ(/obj/item/organ/cyberimp/arm/power_cord, regenerates = FALSE),
+		),
+	)
+
 	var/hk_model
 	COOLDOWN_DECLARE(emp_stun_cooldown)
+	var/tmp/emp_blackout_timer
+	var/tmp/reprogram_voice_timer
+	var/static/list/eye_state_signals = list(COMSIG_LIVING_REVIVE, SIGNAL_TRAIT(TRAIT_HUSK), SIGNAL_REMOVETRAIT(TRAIT_HUSK), SIGNAL_TRAIT(TRAIT_PARALYSIS), SIGNAL_REMOVETRAIT(TRAIT_PARALYSIS))
 
 /datum/species/ipc/hk/New()
 	. = ..()
@@ -24,48 +49,71 @@
 
 /datum/species/ipc/hk/on_species_gain(mob/living/carbon/human/droid, datum/species/old_species, pref_load)
 	. = ..()
-	QDEL_NULL(screen)
-	QDEL_NULL(designation)
+	if(!is_active_on(droid))
+		return
+	if(ishuman(droid))
+		RegisterSignal(droid, COMSIG_CARBON_POST_ORGAN_EMP, PROC_REF(on_chassis_emp))
 	RegisterSignal(droid, COMSIG_MOB_SAY, PROC_REF(on_say))
 	RegisterSignal(droid, COMSIG_LIVING_SEND_SPEECH, PROC_REF(on_send_speech))
 	RegisterSignal(droid, COMSIG_HK_MASTER_CHANGED, PROC_REF(on_master_changed))
 	RegisterSignal(droid, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
-	if(hk_model)
-		var/obj/effect/dummy/lighting_obj/moblight/hk_eyes/glow = new(droid)
-		glow.set_light_on(eyes_lit(droid))
+	if(hk_model && ishuman(droid))
+		RegisterSignals(droid, list(COMSIG_MOB_ORGAN_ADD, COMSIG_MOB_ORGAN_REMOVE), PROC_REF(on_eye_change))
+		RegisterSignals(droid, eye_state_signals, PROC_REF(on_eye_state_change))
+		eye_light = new(droid)
+		eye_light.set_light_on(eyes_lit(droid))
 
 /datum/species/ipc/hk/on_species_loss(mob/living/carbon/human/droid, datum/species/new_species, pref_load)
-	UnregisterSignal(droid, list(COMSIG_MOB_SAY, COMSIG_LIVING_SEND_SPEECH, COMSIG_HK_MASTER_CHANGED, COMSIG_PARENT_EXAMINE))
-	qdel(locate(/obj/effect/dummy/lighting_obj/moblight/hk_eyes) in droid)
+	UnregisterSignal(droid, list(COMSIG_CARBON_POST_ORGAN_EMP, COMSIG_MOB_SAY, COMSIG_LIVING_SEND_SPEECH, COMSIG_HK_MASTER_CHANGED, COMSIG_PARENT_EXAMINE))
+	deltimer(emp_blackout_timer)
+	emp_blackout_timer = null
+	emp_blackout = FALSE
+	deltimer(reprogram_voice_timer)
+	reprogram_voice_timer = null
+	UnregisterSignal(droid, list(COMSIG_MOB_ORGAN_ADD, COMSIG_MOB_ORGAN_REMOVE))
+	UnregisterSignal(droid, eye_state_signals)
+	QDEL_NULL(eye_light)
+	eye_blink_ticks = 0
+	eyes_blinked_off = FALSE
 	return ..()
 
-/datum/species/ipc/hk/spec_emp_act(mob/living/carbon/human/droid, severity)
-	if(droid.stat == DEAD || !COOLDOWN_FINISHED(src, emp_stun_cooldown))
+/datum/species/ipc/hk/Destroy()
+	QDEL_NULL(eye_light)
+	return ..()
+
+/datum/species/ipc/hk/proc/on_chassis_emp(mob/living/carbon/human/droid, severity)
+	SIGNAL_HANDLER
+	if(!is_active_on(droid) || droid.stat == DEAD || !COOLDOWN_FINISHED(src, emp_stun_cooldown))
 		return
 	COOLDOWN_START(src, emp_stun_cooldown, HK_EMP_STUN_COOLDOWN)
 	var/stun_time = severity >= HK_EMP_HEAVY_SEVERITY ? HK_EMP_HEAVY_STUN : HK_EMP_LIGHT_STUN
 	droid.Paralyze(stun_time)
+	if(!is_active_on(droid))
+		return
 	emp_blackout = TRUE
 	refresh_eyes(droid)
-	addtimer(CALLBACK(src, PROC_REF(end_emp_blackout), WEAKREF(droid)), stun_time, TIMER_UNIQUE | TIMER_OVERRIDE)
+	emp_blackout_timer = addtimer(CALLBACK(src, PROC_REF(end_emp_blackout), WEAKREF(droid)), stun_time, TIMER_UNIQUE | TIMER_OVERRIDE | TIMER_STOPPABLE)
 	droid.visible_message(span_warning("[droid] искрит, фотоприёмники гаснут: ЭМИ отключил шасси."), span_userdanger("ЭМИ отключил приводы шасси!"))
 
 /datum/species/ipc/hk/proc/end_emp_blackout(datum/weakref/droid_ref)
-	emp_blackout = FALSE
 	var/mob/living/carbon/human/droid = droid_ref.resolve()
-	if(droid?.dna?.species == src)
-		refresh_eyes(droid)
+	if(!is_active_on(droid))
+		return
+	deltimer(emp_blackout_timer)
+	emp_blackout_timer = null
+	emp_blackout = FALSE
+	refresh_eyes(droid)
 
 /datum/species/ipc/hk/proc/on_master_changed(mob/living/carbon/human/source, datum/mind/new_master, datum/mind/old_master)
 	SIGNAL_HANDLER
-	if(!new_master || !recolor_on_reprogram || eyes_reprogrammed)
+	if(!is_active_on(source) || !new_master || !recolor_on_reprogram || eyes_reprogrammed)
 		return
 	eyes_reprogrammed = TRUE
 	source.update_body()
 
 /datum/species/ipc/hk/proc/on_examine(mob/living/carbon/human/droid, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-	if(HAS_TRAIT(droid, TRAIT_HK47_DISGUISED))
+	if(!is_active_on(droid) || HAS_TRAIT(droid, TRAIT_HK47_DISGUISED))
 		return
 	examine_list += span_notice("Корпус HK - сплошная бронеплита: держит удар не хуже бронежилета.")
 	if(eyes_reprogrammed && eyes_lit(droid))
@@ -89,6 +137,8 @@
 
 /datum/species/ipc/hk/proc/on_say(mob/living/carbon/human/source, list/speech_args)
 	SIGNAL_HANDLER
+	if(!is_active_on(source))
+		return
 	speech_args[SPEECH_MESSAGE] = hk_speech_prefix(speech_args[SPEECH_MESSAGE])
 
 /datum/species/ipc/hk/proc/hk_speech_prefix(message)
@@ -111,16 +161,7 @@
 	hk_model = HK_MODEL_47
 	limbs_id = HK_MODEL_47
 	override_bp_icon = 'modular_bluemoon/icons/mob/human/hk_droid.dmi'
-
-/datum/species/ipc/hk/hk47/on_species_gain(mob/living/carbon/human/droid, datum/species/old_species, pref_load)
-	. = ..()
-	if(droid.physiology)
-		droid.physiology.stamina_mod *= HK47_STAMINA_MOD
-
-/datum/species/ipc/hk/hk47/on_species_loss(mob/living/carbon/human/droid, datum/species/new_species, pref_load)
-	if(droid.physiology)
-		droid.physiology.stamina_mod /= HK47_STAMINA_MOD
-	return ..()
+	physiology_modifiers = list("stamina_mod" = HK47_STAMINA_MOD)
 
 /datum/species/ipc/hk/hk50
 	name = "HK-50"
@@ -143,6 +184,14 @@
 	name = "HK photoreceptors"
 	desc = "Оптика дроида серии HK со встроенным светофильтром: вспышки её не слепят. Пока дроид работает, фотоприёмники светятся и видны даже в темноте; ЭМИ гасит их, пока шасси отключено, а у перепрошитых HK-47 и HK-50 они светятся голубым."
 	flash_protect = 1
+
+/datum/body_modification/organ_eyes_ipc_hk
+	item_type = /obj/item/organ/eyes/ipc/hk
+	organ_policy = list(
+		"base" = /obj/item/organ/eyes/ipc/hk,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/eyes),
+	)
 
 /obj/item/organ/tongue/robot/ipc/hk
 	name = "HK vocabulator"

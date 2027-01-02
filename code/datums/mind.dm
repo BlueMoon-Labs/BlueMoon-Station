@@ -188,10 +188,22 @@
 	if(new_current && QDELETED(new_current))
 		CRASH("Tried to set a mind's current var to a qdeleted mob, what the fuck")
 	if(current)
+		if(current != new_current && martial_art && martial_art != default_martial_art)
+			martial_art.detach_from_body(current)
+			if(martial_art.base)
+				var/datum/martial_art/temporary = martial_art
+				martial_art = temporary.base
+				temporary.base = null
+		if(enslaved_to && current != new_current)
+			current.revoke_factions(src)
+			enslaved_to.revoke_factions(src)
+		UnregisterSignal(current, COMSIG_LIVING_MEDICAL_SCAN)
 		UnregisterSignal(src, COMSIG_PARENT_QDELETING)
 	current = new_current
 	if(current)
 		RegisterSignal(src, COMSIG_PARENT_QDELETING, PROC_REF(clear_current))
+		if(ishuman(current))
+			RegisterSignal(current, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 
 /datum/mind/proc/clear_current(datum/source)
 	SIGNAL_HANDLER
@@ -204,6 +216,9 @@
 		return
 	if(enslaved_to)
 		UnregisterSignal(enslaved_to, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(src, COMSIG_MIND_TRANSFER)
+		current?.revoke_factions(src)
+		enslaved_to.revoke_factions(src)
 	enslaved_to = new_master
 	if(new_master)
 		RegisterSignal(new_master, COMSIG_PARENT_QDELETING, PROC_REF(on_master_qdeleting))
@@ -218,18 +233,48 @@
 		var/mob/living/carbon/human/original_human = new_original_character
 		set_naga_locomotion(HAS_TRAIT(original_human, TRAIT_NAGA_ANATOMY))
 
-/datum/mind/proc/transfer_to(mob/new_character, var/force_key_move = 0)
+// Перед удалением прежнего носителя нужно проверить обе стороны связи.
+// transfer_to() может завершиться без возвращаемого значения и при отказе, и при успехе.
+/datum/mind/proc/try_transfer_from(mob/source, mob/destination, force_key_move = FALSE, datum/callback/validate, allow_detached = FALSE)
+	if(QDELETED(src) || QDELETED(destination) || current != source || destination.mind || destination.key || destination.client)
+		return FALSE
+	// Восстановление призрака после уничтожения прежнего тела разрешают только явно.
+	if(source ? (QDELETED(source) || source.mind != src) : !allow_detached)
+		return FALSE
+	transfer_to(destination, force_key_move, validate)
+	return !QDELETED(src) && !QDELETED(destination) && current == destination && destination.mind == src && (QDELETED(source) || !source.mind)
+
+/datum/mind/proc/transfer_to(mob/new_character, force_key_move = 0, datum/callback/validate, allow_deleting_source = FALSE)
 	if(!ismob(new_character) || QDELETED(new_character))
 		return FALSE
 	if(current && new_character && current.training_origin != new_character.training_origin)
 		if(current.training_origin || new_character.training_origin)
 			return FALSE
-	var/old_character = current
+	var/mob/old_character = current
+	// Только явный путь восстановления может забрать разум внутри Destroy прежнего тела.
+	if(old_character && QDELETED(old_character) && (!allow_deleting_source || old_character.gc_destroyed != GC_CURRENTLY_BEING_QDELETED || old_character.mind != src))
+		return FALSE
+	var/source_deletion_state = old_character?.gc_destroyed
+	var/datum/mind/source_mind = old_character?.mind
+	var/datum/mind/target_mind = new_character.mind
+	var/target_key = new_character.key
+	var/source_key = old_character?.key
 	var/update_naga_mobility = HAS_TRAIT(src, TRAIT_NAGA_LOCOMOTION) || (new_character?.mind && HAS_TRAIT(new_character.mind, TRAIT_NAGA_LOCOMOTION))
 	update_naga_mobility ||= (current && HAS_TRAIT(current, TRAIT_NAGA_ANATOMY)) || (new_character && HAS_TRAIT(new_character, TRAIT_NAGA_ANATOMY))
-	var/signals = SEND_SIGNAL(new_character, COMSIG_MOB_PRE_PLAYER_CHANGE, new_character, old_character) | SEND_SIGNAL(src, COMSIG_PRE_MIND_TRANSFER, new_character, old_character)
+	var/signals = SEND_SIGNAL(new_character, COMSIG_MOB_PRE_PLAYER_CHANGE, new_character, old_character)
+	if(QDELETED(src) || QDELETED(new_character) || current != old_character || old_character?.gc_destroyed != source_deletion_state || old_character?.mind != source_mind)
+		return FALSE
+	signals |= SEND_SIGNAL(src, COMSIG_PRE_MIND_TRANSFER, new_character, old_character)
 	if(signals & COMPONENT_STOP_MIND_TRANSFER)
-		return
+		return FALSE
+	// Обработчик мог передать разум сам, удалить одно из тел или занять цель.
+	if(QDELETED(src) || QDELETED(new_character) || current != old_character || old_character?.gc_destroyed != source_deletion_state || old_character?.mind != source_mind)
+		return FALSE
+	if(old_character?.mind != source_mind || old_character?.key != source_key || new_character.mind != target_mind || new_character.key != target_key)
+		return FALSE
+	// Последняя проверка физического места получает цель после заранее привязанных аргументов.
+	if(validate && !validate.Invoke(new_character))
+		return FALSE
 	if(current)	// remove ourself from our old body's mind variable
 		current.mind = null
 		SStgui.on_transfer(current, new_character)
@@ -249,16 +294,14 @@
 		//transfer anyone observing the old character to the new one
 		current.transfer_observers_to(new_character)
 
-		// Offload all mind languages from the old holder to a temp one
-		var/datum/language_holder/empty/temp_holder = new()
-		var/datum/language_holder/old_holder = old_current.get_language_holder()
-		var/datum/language_holder/new_holder = new_character.get_language_holder()
-		// Off load mind languages to the temp holder momentarily
-		new_holder.transfer_mind_languages(temp_holder)
-		// Transfer the old holder's mind languages to the new holder
-		old_holder.transfer_mind_languages(new_holder)
-		// And finally transfer the temp holder's mind languages back to the old holder
-		temp_holder.transfer_mind_languages(old_holder)
+		// При возврате из Destroy переносим уже существующие языки, не создавая хранилище у удаляемого тела.
+		var/datum/language_holder/old_holder = old_current.get_language_holder(create = !QDELETED(old_current))
+		if(old_holder)
+			var/datum/language_holder/empty/temp_holder = new()
+			var/datum/language_holder/new_holder = new_character.get_language_holder()
+			new_holder.transfer_mind_languages(temp_holder)
+			old_holder.transfer_mind_languages(new_holder)
+			temp_holder.transfer_mind_languages(old_holder)
 	set_current(new_character)								//associate ourself with our new body
 	new_character.mind = src							//and associate our new body with ourself
 	for(var/a in antag_datums)	//Makes sure all antag datums effects are applied in the new body
@@ -292,7 +335,11 @@
 		var/mob/living/living_character = new_character
 		living_character.check_speech_manner_owner(key ? ckey(key) : null)
 	SEND_SIGNAL(src, COMSIG_MIND_TRANSFER, new_character, old_character)
+	if(QDELETED(src) || QDELETED(new_character) || current != new_character || new_character.mind != src)
+		return FALSE
 	SEND_SIGNAL(new_character, COMSIG_MOB_ON_NEW_MIND)
+	if(QDELETED(src) || QDELETED(new_character) || current != new_character || new_character.mind != src)
+		return FALSE
 	if(update_naga_mobility)
 		if(isliving(old_current) && !QDELETED(old_current))
 			old_current.update_mobility()
@@ -447,18 +494,15 @@
 			O.unlock_code = null
 
 /// Remove the antagonists that should not persist when being borged
-/datum/mind/proc/remove_antags_for_borging()
+/datum/mind/proc/remove_antags_for_borging(obj/item/mmi/source_mmi)
 	remove_antag_datum(/datum/antagonist/cult)
 
 	var/datum/antagonist/rev/revolutionary = has_antag_datum(/datum/antagonist/rev)
 	revolutionary?.remove_revolutionary(TRUE)
 
-	if(!isbrain(current))
-		return
-	if(!istype(current.loc, /obj/item/mmi))
-		return
-	var/obj/item/mmi/B = current.loc
-	if(!istype(B.laws, /datum/ai_laws/ratvar))
+	if(!source_mmi && isbrain(current))
+		source_mmi = astype(current.loc, /obj/item/mmi)
+	if(!QDELETED(source_mmi) && !istype(source_mmi.laws, /datum/ai_laws/ratvar))
 		remove_servant_of_ratvar(current, TRUE)
 
 /datum/mind/proc/remove_all_antag() //For the Lazy amongst us.
@@ -588,12 +632,24 @@
 
 	set_enslaved_to(creator)
 
-	current.faction |= creator.faction
-	creator.faction |= current.faction
+	RegisterSignal(src, COMSIG_MIND_TRANSFER, PROC_REF(sync_master_factions), override = TRUE)
+	sync_master_factions()
 
 	if(creator.mind.special_role)
 		message_admins("[ADMIN_LOOKUPFLW(current)] has been created by [ADMIN_LOOKUPFLW(creator)], an antagonist.")
 		to_chat(current, "<span class='userdanger'>Despite your creators current allegiances, your true master remains [creator.real_name]. If their loyalties change, so do yours. This will never change unless your creator's body is destroyed.</span>")
+
+// Обе стороны получают права друг друга на срок связи. После переноса роли уже подключены к новому телу.
+/datum/mind/proc/sync_master_factions()
+	SIGNAL_HANDLER
+	var/mob/living/servant = current
+	var/mob/living/master = enslaved_to
+	if(QDELETED(master) || QDELETED(servant) || servant == master)
+		return
+	var/list/own_factions = servant.faction?.Copy()
+	servant.grant_factions(src, master.faction)
+	if(master == enslaved_to && servant == current && !QDELETED(servant))
+		master.grant_factions(src, own_factions)
 
 /datum/mind/proc/show_memory(mob/recipient, window=1)
 	if(!recipient)
@@ -2000,13 +2056,8 @@ GLOBAL_LIST(objective_choices)
 	current?.client << output(null, "statbrowser:check_spells")
 
 /datum/mind/proc/transfer_martial_arts(mob/living/new_character)
-	if(!ishuman(new_character))
-		return
-	if(martial_art)
-		if(martial_art.base) //Is the martial art temporary?
-			martial_art.remove(new_character)
-		else
-			martial_art.teach(new_character)
+	if(ishuman(new_character) && martial_art && martial_art != default_martial_art && martial_art.holder?.resolve() != new_character)
+		martial_art.teach(new_character, FALSE)
 
 /datum/mind/proc/transfer_actions(mob/living/new_character)
 	if(current && current.actions)

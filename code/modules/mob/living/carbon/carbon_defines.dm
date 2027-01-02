@@ -8,13 +8,6 @@
 	var/list/stomach_contents		= list()
 	var/list/internal_organs		= list()	//List of /obj/item/organ in the mob. They don't go in the contents for some reason I don't want to know.
 	var/list/internal_organs_slot= list() //Same as above, but stores "slot ID" - "organ" pairs for easy access.
-	///Кэш подмножества internal_organs с processes_on_life = TRUE: handle_organs
-	///обходит его вместо полного списка. У гуманоида половина органов (гениталии,
-	///хвосты) на Life не процессится, а обход платился каждый тик. null = пересобрать.
-	var/list/life_processing_organs
-	///length(internal_organs) на момент сборки кэша: страховка от прямых правок
-	///списка мимо Insert()/Remove().
-	var/life_processing_organs_source_count = 0
 	var/silent = FALSE 		//Can't talk. Value goes down every life proc. //NOTE TO FUTURE CODERS: DO NOT INITIALIZE NUMERICAL VARS AS NULL OR I WILL MURDER YOU.
 	var/dreaming = 0 //How many dream images we have left to send
 
@@ -82,8 +75,6 @@
 
 	var/drunkenness = 0 //Overall drunkenness - check handle_alcohol() in life.dm for effects
 	var/tackling = FALSE //Whether or not we are tackling, this will prevent the knock into effects for carbons
-
-	var/corruption_timer = 0 //Only relevant for robotpeople. A timer that ticks in handle_corruption() so stuff doesn't happen  every tick.
 
 	/// All of the wounds a carbon has afflicted throughout their limbs
 	var/list/all_wounds

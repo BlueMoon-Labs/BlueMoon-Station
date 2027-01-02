@@ -582,7 +582,8 @@ GLOBAL_LIST_EMPTY(antag_training_teleport_runes)
 	if(iscyborg(sacrificial))
 		var/mob/living/silicon/robot/bot = sacrificial
 		playsound(sacrificial, 'sound/magic/disable_tech.ogg', 100, TRUE)
-		bot.cyborg_deconstruct()
+		if(!bot.cyborg_deconstruct() && !QDELETED(bot))
+			bot.death()
 	else if(ishuman(sacrificial))
 		var/mob/living/carbon/human/victim = sacrificial
 		playsound(victim, 'sound/magic/disintegrate.ogg', 100, TRUE)

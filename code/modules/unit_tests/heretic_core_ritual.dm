@@ -78,12 +78,14 @@
 	var/mob/living/carbon/human/plain = allocate(/mob/living/carbon/human, run_loc_floor_top_right)
 	plain.apply_status_effect(/datum/status_effect/heretic_emergence)
 	TEST_ASSERT(!plain.has_status_effect(/datum/status_effect/heretic_emergence), "Без вознесения явления нет.")
-	TEST_ASSERT_EQUAL(plain.physiology.heretic_stamina_mod, 1, "Отказ явления не трогает выносливость.")
+	TEST_ASSERT_EQUAL(plain.physiology.stamina_mod, 1, "Отказ явления не трогает выносливость.")
 	var/list/found = list()
 	var/datum/antagonist/heretic/heretic = allocate_ascended_heretic(found)
 	var/datum/eldritch_knowledge/final_eldritch/knowledge = found[1]
 	var/mob/living/carbon/human/body = heretic.owner.current
-	var/original_stamina_mod = body.physiology.heretic_stamina_mod
+	var/original_brute_mod = body.physiology.brute_mod
+	var/original_burn_mod = body.physiology.burn_mod
+	var/original_stamina_mod = body.physiology.stamina_mod
 	knowledge.on_body_gain(body)
 	body.Knockdown(50)
 	TEST_ASSERT(body.IsKnockdown(), "До явления вознёсшегося можно сбить.")
@@ -99,12 +101,13 @@
 	body.apply_damage(40, BRUTE)
 	var/expected = 40 * HERETIC_ASCENDED_DAMAGE_MOD * HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD
 	TEST_ASSERT(abs(body.getBruteLoss() - expected) < 0.01, "Урон в явлении ослаблен: [body.getBruteLoss()] вместо [expected].")
-	TEST_ASSERT(abs(body.physiology.heretic_stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD * HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD) < 0.001, "Выносливость в явлении тоже защищена.")
+	TEST_ASSERT(abs(body.physiology.stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD * HERETIC_ASCENDED_EMERGENCE_DAMAGE_MOD) < 0.001, "Выносливость в явлении тоже защищена.")
 	TEST_ASSERT_NOTNULL(body.get_filter("heretic_emergence"), "Завесу видно контуром.")
 	TEST_ASSERT(findtext(emergence.examine_text, "завеса"), "Осмотр объясняет завесу экипажу.")
 	qdel(emergence)
-	TEST_ASSERT_EQUAL(body.physiology.heretic_ascension_mod, HERETIC_ASCENDED_DAMAGE_MOD, "После явления остаётся обычная защита вознесения.")
-	TEST_ASSERT(abs(body.physiology.heretic_stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "После явления выносливость как у вознёсшегося.")
+	TEST_ASSERT_EQUAL(body.physiology.brute_mod, original_brute_mod * HERETIC_ASCENDED_DAMAGE_MOD, "После явления остаётся обычная защита вознесения от травм.")
+	TEST_ASSERT_EQUAL(body.physiology.burn_mod, original_burn_mod * HERETIC_ASCENDED_DAMAGE_MOD, "После явления остаётся обычная защита вознесения от ожогов.")
+	TEST_ASSERT(abs(body.physiology.stamina_mod - original_stamina_mod * HERETIC_ASCENDED_STAMINA_MOD) < 0.001, "После явления выносливость как у вознёсшегося.")
 	TEST_ASSERT_NULL(body.get_filter("heretic_emergence"), "Завеса снята.")
 	body.Paralyze(100)
 	TEST_ASSERT(body.AmountParalyzed() >= 20 && body.AmountParalyzed() <= 30, "После явления паралич снова лишь укорочен: [body.AmountParalyzed()].")
@@ -114,8 +117,9 @@
 	body.death()
 	heretic.handle_death(body)
 	TEST_ASSERT(!body.has_status_effect(/datum/status_effect/heretic_emergence), "Смерть обрывает явление.")
-	TEST_ASSERT_EQUAL(body.physiology.heretic_ascension_mod, 1, "Смерть снимает всю защиту.")
-	TEST_ASSERT(abs(body.physiology.heretic_stamina_mod - original_stamina_mod) < 0.001, "Смерть возвращает исходный урон выносливости.")
+	TEST_ASSERT_EQUAL(body.physiology.brute_mod, original_brute_mod, "Смерть снимает всю защиту от травм.")
+	TEST_ASSERT_EQUAL(body.physiology.burn_mod, original_burn_mod, "Смерть снимает всю защиту от ожогов.")
+	TEST_ASSERT(abs(body.physiology.stamina_mod - original_stamina_mod) < 0.001, "Смерть возвращает исходный урон выносливости.")
 	TEST_ASSERT_NULL(body.get_filter("heretic_emergence"), "Смерть снимает завесу.")
 
 /// Завершённый обряд вознесения сразу открывает явление.

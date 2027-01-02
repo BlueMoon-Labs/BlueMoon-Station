@@ -22,7 +22,7 @@
 			"<span class='userdanger'>Your belongings fall away as everything grows bigger!</span>")
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				H.physiology.damage_resistance -= 100//carbons take double damage while shrunk
+				H.physiology.set_modifier(src, "shrink", additions = list("damage_resistance" = -100))
 	parent_atom.visible_message("<span class='warning'>[parent_atom] shrinks down to a tiny size!</span>",
 	"<span class='userdanger'>Everything grows bigger!</span>")
 	QDEL_IN(src, shrink_time)
@@ -38,5 +38,5 @@
 		L.remove_movespeed_modifier(/datum/movespeed_modifier/shrink_ray)
 		if(ishuman(L))
 			var/mob/living/carbon/human/H = L
-			H.physiology.damage_resistance += 100
+			H.physiology?.remove_modifier(src, "shrink")
 	..()

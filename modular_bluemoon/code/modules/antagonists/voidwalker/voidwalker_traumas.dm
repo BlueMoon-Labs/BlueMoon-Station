@@ -29,7 +29,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 			last_solid_turf = get_turf(owner)
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human = owner
-		human.physiology.brute_mod *= 1.1
+		human.physiology.set_modifier(src, "voided", list("brute_mod" = 1.1))
 	space_overlay = mutable_appearance('modular_bluemoon/icons/mob/simple/voidwalker.dmi', "voidwalker_transparent", -FLOAT_LAYER)
 	space_overlay.color = pick("#00ccff", "#b12bff", "#28ff94", "#ff7597")
 	space_overlay.alpha = 100
@@ -48,7 +48,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human = owner
 		if(human.physiology)
-			human.physiology.brute_mod /= 1.1
+			human.physiology.remove_modifier(src, "voided")
 	return ..()
 
 /datum/brain_trauma/voided/on_life()

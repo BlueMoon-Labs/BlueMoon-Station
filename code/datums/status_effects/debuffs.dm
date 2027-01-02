@@ -81,6 +81,36 @@
 /datum/status_effect/incapacitating/unconscious
 	id = "unconscious"
 	needs_update_stat = TRUE
+	// Сроки нужны только эффектам, которые можно отозвать отдельно от обычного обморока.
+	var/list/expiration_by_source
+
+/datum/status_effect/incapacitating/unconscious/on_creation(mob/living/new_owner, set_duration, updating_canmove, source)
+	if(source)
+		expiration_by_source = list()
+		expiration_by_source[source] = world.time + set_duration
+	return ..()
+
+/datum/status_effect/incapacitating/unconscious/proc/extend_until(expiration, source)
+	if(source || expiration_by_source)
+		if(!expiration_by_source)
+			expiration_by_source = list(TRAIT_GENERIC = duration)
+		var/key = source || TRAIT_GENERIC
+		expiration_by_source[key] = max(expiration_by_source[key], expiration)
+	duration = max(duration, expiration)
+
+/datum/status_effect/incapacitating/unconscious/proc/withdraw(source)
+	if(!source || isnull(expiration_by_source?[source]))
+		return
+	expiration_by_source -= source
+	var/latest = 0
+	for(var/key in expiration_by_source)
+		latest = max(latest, expiration_by_source[key])
+	if(latest <= world.time)
+		qdel(src)
+		return
+	duration = latest
+	if(length(expiration_by_source) == 1 && !isnull(expiration_by_source[TRAIT_GENERIC]))
+		expiration_by_source = null
 
 /datum/status_effect/incapacitating/unconscious/tick()
 	if(owner.getStaminaLoss())

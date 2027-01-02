@@ -395,12 +395,12 @@
 	if(!ishuman(body) || !body.physiology || flesh_brute_mult != 1)
 		return
 	flesh_brute_mult = 1 - flesh_cut() / 100
-	body.physiology.brute_mod *= flesh_brute_mult
+	body.physiology.set_modifier(src, "plague_flesh", list("brute_mod" = flesh_brute_mult))
 
 /datum/eldritch_knowledge/plague_flesh/proc/remove_flesh_armor()
 	var/mob/living/carbon/human/body = flesh_body
 	if(flesh_brute_mult != 1 && ishuman(body) && body.physiology)
-		body.physiology.brute_mod /= flesh_brute_mult
+		body.physiology.remove_modifier(src, "plague_flesh")
 	flesh_brute_mult = 1
 
 /datum/eldritch_knowledge/plague_flesh/proc/on_flesh_knockdown(mob/living/source, amount, updating, ignore_canstun)

@@ -488,11 +488,11 @@
 		var/key = REF(head_mind)
 		target_mind_refs[key] = WEAKREF(head_mind)
 		target_body_refs[key] = WEAKREF(head_body)
-		RegisterSignal(head_body, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_head_removed))
+		RegisterSignal(head_body, COMSIG_CARBON_POST_REMOVE_LIMB, PROC_REF(on_head_removed))
 		target_names += "[head_body.real_name] ([head_mind.assigned_role])"
 	explanation_text = "ФИНАЛЬНАЯ ОПЕРАЦИЯ: убейте всех перечисленных глав отделов, отрубите им головы и сохраните головы у себя: [jointext(target_names, "; ")]."
 
-/datum/objective/renegade/final_operation/heads/proc/on_head_removed(mob/living/carbon/source, obj/item/bodypart/removed_limb, dismembered)
+/datum/objective/renegade/final_operation/heads/proc/on_head_removed(mob/living/carbon/source, obj/item/bodypart/removed_limb, special, dismembered)
 	SIGNAL_HANDLER
 	if(removed_limb.body_zone != BODY_ZONE_HEAD)
 		return
@@ -522,7 +522,7 @@
 		var/datum/weakref/body_ref = target_body_refs[key]
 		var/mob/target_body = body_ref.resolve()
 		if(target_body)
-			UnregisterSignal(target_body, COMSIG_CARBON_REMOVE_LIMB)
+			UnregisterSignal(target_body, COMSIG_CARBON_POST_REMOVE_LIMB)
 	target_mind_refs.Cut()
 	target_body_refs.Cut()
 	severed_head_refs.Cut()

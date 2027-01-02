@@ -638,16 +638,18 @@
 	//Organ and disease cure moved from panacea.dm to buff proc
 	var/list/bad_organs = list(
 		owner.getorgan(/obj/item/organ/body_egg),
-		owner.getorgan(/obj/item/organ/zombie_infection))
-	for(var/o in bad_organs)
-		var/obj/item/organ/O = o
-		if(!istype(O))
+		owner.getorgan(/obj/item/organ/infection/romerol))
+	for(var/obj/item/organ/organ in bad_organs)
+		if(QDELETED(owner) || QDELETED(organ) || organ.owner != owner)
 			continue
-		O.Remove()
-		if(iscarbon(owner))
-			var/mob/living/carbon/C = owner
-			C.vomit(0)
-		O.forceMove(get_turf(owner))
+		var/mob/living/carbon/body = organ.owner
+		var/turf/floor = get_turf(body)
+		if(organ.Remove() != body || QDELETED(organ) || organ.owner || organ.loc)
+			continue
+		if(!QDELETED(body))
+			body.vomit(0)
+		if(!QDELETED(organ) && !organ.owner && !organ.loc && floor)
+			organ.forceMove(floor)
 	if(isliving(owner))
 		var/mob/living/L = owner
 		for(var/thing in L.diseases)
@@ -683,9 +685,7 @@
 		H.dna.species.punchdamagehigh += damageboost
 		H.dna.species.punchdamagelow += damageboost
 		H.dna.species.punchwoundbonus += woundboost
-		H.physiology.brute_mod *= 0.9 // slightly resilient against lethal damage, but...
-		H.physiology.burn_mod *= 0.9
-		H.physiology.stamina_mod *= 0.5 // very resistant to non-lethal damage, because they're already draining stamina every second
+		H.physiology.set_modifier(src, "mantra", list("brute_mod" = 0.9, "burn_mod" = 0.9, "stamina_mod" = 0.5))
 		to_chat(H, "<span class='notice'>Your inner mantra coalesces around you, granting you incredible strength and durability - but at what cost?</span>")
 
 /datum/status_effect/mantra/tick()
@@ -721,9 +721,7 @@
 		M.dna.species.punchdamagehigh -= damageboost
 		M.dna.species.punchdamagelow -= damageboost
 		M.dna.species.punchwoundbonus -= woundboost
-		M.physiology.brute_mod /= 0.9
-		M.physiology.burn_mod /= 0.9
-		M.physiology.stamina_mod /= 0.5
+		M.physiology?.remove_modifier(src, "mantra")
 		to_chat(M, "<span class='notice'>Your inner mantra collapses, for now.</span>")
 
 /datum/status_effect/asura // mfw miner gear

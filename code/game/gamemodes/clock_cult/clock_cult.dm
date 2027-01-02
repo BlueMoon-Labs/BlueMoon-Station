@@ -81,6 +81,15 @@ Credit where due:
 /proc/add_servant_of_ratvar(mob/L, silent = FALSE, create_team = TRUE, override_type, datum/team/clockcult/team)
 	if(!L || !L.mind)
 		return
+	if(iscyborg(L))
+		var/mob/living/silicon/robot/R = L
+		if(R.deployed)
+			var/mob/living/silicon/ai/core = R.mainframe
+			var/datum/mind/person = R.mind
+			if(!R.undeploy() || QDELETED(core) || core.mind != person)
+				return FALSE
+			L = core
+			to_chat(L, span_userdanger("Обнаружена аномалия. Возвращение в ядро!"))
 	var/update_type = /datum/antagonist/clockcult
 	if(override_type)		//prioritizes
 		update_type = override_type
@@ -88,13 +97,6 @@ Credit where due:
 	C.silent = silent
 	C.make_team = create_team
 	C.show_in_roundend = create_team //tutorial scarabs begone
-
-	if(iscyborg(L))
-		var/mob/living/silicon/robot/R = L
-		if(R.deployed)
-			var/mob/living/silicon/ai/AI = R.mainframe
-			R.undeploy()
-			to_chat(AI, "<span class='userdanger'>Обнаружена аномалия. Возвращение в ядро!</span>") //The AI needs to be in its core to properly be converted
 
 	. = L.mind.add_antag_datum(C, team)
 

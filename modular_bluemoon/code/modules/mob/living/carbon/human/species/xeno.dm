@@ -1,22 +1,43 @@
 /datum/species/xeno
-	exotic_bloodtype = "X*"
 	exotic_blood_color = BLOOD_COLOR_XENO
 	typing_indicator_state = /obj/effect/overlay/typing_indicator/additional/alien
 	eye_type = ""
 	nojumpsuit = TRUE
 	ass_image = 'icons/ass/assalien.png'
-	mutant_organs = list(/obj/item/organ/alien/resinspinner/hybrids)
 
-	mutanteyes = /obj/item/organ/eyes/night_vision/hybrids
 	burnmod = 1.3 // Лазер наносит 26 урона вместо 20
 	heatmod = 1.3 // Горячая атмосфера в 1.3 раз опаснее, как и поджёг
 	siemens_coeff = 1.3 // Урон от электризации шлюзов, молний и иного в 1.3 сильнее
 	punchdamagelow = 5
 	punchstunthreshold = 10 // Роняют на пол с шансом 20%
 	disarm_bonus = 12 // Обычные толчки такие же эффективные, как и пуш в стену (только не роняют), т.к. иначе, для ксеносов имеет смысл только хармить, потому что там можно эффективнее валить на пол
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/night_vision/hybrids),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+				ORGAN_SLOT_RESIN_SPINNER = new /datum/organ_socket/organ(/obj/item/organ/alien/resinspinner/hybrids, regenerates = FALSE),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
+
 
 /obj/item/organ/alien/resinspinner/hybrids
 	name = "hybrids resin spinner"
+	resin_capabilities = XENO_SPIN_RESIN | XENO_USE_NEST
 	alien_powers = list(/obj/effect/proc_holder/alien/resin/hybrids)
 
 /obj/item/organ/eyes/night_vision/hybrids
@@ -34,35 +55,8 @@
 		"resin nest" = /obj/structure/bed/nest/weak,
 		"not-spreading glowing resin" = /obj/structure/alien/weeds/node/weak,
 		"resin floor" = /obj/structure/alien/weeds/weak)
-	var/busy = FALSE
-
-/obj/effect/proc_holder/alien/resin/hybrids/fire(mob/living/carbon/user)
-	if(locate(/obj/structure/alien/resin) in user.loc)
-		to_chat(user, "<span class='danger'>There is already a resin structure there.</span>")
-		return FALSE
-
-	if(!check_vent_block(user))
-		return FALSE
-
-	var/choice = tgui_input_list(usr, "Выберите, что слепить. ВНИМАНИЕ: все структуры уязвимы к любому урону!", "Постройки из смолы", structures)
-	if(!choice)
-		return FALSE
-	to_chat(user, "<span class='notice'>You shape a [choice].</span>")
-	user.visible_message("<span class='notice'>[user] vomits up a thick purple substance and begins to shape it.</span>")
-
-	if(busy)
-		to_chat(user, span_warning("You are still shaping."))
-		return FALSE
-
-	busy = TRUE
-	if(!do_after(user, 2 SECONDS, target = get_turf(user)))
-		busy = FALSE
-		return
-	busy = FALSE
-
-	choice = structures[choice]
-	new choice(user.loc)
-	return TRUE
+	build_time = 2 SECONDS
+	build_prompt = "Выберите постройку. Все конструкции из этой смолы очень уязвимы."
 
 /obj/structure/alien/resin/wall/weak
 	name = "weak resin wall"

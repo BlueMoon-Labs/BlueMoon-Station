@@ -2,97 +2,42 @@
 	name = "Рад Фьенд"
 	desc = "Вас благословил согревающий свет Атома, заставляющий вас постоянно излучать едва заметное свечение. Только особо интенсивное излучение способно проникнуть через ваш защитный барьер."
 	value = 2
-	mob_trait = TRAIT_RAD_FIEND
+	organ_grants = list(ORGAN_SLOT_RADIOPROTECTIVE_GLAND = /obj/item/organ/accessory/radioprotective)
 	gain_text = span_notice("Вы чувствуете в себе силы благодаря свечению Атома.")
 	lose_text = span_notice("Вы понимаете, что радиация не такая уж безопасная.")
 
-/datum/quirk/rad_fiend/add()
-	// Define quirk holder mob
-	var/mob/living/carbon/human/quirk_mob = quirk_holder
-	// Add glow control action
-	var/datum/action/rad_fiend/update_glow/quirk_action = new
-	quirk_action.Grant(quirk_mob)
+/obj/item/organ/accessory/radioprotective
+	name = "radioprotective gland"
+	desc = "Подавляет обычные последствия накопленного излучения и придаёт телу слабое свечение."
+	slot = ORGAN_SLOT_RADIOPROTECTIVE_GLAND
+	granted_traits = list(TRAIT_RAD_FIEND)
+	installed_signals = list(COMSIG_CARBON_RADIATION_SYMPTOMS = PROC_REF(protect_body))
+	var/datum/action/body_glow/radioactive/glow
 
-/datum/quirk/rad_fiend/remove()
-	// Define quirk holder mob
-	var/mob/living/carbon/human/quirk_mob = quirk_holder
-
-	// BLUEMOON EDIT START - sanity check
-	if(!quirk_mob)
+/obj/item/organ/accessory/radioprotective/apply_effects(mob/living/carbon/body)
+	. = ..()
+	if(!effects_applied || !installed_in(body))
 		return
-	// BLUEMOON EDIT END
+	if(QDELETED(glow))
+		glow = new(src)
+	glow.Grant(body)
 
-	// Remove glow control action
-	var/datum/action/rad_fiend/update_glow/quirk_action = locate() in quirk_mob.actions
-	if(quirk_action)
-		quirk_action.Remove(quirk_mob)
+/obj/item/organ/accessory/radioprotective/remove_effects(mob/living/carbon/body)
+	if(!QDELETED(glow) && glow.owner == body)
+		glow.Remove(body)
+	return ..()
 
-	// Remove glow effect
-	quirk_mob.remove_filter("rad_fiend_glow")
+/obj/item/organ/accessory/radioprotective/Destroy()
+	QDEL_NULL(glow)
+	return ..()
 
-//
-// Quirk actions: Rad Fiend
-//
+/obj/item/organ/accessory/radioprotective/proc/protect_body(mob/living/carbon/body)
+	SIGNAL_HANDLER
+	if(effects_applied && installed_in(body))
+		return COMPONENT_BLOCK_RADIATION_PROCESSING
 
-/datum/action/rad_fiend
-	name = "Broken Rad Action"
-	desc = "Report this to a coder."
-	icon_icon = 'icons/effects/effects.dmi'
-	button_icon_state = "static"
-
-/datum/action/rad_fiend/update_glow
-	name = "Modify Glow"
-	desc = "Change your radioactive glow color."
-	button_icon_state = "blank"
-
-	// Glow color to use
-	var/glow_color = "#39ff14" // Neon green
-
-	// Thickness of glow outline
-	var/glow_range = 2
-
-
-/datum/action/rad_fiend/update_glow/Grant()
-	. = ..()
-
-	// Define user mob
-	var/mob/living/carbon/human/action_mob = owner
-
-	// Add outline effect
-	action_mob.add_filter("rad_fiend_glow", 1, list("type" = "outline", "color" = glow_color+"30", "size" = glow_range))
-
-/datum/action/rad_fiend/update_glow/Remove()
-	. = ..()
-
-	// Define user mob
-	var/mob/living/carbon/human/action_mob = owner
-	if(!action_mob)
-		return
-
-	// Remove glow
-	action_mob.remove_filter("rad_fiend_glow")
-
-/datum/action/rad_fiend/update_glow/Trigger()
-	. = ..()
-
-	// Define user mob
-	var/mob/living/carbon/human/action_mob = owner
-
-	// Ask user for color input
-	var/input_color = tgui_input_color(action_mob, "Select a color to use for your glow outline.", "Select Glow Color", glow_color)
-
-	// Check if color input was given
-	// Reset to stored color when not given input
-	glow_color = (input_color ? input_color : glow_color)
-
-	// Ask user for range input
-	var/input_range = tgui_input_number(action_mob, "Укажите радиус свечения от 1 до 2.", "Радиус свечения", glow_range)
-
-	// Check if range input was given
-	// Reset to stored color when not given input
-	// Input is clamped in the 1-4 range
-	glow_range = (input_range ? clamp(input_range, 1, 4) : glow_range)
-
-	// Update outline effect
-	action_mob.remove_filter("rad_fiend_glow")
-	action_mob.add_filter("rad_fiend_glow", 1, list("type" = "outline", "color" = glow_color+"30", "size" = glow_range))
+/datum/action/body_glow/radioactive
+	desc = "Настроить цвет радиоактивного свечения."
+	glow_color = "#39ff14"
+	glow_range = 2
+	min_range = 1

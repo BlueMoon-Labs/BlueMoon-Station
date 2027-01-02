@@ -35,7 +35,7 @@
 		plague.gain_combat_resource(0)
 	var/mob/living/carbon/human/human_body = user
 	if(!fire_weak_ref && ishuman(human_body) && human_body.physiology)
-		human_body.physiology.heat_mod *= HERETIC_PLAGUE_FIRE_MULT
+		human_body.physiology.set_modifier(src, "plague_ascension", list("heat_mod" = HERETIC_PLAGUE_FIRE_MULT))
 		fire_weak_ref = WEAKREF(human_body)
 	RegisterSignal(user, COMSIG_LIVING_RUN_BLOCK, PROC_REF(on_body_block), override = TRUE)
 	update_growth_alert()
@@ -56,7 +56,7 @@
 	var/mob/living/carbon/human/weak = fire_weak_ref?.resolve()
 	fire_weak_ref = null
 	if(weak?.physiology)
-		weak.physiology.heat_mod /= HERETIC_PLAGUE_FIRE_MULT
+		weak.physiology.remove_modifier(src, "plague_ascension")
 
 /// Пока стоит нарост, носители стадии 3+ рядом лечат вознёсшегося.
 /datum/eldritch_knowledge/final_eldritch/plague_final/on_life(mob/user)

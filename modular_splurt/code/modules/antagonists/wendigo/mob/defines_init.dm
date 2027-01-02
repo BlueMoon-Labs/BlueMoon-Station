@@ -77,20 +77,19 @@
 	real_name = name
 	//DAMAGE RESISTANCE
 	physiology = new()
-	physiology.brute_mod = 0.7
-	physiology.burn_mod = 1.25
-	physiology.tox_mod = -1
-	physiology.oxy_mod = 1
-	physiology.clone_mod = 0
-	physiology.stamina_mod = 0		//Running and attacking, prods
-	physiology.heat_mod = 2			//IM MELTIIINNNGGGG-!
-	physiology.cold_mod = 0
-	physiology.siemens_coeff = 0.2
-	physiology.stun_mod = 0			//prods n aggressive grab
-	//physiology.bleed_mod = 2
-	//physiology.speed_mod = 0.9		//Should be faster than a normal person's walking speed
-	physiology.hunger_mod = 2		//We're gonna have a FEAST TONIGHT!
-	//physiology.do_after_speed = 1
+	physiology.set_modifier(src, "wendigo_body", list(
+		"brute_mod" = 0.7,
+		"burn_mod" = 1.25,
+		"tox_mod" = -1,
+		"oxy_mod" = 1,
+		"clone_mod" = 0,
+		"stamina_mod" = 0,
+		"heat_mod" = 2,
+		"cold_mod" = 0,
+		"siemens_coeff" = 0.2,
+		"stun_mod" = 0,
+		"hunger_mod" = 2,
+	))
 
 	//Traits & Bodyparts
 	create_bodyparts()

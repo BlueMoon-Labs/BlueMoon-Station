@@ -119,7 +119,7 @@
 	if(istype(src, /datum/heretic_innate/blood) && ishuman(body))
 		var/mob/living/carbon/human/human_body = body
 		bleeding_physiology = human_body.physiology
-		bleeding_physiology.bleed_mod *= HERETIC_INNATE_BLEED_MULTIPLIER
+		bleeding_physiology.set_modifier(src, "innate_blood", list("bleed_mod" = HERETIC_INNATE_BLEED_MULTIPLIER))
 
 /datum/heretic_innate/proc/unbind()
 	reset_transient()
@@ -127,7 +127,7 @@
 		UnregisterSignal(body, list(COMSIG_MOVABLE_MOVED, COMSIG_CARBON_UPDATEHEALTH, COMSIG_LIVING_DEATH, COMSIG_PARENT_QDELETING))
 		REMOVE_TRAIT(body, TRAIT_SILENT_STEP, REF(src))
 	if(!QDELETED(bleeding_physiology))
-		bleeding_physiology.bleed_mod /= HERETIC_INNATE_BLEED_MULTIPLIER
+		bleeding_physiology.remove_modifier(src, "innate_blood")
 	bleeding_physiology = null
 	body = null
 

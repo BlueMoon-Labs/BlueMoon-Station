@@ -228,7 +228,7 @@
 	module = null
 	return ..()
 
-/obj/item/implant/mod/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE)
+/obj/item/implant/mod/implant(mob/living/target, mob/user, silent = FALSE, force = FALSE, preserve = FALSE)
 	if(!ishuman(target) || !module)
 		return FALSE
 	. = ..()

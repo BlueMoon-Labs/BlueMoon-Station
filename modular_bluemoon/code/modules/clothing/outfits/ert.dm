@@ -25,7 +25,7 @@
 		/obj/item/ammo_box/c308=1,\
 		/obj/item/grenade/plastic/x4=1)
 
-	give_space_cooler_if_synth = TRUE // BLUEMOON ADD
+	space_support = TRUE // BLUEMOON ADD
 
 /datum/outfit/lfwb_ordinator/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	if(visualsOnly)
@@ -293,7 +293,7 @@
 		/obj/item/grenade/plastic/x4=1,\
 		/obj/item/ammo_box/magazine/mm712x82=2)
 
-	give_space_cooler_if_synth = TRUE
+	space_support = TRUE
 
 /datum/outfit/zeal_team/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE, client/preference_source)
 	if(visualsOnly)

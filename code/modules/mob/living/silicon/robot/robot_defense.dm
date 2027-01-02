@@ -152,19 +152,33 @@ GLOBAL_LIST_INIT(blacklisted_borg_hats, typecacheof(list( //Hats that don't real
 			to_chat(user, span_warning("Unable to locate a radio!"))
 	update_icons()
 
+/mob/living/silicon/robot/proc/can_disassemble(mob/living/user, obj/item/tool, obj/item/mmi/device, datum/callback/contents_check, datum/mind/person, original_key)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || !opened || cell || !locked_down || mmi != device || mind != person || key != original_key)
+		return FALSE
+	if(QDELETED(user) || QDELETED(tool) || user.incapacitated() || !Adjacent(user) || user.get_active_held_item() != tool)
+		return FALSE
+	return !device || (!QDELETED(device) && device.loc == src && contents_check.Invoke())
+
 /mob/living/silicon/robot/wrench_act(mob/living/user, obj/item/tool)
-	if(!(opened && !cell))	// Deconstruction. The flashes break from the fall, to prevent this from being a ghetto reset module.
+	if(!opened || cell)
 		return FALSE
 	. = TRUE
 	if(!locked_down)
-		to_chat(user, span_boldannounce("[src]'s bolts spark! Maybe you should lock them down first!"))
+		to_chat(user, span_boldannounce("Крепления [src] искрят! Сначала заблокируйте киборга."))
 		spark_system.start()
 		return
-	to_chat(user, span_notice("You start to unfasten [src]'s securing bolts..."))
-	if(tool.use_tool(src, user, 5 SECONDS, volume = 50) && !cell)
-		user.visible_message(span_notice("[user] deconstructs [src]!"), span_notice("You unfasten the securing bolts, and [src] falls to pieces!"))
-		cyborg_deconstruct()
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_disassemble), user, tool, mmi, mmi?.snapshot_contents(), mind, key)
+	if(!validate.Invoke())
 		return
+	to_chat(user, span_notice("Вы начинаете откручивать крепления [src]…"))
+	if(!tool.use_tool(src, user, 5 SECONDS, volume = 50, extra_checks = validate) || !validate.Invoke())
+		return
+	var/designation_before = "[src]"
+	if(cyborg_deconstruct(validate))
+		user.visible_message(span_notice("[user] разбирает [designation_before]!"), span_notice("Вы откручиваете крепления, и корпус распадается на части!"))
+	else if(!QDELETED(user))
+		to_chat(user, span_warning("Разборка прервана. Не удалось безопасно отключить управление."))
 
 /mob/living/silicon/robot/fire_act()
 	if(!on_fire) //Silicons don't gain stacks from hotspots, but hotspots can ignite them
@@ -219,10 +233,12 @@ GLOBAL_LIST_INIT(blacklisted_borg_hats, typecacheof(list( //Hats that don't real
 		log_game("[key_name(user)] attempted to emag cyborg [key_name(src)], but they were slaved to traitor AI [connected_ai].")
 		return TRUE
 
-	if(shell) //AI shells cannot be emagged, so we try to make it look like a standard reset. Smart players may see through this, however.
-		to_chat(user, "<span class='danger'>[src] is remotely controlled! Your emag attempt has triggered a system reset instead!</span>")
-		log_game("[key_name(user)] attempted to emag an AI shell belonging to [key_name(src) ? key_name(src) : connected_ai]. The shell has been reset as a result.")
-		ResetModule()
+	if(shell)
+		if(!ResetModule())
+			to_chat(user, span_warning("Не удалось отключить ИИ от оболочки [src]."))
+			return TRUE
+		to_chat(user, span_danger("[src] управляется удалённо! Попытка взлома вызвала сброс системы."))
+		log_game("[key_name(user)] attempted to emag cyborg shell [key_name(src)]. The shell has been reset as a result.")
 		return TRUE
 
 	INVOKE_ASYNC(src, PROC_REF(beep_boop_rogue_bot), user)

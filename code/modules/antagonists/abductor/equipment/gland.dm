@@ -18,6 +18,7 @@
 	var/mind_control_uses = 1
 	var/mind_control_duration = 1800
 	var/active_mind_control = FALSE
+	var/datum/organ_task/control_expiry
 
 /obj/item/organ/heart/gland/Initialize(mapload)
 	. = ..()
@@ -29,6 +30,8 @@
 		. += "<span class='notice'>It is \a [true_name].</span>"
 
 /obj/item/organ/heart/gland/proc/ownerCheck()
+	if(QDELETED(owner) || owner.getorganslot(slot) != src)
+		return FALSE
 	if(ishuman(owner))
 		return TRUE
 	if(!human_only && iscarbon(owner))
@@ -52,26 +55,38 @@
 	else
 		holder.icon_state = "hudgland_spent"
 
+/obj/item/organ/heart/gland/proc/show_order(mob/living/recipient, command)
+	to_chat(recipient, span_userdanger("Вы внезапно чувствуете непреодолимое желание выполнить приказ..."))
+	to_chat(recipient, span_mind_control(command))
+	var/atom/movable/screen/alert/mind_control/mind_alert = recipient.throw_alert("mind_control_[REF(src)]", /atom/movable/screen/alert/mind_control)
+	if(mind_alert)
+		mind_alert.command = command
+
+/obj/item/organ/heart/gland/proc/forget_order(mob/living/recipient)
+	if(QDELETED(recipient) || !recipient.alerts["mind_control_[REF(src)]"])
+		return
+	to_chat(recipient, span_userdanger("Вы больше не чувствуете принуждения и полностью забываете предыдущий приказ."))
+	recipient.clear_alert("mind_control_[REF(src)]")
+
 /obj/item/organ/heart/gland/proc/mind_control(command, mob/living/user)
 	if(!ownerCheck() || !mind_control_uses || active_mind_control)
 		return FALSE
 	mind_control_uses--
-	to_chat(owner, "<span class='userdanger'>You suddenly feel an irresistible compulsion to follow an order...</span>")
-	to_chat(owner, "<span class='mind_control'>[command]</span>")
+	show_order(owner, command)
 	active_mind_control = TRUE
 	antag_training_admin_log(owner, "[key_name(user)] sent an abductor mind control message to [key_name(owner)]: [command]", "[key_name(user)] sent an abductor mind control message to [key_name(owner)]: [command]")
 	update_gland_hud()
-	var/atom/movable/screen/alert/mind_control/mind_alert = owner.throw_alert("mind_control", /atom/movable/screen/alert/mind_control)
-	mind_alert.command = command
-	addtimer(CALLBACK(src, PROC_REF(clear_mind_control)), mind_control_duration)
+	control_expiry = while_installed(CALLBACK(src, PROC_REF(clear_mind_control)), mind_control_duration)
 	return TRUE
 
 /obj/item/organ/heart/gland/proc/clear_mind_control()
-	if(!ownerCheck() || !active_mind_control)
+	QDEL_NULL(control_expiry)
+	if(!active_mind_control)
 		return FALSE
-	to_chat(owner, "<span class='userdanger'>You feel the compulsion fade, and you <i>completely forget</i> about your previous orders.</span>")
-	owner.clear_alert("mind_control")
+	forget_order(owner)
 	active_mind_control = FALSE
+	if(ownerCheck())
+		update_gland_hud()
 	return TRUE
 
 /obj/item/organ/heart/gland/Remove(special = FALSE)
@@ -81,11 +96,13 @@
 	if(!QDELETED(owner))
 		var/datum/atom_hud/abductor/hud = GLOB.huds[DATA_HUD_ABDUCTOR]
 		hud.remove_from_hud(owner)
-		clear_mind_control()
-	..()
+	clear_mind_control()
+	return ..()
 
 /obj/item/organ/heart/gland/Insert(mob/living/carbon/M, special = 0, drop_if_replaced = TRUE)
-	..()
+	. = ..()
+	if(!. || QDELETED(src) || owner != M || QDELETED(M))
+		return FALSE
 	if(special != 2 && uses) // Special 2 means abductor surgery
 		Start()
 	var/datum/atom_hud/abductor/hud = GLOB.huds[DATA_HUD_ABDUCTOR]
@@ -103,7 +120,10 @@
 		active = 0
 		return
 	if(next_activation <= world.time)
+		var/mob/living/carbon/host = owner
 		activate()
+		if(QDELETED(src) || owner != host || !ownerCheck())
+			return
 		uses--
 		next_activation  = world.time + rand(cooldown_low,cooldown_high)
 	if(!uses)

@@ -19,14 +19,41 @@
 		var/mob/laugher = A
 		laugher.emote("laugh")
 
-/mob/living/simple_animal/pickle/death()
-	if(original_body)
-		original_body.adjustOrganLoss(ORGAN_SLOT_BRAIN, 200) //to be fair, you have to have a very high iq to understand-
-		original_body.forceMove(get_turf(src))
-		if(mind)
-			mind.transfer_to(original_body)
-	..()
+/mob/living/simple_animal/pickle/proc/can_restore(mob/living/body)
+	SHOULD_NOT_SLEEP(TRUE)
+	return !QDELETED(src) && !QDELETED(body) && body == original_body && body.loc == src && !body.mind && !body.key && !body.client
 
-/mob/living/simple_animal/pickle/wabbajack_act() //restore users name before its used on the new mob
+/mob/living/simple_animal/pickle/proc/restore_body()
+	var/mob/living/body = original_body
+	if(!can_restore(body))
+		return
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_restore), body)
+	if(mind)
+		if(!mind.try_transfer_from(src, body, validate = validate))
+			return
+	else if(key && !transfer_ckey(body, validate = validate))
+		return
+	original_body = null
+	body.forceMove(get_turf(src))
+	return body
+
+/mob/living/simple_animal/pickle/death(gibbed)
 	if(original_body)
+		var/mob/living/body = restore_body()
+		if(!QDELETED(body))
+			body.adjustOrganLoss(ORGAN_SLOT_BRAIN, 200)
+		else if(mind || key || client)
+			// При запрете возврата сохраняем обе формы и возможность повторить перенос.
+			del_on_death = FALSE
+	return ..()
+
+/mob/living/simple_animal/pickle/wabbajack_act(mob/living/new_mob)
+	if(!QDELETED(original_body))
 		real_name = original_body.real_name
+	return ..()
+
+/mob/living/simple_animal/pickle/Destroy()
+	if(!QDELETED(original_body) && original_body.loc == src && (original_body.mind || original_body.key || original_body.client))
+		original_body.forceMove(drop_location())
+	original_body = null
+	return ..()

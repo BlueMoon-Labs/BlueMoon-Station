@@ -121,19 +121,17 @@
 /obj/structure/mirror/magic/Initialize(mapload)
 	. = ..()
 	if(!choosable_races.len)
-		for(var/speciestype in subtypesof(/datum/species))
-			var/datum/species/S = new speciestype()
-			if(!(S.id in races_blacklist))
-				choosable_races += S.id
+		for(var/species_id in GLOB.species_list)
+			if(!(species_id in races_blacklist))
+				choosable_races += species_id
 
 /obj/structure/mirror/magic/lesser/Initialize(mapload)
 	choosable_races = GLOB.roundstart_races.Copy()
 	return ..()
 
 /obj/structure/mirror/magic/badmin/Initialize(mapload)
-	for(var/speciestype in subtypesof(/datum/species))
-		var/datum/species/S = new speciestype()
-		choosable_races += S.id
+	for(var/species_id in GLOB.species_list)
+		choosable_races += species_id
 	return ..()
 
 /obj/structure/mirror/magic/on_attack_hand(mob/user, act_intent = user.a_intent, unarmed_attack_flags)

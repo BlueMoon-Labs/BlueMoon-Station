@@ -9,7 +9,7 @@
 	icon_state = "nutrition0"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_SECOND
 
-/datum/surgery/lipoplasty/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/lipoplasty/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(HAS_TRAIT(target, TRAIT_FAT))
 		return TRUE
 	return FALSE

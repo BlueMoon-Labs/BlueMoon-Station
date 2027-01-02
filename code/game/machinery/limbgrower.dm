@@ -229,7 +229,7 @@
 	var/built_typepath = being_built.build_path
 	// If we have a bodypart, we need to initialize the limb on its own. Otherwise we can build it here.
 	if(ispath(built_typepath, /mob/living/carbon/human/chestonly))
-		if(!build_mob_chest(built_typepath, FALSE))
+		if(!build_mob_chest(built_typepath))
 			reagent_usage(modified_consumed_reagents_list, FALSE)
 	else if(ispath(built_typepath, /obj/item/bodypart))
 		build_limb(built_typepath)
@@ -383,15 +383,20 @@
 	var/datum/species/selected = GLOB.species_datums[selected_category]
 	var/mob/living/carbon/human/chestonly/C = new(loc)
 	C.real_name = length(dna_genetics) ? dna_genetics["name"] : "Synthetic Humanoid #[rand(10000, 99999)]"
+	var/prepared
 	if(length(dna_cloning))
-		C.hardset_dna(dna_cloning["UI"], dna_cloning["SE"], dna_cloning["name"], dna_cloning["blood_type"], dna_cloning["mrace"], dna_cloning["features"])
+		prepared = C.hardset_dna(dna_cloning["UI"], dna_cloning["SE"], dna_cloning["name"], dna_cloning["blood_type"], dna_cloning["mrace"], dna_cloning["features"])
 	else if(length(dna_genetics))
-		C.hardset_dna(dna_genetics["UI"], null, dna_genetics["name"], dna_genetics["blood_type"])
+		prepared = C.hardset_dna(dna_genetics["UI"], null, dna_genetics["name"], dna_genetics["blood_type"])
 	else
 		C.real_name = "Synthetic Humanoid #[rand(10000, 99999)]"
 		C.hair_style = "bald"
 		C.skin_tone = "albino"
-		C.set_species(selected)
+		prepared = selected && C.set_species(selected.type)
+	if(!prepared || QDELETED(C) || C.mind || C.key || C.client)
+		if(!QDELETED(C) && !C.mind && !C.key && !C.client)
+			qdel(C)
+		return FALSE
 	C.set_resting(TRUE, TRUE)
 	// Don't want to cause it to deathgasp..
 	C.set_stat(DEAD)
@@ -409,11 +414,10 @@
 
 	// Just enough to start reviving them, I hope
 	C.blood_volume = BLOOD_VOLUME_SURVIVE
-	// At some point, make a way to deal with species regenerate_organs
-	// Remove all the organs
-	for(var/organ in C.internal_organs)
-		var/obj/item/organ/O = organ
-		O.Remove(organ)
+	// Выращивается пустая грудь. Удаляем сгенерированные заготовки, включая штатные предметы.
+	C.discard_transformation_organs(items = C.generated_anatomy_items())
+	if(QDELETED(C))
+		return FALSE
 	C.update_body(TRUE)
 	C.update_hair()
 	C.update_body_parts()

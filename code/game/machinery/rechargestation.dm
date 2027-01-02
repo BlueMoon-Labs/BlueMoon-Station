@@ -103,17 +103,25 @@
 	else
 		open_machine()
 
-/obj/machinery/recharge_station/open_machine()
+/obj/machinery/recharge_station/open_machine(drop = TRUE)
 	. = ..()
-	if(iscyborg(occupant) || ispAI(occupant) || (ishuman(occupant) && isrobotic(occupant)))
-		use_power = IDLE_POWER_USE
+	use_power = IDLE_POWER_USE
 
-/obj/machinery/recharge_station/close_machine()
+/obj/machinery/recharge_station/close_machine(atom/movable/target = null)
 	. = ..()
+	use_power = IDLE_POWER_USE
 	if(occupant)
-		if(iscyborg(occupant) || ispAI(occupant) || (ishuman(occupant) && isrobotic(occupant)))
-			use_power = ACTIVE_POWER_USE
-		add_fingerprint(occupant)
+		if(!isnull(update_consumption()) && occupant)
+			add_fingerprint(occupant)
+
+// Состав оборудования может измениться, пока станция закрыта.
+/obj/machinery/recharge_station/proc/update_consumption()
+	var/mob/living/passenger = occupant
+	var/capabilities = SEND_SIGNAL(passenger, COMSIG_LIVING_POWER_CAPABILITIES)
+	if(QDELETED(src) || QDELETED(passenger) || occupant != passenger)
+		return null
+	use_power = ((capabilities & POWER_CAP_STATION_ACTIVE) && !(capabilities & POWER_CAP_BLOCKED)) ? ACTIVE_POWER_USE : IDLE_POWER_USE
+	return capabilities
 
 /obj/machinery/recharge_station/update_icon_state()
 	if(is_operational())
@@ -131,4 +139,9 @@
 /obj/machinery/recharge_station/proc/process_occupant()
 	if(!occupant)
 		return
-	SEND_SIGNAL(occupant, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, recharge_speed, repairs)
+	var/capabilities = update_consumption()
+	if(isnull(capabilities))
+		return
+	// Отзыв питания не подавляет отдельные функции модулей и ремонт.
+	var/amount = (capabilities & POWER_CAP_BLOCKED) ? 0 : recharge_speed
+	SEND_SIGNAL(occupant, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, amount, repairs)

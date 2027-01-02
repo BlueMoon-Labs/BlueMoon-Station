@@ -4,6 +4,28 @@
 #define TESHARI_HEATMOD 1.3
 #define TESHARI_COLDMOD 0.67 // Except cold.
 #define TESHARI_DAMAGE_SLOWDOWN_THRESHOLD 30 // Минимальный порог урона для замедления
+#define TESHARI_MAX_HEALTH 50
+#define TESHARI_HUNGER_MULTIPLIER 2
+
+// Тешари и ксенохимеры используют общий сонар. Команды, которыми тело уже
+// владело до превращения, при смене расы остаются у их исходного владельца.
+/datum/species/mammal
+	var/list/granted_species_verbs
+
+/datum/species/mammal/proc/grant_species_verbs(mob/living/carbon/human/owner, list/commands)
+	for(var/command in commands)
+		if(!(command in owner.verbs))
+			LAZYADD(granted_species_verbs, command)
+	if(length(granted_species_verbs))
+		add_verb(owner, granted_species_verbs)
+
+/datum/species/mammal/proc/revoke_species_verbs(mob/living/carbon/human/owner)
+	if(!length(granted_species_verbs))
+		return
+	if(owner.sonar_markers && (/mob/living/carbon/human/proc/sonar_ping in granted_species_verbs))
+		owner.remove_sonar_markers(owner.sonar_markers)
+	remove_verb(owner, granted_species_verbs)
+	granted_species_verbs = null
 
 
 /datum/species/mammal/teshari
@@ -38,16 +60,55 @@
 	heatmod = TESHARI_HEATMOD
 	brutemod = TESHARI_BRUTEMOD
 	burnmod = TESHARI_BURNMOD
+	physiology_modifiers = list("hunger_mod" = TESHARI_HUNGER_MULTIPLIER)
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/teshari),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/teshari),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach),
+			BODY_ZONE_PRECISE_GROIN = list(
+				ORGAN_SLOT_APPENDIX = new /datum/organ_socket/organ(/obj/item/organ/appendix),
+			),
+		),
+	)
+
+	var/health_delta
 
 
 /datum/species/mammal/teshari/on_species_gain(mob/living/carbon/human/C, datum/species/old_species, pref_load)
 	. = ..()
-	if(ishuman(C))
-		C.verbs += /mob/living/carbon/human/proc/sonar_ping
-		C.verbs += /mob/living/carbon/human/proc/hide
-		C.setMaxHealth(50)
-		C.physiology.hunger_mod *= 2
-		C.add_movespeed_modifier(/datum/movespeed_modifier/teshari)
+	if(!ishuman(C) || !is_active_on(C) || !isnull(health_delta))
+		return
+	grant_species_verbs(C, list(/mob/living/carbon/human/proc/sonar_ping, /mob/living/carbon/human/proc/hide))
+	// При потере вида возвращаем только разницу, чтобы сохранить последующие прибавки.
+	health_delta = C.maxHealth - TESHARI_MAX_HEALTH
+	C.setMaxHealth(TESHARI_MAX_HEALTH)
+	C.add_movespeed_modifier(/datum/movespeed_modifier/teshari)
+
+/datum/species/mammal/teshari/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	if(ishuman(C) && !isnull(health_delta))
+		if(C.hiding && LAZYFIND(granted_species_verbs, /mob/living/carbon/human/proc/hide))
+			C.stop_teshari_hiding()
+		revoke_species_verbs(C)
+		if(!QDELETED(C))
+			C.setMaxHealth(max(1, C.maxHealth + health_delta))
+			C.remove_movespeed_modifier(/datum/movespeed_modifier/teshari)
+		health_delta = null
+	return ..()
+
+#undef TESHARI_MAX_HEALTH
+#undef TESHARI_HUNGER_MULTIPLIER
 
 // Переопределяем spec_updatehealth для Тешари с порогом урона
 /datum/species/mammal/teshari/spec_updatehealth(mob/living/carbon/human/H)
@@ -76,9 +137,9 @@
 
 /datum/language_holder/teshari
 	understood_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-								/datum/language/modular_splurt/avian = list(LANGUAGE_ATOM))
+								/datum/language/modular_splurt/avian = list(LANGUAGE_SPECIES))
 	spoken_languages = list(/datum/language/common = list(LANGUAGE_ATOM),
-							/datum/language/modular_splurt/avian = list(LANGUAGE_ATOM))
+							/datum/language/modular_splurt/avian = list(LANGUAGE_SPECIES))
 
 /datum/language/schechi
 
@@ -142,6 +203,14 @@
 	var/next_sonar_ping = 0
 	var/hiding = 0
 	var/list/sonar_markers // Список активных маркеров для очистки
+	var/sonar_update_timer
+	var/sonar_cleanup_timer
+	var/datum/weakref/sonar_ears_ref
+
+/mob/living/carbon/human/proc/stop_teshari_hiding()
+	RESET_PLANE_EXPLICIT(src, src)
+	layer = initial(layer)
+	hiding = FALSE
 
 /mob/living/carbon/human/proc/hide()
 	set name = "Hide"
@@ -152,10 +221,8 @@
 		return
 
 	if(hiding)
-		RESET_PLANE_EXPLICIT(src, src)
-		layer = initial(layer)
-		to_chat(usr, "<span class='notice'>You have stopped hiding.</span>")
-		hiding = 0
+		stop_teshari_hiding()
+		to_chat(src, span_notice("Вы перестали прятаться."))
 	else
 		hiding = 1
 		layer = BELOW_OBJ_LAYER
@@ -165,7 +232,7 @@
 
 /mob/living/carbon/human/proc/sonar_ping()
 	set name = "Listen In"
-	set desc = "Allows you to listen in to movement and noises around you."
+	set desc = "Позволяет прислушаться к движениям и звукам вокруг вас."
 	set category = "Abilities"
 
 	if(incapacitated())
@@ -177,8 +244,8 @@
 		return
 
 	var/obj/item/organ/ears/ears = getorganslot(ORGAN_SLOT_EARS)
-	if(ears && ears.deaf > 0)
-		to_chat(src, "<span class='warning'>Вы оглохли достаточно сильно или вовсе чтобы ловить шум</span>")
+	if(HAS_TRAIT(src, TRAIT_DEAF) || QDELETED(ears) || !ears.installed_in(src) || ears.deaf > 0 || (ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		to_chat(src, span_warning("Для сонара нужны исправные органы слуха."))
 		return
 
 	next_sonar_ping = world.time + 10 SECONDS
@@ -224,23 +291,36 @@
 		// Обновляем позицию маркера на экране
 		marker.update_position(src, start_x, start_y, start_z)
 
-	// Сохраняем список маркеров
-	sonar_markers = markers
-
-	// Обновляем позиции маркеров
-	addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS)
-
-	// Удаляем через 3 секунды
-	addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS)
+	track_sonar_markers(markers, ears, start_x, start_y, start_z)
 
 	if(!heard_something)
 		to_chat(src, "<span class='notice'>Вы ничего не слышите кроме как себя.</span>")
 	else
 		to_chat(src, "<span class='notice'>Вы улавливаете звуки движения поблизости...</span>")
 
-// Рекурсивное обновление позиций маркеров
+/mob/living/carbon/human/proc/track_sonar_markers(list/markers, obj/item/organ/ears/ears, start_x, start_y, start_z)
+	if(sonar_markers)
+		remove_sonar_markers(sonar_markers)
+	sonar_markers = markers
+	sonar_ears_ref = WEAKREF(ears)
+	RegisterSignals(src, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGOUT, COMSIG_SPECIES_LOSS, COMSIG_MOB_ON_NEW_MIND, COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_DEAF)), PROC_REF(cancel_sonar_tracking))
+	RegisterSignals(ears, list(COMSIG_ORGAN_REMOVED, COMSIG_PARENT_QDELETING), PROC_REF(cancel_sonar_tracking))
+	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, 0), 0.1 SECONDS, TIMER_STOPPABLE)
+	sonar_cleanup_timer = addtimer(CALLBACK(src, PROC_REF(remove_sonar_markers), markers), 3 SECONDS, TIMER_STOPPABLE)
+
+/mob/living/carbon/human/proc/cancel_sonar_tracking(datum/source)
+	SIGNAL_HANDLER
+	if(sonar_markers)
+		remove_sonar_markers(sonar_markers)
+
+// Каждый сеанс остаётся связан с тем же слуховым органом до его завершения.
 /mob/living/carbon/human/proc/update_sonar_positions(list/markers, start_x, start_y, start_z, iteration)
-	if(iteration >= 30 || !client) // 30 итераций = 3 секунды
+	if(markers != sonar_markers)
+		return
+	sonar_update_timer = null
+	var/obj/item/organ/ears/ears = sonar_ears_ref?.resolve()
+	if(iteration >= 30 || !client || incapacitated() || HAS_TRAIT(src, TRAIT_DEAF) || QDELETED(ears) || !ears.installed_in(src) || ears.deaf > 0 || (ears.organ_flags & (ORGAN_FAILING | ORGAN_SYNTHETIC_EMP)))
+		remove_sonar_markers(markers)
 		return
 
 	for(var/atom/movable/screen/sonar_ping/marker in markers)
@@ -248,21 +328,27 @@
 			marker.update_position(src, start_x, start_y, start_z)
 
 	// Следующая итерация через 0.1 секунды
-	addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, iteration + 1), 0.1 SECONDS)
+	sonar_update_timer = addtimer(CALLBACK(src, PROC_REF(update_sonar_positions), markers, start_x, start_y, start_z, iteration + 1), 0.1 SECONDS, TIMER_STOPPABLE)
 
 // Удаление маркеров
 /mob/living/carbon/human/proc/remove_sonar_markers(list/markers)
-	//Снятие с экрана шло через client моба. Если за три секунды звучания эхолокации
-	//игрок ушёл в госта или переподключился, client тут уже пуст - и маркеры
-	//оставались висеть в client.screen до конца раунда. Теперь маркер снимает себя
-	//сам, с того клиента, которому его выдали.
-	for(var/atom/movable/screen/sonar_ping/marker as anything in markers)
-		qdel(marker)
-	//sonar_markers - ТОТ ЖЕ объект списка, а не копия: без очистки моб держал бы
-	//пачку уже удалённых маркеров до следующего пинга, а то и до конца раунда.
-	markers.Cut()
 	if(sonar_markers == markers)
 		sonar_markers = null
+		UnregisterSignal(src, list(COMSIG_LIVING_DEATH, COMSIG_MOB_LOGOUT, COMSIG_SPECIES_LOSS, COMSIG_MOB_ON_NEW_MIND, COMSIG_PARENT_QDELETING, SIGNAL_TRAIT(TRAIT_DEAF)))
+		var/obj/item/organ/ears/ears = sonar_ears_ref?.resolve()
+		if(ears)
+			UnregisterSignal(ears, list(COMSIG_ORGAN_REMOVED, COMSIG_PARENT_QDELETING))
+		sonar_ears_ref = null
+		if(sonar_update_timer)
+			deltimer(sonar_update_timer)
+			sonar_update_timer = null
+		if(sonar_cleanup_timer)
+			deltimer(sonar_cleanup_timer)
+			sonar_cleanup_timer = null
+	// Маркер сам снимается с клиента, которому его выдали, даже после выхода из тела.
+	for(var/atom/movable/screen/sonar_ping/marker as anything in markers)
+		qdel(marker)
+	markers.Cut()
 
 /atom/movable/screen/sonar_ping
 	name = ""

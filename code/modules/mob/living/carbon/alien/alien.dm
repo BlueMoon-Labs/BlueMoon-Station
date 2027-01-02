@@ -150,17 +150,50 @@ Des: Removes all infected images from the alien.
 /mob/living/carbon/alien/get_standard_pixel_y_offset(lying = 0)
 	return initial(pixel_y)
 
-/mob/living/carbon/alien/proc/alien_evolve(mob/living/carbon/alien/new_xeno)
-	to_chat(src, "<span class='noticealien'>You begin to evolve!</span>")
-	visible_message("<span class='alertalien'>[src] begins to twist and contort!</span>",
-		"<span class='alertalien'>You begin to twist and contort!</span>")
-	new_xeno.setDir(dir)
-	if(!alien_name_regex.Find(name))
-		new_xeno.name = name
-		new_xeno.real_name = real_name
-	if(mind)
-		mind.transfer_to(new_xeno)
-	qdel(src)
+// Создаём заготовку сами. Вещи и содержимое желудка остаются в прежнем теле до подтверждения переноса.
+/mob/living/carbon/alien/proc/alien_evolve(caste_type, datum/callback/check, keep_name = TRUE)
+	RETURN_TYPE(/mob/living/carbon/alien)
+	if(QDELETED(src) || mob_transforming || stat != CONSCIOUS || !ispath(caste_type, /mob/living/carbon/alien/humanoid))
+		return null
+	var/atom/site = loc
+	var/datum/mind/person = mind
+	var/previous_key = key
+	mob_transforming = TRUE
+	var/mob/living/carbon/alien/humanoid/next_body = new caste_type(site)
+	if(!QDELETED(next_body) && !QDELETED(src))
+		next_body.share_training_origin(src)
+		next_body.setDir(dir)
+		if(keep_name && !alien_name_regex.Find(name))
+			next_body.name = name
+			next_body.real_name = real_name
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(evolution_ready), next_body, site, person, previous_key, check)
+	if(!try_transformation_transfer(next_body, validate = validate))
+		if(!QDELETED(src))
+			mob_transforming = FALSE
+		return null
+	if(QDELETED(src))
+		return next_body
+	if(training_origin)
+		var/datum/antag_training_arena/arena = training_origin.resolve()
+		arena?.replace_target(src, next_body)
+	to_chat(next_body, span_noticealien("Вы переходите в новую касту!"))
+	visible_message(span_alertalien("Тело [src] извивается и меняет форму!"))
+	transfer_caste_contents(next_body)
+	if(!QDELETED(src) && !mind && !client && !key)
+		qdel(src)
+	else if(!QDELETED(src))
+		mob_transforming = FALSE
+	return next_body
+
+/mob/living/carbon/alien/proc/evolution_ready(mob/living/carbon/alien/next_body, atom/site, datum/mind/person, previous_key, datum/callback/check)
+	if(check && !check.Invoke())
+		return FALSE
+	return !QDELETED(src) && !QDELETED(next_body) && mob_transforming && stat == CONSCIOUS && next_body.stat == CONSCIOUS \
+		&& mind == person && key == previous_key && !QDELETED(site) && loc == site && next_body.loc == site \
+		&& training_origin == next_body.training_origin && !next_body.mind && !next_body.key && !next_body.client
+
+/mob/living/carbon/alien/proc/transfer_caste_contents(mob/living/carbon/alien/next_body)
+	return
 
 /mob/living/carbon/alien/can_hold_items()
 	return has_fine_manipulation

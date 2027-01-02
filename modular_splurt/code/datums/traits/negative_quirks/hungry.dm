@@ -8,15 +8,10 @@
 	gain_text = span_danger("Вы хотите есть и пить чаще.")
 	lose_text = span_notice("Жор идёт на спад.")
 	medical_record_text = "Пациенту требуется вдвое большее количество еды, по сравнению с типичным представителем их вида."
+	organ_grants = list(ORGAN_SLOT_HUNGER_GLAND = /obj/item/organ/accessory/hunger)
 
-/datum/quirk/hungry/add()
-	var/mob/living/carbon/human/H = quirk_holder
-	var/datum/physiology/P = H.physiology
-	P.hunger_mod *= 2
-
-/datum/quirk/hungry/remove()
-	var/mob/living/carbon/human/H = quirk_holder
-	if(H)
-		var/datum/physiology/P = H.physiology
-		if(P)
-			P.hunger_mod /= 2
+/obj/item/organ/accessory/hunger
+	name = "metabolic gland"
+	desc = "Железа удваивает расход питательных веществ."
+	slot = ORGAN_SLOT_HUNGER_GLAND
+	hunger_multiplier = 2

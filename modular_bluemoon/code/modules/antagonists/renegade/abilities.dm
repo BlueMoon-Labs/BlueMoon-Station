@@ -607,7 +607,6 @@
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver
 	var/active_biomorphed = FALSE
-	var/previous_tox_mod = 1
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -615,18 +614,16 @@
 		return
 	var/mob/living/carbon/human/human_owner = owner_mob
 	if(active_biomorphed)
-		human_owner.physiology.tox_mod = previous_tox_mod
+		human_owner.physiology.remove_modifier(src, "biomorphed_liver")
 		active_biomorphed = FALSE
 		to_chat(owner_mob, span_notice("Биоморфная печень отключена."))
 	else
-		previous_tox_mod = human_owner.physiology.tox_mod
-		human_owner.physiology.tox_mod = 0.15
+		human_owner.physiology.set_modifier(src, "biomorphed_liver", list("tox_mod" = 0.15))
 		active_biomorphed = TRUE
 		to_chat(owner_mob, span_notice("Биоморфная печень включена: токсины почти не вредят."))
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs
 	var/active_biomorphed = FALSE
-	var/previous_oxy_mod = 1
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -634,12 +631,11 @@
 		return
 	var/mob/living/carbon/human/human_owner = owner_mob
 	if(active_biomorphed)
-		human_owner.physiology.oxy_mod = previous_oxy_mod
+		human_owner.physiology.remove_modifier(src, "biomorphed_lungs")
 		active_biomorphed = FALSE
 		to_chat(owner_mob, span_notice("Биоморфные лёгкие отключены."))
 	else
-		previous_oxy_mod = human_owner.physiology.oxy_mod
-		human_owner.physiology.oxy_mod = 0.15
+		human_owner.physiology.set_modifier(src, "biomorphed_lungs", list("oxy_mod" = 0.15))
 		active_biomorphed = TRUE
 		to_chat(owner_mob, span_notice("Биоморфные лёгкие включены: кислородное голодание почти не вредит."))
 
@@ -796,8 +792,6 @@
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker
 	var/active_berserk = FALSE
-	var/previous_brute_mod = 1
-	var/previous_burn_mod = 1
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker/Activate()
 	var/mob/living/carbon/owner_mob = get_carbon_owner()
@@ -807,18 +801,14 @@
 		owner_mob.remove_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
 		if(ishuman(owner_mob))
 			var/mob/living/carbon/human/human_owner = owner_mob
-			human_owner.physiology.brute_mod = previous_brute_mod
-			human_owner.physiology.burn_mod = previous_burn_mod
+			human_owner.physiology.remove_modifier(src, "berserker")
 		active_berserk = FALSE
 		to_chat(owner_mob, span_notice("Режим берсерка выключен."))
 		return
 	owner_mob.add_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
 	if(ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		previous_brute_mod = human_owner.physiology.brute_mod
-		previous_burn_mod = human_owner.physiology.burn_mod
-		human_owner.physiology.brute_mod = 0.4
-		human_owner.physiology.burn_mod = 0.4
+		human_owner.physiology.set_modifier(src, "berserker", list("brute_mod" = 0.4, "burn_mod" = 0.4))
 	active_berserk = TRUE
 	to_chat(owner_mob, span_notice("Режим берсерка включён: сопротивление урону и скорость повышены."))
 
@@ -828,10 +818,7 @@
 	owner_mob.add_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
 	if(ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		previous_brute_mod = human_owner.physiology.brute_mod
-		previous_burn_mod = human_owner.physiology.burn_mod
-		human_owner.physiology.brute_mod = 0.4
-		human_owner.physiology.burn_mod = 0.4
+		human_owner.physiology.set_modifier(src, "berserker", list("brute_mod" = 0.4, "burn_mod" = 0.4))
 	active_berserk = TRUE
 
 /datum/action/innate/inteq_renegade_ability/assault/ballistic_processor/Activate()
@@ -870,13 +857,13 @@
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_biomorphed && ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		human_owner.physiology.tox_mod = previous_tox_mod
+		human_owner.physiology.remove_modifier(src, "biomorphed_liver")
 		active_biomorphed = FALSE
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/cleanup_effects(mob/living/carbon/owner_mob)
 	if(active_biomorphed && ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		human_owner.physiology.oxy_mod = previous_oxy_mod
+		human_owner.physiology.remove_modifier(src, "biomorphed_lungs")
 		active_biomorphed = FALSE
 
 /datum/action/innate/inteq_renegade_ability/assault/berserker/cleanup_effects(mob/living/carbon/owner_mob)
@@ -884,8 +871,7 @@
 		owner_mob.remove_movespeed_modifier(/datum/movespeed_modifier/inteq_berserker)
 		if(ishuman(owner_mob))
 			var/mob/living/carbon/human/human_owner = owner_mob
-			human_owner.physiology.brute_mod = previous_brute_mod
-			human_owner.physiology.burn_mod = previous_burn_mod
+			human_owner.physiology.remove_modifier(src, "berserker")
 		active_berserk = FALSE
 
 /datum/action/innate/inteq_renegade_ability/deception/deathrattle_signal/cleanup_effects(mob/living/carbon/owner_mob)
@@ -944,13 +930,11 @@
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_liver/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_biomorphed && ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		previous_tox_mod = human_owner.physiology.tox_mod
-		human_owner.physiology.tox_mod = 0.15
+		human_owner.physiology.set_modifier(src, "biomorphed_liver", list("tox_mod" = 0.15))
 		active_biomorphed = TRUE
 
 /datum/action/innate/inteq_renegade_ability/deception/biomorphed_lungs/apply_passive(mob/living/carbon/owner_mob)
 	if(!active_biomorphed && ishuman(owner_mob))
 		var/mob/living/carbon/human/human_owner = owner_mob
-		previous_oxy_mod = human_owner.physiology.oxy_mod
-		human_owner.physiology.oxy_mod = 0.15
+		human_owner.physiology.set_modifier(src, "biomorphed_lungs", list("oxy_mod" = 0.15))
 		active_biomorphed = TRUE

@@ -192,7 +192,8 @@
 
 /datum/antagonist/bloodsucker/proc/BuyPower(datum/action/cooldown/bloodsucker/power)//(obj/effect/proc_holder/spell/power)
 	powers += power
-	power.Grant(owner.current)// owner.AddSpell(power)
+	if(ishuman(owner.current))
+		power.Grant(owner.current)
 
 /datum/antagonist/bloodsucker/proc/AssignStarterPowersAndStats()
 	// Blood/Rank Counter
@@ -206,8 +207,6 @@
 	BuyPower(new /datum/action/cooldown/bloodsucker/tutorial) // BLUEMOON ADD - обучение для самых маленьких неофит
 
 	// Traits
-	for(var/T in defaultTraits)
-		ADD_TRAIT(owner.current, T, BLOODSUCKER_TRAIT)
 	if(HAS_TRAIT(owner.current, TRAIT_TOXINLOVER)) //No slime bonuses here, no thank you
 		had_toxlover = TRUE
 		REMOVE_TRAIT(owner.current, TRAIT_TOXINLOVER, SPECIES_TRAIT)
@@ -223,10 +222,6 @@
 		var/mob/living/carbon/human/H = owner.current
 		var/datum/species/S = H.dna.species
 		// Make Changes
-		H.physiology.brute_mod *= 0.8
-		H.physiology.cold_mod = 0
-		H.physiology.stun_mod *= 0.5
-		H.physiology.siemens_coeff *= 0.75 	//base electrocution coefficient  1
 		S.punchdamagelow += 1       //lowest possible punch damage   0
 		S.punchdamagehigh += 1      //highest possible punch damage	 9
 		if(istype(H) && owner.assigned_role == "Clown")
@@ -244,22 +239,11 @@
 /datum/antagonist/bloodsucker/proc/ClearAllPowersAndStats()
 	// Blood/Rank Counter
 	remove_hud()
-	// Powers
-	while(powers.len)
-		var/datum/action/cooldown/bloodsucker/power = pick(powers)
-		powers -= power
-		power.Remove(owner.current)
-		// owner.RemoveSpell(power)
-	// Traits
-	for(var/T in defaultTraits)
-		REMOVE_TRAIT(owner.current, T, BLOODSUCKER_TRAIT)
+	detach_body_powers(owner.current)
+	powers.Cut()
 	if(had_toxlover)
 		ADD_TRAIT(owner.current, TRAIT_TOXINLOVER, SPECIES_TRAIT)
 
-	// Traits: Species
-	if(ishuman(owner.current))
-		var/mob/living/carbon/human/H = owner.current
-		H.set_species(H.dna.species.type)
 	// Stats
 	if(ishuman(owner.current))
 		var/mob/living/carbon/human/H = owner.current
@@ -380,15 +364,47 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//This handles the application of antag huds/special abilities
 /datum/antagonist/bloodsucker/apply_innate_effects(mob/living/mob_override)
-	RegisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(LifeTick))
-	return
+	var/mob/living/body = mob_override || owner.current
+	if(ishuman(body))
+		var/mob/living/carbon/human/human = body
+		human.physiology.set_modifier(src, "bloodsucker", list("brute_mod" = 0.8, "cold_mod" = 0, "stun_mod" = 0.5, "siemens_coeff" = 0.75))
+		for(var/trait in defaultTraits)
+			ADD_TRAIT(body, trait, BLOODSUCKER_TRAIT)
+		// Уровень и перезарядка остаются у купленной силы даже при переносе через мозг.
+		for(var/datum/action/cooldown/bloodsucker/power as anything in powers)
+			if(power.owner != body)
+				power.Grant(body)
+	RegisterSignal(body, COMSIG_LIVING_BIOLOGICAL_LIFE, PROC_REF(on_biological_life))
 
-//This handles the removal of antag huds/special abilities
 /datum/antagonist/bloodsucker/remove_innate_effects(mob/living/mob_override)
-	UnregisterSignal(owner.current,COMSIG_LIVING_BIOLOGICAL_LIFE)
-	return
+	// При переносе разума owner.current уже указывает на следующее тело.
+	var/mob/living/body = mob_override || owner.current
+	UnregisterSignal(body, COMSIG_LIVING_BIOLOGICAL_LIFE)
+	if(length(powers))
+		detach_body_powers(body)
+	if(ishuman(body))
+		var/mob/living/carbon/human/human = body
+		human.physiology?.remove_modifier(src, "bloodsucker")
+
+/datum/antagonist/bloodsucker/proc/detach_body_powers(mob/living/body)
+	for(var/datum/action/cooldown/bloodsucker/power as anything in powers)
+		if(power.owner == body)
+			power.Remove(body)
+	// У старого тела уже нет разума: Feed и Masquerade не найдут роль через user.mind.
+	poweron_feed = FALSE
+	poweron_masquerade = FALSE
+	for(var/trait in defaultTraits)
+		REMOVE_TRAIT(body, trait, BLOODSUCKER_TRAIT)
+
+/datum/antagonist/bloodsucker/proc/on_biological_life(mob/living/source, delta_time, times_fired)
+	SIGNAL_HANDLER
+	// Переход в торпор и окончательная смерть могут приостановить обработку.
+	INVOKE_ASYNC(src, PROC_REF(LifeTick), source)
+
+// Другой подписчик мог перенести разум или снять роль во время рассылки.
+/datum/antagonist/bloodsucker/proc/is_active_on(mob/living/body)
+	return !QDELETED(src) && !QDELETED(body) && owner?.current == body && body.mind == owner
 
 //Assign default team and creates one for one of a kind team antagonists
 /datum/antagonist/bloodsucker/create_team(datum/team/team)

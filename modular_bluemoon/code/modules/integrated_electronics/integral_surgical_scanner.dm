@@ -45,7 +45,13 @@
 		return
 	set_pin_data(IC_OUTPUT, 1, patient_state_strings["[H.stat]"] || "unknown")
 	set_pin_data(IC_OUTPUT, 2, H.health)
-	if(!H.surgeries.len)
+	// Выход схемы допускает одну операцию. Берём первую с действующей целью.
+	var/datum/surgery/surgery
+	for(var/datum/surgery/candidate as anything in H.surgeries)
+		if(!QDELETED(candidate) && candidate.has_current_target())
+			surgery = candidate
+			break
+	if(!surgery)
 		set_pin_data(IC_OUTPUT, 3, FALSE)
 		set_pin_data(IC_OUTPUT, 4, null)
 		set_pin_data(IC_OUTPUT, 5, null)
@@ -55,18 +61,11 @@
 		activate_pin(2)
 		return
 	set_pin_data(IC_OUTPUT, 3, TRUE)
-	var/datum/surgery/surgery = H.surgeries[1]	// I don't care, really. No one starts several operations at once anyway.
 	var/datum/surgery_step/next_step = surgery.get_surgery_step()
-	if(next_step)	// give nulls to 6 and 7 if there's no step, to prevent stale data from being pushed
-		var/max_chance_tools = next_step.get_max_chance_implements()
-		set_pin_data(IC_OUTPUT, 6, next_step.name)
-		if(length(max_chance_tools))	// same thing for tools
-			set_pin_data(IC_OUTPUT, 7, max_chance_tools)
-		else
-			set_pin_data(IC_OUTPUT, 7, null)
-	else
-		set_pin_data(IC_OUTPUT, 6, null)
-		set_pin_data(IC_OUTPUT, 7, null)
+	var/list/tools = next_step?.get_max_chance_implements()
+	set_pin_data(IC_OUTPUT, 6, next_step?.name)
+	set_pin_data(IC_OUTPUT, 7, length(tools) ? tools.Copy() : null)
+	qdel(next_step)
 	set_pin_data(IC_OUTPUT, 4, surgery.location)	// formatted like l_arm, head, eyes. Useful for interacting with Usage Module
 	set_pin_data(IC_OUTPUT, 5, surgery.name)
 	push_data()

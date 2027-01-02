@@ -14,39 +14,39 @@
 	disliked_food = MEAT | DAIRY
 	liked_food = VEGETABLES | FRUIT | GRAIN
 	species_language_holder = /datum/language_holder/sylvan
-	var/light_nutrition_gain_factor = 4
-	var/light_toxheal = -1
-	var/light_oxyheal = -1
-	var/light_burnheal = -1
-	var/light_bruteheal = -1
 	languagewhitelist = list("Sylvan") //Skyrat change - species language whitelist
 
 	species_category = SPECIES_CATEGORY_PLANT
 
 	allowed_limb_ids = list("pod","mush")
+	inherent_factions = list("plants", "vines")
+	inherent_elements = list(list(/datum/element/stackable/photosynthesis))
+	species_signals = list(COMSIG_CARBON_POST_BIOLOGY = PROC_REF(on_plant_life))
+	reagent_reactions = list(/datum/reagent/toxin/plantbgone = PROC_REF(metabolize_pesticide))
 
-/datum/species/pod/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	. = ..()
-	C.faction |= "plants"
-	C.faction |= "vines"
-	C.AddElement(/datum/element/photosynthesis, light_bruteheal, light_burnheal, light_toxheal, light_oxyheal, light_nutrition_gain_factor)
-
-/datum/species/pod/on_species_loss(mob/living/carbon/C)
-	. = ..()
-	C.faction -= "plants"
-	C.faction -= "vines"
-	C.RemoveElement(/datum/element/photosynthesis, light_bruteheal, light_burnheal, light_toxheal, light_oxyheal, light_nutrition_gain_factor)
-
-/datum/species/pod/spec_life(mob/living/carbon/human/H)
-	if(H.nutrition < NUTRITION_LEVEL_STARVING + 50)
-		H.take_overall_damage(2,0)
-
-/datum/species/pod/handle_chemicals(datum/reagent/chem, mob/living/carbon/human/H)
-	if(chem.type == /datum/reagent/toxin/plantbgone)
-		H.adjustToxLoss(3)
-		H.reagents.remove_reagent(chem.type, REAGENTS_METABOLISM)
-		return TRUE
-	return ..()
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain),
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue),
+			),
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/pod),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/pod),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/pod),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/pod),
+		),
+	)
+// Увядание заменяет обычный тик вида. Свет обрабатывается независимо от него.
+/datum/species/proc/on_plant_life(mob/living/carbon/human/body, delta_time, times_fired)
+	SIGNAL_HANDLER
+	if(is_active_on(body) && body.stat != DEAD && body.nutrition < NUTRITION_LEVEL_STARVING + 50)
+		body.take_overall_damage(2, 0)
 
 /datum/species/pod/on_hit(obj/item/projectile/P, mob/living/carbon/human/H)
 	switch(P.type)
@@ -77,10 +77,7 @@
 	species_traits = list(EYECOLOR,HAIR,FACEHAIR,LIPS,MUTCOLORS,CAN_SCAR,HAS_FLESH,HAS_BONE)
 	mutant_bodyparts = list("mcolor" = "FFFFFF","mcolor2" = "FFFFFF","mcolor3" = "FFFFFF", "mam_snouts" = "Husky", "mam_tail" = "Husky", "mam_ears" = "Husky", "mam_body_markings" = list(), "taur" = "None", "legs" = "Normal Legs")
 	limbs_id = SPECIES_POD
-	light_nutrition_gain_factor = 3
-	light_bruteheal = -0.2
-	light_burnheal = -0.2
-	light_toxheal = -0.7
+	inherent_elements = list(list(/datum/element/stackable/photosynthesis, -0.2, -0.2, -0.7, -1, 3))
 
 	tail_type = "mam_tail"
 	wagging_type = "mam_waggingtail"

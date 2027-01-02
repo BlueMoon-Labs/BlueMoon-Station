@@ -12,7 +12,7 @@ type ScanLine = { text: string; warning: BooleanLike };
 type ScanSection = { title: string; lines: ScanLine[] };
 type Wound = { name: string; icon: string; severity: string; treatment: string; details: string };
 type Limb = { name: string; missing: BooleanLike; missingIcon?: string; missingText?: string; brute: number; burn: number; wounds: Wound[]; embeds: string[] };
-type Organ = { name: string; icon: string; damage: number | null; status: string; warning: BooleanLike; critical: BooleanLike };
+type Organ = { name: string; icon: string; damage: number | null; damageUnit?: string; status: string; warning: BooleanLike; critical: BooleanLike; location?: string };
 type Reagent = { name: string; volume: number; overdosed: BooleanLike; inactive: BooleanLike };
 type Quirk = { name: string; value: number };
 type InnateFeature = { id: string; name: string; tooltip?: string | null };
@@ -37,7 +37,7 @@ type Scan = {
   damageLevels?: Record<string, number>;
   damageLocalization?: Limb[];
   organs?: Organ[];
-  missingOrgans?: { name: string; icon: string }[];
+  missingOrgans?: { name: string; icon: string; location?: string }[];
   sections: ScanSection[];
   reagents?: Reagent[];
   addictions?: string[];
@@ -258,8 +258,9 @@ const ScanResults = ({ scan, advanced, live, deviceLabel = advanced ? 'Прод�
                   <Table.Cell collapsing verticalAlign="baseline" pr={1}>
                     {!!organ.icon && <img className="Healthanalyzer__organIcon" src={`data:image/png;base64,${organ.icon}`} alt="" />}
                     {organ.name}
+                    {!!organ.location && <Box color="label">{organ.location}</Box>}
                   </Table.Cell>
-                  {advanced && <Table.Cell collapsing verticalAlign="baseline" pr={1} color={organ.critical ? undefined : 'bad'}>{round(organ.damage, 0)}%</Table.Cell>}
+                  {advanced && <Table.Cell collapsing verticalAlign="baseline" pr={1} color={organ.critical ? undefined : 'bad'}>{organ.damage !== null && `${round(organ.damage, 0)}${organ.damageUnit ?? '%'}`}</Table.Cell>}
                   <Table.Cell className="Healthanalyzer__organDiagnosis" verticalAlign="baseline" pb={0.5} color={!organ.critical && organ.warning ? 'bad' : undefined}>{decodeHtmlEntities(organ.status)}</Table.Cell>
                 </Table.Row>
               ))}

@@ -28,6 +28,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	var/list/headshot_links = list()
 	// BLUEMOON EDIT END
 	var/list/headshot_naked_links = list() // BLUEMOON ADD
+	// Во время снятия вид ещё записан в ДНК. Повторный выход снял бы те же эффекты дважды.
+	var/losing_species = FALSE
 
 /datum/dna/New(mob/living/new_holder)
 	if(istype(new_holder))
@@ -37,7 +39,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	if(iscarbon(holder))
 		var/mob/living/carbon/cholder = holder
 		// We do this because a lot of stuff keeps references on species, for some reason.
-		species.on_species_loss(holder)
+		if(!losing_species)
+			species.on_species_loss(holder)
 		if(cholder.dna == src)
 			cholder.dna = null
 	holder = null
@@ -55,15 +58,37 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 
 // Переносит ДНК и доступную внешность владельца; бельё копируется только по запросу вызывающего.
 /datum/dna/proc/transfer_identity(mob/living/carbon/destination, transfer_SE = 0, copy_clothing = FALSE)
-	if(!istype(destination))
-		return
-	var/old_size = destination.dna.features["body_size"]
-	destination.dna.unique_enzymes = unique_enzymes
-	destination.dna.uni_identity = uni_identity
-	destination.dna.blood_type = blood_type
-	destination.dna.skin_tone_override = skin_tone_override
-	destination.dna.features = features.Copy()
-	destination.set_species(species.type, icon_update=0)
+	if(!istype(destination) || QDELETED(destination) || QDELETED(destination.dna) || QDELETED(species))
+		return FALSE
+	var/datum/dna/target = destination.dna
+	if(target == src)
+		return TRUE
+	var/datum/species/previous = target.species
+	var/datum/species/source_species = species
+	var/list/old_features = target.features
+	var/old_size = old_features["body_size"]
+	// Схема конечностей зависит от признаков. При запрете возвращаем исходный список целиком.
+	var/list/incoming = features.Copy()
+	var/old_enzymes = target.unique_enzymes
+	var/old_identity = target.uni_identity
+	var/old_blood = target.blood_type
+	var/old_tone = target.skin_tone_override
+	target.features = incoming
+	target.unique_enzymes = unique_enzymes
+	target.uni_identity = uni_identity
+	target.blood_type = blood_type
+	target.skin_tone_override = skin_tone_override
+	if(!destination.set_species(source_species.type, icon_update = FALSE))
+		if(!QDELETED(target) && target.species == previous && target.features == incoming)
+			target.features = old_features
+			target.unique_enzymes = old_enzymes
+			target.uni_identity = old_identity
+			target.blood_type = old_blood
+			target.skin_tone_override = old_tone
+		return FALSE
+	if(QDELETED(src) || QDELETED(source_species) || source_species != species || QDELETED(destination) || QDELETED(target) || destination.dna != target || target.species?.type != source_species.type)
+		return FALSE
+	var/datum/species/installed = target.species
 	destination.dna.species.say_mod = species.say_mod
 	destination.dna.species.exotic_blood_color = species.exotic_blood_color //it can change from the default value
 	destination.dna.species.exotic_blood_blend_mode = species.exotic_blood_blend_mode
@@ -76,8 +101,13 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	destination.dna.temporary_mutations = temporary_mutations.Copy()
 	if(destination.client)
 		SSquirks.AssignQuirks(destination, destination.client, TRUE, TRUE, null, FALSE, destination)
+		if(QDELETED(src) || !installed.is_active_on(destination) || destination.dna != target)
+			return FALSE
 	if(ishuman(destination))
 		var/mob/living/carbon/human/H = destination
+		SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED, TRUE)
+		if(QDELETED(src) || !installed.is_active_on(H) || H.dna != target)
+			return FALSE
 		H.update_sprite_height()
 		H.give_genitals(TRUE)//This gives the body the genitals of this DNA. Used for any transformations based on DNA
 		if(ishuman(holder) && !QDELETED(holder))
@@ -117,14 +147,22 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 		// BLUEMOON EDIT END
 		destination.dna.headshot_naked_links = headshot_naked_links.Copy() // BLUEMOON ADD
 	if(transfer_SE)
-		destination.dna.mutation_index = mutation_index
-		destination.dna.default_mutation_genes = default_mutation_genes
+		target.mutation_index = mutation_index.Copy()
+		target.default_mutation_genes = default_mutation_genes.Copy()
 
 	destination.update_size(get_size(destination), old_size)
 
 	SEND_SIGNAL(destination, COMSIG_CARBON_IDENTITY_TRANSFERRED_TO, src, transfer_SE)
+	return !QDELETED(src) && installed.is_active_on(destination) && destination.dna == target
 
 /datum/dna/proc/copy_dna(datum/dna/new_dna)
+	// Снимок получает отдельный вид. На теле сохраняем экземпляр с действующими подписками.
+	var/mob/living/carbon/body = new_dna.holder
+	var/attached = istype(body) && body.dna == new_dna
+	if(attached && new_dna.species?.type != species.type)
+		body.set_species(species.type, icon_update = FALSE)
+		if(QDELETED(body) || QDELETED(new_dna) || body.dna != new_dna || new_dna.species?.type != species.type)
+			return FALSE
 	new_dna.unique_enzymes = unique_enzymes
 	new_dna.mutation_index = mutation_index
 	new_dna.default_mutation_genes = default_mutation_genes
@@ -132,7 +170,8 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	new_dna.blood_type = blood_type
 	new_dna.skin_tone_override = skin_tone_override
 	new_dna.features = features.Copy()
-	new_dna.species = new species.type
+	if(!attached)
+		new_dna.species = new species.type
 	new_dna.species.say_mod = species.say_mod
 	new_dna.species.exotic_blood_color = species.exotic_blood_color //it can change from the default value
 	new_dna.species.exotic_blood_blend_mode = species.exotic_blood_blend_mode
@@ -151,6 +190,10 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	new_dna.headshot_links = headshot_links.Copy()
 	// BLUEMOON EDIT END
 	new_dna.headshot_naked_links = headshot_naked_links.Copy()
+	if(attached && ishuman(body))
+		var/mob/living/carbon/human/human = body
+		human.sync_innate_features()
+	return TRUE
 
 //See mutation.dm for what 'class' does. 'time' is time till it removes itself in decimals. 0 for no timer
 /datum/dna/proc/add_mutation(mutation, class = MUT_OTHER, time)
@@ -304,6 +347,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	return .
 
 /datum/dna/proc/update_ui_block(blocknumber)
+	SHOULD_CALL_PARENT(TRUE)
 	if(!blocknumber || !ishuman(holder))
 		return
 	var/mob/living/carbon/human/H = holder
@@ -346,17 +390,7 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 			setblock(uni_identity, blocknumber, construct_block(GLOB.mam_body_markings_list.Find(features["mam_body_markings"]), GLOB.mam_body_markings_list.len))
 		if(DNA_TAUR_BLOCK)
 			setblock(uni_identity, blocknumber, construct_block(GLOB.taur_list.Find(features["taur"]), GLOB.taur_list.len))
-			if(species.mutant_bodyparts["taur"] && ishuman(holder))
-				var/datum/sprite_accessory/taur/T = GLOB.taur_list[features["taur"]]
-				switch(T?.taur_mode)
-					if(STYLE_HOOF_TAURIC)
-						H.physiology.footstep_type = FOOTSTEP_MOB_SHOE
-					if(STYLE_PAW_TAURIC)
-						H.physiology.footstep_type = FOOTSTEP_MOB_CLAW
-					if(STYLE_SNEK_TAURIC)
-						H.physiology.footstep_type = FOOTSTEP_MOB_CRAWL
-					else
-						H.physiology.footstep_type = null
+			SEND_SIGNAL(holder, COMSIG_HUMAN_BODY_FORM_CHANGED)
 		if(DNA_BARK_SOUND_BLOCK)
 			setblock(uni_identity, blocknumber, construct_block(GLOB.bark_list.Find(H.vocal_bark_id), GLOB.bark_list.len))
 		if(DNA_BARK_SPEED_BLOCK)
@@ -460,41 +494,45 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 	return
 
 /mob/living/brain/set_species(datum/species/mrace, icon_update = 1)
-	if(mrace)
-		if(ispath(mrace))
-			stored_dna.species = new mrace()
-		else
-			stored_dna.species = mrace //not calling any species update procs since we're a brain, not a monkey/human
-
+	var/datum/species/selected = resolve_species_form(mrace)
+	if(!selected || QDELETED(stored_dna))
+		return FALSE
+	stored_dna.species = ispath(selected) ? new selected : selected
+	return TRUE
 
 /mob/living/carbon/set_species(datum/species/mrace, icon_update = TRUE, pref_load = FALSE)
-	if(mrace && has_dna())
-		var/datum/species/new_race
-		if(ispath(mrace))
-			new_race = new mrace
-		else if(istype(mrace))
-			new_race = mrace
-		else
+	if(mrace && has_dna() && !QDELETED(dna) && !dna.losing_species)
+		var/datum/species/selected = resolve_species_form(mrace)
+		if(!selected)
+			return FALSE
+		var/datum/species/new_race = ispath(selected) ? new selected : selected
+		var/datum/dna/original_dna = dna
+		var/datum/species/old_species = original_dna.species
+		original_dna.losing_species = TRUE
+		// Некорректная схема или запрет на установку не должны снимать прежние эффекты и оборудование.
+		if(!new_race.sync_limb_layout(src, old_species) || QDELETED(src) || QDELETED(original_dna) || dna != original_dna || dna.species != old_species)
+			if(!QDELETED(original_dna))
+				original_dna.losing_species = FALSE
+			if(ispath(selected) && new_race != dna?.species)
+				qdel(new_race)
+			return FALSE
+		old_species.on_species_loss(src, new_race, pref_load)
+		if(QDELETED(original_dna))
 			return
-		dna.species.on_species_loss(src, new_race, pref_load)
-		var/datum/species/old_species = dna.species
+		original_dna.losing_species = FALSE
+		if(QDELETED(src) || dna != original_dna || dna.species != old_species)
+			return
 		dna.species = new_race
 		dna.species.on_species_gain(src, old_species, pref_load)
-		if(ishuman(src))
-
-			var/datum/language_holder/lang_holder = new
-			lang_holder.copy_languages(get_language_holder())
-			lang_holder.remove_all_languages(source = LANGUAGE_SPECIES)
-
-			qdel(language_holder)
-			var/species_holder = initial(mrace.species_language_holder)
-			language_holder = new species_holder(src)
-
-			language_holder.copy_languages(lang_holder)
-			qdel(lang_holder)
+		if(selected != mrace && new_race.is_active_on(src))
+			new_race.on_form_selected(src)
+		return new_race.is_active_on(src)
+	return FALSE
 
 /mob/living/carbon/human/set_species(datum/species/mrace, icon_update = TRUE, pref_load = FALSE)
-	..()
+	. = ..()
+	if(!. || QDELETED(src) || QDELETED(dna) || dna.losing_species)
+		return
 	// copy_to() синхронизирует анатомию вместе с моторикой после загрузки всех настроек.
 	if(!pref_load)
 		sync_innate_features()
@@ -530,8 +568,10 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 			dna.force_lose(mutation)
 
 
-/mob/living/carbon/human/proc/hardset_dna(ui, list/mutation_index, newreal_name, newblood_type, datum/species/mrace, newfeatures, list/default_mutation_genes)
-	set waitfor = FALSE
+/mob/living/carbon/human/proc/hardset_dna(ui, list/mutation_index, newreal_name, newblood_type, datum/species/mrace, list/newfeatures, list/default_mutation_genes)
+	SHOULD_CALL_PARENT(TRUE)
+	if(QDELETED(src) || QDELETED(dna) || (mrace && !ispath(mrace, /datum/species) && (!istype(mrace) || QDELETED(mrace))))
+		return FALSE
 	if(newreal_name)
 		real_name = newreal_name
 		dna.unique_enzymes = dna.generate_unique_enzymes()
@@ -545,14 +585,24 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 
 	if(newfeatures)
 		var/old_size = dna.features["body_size"]
-		dna.features = newfeatures
+		dna.features = newfeatures.Copy()
 		update_size(get_size(src), old_size)
 
 	if(mrace)
-		var/datum/species/newrace = new mrace.type
-		newrace.copy_properties_from(mrace)
-		set_species(newrace, icon_update=FALSE)
+		var/datum/species/newrace
+		if(ispath(mrace, /datum/species) || initial(mrace.form_selector))
+			newrace = ispath(mrace) ? mrace : mrace.type
+		else
+			newrace = new mrace.type
+			newrace.copy_properties_from(mrace)
+		if(!set_species(newrace, icon_update = FALSE))
+			if(!ispath(newrace) && !QDELETED(newrace) && newrace != dna?.species)
+				qdel(newrace)
+			return FALSE
 
+	if(QDELETED(src) || QDELETED(dna))
+		return FALSE
+	var/datum/species/applied = dna.species
 	if(LAZYLEN(mutation_index))
 		dna.mutation_index = mutation_index.Copy()
 		if(LAZYLEN(default_mutation_genes))
@@ -561,21 +611,26 @@ GLOBAL_DATUM(dna_for_copying, /datum/dna)
 			dna.default_mutation_genes = mutation_index.Copy()
 		domutcheck()
 
+	if(!applied?.is_active_on(src))
+		return FALSE
 	SEND_SIGNAL(src, COMSIG_HUMAN_HARDSET_DNA, ui, mutation_index, newreal_name, newblood_type, mrace, newfeatures)
+	if(!applied?.is_active_on(src))
+		return FALSE
 	sync_innate_features()
+	if(!applied.is_active_on(src))
+		return FALSE
 
 	if(mrace || newfeatures || ui)
 		update_body()
 		update_hair()
 		update_body_parts()
 		update_mutations_overlay()
-
+	return applied.is_active_on(src)
 
 /mob/living/carbon/proc/create_dna()
 	dna = new /datum/dna(src)
 	if(!dna.species)
-		var/rando_race = pick(GLOB.roundstart_races)
-		dna.species = new rando_race()
+		dna.species = new_roundstart_species()
 
 //proc used to update the mob's appearance after its dna UI has been changed
 /mob/living/carbon/proc/updateappearance(icon_update=1, mutcolor_update=0, mutations_overlay_update=0, restore_hair_paint = FALSE)

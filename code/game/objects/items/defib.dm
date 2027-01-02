@@ -31,9 +31,6 @@
 	var/timedeath = 10
 	var/disarm_shock_time = 10
 	var/always_emagged = FALSE
-	/// Уникальный дефибриллятор Сектора H: игнорирует отсутствующие/разрушенные органы,
-	/// восстанавливает их на месте и работает только в пределах зоны ihategordon.
-	var/mesa_defib = FALSE
 	/// The icon state for the paddle overlay, not applied if null
 	var/paddle_state = "defibunit-paddles"
 	/// The icon state for the powered on overlay, not applied if null
@@ -407,7 +404,9 @@
 		return
 	cooldown = TRUE
 	update_icon()
-	sleep(time)
+	addtimer(CALLBACK(src, PROC_REF(finish_recharge)), time)
+
+/obj/item/shockpaddles/proc/finish_recharge()
 	var/turf/T = get_turf(src)
 	if(isturf(T))
 		T.audible_message("<span class='notice'>[src] beeps: Unit is recharged.</span>")
@@ -448,25 +447,24 @@
 	forceMove(defib)
 	defib.update_power()
 
-/obj/item/shockpaddles/attack(mob/M, mob/user)
-
-	if(busy)
-		return
-	if(req_defib && !defib.powered)
-		user.visible_message("<span class='notice'>[defib] beeps: Unit is unpowered.</span>")
-		playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-		return
+/obj/item/shockpaddles/proc/ready_for_use(mob/user, in_progress = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
+	if(QDELETED(src) || QDELETED(user) || busy != in_progress)
+		return FALSE
+	if(req_defib && (QDELETED(defib) || defib.paddles != src || !defib.powered || QDELETED(defib.cell) || defib.cell.charge < revivecost))
+		to_chat(user, span_warning("Дефибриллятор обесточен."))
+		playsound(src, 'sound/machines/defib_failed.ogg', 50, FALSE)
+		return FALSE
 	if(!wielded)
-		if(iscyborg(user))
-			to_chat(user, "<span class='warning'>You must activate the paddles in your active module before you can use them on someone!</span>")
-		else
-			to_chat(user, "<span class='warning'>You need to wield the paddles in both hands before you can use them on someone!</span>")
-		return
+		to_chat(user, span_warning(iscyborg(user) ? "Сначала активируйте электроды в модуле." : "Возьмите электроды обеими руками."))
+		return FALSE
 	if(cooldown)
-		if(req_defib)
-			to_chat(user, "<span class='warning'>[defib] is recharging!</span>")
-		else
-			to_chat(user, "<span class='warning'>[src] are recharging!</span>")
+		to_chat(user, span_warning("Электроды ещё заряжаются."))
+		return FALSE
+	return !(SEND_SIGNAL(src, COMSIG_DEFIBRILLATOR_CHECK, user) & COMPONENT_DEFIB_STOP) && !QDELETED(src) && !QDELETED(user)
+
+/obj/item/shockpaddles/attack(mob/M, mob/user)
+	if(!ready_for_use(user))
 		return
 
 	if(user.a_intent == INTENT_DISARM)
@@ -490,13 +488,7 @@
 		do_harm(H, user)
 		return
 
-	if((!req_defib && grab_ghost) || (req_defib && defib.grab_ghost))
-		H.notify_ghost_cloning("Your heart is being defibrillated!")
-		H.grab_ghost() // Shove them back in their body.
-	else if(H.can_revive())
-		H.notify_ghost_cloning("Your heart is being defibrillated. Re-enter your corpse if you want to be revived!", source = src)
-
-	do_help(H, user)
+	return do_help(H, user)
 
 /obj/item/shockpaddles/proc/shock_touching(dmg, mob/H)
 	if(!H.pulledby || !isliving(H.pulledby))
@@ -597,10 +589,7 @@
 	busy = FALSE
 	update_icon()
 
-/obj/item/shockpaddles/proc/detonate_dead_synth_battery(mob/living/carbon/human/H, mob/living/user)
-	busy = TRUE
-	update_icon()
-
+/obj/item/shockpaddles/proc/detonate_dead_synth_battery(mob/living/carbon/H, mob/living/user)
 	user.visible_message(
 		span_danger("[user] прикладывает [src] к груди [H] - разряд проходит через его батарею!"),
 		span_danger("Вы разряжаете [src] через [H]. Батарея даёт разряд по стороне!"),
@@ -608,9 +597,6 @@
 	playsound(src, 'sound/machines/defib_zap.ogg', 100, 1, -1)
 	playsound(src, 'sound/weapons/egloves.ogg', 100, 1, -1)
 
-	var/obj/item/stock_parts/cell/cell = H.synth_battery
-	H.synth_battery = null
-	qdel(cell)
 	H.Jitter(200)
 	H.do_jitter_animation(H.jitteriness)
 	addtimer(VARSET_CALLBACK(H, jitteriness, 0), 4 SECONDS)
@@ -624,183 +610,227 @@
 			L.emote("scream")
 
 	log_combat(user, H, "electrocuted everyone around the battery of", src)
-	if(req_defib)
-		defib.deductcharge(revivecost)
-		cooldown = TRUE
-	else
-		recharge(60)
-	busy = FALSE
-	update_icon()
-	if(SEND_SIGNAL(src, COMSIG_DEFIBRILLATOR_SUCCESS) & COMPONENT_DEFIB_STOP)
-		return
-	if(req_defib)
-		defib.cooldowncheck(user)
 
-/obj/item/shockpaddles/proc/do_help(mob/living/carbon/H, mob/living/user)
-	user.visible_message("<span class='warning'>[user] begins to place [src] on [H]'s chest.</span>", "<span class='warning'>You begin to place [src] on [H]'s chest...</span>")
+// Одна попытка реанимации относится к прежней личности, органам и моменту смерти.
+/datum/resuscitation
+	var/mob/living/carbon/patient
+	var/datum/mind/identity
+	var/datum/species/species
+	var/death_time
+	var/list/targets = list()
+
+/datum/resuscitation/New(mob/living/carbon/body)
+	..()
+	patient = body
+	identity = body.mind
+	species = body.dna?.species
+	death_time = body.timeofdeath
+	targets[ORGAN_SLOT_HEART] = body.get_anatomy_item(ORGAN_SLOT_HEART)
+	targets[ORGAN_SLOT_BRAIN] = body.get_anatomy_item(ORGAN_SLOT_BRAIN)
+	for(var/slot in species?.get_vital_organ_slots())
+		targets[slot] = body.get_anatomy_item(slot)
+
+/datum/resuscitation/Destroy()
+	patient = null
+	identity = null
+	species = null
+	targets = null
+	return ..()
+
+/datum/resuscitation/proc/current()
+	if(QDELETED(src) || QDELETED(patient) || patient.mind != identity || patient.dna?.species != species || patient.timeofdeath != death_time)
+		return FALSE
+	for(var/slot in targets)
+		var/obj/item/original = targets[slot]
+		if((original && QDELETED(original)) || original != patient.get_anatomy_item(slot))
+			return FALSE
+	return TRUE
+
+// Состояние тела проверяем после стимуляции. Уникальной схеме не навязываем человеческий мозг.
+/datum/resuscitation/proc/failure_reason(time_limit, elapsed)
+	if(!current() || patient.stat != DEAD || !patient.can_be_medically_revived(require_player = FALSE))
+		return "Возвращение сознания в это тело невозможно."
+	if(elapsed > time_limit)
+		return "С момента смерти прошло слишком много времени."
+	if(patient.requires_heart_for_revival())
+		var/obj/item/organ/heart = patient.getorganslot(ORGAN_SLOT_HEART)
+		if(QDELETED(heart))
+			return "У пациента отсутствует сердце."
+		if(heart.organ_flags & ORGAN_FAILING)
+			return "Сердце пациента сильно повреждено."
+	if(patient.getFireLoss() >= MAX_REVIVE_FIRE_DAMAGE || patient.getBruteLoss() >= MAX_REVIVE_BRUTE_DAMAGE)
+		return "Тело пациента слишком сильно повреждено."
+	if(!patient.client && !patient.is_antag_training_patient())
+		return "Дождитесь возвращения сознания пациента в тело и повторите попытку."
+	if(!patient.has_vital_organs(require_functional = TRUE))
+		return "Жизненно важный орган отсутствует или не функционирует."
+	return null
+
+/datum/resuscitation/proc/restart()
+	if(!current() || patient.stat != DEAD)
+		return FALSE
+	var/breathless = HAS_TRAIT(patient, TRAIT_NOBREATH)
+	var/delta = patient.health - HALFWAYCRITDEATH
+	if(!breathless && delta > 0)
+		patient.adjustOxyLoss(delta, FALSE)
+	else
+		var/brute = patient.getBruteLoss()
+		var/burn = patient.getFireLoss()
+		var/tox = patient.getToxLoss()
+		var/oxy = patient.getOxyLoss()
+		var/total = brute + burn + tox + oxy
+		if(total)
+			patient.adjustOxyLoss(delta * (oxy / total), FALSE)
+			patient.adjustToxLoss(delta * (tox / total), FALSE)
+			patient.adjustFireLoss(delta * (burn / total), FALSE)
+			patient.adjustBruteLoss(delta * (brute / total), FALSE)
+	if(!current())
+		return FALSE
+	patient.updatehealth()
+	if(!current() || patient.stat != DEAD || !patient.can_be_medically_revived() || !patient.has_vital_organs(require_functional = TRUE))
+		return FALSE
+	patient.set_heartattack(FALSE)
+	if(!current() || !patient.revive(post_revive_effects = TRUE, medical_revive = TRUE) || QDELETED(patient) || patient.stat == DEAD)
+		return FALSE
+	if(breathless)
+		patient.emote("twitch")
+		if(patient.health > HALFWAYCRITDEATH)
+			patient.adjustStaminaLoss(max(STAMINA_CRIT - patient.getStaminaLoss(), 0), FALSE)
+		patient.AdjustConfused(rand(10, 15) SECONDS, 0, 15 SECONDS)
+	else
+		patient.emote("gasp")
+	patient.Jitter(100)
+	SEND_SIGNAL(patient, COMSIG_LIVING_MINOR_SHOCK)
+	return !QDELETED(patient) && patient.stat != DEAD && patient.mind == identity
+
+/obj/item/shockpaddles/proc/notify_patient(mob/living/carbon/patient)
+	if((!req_defib && grab_ghost) || (req_defib && defib.grab_ghost))
+		patient.notify_ghost_cloning("Ваше сердце пытаются запустить дефибриллятором!")
+		patient.grab_ghost()
+	else if(patient.can_revive())
+		patient.notify_ghost_cloning("Вас пытаются оживить дефибриллятором. Вернитесь в тело, если хотите ожить!", source = src)
+
+// Обычное применение и кардиоверсия используют одну последовательность зарядки и разряда.
+/obj/item/shockpaddles/proc/do_help(mob/living/carbon/patient, mob/living/user, datum/callback/intervention)
+	if(QDELETED(patient) || QDELETED(user) || busy || (intervention && (user.a_intent != INTENT_HELP || !ready_for_use(user))))
+		return FALSE
 	busy = TRUE
 	update_icon()
+	var/datum/resuscitation/attempt = new(patient)
+	notify_patient(patient)
+	if(attempt.current() && !QDELETED(src) && !QDELETED(user))
+		. = charge_and_apply(attempt, user, intervention)
+	qdel(attempt)
+	if(!QDELETED(src))
+		busy = FALSE
+		update_icon()
 
-	var/primetimer
-	var/primetimer2
-	var/deathtimer
-	if(req_defib)
-		primetimer = 30 - defib.primetime //I swear to god if I find shit like this elsewhere
-		primetimer2 = 20 - defib.primetime
-		deathtimer = DEFIB_TIME_LOSS * defib.timedeath
-	else
-		primetimer = 30
-		primetimer2 = 20
-		deathtimer = DEFIB_TIME_LOSS * 10
+/obj/item/shockpaddles/proc/can_continue(datum/resuscitation/attempt, mob/living/user, obj/item/stock_parts/cell/original, datum/callback/intervention, final_stage)
+	if(!attempt.current() || !ready_for_use(user, TRUE) || !user.Adjacent(attempt.patient) || user.get_active_held_item() != src)
+		return FALSE
+	if(req_defib && (QDELETED(defib) || defib.cell != original || !in_range(src, defib)))
+		return FALSE
+	if(intervention && (user.a_intent != INTENT_HELP || !intervention.Invoke(final_stage)))
+		return FALSE
+	return attempt.current() && !QDELETED(src) && !QDELETED(user) && (!req_defib || (!QDELETED(defib) && defib.cell == original))
 
-	var/mesa_mode = req_defib && defib && defib.mesa_defib
+/obj/item/shockpaddles/proc/charge_and_apply(datum/resuscitation/attempt, mob/living/user, datum/callback/intervention)
+	var/mob/living/carbon/patient = attempt.patient
+	var/obj/item/stock_parts/cell/original = defib?.cell
+	var/boost = req_defib ? defib.primetime : 0
+	user.visible_message(span_warning("[user] подносит [src] к груди [patient]."), span_warning("Вы подносите [src] к груди [patient]..."))
+	if(!do_after(user, 3 SECONDS - boost, patient) || !can_continue(attempt, user, original, intervention, FALSE))
+		return FALSE
+	user.visible_message(span_notice("[user] прикладывает [src] к груди [patient]."), span_notice("Вы прикладываете [src] к груди [patient]."))
+	playsound(src, 'sound/machines/defib_charge.ogg', 75, FALSE)
+	var/elapsed = world.time - patient.timeofdeath
+	if(!do_after(user, 2 SECONDS - boost, patient))
+		return FALSE
+	if(!attempt.current() || QDELETED(src) || QDELETED(user) || (req_defib && QDELETED(defib)))
+		return FALSE
+	if(!(req_defib ? defib.combat : combat) && (locate(/obj/item/clothing/suit/space) in patient.contents))
+		user.audible_message(span_warning("Грудная клетка пациента заслонена. Операция прервана."))
+		playsound(src, 'sound/machines/defib_failed.ogg', 50, FALSE)
+		return FALSE
+	if(!can_continue(attempt, user, original, intervention, TRUE))
+		return FALSE
+	if(patient.stat != DEAD)
+		return correct_rhythm(patient, user)
+	. = resuscitate(attempt, user, elapsed)
+	if(!QDELETED(src))
+		finish_discharge(user)
 
-	if(do_after(user, primetimer, H)) //beginning to place the paddles on patient's chest to allow some time for people to move away to stop the process
-		user.visible_message("<span class='notice'>[user] places [src] on [H]'s chest.</span>", "<span class='warning'>You place [src] on [H]'s chest.</span>")
-		playsound(src, 'sound/machines/defib_charge.ogg', 75, 0)
-		// patients rot when they are killed, and die when they are dead
-		var/tplus = world.time - H.timeofdeath	//length of time spent dead
-		var/tloss = deathtimer
-		var/total_burn	= 0
-		var/total_brute	= 0
-		if(do_after(user, primetimer2, H)) //placed on chest and short delay to shock for dramatic effect, revive time is 5sec total
-			var/obj/item/organ/heart = H.getorgan(/obj/item/organ/heart)
-			var/requires_heart = !H.dna?.species || H.dna.species.mutant_heart
-			for(var/obj/item/carried_item in H.contents)
-				if(istype(carried_item, /obj/item/clothing/suit/space))
-					if((!combat && !req_defib) || (req_defib && !defib.combat))
-						user.audible_message("<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - грудная клетка пациента заслонена. Операция прервана.</span>")
-						playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-						busy = FALSE
-						update_icon()
-						return
-			if(H.stat == DEAD && isrobotic(H))
-				var/mob/living/carbon/human/SH = H
-				if(SH.synth_battery)
-					detonate_dead_synth_battery(SH, user)
-					return
-
-			if(H.stat == DEAD)
-				H.visible_message("<span class='warning'>[H]'s body convulses a bit.</span>")
-				playsound(src, "bodyfall", 50, 1)
-				playsound(src, 'sound/machines/defib_zap.ogg', 75, 1, -1)
-				total_brute	= H.getBruteLoss()
-				total_burn	= H.getFireLoss()
-				shock_touching(30, H)
-				var/failed
-
-				if(H.hellbound || !H.owns_soul())
-					failed = span_warning("[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - кажется, душа пациента находится на другом плане существования. Дальнейшие попытки бесполезны.")
-				else if(!H.can_be_medically_revived(require_player = FALSE))
-					failed = span_warning("[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - возвращение пациента к жизни невозможно. Дальнейшие попытки бесполезны.")
-				else if(mesa_mode && !defib.mesa_zone_active(H))
-					failed = "<span class='warning'>[defib] жужжит: Устройство работает только в пределах Сектора H. Операция прервана.</span>"
-				else if (!mesa_mode && tplus > tlimit)
-					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - тело слишком долго разлагалось. Дальнейшие попытки бесполезны.</span>"
-				else if (!mesa_mode && requires_heart && !heart)
-					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - у пациента отсутствует сердце.</span>"
-				else if (!mesa_mode && requires_heart && (heart.organ_flags & ORGAN_FAILING))
-					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - сердце пациента сильно повреждено.</span>"
-				else if(!mesa_mode && (total_burn >= 180 || total_brute >= 180))
-					failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - тело пациента слишком сильно повреждено. Дальнейшие попытки бесполезны.</span>"
-				else if(!mesa_mode && !H.client && !H.is_antag_training_patient())
-					failed = span_warning("[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - временное отсутствие активности в мозге пациента. Повторите попытку реанимации.")
-				else if(!mesa_mode)
-					var/obj/item/organ/brain/BR = H.getorgan(/obj/item/organ/brain)
-					if(BR) //BUG_PROBABLE_CAUSE - slight difference between us and tg
-						if(BR.organ_flags & ORGAN_FAILING)
-							failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - ткани мозга пациента повреждены, что делает невозможным его восстановление с помощью дефибриллятора. Проведите хирургическое восстановление и повторите попытку.</span>"
-						if(BR.brain_death)
-							failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - мозг пациента поврежден до неузнаваемости. Воспользуйтесь нейрином и повторите попытку.</span>"
-						if(H.suiciding || BR.brainmob?.suiciding)
-							failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - мозг пациента переживает сильнейший, кататоническсий стресс. Дальнейшие попытки бесполезны.</span>"
-					else
-						failed = "<span class='warning'>[req_defib ? "[defib]" : "[src]"] жужжит: Реанимация не удалась - у пациента отсутствует мозг. Дальнейшие попытки бесполезны.</span>"
-
-
-				if(failed)
-					user.visible_message(failed)
-					playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-				else
-					var/breathless = HAS_TRAIT(H, TRAIT_NOBREATH)
-					//If the body has been fixed so that they would not be in crit when defibbed, give them oxyloss to put them back into crit
-					if(!breathless && H.health > HALFWAYCRITDEATH)
-						H.adjustOxyLoss(H.health - HALFWAYCRITDEATH, 0)
-					else
-						var/overall_damage = total_brute + total_burn + H.getToxLoss() + H.getOxyLoss()
-						if(overall_damage)
-							var/mobhealth = H.health
-							H.adjustOxyLoss((mobhealth - HALFWAYCRITDEATH) * (H.getOxyLoss() / overall_damage), 0)
-							H.adjustToxLoss((mobhealth - HALFWAYCRITDEATH) * (H.getToxLoss() / overall_damage), 0)
-							H.adjustFireLoss((mobhealth - HALFWAYCRITDEATH) * (total_burn / overall_damage), 0)
-							H.adjustBruteLoss((mobhealth - HALFWAYCRITDEATH) * (total_brute / overall_damage), 0)
-					H.updatehealth() // Previous "adjust" procs don't update health, so we do it manually. Старокодеры сделали это, чтобы вызов выше не происходил 4 раза подряд
-					user.visible_message("<span class='notice'>[req_defib ? "[defib]" : "[src]"] пищит: Реанимация прошла успешно.</span>")
-					playsound(src, 'sound/machines/defib_success.ogg', 50, 0)
-					H.set_heartattack(FALSE)
-					if(mesa_mode)
-						defib.mesa_restore_patient(H)
-					var/revived = H.revive(post_revive_effects = TRUE, medical_revive = TRUE)
-					if(mesa_mode && revived)
-						// Призрак возвращаем в тело только после успешного revive -
-						// can_be_medically_revived() внутри revive ждёт живой ghost.client.
-						H.notify_ghost_cloning("Your heart is being defibrillated!")
-						H.grab_ghost()
-					if(breathless)
-						H.emote("twitch")
-						if(H.health > HALFWAYCRITDEATH)
-							H.adjustStaminaLoss(max(STAMINA_CRIT - H.getStaminaLoss(), 0), 0) // Только после ревайва и только живой моб адекватно получит эту замену софткрита от окcи урона
-						H.AdjustConfused(rand(10, 15) SECONDS, 0, 15 SECONDS)
-					else
-						H.emote("gasp")
-					H.Jitter(100)
-					SEND_SIGNAL(H, COMSIG_LIVING_MINOR_SHOCK)
-					if(!mesa_mode && tplus > tloss)
-						// setOrganLoss, а не adjustOrganLoss: tlimit растянут до четырёх часов
-						// ради окна реанимации, поэтому выражение почти всегда даёт ровно 99,
-						// и каждый следующий разряд добивал мозг до тяжёлой травмы. Потолок на
-						// единицу ниже BRAIN_DAMAGE_SEVERE - ровно до неё, но не в неё.
-						// revive() без full_heal органы не трогает, поэтому голая запись ещё и ЛЕЧИЛА
-						// уже накопленный урон мозга: берём максимум с текущим.
-						H.setOrganLoss(ORGAN_SLOT_BRAIN, max(H.getOrganLoss(ORGAN_SLOT_BRAIN), max(0, min(BRAIN_DAMAGE_SEVERE - 1, ((tlimit - tplus) / tlimit * 100)))))
-					log_combat(user, H, "revived", defib)
-					econ_record_revive(user, H)
-					if(req_defib)
-						if(defib.healdisk)
-							H.heal_overall_damage(25, 25)
-					H.mind?.revival_handle_memory("defibrillator")
-				if(req_defib)
-					defib.deductcharge(revivecost)
-					cooldown = 1
-				update_icon()
-				if(SEND_SIGNAL(src, COMSIG_DEFIBRILLATOR_SUCCESS) & COMPONENT_DEFIB_STOP)
-					return
-				if(req_defib)
-					defib.cooldowncheck(user)
-				else
-					recharge(60)
-			else if (requires_heart && !heart)
-				user.visible_message("<span class='warning'>[req_defib ? "[defib]" : "[src]"] buzzes: Patient's heart is missing. Operation aborted.</span>")
-				playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-			else if(H.undergoing_cardiac_arrest())
-				//Безусловного перезапуска здесь быть не должно: он заводил помпу и на
-				//повреждённом сердце, после чего дефиб печатал "heart damage detected",
-				//а ближайший on_life() снова её останавливал.
-				if(!(heart.organ_flags & ORGAN_FAILING))
-					H.set_heartattack(FALSE)
-					user.visible_message("<span class='notice'>[req_defib ? "[defib]" : "[src]"] pings: Patient's heart is now beating again.</span>")
-				else
-					user.visible_message("<span class='warning'>[req_defib ? "[defib]" : "[src]"] buzzes: Resuscitation failed, heart damage detected.</span>")
-				playsound(src, 'sound/machines/defib_zap.ogg', 50, 1, -1)
-			else if(H.has_status_effect(/datum/status_effect/heretic_dance_earworm))
-				H.remove_status_effect(/datum/status_effect/heretic_dance_earworm)
-				user.visible_message("<span class='notice'>[req_defib ? "[defib]" : "[src]"] pings: Arrhythmia corrected.</span>")
-				playsound(src, 'sound/machines/defib_zap.ogg', 50, 1, -1)
-			else
-				user.visible_message("<span class='warning'>[req_defib ? "[defib]" : "[src]"] buzzes: Patient is not in a valid state. Operation aborted.</span>")
-				playsound(src, 'sound/machines/defib_failed.ogg', 50, 0)
-	busy = FALSE
+/obj/item/shockpaddles/proc/finish_discharge(mob/user)
+	SHOULD_CALL_PARENT(TRUE)
+	if(req_defib && !QDELETED(defib))
+		defib.deductcharge(revivecost)
+		cooldown = TRUE
+	if(QDELETED(src))
+		return
 	update_icon()
+	if((SEND_SIGNAL(src, COMSIG_DEFIBRILLATOR_SUCCESS) & COMPONENT_DEFIB_STOP) || QDELETED(src))
+		return
+	if(req_defib)
+		if(!QDELETED(defib))
+			defib.cooldowncheck(user)
+	else
+		recharge(6 SECONDS)
+
+/obj/item/shockpaddles/proc/correct_rhythm(mob/living/carbon/patient, mob/living/user)
+	var/obj/item/organ/heart = patient.getorganslot(ORGAN_SLOT_HEART)
+	if(patient.requires_heart_for_revival() && !heart)
+		user.visible_message(span_warning("У пациента отсутствует сердце. Разряд отменён."))
+	else if(patient.undergoing_cardiac_arrest() && heart)
+		if(!(heart.organ_flags & ORGAN_FAILING))
+			patient.set_heartattack(FALSE)
+			user.visible_message(span_notice("Сердце пациента снова бьётся."))
+			playsound(src, 'sound/machines/defib_zap.ogg', 50, TRUE, -1)
+			return TRUE
+		user.visible_message(span_warning("Не удалось запустить повреждённое сердце."))
+	else if(patient.has_status_effect(/datum/status_effect/heretic_dance_earworm))
+		patient.remove_status_effect(/datum/status_effect/heretic_dance_earworm)
+		user.visible_message(span_notice("Аритмия устранена."))
+		playsound(src, 'sound/machines/defib_zap.ogg', 50, TRUE, -1)
+		return TRUE
+	else
+		user.visible_message(span_warning("Состояние пациента не позволяет применить дефибриллятор."))
+	playsound(src, 'sound/machines/defib_failed.ogg', 50, FALSE)
+	return FALSE
+
+/obj/item/shockpaddles/proc/resuscitate(datum/resuscitation/attempt, mob/living/user, elapsed)
+	var/mob/living/carbon/patient = attempt.patient
+	if(SEND_SIGNAL(patient, COMSIG_CARBON_DEFIB_DISCHARGE, src) & COMPONENT_DEFIB_DISCHARGED)
+		if(!QDELETED(patient) && !QDELETED(src) && !QDELETED(user))
+			detonate_dead_synth_battery(patient, user)
+		return FALSE
+	if(!attempt.current() || QDELETED(src) || QDELETED(user))
+		return FALSE
+	patient.visible_message(span_warning("Тело [patient] вздрагивает от разряда."))
+	playsound(src, "bodyfall", 50, TRUE)
+	playsound(src, 'sound/machines/defib_zap.ogg', 75, TRUE, -1)
+	shock_touching(30, patient)
+	var/reason = attempt.failure_reason(tlimit, elapsed)
+	if(reason || !attempt.restart())
+		user.visible_message(span_warning("Реанимация не удалась. [reason || "Тело не может поддерживать жизнь."]"))
+		playsound(src, 'sound/machines/defib_failed.ogg', 50, FALSE)
+		return FALSE
+	var/loss_time = DEFIB_TIME_LOSS * (req_defib ? defib.timedeath : 10)
+	if(elapsed > loss_time)
+		// Разряд не лечит накопленные повреждения и сам не доводит мозг до тяжёлой травмы.
+		patient.setOrganLoss(ORGAN_SLOT_BRAIN, max(patient.getOrganLoss(ORGAN_SLOT_BRAIN), clamp((tlimit - elapsed) / tlimit * 100, 0, BRAIN_DAMAGE_SEVERE - 1)))
+	if(req_defib && defib.healdisk)
+		patient.heal_overall_damage(25, 25)
+	return report_revival(patient, user)
+
+/obj/item/shockpaddles/proc/report_revival(mob/living/carbon/patient, mob/living/user)
+	if(QDELETED(patient) || patient.stat == DEAD || QDELETED(user))
+		return FALSE
+	user.visible_message(span_notice("Реанимация прошла успешно."))
+	playsound(src, 'sound/machines/defib_success.ogg', 50, FALSE)
+	log_combat(user, patient, "revived", defib)
+	econ_record_revive(user, patient)
+	patient.mind?.revival_handle_memory("defibrillator")
+	return TRUE
 
 /obj/item/defibrillator/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/disk/medical/defib_heal))
@@ -840,17 +870,12 @@
 	item_state = "defibpaddles0"
 	req_defib = FALSE
 
-/obj/item/shockpaddles/cyborg/attack(mob/M, mob/user)
+/obj/item/shockpaddles/cyborg/ready_for_use(mob/user, in_progress = FALSE)
+	combat = FALSE
 	if(iscyborg(user))
-		var/mob/living/silicon/robot/R = user
-		if(R.emagged)
-			combat = TRUE
-		else
-			combat = FALSE
-	else
-		combat = FALSE
-
-	. = ..()
+		var/mob/living/silicon/robot/robot = user
+		combat = robot.emagged
+	return ..()
 
 /obj/item/shockpaddles/syndicate
 	name = "syndicate defibrillator paddles"

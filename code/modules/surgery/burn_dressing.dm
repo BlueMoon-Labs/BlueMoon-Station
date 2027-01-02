@@ -14,10 +14,10 @@
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_WOUND
 	ignore_clothes = TRUE
 
-/datum/surgery/debride/can_start(mob/living/user, mob/living/carbon/target)
+/datum/surgery/debride/can_start(mob/living/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
-	var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected)
+	var/obj/item/bodypart/targeted_bodypart = get_target_bodypart(target, user.zone_selected, limb_id)
 	var/datum/wound/burn/burn_wound = targeted_bodypart?.get_wound_type(targetable_wound)
 	if(QDELETED(burn_wound))
 		return FALSE
@@ -31,6 +31,17 @@
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/cut_wires, /datum/surgery_step/replace_wires, /datum/surgery_step/mechanic_close)
 	requires_bodypart_type = BODYPART_HYBRID
 	icon_state = "robot_healing"
+
+// Проводка той же конечности может получить следующую степень ожога прямо во время ремонта.
+/datum/surgery/debride/biomech/replace_target_wound(datum/wound/previous, datum/wound/burn/replacement)
+	if(previous != operated_wound || QDELETED(replacement) || !istype(replacement) || !replacement.synthetic_mode || replacement.limb != operated_bodypart || replacement.victim != target)
+		return FALSE
+	if(replacement.attached_surgery || operated_bodypart.get_wound_type(targetable_wound) != replacement)
+		return FALSE
+	previous.attached_surgery = null
+	operated_wound = replacement
+	replacement.attached_surgery = src
+	return TRUE
 
 //SURGERY STEPS
 
@@ -81,13 +92,9 @@
 		"<span class='notice'>[user] carves away some of the healthy flesh from  [target]'s [parse_zone(target_zone)]!</span>")
 	surgery.operated_bodypart.receive_damage(brute=rand(4,8), sharpness=TRUE)
 
-/datum/surgery_step/debride/initiate(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, try_to_fail = FALSE)
-	if(!..())
-		return
+/datum/surgery_step/debride/should_repeat(mob/user, mob/living/carbon/target, obj/item/tool, datum/surgery/surgery)
 	var/datum/wound/burn/burn_wound = surgery.operated_wound
-	while(burn_wound && burn_wound.infestation > 0.25)
-		if(!..())
-			break
+	return burn_wound && burn_wound.infestation > 0.25
 
 ///// Dressing burns
 /datum/surgery_step/dress
@@ -104,20 +111,21 @@
 	else
 		user.visible_message("<span class='notice'>[user] looks for [target]'s [parse_zone(user.zone_selected)].</span>", "<span class='notice'>You look for [target]'s [parse_zone(user.zone_selected)]...</span>")
 
+/datum/surgery_step/dress/tool_check(mob/user, obj/item/stack/tool)
+	return istype(tool) && tool.tool_use_check(user, 1)
+
 /datum/surgery_step/dress/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results = FALSE)
 	var/datum/wound/burn/burn_wound = surgery.operated_wound
-	if(burn_wound)
-		display_results(user, target, "<span class='notice'>You successfully wrap [target]'s [parse_zone(target_zone)] with [tool].</span>",
-			"<span class='notice'>[user] successfully wraps [target]'s [parse_zone(target_zone)] with [tool]!</span>",
-			"<span class='notice'>[user] successfully wraps [target]'s [parse_zone(target_zone)]!</span>")
-		log_combat(user, target, "dressed burns in", addition="INTENT: [uppertext(user.a_intent)]")
-		burn_wound.sanitization += 3
-		burn_wound.flesh_healing += 5
-		var/obj/item/bodypart/the_part = target.get_bodypart(target_zone)
-		the_part.apply_gauze(tool)
-	else
-		to_chat(user, "<span class='warning'>[target] has no burns there!</span>")
-	return ..()
+	if(!istype(burn_wound) || !surgery.has_current_target() || !surgery.operated_bodypart.apply_gauze(tool))
+		return FALSE
+	if(QDELETED(surgery) || QDELETED(burn_wound) || surgery.operated_wound != burn_wound || !surgery.has_current_target())
+		return FALSE
+	burn_wound.sanitization += 3
+	burn_wound.flesh_healing += 5
+	display_results(user, target, span_notice("Вы перевязали [ru_kogo_zone(target_zone)] пациента [target]."),
+		span_notice("[user] перевязывает [ru_kogo_zone(target_zone)] пациента [target]."), span_notice("[user] накладывает повязку."))
+	log_combat(user, target, "dressed burns in", addition = "INTENT: [uppertext(user.a_intent)]")
+	return TRUE
 
 /datum/surgery_step/dress/failure(mob/user, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, var/fail_prob = 0)
 	. = ..()

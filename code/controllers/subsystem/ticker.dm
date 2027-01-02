@@ -542,16 +542,15 @@ SUBSYSTEM_DEF(ticker)
 		CHECK_TICK
 		if(QDELETED(player) || player.ready != PLAYER_READY_TO_PLAY || !player.mind)
 			continue
-		// create_character разыменует client.prefs без проверок - без клиента туда нельзя
+		// Отказ создания оставляет игрока в лобби и не считается входом в раунд.
 		if(!player.client)
 			continue
+		var/mob/living/character = player.create_character(FALSE)
+		if(QDELETED(player) || QDELETED(character) || player.new_character != character || !player.client?.prefs)
+			continue
 		GLOB.joined_player_list += player.ckey
-		player.create_character(FALSE)
-		if(player.new_character && player.client && player.client.prefs) // we cannot afford a runtime, ever
-			.++
-			LAZYOR(player.client.prefs.characters_joined_as, player.new_character.real_name)
-		else
-			stack_trace("WARNING: Either a player did not have a new_character, did not have a client, or did not have preferences. This is VERY bad.")
+		.++
+		LAZYOR(player.client.prefs.characters_joined_as, character.real_name)
 
 /// Возвращает число собранных разумов - см. create_characters().
 /datum/controller/subsystem/ticker/proc/collect_minds()
@@ -587,7 +586,7 @@ SUBSYSTEM_DEF(ticker)
 		if(player.mind.assigned_role != player.mind.special_role)
 			SSjob.EquipRank(N, player.mind.assigned_role, 0)
 			if(CONFIG_GET(flag/roundstart_traits) && ishuman(N.new_character))
-				SSquirks.AssignQuirks(N.new_character, N.client, TRUE, TRUE, SSjob.GetJob(player.mind.assigned_role), FALSE, N)
+				SSquirks.AssignQuirks(N.new_character, N.client, TRUE, TRUE, SSjob.GetJob(player.mind.assigned_role), FALSE, N, creating_character = TRUE)
 			//sandstorm change
 			if(ishuman(N.new_character))
 				SSlanguage.AssignLanguage(N.new_character, N.client)

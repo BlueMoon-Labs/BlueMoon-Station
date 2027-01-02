@@ -73,17 +73,21 @@
 /obj/item/proc/lesserhealthscan(mob/user, mob/living/M)
 	if(isliving(user) && (user.incapacitated() || user.eye_blind))
 		return
-	//Damage specifics
-	var/oxy_damage = M.getOxyLoss()
-	var/tox_damage = M.getToxLoss()
-	var/fire_damage = M.getFireLoss()
-	var/brute_damage = M.getBruteLoss()
-	var/brain_status = M.getOrganLoss(ORGAN_SLOT_BRAIN)
+	var/list/data = request_medical_scan(user, M, MEDICAL_SCAN_BRIEF)
+	if(!length(data))
+		return
+	var/list/damage = data["damageLevels"]
+	var/oxy_damage = damage["oxy"]
+	var/tox_damage = damage["tox"]
+	var/fire_damage = damage["burn"]
+	var/brute_damage = damage["brute"]
+	var/brain_status = data["brainDamage"]
+	var/radiation = data["radiation"]
 
 	// Status Readout
 	// Tricorder can detect damage but can only give estimates in most cases
 	//Temperature
-	to_chat(user, span_info("Температура тела: [round(M.bodytemperature-T0C,0.1)] &deg;C ([round(M.bodytemperature*1.8-459.67,0.1)] &deg;F)"))
+	to_chat(user, span_info("Температура тела: [round(data["temperatureC"], 0.1)] &deg;C ([round(data["temperatureF"], 0.1)] &deg;F)"))
 	//Brute
 	to_chat(user, "\t <font class='red'>*</font>Физический: <font class ='orange'>[brute_damage > 100 ? "<font class='red'>Критический</font>" : brute_damage > 75 ? "Серьёзный" : brute_damage > 50 ? "Высокий" : brute_damage > 25 ? "Средний" : brute_damage > 0 ? "Низкий" : "<font class='blue'>Нулевой</font>"] уровень</font></span>")
 	//Burn
@@ -93,9 +97,9 @@
 	//Toxin
 	to_chat(user, "\t <font class='green'>*</font>Токсины: <font class ='orange'>[tox_damage > 100 ? "<font class='red'>Критический</font>" : tox_damage > 75 ? "Серьёзный" : tox_damage > 50 ? "Высокий" : tox_damage > 25 ? "Средний" : tox_damage > 0 ? "Низкий" : "<font class='blue'>Нулевой</font>"] уровень</font></span>")
 	//Brain
-	to_chat(user, "\t <font class='Fuchsia'>*</font>Мозг: <font class ='orange'>[brain_status >= 200 ? "<font class='red'>Не обнаружено</font>" : brain_status > 100 ? "Почти не целый" : brain_status > 0 ? "Почти целый" : "<font class='blue'>Целый</font>"]</font></span>")
+	to_chat(user, "\t <font class='Fuchsia'>*</font>Мозг: <font class ='orange'>[isnull(brain_status) || brain_status >= BRAIN_DAMAGE_DEATH ? "<font class='red'>Не обнаружено</font>" : brain_status > 100 ? "Почти не целый" : brain_status > 0 ? "Почти целый" : "<font class='blue'>Целый</font>"]</font></span>")
 	//Radiation
-	to_chat(user, "\t <font class='yellow'>*</font>Облучение: [M.radiation ? "<font class='red'>[M.radiation]</font>" : "<font class='blue'>Нет</font>"]</span>")
+	to_chat(user, "\t <font class='yellow'>*</font>Облучение: [radiation ? "<font class='red'>[radiation]</font>" : "<font class='blue'>Нет</font>"]</span>")
 
 // По сути на вайте да и на нормальных билдах всё сделано через scangasses который является "общим" проком
 // Но так как блюмун иногда (часто) подтягивает код со сплюрта то возможно всё может сломаться, поэтому пришлось добавить лишний прок предмету

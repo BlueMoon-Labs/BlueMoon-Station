@@ -1,3 +1,6 @@
+#define HEART_ARREST_OXY_DAMAGE 8
+#define HEART_ARREST_BRUTE_DAMAGE 2
+
 /obj/item/organ/heart
 	name = "heart"
 	ru_name = "сердце"
@@ -6,6 +9,8 @@
 	icon_state = "heart-on"
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_HEART
+	allows_surgical_dressing = TRUE
+	nanite_overflow_stage = NANITE_OVERFLOW_CRITICAL
 
 	healing_factor = STANDARD_ORGAN_HEALING
 	decay_factor = STANDARD_ORGAN_DECAY
@@ -15,7 +20,10 @@
 	now_fixed = span_info("Сердце снова начинает биться.")
 	high_threshold_cleared = span_info("Боль в груди утихла и дыхание стало более расслабленным.")
 
-	// Heart attack code is in code/modules/mob/living/carbon/human/life.dm
+	life_functions = list(COMSIG_CARBON_HEARTBEAT = PROC_REF(process_heartbeat))
+	life_function_priority = LIFE_PRIORITY_FALLBACK
+	absence_stage = COMSIG_CARBON_HEARTBEAT
+	absence_handler = /obj/item/organ/heart/proc/process_heartbeat
 	var/beating = 1
 	var/no_pump = FALSE
 	var/icon_base = "heart"
@@ -26,9 +34,28 @@
 	var/operated = FALSE	//whether the heart's been operated on to fix some of its damages
 	var/key_for_dreamer = null
 
+/datum/body_modification/organ_heart
+	item_type = /obj/item/organ/heart
+	group = list(
+		"base" = /obj/item/organ/heart,
+		"label" = "Сердце",
+		"options" = list(list(
+			"id" = "organic",
+			"label" = "Обычное",
+			"cost" = 0,
+		)),
+	)
+	organ_policy = list(
+		"base" = /obj/item/organ/heart,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
 // BLUEMOON ADD START
 /obj/item/organ/heart/Insert(mob/living/carbon/organ_mob, special, drop_if_replaced)
 	. = ..()
+	if(!.)
+		return
 	if(HAS_TRAIT(organ_mob, TRAIT_ROBOTIC_ORGANISM))
 		low_threshold_passed = span_info("[name]: обнаружены умеренные повреждения. Риск отказа системы. Рекомендуется замена.")
 		high_threshold_passed = span_warning("[name]: обнаружены тяжёлые повреждения. Риск отказа системы. Требуется замена.")
@@ -67,6 +94,27 @@
 	beating = 1
 	update_icon()
 	return TRUE
+
+/obj/item/organ/heart/can_perform_life_function(mob/living/carbon/body, function_signal, datum/subject)
+	if(function_signal == COMSIG_CARBON_HEARTBEAT)
+		// Отказавшая помпа тоже сообщает о последствиях остановки кровообращения.
+		return ORGAN_INSTALLED_IN(src, body)
+	return ..()
+
+/obj/item/organ/heart/proc/process_heartbeat(mob/living/carbon/body, delta_time, times_fired, function_signal, datum/subject)
+	var/datum/biological_tick/tick = subject
+	if(!istype(tick) || tick.body != body || !tick.valid_organ_context(src, ORGAN_SLOT_HEART) || !body.undergoing_cardiac_arrest())
+		return
+	if(!HAS_TRAIT_FROM(body, TRAIT_NOBREATH, SPECIES_TRAIT))
+		body.adjustOxyLoss(HEART_ARREST_OXY_DAMAGE)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_HEART))
+			return
+		body.Unconscious(8 SECONDS)
+		if(!tick.valid_organ_context(src, ORGAN_SLOT_HEART))
+			return
+	var/handled = body.dispatch_life_function(COMSIG_CARBON_CIRCULATORY_FAILURE, delta_time, times_fired)
+	if(tick.valid_organ_context(src, ORGAN_SLOT_HEART) && !handled)
+		body.adjustBruteLoss(HEART_ARREST_BRUTE_DAMAGE)
 
 /obj/item/organ/heart/proc/HeartStrengthMessage()
 	if(beating)
@@ -246,6 +294,10 @@
 	var/ramount = 10
 	var/emp_vulnerability = 1 //The value the severity of emps are divided by to determine the likelihood of permanent damage.
 
+/datum/body_modification/organ_heart_cybernetic
+	item_type = /obj/item/organ/heart/cybernetic
+	option = list("id" = "cyber", "label" = "Кибернетическое", "cost" = 0, "path" = /obj/item/organ/heart/cybernetic)
+
 /obj/item/organ/heart/cybernetic/tier2
 	name = "cybernetic heart"
 	desc = "An electronic device designed to mimic the functions of an organic human heart. Also holds an emergency dose of epinephrine, used automatically after facing severe trauma."
@@ -253,6 +305,10 @@
 	maxHealth = 1.5 * STANDARD_ORGAN_THRESHOLD
 	dose_available = TRUE
 	emp_vulnerability = 2
+
+/datum/body_modification/organ_heart_cybernetic_tier2
+	item_type = /obj/item/organ/heart/cybernetic/tier2
+	option = list("id" = "tier2", "label" = "Кибернетическое II", "cost" = 1, "path" = /obj/item/organ/heart/cybernetic/tier2)
 
 /obj/item/organ/heart/cybernetic/tier3
 	name = "upgraded cybernetic heart"
@@ -263,6 +319,10 @@
 	rid = /datum/reagent/medicine/atropine
 	ramount = 5
 	emp_vulnerability = 3
+
+/datum/body_modification/organ_heart_cybernetic_tier3
+	item_type = /obj/item/organ/heart/cybernetic/tier3
+	option = list("id" = "tier3", "label" = "Кибернетическое III", "cost" = 2, "path" = /obj/item/organ/heart/cybernetic/tier3)
 
 /obj/item/organ/heart/cybernetic/emp_act(severity)
 	. = ..()
@@ -303,6 +363,14 @@
 	desc = "A shielded electrohydraulic pump that regulates pressure throughout an IPC chassis."
 	icon_state = "heart-c"
 	organ_flags = ORGAN_SYNTHETIC // BLUEMOON ADD - органы синтетиков не должны гнить и должны быть подвержены ЭМИ
+	ru_name = "гидравлический насос"
+
+/datum/body_modification/organ_heart_ipc
+	item_type = /obj/item/organ/heart/ipc
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/ipc,
+		"modifications" = list(/datum/organ_modification/reinforced),
+	)
 
 // BLUEMOON ADD START - шанс на выход из строя
 /obj/item/organ/heart/ipc/emp_act(severity)
@@ -333,3 +401,102 @@
 		owner.heal_overall_damage(15, 15)
 		if(owner.reagents.get_reagent_amount(/datum/reagent/medicine/ephedrine) < 20)
 			owner.reagents.add_reagent(/datum/reagent/medicine/ephedrine, 10)
+
+/obj/item/organ/heart/on_medical_scan(mob/living/carbon/body, datum/medical_scan/scan)
+	. = ..()
+	if(owner == body && (organ_flags & ORGAN_FAILING))
+		. |= COMPONENT_SCAN_HEART_FAILURE
+
+/obj/item/organ/heart/scan_damage(datum/medical_scan/scan)
+	if(organ_flags & ORGAN_FAILING)
+		return span_alert("Отказ [organ_flags & ORGAN_SYNTHETIC ? "циркуляционного насоса" : "сердечной мышцы"]. Требуется восстановление или замена.")
+	if(owner.undergoing_cardiac_arrest())
+		return span_alert("Кровообращение остановлено.") + (owner.stat == DEAD ? "" : " [span_danger("<b>Срочная дефибрилляция!</b>")]")
+	if(!beating)
+		return span_alert("Сократительная активность отсутствует.")
+	if(damage > high_threshold)
+		return span_alert("Сократительная активность сохранена. Высокий риск отказа сердца.")
+	if(damage && scan.advanced)
+		return span_info("Сократительная активность сохранена.")
+	return ..()
+
+/obj/item/organ/heart/lizard
+	name = "reptilian heart"
+	desc = "Сердце рептилии, поддерживающее её кровообращение."
+	ru_name = "сердце рептилии"
+
+/datum/body_modification/organ_heart_lizard
+	item_type = /obj/item/organ/heart/lizard
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/lizard,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/insect
+	name = "dorsal vessel"
+	desc = "Сократительный сосуд, обеспечивающий циркуляцию гемолимфы."
+	ru_name = "спинной сосуд"
+
+/datum/body_modification/organ_heart_insect
+	item_type = /obj/item/organ/heart/insect
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/insect,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/shrimp
+	name = "crustacean heart"
+	desc = "Мускулистое сердце креветки, обеспечивающее циркуляцию гемолимфы."
+	ru_name = "сердце ракообразного"
+
+/datum/body_modification/organ_heart_shrimp
+	item_type = /obj/item/organ/heart/shrimp
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/shrimp,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/pod
+	name = "vascular node"
+	desc = "Узел проводящей ткани, обеспечивающий циркуляцию растительных соков."
+	ru_name = "сосудистый узел"
+
+/datum/body_modification/organ_heart_pod
+	item_type = /obj/item/organ/heart/pod
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/pod,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/mushroom
+	name = "mycelial pump"
+	desc = "Плотный узел грибных тканей, распределяющий питательную жидкость."
+	ru_name = "мицелиальный насос"
+
+/datum/body_modification/organ_heart_mushroom
+	item_type = /obj/item/organ/heart/mushroom
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/mushroom,
+		"modifications" = list(/datum/organ_modification/reinforced, /datum/organ_modification/regenerative),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+/obj/item/organ/heart/ethereal
+	name = "conductive heart"
+	desc = "Проводящий орган циркуляции жидкого электричества. Не заменяет биоаккумулятор."
+	ru_name = "проводящее сердце"
+
+/datum/body_modification/organ_heart_ethereal
+	item_type = /obj/item/organ/heart/ethereal
+	organ_policy = list(
+		"base" = /obj/item/organ/heart/ethereal,
+		"modifications" = list(/datum/organ_modification/reinforced),
+		"replacements" = list(/obj/item/organ/heart),
+	)
+
+#undef HEART_ARREST_OXY_DAMAGE
+#undef HEART_ARREST_BRUTE_DAMAGE

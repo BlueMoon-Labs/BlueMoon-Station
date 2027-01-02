@@ -24,14 +24,14 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	force_replace_ai_name = TRUE
 	overrides_aicore_laws = TRUE
+	laws = new /datum/ai_laws/ratvar()
 
-/obj/item/mmi/posibrain/soul_vessel/Initialize(mapload)
+/obj/item/mmi/posibrain/soul_vessel/Initialize(mapload, inside_chassis = FALSE)
 	. = ..()
 	radio.on = FALSE
-	laws = new /datum/ai_laws/ratvar()
 	braintype = picked_name
 	GLOB.all_clockwork_objects += src
-	brainmob.grant_language(/datum/language/ratvar, TRUE, TRUE, LANGUAGE_CLOCKIE)
+	brainmob?.grant_language(/datum/language/ratvar, TRUE, TRUE, LANGUAGE_CLOCKIE)
 
 /obj/item/mmi/posibrain/soul_vessel/Destroy()
 	GLOB.all_clockwork_objects -= src
@@ -58,9 +58,9 @@
 	if(!is_servant_of_ratvar(user) || !ishuman(target))
 		..()
 		return
-	if(QDELETED(brainmob))
+	if(QDELETED(brainmob) || !is_core_functional())
 		return
-	if(brainmob.key)
+	if(is_occupied())
 		to_chat(user, "<span class='nezbere'>\"Этот сосуд наполнен, друг мой. Дай ему тело.\"</span>")
 		return
 	if(is_servant_of_ratvar(target))
@@ -97,12 +97,13 @@
 	H.death()
 	H.cure_fakedeath("soul_vessel")
 	H.apply_status_effect(STATUS_EFFECT_SIGILMARK) //let them be affected by vitality matrices
+	if(!transfer_personality(H))
+		return
 	picked_name = "Раб"
 	braintype = picked_name
 	brainmob.timeofhostdeath = H.timeofdeath
-	user.visible_message("<span class='warning'>[user] прижимает [src] к голове [H], прорывая череп и аккуратно извлекая мозг!</span>", \
-	"<span class='brass'>Вы извлекаете сознание [H] из [H.ru_ego()] тела и заключаете [H.ru_ego()] в сосуд души.</span>")
-	transfer_personality(H)
+	user.visible_message(span_warning("[user] прижимает [src] к голове [H], прорывая череп и аккуратно извлекая мозг!"),
+		span_brass("Вы извлекаете сознание [H] из [H.ru_ego()] тела и заключаете [H.ru_ego()] в сосуд души."))
 	brainmob.fully_replace_character_name(null, "[braintype] [H.real_name]")
 	name = "[initial(name)] ([brainmob.name])"
 	B.Remove()

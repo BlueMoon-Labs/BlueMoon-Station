@@ -5,14 +5,7 @@
 	default_color = "00FF90"
 	say_mod = "chirps"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,WINGCOLOR,HAS_FLESH)
-	mutantlungs = /obj/item/organ/lungs/slime
-	mutant_heart = null
-	mutantstomach = /obj/item/organ/stomach/slime
-	mutantliver = /obj/item/organ/liver/slime
-	mutant_brain = /obj/item/organ/brain/slime
-	mutanteyes = /obj/item/organ/eyes/jelly
-	mutantears = /obj/item/organ/ears/jelly
-	mutanttongue = /obj/item/organ/tongue/jelly
+	life_functions = list(COMSIG_CARBON_BLOOD_RECOVERY = PROC_REF(recover_jelly))
 	//Маркинги (а вместе с ними и татуировки-маркинги) и вторичные цвета обязаны
 	//быть у ВСЕЙ семьи желе, а не только у раундстартового подвида. Зелёный
 	//экстракт перекидывает игрока между подвидами (slime/luminescent/stargazer),
@@ -47,76 +40,84 @@
 	family_heirlooms = list(
 		/obj/item/toy/plush/slimeplushie
 	)
-	var/datum/action/innate/alter_form/alter_form
-	var/datum/action/innate/slime_washing/slime_washing
-	var/datum/action/innate/slime_hydrophobia/slime_hydrophobia
-	var/datum/action/innate/core_signal/core_signal
+	inherent_factions = list("slime")
+	inherent_elements = list(list(/datum/element/stackable/soft_landing))
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+		),
+	)
+	var/tmp/jelly_effects_active = FALSE
 
-/datum/species/jelly/proc/remove_slime_actions(mob/living/carbon/human/H)
-	if(!H || !H.actions)
+/datum/species/jelly/New()
+	. = ..()
+	LAZYSET(species_signals, COMSIG_CARBON_ENERGIZED_JELLY, PROC_REF(on_energized_jelly))
+
+/datum/species/jelly/proc/on_energized_jelly(mob/living/carbon/body, datum/reagent/chem)
+	SIGNAL_HANDLER
+	if(!ishuman(body) || !is_active_on(body))
 		return
-	for(var/datum/action/action as anything in H.actions.Copy())
-		if(istype(action, /datum/action/innate/alter_form) || istype(action, /datum/action/innate/slime_washing) || istype(action, /datum/action/innate/slime_hydrophobia) || istype(action, /datum/action/innate/core_signal))
-			action.Remove(H)
-			qdel(action)
+	body.AdjustAllImmobility(-4 SECONDS, FALSE)
+	body.AdjustUnconscious(-4 SECONDS, FALSE)
+	body.adjustStaminaLoss(-2, FALSE)
+	return COMPONENT_JELLY_ABSORBED
 
-/datum/species/jelly/on_species_loss(mob/living/carbon/C)
-	C.faction -= "slime"
-	C.RemoveElement(/datum/element/soft_landing)
+/datum/species/jelly/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	if(!jelly_effects_active)
+		return ..()
+	jelly_effects_active = FALSE
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		H.remove_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH, INNATE_ABILITY_HUMANOID_CUSTOMIZATION), ABILITY_SOURCE_SPECIES)
-		remove_slime_actions(H)
-		QDEL_NULL(alter_form)
-		QDEL_NULL(slime_washing)
-		QDEL_NULL(slime_hydrophobia)
-		QDEL_NULL(core_signal)
+		H.remove_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH), ABILITY_SOURCE_SPECIES)
 		H.remove_status_effect(/datum/status_effect/slime_hydrophobia)
 		H.remove_status_effect(/datum/status_effect/slime_washing)
-	..()
+	return ..()
 
-/datum/species/jelly/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	C.AddElement(/datum/element/soft_landing)
+/datum/species/jelly/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
+	// Обработчик COMSIG_SPECIES_GAIN может сменить вид до выдачи действий.
+	if(!is_active_on(C) || jelly_effects_active)
+		return
+	jelly_effects_active = TRUE
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		remove_slime_actions(H)
 		H.grant_ability_from_source(list(INNATE_ABILITY_SLIME_BLOBFORM, INNATE_ABILITY_LIMB_REGROWTH), ABILITY_SOURCE_SPECIES)
 		H.set_ability_property(INNATE_ABILITY_LIMB_REGROWTH, PROPERTY_LIMB_REGROWTH_USAGE_TYPE, REGROWTH_USES_BLOOD)
-		alter_form = new
-		alter_form.Grant(H)
-		slime_washing = new
-		slime_washing.Grant(H)
-		slime_hydrophobia = new
-		slime_hydrophobia.Grant(H)
-		core_signal = new
-		core_signal.Grant(H)
-		var/independent_hair = C.dna?.features["slime_independent_hair"]
-		hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
-	C.faction |= "slime"
+		grant_species_action(H, /datum/action/innate/alter_form)
+		grant_species_action(H, /datum/action/innate/slime_washing)
+		grant_species_action(H, /datum/action/innate/slime_hydrophobia)
+		grant_species_action(H, /datum/action/innate/core_signal)
 
-/datum/species/jelly/handle_body(mob/living/carbon/human/H)
-	. = ..()
-	//update blood color to body color
-	exotic_blood_color = "#" + H.dna.features["mcolor"]
-	var/independent_hair = H.dna.features["slime_independent_hair"]
+/datum/species/jelly/on_body_form_changed(mob/living/carbon/human/body, apply_legs = FALSE)
+	..()
+	if(!is_active_on(body))
+		return
+	var/independent_hair = body.dna.features["slime_independent_hair"]
 	hair_color = isnull(independent_hair) || independent_hair ? null : "mutcolor"
+
+// Цвет желе зависит от текущей палитры, в том числе после действия реагентов и маскировки.
+/datum/species/jelly/resolve_blood_color(datum/dna/genetics)
+	var/color = genetics.features["mcolor"]
+	return color ? "#[color]" : ..()
 
 #define SLIME_JELLY_REGEN_RATE 1.5
 #define SLIME_JELLY_REGEN_RATE_EMPTY 2.5
 #define SLIME_JELLY_FREE_REGEN_THRESHOLD (BLOOD_VOLUME_NORMAL - 10)
 
-/datum/species/jelly/handle_blood(mob/living/carbon/human/H, delta_time, times_fired)
-	if(H.stat == DEAD) //can't farm slime jelly from a dead slime/jelly person indefinitely
-		return FALSE
-
-	// Остаток переливания усваивается и учитывается в functional_blood().
-	H.integrate_blood()
-
+/datum/species/jelly/proc/recover_jelly(mob/living/carbon/human/H, delta_time, times_fired)
+	SHOULD_NOT_SLEEP(TRUE)
 	var/available_volume = H.functional_blood()
 	if(available_volume <= 0)
 		H.blood_volume += SLIME_JELLY_REGEN_RATE_EMPTY * delta_time
 		H.adjustBruteLoss(2.5 * delta_time)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return
 		to_chat(H, span_danger("Внутри совсем не осталось желе!"))
 
 	if(H.blood_volume < BLOOD_VOLUME_NORMAL)
@@ -125,6 +126,8 @@
 			// Раствор глюкозы и соли оставляет 10 единиц до полного объёма.
 			if(H.blood_volume <= SLIME_JELLY_FREE_REGEN_THRESHOLD)
 				H.adjust_nutrition(-1.25 * delta_time)
+				if(!is_active_on(H) || H.stat == DEAD)
+					return
 
 	// В BlueMoon малокровие не обрабатывается SSquirks. Учитываем его в тике регенерации.
 	if(H.has_quirk(/datum/quirk/blooddeficiency))
@@ -136,13 +139,13 @@
 			to_chat(H, span_danger("Вы чувствуете, как иссякает запас желе!"))
 
 	if(available_volume < BLOOD_VOLUME_BAD)
-		Cannibalize_Body(H)
+		consume_limb(H)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return
 
 	var/datum/action/innate/ability/regrowth = H.ability_actions[INNATE_ABILITY_LIMB_REGROWTH]
 	if(regrowth)
 		regrowth.UpdateButtons()
-
-	return FALSE // to let living/handle_blood know that the species is handling blood instead
 
 #undef SLIME_JELLY_REGEN_RATE
 #undef SLIME_JELLY_REGEN_RATE_EMPTY
@@ -150,6 +153,8 @@
 
 /datum/species/jelly/spec_life(mob/living/carbon/human/H)
 	. = ..()
+	if(!.)
+		return FALSE
 	var/wetness = H.wet_stacks
 	if(H.has_status_effect(/datum/status_effect/shower_wet))
 		wetness = max(wetness, 6)
@@ -175,41 +180,66 @@
 			H.blood_volume = max(0, H.blood_volume - 1)
 
 	if(H.blood_volume >= BLOOD_VOLUME_NORMAL && healing)
-		H.heal_overall_damage(brute = 0.25, burn = 0.25)
-		H.adjustOxyLoss(-0.5)
+		if(!apply_species_regeneration(H, brute = 0.25, burn = 0.25, oxygen = 0.5))
+			return FALSE
 		if(H.health < H.maxHealth)
 			new /obj/effect/temp_visual/heal(get_turf(H), "#FF0000")
 
-/datum/species/jelly/proc/Cannibalize_Body(mob/living/carbon/human/H)
-	var/list/limbs_to_consume = list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
-	if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
-		limbs_to_consume -= BODY_ZONE_R_LEG
-	limbs_to_consume -= H.get_missing_limbs()
-	var/obj/item/bodypart/consumed_limb
-	if(!length(limbs_to_consume))
-		H.losebreath++
-		return
-	if(H.get_num_supporting_limbs(FALSE)) // Сначала расходуется нижняя опора, включая опорный хвост, затем руки.
-		limbs_to_consume -= list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM)
-	consumed_limb = H.get_bodypart(pick(limbs_to_consume))
-	consumed_limb.drop_limb(voluntary = TRUE)
-	to_chat(H, span_userdanger("Ваш[HAS_TRAIT(H, TRAIT_NAGA_ANATOMY) && consumed_limb.body_zone == BODY_ZONE_L_LEG ? " опорный хвост втягивается" : "а [consumed_limb.ru_name] втягивается"] в тело, не в силах сохранять форму!"))
-	// Импланты и застрявшие предметы не должны исчезать вместе с втянутой конечностью.
-	if(!QDELETED(consumed_limb))
-		var/turf/limb_turf = get_turf(consumed_limb)
-		var/list/spilled_contents = consumed_limb.contents.Copy()
-		if(limb_turf)
-			for(var/obj/item/spilled in spilled_contents)
-				spilled.forceMove(limb_turf)
-				spilled.randomize_pixel_position(H)
-			if(length(spilled_contents))
-				H.visible_message(span_warning("Импланты и предметы вываливаются из втянувшейся конечности!"), span_warning("Импланты и предметы вываливаются из вашей втянувшейся конечности!"))
-		qdel(consumed_limb)
-	H.blood_volume = min(BLOOD_VOLUME_MAXIMUM, H.blood_volume + 20)
+#define JELLY_LIMB_MASS 20
+
+/datum/species/jelly/proc/consume_limb(mob/living/carbon/human/body)
+	if(!is_active_on(body) || body.stat == DEAD)
+		return FALSE
+	var/list/candidates = list()
+	var/found_support = FALSE
+	for(var/id in body.limb_slots)
+		var/datum/limb_slot/place = body.limb_slots[id]
+		if(!place.support && (found_support || !place.hand_index))
+			continue
+		var/obj/item/bodypart/part = body.limbs_by_id[id]
+		if(QDELETED(part) || part.owner != body || part.detaching || part.is_pseudopart || body.has_brain_in_bodypart(id))
+			continue
+		// Одна опора может обслуживать несколько зон. В физическом индексе она встречается один раз.
+		if(place.support && !found_support)
+			found_support = TRUE
+			candidates.Cut()
+		candidates += part
+	if(!length(candidates))
+		body.losebreath++
+		return FALSE
+	var/obj/item/bodypart/limb = pick(candidates)
+	var/atom/fallback = body.drop_location()
+	var/turf/floor = get_turf(fallback)
+	if(!floor || !limb.drop_limb(voluntary = TRUE))
+		return FALSE
+	if(!is_active_on(body) || body.stat == DEAD || QDELETED(limb) || limb.owner || limb.loc != fallback)
+		return FALSE
+	var/spilled = FALSE
+	for(var/obj/item/item in limb.contents.Copy())
+		if(QDELETED(item) || item.loc != limb)
+			continue
+		item.forceMove(floor)
+		if(!is_active_on(body) || body.stat == DEAD || QDELETED(limb) || limb.owner || limb.loc != fallback)
+			return FALSE
+		if(!QDELETED(item) && item.loc == floor)
+			spilled = TRUE
+			item.randomize_pixel_position(body)
+	// При отказе перемещения не удаляем часть вместе с содержимым.
+	if(length(limb.contents))
+		return FALSE
+	var/limb_name = limb.ru_name || limb.name
+	qdel(limb)
+	if(!is_active_on(body) || body.stat == DEAD || !QDELETED(limb))
+		return FALSE
+	body.blood_volume = min(BLOOD_VOLUME_MAXIMUM, body.blood_volume + JELLY_LIMB_MASS)
+	to_chat(body, span_userdanger("Вы теряете форму! Ваше тело втягивает конечность ([limb_name])."))
+	if(spilled)
+		body.visible_message(span_warning("Из втянувшейся конечности [body] выпадают предметы!"), span_warning("Из вашей втянувшейся конечности выпадают предметы!"))
+	return TRUE
+
+#undef JELLY_LIMB_MASS
 
 ////////////////////////////////////////////////////////SLIMEPEOPLE///////////////////////////////////////////////////////////////////
-
-//Slime people are able to split like slimes, retaining a single mind that can swap between bodies at will, even after death.
 
 /datum/species/jelly/slime
 	name = "Xenobiological Slime Entity"
@@ -220,64 +250,176 @@
 	hair_color = "mutcolor"
 	hair_alpha = 150
 	ignored_by = list(/mob/living/simple_animal/slime)
+	species_signals = list(COMSIG_CARBON_CLONE_MIND_RESTORED = PROC_REF(on_clone_restored))
 	var/datum/action/innate/split_body/slime_split
-	var/list/mob/living/carbon/bodies
 	var/datum/action/innate/swap_body/swap_body
+	var/datum/slime_body_group/body_group
+	// Запись сканера может пережить тело, но не должна удерживать другие тела от удаления.
+	var/datum/weakref/recorded_group
 
-/datum/species/jelly/slime/on_species_loss(mob/living/carbon/C)
-	if(slime_split)
-		slime_split.Remove(C)
-	if(swap_body)
-		swap_body.Remove(C)
-	bodies -= C // This means that the other bodies maintain a link
-	// so if someone mindswapped into them, they'd still be shared.
-	bodies = null
-	C.blood_volume = min(C.blood_volume, (BLOOD_VOLUME_NORMAL*C.blood_ratio))
-	..()
+/datum/species/jelly/slime/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	if(body_group && !C.dna?.delete_species)
+		recorded_group = WEAKREF(body_group)
+	leave_group(C)
+	QDEL_NULL(slime_split)
+	QDEL_NULL(swap_body)
+	C.blood_volume = min(C.blood_volume, BLOOD_VOLUME_NORMAL * C.blood_ratio)
+	return ..()
 
-/datum/species/jelly/slime/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	if(ishuman(C))
-		slime_split = new
-		slime_split.Grant(C)
-		swap_body = new
-		swap_body.Grant(C)
+/datum/species/jelly/slime/Destroy(force)
+	if(body_group)
+		for(var/mob/member as anything in body_group.bodies)
+			if(body_group.bodies[member] == src)
+				leave_group(member)
+				break
+	recorded_group = null
+	QDEL_NULL(slime_split)
+	QDEL_NULL(swap_body)
+	return ..()
 
-		if(!bodies || !bodies.len)
-			bodies = list(C)
-		else
-			bodies |= C
+/datum/species/jelly/slime/proc/leave_group(mob/body)
+	var/datum/slime_body_group/previous = body_group
+	body_group = null
+	if(QDELETED(previous) || previous.bodies[body] != src)
+		return
+	previous.bodies -= body
+	if(!length(previous.bodies))
+		qdel(previous)
+	else
+		previous.ui_update()
+
+/datum/species/jelly/slime/proc/join_group(mob/living/carbon/human/body, datum/slime_body_group/destination)
+	if(!is_active_on(body) || QDELETED(destination) || body_group == destination || length(body_group?.bodies) > 1 || !destination.accepts_mind(body.mind))
+		return FALSE
+	leave_group(body)
+	if(length(destination.bodies) && !destination.controller && body.mind)
+		destination.controller = WEAKREF(body.mind)
+	body_group = destination
+	body_group.bodies[body] = src
+	body_group.ui_update()
+	return TRUE
+
+/datum/species/jelly/slime/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
+	if(!ishuman(C) || !is_active_on(C) || body_group)
+		return
+	recorded_group = null
+	join_group(C, new /datum/slime_body_group)
+	slime_split = new(src)
+	slime_split.Grant(C)
+	if(!is_active_on(C))
+		return
+	swap_body = new(src)
+	swap_body.Grant(C)
+
+// Сама по себе копия ДНК (например, заготовка для выращивания конечности) не даёт доступа к группе.
+/datum/species/jelly/slime/proc/on_clone_restored(mob/living/carbon/human/body, datum/mind/person, datum/species/jelly/slime/record)
+	SIGNAL_HANDLER
+	if(!istype(record) || QDELETED(record) || !is_active_on(body) || QDELETED(person) || body.mind != person || person.current != body)
+		return
+	var/datum/slime_body_group/original = record.body_group || record.recorded_group?.resolve()
+	if(!QDELETED(original) && original.accepts_mind(person))
+		join_group(body, original)
 
 /datum/species/jelly/slime/spec_death(gibbed, mob/living/carbon/human/H)
-	if(slime_split)
-		if(!H.mind || !H.mind.active)
-			return
-
-		var/list/available_bodies = (bodies - H)
-		for(var/mob/living/L in available_bodies)
-			if(!swap_body.can_swap(L))
-				available_bodies -= L
-
-		if(!LAZYLEN(available_bodies))
-			return
-
-		swap_body.swap_to_dupe(H.mind, pick(available_bodies))
-
-//If you're cloned you get your body pool back
-/datum/species/jelly/slime/copy_properties_from(datum/species/jelly/slime/old_species)
-	bodies = old_species.bodies
+	if(H.stat != DEAD || !H.mind?.active || H.mind.current != H || QDELETED(body_group) || !body_group.accepts_mind(H.mind))
+		return
+	var/list/available = list()
+	for(var/mob/living/carbon/human/body as anything in body_group.bodies)
+		if(body_group.can_receive(body))
+			available += body
+	if(length(available))
+		body_group.move_mind(H, pick(available))
 
 /datum/species/jelly/slime/spec_life(mob/living/carbon/human/H)
 	if((HAS_TRAIT(H, TRAIT_NOMARROW)))
 		return
 	if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
 		if(prob(5))
-			to_chat(H, "<span class='notice'>You feel very bloated!</span>")
+			to_chat(H, span_notice("Вас распирает от избытка желе!"))
 	else if(H.nutrition >= NUTRITION_LEVEL_WELL_FED)
 		H.adjust_integration_blood(3)
 		H.adjust_nutrition(-2.5)
+		if(!is_active_on(H) || H.stat == DEAD)
+			return FALSE
 
-	..()
+	return ..()
+
+// Интерфейс принадлежит группе. При переносе разума SStgui меняет только пользователя окна.
+/datum/slime_body_group
+	// Тело → конкретный экземпляр формы, с которым оно вошло в группу.
+	var/list/bodies = list()
+	var/transferring = FALSE
+	// Первое подтверждённое объединение закрепляет группу за одной личностью.
+	var/datum/weakref/controller
+
+/datum/slime_body_group/Destroy(force)
+	controller = null
+	bodies = null
+	return ..()
+
+/datum/slime_body_group/proc/accepts_mind(datum/mind/person)
+	return !controller || (!QDELETED(person) && controller.resolve() == person)
+
+/datum/slime_body_group/proc/contains_body(mob/living/carbon/human/body)
+	if(QDELETED(src) || !istype(body) || QDELETED(body))
+		return FALSE
+	var/datum/species/jelly/slime/form = bodies[body]
+	return form?.is_active_on(body) && form.body_group == src && !QDELETED(form.swap_body) && form.swap_body.owner == body && form.swap_body.target == form
+
+/datum/slime_body_group/proc/can_receive(mob/living/carbon/human/body)
+	return contains_body(body) && body.stat == CONSCIOUS && !body.mob_transforming && !body.mind && !body.key && !body.client
+
+/datum/slime_body_group/proc/can_transfer(mob/living/carbon/human/source, mob/living/carbon/human/destination, datum/mind/person, datum/species/jelly/slime/origin, datum/species/jelly/slime/other, datum/slime_body_group/receiving, splitting)
+	if(!contains_body(source) || bodies[source] != origin || QDELETED(person) || !accepts_mind(person) || !person.active || source.mind != person || person.current != source)
+		return FALSE
+	if(QDELETED(receiving) || !receiving.can_receive(destination) || receiving.bodies[destination] != other)
+		return FALSE
+	if(!splitting)
+		return receiving == src && (!source.mob_transforming || source.stat == DEAD)
+	return receiving != src && !receiving.controller && length(receiving.bodies) == 1 && source.stat == CONSCIOUS && source.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT \
+		&& !QDELETED(origin.slime_split) && origin.slime_split.owner == source && origin.slime_split.target == origin && origin.slime_split.prepared_body == destination
+
+#define SLIME_SPLIT_REMAINING_MASS 0.45
+
+/datum/slime_body_group/proc/move_mind(mob/living/carbon/human/source, mob/living/carbon/human/destination)
+	if(transferring || !contains_body(source) || !istype(destination) || QDELETED(destination))
+		return FALSE
+	var/datum/mind/person = source.mind
+	var/datum/species/jelly/slime/origin = bodies[source]
+	var/datum/species/jelly/slime/other = destination.dna?.species
+	if(!istype(other))
+		return FALSE
+	var/datum/slime_body_group/receiving = other.body_group
+	var/splitting = origin.slime_split?.prepared_body == destination
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_transfer), source, destination, person, origin, other, receiving, splitting)
+	if(!validate.Invoke())
+		return FALSE
+	transferring = TRUE
+	var/accepted = person.try_transfer_from(source, destination, validate = validate)
+	transferring = FALSE
+	if(!accepted)
+		return FALSE
+	// Сигналы уже состоявшегося перехода могут удалить прежнее тело или сменить одну из форм.
+	if(!contains_body(source) || bodies[source] != origin || source.mind || source.key || source.client || QDELETED(receiving) || !receiving.contains_body(destination) || receiving.bodies[destination] != other)
+		return TRUE
+	if(splitting)
+		if(!other.join_group(destination, src))
+			return TRUE
+		source.blood_volume *= SLIME_SPLIT_REMAINING_MASS
+	source.transfer_trait_datums(destination)
+	if(!contains_body(destination) || destination.mind != person || QDELETED(person) || person.current != destination)
+		return TRUE
+	if(splitting)
+		destination.visible_message(span_warning("От [source] отделяется новое тело!"), span_notice("Голова на миг кружится, и вот вы стоите рядом с собой!"))
+	else
+		if(!QDELETED(source) && source.stat == CONSCIOUS)
+			source.visible_message(span_notice("[source] замирает и смотрит в пустоту."))
+		destination.visible_message(span_notice("[destination] моргает и оглядывается."), span_notice("Вы переместились в другое тело."))
+	ui_update()
+	return TRUE
+
+#undef SLIME_SPLIT_REMAINING_MASS
 
 /datum/action/innate/split_body
 	name = "Split Body"
@@ -285,79 +427,81 @@
 	button_icon_state = "slimesplit"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
+	var/mob/living/carbon/human/prepared_body
+
+/datum/action/innate/split_body/Destroy()
+	prepared_body = null
+	return ..()
 
 /datum/action/innate/split_body/IsAvailable(silent = FALSE)
-	if(..())
-		var/mob/living/carbon/human/H = owner
-		if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
-			return TRUE
+	var/mob/living/carbon/human/body = owner
+	return ..() && istype(body) && !body.mob_transforming && body.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT
+
+/datum/action/innate/split_body/proc/can_continue(mob/living/carbon/human/body, datum/dna/original_dna, datum/mind/person, client/player, original_key)
+	var/datum/species/jelly/slime/form = target
+	if(QDELETED(src) || !istype(form) || !form.is_active_on(body) || owner != body || form.slime_split != src || !form.body_group?.contains_body(body))
 		return FALSE
+	return form.body_group.accepts_mind(person) && body.stat == CONSCIOUS && body.dna == original_dna && body.mind == person && body.client == player && body.key == original_key && (!person || (!QDELETED(person) && person.current == body))
 
 /datum/action/innate/split_body/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(!isslimeperson(H))
-		return
-	CHECK_DNA_AND_SPECIES(H)
-	H.visible_message("<span class='notice'>[owner] gains a look of \
-		concentration while standing perfectly still.</span>",
-		"<span class='notice'>You focus intently on moving your body while \
-		standing perfectly still...</span>")
-
-	H.mob_transforming = TRUE
-
-	if(do_after(owner, 6 SECONDS, owner))
-		if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
-			make_dupe()
+	var/mob/living/carbon/human/body = owner
+	if(!IsAvailable() || QDELETED(body))
+		return FALSE
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_continue), body, body.dna, body.mind, body.client, body.key)
+	if(!validate.Invoke())
+		return FALSE
+	body.visible_message(span_notice("[body] сосредоточенно замирает."), span_notice("Вы сосредотачиваетесь на делении и стараетесь не двигаться…"))
+	body.mob_transforming = TRUE
+	var/completed = do_after(body, 6 SECONDS, target = body, extra_checks = validate)
+	if(QDELETED(body))
+		return FALSE
+	if(!QDELETED(src) && validate.Invoke())
+		if(!completed)
+			to_chat(body, span_warning("Вам не удалось сохранить неподвижность!"))
+		else if(body.blood_volume < BLOOD_VOLUME_SLIME_SPLIT)
+			to_chat(body, span_warning("Для деления не хватает массы!"))
 		else
-			to_chat(H, "<span class='warning'>...but there is not enough of you to go around! You must attain more mass to split!</span>")
-	else
-		to_chat(H, "<span class='warning'>...but fail to stand perfectly still!</span>")
+			. = make_dupe()
+	if(!QDELETED(body))
+		body.mob_transforming = FALSE
 
-	H.mob_transforming = FALSE
-
-/datum/action/innate/split_body/proc/make_dupe()
-	var/mob/living/carbon/human/H = owner
-	CHECK_DNA_AND_SPECIES(H)
-
-	var/mob/living/carbon/human/spare = new /mob/living/carbon/human(H.loc)
-
+/datum/action/innate/split_body/proc/prepare_copy(mob/living/carbon/human/body, mob/living/carbon/human/spare, datum/callback/validate)
+	if(QDELETED(spare) || spare.mind || spare.key || spare.client || !validate.Invoke() || !body.dna.transfer_identity(spare, transfer_SE = TRUE))
+		return FALSE
+	if(QDELETED(spare) || spare.mind || spare.key || spare.client || !validate.Invoke() || !istype(spare.dna?.species, /datum/species/jelly/slime))
+		return FALSE
+	var/datum/species/jelly/slime/copy = spare.dna.species
 	spare.underwear = "Nude"
 	spare.undershirt = "Nude"
 	spare.socks = "Nude"
-	H.dna.transfer_identity(spare, transfer_SE=1)
-	spare.dna.features["mcolor"] = pick("FFFFFF","7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F")
+	spare.dna.features["mcolor"] = pick("FFFFFF", "7F7F7F", "7FFF7F", "7F7FFF", "FF7F7F", "7FFFFF", "FF7FFF", "FFFF7F")
 	spare.real_name = spare.dna.real_name
-	spare.name = spare.dna.real_name
-	spare.updateappearance(mutcolor_update=1)
+	spare.name = spare.real_name
+	spare.updateappearance(mutcolor_update = TRUE)
+	if(!copy.is_active_on(spare) || !copy.body_group?.can_receive(spare))
+		return FALSE
 	spare.domutcheck()
-	spare.Move(get_step(H.loc, pick(NORTH,SOUTH,EAST,WEST)))
+	if(!copy.is_active_on(spare) || !copy.body_group?.can_receive(spare) || !validate.Invoke())
+		return FALSE
+	spare.Move(get_step(body.loc, pick(GLOB.cardinals)))
+	return copy.is_active_on(spare) && copy.body_group?.can_receive(spare) && validate.Invoke()
 
-	H.blood_volume *= 0.45
-	H.mob_transforming = 0
-
-	var/datum/species/jelly/slime/origin_datum = H.dna.species
-	origin_datum.bodies |= spare
-
-	var/datum/species/jelly/slime/spare_datum = spare.dna.species
-	spare_datum.bodies = origin_datum.bodies
-
-	H.transfer_trait_datums(spare)
-	H.mind.transfer_to(spare)
-	spare.visible_message("<span class='warning'>[H] distorts as a new body \
-		\"steps out\" of [H.ru_na()].</span>",
-		"<span class='notice'>...and after a moment of disorentation, \
-		you're besides yourself!</span>")
-	if(H != spare && isslimeperson(spare) && isslimeperson(H))
-		// transfer the swap-body ui if it's open
-		var/datum/action/innate/swap_body/this_swap = origin_datum.swap_body
-		var/datum/action/innate/swap_body/other_swap = spare_datum.swap_body
-		var/datum/tgui/ui = SStgui.get_open_ui(H, this_swap, "main") || SStgui.get_open_ui(spare, this_swap, "main")
-		if(ui)
-			SStgui.on_close(ui) // basically removes it from lists is all this proc does.
-			ui.user = spare
-			ui.src_object = other_swap
-			SStgui.on_open(ui) // stick it back on the lists
-			ui.process(force = TRUE)
+/datum/action/innate/split_body/proc/make_dupe()
+	var/mob/living/carbon/human/body = owner
+	var/datum/species/jelly/slime/form = target
+	if(prepared_body || !istype(body) || QDELETED(body) || !body.mind?.active || body.blood_volume < BLOOD_VOLUME_SLIME_SPLIT)
+		return FALSE
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_continue), body, body.dna, body.mind, body.client, body.key)
+	if(!validate.Invoke())
+		return FALSE
+	var/mob/living/carbon/human/spare = new(body.loc)
+	prepared_body = spare
+	if(prepare_copy(body, spare, validate))
+		. = form.body_group.move_mind(body, spare)
+	prepared_body = null
+	// Временное тело может уже принадлежать другому игроку.
+	if(!. && !QDELETED(spare) && !spare.mind && !spare.key && !spare.client)
+		qdel(spare)
 
 /datum/action/innate/swap_body
 	name = "Swap Body"
@@ -367,164 +511,81 @@
 	background_icon_state = "bg_alien"
 
 /datum/action/innate/swap_body/Activate()
-	if(!isslimeperson(owner))
-		to_chat(owner, "<span class='warning'>You are not a slimeperson.</span>")
-		Remove(owner)
-	else
-		ui_interact(owner)
+	var/datum/species/jelly/slime/form = target
+	if(istype(form) && form.swap_body == src && form.is_active_on(owner))
+		form.body_group?.ui_interact(owner)
 
-/datum/action/innate/swap_body/ui_host(mob/user)
-	return owner
+/datum/slime_body_group/ui_host(mob/user)
+	if(contains_body(user) && user.mind?.active && user.mind.current == user && accepts_mind(user.mind))
+		return user
 
-/datum/action/innate/swap_body/ui_interact(mob/user, datum/tgui/ui)
+/datum/slime_body_group/ui_interact(mob/user, datum/tgui/ui)
+	if(!ui_host(user))
+		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "SlimeBodySwapper", name)
+		var/datum/species/jelly/slime/form = bodies[user]
+		ui = new(user, src, "SlimeBodySwapper", form.swap_body.name)
 		ui.open()
 
-/datum/action/innate/swap_body/ui_data(mob/user)
-	var/mob/living/carbon/human/H = owner
-	if(!isslimeperson(H))
+/datum/slime_body_group/ui_data(mob/user)
+	var/list/entries = list()
+	. = list("bodies" = entries)
+	if(!ui_host(user))
 		return
-
-	var/datum/species/jelly/slime/SS = H.dna.species
-
-	var/list/data = list()
-	data["bodies"] = list()
-	for(var/b in SS.bodies)
-		var/mob/living/carbon/human/body = b
-		if(!body || QDELETED(body) || !isslimeperson(body))
-			SS.bodies -= b
+	var/mob/living/carbon/human/current = user
+	for(var/mob/living/carbon/human/body as anything in bodies)
+		if(!contains_body(body))
 			continue
-
-		var/list/L = list()
-		// HTML colors need a # prefix
-		L["htmlcolor"] = "#[body.dna.features["mcolor"]]"
-		L["area"] = get_area_name(body, TRUE)
-		var/stat = "error"
+		var/status = "error"
 		switch(body.stat)
 			if(CONSCIOUS)
-				stat = "Conscious"
+				status = "Conscious"
 			if(UNCONSCIOUS)
-				stat = "Unconscious"
+				status = "Unconscious"
 			if(SOFT_CRIT)
-				stat = "Barely Conscious"
+				status = "Barely Conscious"
 			if(DEAD)
-				stat = "Dead"
-		var/occupied
-		if(body == H)
+				status = "Dead"
+		var/occupied = "available"
+		if(body == user)
 			occupied = "owner"
-		else if(body.mind && body.mind.active)
+		else if(body.mind || body.key || body.client)
 			occupied = "stranger"
-		else
-			occupied = "available"
+		entries += list(list(
+			"htmlcolor" = "#[body.dna.features["mcolor"]]",
+			"area" = get_area_name(body, TRUE),
+			"status" = status,
+			"exoticblood" = body.blood_volume,
+			"name" = body.name,
+			"ref" = REF(body),
+			"occupied" = occupied,
+			"swappable" = !transferring && !current.mob_transforming && can_receive(body),
+		))
 
-		L["status"] = stat
-		L["exoticblood"] = body.blood_volume
-		L["name"] = body.name
-		L["ref"] = "[REF(body)]"
-		L["occupied"] = occupied
-		var/button_state
-		if(occupied == "owner")
-			button_state = "selected"
-		else if(occupied == "stranger")
-			button_state = "danger"
-		else if(can_swap(body))
-			button_state = null
-		else
-			button_state = "disabled"
-
-		L["swap_button_state"] = button_state
-		L["swappable"] = (occupied == "available") && can_swap(body)
-
-		data["bodies"] += list(L)
-
-	return data
-
-/datum/action/innate/swap_body/ui_act(action, params)
+/datum/slime_body_group/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
-		return
-	var/mob/living/carbon/human/H = owner
-	if(!isslimeperson(owner))
-		return
-	if(!H.mind || !H.mind.active)
-		return
-	switch(action)
-		if("swap")
-			var/datum/species/jelly/slime/SS = H.dna.species
-			var/mob/living/carbon/human/selected = locate(params["ref"]) in SS.bodies
-			if(!can_swap(selected))
-				return
-			swap_to_dupe(H.mind, selected)
-
-/datum/action/innate/swap_body/proc/can_swap(mob/living/carbon/human/dupe)
-	var/mob/living/carbon/human/H = owner
-	if(!isslimeperson(H))
+		return TRUE
+	if(action != "swap" || !islist(params) || !istext(params["ref"]) || QDELETED(ui) || ui.src_object != src || ui.user != usr || !ui_host(usr))
 		return FALSE
-	var/datum/species/jelly/slime/SS = H.dna.species
-
-	if(QDELETED(dupe)) 					//Is there a body?
-		SS.bodies -= dupe
+	var/mob/living/carbon/human/body = ui.user
+	if(body.mob_transforming || body.stat == DEAD)
 		return FALSE
-
-	if(!isslimeperson(dupe)) 			//Is it a slimeperson?
-		SS.bodies -= dupe
-		return FALSE
-
-	if(dupe.stat == DEAD) 				//Is it alive?
-		return FALSE
-
-	if(dupe.stat != CONSCIOUS) 			//Is it awake?
-		return FALSE
-
-	if(dupe.mind && dupe.mind.active) 	//Is it unoccupied?
-		return FALSE
-
-	if(!(dupe in SS.bodies))			//Do we actually own it?
-		return FALSE
-
-	return TRUE
-
-/datum/action/innate/swap_body/proc/swap_to_dupe(datum/mind/M, mob/living/carbon/human/dupe)
-	if(!can_swap(dupe)) //sanity check
-		return
-	var/mob/living/carbon/human/old = M.current
-	if(M.current.stat == CONSCIOUS)
-		M.current.visible_message("<span class='notice'>[M.current] \
-			stops moving and starts staring vacantly into space.</span>",
-			"<span class='notice'>You stop moving this body...</span>")
-	else
-		to_chat(M.current, "<span class='notice'>You abandon this body...</span>")
-	M.current.transfer_trait_datums(dupe)
-	M.transfer_to(dupe)
-	dupe.visible_message("<span class='notice'>[dupe] blinks and looks \
-		around.</span>",
-		"<span class='notice'>...and move this one instead.</span>")
-	if(old != M.current && dupe == M.current && isslimeperson(dupe))
-		var/datum/species/jelly/slime/other_spec = dupe.dna.species
-		var/datum/action/innate/swap_body/other_swap = other_spec.swap_body
-		// theoretically the transfer_to proc is supposed to transfer the ui from the mob.
-		// so I try to get the UI from one of the two mobs and schlump it over to the new action button
-		var/datum/tgui/ui = SStgui.get_open_ui(old, src, "main") || SStgui.get_open_ui(dupe, src, "main")
-		if(ui)
-			// transfer the UI over. This code is slightly hacky but it fixes the problem
-			// I'd use SStgui.on_transfer but that doesn't let you transfer the src_object as well s
-			SStgui.on_close(ui) // basically removes it from lists is all this proc does.
-			ui.user = dupe
-			ui.src_object = other_swap
-			SStgui.on_open(ui) // stick it back on the lists
-			ui.process(force = TRUE)
+	// Сравниваем только ссылки участников группы. Имена всех копий могут совпадать.
+	for(var/mob/living/carbon/human/selected as anything in bodies)
+		if(REF(selected) == params["ref"])
+			return move_mind(body, selected)
+	return FALSE
 
 ////////////////////////////////////////////////////////Round Start Slimes///////////////////////////////////////////////////////////////////
 
 /datum/species/jelly/roundstartslime
 	name = "Slimepeople"
 	id = SPECIES_SLIME_HYBRID
+	species_signals = list(COMSIG_CARBON_REMOVE_LIMB = PROC_REF(on_limb_loss))
 	limbs_id = SPECIES_SLIME
 	default_color = "00FFFF"
 	species_traits = list(MUTCOLORS,EYECOLOR,HAIR,FACEHAIR,HORNCOLOR,WINGCOLOR,HAS_FLESH)
-	mutant_heart = null
-	mutanteyes = /obj/item/organ/eyes/roundstartslime
 	//mutant_bodyparts наследуется от /datum/species/jelly - список там ровно тот же.
 	//Дублировать его здесь нельзя: именно расхождение этих двух списков и стирало
 	//маркинги при смене подвида зелёным экстрактом.
@@ -537,388 +598,503 @@
 	balance_point_values = TRUE
 	allowed_limb_ids = list(SPECIES_SLIME,SPECIES_STARGAZER,SPECIES_SLIME_LUMI)
 
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/roundstartslime),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+		),
+	)
+/datum/species/jelly/roundstartslime/proc/on_limb_loss(mob/living/carbon/body, obj/item/bodypart/part, special, dismembered, id, voluntary)
+	SIGNAL_HANDLER
+	if(special || voluntary || !is_active_on(body) || QDELETED(part) || part.owner != body || part.body_zone == BODY_ZONE_CHEST)
+		return
+	to_chat(body, span_warning("Ваша [part.ru_name || part.name] разлетается с тошнотворным хлюпаньем!"))
+	playsound(body, 'sound/effects/blobattack.ogg', 60, TRUE)
+	body.blood_volume = max(0, body.blood_volume - 60)
+
 ///////////////////////////////////LUMINESCENTS//////////////////////////////////////////
 
-//Luminescents are able to consume and use slime extracts, without them decaying.
+/datum/component/organ_socket/slime_extract
+	supported_item_type = /obj/item/slime_extract
+
+/datum/component/organ_socket/slime_extract/accepts(obj/item/slime_extract/candidate)
+	return ..() && candidate.Uses > 0
+
+#define LUMINESCENT_GLOW_DURATION (1 MINUTES)
+#define LUMINESCENT_ARMOR_BONUS 25
+#define LUMINESCENT_MITIGATION_BONUS 30
 
 /datum/species/jelly/luminescent
 	name = "Luminescent Slime Entity"
 	id = SPECIES_SLIME_LUMI
 	say_mod = "says"
+	organ_layout = list(
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/organ(/obj/item/organ/brain/slime),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/slime),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/slime),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/slime),
+			ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/jelly),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/jelly),
+			ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/jelly),
+			ORGAN_SLOT_SLIME_EXTRACT = new /datum/organ_socket/item/slime_extract,
+		),
+	)
+	species_signals = list(COMSIG_CARBON_SOCKET_CHANGED = PROC_REF(on_extract_changed))
 	var/glow_intensity = LUMINESCENT_DEFAULT_GLOW
-	var/obj/effect/dummy/luminescent_glow/glow
-	var/obj/item/slime_extract/current_extract
 	var/datum/action/innate/integrate_extract/integrate_extract
 	var/datum/action/innate/use_extract/extract_minor
 	var/datum/action/innate/use_extract/major/extract_major
 	var/extract_cooldown = 0
+	var/datum/callback/extract_check
+	var/glow_timer
+	var/armor_timer
+	var/datum/weakref/hardened_body
 
 /datum/species/jelly/luminescent/Destroy(force)
-	current_extract = null
-	QDEL_NULL(glow)
+	remove_luminescent_actions()
+	return ..()
+
+/datum/species/jelly/luminescent/proc/remove_luminescent_actions()
+	extract_check = null
+	extract_cooldown = 0
+	if(glow_timer)
+		deltimer(glow_timer)
+		glow_timer = null
+	glow_intensity = LUMINESCENT_DEFAULT_GLOW
+	if(armor_timer)
+		deltimer(armor_timer)
+	reset_armor()
 	QDEL_NULL(extract_major)
 	QDEL_NULL(integrate_extract)
 	QDEL_NULL(extract_minor)
+
+/datum/species/jelly/luminescent/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	remove_luminescent_actions()
 	return ..()
 
-/datum/species/jelly/luminescent/on_species_loss(mob/living/carbon/C)
-	..()
-	if(current_extract)
-		current_extract.forceMove(C.drop_location())
-		current_extract = null
-	qdel(glow)
-	if(integrate_extract)
-		integrate_extract.Remove(C)
-	if(extract_minor)
-		extract_minor.Remove(C)
-	if(extract_major)
-		extract_major.Remove(C)
-
-/datum/species/jelly/luminescent/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	glow = new(C)
+/datum/species/jelly/luminescent/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
+	if(!is_active_on(C) || !ishuman(C) || !QDELETED(integrate_extract))
+		return
 	update_glow(C)
+	if(!is_active_on(C))
+		return
 	integrate_extract = new(src)
 	integrate_extract.Grant(C)
+	if(!is_active_on(C))
+		return
 	extract_minor = new(src)
 	extract_minor.Grant(C)
+	if(!is_active_on(C))
+		return
 	extract_major = new(src)
 	extract_major.Grant(C)
+	update_slime_actions(C)
 
-/datum/species/jelly/luminescent/proc/update_slime_actions()
-	integrate_extract.update_name()
-	integrate_extract.UpdateButtons()
-	extract_minor.UpdateButtons()
-	extract_major.UpdateButtons()
-
-/datum/species/jelly/luminescent/proc/update_glow(mob/living/carbon/C, intensity)
-	if(intensity)
-		glow_intensity = intensity
-	glow.set_light(glow_intensity, glow_intensity, C.dna.features["mcolor"])
-
-/obj/effect/dummy/luminescent_glow
-	name = "luminescent glow"
-	desc = "Tell a coder if you're seeing this."
-	icon_state = "nothing"
-	light_color = "#FFFFFF"
-	light_range = LUMINESCENT_DEFAULT_GLOW
-
-/obj/effect/dummy/luminescent_glow/Initialize(mapload)
+/datum/species/jelly/luminescent/on_energized_jelly(mob/living/carbon/body, datum/reagent/chem)
 	. = ..()
-	if(!isliving(loc))
-		return INITIALIZE_HINT_QDEL
+	if((. & COMPONENT_JELLY_ABSORBED) && is_active_on(body))
+		extract_cooldown = max(0, extract_cooldown - 2 SECONDS)
+
+/datum/species/jelly/luminescent/proc/on_extract_changed(mob/living/carbon/body, slot, obj/item/previous, obj/item/current)
+	SIGNAL_HANDLER
+	if(slot != ORGAN_SLOT_SLIME_EXTRACT || !is_active_on(body))
+		return
+	extract_check = null
+	update_slime_actions(body)
+
+/datum/species/jelly/luminescent/proc/update_slime_actions(mob/living/carbon/body)
+	if(!is_active_on(body) || QDELETED(integrate_extract))
+		return
+	integrate_extract.update_name(body.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT))
+	integrate_extract.UpdateButtons()
+	extract_minor?.UpdateButtons()
+	extract_major?.UpdateButtons()
+
+/datum/species/jelly/luminescent/proc/update_glow(mob/living/carbon/body)
+	if(is_active_on(body))
+		set_species_glow(body, glow_intensity, glow_intensity, body.dna.features["mcolor"])
+
+/datum/species/jelly/luminescent/proc/boost_glow(mob/living/carbon/body)
+	if(!is_active_on(body) || glow_timer || QDELETED(glow))
+		return FALSE
+	glow_intensity = 5
+	update_glow(body)
+	if(!is_active_on(body) || QDELETED(glow))
+		glow_intensity = LUMINESCENT_DEFAULT_GLOW
+		return FALSE
+	glow_timer = addtimer(CALLBACK(src, PROC_REF(reset_glow), WEAKREF(body)), LUMINESCENT_GLOW_DURATION, TIMER_STOPPABLE)
+	return LUMINESCENT_GLOW_DURATION
+
+/datum/species/jelly/luminescent/proc/reset_glow(datum/weakref/owner_ref)
+	glow_timer = null
+	glow_intensity = LUMINESCENT_DEFAULT_GLOW
+	update_glow(owner_ref.resolve())
+
+// Временная защита относится к форме. После извлечения или удаления экстракта её срок сохраняется.
+/datum/species/jelly/luminescent/proc/harden(mob/living/carbon/body)
+	if(!is_active_on(body) || armor > 0 || hardened_body)
+		return FALSE
+	hardened_body = WEAKREF(body)
+	armor += LUMINESCENT_ARMOR_BONUS
+	body.brc_mitigation += LUMINESCENT_MITIGATION_BONUS
+	armor_timer = addtimer(CALLBACK(src, PROC_REF(reset_armor)), 2 MINUTES, TIMER_STOPPABLE)
+	return TRUE
+
+/datum/species/jelly/luminescent/proc/reset_armor()
+	armor_timer = null
+	if(!hardened_body)
+		return
+	var/mob/living/carbon/body = hardened_body.resolve()
+	hardened_body = null
+	armor -= LUMINESCENT_ARMOR_BONUS
+	if(body)
+		body.brc_mitigation = max(0, body.brc_mitigation - LUMINESCENT_MITIGATION_BONUS)
+
+#undef LUMINESCENT_GLOW_DURATION
+#undef LUMINESCENT_ARMOR_BONUS
+#undef LUMINESCENT_MITIGATION_BONUS
+
+/datum/species/jelly/luminescent/proc/can_use_extract(mob/living/carbon/human/body, obj/item/slime_extract/extract, datum/action/innate/use_extract/action, datum/mind/person, client/player, original_key)
+	if(!is_active_on(body) || body.stat != CONSCIOUS || QDELETED(action) || action.owner != body || action.target != src || (action != extract_minor && action != extract_major))
+		return FALSE
+	if(QDELETED(extract) || extract.loc != body || extract.Uses <= 0 || body.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT) != extract)
+		return FALSE
+	return body.mind == person && body.client == player && body.key == original_key && (!person || (!QDELETED(person) && person.current == body))
+
+/datum/species/jelly/luminescent/proc/activate_extract(mob/living/carbon/human/body, datum/action/innate/use_extract/action)
+	if(extract_check || world.time < extract_cooldown || !is_active_on(body))
+		return FALSE
+	var/obj/item/slime_extract/extract = body.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT)
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_use_extract), body, extract, action, body.mind, body.client, body.key)
+	if(!check.Invoke())
+		return FALSE
+	extract_check = check
+	extract_cooldown = world.time + 10 SECONDS
+	var/delay = extract.activate(body, src, action.activation_type)
+	if(extract_check != check)
+		return FALSE
+	extract_check = null
+	if(delay && check.Invoke())
+		extract_cooldown = world.time + delay
+	return TRUE
+
+/datum/species/jelly/luminescent/proc/wait_for_extract(mob/living/carbon/human/body, obj/item/slime_extract/extract, delay)
+	var/datum/callback/check = extract_check
+	if(!check || !check.Invoke() || body.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT) != extract)
+		return FALSE
+	var/datum/callback/pending = CALLBACK(src, PROC_REF(extract_pending), check)
+	return do_after(body, delay, target = body, extra_checks = pending) && pending.Invoke()
+
+/datum/species/jelly/luminescent/proc/extract_pending(datum/callback/check)
+	return extract_check == check && check.Invoke()
+
 
 /datum/action/innate/integrate_extract
 	name = "Integrate Extract"
-	desc = "Eat a slime extract to use its properties."
-	check_flags = AB_CHECK_CONSCIOUS
+	desc = "Встройте экстракт слайма из активной руки, чтобы использовать его свойства."
 	button_icon_state = "slimeconsume"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
-	var/datum/species/jelly/luminescent/species
+	check_flags = AB_CHECK_CONSCIOUS
 
-/datum/action/innate/integrate_extract/New(_species)
-	..()
-	species = _species
-
-/datum/action/innate/integrate_extract/proc/update_name()
-	if(!species || !species.current_extract)
-		name = "Integrate Extract"
-		desc = "Eat a slime extract to use its properties."
-	else
-		name = "Eject Extract"
-		desc = "Eject your current slime extract."
-
-/datum/action/innate/integrate_extract/UpdateButton(atom/movable/screen/movable/action_button/button, status_only, force)
-	if(!species || !species.current_extract)
-		button_icon_state = "slimeconsume"
-	else
-		button_icon_state = "slimeeject"
-	..()
+/datum/action/innate/integrate_extract/proc/update_name(obj/item/slime_extract/extract)
+	name = extract ? "Eject Extract" : initial(name)
+	desc = extract ? "Извлеките встроенный экстракт слайма." : initial(desc)
+	button_icon_state = extract ? "slimeeject" : initial(button_icon_state)
 
 /datum/action/innate/integrate_extract/ApplyIcon(atom/movable/screen/movable/action_button/current_button, force)
 	..(current_button, TRUE)
-	if(species && species.current_extract)
-		current_button.add_overlay(mutable_appearance(species.current_extract.icon, species.current_extract.icon_state))
+	var/mob/living/carbon/human/body = owner
+	var/obj/item/slime_extract/extract = body?.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT)
+	if(!QDELETED(extract))
+		current_button.add_overlay(mutable_appearance(extract.icon, extract.icon_state))
 
 /datum/action/innate/integrate_extract/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(!is_species(H, /datum/species/jelly/luminescent) || !species)
-		return
-	CHECK_DNA_AND_SPECIES(H)
-
-	if(species.current_extract)
-		var/obj/item/slime_extract/S = species.current_extract
-		if(!H.put_in_active_hand(S))
-			S.forceMove(H.drop_location())
-		species.current_extract = null
-		to_chat(H, "<span class='notice'>You eject [S].</span>")
-		species.update_slime_actions()
-	else
-		var/obj/item/I = H.get_active_held_item()
-		if(istype(I, /obj/item/slime_extract))
-			var/obj/item/slime_extract/S = I
-			if(!S.Uses)
-				to_chat(H, "<span class='warning'>[I] is spent! You cannot integrate it.</span>")
-				return
-			if(!H.temporarilyRemoveItemFromInventory(S))
-				return
-			S.forceMove(H)
-			species.current_extract = S
-			to_chat(H, "<span class='notice'>You consume [I], and you feel it pulse within you...</span>")
-			species.update_slime_actions()
-		else
-			to_chat(H, "<span class='warning'>You need to hold an unused slime extract in your active hand!</span>")
+	var/mob/living/carbon/human/body = owner
+	var/datum/species/jelly/luminescent/form = target
+	if(!IsAvailable() || !istype(body) || !istype(form) || !form.is_active_on(body) || form.integrate_extract != src)
+		return FALSE
+	var/datum/component/organ_socket/socket = body.get_organ_socket(ORGAN_SLOT_SLIME_EXTRACT)
+	if(QDELETED(socket))
+		return FALSE
+	if(socket.item)
+		var/obj/item/slime_extract/installed = socket.disconnect()
+		if(!installed?.is_unclaimed_in(body) || QDELETED(body))
+			return FALSE
+		if(!body.put_in_active_hand(installed) && installed.is_unclaimed_in(body))
+			installed.forceMove(body.drop_location())
+		to_chat(body, span_notice("Вы извлекаете [installed]."))
+		return TRUE
+	var/obj/item/slime_extract/extract = body.get_active_held_item()
+	if(!istype(extract) || extract.Uses <= 0)
+		to_chat(body, span_warning("Возьмите в активную руку экстракт слайма с оставшимися зарядами."))
+		return FALSE
+	if(!socket.install(extract, body))
+		return FALSE
+	to_chat(body, span_notice("Вы поглощаете [extract] и чувствуете, как он пульсирует внутри вас."))
+	return TRUE
 
 /datum/action/innate/use_extract
 	name = "Extract Minor Activation"
-	desc = "Pulse the slime extract with energized jelly to activate it."
-	check_flags = AB_CHECK_CONSCIOUS
+	desc = "Активируйте экстракт с помощью заряженного желе."
 	button_icon_state = "slimeuse1"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
+	check_flags = AB_CHECK_CONSCIOUS
 	var/activation_type = SLIME_ACTIVATE_MINOR
-	var/datum/species/jelly/luminescent/species
-
-/datum/action/innate/use_extract/New(_species)
-	..()
-	species = _species
 
 /datum/action/innate/use_extract/IsAvailable(silent = FALSE)
-	if(..())
-		if(species && species.current_extract && (world.time > species.extract_cooldown))
-			return TRUE
+	var/mob/living/carbon/human/body = owner
+	var/datum/species/jelly/luminescent/form = target
+	if(!..() || !istype(body) || !istype(form) || !form.is_active_on(body) || form.extract_check || world.time < form.extract_cooldown)
 		return FALSE
+	var/obj/item/slime_extract/extract = body.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT)
+	return !QDELETED(extract) && extract.loc == body && extract.Uses > 0
 
 /datum/action/innate/use_extract/ApplyIcon(atom/movable/screen/movable/action_button/current_button, force)
 	..(current_button, TRUE)
-	if(species && species.current_extract)
-		current_button.add_overlay(mutable_appearance(species.current_extract.icon, species.current_extract.icon_state))
+	var/mob/living/carbon/human/body = owner
+	var/obj/item/slime_extract/extract = body?.get_anatomy_item(ORGAN_SLOT_SLIME_EXTRACT)
+	if(!QDELETED(extract))
+		current_button.add_overlay(mutable_appearance(extract.icon, extract.icon_state))
 
 /datum/action/innate/use_extract/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(!is_species(H, /datum/species/jelly/luminescent) || !species)
-		return
-	CHECK_DNA_AND_SPECIES(H)
-
-	if(species.current_extract)
-		species.extract_cooldown = world.time + 100
-		var/cooldown = species.current_extract.activate(H, species, activation_type)
-		// Ветка activate() может не вернуть ничего, а "world.time + null" в DM равно
-		// world.time - то есть кулдаун обнулялся и кнопка жалась без остановки. Так жёлтый
-		// экстракт и выглядел сломанным: вместо эффекта сыпалось "Your glow is already enhanced!".
-		// В этом случае оставляем предварительные 10 секунд, выставленные строкой выше.
-		if(cooldown)
-			species.extract_cooldown = world.time + cooldown
+	if(!IsAvailable())
+		return FALSE
+	var/datum/species/jelly/luminescent/form = target
+	return form.activate_extract(owner, src)
 
 /datum/action/innate/use_extract/major
 	name = "Extract Major Activation"
-	desc = "Pulse the slime extract with plasma jelly to activate it."
+	desc = "Активируйте экстракт с помощью плазменного желе."
 	button_icon_state = "slimeuse2"
 	activation_type = SLIME_ACTIVATE_MAJOR
 
 ///////////////////////////////////STARGAZERS//////////////////////////////////////////
 
-//Stargazers are the telepathic branch of jellypeople, able to project psychic messages and to link minds with willing participants.
-
 /datum/species/jelly/stargazer
 	name = "Stargazer Slime Entity"
 	id = SPECIES_STARGAZER
-	var/datum/action/innate/project_thought/project_thought
-	var/datum/action/innate/link_minds/link_minds
-	var/list/mob/living/linked_mobs = list()
-	var/list/datum/action/innate/linked_speech/linked_actions = list()
-	var/mob/living/carbon/human/slimelink_owner
-	var/current_link_id = 0
+	species_signals = list(
+		COMSIG_MOB_STATCHANGE = PROC_REF(on_link_status),
+		COMSIG_PARENT_QDELETING = PROC_REF(close_network),
+	)
+	// Каждому участнику принадлежит отдельное действие в каждой из его сетей.
+	var/tmp/list/linked_mobs = list()
+	var/tmp/mob/living/carbon/human/slimelink_owner
 
-/datum/species/jelly/stargazer/on_species_loss(mob/living/carbon/C)
-	..()
-	for(var/M in linked_mobs)
-		unlink_mob(M)
-	if(project_thought)
-		project_thought.Remove(C)
-	if(link_minds)
-		link_minds.Remove(C)
+/datum/species/jelly/stargazer/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
+	. = ..()
+	if(!ishuman(C) || !is_active_on(C) || slimelink_owner)
+		return
+	slimelink_owner = C
+	grant_species_action(C, /datum/action/innate/project_thought, src)
+	grant_species_action(C, /datum/action/innate/link_minds, src)
+	link_mob(C)
 
-//Species datums don't normally implement destroy, but JELLIES SUCK ASS OUT OF A STEEL STRAW ~LemonInTheDark, Tsurupeta
-/datum/species/jelly/stargazer/Destroy()
-	QDEL_NULL(project_thought)
-	QDEL_NULL(link_minds)
-	QDEL_LIST(linked_actions)
-	slimelink_owner = null
+/datum/species/jelly/stargazer/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
+	close_network()
 	return ..()
 
-/datum/species/jelly/stargazer/spec_death(gibbed, mob/living/carbon/human/H)
-	..()
-	for(var/M in linked_mobs)
-		unlink_mob(M)
+/datum/species/jelly/stargazer/Destroy()
+	close_network()
+	return ..()
 
-/datum/species/jelly/stargazer/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	project_thought = new(src)
-	project_thought.Grant(C)
-	link_minds = new(src)
-	link_minds.Grant(C)
-	slimelink_owner = C
-	link_mob(C, TRUE)
+/datum/species/jelly/stargazer/proc/close_network()
+	SIGNAL_HANDLER
+	unlink_all()
+	slimelink_owner = null
 
-/datum/species/jelly/stargazer/proc/link_mob(mob/living/M, selflink = FALSE)
-	if(QDELETED(M) || (M in linked_mobs))
+/datum/species/jelly/stargazer/proc/unlink_all()
+	for(var/mob/living/member as anything in linked_mobs.Copy())
+		unlink_mob(member)
+
+/datum/species/jelly/stargazer/proc/on_link_status(mob/living/member, new_stat, old_stat)
+	SIGNAL_HANDLER
+	if(member != slimelink_owner)
+		if(new_stat == DEAD)
+			unlink_mob(member)
+		return
+	if(new_stat == DEAD)
+		unlink_all()
+	else if(old_stat == DEAD)
+		link_mob(member)
+
+/datum/species/jelly/stargazer/proc/network_active()
+	return is_active_on(slimelink_owner) && slimelink_owner.stat != DEAD
+
+/datum/species/jelly/stargazer/proc/link_mob(mob/living/member)
+	if(!network_active() || QDELETED(member) || member.stat == DEAD || linked_mobs[member])
 		return FALSE
-	if(!selflink && (M.stat == DEAD || HAS_TRAIT(M, TRAIT_MINDSHIELD) || M.anti_magic_check(FALSE, FALSE, TRUE, 0)))
-		return FALSE
-	linked_mobs.Add(M)
-	if(!selflink)
-		to_chat(M, "<span class='notice'>You are now connected to [slimelink_owner.real_name]'s Slime Link.</span>")
-		RegisterSignal(M, COMSIG_MOB_DEATH , PROC_REF(unlink_mob))
-		RegisterSignal(M, COMSIG_PARENT_QDELETING, PROC_REF(unlink_mob))
+	if(member != slimelink_owner)
+		if(HAS_TRAIT(member, TRAIT_MINDSHIELD) || member.anti_magic_check(FALSE, FALSE, TRUE, 0))
+			return FALSE
+		if(!network_active() || QDELETED(member) || member.stat == DEAD || linked_mobs[member])
+			return FALSE
+		RegisterSignal(member, COMSIG_MOB_STATCHANGE, PROC_REF(on_link_status))
 	var/datum/action/innate/linked_speech/action = new(src)
-	linked_actions.Add(action)
-	action.Grant(M)
+	linked_mobs[member] = action
+	action.Grant(member)
+	if(QDELETED(action) || !action.can_send(member))
+		if(linked_mobs[member] == action)
+			unlink_mob(member)
+		return FALSE
+	if(member != slimelink_owner)
+		to_chat(member, span_notice("Вы подключились к телепатической сети [slimelink_owner.real_name]."))
 	return TRUE
 
-/datum/species/jelly/stargazer/proc/unlink_mob(mob/living/M)
-	var/link_id = linked_mobs.Find(M)
-	if(!(link_id))
+/datum/species/jelly/stargazer/proc/unlink_mob(mob/living/member)
+	var/datum/action/innate/linked_speech/action = linked_mobs[member]
+	if(!action)
 		return
-	UnregisterSignal(M, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING))
-	var/datum/action/innate/linked_speech/action = linked_actions[link_id]
-	action.Remove(M)
-	to_chat(M, "<span class='notice'>You are no longer connected to [slimelink_owner.real_name]'s Slime Link.</span>")
-	linked_mobs[link_id] = null
-	linked_actions[link_id] = null
+	linked_mobs -= member
+	if(member != slimelink_owner)
+		UnregisterSignal(member, COMSIG_MOB_STATCHANGE)
+	if(!QDELETED(action))
+		qdel(action)
+	if(member != slimelink_owner && !QDELETED(member) && !QDELETED(slimelink_owner))
+		to_chat(member, span_notice("Ваша телепатическая связь с [slimelink_owner.real_name] разорвана."))
 
 /datum/action/innate/linked_speech
 	name = "Slimelink"
-	desc = "Send a psychic message to everyone connected to your slime link."
+	desc = "Передать мысль всем участникам телепатической сети слайма."
 	button_icon_state = "link_speech"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
-	var/datum/species/jelly/stargazer/species
 
-/datum/action/innate/linked_speech/New(_species)
-	..()
-	species = _species
-
-/datum/action/innate/linked_speech/Destroy()
-	species = null
+/datum/action/innate/linked_speech/Grant(mob/grant_to)
+	var/datum/species/jelly/stargazer/network = target
+	if(grant_to && (QDELETED(network) || network.linked_mobs[grant_to] != src))
+		return
 	return ..()
 
+/datum/action/innate/linked_speech/Remove(mob/remove_from)
+	var/datum/species/jelly/stargazer/network = target
+	var/mob/living/member = owner
+	. = ..()
+	if(member && member == remove_from && network?.linked_mobs[member] == src)
+		network.unlink_mob(member)
+
+/datum/action/innate/linked_speech/proc/can_send(mob/living/user)
+	var/datum/species/jelly/stargazer/network = target
+	return !QDELETED(src) && !QDELETED(user) && owner == user && user.stat != DEAD && !QDELETED(network) && network.linked_mobs[user] == src && network.network_active()
+
 /datum/action/innate/linked_speech/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(!species || !(H in species.linked_mobs))
-		to_chat(H, "<span class='warning'>The link seems to have been severed...</span>")
-		Remove(H)
+	var/mob/living/user = owner
+	if(!can_send(user))
 		return
+	var/datum/mind/sender = user.mind
+	var/sender_key = user.key
+	var/message = sanitize(tgui_input_text(user, "Сообщение", "Телепатия слайма", trim_input = FALSE))
+	if(message && !QDELETED(user) && user.mind == sender && user.key == sender_key)
+		send_linked_message(user, message)
 
-	var/message = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия слайма", trim_input = FALSE))
-
-	if(!species || !(H in species.linked_mobs))
-		to_chat(H, "<span class='warning'>The link seems to have been severed...</span>")
-		Remove(H)
+/datum/action/innate/linked_speech/proc/send_linked_message(mob/living/user, message)
+	if(!can_send(user))
 		return
-
-	if(message)
-		send_linked_message(H, message)
-
-/datum/action/innate/linked_speech/proc/send_linked_message(mob/living/carbon/human/H, message)
-	var/msg = "<i><font color=#008CA2>\[[species.slimelink_owner.real_name]'s Slime Link\] <b>[H]:</b> [message]</font></i>"
-	log_directed_talk(H, species.slimelink_owner, msg, LOG_SAY, "slime link")
-	for(var/X in species.linked_mobs)
-		var/mob/living/M = X
-		to_chat(M, msg)
-
-	for(var/X in GLOB.dead_mob_list)
-		var/mob/M = X
-		if(!antag_training_observer_hears(M, H))
+	var/datum/species/jelly/stargazer/network = target
+	var/msg = "<i><font color=#008CA2>\[Сеть [network.slimelink_owner.real_name]\] <b>[user]:</b> [message]</font></i>"
+	log_directed_talk(user, network.slimelink_owner, msg, LOG_SAY, "slime link")
+	for(var/mob/living/member as anything in network.linked_mobs)
+		if(!QDELETED(member) && member.stat != DEAD)
+			to_chat(member, msg)
+	for(var/mob/dead as anything in GLOB.dead_mob_list)
+		if(!antag_training_observer_hears(dead, user))
 			continue
-		var/link = FOLLOW_LINK(M, H)
-		to_chat(M, "[link] [msg]")
+		var/link = FOLLOW_LINK(dead, user)
+		to_chat(dead, "[link] [msg]")
 
 /datum/action/innate/project_thought
 	name = "Send Thought"
-	desc = "Send a private psychic message to someone you can see."
+	desc = "Передать личное телепатическое сообщение тому, кого вы видите."
 	button_icon_state = "send_mind"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
 
+/datum/action/innate/project_thought/proc/can_project(mob/living/carbon/human/user)
+	var/datum/species/jelly/stargazer/network = target
+	return !QDELETED(src) && !QDELETED(network) && owner == user && network.slimelink_owner == user && network.network_active()
+
+/datum/action/innate/project_thought/proc/can_reach(mob/living/carbon/human/user, mob/living/recipient)
+	if(!can_project(user) || QDELETED(recipient) || !(recipient in oview(user)))
+		return FALSE
+	if(recipient.anti_magic_check(FALSE, FALSE, TRUE, 0))
+		to_chat(user, span_notice("На пути к сознанию [recipient] встаёт бесконечная стена из фольги. Мысль не проходит."))
+		return FALSE
+	return TRUE
+
 /datum/action/innate/project_thought/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(H.stat == DEAD)
+	var/mob/living/carbon/human/user = owner
+	if(!can_project(user))
 		return
-	if(!is_species(H, /datum/species/jelly/stargazer))
-		return
-	CHECK_DNA_AND_SPECIES(H)
-
+	var/datum/mind/sender = user.mind
+	var/sender_key = user.key
 	var/list/options = list()
-	for(var/mob/living/Ms in oview(H))
-		options += Ms
-	var/list/mob_options = list()
-	for(var/mob/option in options)
-		mob_options += option
-	var/mob/living/M = tgui_input_list(usr, "Выберите получателя сообщения:", "Передача мысли", mob_options, null)
-	if(!M)
+	for(var/mob/living/candidate in oview(user))
+		options += candidate
+	var/mob/living/recipient = tgui_input_list(user, "Выберите получателя сообщения", "Передача мысли", options)
+	if(QDELETED(user) || user.mind != sender || user.key != sender_key || !can_reach(user, recipient))
 		return
-	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
-		to_chat(H, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
+	var/datum/mind/receiver = recipient.mind
+	var/receiver_key = recipient.key
+	var/msg = sanitize(tgui_input_text(user, "Сообщение", "Телепатия", trim_input = FALSE))
+	if(!msg || QDELETED(user) || user.mind != sender || user.key != sender_key || QDELETED(recipient) || recipient.mind != receiver || recipient.key != receiver_key)
 		return
-	var/msg = sanitize(tgui_input_text(usr, "Сообщение:", "Телепатия", trim_input = FALSE))
-	if(msg)
-		send_thought(H, M, msg)
+	send_thought(user, recipient, msg)
 
-/datum/action/innate/project_thought/proc/send_thought(mob/living/carbon/human/H, mob/living/M, msg)
-	if(M.anti_magic_check(FALSE, FALSE, TRUE, 0))
-		to_chat(H, "<span class='notice'>As you try to communicate with [M], you're suddenly stopped by a vision of a massive tinfoil wall that streches beyond visible range. It seems you've been foiled.</span>")
+/datum/action/innate/project_thought/proc/send_thought(mob/living/carbon/human/user, mob/living/recipient, msg)
+	if(!can_reach(user, recipient))
 		return
-	log_directed_talk(H, M, msg, LOG_SAY, "slime telepathy")
-	to_chat(M, "<span class='notice'>You hear an alien voice in your head... </span><font color=#008CA2>[msg]</font>")
-	to_chat(H, "<span class='notice'>You telepathically said: \"[msg]\" to [M]</span>")
-	for(var/dead in GLOB.dead_mob_list)
-		if(!isobserver(dead) || !antag_training_observer_hears(dead, H))
+	log_directed_talk(user, recipient, msg, LOG_SAY, "slime telepathy")
+	to_chat(recipient, "[span_notice("Вы слышите в голове чужой голос…")] <font color=#008CA2>[msg]</font>")
+	to_chat(user, span_notice("Вы передали мысль «[msg]» персонажу [recipient]."))
+	for(var/mob/dead as anything in GLOB.dead_mob_list)
+		if(!isobserver(dead) || !antag_training_observer_hears(dead, user))
 			continue
-		var/follow_link_user = FOLLOW_LINK(dead, H)
-		var/follow_link_target = FOLLOW_LINK(dead, M)
-		to_chat(dead, "[follow_link_user] <span class='name'>[H]</span> <span class='alertalien'>Slime Telepathy --> </span> [follow_link_target] <span class='name'>[M]</span> <span class='noticealien'>[msg]</span>")
+		var/follow_link_user = FOLLOW_LINK(dead, user)
+		var/follow_link_target = FOLLOW_LINK(dead, recipient)
+		to_chat(dead, "[follow_link_user] [span_name("[user]")] [span_alertalien("Телепатия слайма →")] [follow_link_target] [span_name("[recipient]")] [span_noticealien(msg)]")
 
 /datum/action/innate/link_minds
 	name = "Link Minds"
-	desc = "Link someone's mind to your Slime Link, allowing them to communicate telepathically with other linked minds."
+	desc = "Подключить чужой разум к своей сети, чтобы её участники могли общаться телепатически."
 	button_icon_state = "mindlink"
 	icon_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
-	var/datum/species/jelly/stargazer/species
 
-/datum/action/innate/link_minds/New(species)
-	..()
-	src.species = species
-
-/datum/action/innate/link_minds/Destroy()
-	species = null
-	return ..()
+/datum/action/innate/link_minds/proc/can_continue(mob/living/carbon/human/user, mob/living/recipient, datum/mind/sender, sender_key, datum/mind/receiver, receiver_key)
+	var/datum/species/jelly/stargazer/network = target
+	if(QDELETED(src) || QDELETED(network) || QDELETED(user) || QDELETED(recipient) || owner != user || network.slimelink_owner != user || !network.network_active())
+		return FALSE
+	if(user.mind != sender || user.key != sender_key || recipient.mind != receiver || recipient.key != receiver_key)
+		return FALSE
+	return recipient.stat != DEAD && user.pulling == recipient && user.grab_state >= GRAB_AGGRESSIVE
 
 /datum/action/innate/link_minds/Activate()
-	var/mob/living/carbon/human/H = owner
-	if(!is_species(H, /datum/species/jelly/stargazer))
+	var/mob/living/carbon/human/user = owner
+	var/datum/species/jelly/stargazer/network = target
+	if(QDELETED(user) || QDELETED(network) || network.slimelink_owner != user || !network.network_active())
 		return
-	CHECK_DNA_AND_SPECIES(H)
-
-	if(!H.pulling || !isliving(H.pulling) || H.grab_state < GRAB_AGGRESSIVE)
-		to_chat(H, "<span class='warning'>You need to aggressively grab someone to link minds!</span>")
+	if(!isliving(user.pulling) || user.grab_state < GRAB_AGGRESSIVE)
+		to_chat(user, span_warning("Чтобы установить связь, крепко схватите собеседника!"))
 		return
-
-	var/mob/living/target = H.pulling
-
-	to_chat(H, "<span class='notice'>You begin linking [target]'s mind to yours...</span>")
-	to_chat(target, "<span class='warning'>You feel a foreign presence within your mind...</span>")
-	if(do_after(H, 60, target = target))
-		if(H.pulling != target || H.grab_state < GRAB_AGGRESSIVE)
-			return
-		if(species.link_mob(target))
-			to_chat(H, "<span class='notice'>You connect [target]'s mind to your slime link!</span>")
-		else
-			to_chat(H, "<span class='warning'>You can't seem to link [target]'s mind...</span>")
-			to_chat(target, "<span class='warning'>The foreign presence leaves your mind.</span>")
-
-/datum/action/innate/link_minds/Destroy()
-	species = null
-	return ..()
+	var/mob/living/recipient = user.pulling
+	var/datum/callback/check_link = CALLBACK(src, PROC_REF(can_continue), user, recipient, user.mind, user.key, recipient.mind, recipient.key)
+	if(!check_link.Invoke())
+		return
+	to_chat(user, span_notice("Вы начинаете устанавливать телепатическую связь с [recipient]…"))
+	to_chat(recipient, span_warning("Вы чувствуете чужое присутствие в своём сознании…"))
+	if(!do_after(user, 6 SECONDS, target = recipient, extra_checks = check_link) || !check_link.Invoke())
+		return
+	if(network.link_mob(recipient))
+		to_chat(user, span_notice("Вы подключили [recipient] к своей телепатической сети!"))
+	else
+		to_chat(user, span_warning("Не удаётся установить связь с [recipient]."))
+		to_chat(recipient, span_warning("Чужое присутствие покидает ваше сознание."))

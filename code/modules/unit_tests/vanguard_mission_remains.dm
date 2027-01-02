@@ -76,6 +76,24 @@
 		GLOB.expedition_body_beacons = saved_beacons
 	return ..()
 
+/datum/unit_test/vanguard_mission_ipc_remains/Run()
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)
+	victim.set_species(/datum/species/ipc)
+	victim.dna.unique_enzymes = "VANGUARD_IPC_TEST"
+	var/obj/item/mmi/posibrain/core = victim.remove_consciousness_carrier()
+	TEST_ASSERT_NOTNULL(core, "Не удалось извлечь позитронный мозг авангардца.")
+	allocated += core
+	TEST_ASSERT_NOTNULL(core.brainmob, "Извлечённое ядро не сохранило носителя личности.")
+	var/datum/orbital_objective/objective = allocate(/datum/orbital_objective)
+	objective.objective_z_level = victim.z
+	var/mob/living/carbon/human/empty_body = objective.find_brainless_body(core.brainmob)
+	var/replaced = victim.create_consciousness_carrier()
+	var/mob/living/carbon/human/filled_body = objective.find_brainless_body(core.brainmob)
+	objective.objective_z_level = null
+	TEST_ASSERT_EQUAL(empty_body, victim, "По ДНК извлечённого ядра не нашли пустое шасси.")
+	TEST_ASSERT(replaced && !victim.mind, "Для проверки нужно шасси с новым ядром без разума.")
+	TEST_ASSERT_NULL(filled_body, "Шасси с установленным ядром сочли пустым по совпадению ДНК.")
+
 /// Труп авангардца после ghost'а (нет ни mind, ни ckey) возвращается домой по ДНК из снимка.
 /datum/unit_test/vanguard_mission_ghosted_remains
 	var/list/saved_beacons

@@ -366,14 +366,11 @@ GLOBAL_LIST_INIT(econ_test_butchered_mobs, list(
 	for(var/obj/item/bodypart/part as anything in body.bodyparts)
 		add_item(part.type, "тело члена экипажа")
 	for(var/species_id in GLOB.roundstart_races)
-		var/datum/species/species_type = GLOB.species_list[species_id]
-		if(!species_type)
-			continue
-		for(var/organ_type in list(initial(species_type.mutant_brain), initial(species_type.mutant_heart), initial(species_type.mutantlungs), initial(species_type.mutanteyes), initial(species_type.mutantears), initial(species_type.mutanttongue), initial(species_type.mutantliver), initial(species_type.mutantstomach), initial(species_type.mutantappendix), initial(species_type.mutanttail)))
-			add_item(organ_type, "тело расы [species_id]")
 		var/datum/species/species = GLOB.species_datums[species_id]
-		for(var/organ_type in species?.mutant_organs)
-			add_item(organ_type, "тело расы [species_id]")
+		if(!species)
+			continue
+		for(var/slot in species.organ_slots())
+			add_item(species.resolve_organ_type(slot), "тело расы [species_id]")
 
 /// Руда со стен астероида и шахт и то, во что её переплавляет ORM.
 /datum/econ_test_obtainable/proc/collect_mining()

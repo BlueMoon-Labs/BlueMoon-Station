@@ -95,13 +95,19 @@ GLOBAL_LIST_INIT(strippable_alien_humanoid_items, create_strippable_list(list(
 /mob/living/carbon/alien/humanoid/get_permeability_protection(list/target_zones)
 	return 0.8
 
-/mob/living/carbon/alien/humanoid/alien_evolve(mob/living/carbon/alien/humanoid/new_xeno)
+/mob/living/carbon/alien/humanoid/transfer_caste_contents(mob/living/carbon/alien/next_body)
+	var/atom/fallback = drop_location()
 	drop_all_held_items()
-	for(var/atom/movable/A in stomach_contents.Copy())
-		remove_from_stomach(A)
-		new_xeno.add_to_stomach(A)
-		A.forceMove(new_xeno)
-	..()
+	for(var/atom/movable/content as anything in stomach_contents.Copy())
+		remove_from_stomach(content)
+		if(QDELETED(content) || content.loc != src)
+			continue
+		if(!QDELETED(next_body))
+			content.forceMove(next_body)
+		if(!QDELETED(content) && !QDELETED(next_body) && content.loc == next_body)
+			next_body.add_to_stomach(content)
+		else if(!QDELETED(content) && content.loc == src && !QDELETED(fallback))
+			content.forceMove(fallback)
 
 //For alien evolution/promotion/queen finder procs. Checks for an active alien of that type
 /proc/get_alien_type(alienpath, atom/movable/seeker)

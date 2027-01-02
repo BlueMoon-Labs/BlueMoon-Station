@@ -668,8 +668,10 @@ GLOBAL_LIST_INIT(heretic_hammer_sounds, list(
 		return
 	var/mob/living/carbon/human/body = hammer_body
 	if(ishuman(body) && body.physiology)
-		body.physiology.heretic_stamina_mod /= stamina_guard
-		body.physiology.heretic_stamina_mod *= want
+		if(want == 1)
+			body.physiology.remove_modifier(src, "hammer_stance")
+		else
+			body.physiology.set_modifier(src, "hammer_stance", list("stamina_mod" = want))
 	stamina_guard = want
 
 /// Во сколько раз стойка укорачивает оглушение; вознёсшемуся хватает своего.

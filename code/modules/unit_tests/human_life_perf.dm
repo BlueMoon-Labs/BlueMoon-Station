@@ -1,4 +1,4 @@
-#ifdef HUMAN_LIFE_BENCH
+#if defined(HUMAN_LIFE_BENCH) || defined(HUMAN_LIFE_BENCH_MATRIX) || defined(HUMAN_LIFE_BENCH_LOAD)
 ///Сколько людей в бенче Life().
 #define HUMAN_LIFE_BENCH_MOBS 16
 ///Сколько фаеров SSmobs прогоняет бенч.
@@ -6,23 +6,78 @@
 ///Сколько раз на человека вызывается каждая часть Life в поштучном замере.
 #define HUMAN_LIFE_BENCH_PART_REPS 40
 
-/// Замер Life() одетого живого человека рядом с другими людьми: мкс на вызов
-/// и профиль процов в data/human_life_profile.json. Только под --define=HUMAN_LIFE_BENCH.
+// HUMAN_LIFE_BENCH разбирает Life по частям. MATRIX разделяет замер времени и учёт вызовов.
 /datum/unit_test/human_life_benchmark
 	priority = TEST_LONGER
+#ifdef HUMAN_LIFE_BENCH_LOAD
+	var/rotate_load_cohorts = FALSE
+
+// Отдельный диагностический порядок выявляет влияние первого замера без исключения нагрузки.
+/datum/unit_test/human_life_benchmark/rotated_load
+	rotate_load_cohorts = TRUE
+#endif
 
 /datum/unit_test/human_life_benchmark/Run()
+	var/list/organic = list(/datum/species/human, /datum/species/mammal, /datum/species/lizard, /datum/species/human/felinid)
+#if defined(HUMAN_LIFE_BENCH_MATRIX) || defined(HUMAN_LIFE_BENCH_LOAD)
+#ifdef HUMAN_LIFE_BENCH_LOAD
+	var/list/humans = list(/datum/species/human)
+	var/list/cohorts = list(
+		"human_50" = humans, "human_100" = humans, "human_200" = humans, "ipc_100" = list(/datum/species/ipc),
+		"mixed" = organic + list(/datum/species/jelly/roundstartslime, /datum/species/ipc),
+		"damaged" = humans, "species" = humans, "organ" = humans,
+	)
+	if(rotate_load_cohorts)
+		cohorts -= "human_50"
+		cohorts["human_50"] = humans
+	var/list/sizes = list("human_50" = 50, "human_200" = 200)
+	var/report_path = "[GLOB.log_directory]/human_life_load.json"
+#else
+	var/list/cohorts = list("organic" = organic, "ipc" = list(/datum/species/ipc), "slime" = list(/datum/species/jelly/roundstartslime))
+	var/report_path = "[GLOB.log_directory]/human_life_matrix.json"
+#endif
+	var/list/report = list()
+	// Сначала все замеры времени, затем те же нагрузки на свежих телах с профилировщиком.
+	world.Profile(PROFILE_STOP)
+	world.Profile(PROFILE_CLEAR)
+	for(var/with_profile in list(FALSE, TRUE))
+		for(var/cohort in cohorts)
+#ifdef HUMAN_LIFE_BENCH_LOAD
+			var/list/summary = measure_life(cohorts[cohort], cohort, with_profile, sizes[cohort] || 100, 8)
+#else
+			var/list/summary = measure_life(cohorts[cohort], cohort, with_profile)
+#endif
+			if(!with_profile)
+				report[cohort] = summary
+	fdel(report_path)
+	text2file(json_encode(report), report_path)
+#ifdef HUMAN_LIFE_BENCH_LOAD
+	var/list/conditions = list(
+		"schema" = 1, "byond_version" = world.byond_version, "byond_build" = world.byond_build,
+		"map" = SSmapping.config.map_name, "fps" = world.fps, "tick_lag" = world.tick_lag,
+		"delta_time" = SSMOBS_DT, "warmup" = 4, "rounds" = 8, "clients" = FALSE,
+		"nearby_player" = TRUE, "timings_profiled" = FALSE,
+		"cohort_order" = jointext(cohorts, ","),
+	)
+	text2file(json_encode(conditions), "[GLOB.log_directory]/human_life_conditions.json")
+#endif
+#else
+	measure_life(organic)
+#endif
+
+/datum/unit_test/human_life_benchmark/proc/measure_life(list/species_types, cohort, with_profile = TRUE, body_count = HUMAN_LIFE_BENCH_MOBS, rounds = HUMAN_LIFE_BENCH_FIRES)
 	var/list/outfits = list(/datum/outfit/job/assistant, /datum/outfit/job/engineer, /datum/outfit/job/doctor, /datum/outfit/job/security, /datum/outfit/job/scientist, /datum/outfit/job/cook, /datum/outfit/job/cargo_tech, /datum/outfit/job/bartender)
-	var/list/species_types = list(/datum/species/human, /datum/species/mammal, /datum/species/lizard, /datum/species/human/felinid)
 	var/list/turfs = block(run_loc_floor_bottom_left, run_loc_floor_top_right)
 	var/list/humans = list()
-	var/with_reagents = TRUE
+	var/with_reagents = !cohort || cohort == "organic"
 #ifdef HUMAN_LIFE_BENCH_CLEAN
 	with_reagents = FALSE
 #endif
-	for(var/i in 1 to HUMAN_LIFE_BENCH_MOBS)
+	for(var/i in 1 to body_count)
 		var/mob/living/carbon/human/subject = allocate(/mob/living/carbon/human, turfs[(i % length(turfs)) + 1])
-		subject.set_species(species_types[(i % length(species_types)) + 1])
+		var/species_type = species_types[(i % length(species_types)) + 1]
+		subject.set_species(species_type)
+		TEST_ASSERT_EQUAL(subject.dna?.species?.type, species_type, "Не удалось создать тело для замера Life.")
 		subject.equipOutfit(outfits[(i % length(outfits)) + 1], TRUE)
 		// половина - с едой и питьём в крови, половина - пустая
 		if((i % 2) && with_reagents)
@@ -32,6 +87,10 @@
 			// каждый четвёртый - после бара и медбея: десяток реагентов разом
 			if(i % 4 == 3)
 				subject.reagents.add_reagent_list(list(/datum/reagent/consumable/sugar = 10, /datum/reagent/consumable/sodiumchloride = 5, /datum/reagent/consumable/tea = 15, /datum/reagent/consumable/space_cola = 15, /datum/reagent/consumable/ethanol/beer = 10, /datum/reagent/medicine/salglu_solution = 10, /datum/reagent/medicine/bicaridine = 10, /datum/reagent/iron = 5))
+		if(cohort == "damaged")
+			subject.adjustBruteLoss(25)
+			subject.adjustFireLoss(15)
+			subject.adjustOrganLoss(ORGAN_SLOT_LIVER, 15)
 		humans += subject
 
 	var/bench_z = run_loc_floor_bottom_left.z
@@ -48,21 +107,53 @@
 			subject.Life(SSMOBS_DT, fire)
 		sleep(world.tick_lag)
 
-	world.Profile(PROFILE_CLEAR)
-	world.Profile(PROFILE_START)
+	// Число подписок тела считаем после прогрева вне измеряемой части.
+	var/listeners = 0
+	if(cohort && !with_profile)
+		for(var/mob/living/carbon/human/subject as anything in humans)
+			for(var/signal in subject.comp_lookup)
+				var/targets = subject.comp_lookup[signal]
+				listeners += islist(targets) ? length(targets) : 1
+	if(with_profile)
+		world.Profile(PROFILE_CLEAR)
+		world.Profile(PROFILE_START)
 	var/list/samples = list()
 	var/list/fed_samples = list()
 	var/list/heavy_samples = list()
 	var/list/clean_samples = list()
-	for(var/round in 1 to HUMAN_LIFE_BENCH_FIRES)
+	for(var/round in 1 to rounds)
 		fire++
 		for(var/mob/living/carbon/human/subject as anything in humans)
 			subject.cached_nearby_player = TRUE
 			subject.cached_nearby_player_fire = fire
-			var/start = TICK_USAGE_REAL
-			subject.Life(SSMOBS_DT, fire)
-			var/cost = TICK_DELTA_TO_MS(TICK_USAGE_REAL - start) * 1000
+			var/cost
+			switch(cohort)
+				if("species")
+					var/target_type = round % 2 ? /datum/species/lizard : /datum/species/human
+					var/start = TICK_USAGE_REAL
+					subject.set_species(target_type)
+					cost = TICK_DELTA_TO_MS(TICK_USAGE_REAL - start) * 1000
+					if(subject.dna?.species?.type != target_type)
+						TEST_FAIL("Не удалось сменить вид в нагрузочной группе.")
+				if("organ")
+					var/obj/item/organ/liver/liver = subject.getorganslot(ORGAN_SLOT_LIVER)
+					if(QDELETED(liver))
+						TEST_FAIL("Нет печени для повторной установки.")
+						continue
+					var/start = TICK_USAGE_REAL
+					liver.Remove(TRUE)
+					var/removed = !liver.owner && !subject.getorganslot(ORGAN_SLOT_LIVER)
+					liver.Insert(subject, TRUE)
+					cost = TICK_DELTA_TO_MS(TICK_USAGE_REAL - start) * 1000
+					if(!removed || liver.owner != subject || subject.getorganslot(ORGAN_SLOT_LIVER) != liver)
+						TEST_FAIL("Печень не вернулась в исходное тело.")
+				else
+					var/start = TICK_USAGE_REAL
+					subject.Life(SSMOBS_DT, fire)
+					cost = TICK_DELTA_TO_MS(TICK_USAGE_REAL - start) * 1000
 			samples += cost
+			if(cohort == "species")
+				CHECK_TICK
 			if(length(subject.reagents.reagent_list) > 5)
 				heavy_samples += cost
 			else if(length(subject.reagents.reagent_list))
@@ -70,11 +161,32 @@
 			else
 				clean_samples += cost
 		sleep(world.tick_lag)
-	var/profile_data = world.Profile(PROFILE_REFRESH, format = "json")
-	world.Profile(PROFILE_STOP)
-	world.Profile(PROFILE_CLEAR)
+	var/profile_data
+	if(with_profile)
+		profile_data = world.Profile(PROFILE_REFRESH, format = "json")
+		world.Profile(PROFILE_STOP)
+		world.Profile(PROFILE_CLEAR)
+	if(cohort)
+		SSmobs.clients_by_zlevel[bench_z] -= humans[1]
+		SSmobs.can_fire = saved_can_fire
+		for(var/mob/living/carbon/human/subject as anything in humans)
+			if(QDELETED(subject) || subject.stat != CONSCIOUS || subject.client || subject.life_next_fire)
+				TEST_FAIL("Группа [cohort]: требуется живое тело без клиента и пропусков Life.")
+		allocated -= humans
+		QDEL_LIST(humans)
+		if(with_profile)
+			TEST_ASSERT(length(profile_data), "Нет профиля для [cohort].")
+			var/profile_path = "[GLOB.log_directory]/human_life_profile_[cohort].json"
+			fdel(profile_path)
+			text2file(profile_data, profile_path)
+			return
+		var/list/summary = summarize_samples(samples)
+		summary["bodies"] = body_count
+		summary["subscriptions"] = listeners
+		return summary
 
-	// части Life по отдельности: мкс на вызов на одного человека, за вычетом пустого вызова
+#ifndef HUMAN_LIFE_BENCH_LOAD
+	// Части Life по отдельности используют API текущей ветки; общий LOAD не зависит от них.
 	var/list/parts = list("noop", "signal_life", "physical", "biological", "status_effects", "environment", "species_environment", "thermal_cold", "affecting_pressure", "plasma_clothing", "fire", "gravity", "visible_name", "organs", "breathing", "breathe", "blood", "bodyparts", "stamina", "mobility_dirty", "mobility_signature", "update_mobility", "sprint_regen", "brain_damage", "liver", "corruption", "diseases", "wounds", "mutations", "random_events", "stomach", "block_parry", "traits", "active_genes", "heart", "spec_life", "updatehealth", "mood_clear", "breath_gas", "check_breath", "internal", "smell")
 	var/list/part_costs = list()
 	for(var/part in parts)
@@ -165,9 +277,14 @@
 		if("visible_name")
 			subject.get_visible_name()
 		if("organs")
-			subject.handle_organs(SSMOBS_DT, fire)
+			var/datum/biological_tick/tick = new(subject)
+			GLOB.default_carbon_biology.process_organs(subject, SSMOBS_DT, fire, tick)
+			qdel(tick)
 		if("breathing")
-			subject.handle_breathing(fire)
+			var/datum/biological_tick/tick = new(subject)
+			if(!GLOB.default_carbon_biology.process_organ_stage(subject, COMSIG_LIVING_HANDLE_BREATHING, SSMOBS_DT, fire, tick))
+				subject.handle_breathing(fire)
+			qdel(tick)
 		if("breathe")
 			subject.breathe()
 		if("blood")
@@ -185,11 +302,15 @@
 		if("sprint_regen")
 			subject.doSprintBufferRegen()
 		if("brain_damage")
-			subject.handle_brain_damage()
+			var/datum/biological_tick/tick = new(subject)
+			GLOB.default_carbon_biology.process_organ_stage(subject, COMSIG_CARBON_BRAIN_TRAUMAS, SSMOBS_DT, fire, tick)
+			qdel(tick)
 		if("liver")
-			subject.handle_liver(SSMOBS_DT, fire)
+			var/datum/biological_tick/tick = new(subject)
+			GLOB.default_carbon_biology.process_organ_stage(subject, COMSIG_CARBON_LIVER_FAILURE, SSMOBS_DT, fire, tick)
+			qdel(tick)
 		if("corruption")
-			subject.handle_corruption(SSMOBS_DT)
+			SEND_SIGNAL(subject, COMSIG_CARBON_POST_METABOLISM, SSMOBS_DT, fire)
 		if("diseases")
 			subject.handle_diseases()
 		if("wounds")
@@ -207,9 +328,11 @@
 		if("active_genes")
 			subject.handle_active_genes()
 		if("heart")
-			subject.handle_heart(SSMOBS_DT, fire)
+			var/datum/biological_tick/tick = new(subject)
+			GLOB.default_carbon_biology.process_organ_stage(subject, COMSIG_CARBON_HEARTBEAT, SSMOBS_DT, fire, tick)
+			qdel(tick)
 		if("spec_life")
-			subject.dna.species.spec_life(subject)
+			subject.dna.species.run_species_life(subject)
 		if("updatehealth")
 			subject.updatehealth()
 		if("mood_clear")
@@ -227,6 +350,8 @@
 			subject.air_update_turf()
 		if("internal")
 			subject.get_breath_from_internal(BREATH_VOLUME)
+
+#endif
 
 /datum/unit_test/human_life_benchmark/proc/summarize_samples(list/samples)
 	var/count = length(samples)
@@ -359,13 +484,13 @@
 /datum/brain_trauma/unit_test_counter/on_life()
 	life_ticks++
 
-/// Ранний выход handle_brain_damage() для мозга без травм не теряет живые травмы.
+// Сигнал травм мозга не теряет живые травмы и допускает пустой список.
 /datum/unit_test/brain_damage_ticks_traumas
 
 /datum/unit_test/brain_damage_ticks_traumas/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	patient.handle_brain_damage()
+	patient.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
 	var/datum/brain_trauma/unit_test_counter/trauma = patient.gain_trauma(/datum/brain_trauma/unit_test_counter, TRAUMA_RESILIENCE_ABSOLUTE)
 	TEST_ASSERT_NOTNULL(trauma, "Травма не повесилась")
-	patient.handle_brain_damage()
+	patient.dispatch_life_function(COMSIG_CARBON_BRAIN_TRAUMAS, 2, 1)
 	TEST_ASSERT_EQUAL(trauma.life_ticks, 1, "Живая травма обязана получить on_life")

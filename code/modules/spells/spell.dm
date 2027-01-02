@@ -148,6 +148,8 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	/// Whether an ability should start cooldown after cast or not.
 	var/should_recharge_after_cast = TRUE
 	var/do_log = TRUE
+	// Заклинания без кнопки тоже принадлежат одному телу.
+	var/datum/weakref/body_owner_ref
 
 	action_icon = 'icons/mob/actions/actions_spells.dmi'
 	action_icon_state = "spell_default"
@@ -226,8 +228,12 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	still_recharging_msg = "<span class='notice'>[name] is still recharging.</span>"
 	charge_counter = charge_max
 
+/obj/effect/proc_holder/spell/proc/revoke()
+	qdel(src)
+
 /obj/effect/proc_holder/spell/Destroy()
 	STOP_PROCESSING(SSfastprocess, src)
+	body_owner_ref = null
 	return ..()
 
 /obj/effect/proc_holder/spell/Trigger(mob/user, skip_can_cast = TRUE)
@@ -280,6 +286,8 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(sound)
 		playMagSound()
 	cast(targets,user=user)
+	if(QDELETED(src))
+		return
 	after_cast(targets)
 	if(action)
 		action.UpdateButtons()

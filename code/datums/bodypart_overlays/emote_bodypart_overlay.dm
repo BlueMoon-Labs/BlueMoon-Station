@@ -60,7 +60,7 @@
 /// Подкрашивает румянец под цвет крови владельца (ящеры краснеют зелёным и т.п.)
 /datum/bodypart_overlay/simple/emote/blush/color_image(image/overlay, obj/item/bodypart/limb, layer_index)
 	var/mob/living/carbon/carbon_owner = limb?.owner
-	var/base_color = carbon_owner?.dna?.species?.exotic_blood_color
+	var/base_color = carbon_owner?.dna?.species?.resolve_blood_color(carbon_owner.dna)
 	if(!base_color)
 		return ..()
 	var/list/blood_hsl = rgb2num(base_color, COLORSPACE_HSL)

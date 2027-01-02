@@ -1,13 +1,13 @@
 /datum/surgery/synthetic_radio_repair
 	name = "Radio module repair"
 	desc = "Операция по восстановлению встроенной радиосистемы синтетика."
-	possible_locs = list(BODY_ZONE_HEAD)
+	target_organ_slot = ORGAN_SLOT_SYNTH_RADIO
 	requires_bodypart_type = BODYPART_ROBOTIC
 	steps = list(/datum/surgery_step/mechanic_open, /datum/surgery_step/open_hatch, /datum/surgery_step/fix_synth_radio, /datum/surgery_step/mechanic_close)
 	icon_state = "cybernetic_eyeballs"
 	radial_priority = SURGERY_RADIAL_PRIORITY_HEAL_ORGAN
 
-/datum/surgery/synthetic_radio_repair/can_start(mob/user, mob/living/carbon/target, obj/item/tool)
+/datum/surgery/synthetic_radio_repair/can_start(mob/user, mob/living/carbon/target, obj/item/tool, limb_id)
 	if(!..())
 		return FALSE
 	return !!target.getorganslot(ORGAN_SLOT_SYNTH_RADIO)

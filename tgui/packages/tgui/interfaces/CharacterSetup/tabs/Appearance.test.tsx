@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { combineReducers, createStore, setGlobalStore } from 'common/redux';
 
 import { backendReducer, backendUpdate } from '../../../backend';
@@ -10,6 +10,11 @@ const sizeLabel = 'Размер тела, %';
 const normalizedSizeLabel = 'Нормализованный размер, %';
 const colorLabel = 'Основной цвет тела';
 const originalResizeObserver = globalThis.ResizeObserver;
+const originalByond = (global as any).Byond;
+
+afterEach(() => {
+  (global as any).Byond = originalByond;
+});
 
 beforeAll(() => {
   globalThis.ResizeObserver = class {
@@ -27,6 +32,7 @@ const renderAppearance = (
   species: string,
   canChangeBodySize: boolean,
   hasMutantColors = false,
+  speciesId: string | null = species.toLowerCase(),
 ) => {
   const store = createStore(
     combineReducers({ backend: backendReducer, debug: debugReducer }),
@@ -39,7 +45,11 @@ const renderAppearance = (
         appearanceSplitView: false,
         appearance: {
           species,
-          speciesList: [species],
+          speciesId,
+          speciesList: [
+            ...(speciesId ? [{ value: speciesId, label: species }] : []),
+            { value: 'mammal', label: 'Anthropomorph' },
+          ],
           canChangeBodySize,
           hasMutantColors,
           values: { body_size: 90, normalized_size: 100, mcolor: '#FFFFFF' },
@@ -59,6 +69,22 @@ const renderAppearance = (
   );
   render(<AppearanceTab />);
 };
+
+test('выбор вида отправляет ID, а в меню видно название', () => {
+  const topic = jest.fn();
+  (global as any).Byond = { topic, winset: () => {} };
+  renderAppearance('Human', false);
+  fireEvent.click(screen.getByText('Human'));
+  fireEvent.click(screen.getByText('Anthropomorph'));
+  const actions = topic.mock.calls.filter(([msg]) => msg.type === 'act/set_species');
+  expect(actions).toHaveLength(1);
+  expect(JSON.parse(actions[0][0].payload)).toEqual({ value: 'mammal' });
+});
+
+test('недоступный вид остаётся виден до явного выбора', () => {
+  renderAppearance('Dwarf', false, false, null);
+  expect(screen.getByText('Dwarf (недоступно)')).toBeTruthy();
+});
 
 test('вокс может менять размер тела, не получая настройки цвета', () => {
   renderAppearance('Vox', true);

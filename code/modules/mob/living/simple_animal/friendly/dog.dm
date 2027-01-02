@@ -48,6 +48,22 @@
 	var/shaved = FALSE
 	var/nofur = FALSE 		//Corgis that have risen past the material plane of existence.
 
+// Снимаем только физически оставшиеся вещи до уничтожения временного тела.
+/mob/living/simple_animal/pet/dog/corgi/release_shape_equipment(mob/living/body, turf/destination)
+	var/obj/item/hat = inventory_head
+	var/list/equipment = list(hat, inventory_back, pcollar, access_card)
+	inventory_head = null
+	inventory_back = null
+	pcollar = null
+	access_card = null
+	for(var/obj/item/item in equipment)
+		if(QDELETED(item) || item.loc != src)
+			continue
+		if(item == hat && !QDELETED(body) && body.equip_to_slot_if_possible(item, ITEM_SLOT_HEAD, disable_warning = TRUE))
+			continue
+		if(!QDELETED(item) && item.loc == src)
+			item.forceMove(destination)
+
 /mob/living/simple_animal/pet/dog/corgi/Destroy()
 	QDEL_NULL(inventory_head)
 	QDEL_NULL(inventory_back)
@@ -376,6 +392,8 @@ GLOBAL_LIST_INIT(strippable_corgi_items, create_strippable_list(list(
 				"<span class='notice'>You put [item_to_add] on [real_name]'s head. [src] gives you a peculiar look, then wags [ru_ego()] tail once and barks.</span>",
 				"<span class='hear'>You hear a friendly-sounding bark.</span>")
 		item_to_add.forceMove(src)
+		if(QDELETED(src) || QDELETED(item_to_add) || item_to_add.loc != src)
+			return FALSE
 		src.inventory_head = item_to_add
 		update_corgi_fluff()
 		regenerate_icons()

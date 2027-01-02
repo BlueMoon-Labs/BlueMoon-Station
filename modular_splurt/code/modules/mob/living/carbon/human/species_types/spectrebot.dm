@@ -14,6 +14,28 @@
 	meat = /obj/item/reagent_containers/food/snacks/meat/slab/human/mutant/ipc
 	gib_types = list(/obj/effect/gibspawner/ipc, /obj/effect/gibspawner/ipc/bodypartless)
 
+	organ_layout = list(
+		BODY_ZONE_HEAD = list(
+			BODY_ZONE_PRECISE_EYES = list(
+				ORGAN_SLOT_EYES = new /datum/organ_socket/organ(/obj/item/organ/eyes/spectre),
+			),
+			ORGAN_SLOT_EARS = new /datum/organ_socket/organ(/obj/item/organ/ears/ipc),
+			BODY_ZONE_PRECISE_MOUTH = list(
+				ORGAN_SLOT_TONGUE = new /datum/organ_socket/organ(/obj/item/organ/tongue/robot/ipc),
+			),
+			ORGAN_SLOT_BRAIN = new /datum/organ_socket/consciousness/posibrain,
+		),
+		BODY_ZONE_CHEST = list(
+			ORGAN_SLOT_HEART = new /datum/organ_socket/organ(/obj/item/organ/heart/ipc),
+			ORGAN_SLOT_LUNGS = new /datum/organ_socket/organ(/obj/item/organ/lungs/ipc),
+			ORGAN_SLOT_LIVER = new /datum/organ_socket/organ(/obj/item/organ/liver/ipc),
+			ORGAN_SLOT_STOMACH = new /datum/organ_socket/organ(/obj/item/organ/stomach/ipc),
+			ORGAN_SLOT_POWER_CELL = new /datum/organ_socket/item/cell,
+		),
+		BODY_ZONE_L_ARM = list(
+			ORGAN_SLOT_LEFT_ARM_AUG = new /datum/organ_socket/organ(/obj/item/organ/cyberimp/arm/power_cord, regenerates = FALSE),
+		),
+	)
 // BLUEMOON ADD START
 	punchdamagelow = 5 // больше среднего урона с руки, чем у людей
 	minimal_damage_threshold = 5 // слабый удар кулаком не наносит повреждений - по сути, баллон и более половины ударов кулаком всё ещё сильнее
@@ -26,18 +48,8 @@
 	balance_point_values = TRUE
 
 	//Just robo looking parts.
-	mutant_heart = /obj/item/organ/heart/ipc
-	mutantlungs = /obj/item/organ/lungs/ipc
-	mutantliver = /obj/item/organ/liver/ipc
-	mutantstomach = /obj/item/organ/stomach/ipc
-	mutanteyes = /obj/item/organ/eyes/spectre
-	mutantears = /obj/item/organ/ears/ipc
-	mutanttongue = /obj/item/organ/tongue/robot/ipc
-	mutant_brain = /obj/item/organ/brain/ipc
-	mutantappendix = null // BLUEMOON REMOVAL - у синтетиков нет аппендикса
 
 	//special cybernetic organ for getting power from apcs
-	mutant_organs = list(/obj/item/organ/cyberimp/arm/power_cord)
 
 	exotic_bloodtype = "HF" // BLUEMOON EDIT - было "S"
 	exotic_blood_color = BLOOD_COLOR_OIL
@@ -49,15 +61,12 @@
 	eye_type = "spectre"
 
 /datum/species/spectrebot/on_species_gain(mob/living/carbon/C, datum/species/old_species, pref_load)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.AddSource("SPECIES")
+	attach_synth_interface(C)
 	. = ..()
 
 /datum/species/spectrebot/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
-	var/datum/component/neural_interface/interface = C.LoadComponent(/datum/component/neural_interface)
-	interface?.RemoveSource("SPECIES")
+	detach_synth_interface(C)
 	. = ..()
 
 /datum/species/spectrebot/spec_updatehealth(mob/living/carbon/human/H)
-	if(H.getCloneLoss() > 0)
-		H.setCloneLoss(0, TRUE)
+	clear_synth_clone_damage(H)

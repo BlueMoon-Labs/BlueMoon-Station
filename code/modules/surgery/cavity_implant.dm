@@ -7,7 +7,9 @@
 	icon_state = "drill"
 	radial_priority = SURGERY_RADIAL_PRIORITY_OTHER_SECOND
 
-//handle cavity
+/datum/surgery/cavity_implant/accepts_bodypart(obj/item/bodypart/part)
+	return istype(part, /obj/item/bodypart/chest) && ..()
+
 /datum/surgery_step/handle_cavity
 	name = "Имплантировать Предмет"
 	accept_hand = 1
@@ -17,46 +19,60 @@
 	time = 32
 	preop_sound = 'sound/surgery/organ1.ogg'
 	success_sound = 'sound/surgery/organ2.ogg'
-	var/obj/item/IC = null
+	var/datum/weakref/selected_item
 
 /datum/surgery_step/handle_cavity/tool_check(mob/user, obj/item/tool)
-	if(istype(tool, /obj/item/cautery) || istype(tool, /obj/item/gun/energy/laser))
+	return !istype(tool, /obj/item/cautery) && !istype(tool, /obj/item/gun/energy/laser) && !tool.get_temperature()
+
+/datum/surgery_step/handle_cavity/selection_valid(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(QDELETED(surgery) || surgery.target != target || !surgery.has_current_target())
 		return FALSE
-	return !tool.get_temperature()
+	var/obj/item/bodypart/chest/chest = surgery.operated_bodypart
+	var/obj/item/item = selected_item?.resolve()
+	if(!istype(chest) || !item || QDELETED(user) || user.get_active_held_item() != tool)
+		return FALSE
+	if(!tool)
+		return chest.cavity_item == item && item.loc == target
+	return item == tool && item.loc == user && !chest.cavity_item && tool_check(user, tool) \
+		&& item.w_class <= WEIGHT_CLASS_NORMAL && !HAS_TRAIT(item, TRAIT_NODROP) && !isorgan(item)
 
-/datum/surgery_step/handle_cavity/preop(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/obj/item/bodypart/chest/CH = target.get_bodypart(BODY_ZONE_CHEST)
-	IC = CH.cavity_item
+/datum/surgery_step/handle_cavity/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	var/obj/item/bodypart/chest/chest = surgery.operated_bodypart
+	if(!istype(chest))
+		return -1
+	var/obj/item/item = tool || chest.cavity_item
+	selected_item = item ? WEAKREF(item) : null
+	if(!selection_valid(user, target, target_zone, tool, surgery))
+		to_chat(user, span_warning(tool ? "Не удаётся поместить [tool] в полость." : "В полости ничего нет."))
+		return -1
 	if(tool)
-		display_results(user, target, "<span class='notice'>You begin to insert [tool] into [target]'s [target_zone]...</span>",
-			"[user] begins to insert [tool] into [target]'s [target_zone].",
-			"[user] begins to insert [tool.w_class > WEIGHT_CLASS_SMALL ? tool : "something"] into [target]'s [target_zone].")
+		display_results(user, target, span_notice("Вы начинаете помещать [tool] в полость тела [target]."),
+			"[user] начинает помещать [tool] в полость тела [target].",
+			"[user] начинает помещать [tool.w_class > WEIGHT_CLASS_SMALL ? tool : "что-то"] в полость тела [target].")
 	else
-		display_results(user, target, "<span class='notice'>You check for items in [target]'s [target_zone]...</span>",
-			"[user] checks for items in [target]'s [target_zone].",
-			"[user] looks for something in [target]'s [target_zone].")
+		display_results(user, target, span_notice("Вы прощупываете полость тела [target]."),
+			"[user] прощупывает полость тела [target].", "[user] что-то ищет в теле [target].")
 
-/datum/surgery_step/handle_cavity/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, datum/surgery/surgery)
-	var/obj/item/bodypart/chest/CH = target.get_bodypart(BODY_ZONE_CHEST)
+/datum/surgery_step/handle_cavity/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
+	if(!selection_valid(user, target, target_zone, tool, surgery))
+		return FALSE
+	var/obj/item/bodypart/chest/chest = surgery.operated_bodypart
+	var/obj/item/item = selected_item.resolve()
 	if(tool)
-		if(IC || tool.w_class > WEIGHT_CLASS_NORMAL || HAS_TRAIT(tool, TRAIT_NODROP) || istype(tool, /obj/item/organ))
-			to_chat(user, "<span class='warning'>You can't seem to fit [tool] in [target]'s [target_zone]!</span>")
+		if(!user.transferItemToLoc(item, target) || QDELETED(item) || item.loc != target)
 			return FALSE
-		else
-			display_results(user, target, "<span class='notice'>You stuff [tool] into [target]'s [target_zone].</span>",
-				"[user] stuffs [tool] into [target]'s [target_zone]!",
-				"[user] stuffs [tool.w_class > WEIGHT_CLASS_SMALL ? tool : "something"] into [target]'s [target_zone].")
-			user.transferItemToLoc(tool, target, TRUE)
-			CH.cavity_item = tool
-			return TRUE
+		if(QDELETED(surgery) || !surgery.has_current_target() || !chest.bind_cavity_item(item))
+			if(!QDELETED(user) && !(item.item_flags & IN_INVENTORY) && chest.cavity_item != item)
+				user.put_in_hands(item, merge_stacks = FALSE)
+			return FALSE
+		display_results(user, target, span_notice("Вы помещаете [item] в полость тела [target]."),
+			"[user] помещает [item] в полость тела [target].",
+			"[user] помещает [item.w_class > WEIGHT_CLASS_SMALL ? item : "что-то"] в полость тела [target].")
 	else
-		if(IC)
-			display_results(user, target, "<span class='notice'>You pull [IC] out of [target]'s [target_zone].</span>",
-				"[user] pulls [IC] out of [target]'s [target_zone]!",
-				"[user] pulls [IC.w_class > WEIGHT_CLASS_SMALL ? IC : "something"] out of [target]'s [target_zone].")
-			user.put_in_hands(IC)
-			CH.cavity_item = null
-			return TRUE
-		else
-			to_chat(user, "<span class='warning'>You don't find anything in [target]'s [target_zone].</span>")
+		user.put_in_hands(item, merge_stacks = FALSE)
+		if(QDELETED(item) || chest.cavity_item == item || (!user.is_holding(item) && item.loc != user.drop_location()))
 			return FALSE
+		display_results(user, target, span_notice("Вы извлекаете [item] из тела [target]."),
+			"[user] извлекает [item] из тела [target].",
+			"[user] извлекает [item.w_class > WEIGHT_CLASS_SMALL ? item : "что-то"] из тела [target].")
+	return TRUE

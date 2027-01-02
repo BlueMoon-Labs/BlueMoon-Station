@@ -62,7 +62,7 @@
 	build_type = MECHFAB
 	construction_time = 40
 	materials = list(/datum/material/iron = 1000, /datum/material/glass = 300, /datum/material/silver = 500, /datum/material/gold = 400)
-	build_path = /obj/item/organ/stomach/ipc/biogenerator
+	build_path = /obj/item/organ/biogenerator
 	category = list("Cybernetics")
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 

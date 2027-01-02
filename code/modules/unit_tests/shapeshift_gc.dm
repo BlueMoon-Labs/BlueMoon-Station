@@ -2,10 +2,7 @@
 /// Regression coverage for the round-log leak trio: shape mob stranded in
 /// GLOB.simple_animals[AI_ON] (direct AIStatus write bypassing toggle_ai),
 /// plus the shapeshift_holder <-> soullink reference cycle.
-/datum/unit_test/gc_shapeshift_cycle_cleanup
-	parent_type = /datum/unit_test/gc_rewrite_base
-
-/datum/unit_test/gc_shapeshift_cycle_cleanup/Run()
+/datum/unit_test/gc_rewrite_base/gc_shapeshift_cycle_cleanup/Run()
 	configure_immediate_gc()
 
 	var/mob/living/carbon/human/caster = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
@@ -59,10 +56,7 @@
 
 /// Test: the Beast Spirit quirk transform (the exact trio from round logs:
 /// beastspirit + shapeshift_holder + soullink/shapeshift) collects cleanly.
-/datum/unit_test/gc_beastspirit_cycle_cleanup
-	parent_type = /datum/unit_test/gc_rewrite_base
-
-/datum/unit_test/gc_beastspirit_cycle_cleanup/Run()
+/datum/unit_test/gc_rewrite_base/gc_beastspirit_cycle_cleanup/Run()
 	configure_immediate_gc()
 
 	var/mob/living/carbon/human/caster = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)

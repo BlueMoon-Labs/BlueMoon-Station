@@ -6,7 +6,7 @@
 	icon_state = "mindshock"
 	mind_control_uses = 1
 	mind_control_duration = 6000
-	var/list/mob/living/carbon/human/broadcasted_mobs = list()
+	var/list/datum/weakref/broadcasted_mobs = list()
 
 /obj/item/organ/heart/gland/mindshock/activate()
 	to_chat(owner, "<span class='notice'>You get a headache.</span>")
@@ -37,28 +37,19 @@
 		if(H.stat)
 			continue
 
-		broadcasted_mobs += H
-		to_chat(H, "<span class='userdanger'>You suddenly feel an irresistible compulsion to follow an order...</span>")
-		to_chat(H, "<span class='mind_control'>[command]</span>")
-
+		broadcasted_mobs += WEAKREF(H)
+		show_order(H, command)
 		antag_training_admin_log(owner, "[key_name(user)] broadcasted an abductor mind control message from [key_name(owner)] to [key_name(H)]: [command]", "[key_name(user)] broadcasted an abductor mind control message from [key_name(owner)] to [key_name(H)]: [command]")
-
-		var/atom/movable/screen/alert/mind_control/mind_alert = H.throw_alert("mind_control", /atom/movable/screen/alert/mind_control)
-		mind_alert.command = command
 
 	if(LAZYLEN(broadcasted_mobs))
 		active_mind_control = TRUE
-		addtimer(CALLBACK(src, PROC_REF(clear_mind_control)), mind_control_duration)
+		control_expiry = while_installed(CALLBACK(src, PROC_REF(clear_mind_control)), mind_control_duration)
 
 	update_gland_hud()
 	return TRUE
 
 /obj/item/organ/heart/gland/mindshock/clear_mind_control()
-	if(!active_mind_control || !LAZYLEN(broadcasted_mobs))
-		return FALSE
-	for(var/M in broadcasted_mobs)
-		var/mob/living/carbon/human/H = M
-		to_chat(H, "<span class='userdanger'>You feel the compulsion fade, and you <i>completely forget</i> about your previous orders.</span>")
-		H.clear_alert("mind_control")
-	active_mind_control = FALSE
-	return TRUE
+	for(var/datum/weakref/reference as anything in broadcasted_mobs)
+		forget_order(reference.resolve())
+	broadcasted_mobs.Cut()
+	return ..()

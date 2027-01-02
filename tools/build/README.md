@@ -5,9 +5,8 @@ This build script is the recommended way to compile the game, including not only
 - VSCode:
   a) Press `Ctrl+Shift+B` to build.
   b) Press `F5` to build and run with debugger attached.
-- Windows:
-  a) Double-click `BUILD.bat` in the repository root to build (will wait for a key press before it closes).
-  b) Double-click `tools/build/build.bat` to build (will exit as soon as it finishes building).
+- Windows: run `Build.bat` in the repository root or `tools/build/build.bat`.
+  Both use the same launcher as the VS Code tasks.
 - Linux:
   a) Run `tools/build/build` from the repository root.
 
@@ -17,6 +16,22 @@ repairs ownership of that generated file with `sudo` when needed. Continue to
 run builds without `sudo`.
 
 The script will skip build steps whose inputs have not changed since the last run.
+
+## Временные файлы TGUI на Windows
+
+Цели `tgui`, `tgui-analyze` и `tgui-dev` запускают дочерние Yarn/Vite-процессы
+с отдельным каталогом `LocalLow/MOLOT-BlueMoon-Station/tgui-*` в профиле
+пользователя. Он нужен, когда `esbuild.exe` унаследовал низкий уровень целостности
+Windows из checkout: такой процесс не может удалить временный файл, созданный
+системным Node в обычном `Temp`. Обычных разрешений FullControl для этого
+недостаточно. Права проекта и исполняемых файлов не изменяются.
+
+Путь определяется через абсолютный `LOCALAPPDATA`; `TEMP` и `TMP` меняются
+только у дочерних процессов TGUI. Каталог уникален для каждого запуска и
+удаляется после завершения, включая отказ сборки и синхронный выход Juke при отмене. Если очистке мешает открытый
+файл, сборщик сообщает оставшийся путь. На остальных платформах окружение
+сохраняется. Прямой вызов Yarn из `tgui/` эту обёртку не использует; для обычной
+локальной сборки запускайте `tools\build\build.bat -DLOWMEMORYMODE`.
 
 ## Unit tests
 
@@ -48,12 +63,22 @@ when sources or the local BYOND compiler change.
 - `--test-list=file` runs only the listed test types.
 - `--prebuilt` runs the DMB that is already there instead of compiling it, and
   `--world-timeout=MINUTES` kills a hung world.
-- `--retry-failed` runs the failed tests of a world once more in a fresh world.
-  If all of them pass there, they are reported as flaky and the run stays clean.
-  A world with more than ten failures is not retried.
+- `--retry-failed` retries one to ten failed tests in a fresh world only if the
+  original process exited normally. All of those tests must pass together and
+  the retry must produce `clean_run.lk` and exit normally. A timeout, signal or
+  nonzero exit cannot be recovered by retrying individual tests.
 
 `--warnings-as-errors` fails `dm` and `dm-test-build` on any DreamMaker warning,
-as CI does.
+as CI does. A build made without this option cannot satisfy a subsequent strict
+check. Juke records successful strict checks under `data/` for each artifact.
+
+The CI compile check `tools/build/build --ci dm-test-build -DCITESTING -DALL_MAPS --warnings-as-errors`
+compiles two groups from `_maps/_basemap.dm`, each including CentCom. DreamMaker
+516.1694 can crash while saving one DMB containing all 41 levels. Both groups
+must finish successfully. Changes to map files or a missing output invalidate
+the cached target. The group defines are internal to the builder. To run a
+station use `--unit-test-profile=full-map --maps=metastation` instead.
+Keep `ALL_TEMPLATES` in a separate compilation.
 
 ## Getting list of available targets
 
@@ -65,8 +90,13 @@ tools/build/build --help
 
 ## Dependencies
 
-- On Windows, `BUILD.bat` will automatically install a private (vendored) copy of Node
-  and download the pinned `rust_g.dll` on the first build. The download comes from the
+- On Windows, local builds use the first `node.exe` on `PATH` if it runs Node 26 or
+  newer. This avoids a repeated BYOND data folder prompt observed when starting
+  DreamMaker from the private Node 24 runtime. If this check fails, the launcher
+  bootstraps the version pinned in `dependencies.sh`. Set `TG_BOOTSTRAP_NODE_WINDOWS=1`
+  to force that version. TGS always uses the pinned version. A build failure never
+  triggers a second build with a different Node.
+- On Windows, the first build downloads the pinned `rust_g.dll`. The download comes from the
   official `tgstation/rust-g` release and is accepted only when its SHA-256 matches
   `RUST_G_DLL_SHA256` in `dependencies.sh`. Set `CBT_SKIP_RUST_G_DOWNLOAD=1` to skip it,
   for example when you use a custom build of rust-g.

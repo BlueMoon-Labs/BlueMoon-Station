@@ -14,5 +14,6 @@
 		return
 	var/mob/living/carbon/human/H = owner
 	var/datum/species/species = H.dna.species
-	to_chat(H, "<span class='warning'>You feel your blood heat up for a moment.</span>")
+	to_chat(H, span_warning("На мгновение кровь становится горячей."))
 	species.exotic_blood = get_random_reagent_id()
+	species.bind_reagent_reactions(H)

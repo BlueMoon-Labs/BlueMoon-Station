@@ -26,10 +26,10 @@
 	var/appears_dead = 0
 	if (stat == DEAD)
 		appears_dead = 1
-		if(getorgan(/obj/item/organ/brain))
-			. += "<span class='deadsay'>[t_He] не подает признаков жизни.</span>"
-		else if(get_bodypart(BODY_ZONE_HEAD))
-			. += "<span class='deadsay'>Похоже, что [t_his] мозг отсутствует...</span>"
+		if(!get_anatomy_item(ORGAN_SLOT_BRAIN) && brain_in_head() && get_bodypart(BODY_ZONE_HEAD))
+			. += span_deadsay("Похоже, что [t_his] [html_encode(get_brain_name(include_missing = TRUE))] отсутствует...")
+		else
+			. += span_deadsay("[t_He] не подаёт признаков жизни.")
 
 	var/list/msg = list("<span class='warning'>")
 	var/list/missing = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)

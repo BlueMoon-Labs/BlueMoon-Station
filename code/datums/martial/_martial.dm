@@ -48,10 +48,11 @@
 /datum/martial_art/proc/reset_streak(mob/living/carbon/human/new_target)
 	if(timerid)
 		deltimer(timerid)
+		timerid = null
 	current_target = new_target
 	streak = ""
-	var/mob/living/holder_living = holder.resolve()
-	holder_living?.hud_used?.combo_display.update_icon_state(streak)
+	var/mob/living/holder_living = holder?.resolve()
+	holder_living?.hud_used?.combo_display?.update_icon_state(streak)
 
 /datum/martial_art/proc/damage_roll(mob/living/carbon/human/A, mob/living/carbon/human/D)
 	//Here we roll for our damage to be added into the damage var in the various attack procs. This is changed depending on whether we are in combat mode, lying down, or if our target is in combat mode.
@@ -63,41 +64,41 @@
 /datum/martial_art/proc/teach(mob/living/carbon/human/owner_human, make_temporary = FALSE)
 	if(!istype(owner_human) || !owner_human.mind)
 		return FALSE
-	if(owner_human.mind.martial_art)
-		if(make_temporary)
-			if(!owner_human.mind.martial_art.allow_temp_override)
-				return FALSE
-			store(owner_human.mind.martial_art,owner_human)
-		else
-			owner_human.mind.martial_art.on_remove(owner_human)
-	else if(make_temporary)
-		base = owner_human.mind.default_martial_art
+	var/datum/mind/student = owner_human.mind
+	var/datum/martial_art/previous = student.martial_art || student.default_martial_art
+	if(make_temporary && !previous.allow_temp_override)
+		return FALSE
+	if(previous != src)
+		base = make_temporary ? (previous.base || previous) : null
+	previous.detach_from_body(owner_human)
+	student.martial_art = src
+	// Общий стиль по умолчанию не принадлежит ни одному конкретному телу.
+	if(src == student.default_martial_art)
+		return TRUE
 	if(help_verb)
 		add_verb(owner_human, help_verb)
-	owner_human.mind.martial_art = src
 	holder = WEAKREF(owner_human)
 	if(pugilist)
 		ADD_TRAIT(owner_human, TRAIT_PUGILIST, MARTIAL_ARTIST_TRAIT)
 	return TRUE
 
-/datum/martial_art/proc/store(datum/martial_art/M,mob/living/carbon/human/owner_human)
-	M.on_remove(owner_human)
-	if(M.base) //Checks if M is temporary, if so it will not be stored.
-		base = M.base
-	else //Otherwise, M is stored.
-		base = M
+// Знание остаётся у разума, а эффекты и незавершённые комбинации принадлежат прежнему телу.
+/datum/martial_art/proc/detach_from_body(mob/living/carbon/human/body)
+	if(!holder || holder.resolve() != body)
+		return
+	reset_streak(null)
+	holder = null
+	if(!QDELETED(body))
+		on_remove(body)
+		if(pugilist)
+			REMOVE_TRAIT(body, TRAIT_PUGILIST, MARTIAL_ARTIST_TRAIT)
 
 /datum/martial_art/proc/remove(mob/living/carbon/human/owner_human)
 	if(!istype(owner_human) || !owner_human.mind || owner_human.mind.martial_art != src)
 		return
-	on_remove(owner_human)
-	if(base)
-		base.teach(owner_human)
-	else
-		var/datum/martial_art/X = owner_human.mind.default_martial_art
-		X.teach(owner_human)
-	REMOVE_TRAIT(owner_human, TRAIT_PUGILIST, MARTIAL_ARTIST_TRAIT)
-	holder = null
+	var/datum/martial_art/restore = base || owner_human.mind.default_martial_art
+	base = null
+	restore.teach(owner_human, FALSE)
 
 /datum/martial_art/proc/on_remove(mob/living/carbon/human/owner_human)
 	if(help_verb)

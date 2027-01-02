@@ -421,7 +421,7 @@
 		return JOB_UNAVAILABLE_PLAYTIME
 	if(latejoin && !job.special_check_latejoin(client))
 		return JOB_UNAVAILABLE_GENERIC
-	if(!client.prefs.pref_species.qualifies_for_rank(rank, client.prefs.features))
+	if(!client.prefs.species_qualifies_for_rank(rank))
 		return JOB_UNAVAILABLE_SPECIESLOCK
 	return JOB_AVAILABLE
 
@@ -558,7 +558,7 @@
 						SSticker.mode.make_antag_chance(humanc)
 
 	if(humanc && CONFIG_GET(flag/roundstart_traits))
-		SSquirks.AssignQuirks(humanc, humanc.client, TRUE, FALSE, job, FALSE)
+		SSquirks.AssignQuirks(humanc, humanc.client, TRUE, FALSE, job, FALSE, creating_character = TRUE)
 		GLOB.data_core.notes_traits_modify(humanc)
 	//sandstorm change
 	if(humanc)
@@ -590,10 +590,15 @@
 	open_job_menu()
 
 /mob/dead/new_player/proc/create_character(transfer_after, defer_render = FALSE)
-	if(!client)
+	if(!client || !client.prefs || spawning)
 		return
+	// После отказанного Login повторяем передачу уже подготовленного тела.
+	if(!QDELETED(new_character))
+		return transfer_after ? transfer_character(TRUE) : new_character
 	var/datum/weakref/client_ref = WEAKREF(client)
-	spawning = 1
+	var/datum/preferences/prefs = client.prefs
+	var/source_ckey = ckey
+	spawning = TRUE
 	close_spawn_windows()
 
 	var/mob/living/carbon/human/H = new(loc)
@@ -603,58 +608,119 @@
 	var/frn = CONFIG_GET(flag/force_random_names)
 	if(!frn)
 		frn = jobban_isbanned(src, "appearance")
-	if(QDELETED(src) || !client || client != client_ref.resolve())
-		qdel(H)
-		if(!QDELETED(src))
-			spawning = FALSE
+	if(!can_create_character(client_ref, prefs))
+		cancel_character_creation(H)
 		return
 	if(frn)
-		client.prefs.random_character(preserve_height = FALSE)
-		client.prefs.real_name = client.prefs.pref_species.random_name(gender,1)
-	client.prefs.apply_persistent_scars(H)
-
-	client.prefs.copy_to(H, initial_spawn = TRUE)
-	client.prefs.apply_persistent_nif(H)
-
-	// BLUEMOON ADD START - загрузка татуировок (после copy_to, чтобы regenerate_limbs() не уничтожил данные)
-	client.prefs.apply_tattoos_to_human(H)
-	// BLUEMOON ADD END
-	H.dna.update_dna_identity()
-	var/datum/mind/player_mind = mind
-	if(player_mind)
-		player_mind.set_syndimatic_character(client.prefs, client.ckey, H)
-		if(transfer_after)
-			player_mind.late_joiner = TRUE
-		player_mind.active = 0					//we wish to transfer the key manually
-		// Навык движения задаётся до входа в исходное тело, чтобы хвост не считался непривычным.
-		player_mind.set_original_character(H)
-		var/datum/preferences/prefs = client.prefs
-		LAZYSET(prefs.slots_joined_as, "[prefs.default_slot]", list("mind" = WEAKREF(player_mind), "scars_index" = prefs.scars_index))
-		player_mind.transfer_to(H)					//won't transfer key since the mind is not active
-
-	H.name = real_name
-	. = H
-	new_character = .
+		prefs.random_character(preserve_height = FALSE)
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(can_create_character), client_ref, prefs)
+	if(!prepare_character_body(H, prefs, frn, validate) || !prepare_character_mind(H, prefs, validate))
+		cancel_character_creation(H)
+		return
+	var/datum/mind/player_mind = H.mind
+	player_mind.set_syndimatic_character(prefs, source_ckey, H)
 	if(transfer_after)
-		transfer_character(TRUE)
+		player_mind.late_joiner = TRUE
+	. = H
+	new_character = H
+	if(transfer_after && !transfer_character(TRUE))
+		return null
+
+// Смена сессии или повторный вход в создание не должны завершить старую операцию.
+/mob/dead/new_player/proc/can_create_character(datum/weakref/client_ref, datum/preferences/prefs)
+	return !QDELETED(src) && client && client == client_ref?.resolve() && client.prefs == prefs && spawning && !new_character
+
+/mob/dead/new_player/proc/prepare_character_body(mob/living/carbon/human/body, datum/preferences/prefs, force_random_name = FALSE, datum/callback/validate)
+	if(QDELETED(body) || QDELETED(prefs) || (validate && !validate.Invoke()))
+		return FALSE
+	prefs.apply_persistent_scars(body)
+	if(!prefs.copy_to(body, initial_spawn = TRUE, force_random_name = force_random_name) || QDELETED(body) || (validate && !validate.Invoke()))
+		return FALSE
+	prefs.apply_persistent_nif(body)
+	if(QDELETED(body) || (validate && !validate.Invoke()))
+		return FALSE
+	// Татуировки загружаются после copy_to, поскольку тот может пересоздать конечности.
+	prefs.apply_tattoos_to_human(body)
+	if(QDELETED(body) || !body.dna || (validate && !validate.Invoke()))
+		return FALSE
+	body.dna.update_dna_identity()
+	return TRUE
+
+// Состояние входа публикуется только после подтверждённого переноса разума.
+/mob/dead/new_player/proc/prepare_character_mind(mob/living/carbon/human/body, datum/preferences/prefs, datum/callback/validate)
+	var/datum/mind/player_mind = mind
+	if(QDELETED(player_mind) || QDELETED(prefs) || QDELETED(body) || (validate && !validate.Invoke()))
+		return FALSE
+	var/previous_active = player_mind.active
+	player_mind.active = FALSE
+	if(!player_mind.try_transfer_from(src, body, validate = validate))
+		if(!QDELETED(player_mind) && player_mind.current == src)
+			player_mind.active = previous_active
+		return FALSE
+	// После фиксации переноса сохраняем связь даже при изменении сессии завершающим сигналом.
+	new_character = body
+	// Навык движения задаётся до входа клиента, чтобы хвост не считался непривычным.
+	player_mind.set_original_character(body)
+	if(QDELETED(body) || body.mind != player_mind || player_mind.current != body)
+		return FALSE
+	LAZYSET(prefs.slots_joined_as, "[prefs.default_slot]", list("mind" = WEAKREF(player_mind), "scars_index" = prefs.scars_index))
+	return TRUE
+
+/mob/dead/new_player/proc/cancel_character_creation(mob/living/carbon/human/body)
+	// Расширяемый обработчик мог занять тело: чужую личность вместе с оболочкой не удаляем.
+	if(!QDELETED(body) && !body.mind && !body.key && !body.client)
+		qdel(body)
+	if(QDELETED(src))
+		return
+	if(new_character == body && (QDELETED(body) || !body.mind))
+		new_character = null
+	spawning = FALSE
+	ready = PLAYER_NOT_READY
+	if(client)
+		to_chat(src, span_warning("Не удалось создать персонажа. Проверьте модификации и повторите вход. Настройки сохранены."))
+		new_player_panel()
 
 /mob/dead/new_player/proc/transfer_character(late_transfer = FALSE)
-	. = new_character
+	var/mob/living/character = new_character
+	if(QDELETED(character) || !client || !key)
+		spawning = FALSE
+		ready = PLAYER_NOT_READY
+		if(QDELETED(character))
+			new_character = null
+		return null
+	var/datum/mind/player_mind = character.mind
+	if(QDELETED(player_mind) || player_mind.current != character || ckey(player_mind.key) != ckey)
+		spawning = FALSE
+		ready = PLAYER_NOT_READY
+		return null
+	var/source_key = key
+	var/source_ckey = ckey
+	var/client/source_client = client
+	spawning = TRUE
+	character.key = source_key
+	// Login может удалить тело или перенаправить клиента. Лобби и награда ждут подтверждения.
+	if(QDELETED(character) || character.client != source_client || character.key != source_key || character.mind != player_mind)
+		if(!QDELETED(src))
+			spawning = FALSE
+			ready = PLAYER_NOT_READY
+			if(QDELETED(character))
+				new_character = null
+		return null
+	. = character
 	if(.)
 		var/award_ready_metadollar = ready_reward_pending
 		if(award_ready_metadollar)
 			ready_reward_pending = FALSE
-			SSmetadollars.metadollar_adjust(1, src.ckey, src.key)
-		new_character.key = key		//Manually transfer the key to log them in
+			SSmetadollars.metadollar_adjust(1, source_ckey, source_key)
 		//splurt change
-		if(jobban_isbanned(new_character, "pacifist"))
-			to_chat(new_character, "<span class='cult'>You are pacification banned. Pacifist has been force applied.</span>")
-			ADD_TRAIT(new_character, TRAIT_PACIFISM, "pacification ban")
+		if(jobban_isbanned(character, "pacifist"))
+			to_chat(character, span_cult("Вам запрещена игра без пацифизма. Пацифизм применён принудительно."))
+			ADD_TRAIT(character, TRAIT_PACIFISM, "pacification ban")
 		//
-		new_character.stop_sound_channel(CHANNEL_LOBBYMUSIC)
-		SEND_SIGNAL(new_character, COMSIG_MOB_CLIENT_JOINED_FROM_LOBBY, new_character?.client, late_transfer)
+		character.stop_sound_channel(CHANNEL_LOBBYMUSIC)
+		SEND_SIGNAL(character, COMSIG_MOB_CLIENT_JOINED_FROM_LOBBY, character.client, late_transfer)
 		if(award_ready_metadollar)
-			to_chat(new_character, span_notice("Вы получили 1 метадоллар за готовность к раунду!"))
+			to_chat(character, span_notice("Вы получили 1 метадоллар за готовность к раунду!"))
 		new_character = null
 		qdel(src)
 
@@ -717,6 +783,9 @@
 // Пресет с удалённой отрицательной особенностью можно исправить в меню без сброса остальных настроек.
 /mob/dead/new_player/proc/check_quirk_balance()
 	if(!client)
+		return FALSE
+	if(client.prefs.organ_modification_balance() < 0)
+		to_chat(src, span_warning("Превышен бюджет органов. Скорректируйте органы и кибернетические модули во вкладке «Модификации» перед входом в раунд."))
 		return FALSE
 	for(var/feature_id in client.prefs.innate_features)
 		var/datum/innate_feature/feature = GLOB.innate_features[feature_id]

@@ -47,11 +47,28 @@
 	SSdcs.elements_by_type -= type
 	return ..()
 
-/datum/element/Destroy(force)
-	if(!force)
-		return QDEL_HINT_LETMELIVE
-	SSdcs.elements_by_type -= type
-	return ..()
+// Число одинаковых выдач хранится отдельно для каждой цели. Источник не входит в ключ SSdcs.
+/datum/element/stackable
+	element_flags = ELEMENT_DETACH
+	var/list/attached_atoms
+
+/datum/element/stackable/Attach(datum/target)
+	. = ..()
+	if(. == ELEMENT_INCOMPATIBLE || QDELETED(target))
+		UnregisterSignal(target, COMSIG_PARENT_QDELETING)
+		return
+	LAZYINITLIST(attached_atoms)
+	attached_atoms[target]++
+
+/datum/element/stackable/Detach(datum/target)
+	if(LAZYACCESS(attached_atoms, target))
+		attached_atoms[target]--
+		if(QDELETED(target) || !attached_atoms[target])
+			LAZYREMOVE(attached_atoms, target)
+	. = ..()
+	// Родитель отписывает элемент целиком, оставшимся выдачам нужна очистка при удалении цели.
+	if(!QDELETED(target) && LAZYACCESS(attached_atoms, target))
+		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(OnTargetDelete), override = TRUE)
 
 //DATUM PROCS
 
@@ -61,6 +78,7 @@
 	arguments[1] = src
 	if(ele.Attach(arglist(arguments)) == ELEMENT_INCOMPATIBLE)
 		CRASH("Incompatible [arguments[1]] assigned to a [type]! args: [json_encode(args)]")
+	return ele
 
 /**
  * Finds the singleton for the element type given and detaches it from src

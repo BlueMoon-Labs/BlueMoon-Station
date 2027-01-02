@@ -135,11 +135,20 @@
 	dance.earworms += src
 	next_symptom = world.time + rand(20 SECONDS, 40 SECONDS)
 	RegisterSignal(owner, COMSIG_LIVING_ELECTROCUTE_ACT, PROC_REF(on_shocked))
+	RegisterSignal(owner, COMSIG_LIVING_MEDICAL_SCAN, PROC_REF(on_medical_scan))
 	RegisterSignal(owner, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
 	update_mark()
 	dance.skeleton?.update_viewer(owner)
 	playsound(owner, pick('modular_bluemoon/sound/heretic/dance/infect_1.ogg', 'modular_bluemoon/sound/heretic/dance/infect_2.ogg', 'modular_bluemoon/sound/heretic/dance/infect_3.ogg'), 20, TRUE, SILENCED_SOUND_EXTRARANGE)
 	return TRUE
+
+/datum/status_effect/heretic_dance_earworm/proc/on_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	SIGNAL_HANDLER
+	if(owner == patient && iscarbon(patient) && scan.advanced && (scan.mode & MEDICAL_SCAN_HEALTH))
+		scan.offer(src, PROC_REF(read_medical_scan))
+
+/datum/status_effect/heretic_dance_earworm/proc/read_medical_scan(mob/living/patient, datum/medical_scan/scan)
+	scan.add_diagnosis(span_alert("Сердцебиение подстроилось под чужой ритм: пульс бьёт ровными тактами, как метроном. Сбить ритм может разряд дефибриллятора."))
 
 /datum/status_effect/heretic_dance_earworm/proc/refresh_duration()
 	duration = world.time + HERETIC_DANCE_EARWORM_DURATION
@@ -215,7 +224,7 @@
 /datum/status_effect/heretic_dance_earworm/on_remove()
 	var/datum/eldritch_knowledge/base_dance/dance = dance_ref?.resolve()
 	if(applied)
-		UnregisterSignal(owner, list(COMSIG_LIVING_ELECTROCUTE_ACT, COMSIG_PARENT_ATTACKBY))
+		UnregisterSignal(owner, list(COMSIG_LIVING_ELECTROCUTE_ACT, COMSIG_PARENT_ATTACKBY, COMSIG_LIVING_MEDICAL_SCAN))
 		if(dance)
 			dance.earworms -= src
 			dance.notify_resource_changed()

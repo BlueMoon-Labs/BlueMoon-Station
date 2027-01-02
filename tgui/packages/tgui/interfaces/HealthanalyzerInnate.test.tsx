@@ -30,6 +30,16 @@ const setup = (scan: Record<string, unknown> = sample) => {
   return { ...ui, update };
 };
 
+test('здоровые органы и съёмные детали показывают своё расположение', () => {
+  setup({ ...sample, organs: [
+    { name: 'Позитронный мозг', icon: '', damage: 0, status: 'В норме', warning: 0, critical: 0, location: 'груди' },
+    { name: 'Батарея', icon: '', damage: null, status: 'Заряд: 100%', warning: 0, critical: 0, location: 'груди' },
+  ] });
+  expect(screen.getByText('Позитронный мозг')).toBeTruthy();
+  expect(screen.getAllByText('груди')).toHaveLength(2);
+  expect(screen.getByText('В норме')).toBeTruthy();
+});
+
 test('наведение показывает медицинские данные выбранной особенности', () => {
   const second = { id: 'second', name: 'Вторая особенность', tooltip: 'Другая медицинская рекомендация.' };
   setup({ ...sample, innateFeatures: [feature, second] });
@@ -69,4 +79,25 @@ test('обновление скана удаляет открытую подск
 test.each([{ innateFeatures: [] }, { innateFeatures: undefined }])('строка врождённых особенностей скрыта при пустом списке %j', ({ innateFeatures }) => {
   setup({ ...sample, innateFeatures });
   expect(screen.queryByText('Врожденное:')).toBeNull();
+});
+
+test('строки органов сохраняют единицы урона и не показывают вымышленный процент у батареи', () => {
+  const common = { icon: '', warning: 0, critical: 0, status: 'В норме' };
+  const { update } = setup({
+    ...sample,
+    organs: [
+      { ...common, name: 'Печень', damage: 12, damageUnit: '%' },
+      { ...common, name: 'Носитель', damage: 143, damageUnit: '' },
+      { ...common, name: 'Ячейка', damage: null, status: 'Тело работает от резерва.' },
+    ],
+    sections: [{ title: 'Новый орган', lines: [{ text: 'Резерв включён', warning: 1 }] }],
+  });
+  expect(screen.getByText('12%')).toBeTruthy();
+  expect(screen.getByText('143')).toBeTruthy();
+  expect(screen.getByText('Ячейка').closest('tr')?.children[1].textContent).toBe('');
+  expect(screen.getByText('Резерв включён')).toBeTruthy();
+  update({ organs: [{ ...common, name: 'Носитель', damage: 0, damageUnit: '' }], sections: [] });
+  expect(screen.getByText('Носитель').closest('tr')?.children[1].textContent).toBe('0');
+  expect(screen.queryByText('Тело работает от резерва.')).toBeNull();
+  expect(screen.queryByText('Резерв включён')).toBeNull();
 });

@@ -26,15 +26,11 @@
 	return ..()
 
 /obj/item/robot_suit/prebuilt/training/mind_ready(mob/living/brain/brain_mob, mob/user)
-	if(brain_mob.mind)
-		return TRUE
-	to_chat(user, span_warning("В MMI нет разума: возьмите мозг учебной цели."))
-	return FALSE
+	return brain_mob.container?.brain_check(user, require_client = FALSE)
 
 /obj/item/robot_suit/prebuilt/training/bind_to_station(mob/living/silicon/robot/borg, obj/item/mmi/mmi)
 	if(mmi.laws && mmi.laws.id != DEFAULT_AI_LAWID)
-		borg.laws = mmi.laws
-		mmi.laws.associate(borg)
+		borg.load_mmi_laws(mmi)
 
 /obj/item/robot_suit/prebuilt/training/ui_data(mob/user)
 	return list("sections" = list(tgui_menu_section("Учебная рама", list(
@@ -52,7 +48,7 @@
 	lawupdate = FALSE
 	scrambledcodes = TRUE
 
-/mob/living/silicon/robot/training/Initialize(mapload)
+/mob/living/silicon/robot/training/Initialize(mapload, obj/item/robot_suit/frame, cyborg_job = FALSE)
 	. = ..()
 	QDEL_NULL(aiPDA)
 	QDEL_NULL(wires)

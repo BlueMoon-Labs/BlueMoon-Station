@@ -22,10 +22,6 @@
 	wagging_type = "mam_waggingtail"
 	species_category = SPECIES_CATEGORY_BASIC
 
-/datum/species/human/spec_death(gibbed, mob/living/carbon/human/H)
-	if(H)
-		stop_wagging_tail(H)
-
 /datum/species/human/spec_stun(mob/living/carbon/human/H,amount)
 	if(H)
 		stop_wagging_tail(H)

@@ -98,6 +98,7 @@
 	H.dna.features["innate_features"] = prev_features["innate_features"]
 	if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 		H.dna.features["taur"] = prev_features["taur"]
+	SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
 
 	// Apply Appearance
 	H.update_body(TRUE) // Outfit and underwear, also body and privates.
@@ -107,12 +108,13 @@
 
 	// Wait here until we deactivate power or go unconscious
 	var/datum/antagonist/bloodsucker/bloodsuckerdatum = owner.mind.has_antag_datum(ANTAG_DATUM_BLOODSUCKER)
-	while (ContinueActive(owner) && !QDELETED(bloodsuckerdatum))//active && owner && owner.stat == CONSCIOUS)
+	var/activation_revision = owner_revision
+	while(activation_revision == owner_revision && ContinueActive(H) && !QDELETED(bloodsuckerdatum))
 		bloodsuckerdatum.AddBloodVolume(-0.2)
 		sleep(10)
 
 	// Wait for a moment if you fell unconscious...
-	if (owner && owner.stat > CONSCIOUS)
+	if(activation_revision == owner_revision && !QDELETED(H) && H.stat > CONSCIOUS)
 		sleep(50)
 
 
@@ -151,6 +153,7 @@
 		H.dna.features["innate_features"] = current_innate_features
 		if(HAS_TRAIT(H, TRAIT_NAGA_ANATOMY))
 			H.dna.features["taur"] = current_taur
+		SEND_SIGNAL(H, COMSIG_HUMAN_BODY_FORM_CHANGED)
 		// Apply Appearance
 		H.update_body(TRUE) // Outfit and underwear, also body and privates.
 		H.update_hair()

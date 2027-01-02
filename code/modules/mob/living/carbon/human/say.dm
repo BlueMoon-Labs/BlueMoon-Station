@@ -70,7 +70,7 @@
 		var/obj/item/radio/headset/dongle = ears
 		if(istype(dongle) && dongle.translate_binary)
 			return TRUE
-	if(synth_radio?.translate_binary)
+	if(SEND_SIGNAL(src, COMSIG_CARBON_RADIO_CAPABILITIES) & COMPONENT_RADIO_BINARY)
 		return TRUE
 	return ..()
 // (ADD) Pe4henika Bluemoon -- end
@@ -82,31 +82,22 @@
 	var/obj/item/radio/used_radio = astype(ears, /obj/item/radio)
 	if(!used_radio)
 		used_radio = astype(ears_extra, /obj/item/radio)
-	if(!used_radio && (isrobotic(src) || synth_radio))
-		used_radio = synth_radio
-
-	switch(message_mode)
-		if(MODE_HEADSET)
-			used_radio?.talk_into(src, message, , spans, language)
-			return ITALICS | REDUCE_RANGE
-
-		if(MODE_DEPARTMENT)
-			used_radio?.talk_into(src, message, message_mode, spans, language)
-			return ITALICS | REDUCE_RANGE
-
-	if(message_mode in GLOB.radiochannels)
+	var/direct = message_mode == MODE_HEADSET || message_mode == MODE_DEPARTMENT
+	if(direct || (message_mode in GLOB.radiochannels))
+		var/channel = message_mode == MODE_HEADSET ? null : message_mode
 		if(used_radio)
-			used_radio.talk_into(src, message, message_mode, spans, language)
+			used_radio.talk_into(src, message, channel, spans, language)
 			return ITALICS | REDUCE_RANGE
-
+		var/result = SEND_SIGNAL(src, COMSIG_CARBON_RADIO_TRANSMIT, message, channel, spans, language)
+		if(direct || (result & COMPONENT_RADIO_TRANSMITTED))
+			return ITALICS | REDUCE_RANGE
 	return FALSE
 
 /mob/living/carbon/human/show_heard_speech(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, message_mode, atom/movable/source)
-	if(radio_freq && isrobotic(src) && synth_radio?.has_interference())
-		raw_message = synth_radio.corrupt_message(raw_message)
-		spans = spans ? spans.Copy() : list()
-		spans |= SPAN_RADIO_STATIC
-	return ..(speaker, message_language, raw_message, radio_freq, spans, message_mode, source)
+	if(radio_freq)
+		SEND_SIGNAL(src, COMSIG_CARBON_RADIO_HEARD, args)
+		return ..(speaker, message_language, args[RADIO_HEARD_TEXT], radio_freq, args[RADIO_HEARD_SPANS], message_mode, source)
+	return ..()
 
 /mob/living/carbon/human/get_alt_name()
 	if(name != GetVoice())

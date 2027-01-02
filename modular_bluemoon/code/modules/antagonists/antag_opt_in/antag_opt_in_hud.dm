@@ -15,10 +15,10 @@
 	if(istype(body))
 		body.update_antag_opt_in_hud()
 
-/datum/mind/transfer_to(mob/new_character, force_key_move = 0)
+/datum/mind/transfer_to(mob/new_character, force_key_move = 0, datum/callback/validate, allow_deleting_source = FALSE)
 	var/mob/living/carbon/human/old_body = current
 	. = ..()
-	if(istype(old_body) && old_body.mind != src)
+	if(istype(old_body) && !QDELETED(old_body) && old_body.mind != src)
 		old_body.update_antag_opt_in_hud()
 	update_antag_opt_in_hud()
 

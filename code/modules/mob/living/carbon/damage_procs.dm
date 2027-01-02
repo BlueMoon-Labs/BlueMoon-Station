@@ -164,12 +164,12 @@
   * description: If an organ exists in the slot requested, and we are capable of taking damage (we don't have GODMODE on), call the damage proc on that organ.
   */
 /mob/living/carbon/adjustOrganLoss(slot, amount, maximum)
+	if(status_flags & GODMODE)
+		return
+	if(slot == ORGAN_SLOT_BRAIN && (SEND_SIGNAL(src, COMSIG_CARBON_BRAIN_DAMAGE, amount, maximum, FALSE) & COMPONENT_BRAIN_DAMAGE_HANDLED))
+		return
 	var/obj/item/organ/O = getorganslot(slot)
-	if(O && !(status_flags & GODMODE))
-		if(!maximum)
-			maximum = O.maxHealth
-		O.applyOrganDamage(amount, maximum)
-		O.onDamage(amount, maximum)
+	O?.adjust_installed_damage(amount, maximum)
 
 /** setOrganLoss
   * inputs: slot (organ slot, like ORGAN_SLOT_HEART), amount(damage to be set to)
@@ -178,8 +178,12 @@
   *				 set or clear the failing variable on that organ, making it either cease or start functions again, unlike adjustOrganLoss.
   */
 /mob/living/carbon/setOrganLoss(slot, amount)
+	if(status_flags & GODMODE)
+		return
+	if(slot == ORGAN_SLOT_BRAIN && (SEND_SIGNAL(src, COMSIG_CARBON_BRAIN_DAMAGE, amount, null, TRUE) & COMPONENT_BRAIN_DAMAGE_HANDLED))
+		return
 	var/obj/item/organ/O = getorganslot(slot)
-	if(O && !(status_flags & GODMODE))
+	if(O)
 		O.setOrganDamage(amount)
 		O.onSetDamage(amount)
 
@@ -189,18 +193,19 @@
   * description: If an organ exists in the slot requested, return the amount of damage that organ has
   */
 /mob/living/carbon/getOrganLoss(slot)
+	if(slot == ORGAN_SLOT_BRAIN && consciousness_carrier)
+		var/datum/component/consciousness_carrier/component = get_consciousness_component()
+		if(component)
+			return component.get_damage()
 	var/obj/item/organ/O = getorganslot(slot)
 	if(O)
 		return O.damage
 
 /mob/living/carbon/proc/adjustAllOrganLoss(amount, maximum)
-	for(var/obj/item/organ/O in internal_organs)
-		if(O && !(status_flags & GODMODE))
-			continue
-		if(!maximum)
-			maximum = O.maxHealth
-		O.applyOrganDamage(amount, maximum)
-		O.onDamage(amount, maximum)
+	SHOULD_CALL_PARENT(TRUE)
+	if(status_flags & GODMODE)
+		return
+	SEND_SIGNAL(src, COMSIG_CARBON_DAMAGE_ALL_ORGANS, amount, maximum)
 
 /mob/living/carbon/proc/getFailingOrgans()
 	.=list()
@@ -230,19 +235,29 @@
 			parts += BP
 	return parts
 
-//Heals ONE bodypart randomly selected from damaged ones.
-//It automatically updates damage overlays if necessary
-//It automatically updates health status
-/mob/living/carbon/heal_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, only_robotic = FALSE, only_organic = TRUE)
-	var/list/obj/item/bodypart/parts = get_damaged_bodyparts(brute,burn)
-	if(!parts.len)
-		return
-	var/obj/item/bodypart/picked = pick(parts)
+// Равномерный выбор без временного списка. Для проверки повтора достаточно первой подходящей части.
+/mob/living/carbon/proc/pick_healing_target(brute, burn, stamina, only_robotic = FALSE, only_organic = TRUE, first_only = FALSE)
+	RETURN_TYPE(/obj/item/bodypart)
+	var/candidates = 0
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		if(!(brute && part.brute_dam) && !(burn && part.burn_dam) && !(stamina && part.stamina_dam))
+			continue
+		if(part.owner != src || part.detaching || !part.can_heal_damage(brute, burn, stamina, only_robotic, only_organic))
+			continue
+		if(first_only)
+			return part
+		candidates++
+		if(candidates == 1 || rand(1, candidates) == 1)
+			. = part
+
+/mob/living/carbon/heal_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, only_robotic = FALSE, only_organic = TRUE, obj/item/bodypart/selected)
+	var/obj/item/bodypart/picked = selected || pick_healing_target(brute, burn, stamina, only_robotic, only_organic)
+	if(QDELETED(picked) || picked.detaching || picked.owner != src || limbs_by_id?[picked.limb_slot_id] != picked)
+		return FALSE
 	var/damage_before = picked.brute_dam + picked.burn_dam + picked.stamina_dam
-	if(picked.heal_damage(brute, burn, stamina, only_robotic, only_organic))
+	if(picked.heal_damage(brute, burn, stamina, only_robotic, only_organic, updating_health))
 		update_damage_overlays()
-	// TRUE, если часть реально зажила: по нему вызывающий решает, нужен ли пересчёт моба.
-	return picked.brute_dam + picked.burn_dam + picked.stamina_dam != damage_before
+	return !QDELETED(picked) && picked.owner == src && picked.brute_dam + picked.burn_dam + picked.stamina_dam != damage_before
 
 //Damages ONE bodypart randomly selected from damagable ones.
 //It automatically updates damage overlays if necessary

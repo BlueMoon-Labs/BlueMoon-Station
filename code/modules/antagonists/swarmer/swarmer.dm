@@ -153,17 +153,28 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/swarmer/proc/handle_mmi_on_destroy()
-	if(QDELETED(mmi))
-		return
-	if(!mind || QDELETED(mmi.brainmob))
-		mmi.forceMove(get_turf(src))
+	var/obj/item/mmi/carrier = mmi
+	if(QDELETED(carrier))
 		mmi = null
 		return
-
-	mind.remove_antag_datum(/datum/antagonist/swarmer)
-	mind.transfer_to(mmi.brainmob)
-	mmi.forceMove(get_turf(src))
+	var/datum/mind/person = mind
+	var/mob/living/brain/resident = carrier.brainmob
+	var/datum/callback/check = CALLBACK(src, PROC_REF(can_return_to_mmi), carrier, person, carrier.snapshot_contents())
+	if(check.Invoke(resident))
+		// Этот путь вызывается из Destroy: источник уже помечен удаляемым.
+		person.transfer_to(resident, validate = check, allow_deleting_source = TRUE)
+	// При отказе родитель сохранит связь призрака с разумом; чужую личность не вытесняем.
+	if(!QDELETED(person) && !QDELETED(resident) && ((person.current == resident && resident.mind == person) || (person.current == src && mind == person)))
+		person.remove_antag_datum(/datum/antagonist/swarmer)
 	mmi = null
+	if(!QDELETED(carrier) && carrier.loc == src)
+		carrier.forceMove(drop_location())
+
+/mob/living/simple_animal/hostile/swarmer/proc/can_return_to_mmi(obj/item/mmi/carrier, datum/mind/person, datum/callback/contents_check, mob/living/brain/resident)
+	SHOULD_NOT_SLEEP(TRUE)
+	return gc_destroyed == GC_CURRENTLY_BEING_QDELETED && !QDELETED(person) && person.current == src && mind == person \
+		&& !QDELETED(carrier) && mmi == carrier && carrier.loc == src && carrier.has_receiving_core() && contents_check.Invoke() \
+		&& carrier.contains_resident(resident) && !resident.mind && !resident.key && !resident.client && resident.training_origin == training_origin
 
 /mob/living/simple_animal/hostile/swarmer/death(gibbed)
 	spark_system.start()
@@ -489,29 +500,89 @@
 	target.Sleeping(10 SECONDS)
 
 /mob/living/simple_animal/hostile/swarmer/proc/try_convert(mob/living/silicon/robot/target)
+	if(QDELETED(src) || QDELETED(target) || target.mob_transforming)
+		return FALSE
 	if(target.shell)
 		balloon_alert(src, "нельзя пересобрать оболочку ИИ!")
-		return
+		return FALSE
 	if(training_origin || !target.mind)
 		balloon_alert(src, "не имеет разума!")
-		return
+		return FALSE
+	var/datum/mind/person = target.mind
+	var/obj/item/mmi/carrier = target.mmi
+	var/datum/callback/contents_check = carrier?.snapshot_contents()
+	var/datum/team/swarmer_team/conversion_team = team
+	var/obj/structure/swarmer/core/core = team?.swarmer_core
+	var/atom/source_position = loc
+	var/turf/conversion_turf = get_turf(target)
+	// Блокировка охватывает ожидание и сигналы переноса, включая повторный вызов.
+	target.mob_transforming = TRUE
+	var/datum/callback/check = CALLBACK(src, PROC_REF(borg_conversion_ready), target, person, carrier, contents_check, conversion_team, core, source_position, conversion_turf)
+	if(!check.Invoke())
+		target.mob_transforming = FALSE
+		return FALSE
+	RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(on_conversion_target_deleted))
 	balloon_alert(src, "пересобираем...")
-	if(!do_after(src, 15 SECONDS, target) || swarmer_actions_blocked(src))
+	if(!do_after(src, 15 SECONDS, target, extra_checks = check) || !check.Invoke())
+		UnregisterSignal(target, COMSIG_PARENT_QDELETING)
+		if(!QDELETED(target))
+			target.mob_transforming = FALSE
 		balloon_alert(src, "сбито!")
-		return
-	if(QDELETED(target) || target.shell || !target.mind || !team?.swarmer_core)
-		return
-	var/mob/living/simple_animal/hostile/swarmer/combat/new_swarmer = new(get_turf(target), team)
-	if(target.mmi)
-		new_swarmer.mmi = target.mmi
-		target.mmi.forceMove(new_swarmer)
-		target.mmi = null
-	target.mind.transfer_to(new_swarmer)
+		return FALSE
+	var/mob/living/simple_animal/hostile/swarmer/combat/new_swarmer = new(conversion_turf, conversion_team)
+	var/datum/callback/validate = CALLBACK(src, PROC_REF(prepare_borg_conversion), target, carrier, check)
+	var/transferred = target.try_transfer_identity(new_swarmer, validate = validate)
+	UnregisterSignal(target, COMSIG_PARENT_QDELETING)
+	if(!transferred)
+		if(!QDELETED(new_swarmer) && !new_swarmer.mind && !new_swarmer.key && !new_swarmer.client)
+			if(!QDELETED(carrier) && carrier.loc == new_swarmer && (!new_swarmer.mmi || new_swarmer.mmi == carrier))
+				new_swarmer.mmi = null
+				if(!QDELETED(target) && !target.mmi)
+					// dock_in_silicon восстанавливает и поле корпуса, и защиту моба мозга.
+					if(!carrier.dock_in_silicon(target) && !QDELETED(carrier) && carrier.loc == new_swarmer)
+						carrier.forceMove(conversion_turf)
+				else
+					carrier.forceMove(conversion_turf)
+			qdel(new_swarmer)
+		if(!QDELETED(target))
+			target.mob_transforming = FALSE
+		return FALSE
 	new_swarmer.add_datum_if_not_exist()
 	balloon_alert(src, "успех!")
 	new_swarmer.spark_system.start()
 	log_combat(src, target, "Converted into [new_swarmer.name].")
 	qdel(target)
+	return TRUE
+
+/mob/living/simple_animal/hostile/swarmer/proc/prepare_borg_conversion(mob/living/silicon/robot/target, obj/item/mmi/carrier, datum/callback/check, mob/living/simple_animal/hostile/swarmer/new_swarmer)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(!check.Invoke(new_swarmer))
+		return FALSE
+	if(carrier)
+		// Exited кремниевого моба обнулит target.mmi; работаем с сохранённым предметом.
+		// При удалении заготовки из сигнала движения её Destroy должен выпустить уже прибывший ММИ.
+		new_swarmer.mmi = carrier
+		carrier.forceMove(new_swarmer)
+	return check.Invoke(new_swarmer, TRUE)
+
+/mob/living/simple_animal/hostile/swarmer/proc/on_conversion_target_deleted(mob/living/silicon/robot/target)
+	SIGNAL_HANDLER
+	// Внешнее уничтожение борга не принадлежит пересборке, но его физический носитель нужно выпустить.
+	var/obj/item/mmi/carrier = target.mmi
+	if(!QDELETED(carrier) && carrier.loc == target)
+		carrier.forceMove(target.drop_location())
+
+/mob/living/simple_animal/hostile/swarmer/proc/borg_conversion_ready(mob/living/silicon/robot/target, datum/mind/person, obj/item/mmi/carrier, datum/callback/contents_check, datum/team/swarmer_team/conversion_team, obj/structure/swarmer/core/core, atom/source_position, turf/conversion_turf, mob/living/simple_animal/hostile/swarmer/new_swarmer, moved = FALSE)
+	SHOULD_NOT_SLEEP(TRUE)
+	if(QDELETED(src) || QDELETED(target) || QDELETED(person) || QDELETED(conversion_team) || QDELETED(core))
+		return FALSE
+	if(training_origin || target.training_origin || target.shell || !target.mob_transforming || target.mind != person || person.current != target || loc != source_position || target.loc != conversion_turf || !Adjacent(target) || swarmer_actions_blocked(src))
+		return FALSE
+	if(team != conversion_team || conversion_team.swarmer_core != core || core.team != conversion_team || target.mmi != (moved ? null : carrier))
+		return FALSE
+	if(new_swarmer && (QDELETED(new_swarmer) || new_swarmer.loc != conversion_turf || new_swarmer.team != conversion_team || new_swarmer.mind || new_swarmer.key || new_swarmer.client || new_swarmer.mmi != (moved ? carrier : null)))
+		return FALSE
+	return !carrier || (!QDELETED(carrier) && carrier.loc == (moved ? new_swarmer : target) && contents_check.Invoke() && !carrier.brainmob?.mind && !carrier.brainmob?.key && !carrier.brainmob?.client)
 
 /mob/living/simple_animal/hostile/swarmer/proc/extract_resources(atom/target, quiet = FALSE)
 	if(QDELETED(target) || !team?.swarmer_core)

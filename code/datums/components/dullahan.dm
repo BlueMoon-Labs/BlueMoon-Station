@@ -20,33 +20,30 @@
 	RegisterSignal(H, COMSIG_LIVING_REGENERATE_LIMBS, PROC_REF(unlist_head))
 
 	// make sure the brain can't decay or fall out
-	var/obj/item/organ/brain/B = H.getorganslot(ORGAN_SLOT_BRAIN)
+	var/obj/item/organ/brain/B = H.get_organ_in_bodypart(ORGAN_SLOT_BRAIN, BODY_ZONE_HEAD)
 	if(B)
 		B.zone = "abstract" // it exists in the ethereal plain
 		B.organ_flags = ORGAN_NO_SPOIL | ORGAN_NO_DISMEMBERMENT	| ORGAN_VITAL
 		dullahan_head.B = B
 
-	// the eyes get similar treatment
-	var/obj/item/organ/eyes/dullahan/new_eyes = new()
-	var/obj/item/organ/eyes/E = H.getorganslot(ORGAN_SLOT_EYES)
+	// Голова не должна забирать органы, расположенные в других частях тела.
+	var/obj/item/organ/eyes/E = H.get_organ_in_bodypart(ORGAN_SLOT_EYES, BODY_ZONE_HEAD)
 	if(E)
+		var/obj/item/organ/eyes/dullahan/new_eyes = new()
 		new_eyes.left_eye_color = E.left_eye_color
 		new_eyes.right_eye_color = E.right_eye_color
 		E.Remove()
 		qdel(E)
-	new_eyes.Insert(H)
+		new_eyes.Insert(H)
 
-	// make sure you handle the tongue correctly, too!
-	var/obj/item/organ/tongue/T = H.getorganslot(ORGAN_SLOT_TONGUE)
+	var/obj/item/organ/tongue/T = H.get_organ_in_bodypart(ORGAN_SLOT_TONGUE, BODY_ZONE_HEAD)
 	if(T)
 		T.Remove()
 		qdel(T)
+		var/obj/item/organ/tongue/dullahan/new_tongue = new()
+		new_tongue.Insert(H)
 
-	var/obj/item/organ/tongue/dullahan/new_tongue = new()
-	new_tongue.Insert(H)
-
-	// uh, eyes!
-	var/obj/item/organ/ears/dullahan_ears = H.getorganslot(ORGAN_SLOT_EARS)
+	var/obj/item/organ/ears/dullahan_ears = H.get_organ_in_bodypart(ORGAN_SLOT_EARS, BODY_ZONE_HEAD)
 	if(dullahan_ears)
 		dullahan_ears.zone = "abstract"
 
@@ -191,31 +188,25 @@
 			qdel(head)
 	REMOVE_TRAIT(parent, TRAIT_DULLAHAN, "dullahan_component")
 
-	// work out what organs to give them based on their species
-	if(ishuman(parent))
+	if(ishuman(parent) && !QDELETED(parent))
 		var/mob/living/carbon/human/H = parent
-		var/obj/item/organ/eyes/new_eyes = new H.dna.species.mutanteyes()
-		var/obj/item/organ/brain/new_brain = new H.dna.species.mutant_brain()
-		var/obj/item/organ/tongue/new_tongue = new H.dna.species.mutanttongue()
-		var/obj/item/organ/eyes/old_eyes = H.getorganslot(ORGAN_SLOT_EYES)
-		var/obj/item/organ/brain/old_brain = H.getorganslot(ORGAN_SLOT_BRAIN)
-		var/obj/item/organ/tongue/old_tongue = H.getorganslot(ORGAN_SLOT_TONGUE)
-
+		var/datum/species/species = H.dna.species
 		H.regenerate_limb(BODY_ZONE_HEAD, TRUE)
 		H.reset_perspective(H)
 
-		if(old_brain)
-			old_brain.Remove(TRUE, TRUE)
-			QDEL_NULL(old_brain)
-		new_brain.Insert(H, TRUE, TRUE)
-
-		if(old_eyes)
-			old_eyes.Remove(TRUE, TRUE)
-			QDEL_NULL(old_eyes)
-		new_eyes.Insert(H, TRUE, TRUE)
-
-		if(old_tongue)
-			old_tongue.Remove(TRUE, TRUE)
-			QDEL_NULL(old_tongue)
-		new_tongue.Insert(H, TRUE, TRUE)
+		for(var/slot in list(ORGAN_SLOT_BRAIN, ORGAN_SLOT_EYES, ORGAN_SLOT_TONGUE, ORGAN_SLOT_EARS))
+			var/obj/item/organ/old = H.getorganslot(slot)
+			if(old && old.zone != "abstract")
+				continue
+			if(old && slot == ORGAN_SLOT_EARS)
+				old.zone = species.resolve_organ_zone(slot) || initial(old.zone)
+				continue
+			if(old)
+				old.Remove(TRUE)
+				qdel(old)
+			var/organ_type = species.resolve_organ_type(slot)
+			if(!species.can_grow_organ(H, slot, organ_type))
+				continue
+			var/obj/item/organ/replacement = new organ_type()
+			replacement.Insert(H, TRUE, TRUE)
 	. = ..()

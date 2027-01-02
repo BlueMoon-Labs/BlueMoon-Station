@@ -6,6 +6,10 @@
 	// Custom action for extra customization
 	actions_types = list(/datum/action/item_action/disrobe)
 
+/datum/body_modification/implant_disrobe
+	item_type = /obj/item/implant/disrobe
+	implant = list("id" = "disrobe", "label" = "Мгновенное раздевание", "desc" = "Кнопка мгновенно сбрасывает всю надетую одежду.", "cost" = 0, "path" = /obj/item/implant/disrobe)
+
 // Implant flavor text
 /obj/item/implant/disrobe_ultra/get_data()
 	// Define text variable

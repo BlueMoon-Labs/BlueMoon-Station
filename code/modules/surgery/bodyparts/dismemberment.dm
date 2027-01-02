@@ -3,44 +3,58 @@
 	if(dismemberable)
 		return TRUE
 
-//Dismember a limb
-/obj/item/bodypart/proc/dismember(dam_type = BRUTE, silent=TRUE, harmless=FALSE)
-	if(!owner)
+// Решение о судьбе части принимается один раз, пока её ещё можно опросить на владельце.
+/obj/item/bodypart/proc/dismember(dam_type = BRUTE, silent = TRUE, harmless = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
+	var/mob/living/carbon/body = owner
+	if(QDELETED(src) || QDELETED(body) || detaching || (body.status_flags & GODMODE) || HAS_TRAIT(body, TRAIT_NODISMEMBER))
 		return FALSE
-	var/mob/living/carbon/C = owner
+	var/response = SEND_SIGNAL(src, COMSIG_BODYPART_CHECK_DISMEMBER, body, dam_type, harmless)
+	if((response & COMPONENT_LIMB_DISMEMBER_BLOCKED) || QDELETED(src) || QDELETED(body) || owner != body || detaching)
+		return FALSE
+	if(response & COMPONENT_LIMB_DISMEMBER_FATAL)
+		body.death()
+		return FALSE
 	if(!dismemberable)
 		return FALSE
-	if(C.status_flags & GODMODE)
-		return FALSE
-	if(HAS_TRAIT(C, TRAIT_NODISMEMBER))
-		return FALSE
+	return perform_dismemberment(body, dam_type, silent, harmless, !(response & COMPONENT_LIMB_NO_BLEED))
+
+/obj/item/bodypart/proc/perform_dismemberment(mob/living/carbon/body, dam_type, silent, harmless, can_bleed)
 	if(!harmless)
-		var/obj/item/bodypart/affecting = C.get_bodypart(BODY_ZONE_CHEST)
-		affecting.receive_damage(clamp(brute_dam/2 * affecting.body_damage_coeff, 15, 50), clamp(burn_dam/2 * affecting.body_damage_coeff, 0, 50), wound_bonus=CANT_WOUND) //Damage the chest based on limb's existing damage
+		var/obj/item/bodypart/chest = body.get_bodypart(BODY_ZONE_CHEST)
+		if(!QDELETED(chest) && chest != src)
+			chest.receive_damage(clamp(brute_dam / 2 * chest.body_damage_coeff, 15, 50), clamp(burn_dam / 2 * chest.body_damage_coeff, 0, 50), wound_bonus = CANT_WOUND)
+			if(QDELETED(src) || QDELETED(body) || owner != body)
+				return FALSE
 	if(!silent)
-		C.visible_message("<span class='danger'><B>[C]'s [name] is violently dismembered!</B></span>")
+		body.visible_message(span_danger("<b>[body] теряет часть тела ([ru_name || name])!</b>"))
 	if(!harmless)
-		C.emote("realagony")
-		SEND_SIGNAL(C, COMSIG_ADD_MOOD_EVENT, "dismembered", /datum/mood_event/dismembered)
+		body.emote("realagony")
+		SEND_SIGNAL(body, COMSIG_ADD_MOOD_EVENT, "dismembered", /datum/mood_event/dismembered)
 	else
-		C.emote("pain")
-	drop_limb(voluntary = harmless)
-	C.update_equipment_speed_mods() // Update in case speed affecting item unequipped by dismemberment
-
-	if(!harmless && !GetComponent(/datum/component/protean_limb)) C.bleed(40) // BLUEMOON EDIT: конечности Protean не теряют гидравлику при разрушении
-
-	if(QDELETED(src)) //Could have dropped into lava/explosion/chasm/whatever
+		body.emote("pain")
+	if(QDELETED(src) || QDELETED(body) || owner != body)
+		return FALSE
+	var/dropped = drop_limb(dismembered = TRUE, voluntary = harmless)
+	if(QDELETED(body) || owner == body)
+		return FALSE
+	body.update_equipment_speed_mods()
+	if(!harmless && can_bleed)
+		body.bleed(40)
+	// Снятие уже состоялось, но обработчик мог забрать или уничтожить часть.
+	if(!dropped || QDELETED(src) || owner || !isturf(loc))
 		return TRUE
 	if(!harmless)
 		if(dam_type == BURN)
 			burn()
 			return TRUE
-		add_mob_blood(C)
-		if(!GetComponent(/datum/component/protean_limb)) C.bleed(rand(20, 40)) // BLUEMOON EDIT: см. выше
+		add_mob_blood(body)
+		if(can_bleed)
+			body.bleed(rand(20, 40))
 	var/direction = pick(GLOB.cardinals)
-	var/t_range = rand(2,max(throw_range/2, 2))
+	var/t_range = rand(2, max(throw_range / 2, 2))
 	var/turf/target_turf = get_turf(src)
-	for(var/i in 1 to t_range-1)
+	for(var/i in 1 to t_range - 1)
 		var/turf/new_turf = get_step(target_turf, direction)
 		if(!new_turf)
 			break
@@ -50,74 +64,81 @@
 	throw_at(target_turf, throw_range, throw_speed)
 	return TRUE
 
-/obj/item/bodypart/head/dismember(dam_type = BRUTE, silent=TRUE, harmless=FALSE)
-	if(HAS_TRAIT(owner, TRAIT_NODECAP))
+/obj/item/bodypart/head/dismember(dam_type = BRUTE, silent = TRUE, harmless = FALSE)
+	if(!owner || HAS_TRAIT(owner, TRAIT_NODECAP))
 		return FALSE
-	. = ..()
+	return ..()
 
-/obj/item/bodypart/chest/dismember(dam_type = BRUTE, silent=TRUE, harmless=FALSE)
-	if(!owner)
+/obj/item/bodypart/chest/perform_dismemberment(mob/living/carbon/body, dam_type, silent, harmless, can_bleed)
+	if(HAS_TRAIT(body, TRAIT_NOGUT))
 		return FALSE
-	if(GetComponent(/datum/component/protean_limb) && get_protean_modsuit(owner))
-		var/obj/item/organ/brain/protean/brain = owner.getorganslot(ORGAN_SLOT_BRAIN)
-		if(istype(brain) && !brain.dead)
-			owner.death()
-			return FALSE
-	var/mob/living/carbon/C = owner
-	if(!dismemberable)
+	var/turf/floor = get_turf(body)
+	if(!floor)
 		return FALSE
-	if(HAS_TRAIT(C, TRAIT_NODISMEMBER))
-		return FALSE
-	if(HAS_TRAIT(C, TRAIT_NOGUT)) //Just for not allowing gutting
-		return FALSE
+	var/mob/attacker = get_mob_by_ckey(body.lastattackerckey)
+	var/fly_dir = attacker ? get_dir(attacker, body) : null
+	if(can_bleed)
+		body.bleed(50)
+	playsound(floor, 'sound/misc/splort.ogg', 80, TRUE)
 	. = list()
-	var/organ_spilled = 0
-	var/turf/T = get_turf(C)
-	var/mob/attacker = get_mob_by_ckey(C.lastattackerckey)
-	var/fly_dir = attacker ? get_dir(attacker, C) : null
-	if(!GetComponent(/datum/component/protean_limb)) C.bleed(50) // BLUEMOON EDIT: грудь Protean тоже не кровоточит
-	playsound(get_turf(C), 'sound/misc/splort.ogg', 80, 1)
-	for(var/X in C.internal_organs)
-		var/obj/item/organ/O = X
-		if(O.organ_flags & ORGAN_NO_DISMEMBERMENT || check_zone(O.zone) != BODY_ZONE_CHEST)
+	var/list/organs = get_organs()
+	var/obj/item/hidden = cavity_item
+	if(body.consciousness_carrier && body.has_brain_in_bodypart(limb_slot_id))
+		var/obj/item/carrier = body.remove_consciousness_carrier()
+		if(!QDELETED(carrier))
+			. += carrier
+	for(var/obj/item/organ/organ as anything in organs)
+		if(QDELETED(body) || QDELETED(src) || owner != body)
+			return
+		if(QDELETED(organ) || organ.owner != body || (organ.organ_flags & ORGAN_NO_DISMEMBERMENT) || organ.installed_limb_id(body) != limb_slot_id)
 			continue
-		O.Remove()
-		O.forceMove(T)
-		O.fly_away(fly_dir)
-		organ_spilled = 1
-		. += X
-	if(cavity_item)
-		cavity_item.forceMove(T)
-		. += cavity_item
-		cavity_item = null
-		organ_spilled = 1
-
-	if(organ_spilled)
-		C.visible_message("<span class='danger'><B>[C]'s internal organs spill out onto the floor!</B></span>")
+		organ.Remove()
+		if(QDELETED(organ) || organ.owner || (organ.loc && organ.loc != body))
+			continue
+		organ.forceMove(floor)
+		if(!QDELETED(organ) && !organ.owner && organ.loc == floor)
+			organ.fly_away(fly_dir)
+			. += organ
+	if(QDELETED(body) || QDELETED(src) || owner != body)
+		return
+	if(!QDELETED(hidden) && hidden == cavity_item && hidden.loc == body)
+		hidden.forceMove(floor)
+		if(!QDELETED(hidden) && hidden.loc == floor)
+			. += hidden
+	if(length(.) && !QDELETED(body))
+		body.visible_message(span_danger("<b>Внутренности [body] вываливаются на пол!</b>"))
 
 //limb removal. The "special" argument is used for swapping a limb with a new one without the effects of losing a limb kicking in.
 // "voluntary" marks deliberate detachment (например, модульные конечности) - квирк «Одна Жизнь» не должен уничтожать такую конечность.
 /obj/item/bodypart/proc/drop_limb(special, dismembered, voluntary = FALSE)
-	if(!owner)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!owner || detaching || QDELETED(src))
 		return
+	detaching = TRUE
 	var/atom/Tsec = owner.drop_location()
 	var/mob/living/carbon/C = owner
-	// Слаймы не оставляют оторванную конечность целой: она брызгает желе и теряет часть массы.
-	if(!special && !voluntary && body_zone != BODY_ZONE_CHEST && isstartjelly(C))
-		to_chat(C, span_warning("Ваша [ru_name || name] разлетается с тошнотворным хлюпаньем!"))
-		playsound(C, 'sound/effects/blobattack.ogg', 60, TRUE)
-		C.blood_volume = max(0, C.blood_volume - 60)
-	if(isvox(C)) // Bluemoon ADD: Record the donor even if this limb uses another species' sprites.
-		vox_origin = TRUE
-	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, dismembered)
-	SEND_SIGNAL(src, COMSIG_PROTEAN_LIMB_REMOVED, special)
+	SEND_SIGNAL(C, COMSIG_CARBON_REMOVE_LIMB, src, special, dismembered, limb_slot_id, voluntary)
+	if(QDELETED(src) || QDELETED(C) || owner != C)
+		detaching = FALSE
+		return
+	SEND_SIGNAL(src, COMSIG_BODYPART_REMOVING, special)
+	if(QDELETED(src) || QDELETED(C) || owner != C)
+		detaching = FALSE
+		return
+	if(!special)
+		detach_modules(C)
+		if(QDELETED(src) || QDELETED(C) || owner != C)
+			detaching = FALSE
+			return
+	var/list/detached_organs = special ? null : get_organs()
 	update_limb(1)
-	C.bodyparts -= src
-
-	if(held_index)
-		C.dropItemToGround(owner.get_item_for_held_index(held_index), 1)
-		if(C.hand_bodyparts)
-			C.hand_bodyparts[held_index] = null
+	if(held_index && held_index <= length(C.hand_bodyparts) && C.hand_bodyparts[held_index] == src)
+		C.dropItemToGround(C.get_item_for_held_index(held_index), TRUE)
+	if(QDELETED(src) || QDELETED(C) || owner != C)
+		detaching = FALSE
+		return
+	C.unindex_limb(src)
+	native_limb = FALSE
 
 	for(var/thing in scars)
 		var/datum/scar/S = thing
@@ -133,12 +154,9 @@
 	C.update_wound_overlays()
 	C.update_bandage_overlays()
 
-	for(var/X in C.surgeries) //if we had an ongoing surgery on that limb, we stop it.
-		var/datum/surgery/S = X
-		if(S.operated_bodypart == src)
-			C.surgeries -= S
-			qdel(S)
-			break
+	for(var/datum/surgery/procedure as anything in C.surgeries?.Copy())
+		if(procedure.operated_bodypart == src && !procedure.committing_step)
+			qdel(procedure)
 
 	for(var/obj/item/I in embedded_objects)
 		embedded_objects -= I
@@ -155,19 +173,28 @@
 				if(MT.limb_req && MT.limb_req == body_zone)
 					C.dna.force_lose(MT)
 
-		for(var/X in C.internal_organs) //internal organs inside the dismembered limb are dropped.
-			var/obj/item/organ/O = X
-			var/org_zone = check_zone(O.zone)
-			if(org_zone != body_zone)
+		// Парный имплант уходит только с основной конечностью.
+		for(var/obj/item/organ/organ as anything in detached_organs)
+			if(QDELETED(organ) || organ.owner != C || organ.installed_limb_id(C) != limb_slot_id)
 				continue
-			O.transfer_to_limb(src, C)
+			organ.transfer_to_limb(src, C)
+		if(C.consciousness_carrier && C.has_brain_in_bodypart(limb_slot_id))
+			// Конечность уже отделена. Компонент снимет связь с телом даже при запрете переноса разума.
+			C.consciousness_carrier.forceMove(src)
 
+	SEND_SIGNAL(C, COMSIG_CARBON_POST_REMOVE_LIMB, src, special, dismembered, limb_slot_id, voluntary)
+	if(QDELETED(src) || QDELETED(C))
+		detaching = FALSE
+		return
 	update_icon_dropped()
 	C.update_health_hud() //update the healthdoll
 	C.update_body(FALSE, TRUE) // block recursive calls because we dont want to crash, i.e. don't tell a dullahan to update when dropping its limb
 	C.update_hair()
 	C.update_mobility()
 
+	if(QDELETED(src) || owner || loc)
+		detaching = FALSE
+		return
 	if(!Tsec)	// Tsec = null happens when a "dummy human" used for rendering icons on prefs screen gets its limbs replaced.
 		qdel(src)
 		return
@@ -178,6 +205,9 @@
 		return
 
 	forceMove(Tsec)
+	detaching = FALSE
+	// Перехваченная обработчиком часть уже не принадлежит инициатору снятия.
+	return !QDELETED(src) && !owner && loc == Tsec
 
 /**
   * get_mangled_state() is relevant for flesh and bone bodyparts, and returns whether this bodypart has mangled skin, mangled bone, or both (or neither i guess)
@@ -227,31 +257,49 @@
 
 //when a limb is dropped, the internal organs are removed from the mob and put into the limb
 /obj/item/organ/proc/transfer_to_limb(obj/item/bodypart/LB, mob/living/carbon/C)
+	if(!owner || owner != C || QDELETED(src))
+		return
 	Remove()
+	if(QDELETED(src) || QDELETED(LB) || owner || (loc && loc != C))
+		return
 	forceMove(LB)
 
-/obj/item/organ/brain/transfer_to_limb(obj/item/bodypart/head/LB, mob/living/carbon/human/C)
-	Remove()	//Changeling brain concerns are now handled in Remove
-	forceMove(LB)
-	LB.brain = src
-	if(brainmob)
-		LB.brainmob = brainmob
-		brainmob = null
-		LB.brainmob.forceMove(LB)
-		LB.brainmob.set_stat(DEAD)
-
-/obj/item/organ/eyes/transfer_to_limb(obj/item/bodypart/head/LB, mob/living/carbon/human/C)
-	LB.eyes = src
+/obj/item/organ/brain/transfer_to_limb(obj/item/bodypart/LB, mob/living/carbon/C)
 	..()
+	// В других частях тела мозг остаётся обычным контейнером своего brainmob.
+	var/obj/item/bodypart/head/head = LB
+	if(!istype(head) || QDELETED(src) || loc != head)
+		return
+	head.brain = src
+	if(brainmob)
+		head.brainmob = brainmob
+		brainmob = null
+		// forceMove у мозгомоба перемещает его текущий контейнер.
+		head.brainmob.doMove(head)
+		head.brainmob.set_stat(DEAD)
+
+/obj/item/organ/eyes/transfer_to_limb(obj/item/bodypart/LB, mob/living/carbon/C)
+	..()
+	var/obj/item/bodypart/head/head = LB
+	if(istype(head) && !QDELETED(src) && loc == head)
+		head.eyes = src
 
 /obj/item/bodypart/chest/drop_limb(special, dismembered, voluntary)
-	if(special)
-		..()
+	if(!special)
+		return
+	var/mob/living/carbon/body = owner
+	. = ..()
+	var/obj/item/item = cavity_item
+	if(QDELETED(src) || owner || !body || QDELETED(item) || item.loc != body)
+		return
+	item.forceMove(src)
+	if(!QDELETED(src) && !QDELETED(item) && item.loc == src && !bind_cavity_item(item))
+		item.forceMove(drop_location())
 
 /obj/item/bodypart/r_arm/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/C = owner
-	..()
-	if(C && !special)
+	. = ..()
+	if(!QDELETED(C) && owner != C && !special)
 		if(C.handcuffed)
 			C.handcuffed.forceMove(drop_location())
 			C.handcuffed.dropped(C)
@@ -268,8 +316,8 @@
 
 /obj/item/bodypart/l_arm/drop_limb(special, dismembered, voluntary)
 	var/mob/living/carbon/C = owner
-	..()
-	if(C && !special)
+	. = ..()
+	if(!QDELETED(C) && owner != C && !special)
 		if(C.handcuffed)
 			C.handcuffed.forceMove(drop_location())
 			C.handcuffed.dropped(C)
@@ -293,7 +341,7 @@
 			owner.update_inv_legcuffed()
 		if(owner.shoes)
 			owner.dropItemToGround(owner.shoes, TRUE)
-	..()
+	return ..()
 
 /obj/item/bodypart/l_leg/drop_limb(special, dismembered, voluntary) //copypasta
 	if(owner && !special)
@@ -304,7 +352,7 @@
 			owner.update_inv_legcuffed()
 		if(owner.shoes)
 			owner.dropItemToGround(owner.shoes, TRUE)
-	..()
+	return ..()
 
 /obj/item/bodypart/head/drop_limb(special, dismembered, voluntary)
 	if(!owner)                            // ← ранний выход
@@ -324,48 +372,84 @@
 		if(pill)
 			pill.forceMove(src)
 
-	//Make sure de-zombification happens before organ removal instead of during it
-	var/obj/item/organ/zombie_infection/ooze = owner.getorganslot(ORGAN_SLOT_ZOMBIE)
-	if(istype(ooze))
-		ooze.transfer_to_limb(src, owner)
-
 	name = "[owner.real_name]'s head"
-	..()
+	return ..()
 
-//Attach a limb to a human and drop any existing limb of that type.
-/obj/item/bodypart/proc/replace_limb(mob/living/carbon/C, special)
-	if(!istype(C))
-		return
-	if(HAS_TRAIT(C, TRAIT_NAGA_ANATOMY) && (body_zone == BODY_ZONE_L_LEG || body_zone == BODY_ZONE_R_LEG) && !istype(src, /obj/item/bodypart/l_leg/naga_tail))
+// Проверяем новое место и право замены до снятия прежнего протеза.
+/obj/item/bodypart/proc/replace_limb(mob/living/carbon/body, special, slot_id)
+	return attach_limb(body, special, slot_id, TRUE)
+
+/obj/item/bodypart/proc/fits_anatomy(mob/living/carbon/body, slot_id, list/proposed)
+	return TRUE
+
+/obj/item/bodypart/proc/compatible_limb_slot(mob/living/carbon/body, slot_id, special, replacing)
+	var/datum/limb_slot/place = body.limb_slots?[slot_id]
+	if(!place?.accepts(src) || detaching || (body.limbs_by_id[slot_id] && !replacing) || !fits_installed_modules(body, slot_id))
 		return FALSE
-	var/obj/item/bodypart/O = C.get_bodypart(body_zone)
-	if(O)
-		O.drop_limb(1)
-	attach_limb(C, special)
-
-/obj/item/bodypart/head/replace_limb(mob/living/carbon/C, special)
-	if(!istype(C))
-		return
-	var/obj/item/bodypart/head/O = C.get_bodypart(body_zone)
-	if(O)
-		if(!special)
-			return
-		else
-			O.drop_limb(1)
-	attach_limb(C, special)
-
-/obj/item/bodypart/proc/attach_limb(mob/living/carbon/C, special)
-	if(HAS_TRAIT(C, TRAIT_NAGA_ANATOMY) && (body_zone == BODY_ZONE_L_LEG || body_zone == BODY_ZONE_R_LEG) && !istype(src, /obj/item/bodypart/l_leg/naga_tail))
+	if(place.hand_index && (place.hand_index > length(body.hand_bodyparts) || body.hand_bodyparts[place.hand_index] != body.limbs_by_id[slot_id]))
 		return FALSE
+	return fits_anatomy(body, slot_id)
+
+/obj/item/bodypart/head/compatible_limb_slot(mob/living/carbon/body, slot_id, special, replacing)
+	return (!replacing || special || !body.limbs_by_id[slot_id]) && ..()
+
+/obj/item/bodypart/proc/on_limb_attached(mob/living/carbon/body, special)
+	return
+
+// При смене схемы проверяем все новые части до снятия хотя бы одной прежней.
+/obj/item/bodypart/proc/approve_attachment(mob/living/carbon/body, special, slot_id)
+	SHOULD_CALL_PARENT(TRUE)
+	var/obj/item/bodypart/old = body.limbs_by_id[slot_id]
+	var/atom/previous_location = loc
+	if(SEND_SIGNAL(body, COMSIG_CARBON_ATTACH_LIMB, src, special, slot_id, old) & COMPONENT_NO_ATTACH)
+		return FALSE
+	return !QDELETED(src) && !QDELETED(body) && !owner && previous_location == loc && body.limbs_by_id[slot_id] == old
+
+/obj/item/bodypart/proc/attach_limb(mob/living/carbon/C, special, slot_id, replacing = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
+	if(!istype(C) || QDELETED(C) || QDELETED(src) || owner)
+		return FALSE
+	if(!slot_id)
+		slot_id = C.limb_slots?[limb_slot_id] ? limb_slot_id : body_zone
+	if(!compatible_limb_slot(C, slot_id, special, replacing) || !approve_attachment(C, special, slot_id))
+		return FALSE
+	return attach_approved_limb(C, special, slot_id, replacing)
+
+/obj/item/bodypart/proc/attach_approved_limb(mob/living/carbon/C, special, slot_id, replacing = FALSE)
+	SHOULD_CALL_PARENT(TRUE)
+	if(QDELETED(src) || QDELETED(C) || owner || !compatible_limb_slot(C, slot_id, special, replacing))
+		return FALSE
+	var/obj/item/bodypart/old = C.limbs_by_id[slot_id]
+	var/atom/previous_location = loc
+	// Перемещение из инструмента или лотка также вызывает сигналы. Прежняя часть пока остаётся на месте.
 	moveToNullspace()
-	owner = C
-	C.bodyparts += src
+	if(QDELETED(C) || QDELETED(src) || owner || loc || C.limbs_by_id[slot_id] != old || !compatible_limb_slot(C, slot_id, special, replacing))
+		if(!QDELETED(src) && !owner && !loc && !QDELETED(previous_location))
+			forceMove(previous_location)
+		return FALSE
+	var/was_native = old?.native_limb
+	if(old)
+		old.drop_limb(TRUE)
+	if(QDELETED(C) || QDELETED(src) || owner || loc || !C.index_limb(src, slot_id))
+		if(!QDELETED(C) && !QDELETED(old) && !old.owner && !C.limbs_by_id[slot_id] && old.loc == C.drop_location())
+			old.native_limb = was_native
+			if(!old.attach_limb(C, TRUE, slot_id) && !QDELETED(old) && !old.owner)
+				old.native_limb = FALSE
+		if(!QDELETED(src) && !owner && !loc && !QDELETED(previous_location))
+			forceMove(previous_location)
+		return FALSE
+	return finish_attachment(C, special, slot_id)
+
+// Уведомления выходят после регистрации всех мест, если установлена целая схема.
+/obj/item/bodypart/proc/finish_attachment(mob/living/carbon/C, special, slot_id)
+	SHOULD_CALL_PARENT(TRUE)
+	if(QDELETED(src) || QDELETED(C) || owner != C || C.limbs_by_id[slot_id] != src)
+		return FALSE
+	on_limb_attached(C, special)
+	if(QDELETED(src) || QDELETED(C) || owner != C)
+		return FALSE
 	if(held_index)
-		if(C.hand_bodyparts) // Проверяем, что список существует
-			if(held_index > C.hand_bodyparts.len)
-				C.hand_bodyparts.len = held_index
-			C.hand_bodyparts[held_index] = src
-		if(C.dna?.species?.mutanthands && !is_pseudopart)
+		if(C.dna?.species?.mutanthands && !C.dna.losing_species && !is_pseudopart)
 			C.put_in_hand(new C.dna.species.mutanthands(), held_index)
 		if(C.hud_used)
 			var/atom/movable/screen/inventory/hand/hand = C.hud_used.hand_slots["[held_index]"]
@@ -373,17 +457,26 @@
 				hand.update_icon()
 		C.update_inv_gloves()
 
-	if(special) //non conventional limb attachment
-		for(var/X in C.surgeries) //if we had an ongoing surgery to attach a new limb, we stop it.
-			var/datum/surgery/S = X
-			var/surgery_zone = check_zone(S.location)
-			if(surgery_zone == body_zone)
-				C.surgeries -= S
-				qdel(S)
-				break
+	// Занято только одно место. Завершающий шаг собственной операции закончит её сам.
+	for(var/datum/surgery/procedure as anything in C.surgeries?.Copy())
+		if(procedure.operated_limb_id == slot_id && !procedure.operated_bodypart && !procedure.committing_step)
+			qdel(procedure)
 
-	for(var/obj/item/organ/O in contents)
-		O.Insert(C)
+	for(var/obj/item/carrier in contents.Copy())
+		var/socket_id = stored_sockets?[carrier]
+		if(socket_id)
+			if(!install_module(carrier, socket_id, special = TRUE) && !QDELETED(carrier) && carrier.loc == src)
+				carrier.forceMove(get_turf(C))
+			continue
+		if(!carrier.GetComponent(/datum/component/consciousness_carrier))
+			if(isorgan(carrier))
+				reattach_organ(C, carrier)
+			continue
+		var/target_zone = C.dna?.species?.resolve_organ_zone(ORGAN_SLOT_BRAIN)
+		if(target_zone && C.anatomy_limb_id(ORGAN_SLOT_BRAIN, target_zone) == limb_slot_id && C.install_consciousness_carrier(carrier))
+			continue
+		if(!QDELETED(carrier) && carrier.loc == src)
+			carrier.forceMove(get_turf(C))
 
 	for(var/thing in scars)
 		var/datum/scar/S = thing
@@ -406,19 +499,42 @@
 	C.update_damage_overlays()
 	C.update_wound_overlays()
 	C.update_mobility()
-	SEND_SIGNAL(src, COMSIG_PROTEAN_LIMB_OWNER)
-	SEND_SIGNAL(C, COMSIG_PROTEAN_LIMB_ATTACHED, src, special)
+	SEND_SIGNAL(src, COMSIG_BODYPART_ATTACHED)
+	if(!QDELETED(C) && !QDELETED(src) && owner == C)
+		SEND_SIGNAL(C, COMSIG_CARBON_POST_ATTACH_LIMB, src, special, slot_id)
+	return !QDELETED(src) && !QDELETED(C) && owner == C && C.limbs_by_id[slot_id] == src
 
-/obj/item/bodypart/head/attach_limb(mob/living/carbon/C, special)
-	//Transfer some head appearance vars over
+// Пришивание не должно вытеснить работающий орган реципиента, в том числе
+// через второй слот парного импланта. После извлечения зона донора уже сброшена.
+/obj/item/bodypart/proc/reattach_organ(mob/living/carbon/recipient, obj/item/organ/organ)
+	if(QDELETED(organ) || organ.owner || organ.loc != src)
+		return FALSE
+	var/target_zone = organ.zone_for_body(recipient)
+	var/compatible = target_zone && recipient.anatomy_limb_id(organ.slot, target_zone) == limb_slot_id
+	if(organ.limb_socket)
+		return install_module(organ, organ.limb_socket, special = TRUE)
+	if(compatible)
+		for(var/slot in organ.get_organ_slots())
+			if(recipient.get_anatomy_item(slot) || (slot == ORGAN_SLOT_BRAIN && recipient.brain_in_head() != (body_zone == BODY_ZONE_HEAD)))
+				compatible = FALSE
+				break
+	if(compatible)
+		organ.Insert(recipient)
+	if(QDELETED(organ))
+		return FALSE
+	if(!organ.owner && organ.loc == src)
+		organ.forceMove(get_turf(recipient))
+	return organ.owner == recipient
+
+/obj/item/bodypart/head/on_limb_attached(mob/living/carbon/C, special)
+	// Перерисовка после установки органов и помады обновит real_name головы из тела реципиента.
+	var/donor_name = real_name
+	var/transfer_name = C.brain_in_head() && !C.get_anatomy_item(ORGAN_SLOT_BRAIN)
 	if(brain)
-		if(brainmob)
-			brainmob.container = null //Reset brainmob head var.
-			brainmob.forceMove(brain) //Throw mob into brain.
-			brain.brainmob = brainmob //Set the brain to use the brainmob
-			brainmob = null //Set head brainmob var to null
-		brain.Insert(C) //Now insert the brain proper
-		brain = null //No more brain in the head
+		restore_brainmob()
+		transfer_name = reattach_organ(C, brain)
+		brain = null
+	eyes = null
 
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
@@ -436,8 +552,8 @@
 					H.update_hair_paint_identity(TRUE)
 		detached_hair_paint = null
 		H.update_lips(lip_style, lip_color, stored_lipstick_trait)
-	if(real_name)
-		C.real_name = real_name
+	if(donor_name && transfer_name)
+		C.real_name = donor_name
 	real_name = ""
 	name = initial(name)
 
@@ -448,50 +564,28 @@
 			AP.Grant(C)
 			break
 
-	..()
-
-
 //Regenerates all limbs. Returns amount of limbs regenerated
 /mob/living/proc/regenerate_limbs(noheal = FALSE, list/excluded_limbs = list())
 	SEND_SIGNAL(src, COMSIG_LIVING_REGENERATE_LIMBS, noheal, excluded_limbs)
 
 /mob/living/carbon/regenerate_limbs(noheal = FALSE, list/excluded_limbs = list())
 	. = ..()
-	var/list/limb_list = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_L_LEG)
-	if(HAS_TRAIT(src, TRAIT_NAGA_ANATOMY))
-		limb_list -= BODY_ZONE_R_LEG
-		if(BODY_ZONE_R_LEG in excluded_limbs)
-			limb_list -= BODY_ZONE_L_LEG
-	if(excluded_limbs.len)
-		limb_list -= excluded_limbs
-	for(var/Z in limb_list)
-		. += regenerate_limb(Z, noheal)
+	for(var/id in limb_slots)
+		var/datum/limb_slot/place = limb_slots[id]
+		if(!place.regenerates || (id in excluded_limbs) || (place.zone in excluded_limbs) || limbs_by_id[id])
+			continue
+		if(place.aliases && length(place.aliases & excluded_limbs))
+			continue
+		. += regenerate_limb(id, noheal)
 
 /mob/living/proc/regenerate_limb(limb_zone, noheal)
 	return
 
 /mob/living/carbon/regenerate_limb(limb_zone, noheal)
-	var/obj/item/bodypart/L
-	if(get_bodypart(limb_zone))
-		return FALSE
-	L = newBodyPart(limb_zone, 0, 0)
-	if(L)
-		if(!noheal)
-			L.brute_dam = 0
-			L.burn_dam = 0
-			L.brutestate = 0
-			L.burnstate = 0
-		var/datum/scar/scaries = new
-		var/datum/wound/loss/phantom_loss = new // stolen valor, really
-		scaries.generate(L, phantom_loss)
-		L.attach_limb(src, 1)
-		// Выбранный в настройках язык может остаться в оторванной голове, а желейный обычно остаётся в груди.
-		if(limb_zone == BODY_ZONE_HEAD && !noheal && isjellyperson(src) && !getorganslot(ORGAN_SLOT_TONGUE))
-			var/obj/item/organ/tongue/new_tongue = new dna.species.mutanttongue()
-			new_tongue.Insert(src)
-		if(dna?.species && (ROBOTIC_LIMBS in dna.species.species_traits)) //Snowflake trait moment, but needed.
-			L.change_bodypart_status(BODYPART_HYBRID, FALSE, TRUE) //Haha what if IPC-lings actually regenerated the right limbs instead of organic ones? That'd be pretty cool, right?
-		return TRUE
+	. = grow_limb_in_slot(get_surgery_zone(src, limb_zone), TRUE, noheal)
+	// Желейный язык сохраняется в груди, а выбранный головной язык восстанавливаем по схеме вида.
+	if(. && limb_zone == BODY_ZONE_HEAD && !noheal && isjellyperson(src) && !getorganslot(ORGAN_SLOT_TONGUE))
+		dna.species.grant_species_organ(src, ORGAN_SLOT_TONGUE)
 
 //органы смешно отлетают от стороны атакующего
 /obj/item/organ/proc/fly_away(from_dir = null)
