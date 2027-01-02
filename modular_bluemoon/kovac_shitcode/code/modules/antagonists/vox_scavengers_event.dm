@@ -49,6 +49,7 @@
 	var/ship_template = /datum/map_template/shuttle/vox_raiders
 
 	var/datum/map_template/shuttle/ship = new ship_template
+	ship.ensure_size()
 	var/x = rand(TRANSITIONEDGE,world.maxx - TRANSITIONEDGE - ship.width)
 	var/y = rand(TRANSITIONEDGE,world.maxy - TRANSITIONEDGE - ship.height)
 	var/z = SSmapping.empty_space?.z_value

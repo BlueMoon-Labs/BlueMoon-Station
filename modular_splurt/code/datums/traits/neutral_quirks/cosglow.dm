@@ -48,8 +48,8 @@
 	// Thickness of glow outline
 	var/glow_range
 
-	// Alpha of the glow outline
-	var/glow_intensity
+	// Прозрачность контура; начальная яркость — 48 из 255.
+	var/glow_intensity = "30"
 
 /datum/action/cosglow/update_glow/Grant()
 	. = ..()
@@ -57,18 +57,14 @@
 	// Define user mob
 	var/mob/living/carbon/human/action_mob = owner
 
-	// Default glow intensity to 48 (in decimal)
-	glow_intensity = "30"
-
 	// Add outline effect
-	if(glow_color && glow_range)
+	if(action_mob && glow_color && glow_range)
 		action_mob.add_filter("rad_fiend_glow", 1, list("type" = "outline", "color" = glow_color + glow_intensity, "size" = glow_range))
 
 /datum/action/cosglow/update_glow/Remove()
-	. = ..()
-
-	// Define user mob
+	// Родитель очищает owner, поэтому сохраняем владельца заранее.
 	var/mob/living/carbon/human/action_mob = owner
+	. = ..()
 
 	// BLUEMOON EDIT START - sanity check
 	if(!action_mob)

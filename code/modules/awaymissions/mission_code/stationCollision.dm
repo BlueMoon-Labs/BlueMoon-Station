@@ -50,18 +50,20 @@
 
 /obj/item/gun/ballistic/automatic/c20r/sc_c20r/Initialize(mapload)
 	. = ..()
-	for(var/ammo in magazine.stored_ammo)
+	for(var/obj/item/ammo_casing/ammo as anything in magazine.ammo_list())
 		if(prob(95)) //95% chance
 			magazine.stored_ammo -= ammo
+			qdel(ammo)
 
 //Barman's shotgun
 /obj/item/gun/ballistic/shotgun/sc_pump
 
 /obj/item/gun/ballistic/shotgun/sc_pump/Initialize(mapload)
 	. = ..()
-	for(var/ammo in magazine.stored_ammo)
+	for(var/obj/item/ammo_casing/ammo as anything in magazine.ammo_list())
 		if(prob(95)) //95% chance
 			magazine.stored_ammo -= ammo
+			qdel(ammo)
 
 //Lasers
 /obj/item/gun/energy/laser/practice/sc_laser

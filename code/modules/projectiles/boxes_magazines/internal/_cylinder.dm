@@ -10,7 +10,11 @@
 	if(!can_load(user))
 		return
 	if(A.stored_ammo.len > 0)
-		var/obj/item/ammo_casing/AC = A.stored_ammo[1]
+		var/entry = A.stored_ammo[1]
+		if(ispath(entry))
+			entry = new entry(A)
+			A.stored_ammo[1] = entry
+		var/obj/item/ammo_casing/AC = entry
 		var/did_load = give_round(AC, replace_spent)
 		if(did_load)
 			A.stored_ammo -= AC
@@ -24,16 +28,28 @@
 
 /obj/item/ammo_box/magazine/internal/cylinder/ammo_count(countempties = 1)
 	var/boolets = 0
-	for(var/obj/item/ammo_casing/bullet in stored_ammo)
+	for(var/entry as anything in stored_ammo)
+		if(ispath(entry))
+			boolets++
+			continue
+		var/obj/item/ammo_casing/bullet = entry
 		if(bullet && (bullet.BB || countempties))
 			boolets++
 
 	return boolets
 
+/obj/item/ammo_box/magazine/internal/cylinder/ammo_list()
+	var/list/no_nulls_ammo = ..()
+	listclearnulls(no_nulls_ammo)
+	return no_nulls_ammo
+
 /obj/item/ammo_box/magazine/internal/cylinder/get_round(keep = 0)
 	rotate()
 
 	var/b = stored_ammo[1]
+	if(ispath(b))
+		b = new b(src)
+		stored_ammo[1] = b
 	if(!keep)
 		stored_ammo[1] = null
 
@@ -59,7 +75,10 @@
 		return FALSE
 
 	for(var/i in 1 to stored_ammo.len)
-		var/obj/item/ammo_casing/bullet = stored_ammo[i]
+		var/entry = stored_ammo[i]
+		if(ispath(entry)) // живой патрон, ещё не материализованный
+			continue
+		var/obj/item/ammo_casing/bullet = entry
 		if(!bullet || !bullet.BB) // found a spent ammo
 			stored_ammo[i] = R
 			R.forceMove(src)

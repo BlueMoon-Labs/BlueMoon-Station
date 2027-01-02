@@ -14,6 +14,7 @@ type Post = {
   authorId: string;
   author: string;
   caption: string;
+  nsfw: ByondFlag;
   likes: number;
   comments: number;
   avatar?: PhotoMedia | null;
@@ -60,12 +61,13 @@ type ModerationRequest =
 
 type RequestModeration = (request: ModerationRequest) => void;
 
-type SyndimaticData = {
+export type SyndimaticData = {
   view: 'feed' | 'gallery' | 'subscriptions' | 'profile' | 'post' | 'compose' | 'avatar' | 'blocks';
   canWrite: ByondFlag;
   canComment: ByondFlag;
   canSetNotifications: ByondFlag;
   notifications: ByondFlag;
+  hideNsfw: ByondFlag;
   followNotifications?: ByondFlag;
   isAdmin: ByondFlag;
   hasAdminAccess: ByondFlag;
@@ -298,12 +300,13 @@ const FollowNotificationButton = ({ id, name }: { id: string; name: string }) =>
   );
 };
 
-const PostAuthor = ({ authorId, author, avatar }: Pick<Post, 'authorId' | 'author' | 'avatar'>) => (
+const PostAuthor = ({ authorId, author, avatar, nsfw }: Pick<Post, 'authorId' | 'author' | 'avatar' | 'nsfw'>) => (
   <Stack align="center" wrap="wrap">
     <Stack.Item minWidth={0}>
       <AuthorButton id={authorId} name={author} avatar={avatar} />
     </Stack.Item>
     <FollowButton id={authorId} />
+    {!!nsfw && <Stack.Item color="#e06bbe" bold>NSFW</Stack.Item>}
   </Stack>
 );
 
@@ -387,7 +390,7 @@ const FeedPost = ({ post, scrollRef }: {
           <PhotoPreview {...media} />
         )}
       </div>
-      <PostAuthor authorId={authorId} author={author} avatar={avatar} />
+      <PostAuthor authorId={authorId} author={author} avatar={avatar} nsfw={post.nsfw} />
       {!!caption && <Box mt={0.5} style={multiline}>{caption}</Box>}
       <Stack align="center" wrap="wrap" mt={0.5}>
         <Stack.Item><PostLikeButton id={id} likes={likes} liked={liked} /></Stack.Item>
@@ -440,10 +443,10 @@ const PostGallery = () => {
   return (
     <>
       <PhotoGallery columns={3}>
-        {posts.map(({ id, author, avatar, caption, thumbnail, thumbnailUrl, likes, comments }) => (
+        {posts.map(({ id, author, avatar, caption, nsfw, thumbnail, thumbnailUrl, likes, comments }) => (
           <PhotoTile
             key={id}
-            label={`${author}${caption ? ` · ${caption}` : ''} · Нравится: ${likes}, комментарии: ${comments}`}
+            label={`${nsfw ? 'NSFW · ' : ''}${author}${caption ? ` · ${caption}` : ''} · Нравится: ${likes}, комментарии: ${comments}`}
             thumbnail={thumbnail}
             thumbnailUrl={thumbnailUrl}
             onClick={() => act('open_post', { id })}
@@ -454,6 +457,7 @@ const PostGallery = () => {
                 )}
                 <Stack.Item grow minWidth={0}>
                   {showAuthor && <Box bold style={ellipsis}>{author}</Box>}
+                  {!!nsfw && <Box color="#e06bbe" bold>NSFW</Box>}
                   <Stack>
                     <Stack.Item><Icon name="heart" /> {likes}</Stack.Item>
                     <Stack.Item><Icon name="comment" /> {comments}</Stack.Item>
@@ -687,7 +691,7 @@ const PostPage = ({ post, requestModeration }: { post: Post; requestModeration: 
           <PhotoPreview {...media} />
           <Stack align="center" mt={0.5}>
             <Stack.Item grow minWidth={0}>
-              <PostAuthor authorId={authorId} author={author} avatar={avatar} />
+              <PostAuthor authorId={authorId} author={author} avatar={avatar} nsfw={post.nsfw} />
             </Stack.Item>
             <Stack.Item shrink={0}>
               {isAdmin ? (
@@ -925,6 +929,7 @@ const ProfilePage = ({ profile, requestModeration }: { profile: Profile; request
 const PhotoDraft = ({ id, avatar }: { id: string; avatar: boolean }) => {
   const { act, data } = useBackend<SyndimaticData>();
   const [caption, setCaption] = useState('');
+  const [nsfw, setNsfw] = useState(false);
   return (
     <Section
       title={avatar ? 'Фото профиля' : 'Новая публикация'}
@@ -934,15 +939,27 @@ const PhotoDraft = ({ id, avatar }: { id: string; avatar: boolean }) => {
         <PhotoPreview {...data.media} />
       </Box>
       {!avatar && (
-        <TextArea
-          dontUseTabForIndent
-          fluid
-          height={4}
-          maxLength={data.captionLimit}
-          placeholder="Подпись к фотографии"
-          value={caption}
-          onInput={(_, value) => setCaption(value)}
-        />
+        <>
+          <TextArea
+            dontUseTabForIndent
+            fluid
+            height={4}
+            maxLength={data.captionLimit}
+            placeholder="Подпись к фотографии"
+            value={caption}
+            onInput={(_, value) => setCaption(value)}
+          />
+          <Button.Checkbox
+            mt={1}
+            checked={nsfw}
+            role="checkbox"
+            aria-checked={nsfw}
+            onClick={() => setNsfw(!nsfw)}
+            tooltip="Публикация для взрослых: уведомление будет розовым, а пост можно скрыть фильтром NSFW."
+          >
+            Контент для взрослых (NSFW)
+          </Button.Checkbox>
+        </>
       )}
       <Box mt={1}>
         {avatar ? (
@@ -955,7 +972,7 @@ const PhotoDraft = ({ id, avatar }: { id: string; avatar: boolean }) => {
             color="good"
             disabled={!!data.publishBlocked}
             tooltip={data.publishBlocked ? publishBlockedMessage(data.publishBlockReason) : undefined}
-            onClick={() => act('publish', { id, caption })}
+            onClick={() => act('publish', { id, caption, nsfw: Number(nsfw) })}
           >
             Опубликовать
           </Button>
@@ -1187,6 +1204,18 @@ export const NtosSyndimatic = () => {
                 )}
               </Stack.Item>
             </Stack>
+            {['feed', 'gallery', 'subscriptions', 'profile'].includes(view) && (
+              <Button.Checkbox
+                mt={0.5}
+                checked={!!data.hideNsfw}
+                role="checkbox"
+                aria-checked={!!data.hideNsfw}
+                tooltip="Скрывать публикации с отметкой NSFW в ленте, галерее, подписках и профилях."
+                onClick={() => act('toggle_nsfw')}
+              >
+                Скрывать NSFW
+              </Button.Checkbox>
+            )}
           </Stack.Item>
           <Stack.Item grow minHeight={0} style={{ containerType: 'size' }}>
             <Section

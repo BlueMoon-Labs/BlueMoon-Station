@@ -356,7 +356,7 @@ GLOBAL_LIST_EMPTY(explosions)
 				var/atom/A = i
 				if(QDELETED(A))
 					continue
-				A.ex_act(dist, null, src)
+				A.ex_act(EXPLOSION_SEVERITY_FOR(A, dist), null, src)
 				if(QDELETED(A) || !ismovable(A))
 					continue
 				var/atom/movable/AM = A

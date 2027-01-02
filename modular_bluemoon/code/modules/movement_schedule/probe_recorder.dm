@@ -76,7 +76,7 @@ GLOBAL_LIST_EMPTY(movement_probes)
 		"realtime" = REALTIMEOFDAY,
 		// Момент нажатия зажатой клавиши движения. Отличает потерянный ввод от
 		// паузы, которую игрок сделал сам.
-		"key_time" = movement_probe_movement_key_time(user?.keys_held, user?.movement_keys),
+		"key_time" = movement_probe_movement_key_time(user?.keys_pressed_at, user?.movement_keys),
 	))
 
 /// Отчёт по записи. Простой считается парами: glide, выставленный на шаге N,

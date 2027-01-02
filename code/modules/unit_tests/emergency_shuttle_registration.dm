@@ -10,6 +10,7 @@
 
 	var/datum/map_template/shuttle/template = SSmapping.shuttle_templates["emergency_vault"]
 	TEST_ASSERT_NOTNULL(template, "premise: emergency_vault template is missing")
+	template.ensure_size()
 	placement = SSmapping.RequestBlockReservation(template.width, template.height)
 	TEST_ASSERT_NOTNULL(placement, "premise: no room to place the template")
 	var/turf/bottom_left = TURF_FROM_COORDS_LIST(placement.bottom_left_coords)

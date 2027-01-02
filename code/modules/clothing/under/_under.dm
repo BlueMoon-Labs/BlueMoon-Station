@@ -51,6 +51,7 @@
 		has_sensor = HAS_SENSORS
 		sensordamage = 0
 		sensor_mode = sensor_mode_intended
+		refresh_wearer_sensors()
 		to_chat(user,"<span class='notice'>You repair the suit sensors on [src] with [C].</span>")
 		return TRUE
 
@@ -99,6 +100,12 @@
 			if(sensor_mode > SENSOR_LIVING) sensor_mode = SENSOR_LIVING
 		if(BROKEN_SENSORS)
 			sensor_mode = NO_SENSORS
+	refresh_wearer_sensors()
+
+/obj/item/clothing/under/proc/refresh_wearer_sensors()
+	var/mob/living/carbon/human/wearer = loc
+	if(istype(wearer) && wearer.w_uniform == src)
+		wearer.update_suit_sensors()
 
 /// Прок проверяет закрытую часть тела на предмет одежды (Включая слои, униформа + костюм; шлем + противогаз)
 /// После этого производится проверка на броню. Если найденный armor лазера у носимой одежды больше 25, то униформа не повредится
@@ -122,6 +129,7 @@
 	if(has_sensor > NO_SENSORS && damaged_clothes == CLOTHING_SHREDDED)
 		has_sensor = BROKEN_SENSORS
 		sensordamage = sensormaxintegrity
+		refresh_wearer_sensors()
 
 /obj/item/clothing/under/New()
 	if(sensor_flags & SENSOR_RANDOM)
@@ -339,10 +347,7 @@
 						to_chat(usr, "<span class='notice'>Ваша униформа теперь сообщает точное состояние жизненных показателей и координатную позицию.</span>")
 						sensor_mode = sensor_mode_intended
 
-	if(ishuman(loc))
-		var/mob/living/carbon/human/H = loc
-		if(H.w_uniform == src)
-			H.update_suit_sensors()
+	refresh_wearer_sensors()
 
 /obj/item/clothing/under/proc/set_to_maximum_sensor(mob/user)
 	if (!(item_flags & IN_INVENTORY))
@@ -374,10 +379,7 @@
 			to_chat(user, span_notice("Ваша униформа теперь сообщает точное состояние жизненных показателей и координатную позицию."))
 			sensor_mode = sensor_mode_intended
 
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.w_uniform == src)
-			H.update_suit_sensors()
+	refresh_wearer_sensors()
 
 /obj/item/clothing/under/CtrlClick(mob/user)
 	. = ..()

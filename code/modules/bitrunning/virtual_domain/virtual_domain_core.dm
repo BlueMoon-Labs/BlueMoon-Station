@@ -285,6 +285,11 @@
 	QDEL_LIST(ghost_spawners)
 	ghost_spawn_anchors.Cut()
 	secondary_loot.Cut()
+	// Родитель синхронно удаляет всё, что осталось в reservations.
+	for(var/datum/turf_reservation/reservation as anything in reservations)
+		if(!QDELETED(reservation))
+			reservation.release_gradually()
+	reservations.Cut()
 	. = ..(TRUE)
 
 /datum/lazy_template/virtual_domain/proc/add_points(points_to_add = 1)

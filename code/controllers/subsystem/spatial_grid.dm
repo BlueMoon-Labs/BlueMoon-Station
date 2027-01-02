@@ -28,6 +28,7 @@
 	var/list/cleanbot_target_contents
 	// Меняется при смене непрозрачности или переходе тайла через порог темноты.
 	var/visibility_revision = 0
+	var/list/hostile_machine_contents
 
 /datum/spatial_grid_cell/New(cell_x, cell_y, cell_z)
 	. = ..()
@@ -43,6 +44,7 @@
 	client_contents = dummy_list
 	ai_target_contents = dummy_list
 	cleanbot_target_contents = dummy_list
+	hostile_machine_contents = dummy_list
 
 /datum/spatial_grid_cell/Destroy(force)
 	if(!force) //ячейки живут вечно вместе со своим z-уровнем
@@ -74,6 +76,7 @@ SUBSYSTEM_DEF(spatial_grid)
 		SPATIAL_GRID_CONTENTS_TYPE_HEARING = list(),
 		SPATIAL_GRID_CONTENTS_TYPE_CLIENTS = list(),
 		SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS = list(),
+		SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES = list(),
 		SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS = list(),
 	)
 	///кэш категорий: movable.spatial_grid_key (строка) -> отсортированный список каналов
@@ -185,35 +188,49 @@ SUBSYSTEM_DEF(spatial_grid)
 	if(!center_turf || center_turf.z > length(grids_by_z_level))
 		return list()
 
-	var/center_x = center_turf.x //используются внутри макросов
+	var/min_x = BOUNDING_BOX_MIN(center_turf.x)
+	var/max_x = BOUNDING_BOX_MAX(center_turf.x, cells_on_x_axis)
 	var/center_y = center_turf.y
 
 	. = list()
 
 	var/list/list/datum/spatial_grid_cell/grid_level = grids_by_z_level[center_turf.z]
 
-	switch(type)
-		if(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].client_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_HEARING)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].hearing_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].ai_target_contents
-
-		if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
-			for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-				for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-					. += grid_level[row][x_index].cleanbot_target_contents
+	for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		switch(type)
+			if(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].client_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_HEARING)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].hearing_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].ai_target_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].hostile_machine_contents
+			if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
+				for(var/x_index in min_x to max_x)
+					. += cells[x_index].cleanbot_target_contents
 
 	return .
+
+// Проверка заполненности чанков без сборки списка. Точный радиус проверяет вызывающий код.
+/datum/controller/subsystem/spatial_grid/proc/has_ai_targets_in_cells(atom/center, range)
+	var/turf/origin = get_turf(center)
+	if(!origin || origin.z > length(grids_by_z_level))
+		return FALSE
+	var/min_x = BOUNDING_BOX_MIN(origin.x)
+	var/max_x = BOUNDING_BOX_MAX(origin.x, cells_on_x_axis)
+	var/list/grid_level = grids_by_z_level[origin.z]
+	for(var/row in BOUNDING_BOX_MIN(origin.y) to BOUNDING_BOX_MAX(origin.y, cells_on_y_axis))
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		for(var/x_index in min_x to max_x)
+			if(length(cells[x_index].ai_target_contents))
+				return TRUE
+	return FALSE
 
 /// TRUE as soon as a living client mob is found inside the exact range.
 /// Unlike orthogonal_range_search(), this does not build and concatenate a
@@ -223,13 +240,15 @@ SUBSYSTEM_DEF(spatial_grid)
 	if(!center_turf || center_turf.z > length(grids_by_z_level))
 		return FALSE
 
-	var/center_x = center_turf.x //used by the bounding-box macros
+	var/min_x = BOUNDING_BOX_MIN(center_turf.x)
+	var/max_x = BOUNDING_BOX_MAX(center_turf.x, cells_on_x_axis)
 	var/center_y = center_turf.y
 	var/list/list/datum/spatial_grid_cell/grid_level = grids_by_z_level[center_turf.z]
 
 	for(var/row in BOUNDING_BOX_MIN(center_y) to BOUNDING_BOX_MAX(center_y, cells_on_y_axis))
-		for(var/x_index in BOUNDING_BOX_MIN(center_x) to BOUNDING_BOX_MAX(center_x, cells_on_x_axis))
-			var/datum/spatial_grid_cell/cell = grid_level[row][x_index]
+		var/list/datum/spatial_grid_cell/cells = grid_level[row]
+		for(var/x_index in min_x to max_x)
+			var/datum/spatial_grid_cell/cell = cells[x_index]
 			for(var/mob/player as anything in cell.client_contents)
 				if(isliving(player) && get_dist(center_turf, player) <= range)
 					return TRUE
@@ -417,6 +436,12 @@ SUBSYSTEM_DEF(spatial_grid)
 				GRID_CELL_SET(intersecting_cell.ai_target_contents, new_target_contents[SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS])
 				SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_ENTERED(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS), new_target_contents[SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS])
 
+			if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+				var/list/machines = new_target.important_recursive_contents[type]
+				register_grid_members(machines, intersecting_cell)
+				GRID_CELL_SET(intersecting_cell.hostile_machine_contents, machines)
+				SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_ENTERED(type), machines)
+
 			if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
 				var/list/new_target_contents = new_target.important_recursive_contents
 				register_grid_members(new_target_contents[SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS], intersecting_cell)
@@ -460,6 +485,14 @@ SUBSYSTEM_DEF(spatial_grid)
 				return intersecting_cell
 			GRID_CELL_SET(intersecting_cell.ai_target_contents, new_target_contents[SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS])
 			SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_ENTERED(SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS), new_target_contents[SPATIAL_GRID_CONTENTS_TYPE_AI_TARGETS])
+
+		if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+			var/list/machines = new_target.important_recursive_contents[exclusive_type]
+			if(register_grid_members(machines, intersecting_cell))
+				enter_cell(new_target, target_turf)
+				return intersecting_cell
+			GRID_CELL_SET(intersecting_cell.hostile_machine_contents, machines)
+			SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_ENTERED(exclusive_type), machines)
 
 		if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
 			var/list/new_target_contents = new_target.important_recursive_contents
@@ -505,6 +538,12 @@ SUBSYSTEM_DEF(spatial_grid)
 				unregister_grid_members(old_target_contents, intersecting_cell)
 				SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_EXITED(type), old_target_contents)
 
+			if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+				var/list/machines = old_target.important_recursive_contents?[type] || old_target
+				GRID_CELL_REMOVE(intersecting_cell.hostile_machine_contents, machines)
+				unregister_grid_members(machines, intersecting_cell)
+				SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_EXITED(type), machines)
+
 			if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
 				var/list/old_target_contents = old_target.important_recursive_contents?[type] || old_target
 				GRID_CELL_REMOVE(intersecting_cell.cleanbot_target_contents, old_target_contents)
@@ -541,6 +580,11 @@ SUBSYSTEM_DEF(spatial_grid)
 			var/list/old_target_contents = old_target.important_recursive_contents?[exclusive_type] || old_target
 			GRID_CELL_REMOVE(intersecting_cell.ai_target_contents, old_target_contents)
 			SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_EXITED(exclusive_type), old_target_contents)
+
+		if(SPATIAL_GRID_CONTENTS_TYPE_HOSTILE_MACHINES)
+			var/list/machines = old_target.important_recursive_contents?[exclusive_type] || old_target
+			GRID_CELL_REMOVE(intersecting_cell.hostile_machine_contents, machines)
+			SEND_SIGNAL(intersecting_cell, SPATIAL_GRID_CELL_EXITED(exclusive_type), machines)
 
 		if(SPATIAL_GRID_CONTENTS_TYPE_CLEANBOT_TARGETS)
 			var/list/old_target_contents = old_target.important_recursive_contents?[exclusive_type] || old_target
@@ -606,6 +650,7 @@ SUBSYSTEM_DEF(spatial_grid)
 				if((to_remove in cell.hearing_contents) \
 					|| (to_remove in cell.client_contents) \
 					|| (to_remove in cell.ai_target_contents) \
+					|| (to_remove in cell.hostile_machine_contents) \
 					|| (to_remove in cell.cleanbot_target_contents))
 					containing_cells += cell
 					if(remove_from_cells)

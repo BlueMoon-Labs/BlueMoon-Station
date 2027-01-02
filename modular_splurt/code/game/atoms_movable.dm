@@ -1,6 +1,8 @@
 /atom/movable/Initialize(mapload)
 	. = ..()
-	RegisterSignal(src, COMSIG_MOVABLE_BARK, PROC_REF(handle_special_bark)) //There must be a better way to do this
+	// Особый голос нужен также устройствам, копирующим голос, и голограммам голопада.
+	if(ismob(src) || istype(src, /obj/effect/overlay/holo_pad_hologram) || istype(src, /obj/item/ttsdevice))
+		RegisterSignal(src, COMSIG_MOVABLE_BARK, PROC_REF(handle_special_bark)) //There must be a better way to do this
 
 /atom/movable/proc/handle_special_bark(atom/movable/source, list/hearers, distance, volume, pitch)
 	SIGNAL_HANDLER

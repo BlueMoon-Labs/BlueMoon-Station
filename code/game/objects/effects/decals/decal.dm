@@ -38,7 +38,13 @@
 	plane = ABOVE_WALL_PLANE
 
 /obj/effect/turf_decal/Initialize(mapload)
-	..()
+	SHOULD_CALL_PARENT(FALSE)
+	// Объект тут же удаляется, а вся его работа — прикрепить элемент к турфу.
+	// Полную цепочку /obj/Initialize (/atom/Initialize) ради этого не гоняем.
+	if(flags_1 & INITIALIZED_1)
+		stack_trace("Warning: [src]([type]) initialized multiple times!")
+	flags_1 |= INITIALIZED_1
+	ComponentInitialize()
 	return INITIALIZE_HINT_QDEL
 
 /obj/effect/turf_decal/ComponentInitialize()

@@ -951,9 +951,6 @@ export class IntegratedCircuit extends Component<unknown, IntegratedCircuitState
                     )
                   : undefined
               }
-              onIeClassicUi={
-                ie_circuit ? () => act('ie_switch_classic_ui') : undefined
-              }
               onIePlaceChipCenter={
                 ieAssemblyUi ? this.handleIePlaceChipCenter : undefined
               }

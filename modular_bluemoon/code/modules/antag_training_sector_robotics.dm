@@ -36,18 +36,16 @@
 		borg.laws = mmi.laws
 		mmi.laws.associate(borg)
 
-/obj/item/robot_suit/prebuilt/training/Interact(mob/user)
-	var/dat = "Обозначение: <A href='?src=[REF(src)];Name=1'>[created_name || "по умолчанию"]</a><br>"
-	dat += "Сервоприводы: <A href='?src=[REF(src)];Loco=1'>[locomotion ? "включены" : "заблокированы"]</a><br>"
-	dat += "Замок панели: <A href='?src=[REF(src)];Panel=1'>[panel_locked ? "закрыт" : "открыт"]</a><br><br>"
-	dat += "Связь с ИИ и синхронизация законов на учебной раме отключены."
-	var/datum/browser/popup = new(user, "robotdebug", "Отладка учебной рамы", 310, 220)
-	popup.set_content(dat)
-	popup.open()
+/obj/item/robot_suit/prebuilt/training/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Учебная рама", list(
+		tgui_menu_row("Обозначение", created_name || "По умолчанию", list(tgui_menu_button("Изменить", "Name"))),
+		tgui_menu_row("Сервоприводы", locomotion ? "Включены" : "Заблокированы", list(tgui_menu_button("Переключить", "Loco"))),
+		tgui_menu_row("Замок панели", panel_locked ? "Закрыт" : "Открыт", list(tgui_menu_button("Переключить", "Panel")))
+	), "Связь с ИИ и синхронизация законов на учебной раме отключены.")))
 
-/obj/item/robot_suit/prebuilt/training/Topic(href, href_list)
-	if(href_list["Master"] || href_list["AI"] || href_list["Law"])
-		return
+/obj/item/robot_suit/prebuilt/training/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(action in list("Master", "AI", "Law"))
+		action = null
 	return ..()
 
 /mob/living/silicon/robot/training

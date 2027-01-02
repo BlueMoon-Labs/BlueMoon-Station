@@ -6,6 +6,7 @@
 	var/saved_rotations
 	var/saved_started
 	var/list/crew_bodies = list()
+	var/saved_repeat_limit
 
 /datum/unit_test/economy_relay/New()
 	. = ..()
@@ -16,6 +17,7 @@
 	SSeconomy.relays = list()
 	saved_rotations = SSeconomy.settings.contract_relay_stage_rotations
 	saved_started = SSeconomy.contracts_started
+	saved_repeat_limit = SSeconomy.settings.contract_repeat_per_person
 
 /datum/unit_test/economy_relay/Destroy()
 	econ_test_restore_contracts(stashed_contracts)
@@ -25,6 +27,7 @@
 	SSeconomy.settings.contract_relay_chance = saved_relay_chance
 	SSeconomy.settings.contract_relay_stage_rotations = saved_rotations
 	SSeconomy.contracts_started = saved_started
+	SSeconomy.settings.contract_repeat_per_person = saved_repeat_limit
 	for(var/id in SSeconomy.departments)
 		var/datum/economy_department/department = SSeconomy.departments[id]
 		COOLDOWN_RESET(department, contract_reset_cooldown)
@@ -228,6 +231,8 @@
 
 /// Эстафета не стартует, если её некому пройти: у отдела какого-то этапа нет никого в игре или первый этап все в игре уже выполнили до лимита.
 /datum/unit_test/economy_relay/start_needs_crew/Run()
+	// Этот сценарий отдельно проверяет необязательный лимит, выключенный по умолчанию.
+	SSeconomy.settings.contract_repeat_per_person = 2
 	var/datum/economy_department/medical = SSeconomy.get_department(ACCOUNT_MED)
 	TEST_ASSERT_EQUAL(length(medical.staff_in_game()), 0, "В медицине уже кто-то в игре")
 	TEST_ASSERT_NULL(SSeconomy.start_relay(ACCOUNT_MED), "Эстафета началась без медиков в игре")

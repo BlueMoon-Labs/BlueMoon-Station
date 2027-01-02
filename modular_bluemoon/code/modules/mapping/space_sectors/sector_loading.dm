@@ -58,6 +58,7 @@
 
 	//Свой набор трейтов на каждый этаж: общий список получил бы чужие вертикальные связки.
 	var/datum/map_template/probe = new(sector.mappath, sector.name)
+	probe.ensure_size()
 	var/depth = max(probe.zdepth, 1)
 	qdel(probe)
 

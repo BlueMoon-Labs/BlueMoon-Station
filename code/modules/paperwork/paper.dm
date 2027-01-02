@@ -197,6 +197,14 @@
 
 	LAZYADD(raw_text_inputs, new_input_datum)
 
+/obj/item/paper/proc/can_forge_signature(mob/user)
+	if(!isliving(user) || user.mind?.current != user)
+		return FALSE
+	return !!(user.mind.has_antag_datum(/datum/antagonist/traitor) || user.mind.has_antag_datum(/datum/antagonist/ghost_role/inteq/comms))
+
+/obj/item/paper/proc/is_signature_macro(macro)
+	return macro == "%sign" || macro == "%s"
+
 /**
  * This simple helper adds the supplied input field data to the paper.
  *
@@ -222,7 +230,7 @@
 	// вокруг не знал верного написания. У даты исторически принимается опечатка "%data" -
 	// оставлена ради старых бумаг, но рядом теперь понимается и "%date".
 	var/macro = lowertext(trim(text))
-	var/is_signature = ((macro == "%sign") || (macro == "%s"))
+	var/is_signature = is_signature_macro(macro)
 	var/is_time = ((macro == "%time") || (macro == "%t"))
 	var/is_date = ((macro == "%date") || (macro == "%data") || (macro == "%d"))
 	var/is_job = ((macro == "%job") || (macro == "%j"))
@@ -559,6 +567,7 @@
 		static_data["raw_stamp_input"] += list(stamp_input.to_list())
 
 	static_data["max_length"] = MAX_PAPER_LENGTH
+	static_data["max_signature_length"] = MAX_NAME_LEN
 	static_data["paper_name"] = name
 
 	static_data["signature_font"] = FOUNTAIN_PEN_FONT
@@ -579,6 +588,7 @@
 
 	data["held_item_details"] = holding?.get_writing_implement_details()
 	data["can_use_advanced_html"] = check_rights_for(user?.client, R_FUN)
+	data["can_forge_signature"] = can_forge_signature(user)
 
 	// If the paper is on an unwritable noticeboard, clear the held item details so it's read-only.
 	if(istype(loc, /obj/structure/noticeboard))
@@ -632,6 +642,15 @@
 			// This avoids the 5-second send_full_update cooldown issue when two
 			// separate act() calls each trigger update_static_data_for_all_viewers().
 			var/did_anything = FALSE
+			var/signature_name = user.real_name
+			var/forged_signature = params["forged_signature"]
+			if(!isnull(forged_signature))
+				if(!can_forge_signature(user) || !istext(forged_signature))
+					return TRUE
+				signature_name = reject_bad_text(trim(forged_signature), MAX_NAME_LEN, ascii_only = FALSE)
+				if(!signature_name)
+					to_chat(user, span_warning("Укажите допустимое имя для подписи длиной до [MAX_NAME_LEN] символов."))
+					return TRUE
 
 			// --- Text part ---
 			var/paper_input = params["text"]
@@ -694,8 +713,10 @@
 						log_paper("[key_name(user)] tried to write to invalid field [field_key] (when the paper only has [input_field_count] fields) with the following text: [field_text]")
 						return TRUE
 
-					if(!add_field_input(user, field_key, field_text, field_writing_data["font"], field_writing_data["color"], field_writing_data["use_bold"], user.real_name))
+					if(!add_field_input(user, field_key, field_text, field_writing_data["font"], field_writing_data["color"], field_writing_data["use_bold"], signature_name))
 						log_paper("[key_name(user)] tried to write to field [field_key] when it already has data, with the following text: [field_text]")
+					else if(signature_name != user.real_name && is_signature_macro(lowertext(trim(field_text))))
+						log_paper("[key_name(user)] подделал подпись «[signature_name]» в поле [field_key] на [name].")
 				did_anything = TRUE
 
 			if(did_anything)

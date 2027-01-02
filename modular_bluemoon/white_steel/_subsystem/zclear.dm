@@ -15,6 +15,9 @@
 #define ZCLEAR_MAX_NEW_DYNAMIC_LEVELS 4
 //Дольше засев не идёт даже на Layenia; если он оборвался рантаймом, уровни снова выдаются.
 #define ZCLEAR_POOL_SEEDING_TIMEOUT (10 MINUTES)
+// Небольшие порции инициализации не занимают весь бюджет фонового тика.
+#define ZCLEAR_INIT_TICK_BUDGET 5
+#define ZCLEAR_INIT_BATCH_SIZE 64
 
 GLOBAL_LIST_EMPTY(zclear_atoms)
 GLOBAL_LIST_EMPTY(zclear_blockers)
@@ -234,10 +237,12 @@ SUBSYSTEM_DEF(zclear)
  * Уровни возвращаются в пул после автозатирки, пока их не заняли снова.
  */
 /datum/controller/subsystem/zclear/proc/seed_initial_pool()
-	if(LAZYLEN(free_levels) || seeded_pool_levels <= 0)
+	if(is_seeding_pool() || LAZYLEN(free_levels) || seeded_pool_levels <= 0)
 		return
-	pool_seeding_started = world.time
+	pool_seeding_started = max(world.time, world.tick_lag)
 	for(var/i in 1 to seeded_pool_levels)
+		// Даже недорогой предыдущий уровень не запускает следующий в том же тике.
+		stoplag()
 		var/datum/space_level/picked_level = SSmapping.add_new_zlevel("Dynamic free level [i]", ZTRAITS_SPACE, orbital_body_type = null)
 		initialize_space_level(picked_level.z_value)
 		LAZYADD(free_levels, picked_level)
@@ -301,10 +306,21 @@ SUBSYSTEM_DEF(zclear)
 /datum/controller/subsystem/zclear/proc/initialize_space_level(z_level)
 	if(!z_level)
 		return
-	for(var/turf/open/space/T in block(locate(1, 1, z_level), locate(world.maxx, world.maxy, z_level)))
-		if(!(T.flags_1 & INITIALIZED_1))
-			SSatoms.InitAtom(T, list(FALSE))
-		CHECK_TICK
+	var/list/mapload_arguments = list(TRUE)
+	var/list/runtime_arguments = list(FALSE)
+	var/slice_started = TICK_USAGE
+	var/checked = 0
+	// Не создаём временный block() со всем уровнем и список аргументов на каждый турф.
+	for(var/y in 1 to world.maxy)
+		for(var/x in 1 to world.maxx)
+			var/turf/open/space/space_turf = locate(x, y, z_level)
+			if(istype(space_turf) && !(space_turf.flags_1 & INITIALIZED_1))
+				// Свежий точный basic ещё не зарегистрирован в атмосе: подходит
+				// штатный быстрый маплоад с space_gas и сигналом успешного Initialize.
+				SSatoms.InitAtom(space_turf, space_turf.type == /turf/open/space/basic ? mapload_arguments : runtime_arguments)
+			if(!(++checked % ZCLEAR_INIT_BATCH_SIZE) && (TICK_CHECK || TICK_USAGE - slice_started >= ZCLEAR_INIT_TICK_BUDGET))
+				stoplag()
+				slice_started = TICK_USAGE
 
 /datum/controller/subsystem/zclear/proc/begin_tracking(datum/space_level/sl)
 	LAZYREMOVE(pending_tracking_levels, sl)
@@ -595,3 +611,6 @@ SUBSYSTEM_DEF(zclear)
 	var/tracking
 	//Callback when completed, z value passed as parameters
 	var/datum/callback/completion_callback
+
+#undef ZCLEAR_INIT_TICK_BUDGET
+#undef ZCLEAR_INIT_BATCH_SIZE

@@ -264,6 +264,11 @@ GLOBAL_LIST_INIT(armor_by_type, generate_armor_type_cache())
 
 /atom/proc/initialize_armor()
 	if(isnull(armor))
+		// Профиль по умолчанию у большинства атомов: не тратим два прока
+		// на поиск и установку разделяемого датума.
+		if(armor_type == /datum/armor/none)
+			armor = GLOB.armor_by_type[/datum/armor/none]
+			return
 		normal_set_armor(new_tg_get_armor_by_type(armor_type))
 	else if(islist(armor))
 		normal_set_armor(getArmor(arglist(armor)))

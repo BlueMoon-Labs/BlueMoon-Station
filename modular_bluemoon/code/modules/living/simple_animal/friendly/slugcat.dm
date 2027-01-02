@@ -101,20 +101,18 @@
 	drop_hand()
 	. = ..()
 
-/mob/living/simple_animal/pet/slugcat/Topic(href, href_list)
+/mob/living/simple_animal/pet/slugcat/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return TRUE
 
 	if(!iscarbon(usr) || usr.incapacitated() || !Adjacent(usr))
-		usr << browse(null, "window=mob\[UID()\]")
-		usr.unset_machine()
 		return
 
 	if(stat == DEAD)
 		return FALSE
 
-	if(href_list["remove_inv"])
-		var/remove_from = href_list["remove_inv"]
+	if(action == "remove_inv")
+		var/remove_from = params["slot"]
 		switch(remove_from)
 			if("head")
 				remove_from_head(usr)
@@ -122,8 +120,8 @@
 				remove_from_hand(usr)
 		show_inv(usr)
 
-	else if(href_list["add_inv"])
-		var/add_to = href_list["add_inv"]
+	else if(action == "add_inv")
+		var/add_to = params["slot"]
 		switch(add_to)
 			if("head")
 				place_on_head(usr.get_active_hand(), usr)
@@ -200,26 +198,16 @@
 /mob/living/simple_animal/pet/slugcat/proc/show_inv(mob/user)
 	if(user.incapacitated() || !Adjacent(user))
 		return
-	user.set_machine(src)
+	ui_interact(user)
 
-	var/head_href
-	if(inventory_head)
-		head_href = "<A href='?src=\[UID()\];remove_inv=head'>\[inventory_head\]</A>"
-	else
-		head_href = "<A href='?src=\[UID()\];add_inv=head'>Nothing</A>"
+/mob/living/simple_animal/pet/slugcat/ui_interact(mob/user, datum/tgui/ui)
+	open_simple_menu(user, ui, name)
 
-	var/hand_href
-	if(inventory_hand)
-		hand_href = "<A href='?src=\[UID()\];remove_inv=hand'>\[inventory_hand\]</A>"
-	else
-		hand_href = "<A href='?src=\[UID()\];add_inv=hand'>Nothing</A>"
-
-	var/dat = {"<meta charset="UTF-8"><div align='center'><b>Inventory of \[name\]</b></div><p>"}
-	dat += "<br><B>Head:</B> [head_href]"
-	dat += "<br><B>Hand:</B> [hand_href]"
-	var/datum/browser/popup = new(user, "mob\[UID()\]", "\[src\]", 440, 250)
-	popup.set_content(dat)
-	popup.open()
+/mob/living/simple_animal/pet/slugcat/ui_data(mob/user)
+	return list("sections" = list(tgui_menu_section("Снаряжение", list(
+		tgui_menu_row("Голова", inventory_head?.name || "Пусто", list(tgui_menu_button(inventory_head ? "Снять" : "Надеть", inventory_head ? "remove_inv" : "add_inv", list("slot" = "head")))),
+		tgui_menu_row("Лапки", inventory_hand?.name || "Пусто", list(tgui_menu_button(inventory_hand ? "Забрать" : "Дать", inventory_hand ? "remove_inv" : "add_inv", list("slot" = "hand"))))
+	))))
 
 /mob/living/simple_animal/pet/slugcat/proc/place_on_head(obj/item/item_to_add, mob/user)
 	if(!item_to_add)

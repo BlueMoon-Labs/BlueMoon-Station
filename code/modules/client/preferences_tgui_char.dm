@@ -31,6 +31,9 @@
 #define FEATURE_CUM_MAX_HINT "По умолчанию зависит от размера яичек."
 #define FEATURE_CUM_RATE_HINT "По умолчанию [CUM_RATE] единиц за 10 секунд."
 
+// Бюджет порции необязательной подготовки, в процентах серверного тика.
+#define CHARACTER_SETUP_PREWARM_TICK_BUDGET 5
+
 /datum/preferences
 	var/datum/character_setup/character_setup_ui
 
@@ -67,6 +70,7 @@
 	var/heavy_static_ready = FALSE
 	var/datum/character_background_preview/background_preview
 	var/background_preview_version = 0
+	var/tmp/heavy_static_building = FALSE
 
 /datum/character_setup/New(datum/preferences/new_prefs)
 	prefs = new_prefs
@@ -322,7 +326,7 @@
 			if(prefs.job_menu)
 				prefs.job_menu.previews.Cut()
 				prefs.job_menu.pushed_preview = null
-				SStgui.update_uis(prefs.job_menu)
+			prefs.parent?.refresh_job_menus()
 			save_notice = "Применён пресет «[preset_name]». Используется отдельный комплект «Пресет»."
 			if(length(removed))
 				save_notice += " Отключены недоступные записи: [jointext(removed, ", ")]."
@@ -355,7 +359,6 @@
 	if(QDELETED(character_setup_ui))
 		character_setup_ui = new(src)
 	character_setup_ui.prewarm()
-	character_setup_ui.heavy_static_ready = TRUE
 
 // Единый список стилей окна.
 /datum/preferences/proc/setup_theme_options()
@@ -444,9 +447,11 @@
 
 // Статика принадлежит окну, а не одноразовому флагу в ui_data(): её не потеряет соседнее обновление.
 /datum/character_setup/proc/push_heavy_static()
-	if(!heavy_static_ready)
-		prewarm()
-		heavy_static_ready = TRUE
+	if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+		return
+	if(!prewarm())
+		addtimer(CALLBACK(src, PROC_REF(push_heavy_static)), 0.1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		return
 	update_static_data_for_all_viewers(ignore_cooldown = TRUE)
 	for(var/datum/tgui/ui as anything in SStgui.get_all_open_uis(src))
 		if(!ui.initialized)
@@ -455,15 +460,53 @@
 			return
 	heavy_static_pending = FALSE
 
-// Справочники строятся по требованию. Манекен до готовности нативной карты не создаём.
+// Одновременно прогреваем только один редактор; пул уровней имеет приоритет.
+// Готовность публикуем после всех стадий, а не сразу после запуска подготовки.
 /datum/character_setup/proc/prewarm()
-	if(!prefs)
-		return
-	get_feature_fields()
-	build_options_static()
-	build_mutant_labels()
-	build_marking_options_data()
-	build_language_icons()
+	if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+		return FALSE
+	if(heavy_static_ready)
+		return TRUE
+	if(heavy_static_building)
+		return FALSE
+	var/static/datum/weakref/prewarm_owner
+	if(prewarm_owner?.resolve() || SSzclear.is_seeding_pool() || !SSjob.initialized || !SSlanguage.initialized)
+		addtimer(CALLBACK(src, PROC_REF(prewarm)), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		return FALSE
+	prewarm_owner = WEAKREF(src)
+	heavy_static_building = TRUE
+	var/completed = TRUE
+	var/list/builders = list(
+		PROC_REF(get_feature_fields),
+		PROC_REF(build_options_static),
+		PROC_REF(build_mutant_labels),
+		PROC_REF(build_marking_options_data),
+		PROC_REF(build_language_icons),
+	)
+	for(var/builder in builders)
+		// Стадии не складываются в один тик даже при свободном общем бюджете.
+		if(!wait_prewarm_slice())
+			completed = FALSE
+			break
+		call(src, builder)()
+		if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+			completed = FALSE
+			break
+	// Удалённый редактор мог уступить место новому, пока спал.
+	if(prewarm_owner?.resolve() == src)
+		prewarm_owner = null
+	heavy_static_building = FALSE
+	heavy_static_ready = completed
+	return completed
+
+// После паузы заново проверяем владельца; начавшемуся засеву уступаем приоритет.
+/datum/character_setup/proc/wait_prewarm_slice()
+	do
+		stoplag()
+		if(QDELETED(src) || QDELETED(prefs) || QDELETED(prefs.parent))
+			return FALSE
+	while(SSzclear.is_seeding_pool())
+	return TRUE
 
 /datum/character_setup/proc/build_mutant_labels()
 	if(mutant_labels_cache)
@@ -1125,11 +1168,16 @@
 			return "Всё тело"
 	return limb
 
-/datum/character_setup/proc/marking_name_options(limb)
+/datum/character_setup/proc/marking_name_options(limb, prewarming = FALSE)
 	var/list/options = list()
 	if(!prefs.parent)
 		return options
+	var/slice_started = TICK_USAGE
 	for(var/path in GLOB.mam_body_markings_list)
+		if(prewarming && (TICK_CHECK || TICK_USAGE - slice_started >= CHARACTER_SETUP_PREWARM_TICK_BUDGET || SSzclear.is_seeding_pool()))
+			if(!wait_prewarm_slice())
+				return null
+			slice_started = TICK_USAGE
 		var/datum/sprite_accessory/S = GLOB.mam_body_markings_list[path]
 		if(!istype(S))
 			continue
@@ -1166,7 +1214,9 @@
 		return marking_options_cache
 	var/list/data = list()
 	for(var/limb in marking_limb_choices())
-		var/list/options = marking_name_options(limb)
+		var/list/options = marking_name_options(limb, prewarming = heavy_static_building)
+		if(isnull(options))
+			return null
 		var/list/names = list()
 		for(var/option in options)
 			names += option
@@ -1609,7 +1659,12 @@
 	var/list/icons = list()
 	if(!SSlanguage)
 		return icons
+	var/slice_started = TICK_USAGE
 	for(var/lang_name in SSlanguage.languages_by_name)
+		if(heavy_static_building && (TICK_CHECK || TICK_USAGE - slice_started >= CHARACTER_SETUP_PREWARM_TICK_BUDGET || SSzclear.is_seeding_pool()))
+			if(!wait_prewarm_slice())
+				return null
+			slice_started = TICK_USAGE
 		var/datum/language/L = SSlanguage.languages_by_name[lang_name]
 		if(!L)
 			continue
@@ -2394,6 +2449,16 @@
 	var/list/feats = prefs.features
 	var/list/species_parts = prefs.pref_species.mutant_bodyparts
 	var/color_type = GLOB.colored_mutant_parts[part]
+	if(color_type && feats["color_scheme"] == ADVANCED_CHARACTER_COLORING)
+		var/part_value = feats[part] || (species_parts ? species_parts[part] : null)
+		var/list/reference = GLOB.mutant_reference_list[part]
+		var/datum/sprite_accessory/matrix_accessory = reference?[part_value]
+		if(matrix_accessory?.use_advanced_matrix_palette && matrix_accessory.color_src == MATRIXED)
+			color_type = null
+			for(var/palette_channel in matrix_accessory.advanced_matrix_palette_defaults)
+				var/color_key = "[matrix_accessory.mutant_part_string]_[palette_channel]"
+				if(!feats[color_key])
+					feats[color_key] = matrix_accessory.advanced_matrix_palette_defaults[palette_channel]
 	if(color_type)
 		if(!feats[color_type])
 			feats[color_type] = feats["wings_color"]
@@ -3592,6 +3657,7 @@
 		return
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	SStgui.update_uis(src)
 
 /datum/character_setup/proc/slot_import_legacy()
@@ -3602,6 +3668,7 @@
 		return
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	SStgui.update_uis(src)
 
 /datum/character_setup/proc/slot_give()
@@ -3673,6 +3740,7 @@
 	prefs.log_character_replacement("получение от [offer_datum.owner_ckey]", receiving_slot, prefs.real_name, current_name, backup_path)
 	character_revision++
 	preview_dirty = TRUE
+	prefs.parent?.refresh_job_menus()
 	tgui_alert_async(user, "Персонаж получен и сохранён в слот [receiving_slot].")
 	if(length(prefs.player_transfer_notices))
 		to_chat(user, span_warning("При получении [html_encode(jointext(prefs.player_transfer_notices, "; "))]."))
@@ -4069,6 +4137,7 @@
 			save_notice = save_previous ? "[previous_name]: сохранён автоматически при переключении." : null
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_autosave_on_switch")
@@ -4103,7 +4172,7 @@
 			if(prefs.job_menu)
 				prefs.job_menu.previews.Cut()
 				prefs.job_menu.pushed_preview = null
-				SStgui.update_uis(prefs.job_menu)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("delete_slot")
@@ -4112,12 +4181,14 @@
 				return
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("randomize")
 			prefs.random_character()
 			character_revision++
 			preview_dirty = TRUE
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_preview_mode")
@@ -4642,13 +4713,16 @@
 
 		if("quirk_toggle")
 			quirk_toggle(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 		if("innate_toggle")
 			toggle_innate_feature(params["id"])
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("quirk_reset")
 			quirk_reset()
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("quirk_set_shriek")
@@ -4722,6 +4796,7 @@
 
 		if("set_species")
 			apply_species_change(params["value"])
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_custom_species")
@@ -4854,6 +4929,7 @@
 
 		if("set_body_weight")
 			apply_body_weight(params["value"])
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("cycle_hair_style", "set_hair_style")
@@ -4876,14 +4952,17 @@
 
 		if("set_limb")
 			set_limb_modification(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("set_organ")
 			set_organ_modification(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("toggle_implant")
 			toggle_body_implant(params)
+			prefs.parent?.refresh_job_menus()
 			return TRUE
 
 		if("clear_scars")
@@ -4983,6 +5062,7 @@
 	return "south"
 
 #undef CHARACTER_SETUP_INTERFACE
+#undef CHARACTER_SETUP_PREWARM_TICK_BUDGET
 #undef CHARACTER_SETUP_HEADSHOT_MAX_LEN
 
 // Замеры видимых границ слоёв общие для всех окон: экран окна удаляется при закрытии, а ресурсы за раунд не меняются.

@@ -128,8 +128,7 @@
 /obj/machinery/navbeacon/attack_paw()
 	return
 
-/obj/machinery/navbeacon/ui_interact(mob/user)
-	. = ..()
+/obj/machinery/navbeacon/ui_interact(mob/user, datum/tgui/ui)
 	var/ai = isAI(user)
 	var/turf/T = loc
 	if(T.turf_flags & TURF_INTACT)
@@ -140,88 +139,50 @@
 		return
 
 
-	var/t
+	open_simple_menu(user, ui, "Навигационный маяк")
 
-	if(locked && !ai)
-		t = {"<TT><B>Navigation Beacon</B><HR><BR>
-<i>(swipe card to unlock controls)</i><BR>
-Location: [location ? location : "(none)"]</A><BR>
-Transponder Codes:<UL>"}
+/obj/machinery/navbeacon/ui_data(mob/user)
+	var/list/rows = list(
+		tgui_menu_row("Местоположение", html_decode(location || "Не задано"), list(tgui_menu_button("Изменить", "location", disabled = locked || !open))),
+		tgui_menu_row("Коды транспондера", null, list(tgui_menu_button("Добавить", "add", disabled = locked || !open)))
+	)
+	for(var/key in codes)
+		rows += list(tgui_menu_row(html_decode(key), html_decode(codes[key]), list(
+			tgui_menu_button("Изменить", "edit", list("code" = key), locked || !open),
+			tgui_menu_button("Удалить", "delete", list("code" = key), locked || !open)
+		)))
+	return list("sections" = list(tgui_menu_section("Настройка маяка", rows, locked ? "Проведите ID-картой, чтобы разблокировать управление." : null)))
 
-		for(var/key in codes)
-			t += "<LI>[key] ... [codes[key]]"
-		t+= "<UL></TT>"
+/obj/machinery/navbeacon/proc/can_edit_beacon(mob/user)
+	var/turf/floor = loc
+	return isturf(floor) && !(floor.turf_flags & TURF_INTACT) && open && !locked && can_interact(user) && user.canUseTopic(src)
 
-	else
-
-		t = {"<TT><B>Navigation Beacon</B><HR><BR>
-<i>(swipe card to lock controls)</i><BR>
-
-<HR>
-Location: <A href='byond://?src=[REF(src)];locedit=1'>[location ? location : "None"]</A><BR>
-Transponder Codes:<UL>"}
-
-		for(var/key in codes)
-			t += "<LI>[key] ... [codes[key]]"
-			t += "	<A href='byond://?src=[REF(src)];edit=1;code=[key]'>Edit</A>"
-			t += "	<A href='byond://?src=[REF(src)];delete=1;code=[key]'>Delete</A><BR>"
-		t += "	<A href='byond://?src=[REF(src)];add=1;'>Add New</A><BR>"
-		t+= "<UL></TT>"
-
-	var/datum/browser/popup = new(user, "navbeacon", "Navigation Beacon", 300, 400)
-	popup.set_content(t)
-	popup.open()
-	return
-
-/obj/machinery/navbeacon/Topic(href, href_list)
-	if(..())
+/obj/machinery/navbeacon/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || !can_edit_beacon(usr))
 		return
-	if(open && !locked)
-		usr.set_machine(src)
-
-		if(href_list["locedit"])
-			var/newloc = stripped_input(usr, "Enter New Location", "Navigation Beacon", location, MAX_MESSAGE_LEN)
-			if(newloc)
-				location = newloc
-				updateDialog()
-
-		else if(href_list["edit"])
-			var/codekey = href_list["code"]
-
-			var/newkey = stripped_input(usr, "Enter Transponder Code Key", "Navigation Beacon", codekey)
-			if(!newkey)
-				return
-
-			var/codeval = codes[codekey]
-			var/newval = stripped_input(usr, "Enter Transponder Code Value", "Navigation Beacon", codeval)
-			if(!newval)
-				newval = codekey
-				return
-
-			codes.Remove(codekey)
-			codes[newkey] = newval
-
-			updateDialog()
-
-		else if(href_list["delete"])
-			var/codekey = href_list["code"]
-			codes.Remove(codekey)
-			updateDialog()
-
-		else if(href_list["add"])
-
-			var/newkey = stripped_input(usr, "Enter New Transponder Code Key", "Navigation Beacon")
-			if(!newkey)
-				return
-
-			var/newval = stripped_input(usr, "Enter New Transponder Code Value", "Navigation Beacon")
-			if(!newval)
-				newval = "1"
-				return
-
-			if(!codes)
-				codes = new()
-
-			codes[newkey] = newval
-
-			updateDialog()
+	if(action == "location")
+		var/new_location = tgui_input_text(usr, "Введите новое местоположение.", "Навигационный маяк", location, MAX_MESSAGE_LEN, encode = TRUE)
+		if(new_location && !QDELETED(src) && can_edit_beacon(usr))
+			location = new_location
+			return TRUE
+	var/code_key = params["code"]
+	if(action == "delete" && istext(code_key) && (code_key in codes))
+		codes -= code_key
+		return TRUE
+	if(action != "add" && action != "edit")
+		return
+	if(action == "edit" && (!istext(code_key) || !(code_key in codes)))
+		return
+	var/old_value = istext(code_key) ? codes[code_key] : null
+	var/new_key = tgui_input_text(usr, "Введите ключ кода транспондера.", "Навигационный маяк", code_key, encode = TRUE)
+	if(!new_key || QDELETED(src) || !can_edit_beacon(usr))
+		return
+	var/new_value = tgui_input_text(usr, "Введите значение кода транспондера.", "Навигационный маяк", old_value, encode = TRUE)
+	if(!new_value || QDELETED(src) || !can_edit_beacon(usr))
+		return
+	if(action == "edit")
+		if(!(code_key in codes) || codes[code_key] != old_value)
+			return
+		codes -= code_key
+	codes[new_key] = new_value
+	return TRUE

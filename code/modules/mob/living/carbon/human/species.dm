@@ -1130,6 +1130,8 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 		for(var/bodypart in relevant_layers[layer])
 			var/datum/sprite_accessory/S = bodypart
 			var/part_layer = isnull(S.overlay_layer) ? -layernum : S.overlay_layer
+			if(S.overlay_layer_offsets)
+				part_layer += (S.overlay_layer_offsets[layertext] || 0)
 			var/mutable_appearance/accessory_overlay = mutable_appearance(S.icon, layer = part_layer)
 			accessory_overlay.category = S.mutable_category
 			bodypart = S.mutant_part_string || dna_feature_as_text_string[S]
@@ -1198,17 +1200,23 @@ GLOBAL_LIST_EMPTY(roundstart_race_names)
 								accessory_overlay.color = "#[H.dna.features[primary_string]]"
 
 						if(MATRIXED)
+							// In basic coloring, opt-in matrix accessories use their dedicated single-color preference.
+							var/legacy_matrix_color
+							if(!advanced_color_system && S.use_advanced_matrix_palette)
+								var/legacy_color_key = GLOB.colored_mutant_parts[bodypart]
+								if(legacy_color_key)
+									legacy_matrix_color = H.dna.features[legacy_color_key]
 							var/list/accessory_colorlist = list()
 							if(S.matrixed_sections == MATRIX_RED || S.matrixed_sections == MATRIX_RED_GREEN || S.matrixed_sections == MATRIX_RED_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[primary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[primary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							if(S.matrixed_sections == MATRIX_GREEN || S.matrixed_sections == MATRIX_RED_GREEN || S.matrixed_sections == MATRIX_GREEN_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[secondary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[secondary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							if(S.matrixed_sections == MATRIX_BLUE || S.matrixed_sections == MATRIX_RED_BLUE || S.matrixed_sections == MATRIX_GREEN_BLUE || S.matrixed_sections == MATRIX_ALL)
-								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[H.dna.features[tertiary_string]]00")
+								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("[legacy_matrix_color || H.dna.features[tertiary_string]]00")
 							else
 								accessory_colorlist += husk ? ReadRGB("#a3a3a3") : ReadRGB("00000000")
 							accessory_colorlist += husk ? list(0, 0, 0) : list(0, 0, 0, hair_alpha)
